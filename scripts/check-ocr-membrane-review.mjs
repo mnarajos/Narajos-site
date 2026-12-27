@@ -12,7 +12,7 @@ function unchangedExcept(original,adapted,fields,label){
  for(const field of fields){delete a[field];delete b[field];}
  assert.deepEqual(b,a,label);
 }
-unchangedExcept(source.teachingFamily,review.family,['specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
+unchangedExcept(source.teachingFamily,review.family,['title','stepHeadings','specification','papers','model','checks','tasks','misconception'],'Teaching family lost source fields');
 unchangedExcept(source.concept,review.concept,['title','spec','key'],'Concept lost source fields');
 const originals=[...source.revise,...source.photoQuestions];assert.equal(review.questions.length,originals.length);assert.equal(review.questionEvidence.length,originals.length);
 review.questionEvidence.forEach((item,i)=>{assert.equal(item.sourceIndex,i+1);assert.match(item.evidence,/OCR H420/);});

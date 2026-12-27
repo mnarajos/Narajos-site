@@ -10,11 +10,12 @@
     "Reframed the ethanol mark-comparison question as a scientific comparison and corrected a control-variable distractor.",
     "Adapted the source take-home practical reference and added OCR membrane roles.",
     "Added a fourth misconception-based option to each copied three-choice teaching check or practice question.",
-    "Aligned the ethanol explanation and investigation controls with OCR H420/01 June 2024 Q22(a,b)(i)."
+    "Aligned the ethanol explanation and investigation controls with OCR H420/01 June 2024 Q22(a,b)(i).",
+    "Removed the AQA practical number from the teaching-family title and step heading."
   ],
   "family": {
     "id": "a2membrane",
-    "title": "The fluid-mosaic model and membrane permeability (RP4)",
+    "title": "The fluid-mosaic model and membrane permeability",
     "topics": [
       "a2"
     ],
@@ -38,7 +39,7 @@
       "The phospholipid bilayer",
       "Fluid and mosaic",
       "Other parts",
-      "Measuring permeability (RP4)",
+      "Measuring permeability",
       "Controlling variables",
       "Choosing the colour of light"
     ],

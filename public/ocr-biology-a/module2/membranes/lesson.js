@@ -2,7 +2,7 @@
 window.OcrCellCopy = {
   "family": {
     "id": "a2membrane",
-    "title": "The fluid-mosaic model and membrane permeability (RP4)",
+    "title": "The fluid-mosaic model and membrane permeability",
     "topics": [
       "a2"
     ],
@@ -26,7 +26,7 @@ window.OcrCellCopy = {
       "The phospholipid bilayer",
       "Fluid and mosaic",
       "Other parts",
-      "Measuring permeability (RP4)",
+      "Measuring permeability",
       "Controlling variables",
       "Choosing the colour of light"
     ],

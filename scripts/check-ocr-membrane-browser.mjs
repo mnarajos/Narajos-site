@@ -14,6 +14,7 @@ try{
   await page.getByRole('button',{name:'Start step by step'}).click();
   const family=await page.evaluate(()=>window.OcrCellCopy.family);let visuals=0,photos=0;
   for(let i=0;i<family.model.length;i++){
+   assert.doesNotMatch(await page.locator('main').innerText(),/\b(?:RP4|AQA)\b/);
    const q=family.checks[i];await page.locator(`.al-step-check input[value="${q.answer}"]`).check();
    await page.locator('.al-step-check button[type="submit"]').click();
    visuals+=await page.locator('.al-model-visual svg').count();photos+=await page.locator('.al-model-visual img').count();
