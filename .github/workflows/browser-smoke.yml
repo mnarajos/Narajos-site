@@ -656,6 +656,8 @@ jobs:
           node scripts/check-ocr-eukaryotic-revise-session.mjs
           node scripts/check-ocr-prokaryotic-revise-session.mjs
           node scripts/check-ocr-cells-revise-isolation.mjs
+          node scripts/check-ocr-cell-vocabulary.mjs
+          node scripts/check-ocr-cell-accessibility.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

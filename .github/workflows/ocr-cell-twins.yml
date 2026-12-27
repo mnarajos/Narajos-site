@@ -29,6 +29,8 @@ jobs:
         run: node scripts/check-ocr-cell-exam-tips.mjs
       - name: Check the original magnification generator
         run: node scripts/check-ocr-magnification-generator.mjs
+      - name: Verify OCR cell word help
+        run: node scripts/build-ocr-cell-vocabulary.mjs --verify
       - name: Verify generated OCR cells Revise
         run: node scripts/build-ocr-cells-revise.mjs --verify
       - name: Check the microscopy Revise review
