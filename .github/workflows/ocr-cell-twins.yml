@@ -43,6 +43,7 @@ jobs:
           node scripts/build-ocr-chromatography-pilot.mjs --verify
           node scripts/build-ocr-chromatography-practice.mjs --verify
           node scripts/build-ocr-chromatography-simulation.mjs --verify
+          node scripts/check-ocr-chromatography-model.mjs
           node scripts/build-ocr-chromatography-vocabulary.mjs --verify
           node scripts/check-ocr-specialised-working-copy.mjs
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
@@ -84,6 +85,7 @@ jobs:
           node scripts/check-ocr-mitindex-generator.mjs
           node scripts/ocr-mitosis-figures-source-copy.mjs --verify
           node scripts/build-ocr-root-tip-simulation.mjs --verify
+          node scripts/check-ocr-root-tip-model.mjs
           node scripts/build-ocr-mitosis-practical-pilot.mjs --verify
           node scripts/check-ocr-tests-generator.mjs
           node scripts/check-ocr-nucleic-generator.mjs
