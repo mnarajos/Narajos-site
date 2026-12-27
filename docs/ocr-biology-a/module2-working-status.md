@@ -154,7 +154,7 @@ OCR work merely because an initial coverage addition exists.
 - Sugars support: checked the α/β glucose and disaccharide diagrams, the
   open-chain D-ribose Fischer projection, the word help and the α-1,4 maltose
   exam guidance against the lesson and recorded OCR mark-scheme evidence.
-  The generated word help verifies; other linked activities remain open.
+  The generated word help verifies. The take-home summary now names the α-1,4 bond in maltose, matching the recorded OCR mark scheme; the starch/cellulose comparison no longer suggests isomer identity alone drives synthesis. Other linked activities remain open.
 - Lipids: compared all 22 working Revise positions with OCR 2.1.2(h–j,q),
   including the credited photo question. Qualified the glycerol-based model,
   polymer comparison, tail packing and emulsion-test context. Figures and

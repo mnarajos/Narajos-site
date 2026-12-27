@@ -18,7 +18,7 @@
       "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
       "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring."
     ],
-    "gate": "The α/β difference decides whether glucose builds starch and glycogen or cellulose.",
+    "gate": "Starch and glycogen contain α-glucose; cellulose contains β-glucose.",
     "st": 1,
     "qs": []
   },
@@ -523,7 +523,7 @@
   },
   "takeHome": [
     "Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
-    "Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
+    "Maltose contains two α-glucose units joined by an α-1,4 glycosidic bond; sucrose contains glucose and fructose, and lactose contains glucose and galactose.",
     "D-glucose can form α- and β-glucose. In the standard orientation, the OH on carbon 1 is below the ring in α and above it in β.",
     "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
     "Glucose is a six-carbon hexose; ribose is a five-carbon pentose."
