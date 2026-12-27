@@ -20,6 +20,11 @@ OCR work merely because an initial coverage addition exists.
 
 ## Review notes
 
+- Board-label scan: checked the structured learner-facing Learn, Revise,
+  Challenge and Take home fields in the Module 2 review files for inherited
+  AQA or numbered-required-practical labels. The only match was an internal
+  photo identifier. This does not audit rendered supporting HTML or remove
+  legitimate source credits; the individual lesson reviews remain open.
 - Membrane Revise: reviewed the 18 original question positions against the recorded OCR evidence, and qualified two explanations of pigment release and exposure time. A 16-question session passed at 390 px before those wording-only refinements, with separate AQA and OCR progress.
 - Membrane Learn and word help: qualified permeability, the colorimeter comparison and the presence of cholesterol in animal membranes. The six source vocabulary entries were reviewed, including the partially permeable membrane example; word-help and source checks passed. Broader visual and practical review remains open.
 - Partially permeable word help: restored the owner's suggested example that
