@@ -108,5 +108,24 @@
       "vocabularyGroup": "prok"
     }
   ],
-  "exceptions": []
+  "exceptions": [
+    {
+      "id": "microscopy",
+      "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
+      "ocr": "4cc41daf5a5f0a3696ac068ae389288720f4872da416d22844d0edcf9982a461",
+      "reason": "The separately reviewed OCR membrane bank, return route and conditional word help extend the shared OCR shell; AQA cell source is unaffected."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
+      "ocr": "e6eb4a5768e6c1a8960c202c271354d9e4cb39c2d606b8f07be88f4599fec469",
+      "reason": "The separately reviewed OCR membrane bank, return route and conditional word help extend the shared OCR shell; AQA cell source is unaffected."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
+      "ocr": "f019981d6bf677422ef98605612ca84f3fd43b8dbe9c33969358de9d35cabeaa",
+      "reason": "The separately reviewed OCR membrane bank, return route and conditional word help extend the shared OCR shell; AQA cell source is unaffected."
+    }
+  ]
 }

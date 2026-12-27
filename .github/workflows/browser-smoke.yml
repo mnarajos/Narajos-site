@@ -662,6 +662,10 @@ jobs:
         run: |
           node scripts/check-ocr-membrane-browser.mjs
           node scripts/check-ocr-membrane-challenge-browser.mjs
+          node scripts/check-ocr-membrane-revise-session.mjs
+          node scripts/check-ocr-membrane-vocabulary.mjs
+          node scripts/check-ocr-membrane-accessibility.mjs
+          node scripts/check-ocr-membrane-exam-tips.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

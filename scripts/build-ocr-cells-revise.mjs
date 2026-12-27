@@ -4,7 +4,7 @@ import {buildOcrRevisePrototype} from './ocr-revise-prototype.mjs';
 // The standalone page is generated from the existing AQA question engine and
 // the individually reviewed OCR cells copies. Unreviewed OCR banks are not emitted.
 const dir='public/ocr-biology-a/cells/revise/';
-const result=buildOcrRevisePrototype({cellsReviewed:true});
+const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true});
 const files={'index.html':result.html,'questions.js':result.questions,'photos.js':result.photoScript};
 if(process.argv.includes('--verify')){
  for(const [name,contents] of Object.entries(files))if(readFileSync(dir+name,'utf8')!==contents)throw Error(`${dir+name} is stale; rebuild and review its changes`);

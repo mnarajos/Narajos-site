@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
+<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok",membranes:"membrane"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";window.ocrReturn=window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":"/ocr-biology-a/cells/"+window.ocrSlug+"/";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cell structure Revise · OCR Biology A | Narajos</title>
@@ -574,7 +574,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 }};
 </script>
 </head>
-<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href="../"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise";</script>
+<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href=""+window.ocrReturn+"";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells",membranes:"Cell membranes"})[window.ocrSlug]+" · Revise";</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-inner">
@@ -628,7 +628,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 <script src="/alevel/vocabulary-topics-5-8.js"></script>
 <script src="/alevel/vocabulary-skills.js"></script>
 <script src="/assets/vocabulary-engine.js"></script>
-<script src="/ocr-biology-a/cells/vocabulary.js"></script>
+<script src="/ocr-biology-a/cells/vocabulary.js"></script><script src="/ocr-biology-a/module2/vocabulary.js"></script>
 <script src="/assets/option-order.js"></script>
 <script src="/alevel/lesson-hub.js"></script>
 <script src="/alevel/topic-navigation.js"></script>
@@ -3787,7 +3787,7 @@ function render(h,focus){
  window.ALevelTopicNavigation.clear();
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
- document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");if(FCRET){if(/^#(?:lesson|catchup)-a1-/.test(location.hash))h='<p class="crumb"><a href="'+FCRET+'">← Back to your flashcards</a></p>'+h;else if(!/^#cards-/.test(location.hash))FCRET=null;}main.innerHTML=h;if(window.ocrId){var ex=main.querySelector("a.exit");if(ex)ex.href="../"+window.ocrSlug+"/";}wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href=window.ocrId?"../"+window.ocrSlug+"/":"#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
+ document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");if(FCRET){if(/^#(?:lesson|catchup)-a1-/.test(location.hash))h='<p class="crumb"><a href="'+FCRET+'">← Back to your flashcards</a></p>'+h;else if(!/^#cards-/.test(location.hash))FCRET=null;}main.innerHTML=h;if(window.ocrId){var ex=main.querySelector("a.exit");if(ex)ex.href=""+window.ocrReturn+"";}wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href=window.ocrId?""+window.ocrReturn+"":"#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
@@ -5059,7 +5059,7 @@ function restoreTopicOneQuestion(){
 /* Reteach: the question's own teaching link where it has one, otherwise the Learn page of the lesson it belongs to. The label is set here once. */
 var RETEACH_LABEL="Reteach";
 var PAPER3_TEACHING={p3w:"#exam-essaywriting",p3e:"#exam-investigations"};
-function reteachTarget(q){if(window.ocrId)return {href:"../"+window.ocrSlug+"/",label:"Reteach"};
+function reteachTarget(q){if(window.ocrId)return {href:""+window.ocrReturn+"",label:"Reteach"};
  if(!L||L.slop)return null;
  if(q.teaching)return {href:q.teaching,label:q.teachingLabel||RETEACH_LABEL};
  if(L.t&&L.c&&window.ALevelTakeHomeData&&window.ALevelTakeHomeData[L.t+"-"+L.c.id])return {href:"#catchup-"+L.t+"-"+L.c.id,label:RETEACH_LABEL,fallback:true};
@@ -5067,7 +5067,7 @@ function reteachTarget(q){if(window.ocrId)return {href:"../"+window.ocrSlug+"/",
  if(L.t&&PAPER3_TEACHING[L.t])return {href:PAPER3_TEACHING[L.t],label:RETEACH_LABEL,fallback:true};
  return null;
 }
-function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../"+window.ocrSlug+"/";else askLeave({leave:function(){location.href="../"+window.ocrSlug+"/";}});return;}var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
+function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href=""+window.ocrReturn+"";else askLeave({leave:function(){location.href=""+window.ocrReturn+"";}});return;}var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
  // The two added lessons return from quick reteach only to their own cached wrong answer.
  var cachedReteach=wasReteach&&topic6AnswerReturn(L)&&view&&view.phase==="fb"&&view.q0===L.queue[L.i]&&view.cur&&view.reteachQ===view.cur.q;
  saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&(topicLessonRestorable(L)||cachedReteach)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){var target="#"+(L.fromRP12?"practical-12":backTo(L.t).h);if(siteWorkSaved())location.hash=target;else askLeave({leave:function(){location.hash=target;}});}}
@@ -5479,7 +5479,7 @@ function showReteach(w,hinted){
  return true;
 }
 function finish(){
- if(window.ocrId){releaseNestedPractice(L);NarajosAssessment.finishWrittenDrafts();L.fin=true;clearPaused(L.t,L.c);var result=NarajosAssessment.lessonEvidence(L),pct=result.percent,b=S.best[bkey(L.t,L.c)]||(S.best[bkey(L.t,L.c)]={});if(result.checked)b[L.tier]=Math.max(b[L.tier]||0,pct);save();render("<h1>Lesson complete</h1><p>"+(result.checked?result.independent+" of "+result.checked+" correct without help.":"Written self-review complete.")+"</p><p><a href=\"../"+window.ocrSlug+"/\">Return to the OCR lesson</a></p>");return;}
+ if(window.ocrId){releaseNestedPractice(L);NarajosAssessment.finishWrittenDrafts();L.fin=true;clearPaused(L.t,L.c);var result=NarajosAssessment.lessonEvidence(L),pct=result.percent,b=S.best[bkey(L.t,L.c)]||(S.best[bkey(L.t,L.c)]={});if(result.checked)b[L.tier]=Math.max(b[L.tier]||0,pct);save();render("<h1>Lesson complete</h1><p>"+(result.checked?result.independent+" of "+result.checked+" correct without help.":"Written self-review complete.")+"</p><p><a href=\""+window.ocrReturn+"\">Return to the OCR lesson</a></p>");return;}
  releaseNestedPractice(L);
  NarajosAssessment.finishWrittenDrafts();
  var animate=!L.fin;

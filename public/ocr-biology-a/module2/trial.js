@@ -50,6 +50,10 @@
     });
   }
   function mount(nextRoute) {
+    if (nextRoute === 'revise') {
+      location.assign('/ocr-biology-a/cells/revise/?lesson=membranes#lesson-a2-membrane');
+      return;
+    }
     route = nextRoute;
     unmount();
     unmount = () => {};

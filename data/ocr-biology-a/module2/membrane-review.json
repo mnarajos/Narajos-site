@@ -1,5 +1,5 @@
 {
-  "status": "review-in-progress-not-for-learner-display",
+  "status": "science-and-scope-reviewed-not-for-learner-display",
   "course": "OCR Biology A H420",
   "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
   "scope": "OCR H420 v4.1 2.1.5(a–c): membrane roles and components, receptors, and temperature/solvent investigations. OCR June 2024 H420/01 Q22(a,b)(i) credits sample dimensions, time and solvent volume as controls and disruption of the phospholipid bilayer leading to pigment leakage. The copied activities are not official OCR questions.",
@@ -11,7 +11,10 @@
     "Adapted the source take-home practical reference and added OCR membrane roles.",
     "Added a fourth misconception-based option to each copied three-choice teaching check or practice question.",
     "Aligned the ethanol explanation and investigation controls with OCR H420/01 June 2024 Q22(a,b)(i).",
-    "Removed the AQA practical number from the teaching-family title and step heading."
+    "Removed the AQA practical number from the teaching-family title and step heading.",
+    "Qualified the absorbance sorting task to avoid assuming a response beyond a release plateau.",
+    "Mounted the 18 copied topic questions using the original question engine; the colorimeter photo and credit are retained.",
+    "Adapted the copied cholesterol exam trap into an original membrane-damage context grounded in OCR H420/01 June 2024 Q21(c)(iii), rather than asserting an unsupported peptide mechanism."
   ],
   "family": {
     "id": "a2membrane",
@@ -686,7 +689,7 @@
       "t": "sort",
       "tier": "F",
       "alt": "a2-membrane-b1",
-      "q": "In a beetroot membrane investigation, sort each change by its effect on the absorbance of the solution around the beetroot.",
+      "q": "In a beetroot membrane investigation, assume pigment release has not reached a plateau and other conditions are controlled. Sort each change by its likely effect on absorbance.",
       "cats": [
         "Absorbance higher",
         "Absorbance lower"
@@ -954,9 +957,7 @@
     "Membranes can be partially permeable barriers, sites of reactions and sites of cell signalling."
   ],
   "remaining": [
-    "Check every question and feedback against OCR evidence and the original question engine.",
-    "Review the revised written self-review points and experimental assumptions.",
-    "Adapt and mount all copied activities and visuals before removing In development."
+    "Review the complete lesson, word help and supporting materials before removing In development."
   ],
   "questionEvidence": [
     {
@@ -1031,5 +1032,27 @@
       "sourceIndex": 18,
       "evidence": "OCR H420 v4.1 2.1.5(c): colorimeter interpretation within a membrane-permeability investigation."
     }
-  ]
+  ],
+  "examTrap": {
+    "exam": "A reactive chemical oxidises phospholipids in beetroot membranes. Suggest how this could affect pigment leakage.",
+    "marks": 2,
+    "ask": "Which answer links membrane damage to pigment leakage?",
+    "opts": [
+      "The bilayer can be disrupted, increasing permeability so more pigment can escape",
+      "The cell wall produces new pigment because the phospholipids are oxidised",
+      "Oxidation guarantees that every pigment molecule disappears",
+      "DNA replication prevents pigment from leaving the cell"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "The observation concerns pigment crossing damaged membranes, not pigment made by a cell wall.",
+      "Oxidation of membrane components does not establish that pigment disappears.",
+      "DNA replication does not explain the effect of membrane damage on pigment leakage."
+    ],
+    "hint": "What could happen to the phospholipid bilayer and its permeability?",
+    "why": "Oxidation can disrupt the phospholipid bilayer and increase membrane permeability, allowing more pigment to escape.",
+    "write": "Oxidation disrupts the phospholipid bilayer, increasing permeability so more pigment can leak out.",
+    "from": "OCR H420/01 June 2024 Q21(c)(iii) credits oxidation of phospholipids, disruption of the bilayer and increased permeability. This is an original practice context."
+  }
 }

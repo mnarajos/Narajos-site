@@ -29,4 +29,10 @@ The membrane review is recorded in
 question positions and seven Challenge activities and records the proposed
 OCR adaptations, including avoiding AQA practical numbering and unsupported
 claims about membrane destruction, a universal temperature threshold or a
-percentage change in pigment concentration. The first-pass review records OCR scope for each question, including the June 2024 H420/01 Q22 marking points. Its copied Learn and Challenge activities now have a hidden working route with an In development label; both were exercised at mobile and desktop widths. The original topic-question Revise bank and exam trap still need adapting and mounting before the lesson can be presented as finished.
+percentage change in pigment concentration. The first-pass review records OCR scope for each question, including the June 2024 H420/01 Q22 marking points. Its copied Learn and Challenge activities now have a hidden working route with an In development label; both were exercised at mobile and desktop widths. The 18 copied topic questions now use the original question engine, with the colorimeter photo and credit. The exam trap is adapted to an original OCR membrane-damage practice context, with the relevant OCR mark scheme identified. The complete working lesson still needs final review before its In development label can be removed.
+
+The six original membrane word-help entries are copied separately and combined
+with the checked cell entries for this lesson. The partially permeable example
+now explains that a cell membrane lets water pass more readily than charged
+ions, making the example’s connection to the definition explicit. This remains
+a hidden working route marked In development.

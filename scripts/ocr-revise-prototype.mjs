@@ -5,10 +5,18 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
+if(includeMembrane){
+ if(!cellsReviewed)throw Error('Membrane bank requires the reviewed cells shell');
+ const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/membrane-review.json'));
+ if(review.status!=='science-and-scope-reviewed-not-for-learner-display')throw Error('Membrane review is not complete');
+ const source=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/membrane-source.json'));
+ copies.membrane={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
+ banks.membrane=review.questions;Object.assign(photos,source.photos||{});
+}
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
@@ -42,6 +50,13 @@ if(cellsReviewed){
  s=s.replaceAll('https://narajos.com/alevel/','https://narajos.com/ocr-biology-a/cells/revise/').replaceAll('AQA A-level Biology – Narajos Keystone','Cell structure Revise · OCR Biology A').replaceAll('Free AQA A-level Biology revision lessons, flashcards, and practice questions.','Practise cell structure for OCR Biology A.').replaceAll('Narajos Keystone logo with AQA A-level Biology','Narajos Biology resources');
  replace('function goBack(){if(!L)return;', 'function goBack(){if(!L)return;if(window.ocrId&&L.i===0&&L.phase!=="rt"){if(siteWorkSaved())location.href="../"+window.ocrSlug+"/";else askLeave({leave:function(){location.href="../"+window.ocrSlug+"/";}});return;}');
  replace('function pick(topic,twoOnly,tag){return files.filter', 'files=files.filter(function(f){return !/^\\/alevel\\/questions\\//.test(f.src);});\n function pick(topic,twoOnly,tag){return files.filter');
+}
+if(includeMembrane){
+ replace('src="/ocr-biology-a/cells/vocabulary.js"></script>','src="/ocr-biology-a/cells/vocabulary.js"></script><script src="/ocr-biology-a/module2/vocabulary.js"></script>');
+ replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested', 'const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok",membranes:"membrane"};const requested');
+ replace('window.ocrId=ocrNames[window.ocrSlug]||"micro";', 'window.ocrId=ocrNames[window.ocrSlug]||"micro";window.ocrReturn=window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":"/ocr-biology-a/cells/"+window.ocrSlug+"/";');
+ replace('prokaryotic:"Prokaryotic cells"})', 'prokaryotic:"Prokaryotic cells",membranes:"Cell membranes"})');
+ s=s.replaceAll('../"+window.ocrSlug+"/','"+window.ocrReturn+"');
 }
 return {html:s,questions,photoScript};
 }

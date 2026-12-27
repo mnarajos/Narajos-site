@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const path='data/ocr-biology-a/module2/';
 const source=JSON.parse(readFileSync(path+'membrane-source.json','utf8'));
 const review=JSON.parse(readFileSync(path+'membrane-review.json','utf8'));
-assert.equal(review.status,'review-in-progress-not-for-learner-display');
+assert.equal(review.status,'science-and-scope-reviewed-not-for-learner-display');
 assert.equal(review.sourceCommit,source.sourceCommit);
 assert.match(review.scope,/OCR H420/);assert(review.remaining.length);
 function unchangedExcept(original,adapted,fields,label){
@@ -27,9 +27,10 @@ unchangedExcept(source.challenge,review.challenge,['teaching','tasks'],'Challeng
 assert.deepEqual(Object.keys(review.challenge.tasks),Object.keys(source.challenge.tasks));
 const taskChanges={'me-percent':['title'],'me-explain':['prompt','criteria','model'],'me-cholesterol':['prompt','criteria','model'],'me-evaluate':['prompt','criteria','model']};
 for(const [id,task] of Object.entries(source.challenge.tasks))unchangedExcept(task,review.challenge.tasks[id],taskChanges[id]||[],`Challenge ${id} lost source fields`);
-const context={window:{}};for(const file of ['public/ocr-biology-a/module2/membranes/lesson.js','public/ocr-biology-a/module2/membranes/challenge.js'])vm.runInNewContext(readFileSync(file,'utf8'),context,{filename:file});
+const context={window:{}};for(const file of ['public/ocr-biology-a/module2/membranes/lesson.js','public/ocr-biology-a/module2/membranes/challenge.js','public/ocr-biology-a/module2/membranes/exam-tips.js'])vm.runInNewContext(readFileSync(file,'utf8'),context,{filename:file});
 const copy=JSON.parse(JSON.stringify(context.window.OcrCellCopy)),challenge=JSON.parse(JSON.stringify(context.window.OcrCellChallenge));
 assert.deepEqual(copy.family,review.family);assert.deepEqual(copy.catchup.key,review.concept.key);assert.deepEqual(copy.takeHome,review.takeHome);
+assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrExamTraps['module2-membrane'][0])),review.examTrap);assert.match(review.examTrap.from,/OCR H420\/01 June 2024 Q21/);
 assert.deepEqual(challenge.tasks,review.challenge.tasks);assert.equal(challenge.first,review.challenge.ids[0]);
 const page=readFileSync('public/ocr-biology-a/module2/membranes/index.html','utf8');assert(page.includes('noindex, nofollow')&&page.includes('Revise · In development'));
 console.log('Membrane copy: 18 question positions, seven Challenge tasks, source fields and adaptations checked; route remains In development.');

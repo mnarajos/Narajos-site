@@ -21,6 +21,8 @@ jobs:
         run: node scripts/check-ocr-cell-source-snapshots.mjs
       - name: Verify Module 2 original lesson copies
         run: node scripts/ocr-module2-source-copy.mjs --verify
+      - name: Verify OCR membrane word help
+        run: node scripts/build-ocr-membrane-vocabulary.mjs --verify
       - name: Check the membrane copy review
         run: node scripts/check-ocr-membrane-review.mjs
       - name: Check the OCR microscopy Challenge
