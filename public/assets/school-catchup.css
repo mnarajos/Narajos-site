@@ -460,3 +460,10 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .ks3-lesson .school-completion { margin-block-start: 2.25rem; }
 /* Worked examples keep each line of working on its own line. */
 .school-step-notes p { white-space: pre-line; }
+
+/* One reading column on larger screens (owner, 27 December 2026): the same page width as A-level lessons,
+   with text, answer choices and buttons sharing its edges. */
+@media (min-width: 541px) {
+  main.practice-page.wrap:has(.ks3-lesson) { width: min(100% - 16px, 782px); }
+  .practice-page .ks3-lesson :is(p, .ks3-choices li) { max-width: none; }
+}
