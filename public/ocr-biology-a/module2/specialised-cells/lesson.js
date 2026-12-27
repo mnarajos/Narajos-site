@@ -28,7 +28,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "Three animal examples",
-        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that help the sperm penetrate the egg’s outer layers. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
+        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that digest proteins around the egg cell. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
       ],
       [
         "Three plant examples",
@@ -88,8 +88,8 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "What does the acrosome of a sperm cell contain?",
-        "Enzymes that help the sperm penetrate the egg’s outer layers",
-        "The acrosome has enzymes. They help the sperm penetrate the egg’s outer layers.",
+        "Enzymes that digest proteins around the egg cell",
+        "The acrosome has enzymes. They digest proteins around the egg cell.",
         [
           "Mitochondria that release energy for swimming",
           "The mitochondria are in the middle part of the sperm cell, not in the acrosome."
@@ -131,7 +131,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "They digest the membrane of other cells",
-        "Acrosome enzymes help sperm penetrate the egg’s outer layers; they are not for muscle contraction."
+        "Acrosome enzymes digest proteins around the egg cell; they are not for muscle contraction."
       ],
       [
         "They give the cell a long shape for impulses",
@@ -398,13 +398,13 @@ window.OcrSpecialisedCopy = {
       "tier": "F",
       "q": "What does the acrosome of a sperm cell contain?",
       "opts": [
-        "Enzymes that help the sperm penetrate the egg’s outer layers",
+        "Enzymes that digest proteins around the egg cell",
         "Mitochondria that release energy for swimming",
         "Contractile proteins for muscle contraction",
         "DNA that makes the tail of the sperm cell"
       ],
       "a": 0,
-      "why": "The acrosome has enzymes. They help the sperm penetrate the egg’s outer layers.",
+      "why": "The acrosome has enzymes. They digest proteins around the egg cell.",
       "fb": [
         null,
         "The mitochondria are in the middle part of the sperm cell, not in the acrosome.",
@@ -446,7 +446,7 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "Contractile proteins allow the muscle cell to shorten. Mitochondria release energy for this.",
-        "Acrosome enzymes help sperm penetrate the egg’s outer layers; they are not for muscle contraction.",
+        "Acrosome enzymes digest proteins around the egg cell; they are not for muscle contraction.",
         "A long shape with branched endings suits a nerve cell, not mitochondria."
       ]
     },
