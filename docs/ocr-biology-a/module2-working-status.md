@@ -78,3 +78,7 @@ OCR work merely because an initial coverage addition exists.
   2.1.2(b–c), including the added elements questions. Corrected feedback that
   wrongly implied condensation or hydrolysis cannot involve other bonds
   breaking or forming. Figures and the linked activities still need review.
+- Sugars: compared all 15 working Revise positions with OCR 2.1.2(d–e,q)
+  and the 2024 H420/01 maltose mark scheme. Qualified diagram orientation,
+  a glucose-residue explanation and the non-reducing disaccharide context.
+  Figures and attached activities still need individual review.

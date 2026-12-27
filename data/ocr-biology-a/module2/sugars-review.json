@@ -110,7 +110,7 @@
         "α-glucose and β-glucose have the same structure"
       ],
       "a2": 0,
-      "why": "In α-glucose the OH on carbon 1 is below the ring; in β-glucose it is above. Everything else is the same.",
+      "why": "In the standard orientation shown, the OH on carbon 1 is below the ring in α-glucose and above it in β-glucose.",
       "fig": "glucoseAB",
       "fixed": true,
       "hintPrompt": "Compare the same numbered carbon in the two ring drawings. Look for a change in the position of an attached group rather than a change in the number of atoms.",
@@ -182,7 +182,7 @@
         null,
         "This is just two glucose formulae added together – one water has not been removed.",
         "Two waters have been removed, but only one glycosidic bond forms.",
-        "This is the formula of one glucose unit in a polysaccharide chain."
+        "This corresponds to an internal glucose residue in a polysaccharide chain."
       ],
       "why": "2 × C₆H₁₂O₆ = C₁₂H₂₄O₁₂. Condensation removes H₂O, giving C₁₂H₂₂O₁₁.",
       "hintPrompt": "Combine the atom totals for the two starting molecules. Then account for the small molecule released when the new bond forms.",
@@ -259,8 +259,8 @@
           "Forms between two monosaccharides in a condensation reaction"
         ],
         [
-          "Non-reducing sugar",
-          "Gives a negative Benedict’s test until it is hydrolysed"
+          "Non-reducing disaccharide such as sucrose",
+          "Gives a negative Benedict’s test before hydrolysis"
         ]
       ],
       "decoys": [
@@ -283,7 +283,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "A non-reducing sugar must be hydrolysed before it reacts",
+        "Trehalose must be hydrolysed into reducing sugars before these give a positive test",
         "Any sugar that contains glucose gives a positive Benedict’s test",
         "Disaccharides are too large to react with Benedict’s reagent",
         "Benedict’s reagent only detects fructose and galactose"
@@ -301,7 +301,7 @@
         "A condensation reaction releases a molecule of water",
         "An α-1,4 glycosidic bond forms between carbon 1 and carbon 4"
       ],
-      "why": "Name the condensation reaction and the α-1,4 glycosidic bond. Maltase is the enzyme; maltose is the disaccharide."
+      "why": "Name the condensation reaction and the α-1,4 glycosidic bond. Maltase catalyses the breakdown of maltose."
     },
     {
       "t": "mcq",
@@ -545,7 +545,8 @@
     "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
     "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment.",
     "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers.",
-    "Added an original accessible open-chain D-ribose structure and a molecular-formula question for OCR 2.1.2(d)."
+    "Added an original accessible open-chain D-ribose structure and a molecular-formula question for OCR 2.1.2(d).",
+    "Clarified diagram orientation, polysaccharide residue and non-reducing disaccharide test feedback."
   ],
   "questionEvidence": [
     {
@@ -566,7 +567,7 @@
     {
       "position": 4,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "The source diagram uses the stated Haworth orientation; OCR 2.1.2(d) requires the alpha/beta distinction."
+      "evidence": "OCR H420 v4.1 2.1.2(d–e,q): clarified the diagram orientation, glucose residue or test context in copied feedback; wider review remains open."
     },
     {
       "position": 5,
@@ -586,7 +587,7 @@
     {
       "position": 8,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Disaccharide formation releases water, OCR 2.1.2(e); atom totals are original calculation practice."
+      "evidence": "OCR H420 v4.1 2.1.2(d–e,q): clarified the diagram orientation, glucose residue or test context in copied feedback; wider review remains open."
     },
     {
       "position": 9,
@@ -601,17 +602,17 @@
     {
       "position": 11,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR 2.1.2(d,e,q) covers alpha/beta glucose and biochemical sugar tests; practical sequencing needs full review."
+      "evidence": "OCR H420 v4.1 2.1.2(d–e,q): clarified the diagram orientation, glucose residue or test context in copied feedback; wider review remains open."
     },
     {
       "position": 12,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR 2.1.2(q) tests reducing and non-reducing sugars; trehalose is an explicitly supplied unfamiliar context."
+      "evidence": "OCR H420 v4.1 2.1.2(d–e,q): clarified the diagram orientation, glucose residue or test context in copied feedback; wider review remains open."
     },
     {
       "position": 13,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Maltose alpha-1,4 bond, OCR H420/01 June 2024 Q16(b) mark scheme; original question also asks for condensation."
+      "evidence": "OCR H420 v4.1 2.1.2(d–e,q): clarified the diagram orientation, glucose residue or test context in copied feedback; wider review remains open."
     },
     {
       "position": 14,
