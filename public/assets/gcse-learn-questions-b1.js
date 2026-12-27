@@ -101,7 +101,7 @@ export const gcseLearnQuestionsB1 = {
     ["Take in water by the process of osmosis", "Any cell can take in water by osmosis. This is not what differentiation does."]],
    ["What does the acrosome of a sperm cell contain?", "Enzymes that digest the egg cell membrane", "The acrosome has enzymes. They digest the membrane of the egg cell so the sperm can get in.",
     ["Mitochondria that release energy for swimming", "The mitochondria are in the middle part of the sperm cell, not in the acrosome."],
-    ["Protein fibres that shorten to move the cell", "Protein fibres that shorten are found in muscle cells."],
+    ["Protein filaments that slide to make a cell contract", "Those filaments are part of muscle cells, not the sperm acrosome."],
     ["DNA that makes the tail of the sperm cell", "The DNA is in the nucleus. The acrosome holds enzymes."]],
    ["Why is a xylem cell strengthened with lignin?", "It carries water upwards and gives support", "Xylem cells are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
     ["It lets sugars pass between cells through pores", "That describes a phloem cell, which has end walls with pores."],
@@ -109,7 +109,7 @@ export const gcseLearnQuestionsB1 = {
     ["It releases energy for the movement of the cell", "Xylem cells are hollow when mature and do not release energy for movement."]]
   ],
   apply: ["A muscle cell has many mitochondria. Which explanation is best?", "They release energy for the cell to contract", "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
-   ["They make the protein fibres that shorten", "The protein fibres are the parts that shorten. Mitochondria release energy for this."],
+   ["They build the protein filaments", "Ribosomes make proteins; mitochondria release energy for contraction."],
    ["They digest the membrane of other cells", "That is the job of the enzymes in the acrosome of a sperm cell."],
    ["They give the cell a long shape for impulses", "A long shape with branched endings suits a nerve cell, not mitochondria."]]
  },
@@ -117,7 +117,7 @@ export const gcseLearnQuestionsB1 = {
   prior: ["Which type of cell has a tail and many mitochondria so that it can swim?", "A sperm cell", "A sperm cell has a tail to swim and many mitochondria to release energy.",
    ["A nerve cell", "A nerve cell is long with branched endings to carry impulses. It has no tail."],
    ["A root hair cell", "A root hair cell has a long extension to take in water. It does not swim."],
-   ["A muscle cell", "A muscle cell has protein fibres that shorten. It does not swim."]],
+   ["A muscle cell", "A muscle cell has protein filaments that slide past one another. It does not swim."]],
   parts: [
    ["What happens to a cell during differentiation?", "It gains the structures its job needs", "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
     ["It divides to make two identical cells", "Dividing to make identical cells is mitosis, not differentiation."],

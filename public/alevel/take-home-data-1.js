@@ -64,7 +64,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a1-proteins": [
 "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
 "Primary structure is the amino acid sequence; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
-"The primary structure determines where the bonds form, so it determines the tertiary structure and therefore the protein's function."
+"The amino-acid sequence influences folding; a change can alter the protein's tertiary structure and function."
 ],
 "a1-replication": [
 "Semi-conservative replication gives genetic continuity: each new DNA molecule has one original strand and one new strand.",
@@ -137,9 +137,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
 ],
 "a2-micro": [
-"Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
-"Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
-"Convert both measurements to the same unit before calculating magnification."
+"magnification = ⟦image size|actual size⟧\nactual size = ⟦image size|magnification⟧\nimage size = actual size × magnification",
+"Image size and actual size must use the same unit.",
+"Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail."
 ],
 "a2-mitindex": [
 "Required practical 2: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
