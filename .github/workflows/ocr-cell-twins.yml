@@ -38,6 +38,8 @@ jobs:
           node scripts/build-ocr-stem-cells-vocabulary.mjs --verify
           node scripts/check-ocr-stem-cells-working-copy.mjs
           node scripts/ocr-specialised-gcse-source-copy.mjs --verify
+          node scripts/ocr-chromatography-lesson-source-copy.mjs --verify
+          node scripts/ocr-chromatography-support-source-copy.mjs --verify
           node scripts/check-ocr-specialised-working-copy.mjs
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify

@@ -1,0 +1,5 @@
+.rp-shared-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .8rem 0; }
+.rp-shared-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc, #0a6b66); font-weight: 700; }
+.rp-shared-resources, .rp-independent-link { margin: .8rem 0; }
+.rp-shared-resources a, .rp-independent-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc, #0a6b66); font-weight: 700; }
+.rp-shared-nav a:focus-visible, .rp-shared-resources a:focus-visible, .rp-independent-link a:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
