@@ -21,6 +21,5 @@ development until scientific review and OCR scope are complete.
 A hidden working route now retains the copied teaching, figures, 17 original
 question positions, seven original Challenge tasks and word help. An original
 ATP/ADP structure practice tip cites OCR's specification. The copied teaching, figures, Challenge, 19 current Revise positions, word help
-and exam support have had an initial review. Routes and automated accessibility
-checks passed on phone and desktop, and every Revise position was exercised at
-phone width. All routes remain In development for the wider course review.
+and exam support have had an initial review. Route checks passed on phone and desktop. Automated accessibility checks
+passed at phone width, where every Revise position was also exercised. All routes remain In development for the wider course review.
