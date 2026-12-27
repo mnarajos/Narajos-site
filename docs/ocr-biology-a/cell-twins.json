@@ -289,7 +289,13 @@
         "scripts/build-ocr-osmosis-vocabulary.mjs",
         "data/ocr-biology-a/module2/water-practical-source.json",
         "data/ocr-biology-a/module2/source-code/water-potential.html",
-        "scripts/ocr-water-practical-source-copy.mjs"
+        "scripts/ocr-water-practical-source-copy.mjs",
+        "public/ocr-biology-a/module2/osmosis/practical/index.html",
+        "public/ocr-biology-a/module2/osmosis/practical/learn/index.html",
+        "public/ocr-biology-a/module2/osmosis/practical/learn/pilot.js",
+        "public/ocr-biology-a/module2/osmosis/practical/learn/trial.js",
+        "scripts/build-ocr-water-simulation.mjs",
+        "scripts/build-ocr-water-practical-pilot.mjs"
       ]
     },
     {

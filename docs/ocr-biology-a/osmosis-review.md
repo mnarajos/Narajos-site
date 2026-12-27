@@ -59,6 +59,7 @@ has been merged.
 The original lesson also links to a separate plant-tissue water-potential
 simulation and a ten-task practical pilot. Their complete source is now copied
 to `water-practical-source.json` and `source-code/water-potential.html`, with
-its dependencies recorded. They still need OCR-specific adaptation and testing;
-the existing osmosis route remains In development until that related work and
-its scientific review are finished.
+its dependencies recorded. The complete copied plant-tissue simulation and all ten practical-pilot tasks
+now run through hidden OCR routes with separate progress and no AQA practical
+number. Both remain In development while the scientific review and the animal-
+cell investigation coverage are completed.

@@ -686,6 +686,9 @@ jobs:
       - name: Test OCR osmosis working copy
         run: |
           node scripts/check-ocr-osmosis-pilot-browser.mjs
+          node scripts/check-ocr-water-simulation.mjs
+          node scripts/check-ocr-water-practical-pilot.mjs
+          node scripts/check-ocr-water-practical-accessibility.mjs
           node scripts/check-ocr-osmosis-questions-session.mjs
           node scripts/check-ocr-osmosis-exam-tips.mjs
           node scripts/check-ocr-osmosis-accessibility.mjs

@@ -46,6 +46,8 @@ jobs:
           node scripts/check-ocr-osmosis-working-copy.mjs
           node scripts/ocr-osmosis-support-copy.mjs --verify
           node scripts/ocr-water-practical-source-copy.mjs --verify
+          node scripts/build-ocr-water-simulation.mjs --verify
+          node scripts/build-ocr-water-practical-pilot.mjs --verify
           node scripts/check-ocr-osmosis-generator.mjs
           node scripts/build-ocr-osmosis-vocabulary.mjs --verify
       - name: Verify OCR active transport word help
