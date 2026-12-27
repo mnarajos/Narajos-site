@@ -715,6 +715,7 @@ jobs:
       - name: Test OCR diffusion working copy
         run: |
           node scripts/check-ocr-diffusion-browser.mjs
+          node scripts/check-ocr-diffusion-revise-bank.mjs
           node scripts/check-ocr-diffusion-challenge-browser.mjs
           node scripts/check-ocr-diffusion-revise-session.mjs
           node scripts/check-ocr-diffusion-exam-tips.mjs

@@ -340,7 +340,7 @@
     {
       "t": "sort",
       "tier": "F",
-      "q": "Sort each substance: simple diffusion through the bilayer, or facilitated diffusion?",
+      "q": "Which route can each substance use to move down its gradient across a membrane: simple or facilitated diffusion?",
       "cats": [
         "Simple diffusion",
         "Facilitated diffusion"
@@ -367,14 +367,14 @@
           1
         ]
       ],
-      "why": "Small, non-polar molecules pass through the bilayer. Ions and large polar molecules need channel or carrier proteins.",
+      "why": "Small non-polar molecules can pass through the bilayer; ions and large polar molecules can use suitable channel or carrier proteins.",
       "hintPrompt": "Compare each substance’s size, polarity or charge with the membrane’s interior. Would it need a protein route?",
       "nomnem": true
     },
     {
       "t": "two",
       "tier": "F",
-      "q": "Why are ions unable to move through the phospholipid bilayer by simple diffusion?",
+      "q": "Why do ions not readily cross the phospholipid bilayer by simple diffusion?",
       "opts": [
         "They are charged",
         "They are too large",
@@ -419,7 +419,7 @@
       "q": "With other conditions unchanged, which three factors can increase the rate of facilitated diffusion?",
       "n": 3,
       "opts": [
-        "A larger surface area of membrane",
+        "A larger membrane area with the same density of transport proteins",
         "A bigger difference in concentration",
         "More channel or carrier proteins",
         "More ATP in the cell",
@@ -522,7 +522,7 @@
           "active"
         ]
       ],
-      "why": "Facilitated diffusion is passive: it does not use ATP.",
+      "why": "Facilitated diffusion is passive: it does not directly use ATP.",
       "nomnem": true,
       "hintPrompt": "Compare the stated direction of movement with the concentration gradient. Does the process label agree with the work that direction requires?"
     },
@@ -531,7 +531,7 @@
       "tier": "H",
       "q": "Compare simple diffusion and facilitated diffusion.",
       "marks": [
-        "Both are passive or do not use ATP",
+        "Both are passive or do not directly use ATP",
         "Both move substances down a concentration gradient",
         "Simple diffusion is directly through the phospholipid bilayer",
         "Facilitated diffusion uses channel or carrier proteins",
@@ -571,7 +571,7 @@
       "decoys": [
         "Down a concentration gradient through proteins, using ATP"
       ],
-      "why": "Facilitated diffusion is passive: it never uses ATP. Channel proteins form pores; carrier proteins change shape.",
+      "why": "Facilitated diffusion is passive and does not directly use ATP. Channel proteins form pores; carrier proteins change shape.",
       "nomnem": true,
       "hintPrompt": "Separate how a transport protein works from the process it takes part in. For each process, compare the direction of movement and what drives it."
     },
@@ -587,7 +587,7 @@
           "active"
         ]
       ],
-      "why": "Facilitated diffusion is passive: it uses the kinetic energy of the molecules, not ATP.",
+      "why": "Facilitated diffusion is passive: particle movement drives it without direct ATP use.",
       "nomnem": true,
       "hintPrompt": "Compare the stated direction of movement with the concentration gradient. Does the process label agree with the work that direction requires?"
     },
@@ -649,7 +649,7 @@
       "t": "cloze",
       "tier": "H",
       "q": "Complete the sentences about the cell-surface membrane.",
-      "text": "Phospholipids form a bilayer because the {hydrophilic} heads are attracted to water and the {hydrophobic} tails are repelled by it. Ions cannot pass through the tails, so they cross through {channel} proteins.",
+      "text": "Phospholipids form a bilayer because the {hydrophilic} heads are attracted to water and the {hydrophobic} tails are repelled by it. Ions do not readily cross the tails, but can cross through {channel} proteins.",
       "extra": [
         "soluble",
         "enzyme"
@@ -929,7 +929,8 @@
     "Prepared an original directional-language exam trap using OCR H420/03 June 2024 Q4(c)(i); source AQA exam trap remains in the source snapshot.",
     "Made the copied line-B graph explicitly carrier-mediated and labelled the oxygen comparison as original practice with its own stated marking points.",
     "Made carrier saturation an explicit assumption in the simulated data explanation, since the uptake data alone do not prove the mechanism.",
-    "Added a model-cell investigation step and copied two original agar-cube Challenge tasks after the original seven diffusion tasks; the whole AQA SA:V source remains separately preserved."
+    "Added a model-cell investigation step and copied two original agar-cube Challenge tasks after the original seven diffusion tasks; the whole AQA SA:V source remains separately preserved.",
+    "Clarified conditions and direct ATP use in the copied diffusion questions, avoiding exclusive claims about glucose routes or channel proteins."
   ],
   "modelCellInvestigation": {
     "status": "draft-not-for-learner-display",
@@ -1000,12 +1001,12 @@
     },
     {
       "sourceIndex": 2,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 3,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
@@ -1015,7 +1016,7 @@
     },
     {
       "sourceIndex": 5,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
@@ -1035,22 +1036,22 @@
     },
     {
       "sourceIndex": 9,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 10,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 11,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme. For the co-transport context, OCR H420/03 June 2025 Q1(c) credits movement of sucrose with protons and warns against describing sucrose movement itself as direct active transport in that question.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 12,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
@@ -1065,7 +1066,7 @@
     },
     {
       "sourceIndex": 15,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     }
   ],

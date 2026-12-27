@@ -41,3 +41,8 @@ OCR work merely because an initial coverage addition exists.
   about detectable amounts and comparable tests, and distinguished visual
   colour estimates from calibrated numerical estimates. The dilution
   generator, source figures and linked practicals need further review.
+- Diffusion: compared the 15 working Revise positions with OCR 2.1.5(d),
+  qualifying direct ATP use, membrane transport routes and the conditions
+  needed for increasing membrane area to increase facilitated diffusion.
+  Learn, Challenge, exam tips and attached activities still need individual
+  review.
