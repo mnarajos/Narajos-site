@@ -1178,9 +1178,9 @@ const SECTIONS=[
   {id:"t1",type:"predict",m:"lab",need:N({time:"10"}),title:"10 minutes instead of 5",skill:"Predict the effect of a longer time",
   q:"Leave the discs for 10 minutes. Predict the readings compared with 5 minutes.",
   out:[K("Higher where membranes are damaged"),O("Lower at every temperature","How does the amount of pigment released relate to the absorbance reading?"),O("No different from the 5-minute readings","Would leakage necessarily finish as soon as the five minutes has elapsed?")],
-  why:[K("Pigment keeps leaking for as long as the discs are in"),O("Longer times let the membranes repair themselves","Damaged membranes do not repair in minutes."),O("The water evaporates, making the pigment more concentrated","In 5 extra minutes, evaporation is tiny.")],
+  why:[K("Pigment can continue to leak during the longer exposure"),O("Longer times let the membranes repair themselves","The model predicts more leakage; a longer exposure does not establish membrane repair."),O("The water evaporates, making the pigment more concentrated","Consider pigment release; evaporation would need to be assessed under the actual conditions.")],
   res:r=>`the 70 °C tube read ${f2(aAt(r,70))}; after 5 minutes it reads about ${f2(aAt(BASE,70))}.`,
-  because:"Leakage goes on while damaged cells are in the water, so the time must be the same for every tube and the discs must be removed at the end."},
+  because:"In this model, more pigment leaks during the longer exposure. Keep exposure time the same for each tube and remove the discs at the end."},
   {id:"t2",type:"mcq",panel:{pair:"warm"},title:"Not warming the water first",skill:"Explain the effect of not pre-warming the water",
   v:[{q:"Why does B have less leakage at 50 to 70 °C?",opts:[K("The discs spent part of the time below that temperature"),O("The pigment dissolves more slowly in water that started cold","Pigment dissolves readily once it has leaked out."),O("The water baths in B were set to lower temperatures","The baths were set the same; the tubes started cool."),O("Warming the water first damages the membranes","How does starting with cool water affect the discs’ exposure during the timed period?")],
     why:"Tubes added cool take time to reach the bath temperature, so the discs are not at the stated temperature for the whole time."}]},
@@ -1239,7 +1239,7 @@ const SECTIONS=[
   help:"Subtract each reading from the next one, and find the biggest difference.",why:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return`The biggest rise was from ${r.samp[b].x} to ${r.samp[b+1].x} °C (${f2(r.samp[b].A)} to ${f2(r.samp[b+1].A)}).`;}},
   {id:"h4",type:"mcq",title:"Reduce random error",skill:"Suggest how to reduce the effect of random error",
   v:[{q:"How could you reduce the effect of random error on the 40 to 60 °C results?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Would one carefully read temperature show variation among measurements across the full range?")],
-    why:"Repeats let you identify anomalous results. A mean of the other results reduces the effect of random error."}]},
+    why:"Repeats help identify unusual results. Investigate any anomaly before deciding whether to exclude it; a mean of valid repeats reduces the effect of random error."}]},
   {id:"h5",type:"write",title:"Justify the design",skill:"Justify the choice of range and interval",
   q:"Explain why you chose temperatures every 4 °C from 40 to 60 °C, and what else you would do.",
   crit:[{t:"The first run showed a steep rise in the region selected for closer sampling"},{t:"Small intervals there show where the rise starts"},{t:"Temperatures outside that range add little"},{t:"Repeats and means; fresh comparable discs, equal volumes and equal exposure times"}],
@@ -1276,7 +1276,7 @@ const SECTIONS=[
  {id:"evaluate",name:"Evaluate a conclusion about membrane damage",area:"Challenge",intro:"Use the illustrative temperature data to assess what the evidence supports.",start:null,model:"lab",tasks:[
   {id:"a7",type:"write",panel:{diag:"tdata"},title:"Evaluate a conclusion",skill:"Evaluate a conclusion about membrane damage",
   q:"A student says their results prove that membrane proteins denature at exactly 50 °C. Evaluate this conclusion.",
-  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"20 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
+  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed; changes in bilayer organisation may also contribute"},{t:"20 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
   model:"Absorbance rises steeply between 40 and 60 °C. With comparable samples and measurement conditions this supports greater pigment release. Changes in proteins or bilayer organisation could contribute; the reading does not identify which barrier or molecule changed. With 20 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}
  ]},
 ];
