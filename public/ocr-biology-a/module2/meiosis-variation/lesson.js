@@ -62,7 +62,7 @@ window.OcrMeiosisVariationCopy = {
       "mv-2n": {
         "route": "challenge",
         "title": "Combinations",
-        "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
+        "intro": "<p>In a simplified fruit-fly model, four chromosome pairs segregate independently; this includes the sex-chromosome pair.</p>",
         "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations can its gametes have from independent segregation alone?",
         "kind": "number",
         "answer": 16,
@@ -79,7 +79,7 @@ window.OcrMeiosisVariationCopy = {
       "mv-zygote": {
         "route": "challenge",
         "title": "Random fertilisation",
-        "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
+        "intro": "<p>In a simplified fruit-fly model, four chromosome pairs segregate independently; this includes the sex-chromosome pair.</p>",
         "prompt": "Across many fertilisations from two such parents, how many parental-origin chromosome combinations are possible in zygotes, ignoring crossing over and treating the two parental origins as distinct?",
         "kind": "number",
         "answer": 256,
@@ -109,7 +109,7 @@ window.OcrMeiosisVariationCopy = {
       "mv-human": {
         "route": "challenge",
         "title": "Human gametes",
-        "intro": "<p>Humans have 23 pairs of homologous chromosomes.</p>",
+        "intro": "<p>In this simplified human model, 23 chromosome pairs segregate independently; this includes the sex-chromosome pair.</p>",
         "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations are possible in human gametes from independent segregation alone?",
         "kind": "choice",
         "choices": [
@@ -148,8 +148,8 @@ window.OcrMeiosisVariationCopy = {
         "hints": [
           "Think about a changing environment."
         ],
-        "criteria": "<p>Mark points:</p><ul><li>Offspring have different combinations of alleles / genetic variation.</li><li>If the environment changes, some individuals are more likely to have characteristics that let them survive and reproduce.</li></ul>",
-        "model": "Meiosis gives offspring different combinations of alleles. If the environment changes, for example a new disease, some individuals are more likely to have alleles that help them survive and reproduce, so the population is less likely to die out.",
+        "criteria": "<p>Review points:</p><ul><li>Meiosis can produce different combinations of alleles / genetic variation.</li><li>If the environment changes, some individuals may have characteristics that help them survive and reproduce.</li></ul>",
+        "model": "Meiosis can produce gametes with different combinations of alleles, contributing to variation among offspring. If the environment changes, for example through a new disease, variation may mean some individuals have alleles that help them survive and reproduce, so the population may be less likely to die out.",
         "next": "mv-evaluate"
       },
       "mv-evaluate": {

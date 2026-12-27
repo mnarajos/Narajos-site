@@ -25,12 +25,12 @@ window.OcrMeiosisCopy = {
     "Crossing over and independent assortment generate genetic variation among the daughter cells; mitosis normally gives two genetically identical cells with the same chromosome number as the parent."
   ],
   "challenge": {
-    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment produce genetic variation. Mitosis has one division, producing two genetically identical cells with the same chromosome number as the parent.</p>",
+    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment can produce genetic variation. Mitosis has one nuclear division, normally producing two genetically identical daughter cells with the same chromosome number as the parent cell.</p>",
     "tasks": {
       "me2-count": {
         "route": "challenge",
         "title": "Count the cells",
-        "intro": "<p>One cell in a testis undergoes meiosis.</p>",
+        "intro": "<p>A diploid cell in a testis undergoes meiosis without errors.</p>",
         "prompt": "How many cells are produced?",
         "kind": "choice",
         "choices": [
@@ -56,7 +56,7 @@ window.OcrMeiosisCopy = {
           "Meiosis has two divisions."
         ],
         "correct": "Two nuclear divisions give four haploid cells.",
-        "retry": "Mitosis gives two diploid cells.",
+        "retry": "Think about both nuclear divisions and the chromosome number in the starting cell.",
         "model": "Four haploid cells.",
         "next": "me2-dog"
       },
@@ -113,7 +113,7 @@ window.OcrMeiosisCopy = {
       "me2-dna": {
         "route": "challenge",
         "title": "DNA content",
-        "intro": "<p>A diploid cell in early interphase contains 6.0 pg of DNA. It replicates its DNA and undergoes meiosis.</p>",
+        "intro": "<p>A diploid cell in G1 of interphase contains 6.0 pg of DNA. It replicates its DNA and undergoes meiosis. Assume DNA is divided equally at each division.</p>",
         "prompt": "How much DNA is in each cell at the end of meiosis?",
         "kind": "number",
         "answer": 3,
@@ -130,27 +130,27 @@ window.OcrMeiosisCopy = {
       "me2-compare": {
         "route": "challenge",
         "title": "Compare with mitosis",
-        "intro": "<p>A student is comparing mitosis and meiosis.</p>",
+        "intro": "<p>A student compares normal mitosis and meiosis starting with diploid cells.</p>",
         "prompt": "Give three differences between mitosis and meiosis. (3 marks)",
         "kind": "written",
         "hints": [
           "Number of divisions, number of cells, chromosome number, variation."
         ],
-        "criteria": "<p>Mark points:</p><ul><li>Mitosis has one division; meiosis has two.</li><li>Mitosis produces two cells; meiosis four.</li><li>Mitosis cells are diploid / same number as parent; meiosis cells are haploid.</li><li>Mitosis cells are genetically identical; meiosis cells are genetically different (crossing over, independent assortment).</li></ul><p>Any three.</p>",
-        "model": "Mitosis has one division producing two diploid, genetically identical cells. Meiosis has two divisions producing four haploid cells that are genetically different because of crossing over and independent assortment.",
+        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis normally produces two cells; meiosis normally produces four.</li><li>From a diploid starting cell, mitosis normally produces diploid cells; meiosis produces haploid cells.</li><li>Mitosis normally produces genetically identical cells; crossing over and independent assortment during meiosis can produce genetic variation.</li></ul><p>Any three differences.</p>",
+        "model": "From a diploid starting cell, mitosis normally produces two genetically identical diploid cells after one nuclear division. Meiosis normally produces four haploid cells after two nuclear divisions; crossing over and independent assortment can generate genetic variation.",
         "next": "me2-why"
       },
       "me2-why": {
         "route": "challenge",
         "title": "Why haploid?",
-        "intro": "<p>Sexual reproduction involves the fusion of two gametes.</p>",
-        "prompt": "Explain why gametes must be haploid. (2 marks)",
+        "intro": "<p>In a diploid animal, sexual reproduction involves fusion of two gametes.</p>",
+        "prompt": "Explain why the gametes are haploid in this animal. (2 marks)",
         "kind": "written",
         "hints": [
           "What happens to chromosome number at fertilisation?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>At fertilisation, two gametes fuse, adding their chromosomes together.</li><li>Haploid gametes restore the diploid number, so chromosome number stays the same each generation.</li></ul>",
-        "model": "At fertilisation the chromosomes of two gametes combine. Because each gamete is haploid, the zygote is diploid, so the chromosome number stays constant from generation to generation.",
+        "criteria": "<p>Review points:</p><ul><li>At fertilisation, two gametes fuse, adding their chromosomes together.</li><li>Fusion of haploid gametes restores the diploid number, maintaining the chromosome number in this life cycle.</li></ul>",
+        "model": "At fertilisation the chromosomes of two haploid gametes combine. This restores the diploid chromosome number in the zygote.",
         "next": "me2-evaluate"
       },
       "me2-evaluate": {
@@ -162,8 +162,8 @@ window.OcrMeiosisCopy = {
         "hints": [
           "What happens in meiosis I that never happens in mitosis?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>For: meiosis II is similar to mitosis, separating sister chromatids.</li><li>Against: in meiosis I homologous chromosomes pair and are separated, which does not happen in mitosis.</li><li>Against: DNA is replicated only once / crossing over and independent assortment produce variation; the products are haploid, not identical.</li></ul><p>Any three.</p>",
-        "model": "Meiosis II is similar to mitosis because sister chromatids are separated. But in meiosis I homologous chromosomes pair and separate, which never happens in mitosis, and DNA replicates only once before both divisions. Crossing over and independent assortment make the four haploid cells genetically different, so the statement is wrong.",
+        "criteria": "<p>Review points:</p><ul><li>For: meiosis II is similar to mitosis, separating sister chromatids.</li><li>Against: in meiosis I homologous chromosomes pair and are separated, unlike mitosis.</li><li>Against: DNA replicates once before both divisions; crossing over and independent assortment can produce variation, and the normal products from a diploid cell are haploid.</li></ul><p>Any three relevant points.</p>",
+        "model": "Meiosis II is similar to mitosis because sister chromatids are separated. But in meiosis I homologous chromosomes pair and separate, unlike mitosis, and DNA replicates once before both divisions. Crossing over and independent assortment can generate variation among the haploid cells, so the statement is misleading.",
         "next": null
       }
     },
