@@ -17,7 +17,7 @@ for(const entry of entries.slice(-source.entries.length)){
  entry.sources=['https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf',...entry.sources.filter(url=>url.startsWith('https://openstax.org/'))];
  if(entry.id==='partially-permeable'){
   entry.meaning='A boundary that lets some substances pass through more easily than others.';
-  entry.example='A cell membrane is partially permeable: water passes through it more easily than charged ions.';
+  entry.example='A cell membrane is partially permeable because it allows some substances, such as water, to pass through easily.';
  }
 }
 assert.equal(new Set(entries.map(e=>e.id)).size,entries.length,'Duplicate OCR vocabulary IDs');

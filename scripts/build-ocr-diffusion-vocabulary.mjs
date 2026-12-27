@@ -13,7 +13,7 @@ const additions=structuredClone([...membrane.entries,...source.entries]);
 for(const entry of additions){
  entry.catchup=source.entries.some(e=>e.id===entry.id)?'/ocr-biology-a/module2/diffusion/':'/ocr-biology-a/module2/membranes/';
  entry.sources=['https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf',...entry.sources.filter(url=>url.startsWith('https://openstax.org/'))];
- if(entry.id==='partially-permeable'){entry.meaning='A boundary that lets some substances pass through more easily than others.';entry.example='A cell membrane is partially permeable: water passes through it more easily than charged ions.';}
+ if(entry.id==='partially-permeable'){entry.meaning='A boundary that lets some substances pass through more easily than others.';entry.example='A cell membrane is partially permeable because it allows some substances, such as water, to pass through easily.';}
 }
 const entries=JSON.parse(JSON.stringify(inherited)).concat(additions);
 assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
