@@ -49,6 +49,10 @@ jobs:
           node scripts/ocr-protein-figures-source-copy.mjs --verify
           node scripts/ocr-enzyme-figures-source-copy.mjs --verify
           node scripts/ocr-enzyme-factors-figures-source-copy.mjs --verify
+          node scripts/ocr-water-lesson-support-source-copy.mjs --verify
+          node scripts/build-ocr-water-thermal-pilot.mjs --verify
+          node scripts/build-ocr-water-vocabulary.mjs --verify
+          node scripts/check-ocr-water-lesson-working-copy.mjs
           node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
           node scripts/check-ocr-enzyme-factors-working-copy.mjs
           node scripts/build-ocr-enzymes-vocabulary.mjs --verify

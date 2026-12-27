@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false,includeProteins=false,includeEnzymes=false,includeEnzymeFactors=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false,includeProteins=false,includeEnzymes=false,includeEnzymeFactors=false,includeWater=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -138,7 +138,14 @@ if(includeEnzymeFactors){
  for(const r of [enzymeFactors,enzymeInhibitors])if(r.status!=='working-copy-not-for-learner-display'||r.questionEvidence.length!==r.questions.length)throw Error('Enzyme factors working banks require scope records');
  Object.assign(photos,enzymeFactors.photos||{},enzymeInhibitors.photos||{});
 }
-let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{}),...(enzymes?{enzymes:enzymes.questions,pass1:lactose.questions}:{}),...(enzymeFactors?{enzfactors:enzymeFactors.questions,enzfactors2:enzymeInhibitors.questions}:{})})+');\n':'');
+let water=null;
+if(includeWater){
+ if(!includeEnzymeFactors)throw Error('Water requires the Module 2 shell');
+ water=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/water-review.json'));
+ if(water.status!=='working-copy-not-for-learner-display'||water.questionEvidence.length!==water.questions.length)throw Error('Water working bank requires scope records');
+ Object.assign(photos,water.photos||{});
+}
+let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{}),...(enzymes?{enzymes:enzymes.questions,pass1:lactose.questions}:{}),...(enzymeFactors?{enzfactors:enzymeFactors.questions,enzfactors2:enzymeInhibitors.questions}:{}),...(water?{water:water.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
 if(polysaccharides)questions = 'window.OcrPolysacConcept='+JSON.stringify(polysaccharides.concept)+';\n'+questions;
 if(lipids)questions = 'window.OcrLipidsConcept='+JSON.stringify(lipids.concept)+';\n'+questions;
@@ -150,6 +157,7 @@ if(meiosisVariation)questions = 'window.OcrMeiosisVariationConcept='+JSON.string
 if(proteins)questions = 'window.OcrProteinConcept='+JSON.stringify(proteins.concept)+';\nwindow.OcrSpiderSilkConcept='+JSON.stringify(spiderSilk.concept)+';\n'+questions;
 if(enzymes)questions = 'window.OcrEnzymeConcept='+JSON.stringify(enzymes.concept)+';\nwindow.OcrLactoseConcept='+JSON.stringify(lactose.concept)+';\n'+questions;
 if(enzymeFactors)questions = 'window.OcrEnzymeFactorsConcept='+JSON.stringify(enzymeFactors.concept)+';\nwindow.OcrEnzymeInhibitorsConcept='+JSON.stringify(enzymeInhibitors.concept)+';\n'+questions;
+if(water)questions = 'window.OcrWaterConcept='+JSON.stringify(water.concept)+';\n'+questions;
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
@@ -319,6 +327,14 @@ if(includeEnzymeFactors){
  replace('"enzyme-passage":"Enzyme application (In development)"})','"enzyme-passage":"Enzyme application (In development)","enzyme-factors":"Enzyme factors (In development)","enzyme-inhibitors":"Enzyme inhibitors (In development)"})');
  replace('window.ocrSlug==="enzyme-passage")?"a1":"a2"','window.ocrSlug==="enzyme-passage"||window.ocrSlug==="enzyme-factors"||window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeFactorsConcept){for(var pair of [["enzfactors",window.OcrEnzymeFactorsConcept],["enzfactors2",window.OcrEnzymeInhibitorsConcept]]){var ef=DATA.a1.byId[pair[0]],ec=pair[1];ef.key=ec.key;ef.gate=ec.gate;ef.title=ec.title;ef.spec=ec.spec;}}');
+}
+if(includeWater){
+ replace('src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script>','src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script><script src="/ocr-biology-a/module2/water-vocabulary.js"></script>');
+ replace('"enzyme-inhibitors":"enzfactors2"','"enzyme-inhibitors":"enzfactors2",water:"water"');
+ replace('window.ocrReturn=window.ocrSlug==="enzyme-factors"?', 'window.ocrReturn=window.ocrSlug==="water"?"/ocr-biology-a/module2/water/":window.ocrSlug==="enzyme-factors"?');
+ replace('"enzyme-inhibitors":"Enzyme inhibitors (In development)"})','"enzyme-inhibitors":"Enzyme inhibitors (In development)",water:"Water and ions (In development)"})');
+ replace('window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"','window.ocrSlug==="enzyme-inhibitors"||window.ocrSlug==="water")?"a1":"a2"');
+ replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrWaterConcept){var wa=DATA.a1.byId.water;wa.key=window.OcrWaterConcept.key;wa.gate=window.OcrWaterConcept.gate;wa.title=window.OcrWaterConcept.title;wa.spec=window.OcrWaterConcept.spec;}');
 }
 return {html:s,questions,photoScript};
 }

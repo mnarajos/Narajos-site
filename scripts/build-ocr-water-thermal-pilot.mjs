@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+let text=readFileSync('data/ocr-biology-a/module2/source-code/water-support/alevel/water-thermal-evidence.js','utf8');
+const rep=(a,b)=>{assert(text.includes(a));text=text.replace(a,b)};rep("topicHref:'#topic-a1'","topicHref:'/ocr-biology-a/module2/water/'");rep("storagePrefix:'narajos.alevel.water-thermal.v1.'","storagePrefix:'narajos.ocr-a.biology.water.thermal.v1.'");rep('window.ALevelWaterThermalEvidence = pilot','window.OcrWaterThermalEvidence = pilot');
+const dir='public/ocr-biology-a/module2/water/thermal/',path=dir+'pilot.js';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),text);else{mkdirSync(dir,{recursive:true});writeFileSync(path,text);}console.log('OCR water thermal pilot '+(process.argv.includes('--verify')?'verified':'copied')+'.');

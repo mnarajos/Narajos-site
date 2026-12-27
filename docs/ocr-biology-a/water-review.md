@@ -1,0 +1,17 @@
+# Water and inorganic ions: OCR working review
+
+The AQA source lesson in `water-source.json` is preserved in full. The hidden
+working copy includes its teaching, take-home messages, figures, 13 original
+Revise positions, word help and exam support. The separately linked original
+three-task water-and-temperature Challenge is preserved in full in the pinned
+`water-support` source and copied to the OCR working route. A question comparing
+answers now describes temperature buffering rather than claiming a pond's
+temperature stays constant.
+
+OCR Biology A H420 v4.1 2.1.2(a,p) requires hydrogen bonding and water's roles
+as solvent, transport medium, coolant and habitat, illustrated with examples of
+prokaryotes and eukaryotes. It names Ca²⁺, Na⁺, K⁺, H⁺, NH₄⁺, NO₃⁻, HCO₃⁻,
+Cl⁻, PO₄³⁻ and OH⁻; learners should recognise their symbols. The initial
+working copy lists the ions and includes one original symbol question. More
+practice and explicit organism examples, an individual scientific review and
+checks remain before this can be marked complete.

@@ -1,0 +1,28 @@
+/* Hidden copied AQA lesson; OCR scientific review is in progress. */
+window.OcrWaterCopy = {
+  "concept": {
+    "id": "water",
+    "title": "Water and inorganic ions",
+    "spec": "OCR H420 2.1.2(a,p)",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.",
+      "Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little water loss. When sweat evaporates, energy is transferred from the skin. At the same air temperature and air speed, higher humidity generally slows evaporation.",
+      "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
+      "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP.",
+      "Water is a <b>habitat</b> as well as a solvent, transport medium and coolant; its properties support prokaryotic and eukaryotic organisms.",
+      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻."
+    ],
+    "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
+    "st": 1,
+    "qs": []
+  },
+  "takeHome": [
+    "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
+    "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
+    "Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
+    "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+  ]
+};
