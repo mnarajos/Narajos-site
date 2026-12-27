@@ -1,0 +1,28 @@
+# Lipids: OCR working review
+
+The complete AQA source copy is `data/ocr-biology-a/module2/lipids-source.json`.
+It preserves the teaching, 18 question positions plus one photo question,
+seven Challenge tasks, original figures and word help. Adapt each from that
+copy; this review is not yet a finished OCR lesson.
+
+OCR H420 specification v4.1 2.1.2(h–j) requires triglyceride and phospholipid
+structure, saturated and unsaturated fatty acids, ester-bond formation and
+breakdown, and the properties and functions of triglycerides, phospholipids and
+cholesterol. Confirm cholesterol coverage separately: the copied lipid lesson
+alone does not teach all its functions.
+
+Points identified for individual review include the following:
+
+- The source gives an unusually framed “ratio of C–H bonds to carbon atoms”
+  comparison in questions 7 and 14. Check the underlying chemistry and OCR
+  mark schemes before keeping or replacing the comparison. Oxidation overall
+  transfers energy; breaking a bond alone requires energy.
+- The source describes every unsaturated tail as kinked. A cis double bond
+  generally introduces a kink, while trans double bonds do not have the same
+  geometry. Avoid presenting the kink as universal when adapting the teaching
+  and feedback; review questions 3, 11, 15 and 17 as well as diagrams.
+- Review the source phospholipid diagram, question 9 marking claim and all
+  linked activities and photo credits against OCR evidence and the original.
+
+Full scientific review, adaptation, testing and any missing coverage remain
+open; the OCR lesson must stay In development until complete.
