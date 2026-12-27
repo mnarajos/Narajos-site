@@ -129,7 +129,7 @@
     },
     'poly-challenge-reaction': {
       route: 'challenge', title: 'How the chain is made',
-      intro: `${figInulin}<p>Chicory cells make inulin from fructose and glucose.</p>`,
+      intro: `${figInulin}<p>Inulin contains glucose and fructose units.</p>`,
       prompt: 'Which describes the reaction that joins two fructose units in inulin?', kind: 'choice',
       choices: [['cond', 'A condensation reaction that forms a glycosidic bond and releases water'], ['hyd', 'A hydrolysis reaction that forms a glycosidic bond and uses water'], ['condpep', 'A condensation reaction that forms a peptide bond and releases water'], ['conduse', 'A condensation reaction that forms a glycosidic bond and uses water']],
       answer: 'cond', hints: ['Is the cell joining molecules or splitting them? Which bond joins monosaccharides?'],
@@ -195,7 +195,7 @@
   const polysacReteach = id => ({'poly-challenge-compare': 'poly-learn-compare', 'poly-challenge-store': 'poly-learn-compare', 'poly-challenge-branch': 'poly-learn-branch', 'poly-challenge-rate': 'poly-learn-branch', 'poly-challenge-evaluate': 'poly-learn-branch', 'poly-learn-branch': 'poly-learn-branch', 'poly-learn-compare': 'poly-learn-compare'})[id] || 'poly-learn-read';
 
   /* ---------- How enzymes work lesson: enzyme specificity ---------- */
-  const enzymesTeaching = `<p>An enzyme’s <b>tertiary structure</b> determines the shape of its <b>active site</b>. Only a substrate that is <b>complementary</b> to the active site can bind and form an <b>enzyme–substrate complex</b>. A different substrate, even one made of the same monomers, may not be complementary, so no enzyme–substrate complexes form and it is not hydrolysed.</p><p>In the exam, name the active site, link its shape to tertiary structure, and say whether enzyme–substrate complexes form. “The enzyme is not complementary” is too vague, and “E-S” on its own is not accepted.</p><p>Induced fit: the active site changes shape slightly as the substrate binds, putting strain on bonds in the substrate and lowering the activation energy. Some enzymes act on more than one related substrate, where part of each substrate is similar.</p>`;
+  const enzymesTeaching = `<p>An enzyme’s <b>tertiary structure</b> determines the shape of its <b>active site</b>. Only a substrate that is <b>complementary</b> to the active site can bind and form an <b>enzyme–substrate complex</b>. A different substrate, even one made of the same monomers, may not be complementary, so no enzyme–substrate complexes form and it is not hydrolysed.</p><p>In the exam, name the active site, link its shape to tertiary structure, and say whether enzyme–substrate complexes form. “The enzyme is not complementary” is too vague, and “E-S” on its own is not accepted.</p><p>Induced fit: the active site changes shape slightly as the substrate binds. This can strain bonds in the substrate, helping to lower the activation energy. Some enzymes act on more than one related substrate, where part of each substrate is similar.</p>`;
   const enzymeTasks = {
     'enz-learn-wording': {
       route: 'learn', title: 'Explain specificity in exam wording',
@@ -220,7 +220,7 @@
       intro: `${figSucLac}<p>Lactase hydrolyses lactose but not sucrose.</p>`,
       prompt: 'Explain why lactase hydrolyses lactose but not sucrose. (3 marks)', kind: 'written',
       hints: ['Start with tertiary structure and the active site. Then deal with each substrate in turn.'],
-      criteria: marks(['The tertiary structure of lactase gives the active site a specific shape.', 'Lactose is complementary to the active site, so enzyme–substrate complexes form.', 'Sucrose is not complementary to the active site / does not bind, so no enzyme–substrate complexes form.']) + '<p>“E-S” on its own does not get the mark. Ignore “lock and key”.</p>',
+      criteria: marks(['The tertiary structure of lactase gives the active site a specific shape.', 'Lactose is complementary to the active site, so enzyme–substrate complexes form.', 'Sucrose is not complementary to the active site / does not bind, so no enzyme–substrate complexes form.']) + '<p>Write enzyme–substrate complex in full and explain the active site.</p>',
       model: 'The tertiary structure of lactase gives its active site a specific shape. Lactose is complementary to the active site, so enzyme–substrate complexes form and lactose is hydrolysed. Sucrose is not complementary to the active site, so no enzyme–substrate complexes form.', next: null
     },
     'enz-challenge-read': {
@@ -247,7 +247,7 @@
       prompt: 'Which is the best judgement?', kind: 'choice',
       choices: [['two', 'Answer 2 scores more, because it names the active site, links it to tertiary structure and says no enzyme–substrate complexes form'], ['same', 'They score the same, because both say “not complementary”'], ['one', 'Answer 1 scores more, because it is more concise'], ['twolong', 'Answer 2 scores more, because it is longer']],
       answer: 'two', hints: ['Which answer says where on the enzyme cellulose would need to bind?'],
-      correct: 'Answer 1 does not name the active site, which AQA examiners reported as a common reason for losing marks.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
+      correct: 'Answer 1 does not name the active site, so it misses the key part of the explanation.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
       model: 'Answer 2 scores more: it names the active site, links its shape to tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
     },
     'enz-challenge-explain': {
@@ -255,7 +255,7 @@
       intro: `${specificityTable}<p>Starch is made of α-glucose. Cellulose is made of β-glucose, with alternate units inverted.</p>`,
       prompt: 'Use the results to explain why enzyme B hydrolyses cellulose but not starch. (3 marks)', kind: 'written',
       hints: ['Start with tertiary structure and the active site. Then deal with cellulose and starch in turn.'],
-      criteria: marks(['The tertiary structure of B gives its active site a specific shape.', 'Cellulose is complementary to the active site, so enzyme–substrate complexes form (and glucose is released, giving brick-red).', 'Starch / α-glucose chains are not complementary to the active site, so no enzyme–substrate complexes form (Benedict’s stays blue).']) + '<p>Ignore “same shape”. “E-S” on its own does not get the mark.</p>',
+      criteria: marks(['The tertiary structure of B gives its active site a specific shape.', 'Cellulose is complementary to the active site, so enzyme–substrate complexes form (and glucose is released, giving brick-red).', 'Starch / α-glucose chains are not complementary to the active site, so no enzyme–substrate complexes form (Benedict’s stays blue).']) + '<p>Name the active site and write enzyme–substrate complex in full.</p>',
       model: 'The tertiary structure of enzyme B gives its active site a specific shape. Cellulose is complementary to the active site, so enzyme–substrate complexes form and it is hydrolysed to glucose, giving a brick-red result. Starch has a different arrangement of α-glucose units, so it is not complementary to the active site and no enzyme–substrate complexes form; the tube stays blue.', next: 'enz-challenge-fit'
     },
     'enz-challenge-fit': {
@@ -271,10 +271,10 @@
       route: 'challenge', title: 'One enzyme, two substrates',
       intro: `<p>Invertase, from yeast, hydrolyses the glycosidic bond that joins a fructose unit at the end of a molecule to the next unit. It hydrolyses sucrose rapidly and inulin, a fructose polymer from chicory, slowly.</p>${figInvertase}`,
       prompt: 'Suggest why invertase can hydrolyse inulin, but more slowly than sucrose.', kind: 'choice',
-      choices: [['part', 'The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form'], ['any', 'The active site can change to become complementary to any carbohydrate'], ['first', 'Inulin must first be hydrolysed to sucrose'], ['two', 'Invertase has a different active site for each substrate']],
+      choices: [['part', 'The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate'], ['any', 'The active site can change to become complementary to any carbohydrate'], ['first', 'Inulin must first be hydrolysed to sucrose'], ['two', 'Invertase has a different active site for each substrate']],
       answer: 'part', hints: ['Compare the labelled ends of the two molecules. What does the rest of the inulin chain add?'],
-      correct: 'Both have a fructose unit at the end, joined by a glycosidic bond, so both can bind; the rest of inulin makes it a poorer fit, so fewer enzyme–substrate complexes form.', retry: 'Look at the labelled fructose units. Both molecules share this region, but inulin is not identical to sucrose.',
-      model: 'The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form.', next: 'enz-challenge-gut'
+      correct: 'Both have a fructose unit at the end, joined by a glycosidic bond. This may allow both to bind; the rest of inulin could affect binding or the reaction rate. The result alone does not establish why the rates differ.', retry: 'Look at the labelled fructose units. Both molecules share this region, but inulin is not identical to sucrose.',
+      model: 'The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate.', next: 'enz-challenge-gut'
     },
     'enz-challenge-gut': {
       route: 'challenge', title: 'Apply it to digestion',

@@ -119,6 +119,13 @@ OCR work merely because an initial coverage addition exists.
   2.1.2(e–g). Qualified the cellulose-digestion and amylase examples and
   narrowed a claim about chitin. The credited leaf photograph, figures and
   linked Challenge still need their individual review.
+- Polysaccharides and enzyme specificity: checked the four working Challenge
+  questions, the iodine-stained leaf photograph and the beginning of the
+  linked copied polymer pilot. Its inulin example now describes the sugar
+  units rather than implying a direct synthesis from free sugars. Its enzyme
+  feedback presents a possible explanation for a slower reaction as a
+  suggestion, and no longer displays an AQA examiner-report reference. The
+  remainder of the linked activities still needs review.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
   later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
   ATP synthase as one resynthesis route, clarified phosphate transfer and
