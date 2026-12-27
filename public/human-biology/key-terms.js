@@ -171,7 +171,7 @@ window.KeystoneHumanKeyTermData = [
   ["The scan that measures bone density","DEXA scan",["DEXA","DXA","DXA scan"],3],
   ["A break in the lining of the stomach caused by acid, often linked to Helicobacter pylori","stomach ulcer",["gastric ulcer","peptic ulcer","ulcer"],2],
   ["Long-term inflammation of the gut lining, including Crohn's disease","inflammatory bowel disease",["IBD"],3],
-  ["A condition in which the organs that filter the blood stop working properly","kidney failure",["renal failure"],2],
+  ["The organs that filter the blood work so poorly that dialysis or a transplant is needed to stay alive","kidney failure",["renal failure"],2],
   ["Fatty deposits in artery walls that narrow the lumen","plaque",["atheroma","atherosclerotic plaque"],3],
   ["The uncontrolled division of cells that forms a tumour","cancer",[],1],
   ["The congenital hole in the wall between the two lower chambers of the heart", "ventricular septal defect", ["VSD", "ventral septal defect"], 4],
