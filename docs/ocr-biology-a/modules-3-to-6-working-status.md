@@ -34,4 +34,9 @@ and scientific review remains open.
 
 ## Modules 5 and 6
 
-A complete copied and adapted lesson for each module is still to be prepared.
+The AQA homeostasis lesson (Module 5, H420 5.1.1(c)) and biomass lesson
+(Module 6, H420 6.3.1(b)) have been pinned at `82212994` before adaptation.
+The source copies preserve their complete lesson content, question banks,
+photo questions and credits, seven Challenge tasks apiece, take-home messages,
+word help and source figure and renderer files. OCR learner copies, scientific
+review and routing are still outstanding.

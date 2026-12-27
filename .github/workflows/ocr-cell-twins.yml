@@ -26,6 +26,7 @@ jobs:
           node scripts/ocr-molecules-source-copy.mjs --verify
           node scripts/ocr-molecules-expansion-copy.mjs --verify
           node scripts/ocr-module4-phagocytosis-source-copy.mjs --verify
+          node scripts/ocr-module5-6-source-copies.mjs --verify
           node scripts/check-ocr-phagocytosis-working-copy.mjs
           node scripts/build-ocr-module4-phagocytosis.mjs --verify
           node scripts/ocr-diversity-support-source-copy.mjs --verify
