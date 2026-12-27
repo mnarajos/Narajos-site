@@ -425,3 +425,5 @@ Third teacher review (26 December 2026). Valve diagram redrawn with the atrium, 
 Fluke and hydatid figures redrawn as full life cycles with where each can be broken (stages checked against CDC DPDx); ribosome formation and ER figures simplified.
 
 - 2026-12-26: redrew eight F170/F171 diagrams for a clear single point (inflamed joint, oocyte, alveolar barrier, Toxoplasma routes, activity and breathlessness, curative and supportive care, starting movement, risk prevention); removed stick figures from these.
+
+- 2026-12-27: egg cell redrawn without a spindle, with a caption note on metaphase II; partial pressure, insulin, diabetes, tissue section and prostate diagrams redrawn. Zygote is used for the single cell formed at fertilisation; one option line in F175 reworded to match.
