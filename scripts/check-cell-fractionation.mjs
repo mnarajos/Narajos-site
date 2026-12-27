@@ -63,6 +63,11 @@ try {
     const hb = !!query, tasks = await page.evaluate(() => window.__frac.TASKS.map(t => ({ id: t.id, area: t.area, type: t.type, ans: t.ans, fixed: !!t.fixed, opts: t.opts && t.opts.map(o => ({ ok: !!o.ok, fb: o.fb, t: o.t })), teach: window.__frac.TEACH[t.id] })));
     assert.equal(tasks.length, hb ? 12 : 19);
     if (hb) { assert.equal(await page.locator('#ctl [data-act="tissue"]').count(), 0); assert.match(await page.locator('.brand').innerText(), /Human.Biology/i); assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.__frac.TASKS) + document.querySelector('main').innerText), /water potential|leaf\b|chloroplast/i); }
+    // The model comes first; the questions stay folded until they are opened.
+    assert.equal(await page.locator('#ask').getAttribute('open'), null);
+    assert.equal(await page.locator('#tasks').isVisible(), false);
+    assert.ok((await page.locator('#cv').boundingBox()).y < (await page.locator('#ask').boundingBox()).y, 'the model is above the questions');
+    await page.locator('#ask summary').click();
     const first = [];
     for (const area of ['core', 'further', 'apply']) {
       await page.locator(`#tasks [data-area="${area}"]`).first().click();
@@ -103,6 +108,24 @@ try {
     await page.reload(); await page.waitForFunction(() => window.__frac); assert.equal(await page.evaluate(() => Object.keys(window.__frac.saved.res).length), tasks.length, 'answers are kept');
     await page.context().close();
   }
+
+  // ---- spun in turn, each pellet from a good preparation holds one kind of organelle, as A-level teaches it
+  page = await open();
+  const turns = await page.evaluate(() => Object.entries(window.__frac.TISSUE).map(([name, t]) => {
+    let left = Object.entries(t.n).flatMap(([k, n]) => Array.from({ length: n }, () => ({ t: k, d: '', h: .9 })));
+    return [name, [600, 2000, 10000].map(G => { window.__frac.state.parts = left; window.__frac.settle(G); const down = left.filter(p => p.down); left = left.filter(p => !p.down); return [...new Set(down.map(p => p.t))].filter(k => 'NCM'.includes(k)).join(''); })];
+  }));
+  for (const [name, [first, second, third]] of turns) {
+    const has = k => k === 'N' ? name !== 'blood' : k === 'C' ? name === 'leaf' : name !== 'blood';
+    assert.deepEqual([first, second, third], ['N', 'C', 'M'].map(k => has(k) ? k : ''), name);
+  }
+  await page.context().close();
+
+  // ---- with the questions folded, the model offers no check button
+  page = await open(); await prepare(page, 'leaf'); await ctl(page, 'spin', '2000'); await ctl(page, 'look', 'pellet');
+  assert.equal(await page.locator('#ctl [data-act="checkit"]').count(), 0);
+  await page.locator('#ask summary').focus(); await page.keyboard.press('Enter');
+  await page.locator('#ctl [data-act="checkit"]').waitFor(); await page.context().close();
 
   // ---- keyboard, narrow screen, and moving pictures
   page = await open('', 320);

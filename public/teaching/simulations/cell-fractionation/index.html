@@ -114,6 +114,10 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 @media(max-width:360px){.pick .btn{font-size:.95rem;padding:.45rem .3rem}}
 .opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
 .sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
+.more{border-block:1px solid var(--line);margin-top:1.2rem}
+.more summary{min-height:48px;display:flex;align-items:center;gap:.6rem;font-weight:700;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
+.more[open]{padding-bottom:1rem}
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
@@ -131,16 +135,15 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a id="back" href="/alevel/#lesson-a2-fract">← Cell fractionation lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <p class="spec" id="spec">3.2.1.3 · Methods of studying cells</p>
   <h1>Cell fractionation</h1>
-  <p class="lead">Break open cells and separate their organelles.</p>
-  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-  <section aria-label="Questions" id="tasks"></section>
-  <h2 id="model">The model</h2>
   <ol class="steps" id="steps" aria-label="Steps"></ol>
   <div class="bench">
     <figure class="stage"><canvas id="cv" role="img"></canvas></figure>
     <section aria-label="Controls"><p class="say" id="say" role="status" aria-live="polite"></p><div id="ctl"></div></section>
   </div>
-  <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated. Real pellets overlap more, and purer samples need further steps. The speeds are typical values, not ones to learn. Some parts, such as the Golgi apparatus, are left out.</p>
+  <details class="more" id="ask"><summary>Questions</summary>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section></details>
+  <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated. Real pellets are not as pure: each holds some other organelles. The speeds are typical values, not ones to learn. Some parts, such as the Golgi apparatus, are left out.</p>
 </main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
@@ -153,19 +156,20 @@ const still=matchMedia("(prefers-reduced-motion:reduce)");
 /* The Human Biology link (?course=hb) shows animal tissue only, and the words that course uses. */
 const HB=new URLSearchParams(location.search).get("course")==="hb",X=(a,h)=>HB?h:a;
 /* ---------- the model ----------
-   Each kind of particle has a rate k. In one spin at force G, a particle falls the fraction k*G of the depth of the liquid.
-   Particles start spread evenly through the liquid, so the share of a kind that reaches the pellet is k*G, up to all of it.
-   This is why each pellet is enriched in one organelle but never pure. Forces are typical values from published methods. */
+   As A-level teaches it, each spin brings down one kind of organelle, in order of size and density: nuclei at 600 g, then
+   chloroplasts, then mitochondria, and everything smaller at 100 000 g. So a particle has a speed (from) at which it sinks,
+   whatever height it starts at. Real pellets overlap; the note under the model says so. A burst organelle leaves only small
+   pieces, which sink at the last speed. k only sets how far a particle that stays up moves during a spin. */
 const KIND={
- N:{one:"nucleus",many:"Nuclei",k:.0017,r:9},
- C:{one:"chloroplast",many:"Chloroplasts",k:.00044,r:10},
- M:{one:"mitochondrion",many:"Mitochondria",k:.000085,r:6},
- L:{one:"lysosome",many:"Lysosomes",k:.00006,r:4.5},
- Y:{one:"protein filament",many:"Protein filaments",k:.0014,r:8},
- E:{one:"piece of rough endoplasmic reticulum",many:"Pieces of rough endoplasmic reticulum",k:.0000125,r:6},
- F:{one:"membrane fragment",many:"Membrane fragments",k:.000011,r:4},
- R:{one:"ribosome",many:"Ribosomes",k:.0000095,r:2}};
-const BURST_K=.00004;               /* what is left of a burst organelle is much smaller */
+ N:{one:"nucleus",many:"Nuclei",from:600,k:.0017,r:9},
+ C:{one:"chloroplast",many:"Chloroplasts",from:2000,k:.00044,r:10},
+ M:{one:"mitochondrion",many:"Mitochondria",from:10000,k:.000085,r:6},
+ L:{one:"lysosome",many:"Lysosomes",from:100000,k:.00006,r:4.5},
+ Y:{one:"protein filament",many:"Protein filaments",from:600,k:.0014,r:8},
+ E:{one:"piece of rough endoplasmic reticulum",many:"Pieces of rough endoplasmic reticulum",from:100000,k:.0000125,r:6},
+ F:{one:"membrane fragment",many:"Membrane fragments",from:100000,k:.000011,r:4},
+ R:{one:"ribosome",many:"Ribosomes",from:100000,k:.0000095,r:2}};
+const BURST={from:100000,k:.000011};     /* what is left of a burst organelle is much smaller */
 /* How many of each kind a sample holds. The ratios between liver and pancreas follow the share of cell volume in published
    measurements (mitochondria about 22% and 8%, rough endoplasmic reticulum about 9% and 20%). The rest are typical, not measured. */
 const TISSUE={
@@ -200,9 +204,9 @@ function mix(parts){                    /* spread a sample evenly through a tube
  for(const t in by){const a=by[t],n=a.length;a.forEach((p,i)=>{p.h=(((i*cop(n,[7,5,11,13,17]))%n)+.5)/n;p.x=.06+.88*r();p.a=r()*6.28;p.down=false;});}
  return parts;}
 function makeParts(){const out=[];const n=TI().n;for(const t in n)for(let i=0;i<n[t];i++)out.push({t,d:damageOf(t,i,n[t])});S.parts=mix(out);}
-const rate=p=>p.d==="burst"?Math.min(BURST_K,KIND[p.t].k):p.d==="digested"?KIND[p.t].k*.6:KIND[p.t].k;
+const sinks=p=>p.d==="burst"?BURST:KIND[p.t];
 /* h is the height above the bottom, from 0 to 1. */
-function settle(G){S.parts.forEach(p=>{p.fall=rate(p)*G;p.down=p.fall>=p.h;});}
+function settle(G){S.parts.forEach(p=>{const q=sinks(p);p.down=G>=q.from;p.fall=p.down?Math.max(1,q.k*G):Math.min(q.k*G,p.h*.5);});}
 
 /* ---------- drawing ---------- */
 let W=0,H=0;
@@ -377,7 +381,10 @@ function drawSpin(t){
  const rx=G.cx+G.w/2,lx=rx+22;
  if(sp){rotor(36,40,sp,t,run);text(num(sp)+" g",72,40);}
  if(run){g.strokeStyle=INK;g.fillStyle=INK;g.lineWidth=2;const ax=G.cx-G.w/2-24;lead2(ax,150,ax,250);text("Force",ax-10,200,"right");}
- if(sp&&!run){text("Supernatant",lx,G.liq+80);lead(lx-3,G.liq+80,rx-18,G.liq+80);
+ if(sp&&!run){                /* a square bracket takes in all the liquid above the pellet */
+  const top=G.liq+2,end=(topY||G.bot)-4,mid=(top+end)/2,bx=rx+9;
+  g.strokeStyle=INK;g.lineWidth=1.8;g.beginPath();g.moveTo(bx-6,top);g.lineTo(bx,top);g.lineTo(bx,end);g.lineTo(bx-6,end);g.stroke();
+  lead(bx,mid,lx-3,mid);text("Supernatant",lx,mid);
   if(topY){const y=(topY+G.bot)/2;text("Pellet",lx,Math.min(y,G.bot-10));lead(lx-3,Math.min(y,G.bot-10),G.cx+halfAt(G,y)*.6,y);}}
  if(!sp)text(S.name.replace(/ \(.*/,"").replace(" ","\n"),lx,G.liq+80),lead(lx-3,G.liq+80,rx-18,G.liq+80);}
 function lead2(x,y,X,Y){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X-6,Y-9);g.lineTo(X,Y);g.lineTo(X+6,Y-9);g.stroke();}
@@ -487,7 +494,7 @@ function sampleCheck(tissue,kind,least){
  return"";}
 const TASKS=[
 {id:"c1",area:"core",type:"control",al:1,short:"Chloroplasts from leaf",q:"Use the model to obtain a pellet from leaf that is mostly intact chloroplasts. Look at your pellet under the microscope, then check it.",
- check:()=>sampleCheck("leaf","C",15),why:"The low speed removed the nuclei. The next speed brought down most of the chloroplasts, and left most of the mitochondria in the supernatant.",
+ check:()=>sampleCheck("leaf","C",15),why:"The low speed removed the nuclei. The next speed brought down the chloroplasts, and left the mitochondria in the supernatant.",
  hint:"Something larger and denser than a chloroplast has to come out of the liquid first. Which part of the tube still holds the chloroplasts after that?",
  answer:()=>"<ol><li>Choose leaf, and a solution that is ice-cold, has the same water potential, and is buffered.</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 2000 g. This pellet is mostly chloroplasts.</li></ol>"},
 {id:"c2",area:"core",type:"mcq",hb:1,al:1,short:"Why the solution is ice-cold",q:"Why is the solution ice-cold?",opts:[O("It reduces the activity of enzymes that would break down the organelles"),O("It kills the enzymes that would break down the organelles","Enzymes are not alive, so they cannot be killed. Cold does not denature them either."),O("It stops water from moving into the organelles by osmosis","That depends on the water potential of the solution, not on its temperature."),O("It keeps the pH steady, so the organelles are not damaged","A buffer does this.")].map(o=>HB&&/potential/.test(o.fb||"")?{...o,fb:"That depends on how dilute the solution is, not on its temperature."}:o),
@@ -501,7 +508,7 @@ const TASKS=[
 {id:"c6",area:"core",type:"mcq",hb:1,al:1,short:"Pellet or supernatant",q:"The nuclei have formed a pellet. Which part is spun again to collect the mitochondria?",opts:[O("The supernatant, because the mitochondria are still suspended in it"),O("The supernatant, because it now contains only mitochondria","It also holds smaller parts, such as ribosomes."),O("The pellet, because the mitochondria have sunk into it","Most mitochondria are too small to reach the bottom at a low speed."),O("The pellet, because the nuclei have been removed from it","The nuclei are in the pellet.")],
  why:"Most mitochondria are still in the liquid above the pellet. A faster spin brings them down.",hint:"Mitochondria are smaller than nuclei. Where are they after a slow spin?"},
 {id:"c7",area:"core",type:"control",hb:1,al:1,short:"Mitochondria from liver",q:"Use the model to obtain a pellet from liver that is mostly intact mitochondria. Look at your pellet under the microscope, then check it.",
- check:()=>sampleCheck("liver","M",40),why:"The low speed removed the nuclei. A high speed then brought down most of the mitochondria, and left the ribosomes in the supernatant.",
+ check:()=>sampleCheck("liver","M",40),why:"The low speed removed the nuclei. A high speed then brought down the mitochondria, and left the ribosomes in the supernatant.",
  hint:"Remove the largest organelles first. Then find a speed that brings down mitochondria but leaves ribosomes in the liquid.",
  answer:()=>"<ol>"+(HB?"":"<li>Choose liver.</li>")+"<li>Use a solution that is ice-cold, "+X("has the same water potential, and is buffered","isotonic, and buffered")+".</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 10 000 g. This pellet is mostly mitochondria.</li></ol>"},
 {id:"i1",area:"further",type:"mcq",al:1,fixed:1,short:"Root compared with leaf",q:"Use the same method with root, spinning the supernatant at each speed in turn. Which pellet is much smaller than the one from leaf?",opts:[O("The pellet at 600 g","Both tissues have nuclei, which form this pellet."),O("The pellet at 2000 g"),O("The pellet at 10 000 g","Both tissues have mitochondria, which form this pellet."),O("The pellet at 100 000 g","Both tissues have ribosomes, which form this pellet.")],
@@ -510,8 +517,8 @@ const TASKS=[
  why:"These cells lose their nucleus and other organelles as they mature, which leaves more room for haemoglobin.",hint:"Look at the close-up of the cell before you homogenise it. What is missing?"},
 {id:"i3",area:"further",type:"mcq",al:1,short:"Pancreas",q:"Compare the pellet at 100 000 g from pancreas with the one from muscle. Pancreas gives far more rough endoplasmic reticulum and ribosomes. Why?",opts:[O("Pancreas cells make large amounts of protein to secrete, such as enzymes and insulin"),O("Pancreas cells release large amounts of energy, so that they can contract","Contracting is what muscle does, and mitochondria release the energy."),O("Pancreas cells store large amounts of glycogen, which is made on ribosomes","Liver and muscle store glycogen. Ribosomes make proteins, not glycogen."),O("Pancreas cells divide so often that each needs more than one nucleus","The number of nuclei would change the first pellet, not the last.")],
  why:"Ribosomes on the rough endoplasmic reticulum make proteins for secretion. Cells that secrete a lot of protein have a lot of both.",hint:"What do ribosomes make? What does the pancreas release into the blood and the small intestine?"},
-{id:"i4",area:"further",type:"mcq",hb:1,al:1,short:"Why a pellet is not pure",q:"The pellet from liver at 600 g holds nuclei, but also a few mitochondria. Why?",opts:[O("Some mitochondria began near the bottom, so they had only a short way to sink"),O("Some mitochondria are inside the nuclei, so they sank with them","Mitochondria are in the cytoplasm, not in the nucleus."),O("Some mitochondria are larger and denser than nuclei, so they sank faster","No mitochondrion here is larger than a nucleus."),O("Some mitochondria passed back through the filter, so they sank first","Everything in the tube has already passed through the filter.")],
- why:"At the start, every kind of organelle is spread through the whole tube. A mitochondrion that starts close to the bottom gets there even though it sinks slowly. So a pellet is rich in one organelle, but not pure.",hint:"Watch the tube during the spin. Where were the mitochondria that ended up in the pellet?"},
+{id:"i8",area:"further",type:"mcq",hb:1,al:1,short:"What the supernatant is",q:"After the first spin of a liver filtrate, what is the supernatant?",opts:[O("All of the liquid above the pellet, with the organelles still suspended in it"),O("Only the clear layer at the very top, with no organelles suspended in it","The supernatant is everything above the pellet, not only the top layer."),O("The solid layer at the bottom, with the organelles that sank during the spin","That is the pellet."),O("The liquid that stays trapped in the pellet, between the organelles that sank","The supernatant is the liquid that can be poured off.")],
+ why:"The supernatant is everything above the pellet. The organelles that have not sunk are still in it, so it is spun again at a higher speed.",hint:"Look at the bracket beside the tube after a spin."},
 {id:"i5",area:"further",type:"mcq",hb:1,al:1,short:"Distilled water",q:"A student homogenises liver in ice-cold, buffered distilled water. How does the pellet at 10 000 g change?",opts:[O("It has fewer intact mitochondria, because water enters them and they burst"),O("It has fewer intact mitochondria, because water leaves them and they shrink","Water would leave them in a concentrated solution. Distilled water has no solutes."),O("It has more intact mitochondria, because they swell and become heavier","Swelling breaks the membranes. Few stay intact."),O("It has the same number of intact mitochondria, because the water is cold","Cold slows enzymes. It does not stop osmosis.")],
  why:X("Distilled water has a higher water potential than the inside of the mitochondria. Water enters by osmosis, and many of them burst.","Distilled water is more dilute than the inside of the mitochondria. Water enters by osmosis, and many of them burst."),hint:"Try it in the model. In which direction does water move, and what does that do to the membranes?"},
 {id:"i6",area:"further",type:"mcq",hb:1,al:1,short:"No buffer",q:"A pellet prepared without a buffer has intact mitochondria, but their enzyme activity is low. Which explanation fits?",opts:[O("The pH changed, so many of the enzymes in the mitochondria were denatured"),O("The pH changed, so many of the enzymes in the mitochondria were digested","A change in pH alters the shape of an enzyme. Digestion is a different process."),O("The mitochondria burst, so their enzymes were lost in the supernatant","The mitochondria are intact."),O("The solution was too cold, so the enzymes were permanently damaged","Cold slows enzymes only while they are cold.")],
@@ -544,7 +551,7 @@ c7:["Choosing a speed",["A speed that is too low leaves the organelle in the liq
 i1:["Linking a pellet to an organelle",["Each speed brings down mainly one kind of organelle.","If a tissue does not have that organelle, its pellet is missing or very small.","Muscle, for example, has few pieces of rough endoplasmic reticulum, so its last pellet is small."],"Look at the close-up of each cell to see what it has."],
 i2:["Structure and function",["The organelles in a cell suit what the cell does.","Phagocytes have many lysosomes, which hold digestive enzymes.","Some cells lose organelles as they become specialised.","Xylem vessels, for example, lose all their contents."],"Now think about what a red blood cell needs room for."],
 i3:["Reading a cell from its organelles",["Mitochondria carry out aerobic respiration, so cells that use a lot of ATP have many.","Lysosomes hold digestive enzymes, so cells that destroy pathogens have many.","Plasma cells have a lot of rough endoplasmic reticulum, because they secrete antibodies."],"What do antibodies have in common with the substances that the pancreas secretes?"],
-i4:["Starting positions",["Imagine ten people walking to a door at different speeds.","The fast walkers get there from anywhere in the room.","A slow walker gets there in time only by starting beside the door."],"Now think of the bottom of the tube as the door.",true],
+i8:["The two parts of a spun tube",["A spin splits the tube into two parts.","What has sunk forms a solid pellet at the bottom.","Everything else stays in the liquid.","Pouring the liquid into a clean tube leaves the pellet behind."],"The liquid you pour off has a name. Which part of the tube does it come from?"],
 i5:["Predicting osmosis",X(["Compare the water potential on each side of the membrane.","Water moves towards the lower water potential.","Organelles in concentrated sucrose solution lose water and shrink."],["Compare how concentrated the solution is on each side of the membrane.","Water moves towards the more concentrated solution.","Organelles in concentrated sucrose solution lose water and shrink."]),"Distilled water is at the other extreme."],
 i6:["Two ways to spoil a sample",["A sample can lose its structure: the membranes break.","A sample can also lose its function: the proteins stop working.","High temperatures, for example, change the shape of the active site while the cell still looks whole."],"Decide which kind of damage this is, and what caused it."],
 i7:["What is in a muscle fibre?",["A muscle fibre has several nuclei and many long myofibrils.","Each myofibril is made of repeating units called sarcomeres.","Each sarcomere has thick filaments and thin filaments."],"Name the protein in each kind of filament."],
@@ -593,6 +600,8 @@ function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
 const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");if(S.look)render();};
 /* Check becomes the filled button once a sample is on screen. */
 window.fracLook=()=>{const b=document.querySelector('#tasks [data-act="check"]'),t=cur();if(b&&t&&t.type==="control")b.classList.toggle("primary",!!S.look);};
+/* The check button beside the model shows only while the questions are open. */
+$("ask").addEventListener("toggle",()=>{if(!S.anim)render();});
 $("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
  const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
@@ -602,7 +611,7 @@ $("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P
  else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
 $("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
 $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
-window.fracCheck=doIt=>{const t=cur(),open=!!t&&t.type==="control"&&!P.res[t.id];if(doIt&&open)check();return open;};
+window.fracCheck=doIt=>{const t=cur(),open=$("ask").open&&!!t&&t.type==="control"&&!P.res[t.id];if(doIt&&open)check();return open;};
 Object.assign(window.__frac,{TASKS,TEACH,get saved(){return P;}});
 show();
 
