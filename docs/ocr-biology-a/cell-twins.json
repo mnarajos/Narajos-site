@@ -837,7 +837,9 @@
         "public/alevel/lesson-photos.js",
         "public/alevel/catchup-foundation-gene-figures.js",
         "public/alevel/polymer-specificity/learning.js",
-        "public/alevel/polymer-specificity/learning.css"
+        "public/alevel/polymer-specificity/learning.css",
+        "public/alevel/enzyme-rate/index.html",
+        "public/alevel/enzyme-rate/colorimeter/index.html"
       ],
       "snapshot": "data/ocr-biology-a/module2/enzymes-source.json",
       "examTipsFile": "public/ocr-biology-a/module2/enzymes/exam-tips.js",
@@ -861,7 +863,10 @@
         "data/ocr-biology-a/module2/enzyme-support-source.json",
         "public/ocr-biology-a/module2/enzymes/polymer/index.html",
         "public/ocr-biology-a/module2/enzymes/polymer/pilot.js",
-        "public/ocr-biology-a/module2/enzymes/polymer/trial.js"
+        "public/ocr-biology-a/module2/enzymes/polymer/trial.js",
+        "scripts/build-ocr-enzyme-simulations.mjs",
+        "public/ocr-biology-a/module2/enzymes/practical/index.html",
+        "public/ocr-biology-a/module2/enzymes/practical/colorimeter/index.html"
       ]
     }
   ],

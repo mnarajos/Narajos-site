@@ -13,7 +13,10 @@ scope below are unfinished. The two factors lessons remain source snapshots.
 The original AQA lesson renderer also links the enzyme lesson to the separate
 polymer-specificity Challenge and independent practice. The enzyme-rate practical
 has its own simulation, colorimeter, Learn/Revise/Challenge evidence pilot and
-independent practice. Their original files are pinned in
+independent practice. The complete simulation and colorimeter are now copied to
+hidden OCR working routes with separate storage; the handbook method is credited
+as an example, not an OCR requirement. The evidence pilot and independent
+practice still need adapting. Their original files are pinned in
 `enzyme-support-source.json`; include and adapt them, not just the general
 Challenge engine (which has no enzyme entries). The linked lactose passage is
 pinned separately in `pass1-source.json`; the original enzymes lesson links it, and the working copy preserves the full

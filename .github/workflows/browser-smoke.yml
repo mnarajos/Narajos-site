@@ -813,6 +813,10 @@ jobs:
           node scripts/check-ocr-glucose-calibration.mjs chromium
           node scripts/check-ocr-polymer-pilot.mjs
           node scripts/check-ocr-polymer-practice.mjs
+          node scripts/check-ocr-enzyme-simulation.mjs
+          node scripts/check-ocr-enzyme-simulation-accessibility.mjs
+          node scripts/check-ocr-enzyme-colorimeter.mjs
+          node scripts/check-ocr-enzyme-colorimeter-accessibility.mjs
 
   ocr-cell-division:
     needs: scope

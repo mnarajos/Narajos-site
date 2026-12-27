@@ -30,6 +30,7 @@ jobs:
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify
+          node scripts/build-ocr-enzyme-simulations.mjs --verify
           node scripts/ocr-replication-support-source-copy.mjs --verify
           node scripts/check-ocr-monomers-working-copy.mjs
           node scripts/check-ocr-sugars-working-copy.mjs
