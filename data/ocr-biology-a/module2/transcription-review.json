@@ -11,7 +11,7 @@
       "In eukaryotic cells, <b>transcription</b> happens in the nucleus. The hydrogen bonds between the two DNA strands break, so the helix unwinds. One strand acts as a <b>template</b>.",
       "Free RNA nucleotides line up by <b>complementary base pairing</b> (A with U, T with A, C with G, G with C).",
       "<b>RNA polymerase</b> joins the RNA nucleotides together, forming phosphodiester bonds.",
-      "In <b>prokaryotes</b>, transcription produces mRNA directly. In <b>eukaryotes</b>, it produces <b>pre-mRNA</b>, which is <b>spliced</b> to remove the introns, forming mRNA."
+      "In most prokaryotic protein-coding genes, mRNA can be translated without eukaryotic pre-mRNA splicing. In eukaryotes, a protein-coding gene is transcribed into <b>pre-mRNA</b>; where introns are present, splicing removes them and joins the exons."
     ],
     "gate": "Spot the differences from DNA replication: one template strand, RNA nucleotides, uracil, RNA polymerase.",
     "st": 2,
@@ -22,7 +22,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: DNA is too big to leave the nucleus. What carries a copy of a gene’s code to the ribosomes?",
+      "q": "In a eukaryotic cell, a protein-coding gene is in the nucleus and ribosomes are in the cytoplasm. What carries its coding information to the ribosomes?",
       "opts": [
         "A messenger molecule (mRNA)",
         "A protein",
@@ -30,12 +30,12 @@
         "A glucose molecule"
       ],
       "a": 0,
-      "why": "A copy of the gene is made as mRNA, which leaves the nucleus."
+      "why": "An mRNA copy carries the coding information from the nucleus to ribosomes."
     },
     {
       "t": "order",
       "tier": "F",
-      "q": "Put the steps of transcription and splicing in a eukaryotic cell in order.",
+      "q": "Put the steps of transcription and splicing of a eukaryotic gene containing introns in order.",
       "items": [
         "The hydrogen bonds between the DNA strands break and the helix unwinds",
         "One strand acts as the template",
@@ -84,7 +84,7 @@
     {
       "t": "sort",
       "tier": "F",
-      "q": "Sort each statement: DNA replication, transcription, or both?",
+      "q": "For replication of a DNA molecule and transcription of one gene, sort each statement: replication, transcription, or both?",
       "cats": [
         "Replication only",
         "Transcription only",
@@ -116,7 +116,7 @@
           2
         ]
       ],
-      "why": "Replication copies the whole molecule; transcription copies one gene into RNA."
+      "why": "Replication copies both strands of the DNA molecule. Transcription of one gene uses one template strand."
     },
     {
       "t": "two",
@@ -146,7 +146,7 @@
       "fixed": true,
       "q": "Which statement about prokaryotes is correct?",
       "opts": [
-        "Transcription produces mRNA directly, with no splicing",
+        "Most prokaryotic protein-coding genes produce mRNA without eukaryotic pre-mRNA splicing",
         "Transcription produces pre-mRNA that is spliced afterwards",
         "Transcription happens in the nucleus",
         "Prokaryotes do not carry out transcription"
@@ -154,11 +154,11 @@
       "a": 0,
       "fb": [
         null,
-        "Prokaryotic genes have no introns, so there is no splicing.",
+        "Most prokaryotic protein-coding genes lack introns and their mRNA generally does not need eukaryotic pre-mRNA splicing.",
         "Prokaryotes have no nucleus.",
         "Prokaryotes do transcribe their genes."
       ],
-      "why": "Prokaryotic genes have no introns, so mRNA is made directly."
+      "why": "Most prokaryotic protein-coding genes produce mRNA without eukaryotic pre-mRNA splicing; there are exceptions."
     },
     {
       "t": "cloze",
@@ -190,7 +190,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A gene contains 3 introns. How does the length of its mRNA compare with its pre-mRNA?",
+      "q": "A pre-mRNA contains three introns. Ignoring any bases added in other processing steps, how does its length change when the introns are removed?",
       "opts": [
         "It is shorter",
         "It is longer",
@@ -206,7 +206,7 @@
         "mRNA is double-stranded"
       ],
       "a2": 0,
-      "why": "Removing introns makes mature mRNA shorter than pre-mRNA.",
+      "why": "Removing introns shortens the RNA; other processing can add a cap or poly(A) tail.",
       "fixed": true
     },
     {
@@ -240,7 +240,7 @@
       "t": "cloze",
       "six": true,
       "tier": "H",
-      "q": "Describe transcription in a eukaryotic cell.",
+      "q": "Describe transcription and splicing of a eukaryotic protein-coding gene containing introns.",
       "text": "The hydrogen bonds between the DNA strands {break|form|are hydrolysed by ATP}, so the helix unwinds.¶One strand acts as a/an {template|primer|codon}.¶Free {RNA|DNA|amino acid} nucleotides line up by complementary base pairing; adenine pairs with {uracil|thymine|guanine}.¶{RNA polymerase|DNA polymerase|DNA helicase} joins the nucleotides. The pre-mRNA is {spliced|translated|replicated} to remove introns.",
       "why": "Unwind, template, complementary pairing with uracil, RNA polymerase, splicing.",
       "alt": "r9-a4-transcription",
@@ -249,7 +249,7 @@
     {
       "t": "pairs",
       "tier": "H",
-      "q": "Match each term to its meaning.",
+      "q": "For a eukaryotic protein-coding gene with introns, match each term to its meaning.",
       "pairs": [
         [
           "RNA polymerase",
@@ -269,14 +269,14 @@
         ]
       ],
       "decoys": [
-        "Removal of exons from pre-mRNA"
+        "Removal of every exon from pre-mRNA"
       ],
-      "why": "In eukaryotes, transcription makes pre-mRNA, which is spliced to remove introns. Prokaryotic DNA has no introns, so no splicing is needed."
+      "why": "For this gene, transcription makes pre-mRNA; splicing removes its introns and joins its exons."
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A human gene is 3000 base pairs long. The mRNA that is translated from it is 1200 bases long. What explains the difference?",
+      "q": "A pre-mRNA is 3000 bases long, including 1800 bases in introns. Ignoring bases added in other processing, the mature mRNA is 1200 bases long. What explains the difference?",
       "opts": [
         "Introns were removed from the pre-mRNA by splicing",
         "Only one of the two DNA strands is transcribed",
@@ -286,8 +286,8 @@
       "a": 0,
       "fb": [
         null,
-        "Transcribing one strand gives the same length in bases as the gene.",
-        "mRNA is hydrolysed after use, not trimmed before use.",
+        "Transcribing one strand produces a primary transcript corresponding to the transcribed region; it does not explain removal of the introns.",
+        "The difference given here is explained by splicing out introns.",
         "A codon and a DNA triplet are both three bases."
       ],
       "why": "In eukaryotes, pre-mRNA contains introns. Splicing removes them and joins the exons."
@@ -295,9 +295,9 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A human gene is put straight into a bacterium. The bacterium makes a protein, but the protein is non-functional. Suggest why.",
+      "q": "A human gene containing introns is inserted into a bacterium. In this example the whole gene is transcribed, the introns are not removed, and the resulting protein is non-functional. Which explanation fits?",
       "opts": [
-        "Bacteria cannot splice out the introns in the human gene",
+        "The unremoved intron sequence can change the translated amino acid sequence",
         "Bacteria use a different genetic code from humans",
         "Bacteria have no ribosomes to translate the mRNA",
         "Bacteria cannot transcribe DNA that is double-stranded"
@@ -305,11 +305,11 @@
       "a": 0,
       "fb": [
         null,
-        "The genetic code is universal.",
+        "Humans and bacteria generally use the same genetic code.",
         "Bacteria have (70S) ribosomes.",
         "Bacterial DNA is also double-stranded."
       ],
-      "why": "Prokaryotic DNA has no introns, so prokaryotes do not splice. The introns would be translated, giving the wrong sequence of amino acids."
+      "why": "Without removal, an intron sequence in this example can change the translated sequence, so the protein may not function."
     },
     {
       "t": "tick",
@@ -397,7 +397,7 @@
           1
         ]
       ],
-      "why": "All RNA contains uracil, not thymine. Prokaryotic DNA is double-stranded but circular.",
+      "why": "RNA generally uses uracil rather than thymine as a standard base. Most bacterial chromosomes are double-stranded and circular.",
       "alt": "a4-traps4-2"
     },
     {
@@ -419,7 +419,7 @@
     {
       "t": "sort",
       "tier": "H",
-      "q": "Sort each statement about genes and protein synthesis: correct, or a common mistake?",
+      "q": "For normal processing of a eukaryotic protein-coding transcript containing introns, sort each statement as correct or a common mistake.",
       "cats": [
         "Correct",
         "Common mistake"
@@ -434,7 +434,7 @@
           0
         ],
         [
-          "Eukaryotic DNA is linear and associated with histones",
+          "Eukaryotic nuclear DNA is linear and associated with histones",
           0
         ],
         [
@@ -456,7 +456,7 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Describe how mRNA is formed by transcription in a eukaryotic cell.",
+      "q": "Describe how mRNA is formed from a eukaryotic protein-coding gene containing introns.",
       "marks": [
         "Hydrogen bonds between the DNA bases break",
         "One DNA strand acts as the template",
@@ -472,12 +472,12 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 3,
@@ -492,7 +492,7 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 6,
@@ -502,7 +502,7 @@
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 8,
@@ -517,7 +517,7 @@
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 11,
@@ -527,22 +527,22 @@
     {
       "position": 12,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 16,
@@ -552,7 +552,7 @@
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 18,
@@ -562,12 +562,12 @@
     {
       "position": 19,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     },
     {
       "position": 20,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(f,g) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(g), H420/03 June 2025 Q4(b): qualified copied transcription, splicing or sequence-length assumptions; wider review remains open."
     }
   ]
 }

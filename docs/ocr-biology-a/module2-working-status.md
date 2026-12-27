@@ -65,3 +65,8 @@ OCR work merely because an initial coverage addition exists.
   and aligned the exon, intron and non-protein-coding wording with the copied
   figure. The linked activities and individual mark-scheme coverage still need
   further review.
+- Transcription: compared the 20 working Revise positions with OCR 2.1.3(g)
+  and H420/03 June 2025 Q4(b). The examples now state when a gene has introns,
+  distinguish a single gene's template from whole-DNA replication, and account
+  for other RNA-processing steps when comparing lengths. Source figures and
+  attached practice still need their individual scientific review.
