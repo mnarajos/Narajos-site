@@ -176,7 +176,8 @@ try {
         // Checked options gain a visible “Your answer” marker in their label.
         const originalAnswer = page.locator("#qf").getByRole("radio", { name: new RegExp(`^${answerText}`) });
         await originalAnswer.check();
-        await page.locator("#qf").getByRole("button", { name: "Check", exact: true }).press("Enter");
+        // A correct pointer selection is checked automatically. Pressing Enter
+        // as well can race the feedback and advance to the next question.
         await page.locator("#fb").waitFor({ state: "visible" });
         const feedback = await page.locator("#fb").innerText();
         await page.locator(".learning-routes").getByRole("link", { name: "Learn", exact: true }).press("Enter");
