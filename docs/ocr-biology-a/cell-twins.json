@@ -1511,20 +1511,20 @@
   "exceptions": [
     {
       "id": "microscopy",
-      "aqa": "7f415d245519619fea03f056b727576324f4c34536e5278f549833f4d1944e35",
-      "ocr": "ab21bda776828c44c768c99e420cd8035b8e7d0bff3ce37c7195b87603e8b7f4",
+      "aqa": "7b95cb92c8c6d53e24f91f44a9697b80718cd530c614145d923457576074ee2b",
+      "ocr": "c3aa48728edc13552bce9c8c30737fc8ba093b78ac5382e0962e792a03387c8a",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "e35d22d3604b4347e8610ed9a73f6cf39721da44c08a0a783b05b5dcef72fe5e",
+      "ocr": "0dd74b837f63816135a0c2558b287cbf26bdea9ec47b6a991eb9d99846ecb497",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "6b934798128c92e5a4a83a1098dd581094708922392f783cdaa6a53785be3ff7",
+      "ocr": "cc0412477e553e0714eb534703722efc45541bdb732e9c83c51fcddbb930c167",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
