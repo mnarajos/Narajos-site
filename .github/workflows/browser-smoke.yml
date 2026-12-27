@@ -724,6 +724,7 @@ jobs:
       - name: Test OCR active transport working copy
         run: |
           node scripts/check-ocr-active-browser.mjs
+          node scripts/check-ocr-active-revise-bank.mjs
           node scripts/check-ocr-active-revise-session.mjs
           node scripts/check-ocr-active-challenge-session.mjs
           node scripts/check-ocr-active-exam-tips.mjs

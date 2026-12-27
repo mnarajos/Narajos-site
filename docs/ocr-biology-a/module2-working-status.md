@@ -46,3 +46,7 @@ OCR work merely because an initial coverage addition exists.
   needed for increasing membrane area to increase facilitated diffusion.
   Learn, Challenge, exam tips and attached activities still need individual
   review.
+- Active transport: compared all 15 working Revise positions with OCR
+  2.1.5(d), clarifying ATP-driven pumps, the stated glucose gradient and
+  the distinction between villi and the whole intestinal wall. The copied
+  passage Challenge, teaching and supporting activities need further review.

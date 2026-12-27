@@ -455,7 +455,7 @@
       ],
       "items": [
         [
-          "Uses ATP",
+          "An ATP-driven pump directly hydrolyses ATP",
           0
         ],
         [
@@ -497,7 +497,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Why do cells that carry out active transport have many mitochondria?",
+      "q": "Why do many animal cells specialised for active transport contain numerous mitochondria?",
       "opts": [
         "To release energy in respiration, producing ATP for active transport",
         "To make and insert the carrier proteins that are needed for active transport",
@@ -511,7 +511,7 @@
         "Microvilli increase surface area.",
         "Mitochondria are not storage organelles."
       ],
-      "why": "Active transport uses ATP. Mitochondria release energy in aerobic respiration to produce ATP.",
+      "why": "Mitochondria release energy in aerobic respiration to make ATP, which can power ATP-driven transport pumps.",
       "hintPrompt": "Link the cell’s transport workload to what mitochondria supply. Why would a greater transport demand change the cell’s requirements?",
       "nomnem": true
     },
@@ -569,7 +569,7 @@
     {
       "t": "cloze",
       "tier": "F",
-      "q": "Complete the sentences about active transport.",
+      "q": "Complete the sentences about ATP-driven active transport.",
       "text": "Active transport moves substances {against} a concentration gradient. It uses {carrier} proteins and energy from the {hydrolysis} of ATP. Cells in the ileum have {microvilli}, which increase the surface area.",
       "extra": [
         "down",
@@ -584,7 +584,7 @@
       "tier": "F",
       "q": "Which is the odd one out? Think about where the energy for the movement comes from.",
       "opts": [
-        "Active transport",
+        "ATP-driven active transport",
         "Simple diffusion",
         "Facilitated diffusion",
         "Osmosis"
@@ -592,20 +592,20 @@
       "a": 0,
       "q2": "Why is it the odd one out?",
       "opts2": [
-        "It is the only one that uses ATP",
+        "It is the only one that directly uses ATP",
         "It is the only one that uses carrier proteins",
         "It is the only one that happens in plant cells",
         "It is the only one involving a membrane"
       ],
       "a2": 0,
-      "why": "Diffusion, facilitated diffusion and osmosis are all passive. Active transport is the only one that needs ATP.",
+      "why": "Diffusion, facilitated diffusion and osmosis are passive. The specified ATP-driven active transport uses ATP directly.",
       "hintPrompt": "For each process, compare net movement with its gradient. Then consider whether maintaining that movement requires a separate energy source.",
       "nomnem": true
     },
     {
       "t": "short",
       "tier": "F",
-      "q": "Explain the role of ATP in active transport.",
+      "q": "Explain the role of ATP in an ATP-driven active transport pump.",
       "marks": [
         "ATP is hydrolysed to ADP and inorganic phosphate",
         "ATP hydrolysis releases energy that drives carrier action",
@@ -630,7 +630,7 @@
       "a": 0,
       "fb": [
         null,
-        "Villi are folds of the whole wall, made of many cells.",
+        "Villi are projections of the intestinal lining, each containing many cells.",
         "Lacteals are lymph vessels.",
         "Tight junctions join cells together."
       ],
@@ -641,7 +641,7 @@
       "t": "pick",
       "err": true,
       "tier": "H",
-      "q": "A student wrote this about absorption. Tap the word that is wrong.",
+      "q": "Glucose concentration is higher inside the epithelial cell than in the lumen. A student wrote this about absorption. Tap the word that is wrong.",
       "text": "Sodium ions are actively transported out of the epithelial cell into the blood. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
       "asks": [
         [
@@ -726,7 +726,7 @@
         "It is the only one that needs a concentration gradient"
       ],
       "a2": 0,
-      "why": "Facilitated diffusion uses proteins but no ATP. Only active transport needs ATP directly.",
+      "why": "The specified ion pump directly uses ATP; facilitated diffusion, osmosis and simple diffusion do not directly use ATP.",
       "nocue": true,
       "hintPrompt": "Compare what drives each movement. Could it continue down an existing gradient without a new energy input?",
       "nomnem": true
@@ -1073,7 +1073,8 @@
     "Added two explicitly OCR-specified bulk-transport teaching steps, an original comparison task and two original practice questions, using the previously copied phagocytosis and eukaryotic-vesicle sources as background.",
     "Qualified the passive-gradient assumption and the photo question’s transporter-density inference; identified ATP as the direct energy source for the pump.",
     "Made oral-rehydration conclusions conditional on the supplied passage and prepared an original OCR-mark-scheme-based distinction between ATP-driven pumping and sucrose co-transport.",
-    "Used ATP hydrolysis as the explicit immediate energy source and corrected the sequence so sodium ions and glucose enter together, rather than one after the other."
+    "Used ATP hydrolysis as the explicit immediate energy source and corrected the sequence so sodium ions and glucose enter together, rather than one after the other.",
+    "Clarified ATP-driven examples, the ileum glucose gradient and the scale of intestinal villi in copied questions."
   ],
   "additionalQuestions": [
     {
@@ -1114,7 +1115,7 @@
     {
       "sourceIndex": 2,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 3,
@@ -1124,7 +1125,7 @@
     {
       "sourceIndex": 4,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 5,
@@ -1139,27 +1140,27 @@
     {
       "sourceIndex": 7,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 8,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 9,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 10,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 11,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 12,
@@ -1174,7 +1175,7 @@
     {
       "sourceIndex": 14,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(d); the ileum mechanism and inhibitor are supplied as application contexts. OCR H420/03 June 2025 Q1(c) distinguishes active pumping from co-transport in phloem loading."
+      "evidence": "OCR H420 v4.1 2.1.5(d): qualified the copied example, direct ATP use or concentration assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 15,
