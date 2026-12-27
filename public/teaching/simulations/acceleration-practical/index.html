@@ -277,8 +277,10 @@ function investigation(){const R=RUNS[S.mode],w=inv();
 function draw(){$("modes").innerHTML=MODES.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
  const el=$("work");el.innerHTML=RUNS[S.mode]?investigation():steps();drawRig();drawGraph();if(window.narajosFractions)window.narajosFractions(el);}
 /* puts the top of what matters at the top of the screen, then moves down only as far as needed to reach the buttons */
-function fit(){const work=$("work"),g=work.querySelector("#gr"),from=!RUNS[S.mode]||!work.querySelector("#rig")?work:g&&!work.querySelector(".task.run")?g.parentNode:work.querySelector("#rig").parentNode;from.scrollIntoView({block:"start"});
+function place(){const work=$("work"),g=work.querySelector("#gr"),from=!RUNS[S.mode]||!work.querySelector("#rig")?work:g&&!work.querySelector(".task.run")?g.parentNode:work.querySelector("#rig").parentNode;from.scrollIntoView({block:"start"});
  const need=work.querySelector(".enter, .choices");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy(0,over);}}
+/* the shared fractions script turns equations into stacked fractions just after the page changes, which makes the page taller, so place the screen again once it has done so */
+function fit(){place();Promise.resolve().then(place);}
 const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
 
 /* ---------- running the trolley ---------- */

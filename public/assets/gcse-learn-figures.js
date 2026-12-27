@@ -30,7 +30,7 @@ export function muscleCell() {
       ${lab(8, 252, "mitochondrion", "start")}${lead(42, 236, 70, 119)}
       ${lab(314, 252, "nucleus", "end")}${lead(286, 236, 237.6, 154.4)}
       `, 320, 262),
-    "Protein fibres shorten to make the cell contract, and the many mitochondria release the energy for this. The tiny dots are ribosomes, which make proteins.");
+    "Protein filaments slide past one another so the muscle cell contracts, and the many mitochondria release the energy for this. The tiny dots are ribosomes, which make proteins.");
 }
 
 // Three agar cubes cut in half: flat cut faces only, because 3D shading adds load without teaching.

@@ -8,6 +8,10 @@ try {
     const page=await browser.newPage({viewport:{width,height:850}});
     await page.route(/^https:\/\/fonts\./,route=>route.abort());
     await page.goto(base+'/alevel/#catchup-a2-micro',{waitUntil:'domcontentloaded',timeout:60000});
+    const home=page.locator('.al-take-home').first();await home.waitFor({timeout:45000});
+    const equation=home.locator('li').first();assert.equal(await equation.locator('br').count(),2,'each magnification equation has its own line');
+    const equationText=await equation.innerText();assert.match(equationText,/magnification\s*=/i);assert.match(equationText,/actual size\s*=/i);assert.match(equationText,/image size\s*=/i);assert.doesNotMatch(equationText,/A\s*=\s*I/);
+    assert.match(await home.locator('li').nth(1).innerText(),/same unit/i);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await page.getByRole('button',{name:'Start step by step'}).click({timeout:45000});
     const step=page.locator('.al-step').first();
     assert.equal(await step.isVisible(),false,'empty introduction is not rendered');
