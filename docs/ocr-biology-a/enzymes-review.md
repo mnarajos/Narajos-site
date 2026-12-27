@@ -3,8 +3,12 @@
 The pinned AQA source snapshots `enzymes-source.json`, `enzfactors-source.json`
 and `enzfactors2-source.json` retain respectively 18, 21 and 17 original Revise
 positions, Learn, take-home messages, notes, exam traps, vocabulary and original
-figures/generators. Do not treat these snapshots as a learner-ready lesson.
-Copy each whole overlapping lesson and its attached activities before editing.
+figures/generators. The hidden enzymes working copy now includes the original teaching and figures,
+18 Revise positions, take-home messages, word help, exam tip and the linked
+12-question lactose passage. It also includes the separate original enzyme
+specificity Learn and eight-task Challenge with its linked independent practice.
+It remains In development: individual scientific review and the remaining OCR
+scope below are unfinished. The two factors lessons remain source snapshots.
 
 The original AQA lesson renderer also links the enzyme lesson to the separate
 polymer-specificity Challenge and independent practice. The enzyme-rate practical
@@ -12,8 +16,8 @@ has its own simulation, colorimeter, Learn/Revise/Challenge evidence pilot and
 independent practice. Their original files are pinned in
 `enzyme-support-source.json`; include and adapt them, not just the general
 Challenge engine (which has no enzyme entries). The linked lactose passage is
-pinned separately in `pass1-source.json`; establish which source lessons link it
-and preserve the full passage and its questions where applicable.
+pinned separately in `pass1-source.json`; the original enzymes lesson links it, and the working copy preserves the full
+passage and its 12 questions.
 
 OCR Biology A H420 v4.1 section 2.1.4 requires catalase as an intracellular
 example and amylase as an extracellular example; tertiary structure, specificity,

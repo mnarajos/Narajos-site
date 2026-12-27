@@ -44,6 +44,9 @@ jobs:
           node scripts/check-ocr-meiosis-variation-working-copy.mjs
           node scripts/check-ocr-proteins-working-copy.mjs
           node scripts/ocr-protein-figures-source-copy.mjs --verify
+          node scripts/ocr-enzyme-figures-source-copy.mjs --verify
+          node scripts/build-ocr-enzymes-vocabulary.mjs --verify
+          node scripts/check-ocr-enzymes-working-copy.mjs
           node scripts/check-ocr-meiosis-variation-generator.mjs
           node scripts/check-ocr-mitindex-generator.mjs
           node scripts/ocr-mitosis-figures-source-copy.mjs --verify

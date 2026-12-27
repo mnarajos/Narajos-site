@@ -1,0 +1,10 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/catchup-foundation-gene-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-figures/alevel/catchup-foundation-gene-figures.js",
+      "sha256": "dc4429b90be52f0546a84a0d70aea2f6bc24faeacd12aa2de64497a56ac14b7c"
+    }
+  }
+}
