@@ -13,7 +13,7 @@ window.OcrSpecialisedCopy = {
       "Many plant cells keep the ability to differentiate <b>throughout life</b>.",
       "In adult humans, cell division is important for <b>repair and replacement</b>.",
       "A <b>tissue</b> is a group of similar cells working together, often with extracellular material. Tissues form organs; organs work together in organ systems. Examples of tissues include squamous and ciliated epithelia, cartilage, muscle, xylem and phloem.",
-      "In bone marrow, stem cells give rise to erythrocytes and neutrophils. In plant meristems, stem cells give rise to differentiated cells including xylem vessels and phloem sieve tubes."
+      "In bone marrow, a common stem cell can give rise to erythrocytes and neutrophils. In plant meristems, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes."
     ],
     "gate": "Relate cell structures to their functions and explain how differentiation contributes to tissues.",
     "qs": [],

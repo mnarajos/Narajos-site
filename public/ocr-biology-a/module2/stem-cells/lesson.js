@@ -15,7 +15,7 @@ window.OcrStemCellCopy = {
       "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
       "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
       "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
-      "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, stem cells give rise to specialised tissues including xylem vessels and phloem sieve tubes.",
+      "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes.",
       "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety."
     ],
     "gate": "Most nucleated body cells share the same genome; specialisation depends on which genes are expressed.",
