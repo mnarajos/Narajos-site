@@ -12,7 +12,7 @@
       "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
       "In the standard reversible models, a <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
       "In an enzyme investigation, the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺].",
-      "Some enzymes need a <b>cofactor</b>: chloride ions are a cofactor for amylase. Some need an organic <b>coenzyme</b>; vitamins can be sources of coenzymes.",
+      "Some enzymes need a non-protein <b>cofactor</b> to catalyse their reactions. Some cofactors are inorganic ions, such as chloride ions for amylase; some organic cofactors are <b>coenzymes</b>, and some vitamins are used to make them.",
       "Inhibition can be <b>reversible</b>, when the inhibitor can dissociate from the enzyme, or <b>irreversible</b>, when it permanently inactivates the enzyme. The effect of increasing substrate on competitive inhibition described above assumes reversible binding. In end-product inhibition, an end product reduces the activity of an enzyme earlier in its pathway, helping regulate its production."
     ],
     "gate": "Enzyme investigations develop skills in variables, uncertainty, tangents and graphs.",
@@ -440,6 +440,20 @@
       "a": 0,
       "why": "An irreversible inhibitor permanently inactivates the affected enzyme.",
       "hintPrompt": "Think about whether the enzyme can resume activity and how the pathway is regulated."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which statement about cofactors and coenzymes is correct?",
+      "opts": [
+        "Some enzymes need non-protein cofactors; chloride ions are a cofactor for amylase",
+        "All cofactors are proteins made from amino acids",
+        "Vitamins are always enzymes rather than sources of coenzymes",
+        "Every enzyme needs chloride ions"
+      ],
+      "a": 0,
+      "why": "Some enzymes need cofactors. Chloride ions are a cofactor for amylase; some vitamins are sources used to make organic coenzymes.",
+      "hintPrompt": "Recall the named ion for amylase and whether every enzyme needs a cofactor."
     }
   ],
   "photos": {},
@@ -543,6 +557,11 @@
       "position": 20,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.4(f); individual review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.4(e)."
     }
   ]
 }
