@@ -12,7 +12,7 @@
   'A schematic tick is attached to skin. A separate enlarged spiral represents Borrelia bacteria. An infected tick can transfer the bacterium through a bite; the tick is the vector, not the bacterial cause. Not every tick carries it.',
   'Separate the vector from the pathogen: an infected tick can transmit Borrelia through a bite. The shapes are schematic and not at a common scale.');
  const contact=fig('f171-mrsa-contact',442,
-  'A flow chart for MRSA: carried on skin or in the nose, spread by touch on hands or equipment, entering through a wound or drip line, then infection of the skin and sometimes the blood. Clean hands, clean equipment and covered wounds and lines interrupt the route.',
+  'A flow chart for MRSA: carried on skin or in the nose, spread by touch on hands or equipment, entering through a wound or drip line, then infection of the skin and sometimes the blood. Washing hands, disinfecting shared equipment and covering wounds and lines interrupt the route.',
   'In hospital MRSA mostly spreads by touch. In England, skin and soft tissue infection is the most common known source of MRSA in the blood.',true);
  const tb=fig('f171-tb-ventilation',330,
   'A flow chart for tuberculosis: a person with active TB in the lungs coughs droplets into room air, and others breathe them in. Antibiotic treatment and open windows interrupt the route.',
