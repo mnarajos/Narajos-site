@@ -36,3 +36,8 @@ OCR work merely because an initial coverage addition exists.
   The method-order question now permits the extraction and pencil line to be
   prepared in either order, and feedback reflects both chromatographic phases.
   The linked practical activities and figures still need individual review.
+- Biochemical tests: compared the 19 working Revise positions with OCR
+  2.1.2(q–r), including the graph and photo prompts. Qualified assumptions
+  about detectable amounts and comparable tests, and distinguished visual
+  colour estimates from calibrated numerical estimates. The dilution
+  generator, source figures and linked practicals need further review.

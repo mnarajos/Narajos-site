@@ -244,9 +244,9 @@
       "a": 0,
       "fb": [
         null,
-        "It detects all reducing sugars; the colour depends on how much is present.",
+        "The result estimates an amount; sensitivity and test conditions also matter.",
         "A validated calibration can give a numerical estimate; it does not remove measurement uncertainty.",
-        "It works for all reducing sugars."
+        "Sucrose is non-reducing and is detected after hydrolysis releases reducing sugars."
       ],
       "why": "In a controlled qualitative Benedict’s test, colour gives a rough comparison of reducing-sugar amounts. A method-matched calibration and colorimeter can give a numerical estimate within a validated range; it is not an exact measurement without uncertainty.",
       "hintPrompt": "Ask what a visual colour comparison can tell you about amount. Distinguish that from counting the types of sugar detected.",
@@ -255,7 +255,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A solution contains both glucose and sucrose. A student heats it with Benedict’s reagent, without hydrolysing it first. What is seen?",
+      "q": "A solution contains glucose and sucrose at detectable concentrations. A student heats a portion with Benedict’s reagent under suitable conditions, without hydrolysing it first. What is seen?",
       "opts": [
         "A coloured precipitate forms",
         "The solution stays blue",
@@ -265,22 +265,22 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Glucose is a reducing sugar, whatever else is in the solution",
+        "Glucose is a reducing sugar and gives a positive result under these test conditions",
         "Sucrose stops Benedict’s reagent reacting with other sugars",
         "Benedict’s reagent only works when one sugar is present",
         "Both sugars must be hydrolysed before either can react"
       ],
       "a2": 0,
-      "why": "A non-reducing sugar does not prevent a positive result. Any reducing sugar present will reduce Benedict’s reagent.",
+      "why": "Under these conditions, glucose gives a positive Benedict’s result even though sucrose is also present.",
       "hintPrompt": "Consider what each sugar would do on its own in this test. Does adding another sugar remove the property that makes one component react?",
       "nomnem": true
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "The same glucose and sucrose solution is then hydrolysed with acid, neutralised and tested again. More precipitate forms than in the first test. What does this show?",
+      "q": "A fresh equal portion of the same glucose and sucrose solution is hydrolysed with acid, neutralised and tested under the same conditions. More precipitate forms than in the first test. What best explains the increase?",
       "opts": [
-        "The solution contained a non-reducing sugar as well as a reducing sugar",
+        "Hydrolysis produced additional reducing sugars from sucrose",
         "The acid reacted with the Benedict’s reagent to form extra precipitate",
         "The first test had not been heated for long enough to finish reacting",
         "Hydrolysis changed the glucose into a sugar that is more reducing"
@@ -289,17 +289,17 @@
       "fb": [
         null,
         "Acid is neutralised before the second test, and acid does not form the precipitate.",
-        "The comparison is between before and after hydrolysis – extra precipitate means extra reducing sugar was made.",
+        "Use a fresh equal portion and comparable conditions before attributing the difference to hydrolysis.",
         "Glucose is not changed by hydrolysis; sucrose is hydrolysed to glucose and fructose."
       ],
-      "why": "Hydrolysing sucrose releases glucose and fructose, both reducing sugars. More reducing sugar gives more precipitate: Benedict’s is semi-quantitative.",
+      "why": "Hydrolysing sucrose releases glucose and fructose, both reducing sugars. Under comparable suitable conditions these can produce more precipitate.",
       "hintPrompt": "Compare the treated and untreated portions under the same test conditions. Ask what the treatment could make newly detectable, rather than attributing the result to the added reagent itself.",
       "nomnem": true
     },
     {
       "t": "table",
       "tier": "F",
-      "q": "Complete the table of biochemical tests.",
+      "q": "Complete the table of biochemical tests. For reducing sugar, use brick-red as one example of a positive result.",
       "cols": [
         "Test for",
         "Reagent",
@@ -361,7 +361,7 @@
         "Heat a new sample with dilute hydrochloric acid",
         "Neutralise it, for example with sodium hydrogencarbonate",
         "Heat it again with Benedict’s reagent",
-        "A coloured precipitate, for example brick-red, shows that a non-reducing sugar was present"
+        "A coloured precipitate, for example brick-red, indicates reducing sugars formed after hydrolysis, consistent with a non-reducing sugar such as sucrose."
       ],
       "why": "Keep the order: acid, neutralise, Benedict’s, result."
     },
@@ -389,12 +389,12 @@
       "a": 0,
       "fb": [
         null,
-        "This is semi-quantitative. It depends on the student’s judgement of colour and does not give an exact value.",
+        "Visual comparison gives a rough estimate and depends on judgement; an appropriate calibration and colorimeter can give a numerical estimate.",
         "A longer time can produce more precipitate, but it does not give a value for the concentration.",
         "This hydrolyses non-reducing sugars, such as sucrose. It does not measure the concentration of glucose."
       ],
       "hint": "Which method gives a number that does not depend on what the student sees?",
-      "why": "A colorimeter gives a number, so the result does not depend on a person’s judgement of colour. The calibration curve is plotted from solutions with known glucose concentrations."
+      "why": "A colorimeter measures absorbance. A calibration curve made with standards under the same method gives a numerical concentration estimate within its validated range."
     }
   ],
   "photos": {
@@ -725,22 +725,22 @@
     {
       "position": 12,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     },
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     },
     {
       "position": 16,
@@ -750,7 +750,7 @@
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     },
     {
       "position": 18,
@@ -760,13 +760,14 @@
     {
       "position": 19,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(q,r); individual practical and scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(q–r): qualified the copied test, interpretation or calibration wording; full practical review remains open."
     }
   ],
   "changes": [
     "Copied the complete AQA biochemical-tests lesson and separately preserved the calibration investigation.",
     "Clarified that a positive Benedict’s test can produce a range of precipitate colours, while keeping brick-red as an example.",
     "Added one plausible distractor to each of two copied questions.",
-    "Adapted copied Challenge feedback to remove the AQA practical number and describe the quantitative Benedict’s measurement explicitly."
+    "Adapted copied Challenge feedback to remove the AQA practical number and describe the quantitative Benedict’s measurement explicitly.",
+    "Reviewed test interpretation and feedback: qualified sensitivity, comparable portions, visual Benedict’s results and numerical calibration estimates."
   ]
 }

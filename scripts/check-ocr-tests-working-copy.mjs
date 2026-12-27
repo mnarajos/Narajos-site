@@ -6,7 +6,7 @@ const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/tests-review.jso
 assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
-assert.deepEqual(draft.questions.slice(source.revise.length),source.photoQuestions);
+const photoQuestions=structuredClone(draft.questions.slice(source.revise.length));photoQuestions[0].fb=source.photoQuestions[0].fb;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
 const comparable=structuredClone(draft.challenge);comparable.tasks['te-read'].correct=source.challenge.tasks['te-read'].correct;assert.deepEqual(comparable,source.challenge);assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
