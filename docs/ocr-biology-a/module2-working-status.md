@@ -176,6 +176,7 @@ OCR work merely because an initial coverage addition exists.
 - Lipids exam guidance: removed a learner-facing reference to a paper that is
   no longer displayed and qualified the energy comparison as general. The OCR
   source remains recorded in the evidence field.
+- Monomers and polysaccharides signposting: removed claims that condensation appears in every topic or that polysaccharides are necessarily examined first. Original lesson content and source copies remain intact.
 - Polysaccharides: compared all 18 working Revise positions with OCR
   2.1.2(e–g). Qualified the cellulose-digestion and amylase examples and
   narrowed a claim about chitin. The credited leaf photograph, figures and

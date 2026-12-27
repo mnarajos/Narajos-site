@@ -13,7 +13,7 @@ window.OcrMonomersCopy = {
       "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products.",
       "Biological molecules contain different elements: carbohydrates and lipids contain <b>carbon, hydrogen and oxygen</b>; proteins also contain <b>nitrogen</b> and may contain <b>sulfur</b>; nucleic acids contain carbon, hydrogen, oxygen, nitrogen and <b>phosphorus</b>."
     ],
-    "gate": "Condensation and hydrolysis come back in every topic: carbohydrates, lipids, proteins, nucleic acids, ATP, and digestion.",
+    "gate": "Condensation and hydrolysis recur across carbohydrates, lipids, proteins, nucleic acids, ATP and digestion.",
     "st": 1,
     "qs": []
   },

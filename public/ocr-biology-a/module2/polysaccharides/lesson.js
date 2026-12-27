@@ -14,7 +14,7 @@ window.OcrPolysaccharidesCopy = {
       "In cellulose, alternate β-glucose molecules are inverted, giving long straight chains. Hydrogen bonds between parallel chains form <b>microfibrils</b>, which give strength to plant cell walls.",
       "<b>Amylose</b> is an unbranched chain of α-glucose with 1,4 glycosidic bonds and coils; <b>amylopectin</b> has α-1,4 links in chains and α-1,6 links at branches. Starch contains both. Glycogen also has α-1,4 chains and α-1,6 branches and is more highly branched than amylopectin."
     ],
-    "gate": "Relating structure to function is the core skill of A-level Biology. Polysaccharides are the first place it is examined.",
+    "gate": "Comparing polysaccharide structures and functions helps explain their roles in cells.",
     "st": 2,
     "qs": []
   },
