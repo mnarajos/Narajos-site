@@ -32,6 +32,7 @@ OCR work merely because an initial coverage addition exists.
 - Stem cells: qualified self-renewal and patient-derived iPS wording, while
   retaining the copied AQA lesson and its questions. Individual review remains
   open.
+- Chromatography worked practice: reviewed all seven copied Learn, Revise and Challenge tasks, including the 0.30, 0.40, 0.60, 0.70 and approximately 0.68 Rf calculations and the limits of identifying pigments by Rf and colour. The credited TLC photograph was visually checked against the baseline, solvent front and marked spot-centre measurements; its 560/760 and 430/760 calculations round to 0.74 and 0.57. All seven pilot responses, wrong-unit feedback and the three photograph-practice responses passed browser and accessibility checks at 320/1280 px. The linked simulation and wider lesson review remain open.
 - Chromatography: compared all 20 working Revise positions with OCR 2.1.2(s).
   The method-order question now permits the extraction and pencil line to be
   prepared in either order, and feedback reflects both chromatographic phases.
