@@ -4,8 +4,9 @@ The complete overlapping AQA leaf-pigment chromatography lesson is pinned in
 `chromat-source.json` with all 18 source question positions and its photo
 question. The associated practical Learn, Revise and Challenge pilot,
 simulation, practical activity and credited chromatogram image are pinned in
-`chromatography-support-source.json`. Copy and adapt the complete lesson and
-linked activities before presenting the OCR version.
+`chromatography-support-source.json`. The lesson and linked activities are copied and adapted in the hidden OCR
+working version, including the original questions, photograph, simulation,
+worked practice, vocabulary and Learn/Revise/Challenge activity.
 
 OCR Biology A H420 v4.1 2.1.2(s) requires principles and uses of paper and
 thin-layer chromatography, Rf calculations and practical investigation in

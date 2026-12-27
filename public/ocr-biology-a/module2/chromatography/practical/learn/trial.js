@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('chromatography-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');const r=p.get('route');leave=window.OcrChromatographyPilot.mount(host,{route:['learn','revise','challenge'].includes(r)?r:'learn',task:p.get('task')});}window.addEventListener('hashchange',mount);mount();})();

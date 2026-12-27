@@ -755,6 +755,8 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test OCR biological molecule working copies
         run: |
+          node scripts/check-ocr-chromatography-browser.mjs
+          node scripts/check-ocr-chromatography-revise-bank.mjs
           node scripts/check-ocr-proteins-browser.mjs
           node scripts/check-ocr-proteins-revise-bank.mjs
           node scripts/check-ocr-proteins-revise-session.mjs
@@ -822,6 +824,9 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test copied OCR practical and linked polymer activities
         run: |
+          node scripts/check-ocr-chromatography-pilot.mjs
+          node scripts/check-ocr-chromatography-simulation.mjs
+          node scripts/check-ocr-chromatography-practice.mjs
           node scripts/check-ocr-glucose-calibration.mjs chromium
           node scripts/check-ocr-polymer-pilot.mjs
           node scripts/check-ocr-polymer-practice.mjs

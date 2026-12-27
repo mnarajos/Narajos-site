@@ -14,6 +14,10 @@
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/chromatography-pilot.js",
       "sha256": "b4f487651b1b4cca3f840213669c031fefa3a78f021fc200e0e41944caa36d79"
     },
+    "public/alevel/catchup-practicals-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/catchup-practicals-figures.js",
+      "sha256": "63c6230436e944d2c11f9ab5b464b798b534924164bb30cc02d93a59954347b1"
+    },
     "public/alevel/chromatography/index.html": {
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/chromatography/index.html",
       "sha256": "da73ae4ead9484a30a19b294da25d7ea6d15916f37670019b91c47ff7a85fa7d"
@@ -26,6 +30,10 @@
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/required-practicals.js",
       "sha256": "e1656b853a6663693f3b7713e0b5587d1044933cd0610c5fc5e33f585fee51fb"
     },
+    "public/alevel/required-practicals.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/required-practicals.css",
+      "sha256": "d7f4e2af2026b9f0f448c8334ce12e61a4f087dc40c418c720a4cdf639492652"
+    },
     "public/alevel/practical-route-shell.css": {
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/alevel/practical-route-shell.css",
       "sha256": "c084d38d8251859ab200b109e687044fe436306651dc5af2a21e2a3545a5f034"
@@ -33,6 +41,10 @@
     "public/assets/required-practicals/rp7-leaf-chromatogram.webp": {
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/assets/required-practicals/rp7-leaf-chromatogram.webp",
       "sha256": "fe36ff32abfd13c2d54d24c8f4b033bb582089514068760eeb9d924958b7e2af"
+    },
+    "public/assets/required-practicals/rp7-tlc.svg": {
+      "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/assets/required-practicals/rp7-tlc.svg",
+      "sha256": "3a34176d6b82d00eb79e31452c2200b902976532c700e7a8f31fa56f649f922c"
     },
     "public/assets/sim-help.js": {
       "copy": "data/ocr-biology-a/module2/source-code/chromatography-support/assets/sim-help.js",

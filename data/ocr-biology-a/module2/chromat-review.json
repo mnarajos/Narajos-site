@@ -1,0 +1,485 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "chromat",
+    "title": "Chromatography",
+    "spec": "OCR H420 2.1.2(s)",
+    "needs": [],
+    "key": [
+      "Chromatography can be used to separate biological molecules. Leaf pigments provide one example; proteins, carbohydrates, vitamins and nucleic acids can also be studied.",
+      "Grind the leaves with a solvent (such as propanone) to extract the pigments. Spot the extract repeatedly on a pencil <b>origin line</b>, drying between spots.",
+      "Place the paper in a solvent, with the origin <b>above</b> the solvent level. Remove before the solvent reaches the top and mark the <b>solvent front</b>.",
+      "<b>Rf = distance moved by the pigment ÷ distance moved by the solvent</b>, both measured from the origin. Use the centre of the pigment spot. Compare with reference pigments run under the same conditions to help identify a pigment.",
+      "Different pigments absorb different <b>wavelengths</b> of light, so having several lets a leaf absorb more light for photosynthesis.",
+      "In paper or thin-layer chromatography, substances separate because they differ in their interactions with the <b>stationary phase</b> and the moving solvent, the <b>mobile phase</b>."
+    ],
+    "gate": "Rf is a ratio with no units. Its values range from 0 at the origin to 1 at the solvent front.",
+    "st": 4,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what is chromatography used for?",
+      "opts": [
+        "Separating the substances in a mixture",
+        "Measuring the mass of a substance",
+        "Heating a substance evenly",
+        "Sterilising a solution"
+      ],
+      "a": 0,
+      "why": "Chromatography separates a mixture, such as the pigments in a leaf."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of the chromatography practical in order.",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "items": [
+        "Grind the leaves with a solvent to extract the pigments",
+        "Draw a pencil origin line on the chromatography paper",
+        "Spot the extract on the origin line several times, drying between spots",
+        "Stand the paper in solvent, with the origin above the solvent level",
+        "Remove the paper and mark the solvent front",
+        "Measure the distances and calculate Rf values"
+      ],
+      "why": "Extract → origin → spot → run → mark the front → calculate Rf."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot C.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.45,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦3.6|8.0⟧ = 0.45.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx19"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot B.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.7,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦5.6|8.0⟧ = 0.70.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx19"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot A.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.95,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦7.6|8.0⟧ = 0.95.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx20"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot D.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.3,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦2.4|8.0⟧ = 0.30.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx20"
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "rf"
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each step to its reason.",
+      "pairs": [
+        [
+          "Draw the origin line in pencil",
+          "Pencil does not dissolve in the solvent"
+        ],
+        [
+          "Keep the origin above the solvent level",
+          "Stops the pigments dissolving straight into the solvent"
+        ],
+        [
+          "Dry between each spot",
+          "Keeps the spot small and concentrated"
+        ],
+        [
+          "Mark the solvent front straight away",
+          "It cannot be seen once the solvent evaporates"
+        ]
+      ],
+      "why": "Each step makes the separation or the measurement more accurate."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why do pigments in a leaf extract move different distances up the paper?",
+      "opts": [
+        "They distribute differently between the solvent and the stationary phase",
+        "Each is a different colour",
+        "Each was spotted a different number of times",
+        "They were all placed at different solvent levels"
+      ],
+      "a": 0,
+      "q2": "What helps one pigment travel farther than another?",
+      "opts2": [
+        "It spends a greater proportion of time in the moving solvent",
+        "Darker colours are heavier pigments, so they move a shorter distance up the paper",
+        "Pigments spotted more often move further",
+        "The solvent pushes larger pigments further"
+      ],
+      "a2": 0,
+      "why": "Pigments separate according to how readily they dissolve in the moving solvent and how strongly they interact with the stationary phase.",
+      "fixed": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this method.",
+      "text": "Draw the origin line in ink, then stand the paper in the solvent so that the origin line is below the solvent level.",
+      "asks": [
+        [
+          "Tap the wrong material for drawing the origin line.",
+          "ink"
+        ]
+      ],
+      "why": "Use pencil because ink can dissolve and run. Also keep the origin above the solvent level."
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "A student compares pigments in shade-tolerant and shade-intolerant plants. Sort each variable.",
+      "cats": [
+        "Independent variable",
+        "Dependent variable",
+        "Control variable"
+      ],
+      "items": [
+        [
+          "Type of plant (shade-tolerant or not)",
+          0
+        ],
+        [
+          "Rf values and number of pigment spots",
+          1
+        ],
+        [
+          "Type of solvent used",
+          2
+        ],
+        [
+          "Distance the solvent is allowed to run",
+          2
+        ]
+      ],
+      "why": "The type of plant is changed; the pigments are measured; the method must stay the same."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Two students explain how Rf values can help identify pigments. Which answer is more accurate?",
+      "teaching": "#practice-rf",
+      "teachingLabel": "Reteach: Rf calculation (related)",
+      "cards": [
+        "Calculate the Rf value of each spot on the chromatogram and compare it with a table of known Rf values for different pigments.",
+        "Calculate the Rf value of each spot and compare it with the Rf values of references run in the same solvent and on the same kind of paper."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "setOk": true,
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B adds ‘in the same solvent’",
+        "A does not calculate Rf values",
+        "A is longer, so it has more points",
+        "A’s answer is enough, because Rf values never change"
+      ],
+      "a2": 0,
+      "why": "Rf values depend on the solvent and stationary phase. Matching values under the same conditions support a possible identification. Different pigments can also migrate together.",
+      "hint": "Consider whether the conditions match and what a similar Rf value can establish."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why do the pigments in a leaf extract separate during chromatography?",
+      "opts": [
+        "They differ in solubility in the solvent",
+        "They differ in mass, so heavier pigments sink further down the paper",
+        "They are different colours, so each is carried a different distance",
+        "They are spotted at different points on the origin"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The solvent carries the pigments up the paper; they do not sink, and mass is not what separates them.",
+        "Colour lets you see the pigments; colour does not make them separate.",
+        "All the pigments start from the same spot."
+      ],
+      "why": "A pigment moves further when it spends more time dissolved in the moving solvent and less time interacting with the stationary phase."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A student lets the solvent cover the origin line at the start. What happens?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "The pigments dissolve into the solvent in the beaker",
+        "The pigments move up the paper faster than normal",
+        "The pigments cannot dissolve, so they stay on the origin",
+        "The solvent front cannot be seen, so Rf is higher"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "They are washed off the paper, not carried up it.",
+        "They would dissolve easily – into the wrong place.",
+        "The solvent front is unaffected."
+      ],
+      "why": "The origin must be above the solvent, so the solvent carries the pigments up the paper."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a chromatography investigation, why is the starting line drawn in pencil rather than ink?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "Ink would dissolve in the solvent and separate too",
+        "Pencil lines are easier to see under a bright lamp",
+        "Ink would stop the pigments from moving up the paper",
+        "Pencil helps the solvent rise steadily up the paper"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Visibility is not the reason.",
+        "Ink does not block the pigments; it mixes with them.",
+        "Pencil does not affect how the solvent rises."
+      ],
+      "why": "Graphite does not dissolve in the solvent, so the line stays put and does not add extra spots."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a chromatography investigation, the solvent level is above the starting line when the paper is put in. What happens?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "The pigments dissolve into the solvent in the beaker",
+        "The pigments move further up the paper than before",
+        "The Rf values of all of the pigments increase together",
+        "There is no change at all to the finished chromatogram"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The pigments are washed off the paper, so they do not move up it.",
+        "Rf values cannot be measured if the pigments wash away.",
+        "The spots are lost into the solvent."
+      ],
+      "why": "Keep the solvent below the starting line so the pigments are carried up the paper, not washed off."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A student has an extract of leaf pigments, chromatography paper and a solvent. Describe how the student should separate the pigments.",
+      "marks": [
+        "Draw an origin line in pencil near the bottom of the paper",
+        "Add a small spot of extract to the line repeatedly, letting it dry each time",
+        "Stand the paper in solvent with the solvent level below the origin line",
+        "Remove the paper before the solvent reaches the top, and mark the solvent front"
+      ],
+      "why": "Each step needs its key detail: pencil, a concentrated spot, solvent below the line, and the solvent front marked."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "The chromatogram shows that one leaf contains several pigments. Suggest how this is an advantage to the plant.",
+      "marks": [
+        "Different pigments absorb different wavelengths of light",
+        "So more light is absorbed for the light-dependent reaction of photosynthesis"
+      ],
+      "why": "Link the pigments to wavelengths of light, then to photosynthesis.",
+      "fig": "chromFig"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:rp7-leaf-chromatogram",
+      "q": "The photograph shows a chromatogram of three leaf extracts. The extracts were put on the pencil line at the bottom. In the right-hand column, a large pink spot is still on the line.\nWhat is the Rf of this spot?",
+      "opts": [
+        "0",
+        "1",
+        "Greater than 1",
+        "It cannot be calculated because the solvent did not move"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Rf is spot distance divided by solvent-front distance; this spot did not move.",
+        "The spot did not move from the origin.",
+        "The solvent moved above the origin, so its distance can be measured."
+      ],
+      "hint": "How far has the large pink spot moved? Put this distance into the equation for Rf.",
+      "why": "The spot stayed on the origin, so its distance moved is zero and Rf is 0. This alone does not establish why it did not move."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In chromatography, what is the mobile phase?",
+      "opts": [
+        "The solvent that moves through the stationary phase",
+        "The pencil origin line",
+        "The container that holds the solvent",
+        "The spot left at the origin"
+      ],
+      "a": 0,
+      "why": "The mobile phase is the solvent that moves through the stationary phase.",
+      "hint": "Which part moves and carries dissolved substances?"
+    }
+  ],
+  "photos": {
+    "rp7-leaf-chromatogram": {
+      "src": "/assets/required-practicals/rp7-leaf-chromatogram.webp",
+      "w": 423,
+      "h": 865,
+      "alt": "A tall white plate with a pencil line near the bottom and three spots on the line. In the left column, there are green and yellow spots high up. In the right column, a large pink spot is on the line, with small yellow spots just above it.",
+      "credit": [
+        [
+          "Figure 2 in this article",
+          "https://doi.org/10.32388/I14RGE.2"
+        ],
+        [
+          "Vishwajit Adiga, Samanyu Chandra P, Varnika Venkatesh Kikkeri, Chinmaya Praveen and Subhadip Senapati"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "cropped and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 2,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 3,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 4,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 5,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 6,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 7,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 8,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 9,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 10,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 11,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 12,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 13,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 14,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 16,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 17,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 18,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 19,
+      "status": "scope-review-in-progress",
+      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.2(s) applies."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; H420 v4.1 2.1.2(s)."
+    }
+  ]
+}

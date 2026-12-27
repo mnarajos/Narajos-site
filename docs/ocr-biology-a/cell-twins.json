@@ -1467,25 +1467,59 @@
         "data/ocr-biology-a/module2/specialised-gcse-source.json",
         "scripts/ocr-specialised-gcse-source-copy.mjs"
       ]
+    },
+    {
+      "id": "module2-chromatography",
+      "aqaTopic": "a5",
+      "aqaConcept": "chromat",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/chromatography/",
+      "sources": [
+        "public/alevel/questions/a5.js",
+        "public/alevel/lesson-challenges/topic5.js",
+        "public/alevel/chromatography-pilot.js",
+        "public/alevel/chromatography/index.html",
+        "public/alevel/practical-chromatography.js",
+        "public/alevel/required-practicals.js",
+        "public/alevel/catchup-practicals-figures.js",
+        "public/alevel/vocabulary-topics-5-8.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/chromat-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/chromatography/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/chromat-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "data/ocr-biology-a/module2/chromatography-support-source.json",
+        "scripts/ocr-chromatography-support-source-copy.mjs",
+        "scripts/build-ocr-chromatography-pilot.mjs",
+        "scripts/build-ocr-chromatography-practice.mjs",
+        "scripts/build-ocr-chromatography-simulation.mjs",
+        "scripts/build-ocr-chromatography-vocabulary.mjs",
+        "public/ocr-biology-a/module2/chromatography-vocabulary.js"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "4a84c201d5ba71ac2eed8d1cdc92dbdd1088dd2f3c5f79ab3dec0f443d7cb65a",
+      "ocr": "f3fca8d4a5a78ead9eb19bbe6e1523885896e15349d6dd8146bdc0114581ff58",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "c84e7959ce8d885c8fa6148f593555cdf077df7bf1a90e7d2bbe12b365f52705",
+      "ocr": "7aba9e33ba510b853efed7c1a4b537dfc477ed75223e8f1ee40f10c401c44542",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "0ce32ac948cefdeb7410365b81182c44e8daf3633b4c914a237d40a26bc3ee87",
+      "ocr": "6a0bd7c83650adf94c76082a564d4bc4b17e1e1670875b518248d2c1103d1b62",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
