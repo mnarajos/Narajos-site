@@ -14,7 +14,9 @@
       "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP.",
       "Water is a <b>habitat</b> as well as a solvent, transport medium and coolant; its properties support prokaryotic and eukaryotic organisms.",
       "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻.",
-      "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase."
+      "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase.",
+      "Water molecules are <b>polar</b>: the oxygen has a partial negative charge and the hydrogens have partial positive charges. A hydrogen bond can form between a partially positive hydrogen on one water molecule and the partially negative oxygen of another.",
+      "Water provides a solvent for reactions and transport in prokaryotic and eukaryotic cells. Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat."
     ],
     "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
     "st": 1,
@@ -381,6 +383,48 @@
       "a": 0,
       "why": "Hydrogen ions are H⁺ and hydroxide ions are OH⁻.",
       "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where can a hydrogen bond form between two water molecules?",
+      "opts": [
+        "Between a partially positive hydrogen of one and a partially negative oxygen of another",
+        "Between two partially positive hydrogens",
+        "Between two partially negative oxygens",
+        "Between carbon atoms on the two molecules"
+      ],
+      "a": 0,
+      "why": "The partially positive hydrogen of one water molecule is attracted to the partially negative oxygen of another.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can water help buffer temperature changes in an aquatic habitat?",
+      "opts": [
+        "It has a high specific heat capacity",
+        "It has no polar bonds",
+        "It cannot absorb energy",
+        "It always stays at 0 °C"
+      ],
+      "a": 0,
+      "why": "Water has a high specific heat capacity, so a relatively large energy transfer is needed for a given temperature change.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which organisms can use water as a solvent in their cells?",
+      "opts": [
+        "Both prokaryotes and eukaryotes",
+        "Only prokaryotes",
+        "Only eukaryotes",
+        "Neither prokaryotes nor eukaryotes"
+      ],
+      "a": 0,
+      "why": "Water acts as a solvent in both prokaryotic and eukaryotic cells.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
     }
   ],
   "photos": {},
@@ -484,6 +528,21 @@
       "position": 20,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
+    },
+    {
+      "position": 22,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
+    },
+    {
+      "position": 23,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
     }
   ]
 }
