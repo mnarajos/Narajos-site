@@ -699,6 +699,7 @@ jobs:
           node scripts/check-ocr-cells-revise-isolation.mjs
           node scripts/check-ocr-cell-vocabulary.mjs
           node scripts/check-ocr-cell-accessibility.mjs
+          node scripts/check-ocr-microscopy-owner-feedback.mjs
       - name: Test OCR membrane working copy
         run: |
           node scripts/check-ocr-membrane-browser.mjs
