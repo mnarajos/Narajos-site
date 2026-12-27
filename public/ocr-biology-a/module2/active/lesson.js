@@ -39,10 +39,10 @@ window.OcrCellCopy = {
       "Active transport moves molecules or ions against their concentration gradient: from low to high concentration. It uses carrier proteins and energy from the hydrolysis of ATP.",
       "The molecule binds to the carrier protein. ATP is hydrolysed, and the carrier changes shape, releasing the molecule on the other side of the membrane.",
       "In co-transport, one carrier protein moves two substances together. One moves down its concentration gradient, and this pulls the other against its gradient.",
-      "In the ileum, the sodium–potassium pump on the blood side of the epithelial cell uses ATP to pump Na⁺ out into the blood. This keeps the Na⁺ concentration inside the cell low.",
+      "In the ileum, the sodium–potassium pump on the blood side of the epithelial cell uses ATP to pump Na⁺ out of the cell towards the blood. This keeps the Na⁺ concentration inside the cell low.",
       "Na⁺ diffuses from the lumen into the cell through a co-transporter, down its concentration gradient. It brings glucose with it, so glucose builds up in the cell.",
       "Glucose is now more concentrated in the cell than in the blood. It moves into the blood by facilitated diffusion through a carrier protein.",
-      "The co-transporter does not use ATP. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly.",
+      "The co-transporter does not use ATP directly. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly.",
       "In endocytosis, the cell-surface membrane encloses material and a vesicle forms inside the cell. Phagocytosis, in which a phagocyte engulfs a particle, is one example. This is a bulk-transport process that requires energy from ATP.",
       "In exocytosis, a vesicle inside the cell fuses with the cell-surface membrane and releases its contents outside the cell. This is a bulk-transport process that requires energy from ATP."
     ],
@@ -266,7 +266,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "No pump, no Na⁺ gradient, so the co-transporter stops bringing glucose in.",
+        "why": "As the sodium gradient weakens, less sodium moves down it and glucose uptake by co-transport decreases.",
         "hints": [
           "What happens to the Na⁺ gradient if Na⁺ is no longer moved out of the cell?"
         ]
