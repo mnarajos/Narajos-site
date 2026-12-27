@@ -15,7 +15,9 @@
       "Surface molecules, including proteins, help the immune system recognise <b>pathogens</b>, <b>cells from other organisms</b> of the same species and <b>abnormal body cells</b>. The immune system can also recognise soluble <b>toxins</b>.",
       "An <b>antigen</b> is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "<b>Antigen variability</b>: if pathogen antigens change enough, existing memory cells may recognise them less effectively.",
-      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen."
+      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen.",
+      "<b>Neutrophils</b> are phagocytes. Some phagocytes, including macrophages, can present antigen fragments to helper T cells.",
+      "<b>Opsonins</b> coat pathogens and make them easier for phagocytes to recognise and engulf. <b>Cytokines</b> are signalling molecules; some help attract or activate phagocytes."
     ],
     "gate": "‘Complementary shape’ links enzymes, receptors, and antibodies: the same idea, in a new context.",
     "st": 2,
@@ -280,9 +282,9 @@
         "The phagocyte engulfs the pathogen",
         "The pathogen is enclosed in a phagosome",
         "A lysosome fuses with the phagosome",
-        "Lysozymes hydrolyse the pathogen"
+        "Hydrolytic enzymes digest the pathogen"
       ],
-      "why": "Attract, engulf, phagosome, lysosome fuses, hydrolysis by lysozymes. The phagocyte may then present the antigens."
+      "why": "The phagocyte engulfs the pathogen into a phagosome. A lysosome fuses with it, and hydrolytic enzymes digest it. Some phagocytes may then present antigen fragments."
     },
     {
       "t": "mcq",
@@ -290,7 +292,7 @@
       "q": "What is an antigen?",
       "hintPrompt": "Think about the relationship between a pathogen’s surface and an antibody’s binding site.",
       "opts": [
-        "A molecule that can be specifically recognised by the immune system",
+        "A molecule, often a protein on a cell surface, recognised by the immune system that can trigger a specific immune response",
         "A protein made by B cells that binds specifically to an antigen",
         "An enzyme in tears and saliva that hydrolyses the walls of bacteria",
         "A white blood cell that engulfs and digests pathogens"
@@ -302,12 +304,12 @@
         "That is a lysozyme.",
         "That is a phagocyte."
       ],
-      "why": "Antigens can be proteins or other molecules, such as polysaccharides; they can be on surfaces or soluble. Foreign antigens can trigger an immune response."
+      "why": "Antigens can be proteins or other molecules and may be on a surface or soluble. A recognised antigen can trigger a specific immune response."
     },
     {
       "t": "multi",
       "tier": "F",
-      "q": "Which four can be targets of an immune response?",
+      "q": "Which four are examples of targets to which the immune system can normally respond?",
       "hintPrompt": "Consider cells and soluble molecules separately. What could allow the immune system to recognise each as a target?",
       "n": 4,
       "opts": [
@@ -323,14 +325,14 @@
         2,
         3
       ],
-      "why": "The immune system can respond to pathogens, cells from other individuals, abnormal cells and soluble toxins. Normally it tolerates healthy self cells."
+      "why": "The immune system can respond to pathogens, cells from other individuals, abnormal cells and toxins. It normally tolerates healthy self cells, although autoimmunity can target them."
     },
     {
       "t": "pick",
       "tier": "F",
       "q": "Read the text about phagocytosis.",
       "hintPrompt": "Identify whether the prompt asks about a whole cell, a vesicle or an enzyme. Find the sentence describing that role, then choose the term.",
-      "text": "A phagocyte engulfs a bacterium, enclosing it in a phagosome. Lysosomes fuse with the phagosome and release lysozymes. Antigens from the bacterium are then presented on the surface of the phagocyte.",
+      "text": "A phagocyte engulfs a bacterium, enclosing it in a phagosome. Lysosomes fuse with the phagosome and can release lysozymes. Some phagocytes may then present fragments of the bacterium’s antigens on their surface.",
       "asks": [
         [
           "Tap the type of cell that engulfs pathogens.",
@@ -362,15 +364,15 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Describe what happens during phagocytosis.” (3 marks) Which answer would score more marks?",
+      "q": "Two students describe phagocytosis. How do their descriptions compare?",
       "cards": [
         "The phagocyte engulfs the bacterium into a phagosome. A lysosome fuses with it, and lysozymes hydrolyse the bacterium.",
         "The bacterium is engulfed and enclosed in a phagosome. Lysosomes fuse with the phagosome and release enzymes that hydrolyse it."
       ],
       "opts": [
-        "Answer A",
-        "Answer B",
-        "They would score the same"
+        "Answer A gives more of the key steps",
+        "Answer B gives more of the key steps",
+        "Both describe the same key steps"
       ],
       "fixed": true,
       "a": 2,
@@ -382,7 +384,7 @@
         "Both are three sentences, so they score three marks each"
       ],
       "a2": 0,
-      "why": "Different words, same marking points.",
+      "why": "Both descriptions include engulfment, the phagosome, lysosome fusion and hydrolysis.",
       "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
     },
     {
@@ -428,7 +430,7 @@
         "It is the only one made in the bone marrow"
       ],
       "a2": 0,
-      "why": "Phagocytes, lymphocytes and plasma cells are all cells. A lysozyme is an enzyme that hydrolyses pathogens."
+      "why": "Phagocytes, lymphocytes and plasma cells are cells. Lysozyme is an enzyme that hydrolyses a component of bacterial cell walls."
     },
     {
       "t": "pick",
@@ -451,10 +453,10 @@
       "q": "Describe how a phagocyte destroys a pathogen after recognising it.",
       "marks": [
         "The phagocyte engulfs the pathogen, forming a phagosome",
-        "A lysosome fuses with the phagosome and releases lysozymes",
-        "The lysozymes hydrolyse the pathogen"
+        "A lysosome fuses with the phagosome and releases hydrolytic enzymes",
+        "The enzymes hydrolyse the pathogen"
       ],
-      "why": "Keep the words apart: a lysosome is the organelle, lysozymes are the enzymes."
+      "why": "A phagosome encloses the pathogen; a lysosome supplies hydrolytic enzymes that digest it."
     },
     {
       "t": "mcq",
@@ -472,10 +474,38 @@
         null,
         "Plasma cells release antibodies. Phagocytes do not.",
         "The vesicle stays in the cytoplasm. It does not enter the nucleus.",
-        "The phagocyte first digests the cell. Lysozymes hydrolyse it inside the vesicle."
+        "The phagocyte first digests the cell. Hydrolytic enzymes act inside the vesicle."
       ],
       "hint": "Which organelle contains hydrolytic enzymes?",
-      "why": "The dark cell is now inside a vesicle called a phagosome. A lysosome fuses with the phagosome and releases lysozymes, which hydrolyse the contents."
+      "why": "The dark cell is inside a vesicle called a phagosome. A lysosome fuses with it and releases hydrolytic enzymes, which digest the contents."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can opsonins help phagocytosis?",
+      "opts": [
+        "They coat a pathogen, making it easier for phagocytes to recognise and engulf",
+        "They digest pathogens inside red blood cells",
+        "They prevent phagocytes from contacting pathogens",
+        "They turn pathogens into antibodies"
+      ],
+      "a": 0,
+      "why": "Opsonins coat a pathogen and can promote its recognition and engulfment by phagocytes.",
+      "hintPrompt": "Think about how a coating could affect recognition by a phagocyte."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What role can cytokines have in an immune response?",
+      "opts": [
+        "They act as signals that can attract or activate phagocytes",
+        "They are phagosomes containing bacteria",
+        "They replace the nuclear DNA of a pathogen",
+        "They always act as antibodies"
+      ],
+      "a": 0,
+      "why": "Cytokines are signalling molecules. Some help attract or activate phagocytes.",
+      "hintPrompt": "Consider communication between immune cells."
     }
   ],
   "photos": {
@@ -514,7 +544,7 @@
         "choices": [
           [
             "right",
-            "A molecule, often a protein, that stimulates an immune response"
+            "A molecule, often a protein on a cell surface, recognised by the immune system that can trigger a specific immune response"
           ],
           [
             "antibody",
@@ -531,17 +561,17 @@
         ],
         "answer": "right",
         "hints": [
-          "Antigens stimulate the response; antibodies are made in response to them."
+          "Think about recognition by the immune system and what can follow."
         ],
-        "correct": "An antigen is a molecule (often a protein) that stimulates an immune response, such as the production of antibodies.",
+        "correct": "An antigen is recognised by the immune system and can trigger a specific immune response.",
         "retry": "Antibodies are proteins made in response to antigens.",
-        "model": "A molecule that stimulates an immune response.",
+        "model": "A molecule, often a protein on a cell surface, recognised by the immune system that can trigger a specific immune response.",
         "next": "ph-order"
       },
       "ph-order": {
         "route": "challenge",
         "title": "Phagocytosis in order",
-        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:22rem\"><img src=\"/assets/catchup-photos/phagocytosis-tem.webp\" width=\"640\" height=\"589\" alt=\"Transmission electron micrograph of a white blood cell. A large, dark, rounded cell sits inside its cytoplasm, surrounded by a membrane.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Dr Jeremy Skepper, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The electron micrograph shows a phagocyte that has engulfed another cell. Four events: (P) a lysosome fuses with the phagosome; (Q) the phagocyte engulfs the bacterium; (R) enzymes hydrolyse the bacterium; (S) the bacterium is enclosed in a phagosome.</p>",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:22rem\"><img src=\"/assets/catchup-photos/phagocytosis-tem.webp\" width=\"640\" height=\"589\" alt=\"Transmission electron micrograph of a white blood cell. A large, dark, rounded cell sits inside its cytoplasm, surrounded by a membrane.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Dr Jeremy Skepper, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The electron micrograph shows a phagocyte that has engulfed another cell. Separately, consider a phagocyte engulfing a bacterium. Four events: (P) a lysosome fuses with the phagosome; (Q) the phagocyte engulfs the bacterium; (R) enzymes hydrolyse the bacterium; (S) the bacterium is enclosed in a phagosome.</p>",
         "prompt": "What is the correct order?",
         "kind": "choice",
         "choices": [
@@ -574,7 +604,7 @@
       "ph-rate": {
         "route": "challenge",
         "title": "How many bacteria?",
-        "intro": "<p>In a simulated experiment, one phagocyte engulfed 6 bacteria in 15 minutes.</p>",
+        "intro": "<p>In a simulated experiment, one phagocyte engulfed 6 bacteria in 15 minutes. Assume 50 phagocytes each continue at that same constant rate for one hour.</p>",
         "prompt": "At this rate, how many bacteria would 50 phagocytes engulf in one hour?",
         "kind": "number",
         "answer": 1200,
@@ -591,7 +621,7 @@
       "ph-transplant": {
         "route": "challenge",
         "title": "Transplant rejection",
-        "intro": "<p>A patient receives a kidney from an unrelated donor. Their immune system attacks the kidney.</p>",
+        "intro": "<p>A patient receives a kidney whose surface antigens differ from their own. Their immune system attacks the kidney.</p>",
         "prompt": "Explain why the patient’s immune system recognises the donated kidney as foreign. (2 marks)",
         "kind": "written",
         "hints": [
@@ -604,26 +634,26 @@
       "ph-flu": {
         "route": "challenge",
         "title": "A new flu strain",
-        "intro": "<p>Every year, the influenza virus changes some of its surface antigens.</p>",
+        "intro": "<p>Influenza viruses can change their surface antigens over time.</p>",
         "prompt": "Explain why someone who had flu last year can catch flu again this year. (2 marks)",
         "kind": "written",
         "hints": [
           "Use the idea of antigen variability."
         ],
-        "criteria": "<p>Mark points:</p><ul><li>The virus’s antigens have changed (antigen variability).</li><li>Memory cells from last year no longer recognise the new antigens well, so there is no rapid response.</li></ul>",
-        "model": "The virus’s surface antigens have changed, so memory cells from last year’s infection no longer recognise them well. There is no rapid secondary response, so the person can become ill again.",
+        "criteria": "<p>Possible points:</p><ul><li>The virus’s antigens have changed (antigen variability).</li><li>Memory cells from an earlier infection may recognise the new antigens less effectively, so the secondary response can be reduced or delayed.</li></ul>",
+        "model": "If the virus’s surface antigens have changed sufficiently, existing memory cells may recognise the new strain less effectively. The secondary response can be reduced or delayed, so the person may become ill again.",
         "next": "ph-lysosome"
       },
       "ph-lysosome": {
         "route": "challenge",
         "title": "Lysosome enzymes",
-        "intro": "<p>In one rare condition, phagocytes engulf bacteria normally, but their lysosomes lack working enzymes.</p>",
+        "intro": "<p>In a simplified example, phagocytes engulf bacteria normally, but their lysosomes lack working enzymes. Assume lysosomal digestion is the main way these bacteria are destroyed in the cells.</p>",
         "prompt": "Which outcome is most likely?",
         "kind": "choice",
         "choices": [
           [
             "survive",
-            "Engulfed bacteria are not broken down, so infections persist"
+            "Engulfed bacteria are less effectively broken down and may persist"
           ],
           [
             "none",
@@ -642,9 +672,9 @@
         "hints": [
           "Which step needs lysosome enzymes?"
         ],
-        "correct": "Lysosome enzymes hydrolyse the bacterium in the phagosome. Without them, engulfed bacteria survive.",
+        "correct": "Lysosomal enzymes normally help digest bacteria inside the phagosome. Under the stated assumption, the bacteria are less effectively broken down and may persist.",
         "retry": "Engulfing still happens.",
-        "model": "Bacteria are not broken down.",
+        "model": "Engulfed bacteria are less effectively broken down and may persist.",
         "next": "ph-evaluate"
       },
       "ph-evaluate": {
@@ -656,8 +686,8 @@
         "hints": [
           "Calculate the percentage, then think about what the data cover."
         ],
-        "criteria": "<p>Mark points:</p><ul><li>For: with phagocytes, bacteria fell from 1,000 to 200, an 80% fall.</li><li>The sample without phagocytes barely fell (1,000 to 950), so phagocytes caused most of the fall.</li><li>Only one sample / one person / simulated data / other cells may also act, so “every person” is not supported.</li></ul><p>Any three.</p>",
-        "model": "With phagocytes the count fell from 1,000 to 200, an 80% fall, and without them it barely changed, so phagocytes caused most of the fall. But this is one sample, so it cannot show the same happens in every person.",
+        "criteria": "<p>Possible points:</p><ul><li>With phagocytes, the count fell from 1,000 to 200 per cm³, an 80% fall.</li><li>The comparison without phagocytes fell from 1,000 to 950, consistent with an effect of phagocytes, but other differences between samples could matter.</li><li>These simulated data do not establish the result for every person; controlled repeats and more samples would strengthen the evidence.</li></ul>",
+        "model": "With phagocytes the count fell by 80%, compared with 5% without them. The comparison is consistent with a role for phagocytes, but other differences between the samples could matter. Simulated data from one comparison do not establish the same result for every person; controlled repeats and more samples are needed.",
         "next": null
       }
     },
@@ -687,51 +717,73 @@
   "questionEvidence": [
     {
       "position": 1,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 2,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 3,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 4,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 5,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 6,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 7,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 8,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 9,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 10,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 11,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
     },
     {
       "position": 12,
-      "status": "individual-review-outstanding"
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original AQA-site practice checked against OCR H420 v4.1 4.1.1(e); this is not an OCR mark scheme."
+    },
+    {
+      "position": 13,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420 v4.1 4.1.1(e) names opsonins; H420/03 June 2025 Q7(b)(iv) credits the term."
+    },
+    {
+      "position": 14,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420 v4.1 4.1.1(e) names cytokines; H420/02 June 2024 Q19(a)(ii) credits interleukin/cytokine stimulation of phagocytosis."
     }
   ],
   "remaining": [
@@ -739,5 +791,42 @@
     "Copy and adapt the linked immune-response worked example and independent practice.",
     "Add and review OCR-specific content including neutrophils, cytokines, opsonins and blood-smear observation.",
     "Build and test Learn, Revise, Challenge and supporting routes with separate OCR progress."
+  ],
+  "challengeEvidence": [
+    {
+      "id": "ph-antigen",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-order",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-rate",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-transplant",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-flu",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-lysosome",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    },
+    {
+      "id": "ph-evaluate",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice reviewed for OCR H420 v4.1 4.1.1(e); simulated data are not presented as experimental results."
+    }
   ]
 }

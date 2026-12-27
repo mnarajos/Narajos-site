@@ -35,3 +35,11 @@ Challenge task. It applies the owner's agreed antigen definition and qualifies
 immune memory and antigen presentation in the copied guided teaching. The
 individual questions, other teaching and all linked activities still need
 review and OCR adaptation; there is no learner route yet.
+
+The 12 copied phagocytosis question positions and seven Challenge tasks have
+had an initial scientific and OCR-scope review. The immune-response answer now
+allows for autoimmunity, the source-based comparison no longer predicts marks,
+and the simulated Challenge data do not claim to prove causation. Added two
+original working questions on the named OCR opsonin and cytokine roles, with
+OCR 2025 and 2024 evidence recorded. The source remains untouched. Rendering,
+linked activities, figures and the rest of the scientific review remain open.
