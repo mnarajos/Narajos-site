@@ -241,6 +241,9 @@ export async function checkAssessmentJourneys(browser,base) {
     assert.match(await micro.locator("#msg").innerText(),/Check the unit/);
     await number.fill("100 µm");
     await micro.locator("#act").click();
+    assert.match(await micro.locator("#msg").innerText(),/unit given is mm/i);
+    await number.fill("0.1 mm");
+    await micro.locator("#act").click();
     assert.match(await micro.locator("#fb").innerText(),/Correct!/);
     await micro.close();
     const check=page.locator("#act");

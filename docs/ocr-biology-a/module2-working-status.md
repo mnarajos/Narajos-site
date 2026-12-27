@@ -166,7 +166,9 @@ OCR work merely because an initial coverage addition exists.
 - Water and ions Learn: corrected an inherited gate that referred to only four
   ions, and added OCR's full named-ion list to the copied take-home points.
   OCR H420 2.1.2(p) names ten ions and expects their symbols to be recognised;
-  the copied AQA examples remain in place. Figures and the linked thermal
-  Challenge still need their individual review.
+  the copied AQA examples remain in place. Reviewed the solvent, hydrolysis
+  and thermal diagrams and the three linked thermal Challenge tasks; verified
+  the generated Challenge and word help against their sources. The lesson
+  remains In development for the owner’s review.
 - Enzyme-rate hints: moved the initial-rate equation onto its own line and
   removed attached punctuation while retaining the tangent explanation.
