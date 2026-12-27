@@ -188,11 +188,11 @@
       },
       'tl-atp': {
         route: 'challenge', title: 'The role of ATP',
-        intro: '<p>A cell is treated with a chemical that stops ATP production. Translation stops.</p>',
+        intro: '<p>In a simplified experiment, ATP becomes depleted in a cell and translation stops.</p>',
         prompt: 'Which statement explains why translation needs ATP?', kind: 'choice',
         choices: [['energy', 'ATP provides energy, for example to attach amino acids to tRNA'], ['base', 'ATP supplies the bases for the anticodons'], ['carry', 'ATP carries amino acids to the ribosome'], ['code', 'ATP is part of the codon that starts translation']],
         answer: 'energy', hints: ['What does hydrolysis of ATP release?'],
-        correct: 'ATP provides the energy needed, for example to attach amino acids to tRNA and to form peptide bonds.', retry: 'tRNA carries the amino acids. What does ATP provide?',
+        correct: 'ATP is used to attach amino acids to tRNA. Energy stored in the aminoacyl-tRNA helps drive peptide-bond formation.', retry: 'tRNA carries the amino acids. What does ATP provide?',
         model: 'ATP provides energy, for example to attach amino acids to tRNA.', next: 'tl-explain'
       },
       'tl-explain': {
@@ -201,7 +201,7 @@
         prompt: 'Describe how a ribosome joins the first two amino acids of this polypeptide. (4 marks)', kind: 'written',
         hints: ['Start with the tRNAs. What must match the codons, and what does each tRNA carry?'],
         criteria: marks(['A tRNA with the anticodon UAC, complementary to the codon AUG, binds and brings methionine.', 'A second tRNA with an anticodon complementary to CCU (GGA) brings proline.', 'A peptide bond forms between the two amino acids (condensation reaction).', 'Using energy from ATP / the ribosome moves along to the next codon and the first tRNA leaves.']),
-        model: 'A tRNA with the anticodon UAC, complementary to AUG, binds and brings methionine. A second tRNA with anticodon GGA, complementary to CCU, brings proline. A peptide bond forms between methionine and proline by condensation, using energy from ATP. The ribosome moves along the mRNA and the first tRNA leaves.', next: 'tl-stop'
+        model: 'A tRNA with the anticodon UAC, complementary to AUG, binds and brings methionine. A second tRNA with anticodon GGA, complementary to CCU, brings proline. A peptide bond forms between methionine and proline by condensation. ATP is used to attach amino acids to their tRNAs. The ribosome moves along the mRNA and the first tRNA leaves.', next: 'tl-stop'
       },
       'tl-stop': {
         route: 'challenge', title: 'An early stop',
@@ -224,8 +224,8 @@
         intro: `${tetracyclineTable}<p>A student concludes: “Tetracycline cannot affect protein synthesis in humans.”</p>`,
         prompt: 'Use the data and your knowledge of cells to evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['Compare the two cell types. Are human ribosomes all the same type? How strong is the evidence?'],
-        criteria: marks(['For: protein synthesis in human cells fell only to 95%, compared with 10% in bacteria.', 'For: bacterial (70S) ribosomes are smaller than human cytoplasmic (80S) ribosomes, so tRNA binding may be affected differently.', 'Against: synthesis in human cells still fell by 5%, so it was affected slightly.', 'Against: mitochondria contain 70S ribosomes, like bacteria.', 'Against: simulated data / one concentration / no repeats.']) + '<p>Any three, including at least one point for and one against.</p>',
-        model: 'Protein synthesis in human cells stayed at 95%, compared with 10% in bacteria, which fits tetracycline affecting bacterial 70S ribosomes more than human 80S ribosomes. But synthesis in human cells still fell by 5%, and mitochondria contain 70S ribosomes, so “cannot affect” is not shown. These are simulated results from one concentration.', next: null
+        criteria: marks(['For: protein synthesis in human cells fell only to 95%, compared with 10% in bacteria.', 'For: bacterial (70S) and human cytoplasmic (80S) ribosomes differ, which may affect how the antibiotic binds.', 'Against: synthesis in human cells was 5% lower than the control in these simulated data, though no repeats are shown.', 'Against: mitochondria contain 70S ribosomes, like bacteria.', 'Against: simulated data / one concentration / no repeats.']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Protein synthesis in human cells stayed at 95%, compared with 10% in bacteria, which fits tetracycline affecting bacterial 70S ribosomes more than human 80S ribosomes. The simulated human-cell result is 5% lower than the control, and mitochondria contain 70S ribosomes, so “cannot affect” is not established. These are simulated results from one concentration.', next: null
       }
     },
     mutation: {

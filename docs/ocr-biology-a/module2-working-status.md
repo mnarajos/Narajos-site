@@ -83,6 +83,7 @@ OCR work merely because an initial coverage addition exists.
   implying that a polymerase inhibitor instantly prevents every tumour cell
   from dividing. The pinned source is unchanged; all practice questions and
   accessibility checks passed in the browser.
+- Translation Challenge: reviewed all eight copied tasks, their codon reading, bond count and simulated antibiotic calculation. Clarified ATP depletion as a simplified scenario, energy transfer via aminoacyl-tRNA, and the limits of one simulated antibiotic comparison without repeats. The copied AQA source is unchanged. Learn, figures, exam support and linked practice remain to be reviewed.
 - Genetic code: compared the 17 working Revise positions with OCR 2.1.3(f–g)
   and the June 2025 H420/03 splicing mark scheme. Corrected the overlapping-code
   error-spotting item, qualified universality and coding-region assumptions,
