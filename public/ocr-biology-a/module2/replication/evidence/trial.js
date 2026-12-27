@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('replication-evidence-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');leave=window.OcrReplicationEvidence.mount(host,{task:p.get('task')});}window.addEventListener('hashchange',mount);mount();})();

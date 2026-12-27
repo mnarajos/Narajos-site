@@ -27,6 +27,8 @@ jobs:
           node scripts/ocr-molecules-expansion-copy.mjs --verify
           node scripts/ocr-diversity-support-source-copy.mjs --verify
           node scripts/ocr-diversity-lessons-source-copy.mjs --verify
+          node scripts/ocr-gene-expression-lessons-source-copy.mjs --verify
+          node scripts/ocr-gene-expression-support-source-copy.mjs --verify
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify
@@ -52,6 +54,10 @@ jobs:
           node scripts/ocr-water-lesson-support-source-copy.mjs --verify
           node scripts/build-ocr-water-thermal-pilot.mjs --verify
           node scripts/build-ocr-water-vocabulary.mjs --verify
+          node scripts/build-ocr-replication-evidence-pilot.mjs --verify
+          node scripts/build-ocr-replication-evidence-practice.mjs --verify
+          node scripts/build-ocr-replication-vocabulary.mjs --verify
+          node scripts/check-ocr-replication-working-copy.mjs
           node scripts/check-ocr-water-lesson-working-copy.mjs
           node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
           node scripts/check-ocr-enzyme-factors-working-copy.mjs

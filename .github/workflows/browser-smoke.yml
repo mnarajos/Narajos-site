@@ -768,6 +768,8 @@ jobs:
           node scripts/check-ocr-enzyme-factors-revise-bank.mjs
           node scripts/check-ocr-water-lesson-browser.mjs
           node scripts/check-ocr-water-lesson-revise-bank.mjs
+          node scripts/check-ocr-replication-browser.mjs
+          node scripts/check-ocr-replication-revise-bank.mjs
           node scripts/check-ocr-tests-browser.mjs
           node scripts/check-ocr-tests-revise-bank.mjs
           node scripts/check-ocr-tests-revise-session.mjs
@@ -824,6 +826,8 @@ jobs:
           node scripts/check-ocr-enzyme-evidence.mjs
           node scripts/check-ocr-enzyme-evidence-routes.mjs
           node scripts/check-ocr-enzyme-evidence-practice.mjs
+          node scripts/check-ocr-replication-evidence.mjs
+          node scripts/check-ocr-replication-practice.mjs
 
   ocr-cell-division:
     needs: scope

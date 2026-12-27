@@ -1,0 +1,468 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.3(f)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "code",
+    "title": "The genetic code",
+    "spec": "3.4.1",
+    "needs": [
+      "dnachrom"
+    ],
+    "key": [
+      "A sequence of three DNA bases, called a <b>triplet</b>, codes for a specific amino acid.",
+      "The genetic code is <b>nearly universal</b>: almost all organisms use the same triplet assignments. AQA calls this property universal. The code is also <b>non-overlapping</b> (each base is part of only one triplet in a reading frame) and <b>degenerate</b> (more than one triplet codes for most amino acids).",
+      "In eukaryotes, much of the nuclear DNA is <b>non-coding</b>: it does not code for polypeptides (or for functional RNA such as tRNA and rRNA). There are <b>multiple repeats</b> of base sequences <b>between</b> genes.",
+      "Within a gene, only some sequences, called <b>exons</b>, code for amino acids. These are separated by non-coding sequences called <b>introns</b>. Introns are non-coding, but they lie inside genes, so they are not the repeats between genes."
+    ],
+    "gate": "Degenerate explains silent mutations; non-overlapping explains frameshifts. These words do real work later in the topic.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: a gene is a section of DNA that codes for…",
+      "opts": [
+        "a protein",
+        "a carbohydrate",
+        "a lipid",
+        "a vitamin"
+      ],
+      "a": 0,
+      "why": "A gene codes for a sequence of amino acids, which makes a protein."
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each property of the genetic code to its meaning.",
+      "pairs": [
+        [
+          "Universal",
+          "The same triplet codes for the same amino acid in all organisms"
+        ],
+        [
+          "Non-overlapping",
+          "Each base is read as part of only one triplet"
+        ],
+        [
+          "Degenerate",
+          "Most amino acids are coded for by more than one triplet"
+        ]
+      ],
+      "why": "Universal, non-overlapping and degenerate – learn the meaning of each."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A gene has 900 bases in its coding sequence (exons), including a stop triplet. How many amino acids are coded for?",
+      "a": 299,
+      "unit": "amino acids",
+      "why": "⟦900|3⟧ = 300 triplets. One is a stop triplet, which does not code for an amino acid, so 299.",
+      "alt": "a4-code-2"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Look at the table. GGC and GGA both code for glycine. Which property of the code does this show?",
+      "opts": [
+        "Degenerate",
+        "Universal",
+        "Non-overlapping"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "More than one triplet can code for the same amino acid",
+        "The same codon works in every organism",
+        "Each base is only read once",
+        "The codons are read in groups of three bases, one after another"
+      ],
+      "a2": 0,
+      "why": "Two different codons for one amino acid shows the code is degenerate.",
+      "fig": "codonTable",
+      "fixed": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A human gene is inserted into a bacterium, which then makes the human protein. Which property of the genetic code makes this possible?",
+      "opts": [
+        "It is universal",
+        "It is degenerate",
+        "It is non-overlapping",
+        "It contains introns"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Degenerate means several triplets code for one amino acid.",
+        "Non-overlapping means each base is read once.",
+        "Bacteria cannot remove introns, so they are a problem, not the reason."
+      ],
+      "why": "Because the code is universal, the bacterium reads the human gene’s triplets as the same amino acids."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A human gene is inserted into a bacterial cell, and the bacterial cell makes the human protein. Explain why the bacterial cell can do this. (2 marks)",
+      "marks": [
+        "The genetic code is universal: the same triplets code for the same amino acids in bacteria and humans",
+        "Transcription and translation work in the same way in both (for example, the bacterial ribosomes can translate human mRNA)",
+        "Or, if neither of those is stated: protein synthesis is universal"
+      ],
+      "why": "“DNA is universal” on its own does not earn the mark. Say that the same triplets code for the same amino acids in all species, or that transcription and translation are the same in humans and bacteria."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each description: exon or intron?",
+      "cats": [
+        "Exon",
+        "Intron"
+      ],
+      "items": [
+        [
+          "Codes for amino acids",
+          0
+        ],
+        [
+          "Remains in the mature mRNA",
+          0
+        ],
+        [
+          "Non-coding sequence within a gene",
+          1
+        ],
+        [
+          "Removed by splicing",
+          1
+        ]
+      ],
+      "why": "Exons are expressed; introns are in between and are removed."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about non-coding DNA.",
+      "text": "In eukaryotes, much of the nuclear DNA does not code for {polypeptides}. Between genes there are multiple {repeats} of base sequences. Within genes, the coding sequences are called {exons} and the non-coding sequences are called {introns}.",
+      "extra": [
+        "proteins only",
+        "codons"
+      ],
+      "why": "Non-coding DNA: repeats between genes, introns within genes."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about the genetic code.",
+      "text": "The genetic code is overlapping, so each base is read as part of three different triplets.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "overlapping"
+        ]
+      ],
+      "why": "The code is non-overlapping: each base belongs to only one triplet."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which word is the odd one out?",
+      "opts": [
+        "Intron",
+        "Universal",
+        "Degenerate",
+        "Non-overlapping"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is a section of DNA",
+        "It is the only one that applies to the DNA of all living organisms",
+        "It is the only one about amino acids",
+        "It is the only one about triplets"
+      ],
+      "a2": 0,
+      "why": "Universal, degenerate and non-overlapping are properties of the code. An intron is a non-coding sequence."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A sequence of DNA is ATG TTT GGC. One base is added after the first triplet. What happens to the triplets that follow?",
+      "teaching": "#catchup-a4-mutation",
+      "opts": [
+        "The reading frame shifts",
+        "Only one triplet is read in a different position",
+        "The reading frame stays the same"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The code is read in threes without overlapping, so the grouping of later bases shifts",
+        "The code is degenerate, so the amino acids coded for by later triplets stay the same",
+        "The code is universal, so the same amino acids are still coded for",
+        "The added base is removed from the mRNA during splicing"
+      ],
+      "a2": 0,
+      "why": "Adding or deleting a base shifts the reading frame: a frameshift.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Explain what is meant by the genetic code being degenerate.” (1 mark) Which answer would score more marks?",
+      "cards": [
+        "Most amino acids are coded for by more than one triplet.",
+        "Each amino acid is coded for by a triplet of three bases."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B describes the triplet code, not degeneracy",
+        "B does not mention amino acids",
+        "A says ‘more than one’, but any answer about triplets scores",
+        "A is shorter, so it is clearer"
+      ],
+      "a2": 0,
+      "why": "Degenerate = most amino acids have more than one triplet.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each feature of the genetic code to its meaning.",
+      "pairs": [
+        [
+          "Degenerate",
+          "More than one triplet codes for the same amino acid"
+        ],
+        [
+          "Non-overlapping",
+          "Each base is part of only one triplet"
+        ],
+        [
+          "Universal",
+          "The same triplet codes for the same amino acid in all organisms"
+        ],
+        [
+          "Intron",
+          "Non-coding base sequence within a gene"
+        ],
+        [
+          "Exon",
+          "Coding base sequence within a gene"
+        ]
+      ],
+      "decoys": [
+        "Each triplet codes for more than one amino acid"
+      ],
+      "why": "Degeneracy is why some substitution mutations are silent: the new triplet may code for the same amino acid."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A gene has 900 bases in its exons. Ignoring the stop triplet, what is the maximum number of amino acids in the polypeptide it codes for?",
+      "opts": [
+        "300",
+        "900",
+        "450",
+        "2700"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Three bases, not one, code for each amino acid.",
+        "The code is a triplet code, not a doublet code.",
+        "Divide by three; do not multiply."
+      ],
+      "why": "The code is a triplet code and non-overlapping: ⟦900|3⟧ = 300. (In practice a stop triplet makes it 299.)"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A gene has 600 bases in its coding sequence (exons), including a stop triplet. How many amino acids are coded for?",
+      "a": 199,
+      "unit": "amino acids",
+      "why": "⟦600|3⟧ = 200 triplets. One is a stop triplet, which does not code for an amino acid, so 199.",
+      "alt": "a4-code-2"
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Define non-coding base sequences of DNA and describe where the multiple repeats of base sequences are positioned in the genome.",
+      "marks": [
+        "Non-coding sequences are DNA that does not code for polypeptides (or for functional RNA)",
+        "The multiple repeats are positioned between genes"
+      ],
+      "why": "Refer to DNA and say what it does not code for: “base sequences that code for nothing” is not enough. Introns lie inside genes, so they are not where the repeats are."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "The genetic code is universal, non-overlapping and degenerate. Describe what each of these terms means.",
+      "marks": [
+        "Universal: the same triplet always codes for the same amino acid",
+        "Non-overlapping: each base is part of only one triplet",
+        "Degenerate: more than one triplet codes for most amino acids"
+      ],
+      "why": "Say triplet or codon, not “the code is the same”. “Bases are only read once” is accepted for non-overlapping."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "What is meant by the genetic code being degenerate?",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "More than one triplet produces the same amino acid",
+        "Each triplet codes for more than one amino acid",
+        "More than one base codes for each amino acid",
+        "More than one triplet codes for the same amino acid"
+      ],
+      "a": 3,
+      "fb": [
+        "The idea is close, but ‘produces’ is rejected. Triplets do not make amino acids.",
+        "This is the wrong way round. Each triplet codes for only one amino acid.",
+        "The answer must say ‘triplet’ or ‘codon’, not ‘base’.",
+        null
+      ],
+      "hint": "Two answers are nearly the same. Look closely at the verb.",
+      "why": "Triplets code for amino acids. They do not produce them.",
+      "write": "More than one triplet (codon) codes for the same amino acid.",
+      "from": "AQA report and mark scheme, June 2018, Paper 1: ‘bases’ and ‘produce’ were common errors, and ‘produces’ was rejected."
+    }
+  ],
+  "takeHome": [
+    "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
+    "In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
+    "Within a gene, exons code for amino acids and are separated by non-coding introns.",
+    "The code is degenerate, so a change of one base may still give the same amino acid."
+  ],
+  "vocabulary": [
+    {
+      "id": "triplet",
+      "term": "Triplet (DNA)",
+      "meaning": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+      "topics": [
+        4
+      ],
+      "prerequisites": [
+        "dnachrom",
+        "proteins"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+      ],
+      "catchup": "#catchup-a4-code",
+      "variants": [
+        "triplet",
+        "triplets",
+        "base triplet",
+        "base triplets",
+        "DNA triplet"
+      ],
+      "match": {
+        "cue": "DNA|base|code|codon|amino acid"
+      },
+      "here": "A triplet can correspond to a stop instruction."
+    },
+    {
+      "id": "codon",
+      "term": "Codon",
+      "meaning": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "dnachrom",
+        "proteins"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+      ],
+      "catchup": "#catchup-a4-code",
+      "variants": [
+        "codons"
+      ]
+    },
+    {
+      "id": "degenerate-genetic-code",
+      "term": "Degenerate genetic code",
+      "meaning": "More than one codon can specify the same amino acid.",
+      "topics": [
+        4
+      ],
+      "prerequisites": [
+        "dnachrom",
+        "proteins"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+      ],
+      "catchup": "#catchup-a4-code",
+      "variants": [
+        "degenerate",
+        "degeneracy"
+      ],
+      "match": {
+        "cue": "code|triplet|codon|amino acid|silent|substitution"
+      },
+      "example": "The messenger RNA codons GGU and GGC both specify glycine."
+    },
+    {
+      "id": "non-overlapping-genetic-code",
+      "term": "Non-overlapping genetic code",
+      "meaning": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
+      "topics": [
+        4
+      ],
+      "prerequisites": [
+        "dnachrom",
+        "proteins"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+      ],
+      "catchup": "#catchup-a4-code",
+      "variants": [
+        "non-overlapping"
+      ],
+      "match": {
+        "cue": "genetic code|codon|triplet|bases"
+      }
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/gene-expression-support-source.json"
+}
