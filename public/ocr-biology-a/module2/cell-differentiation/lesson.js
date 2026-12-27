@@ -89,7 +89,7 @@ window.OcrSpecialisedCopy = {
       [
         "Which statement about differentiation is correct?",
         "Many plant cells can keep differentiating throughout life",
-        "Many types of plant cell can differentiate throughout life, because some plant cells can develop into any type of plant cell.",
+        "Plants retain meristems containing cells that can divide and produce cells that differentiate throughout the plant’s life.",
         [
           "Most animal cells keep differentiating throughout life",
           "Most animal cells differentiate early in life and then lose the ability to change."
@@ -106,10 +106,10 @@ window.OcrSpecialisedCopy = {
       [
         "How are tissues and organs related?",
         "Tissues work together to form an organ",
-        "Cells of the same type form a tissue, and tissues work together as an organ.",
+        "A tissue is a group of cells working together; different tissues work together in an organ.",
         [
           "An organ is made of cells of one type only",
-          "That describes a tissue. An organ is made of different tissues."
+          "A tissue contains cells working together. An organ contains different tissues."
         ],
         [
           "A tissue is made of several organs together",
@@ -117,7 +117,7 @@ window.OcrSpecialisedCopy = {
         ],
         [
           "Organs are groups of cells that are identical",
-          "Cells of the same type form a tissue. An organ contains several tissues."
+          "A tissue contains cells working together. An organ contains several tissues."
         ]
       ]
     ],
@@ -379,7 +379,7 @@ window.OcrSpecialisedCopy = {
         "Mature animal cells divide mainly to grow new organs"
       ],
       "a": 0,
-      "why": "Many types of plant cell can differentiate throughout life, because some plant cells can develop into any type of plant cell.",
+      "why": "Plants retain meristems containing cells that can divide and produce cells that differentiate throughout the plant’s life.",
       "fb": [
         null,
         "Most animal cells differentiate early in life and then lose the ability to change.",
@@ -398,12 +398,12 @@ window.OcrSpecialisedCopy = {
         "Organs are groups of cells that are identical"
       ],
       "a": 0,
-      "why": "Cells of the same type form a tissue, and tissues work together as an organ.",
+      "why": "A tissue is a group of cells working together; different tissues work together in an organ.",
       "fb": [
         null,
-        "That describes a tissue. An organ is made of different tissues.",
+        "A tissue contains cells working together. An organ contains different tissues.",
         "It is the other way round. An organ is made of tissues.",
-        "Cells of the same type form a tissue. An organ contains several tissues."
+        "A tissue contains cells working together. An organ contains several tissues."
       ]
     },
     {

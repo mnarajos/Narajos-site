@@ -61,7 +61,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "Chloroplasts",
-        "Chloroplasts make glucose in photosynthesis. They do not release energy from it."
+        "Chloroplasts absorb light for photosynthesis; most energy released by aerobic respiration is released in mitochondria."
       ],
       [
         "The cell wall",
@@ -75,7 +75,7 @@ window.OcrSpecialisedCopy = {
         "Differentiation lets a cell develop the structures it needs, so it is adapted to its function.",
         [
           "Copy its DNA to make a new cell",
-          "Copying DNA to make new cells is mitosis, not differentiation."
+          "DNA is copied before mitosis; mitosis is nuclear division, not differentiation."
         ],
         [
           "Change into any other type of cell later",
@@ -83,7 +83,7 @@ window.OcrSpecialisedCopy = {
         ],
         [
           "Take in water by the process of osmosis",
-          "Any cell can take in water by osmosis. This is not what differentiation does."
+          "Water can move by osmosis across a partially permeable cell membrane; this does not define differentiation."
         ]
       ],
       [
@@ -100,13 +100,13 @@ window.OcrSpecialisedCopy = {
         ],
         [
           "DNA that makes the tail of the sperm cell",
-          "The DNA is in the nucleus. The acrosome holds enzymes."
+          "Most DNA is in the nucleus; mitochondria also contain a small amount. The acrosome holds enzymes."
         ]
       ],
       [
-        "Why is a xylem cell strengthened with lignin?",
-        "It carries water upwards and gives support",
-        "Xylem cells are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
+        "How does lignin in the walls of xylem vessels help the plant?",
+        "It strengthens the vessels, helping prevent their collapse and support the plant",
+        "Lignin strengthens vessel walls, helping them resist collapse and supporting the plant.",
         [
           "It lets sugars pass between cells through pores",
           "That describes a phloem cell, which has end walls with pores."
@@ -211,7 +211,7 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "Proteins are made at ribosomes.",
-        "Genetic material is in the nucleus, not the mitochondria.",
+        "Most of the sperm’s genetic material is in its nucleus; mitochondria also contain a small amount of DNA.",
         "Mitochondria use food in respiration; they do not store it."
       ],
       "why": "Mitochondria release energy by respiration, which powers the tail."
@@ -268,7 +268,7 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "Sugars are moved in the phloem, not the xylem.",
-        "Osmosis needs a living cell with a membrane – xylem cells are dead tubes.",
+        "Osmosis requires a partially permeable membrane, but the mature xylem vessel elements have lost their cell contents and membranes.",
         "Mineral ions are absorbed from the soil, not made in the xylem."
       ],
       "why": "With nothing blocking the tube, water and mineral ions move up the plant easily."
@@ -288,7 +288,7 @@ window.OcrSpecialisedCopy = {
         null,
         "Osmosis benefits from a large surface area, but it doesn’t need energy from mitochondria.",
         "Nerve cells are long and branched; nothing here suggests that.",
-        "Storage cells don’t need a large surface area or many mitochondria."
+        "Storage cells are adapted for storage; a large surface area and many mitochondria particularly suggest active uptake."
       ],
       "why": "A large surface area helps absorption, and many mitochondria release the energy that active transport needs."
     },
@@ -370,7 +370,7 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "The nucleus contains the genetic material. It does not release energy from glucose.",
-        "Chloroplasts make glucose in photosynthesis. They do not release energy from it.",
+        "Chloroplasts absorb light for photosynthesis; most energy released by aerobic respiration is released in mitochondria.",
         "The cell wall strengthens plant cells. It does not release energy."
       ]
     },
@@ -388,9 +388,9 @@ window.OcrSpecialisedCopy = {
       "why": "Differentiation lets a cell develop the structures it needs, so it is adapted to its function.",
       "fb": [
         null,
-        "Copying DNA to make new cells is mitosis, not differentiation.",
+        "DNA is copied before mitosis; mitosis is nuclear division, not differentiation.",
         "Most animal cells lose the ability to change once they have differentiated.",
-        "Any cell can take in water by osmosis. This is not what differentiation does."
+        "Water can move by osmosis across a partially permeable cell membrane; this does not define differentiation."
       ]
     },
     {
@@ -415,15 +415,15 @@ window.OcrSpecialisedCopy = {
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Why is a xylem cell strengthened with lignin?",
+      "q": "How does lignin in the walls of xylem vessels help the plant?",
       "opts": [
-        "It carries water upwards and gives support",
+        "It strengthens the vessels, helping prevent their collapse and support the plant",
         "It lets sugars pass between cells through pores",
         "It increases the surface area for taking in water",
         "It releases energy for the movement of the cell"
       ],
       "a": 0,
-      "why": "Xylem cells are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
+      "why": "Lignin strengthens the vessel walls, helping them resist collapse as water moves through them and supporting the plant.",
       "fb": [
         null,
         "That describes a phloem cell, which has end walls with pores.",

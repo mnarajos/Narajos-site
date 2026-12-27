@@ -146,3 +146,9 @@ OCR work merely because an initial coverage addition exists.
   occurred, and that differential transcription is one possible explanation
   rather than the only mechanism. Checked the Challenge at mobile and desktop
   widths and exercised all practice questions and accessibility checks.
+- Specialised cells and differentiation Learn: the copied per-option feedback
+  is now displayed after an incorrect answer and restored after a reload.
+  Corrected the copied explanations about mitochondria, DNA replication,
+  osmosis, lignin, plant meristems and tissues. The original photos, teaching
+  positions and questions remain; their broader visual and teaching review is
+  still open.
