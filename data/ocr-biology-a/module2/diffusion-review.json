@@ -99,7 +99,7 @@
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "Why do ions need channel proteins?",
+        "prompt": "Why do ions usually need a transport protein to cross the bilayer?",
         "options": [
           [
             "They are charged, so the hydrophobic core repels them",
@@ -119,7 +119,7 @@
           ]
         ],
         "answer": 0,
-        "why": "A water-filled pore lets charged ions through.",
+        "why": "The hydrophobic core resists charged ions; specific channel or carrier proteins allow ions to cross.",
         "hints": [
           "Ions are charged."
         ]
@@ -175,7 +175,7 @@
           ]
         ],
         "answer": 0,
-        "why": "Diffusion is passive, so it does not need ATP.",
+        "why": "Facilitated diffusion is passive and does not directly use ATP.",
         "hints": [
           "Does it use ATP?"
         ]
@@ -313,7 +313,7 @@
     "key": [
       "<b>Simple diffusion</b>: the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar or lipid-soluble molecules such as oxygen and carbon dioxide can cross this way.",
       "<b>Facilitated diffusion</b> uses <b>channel proteins</b> (water-filled pores for specific substances) or <b>carrier proteins</b> (which change shape when a specific substance binds).",
-      "Both are passive: they do not use ATP.",
+      "Both are passive: they do not directly use ATP.",
       "The rate of movement depends on the surface area, the difference in concentration and the number of channel or carrier proteins."
     ],
     "gate": "Facilitated diffusion uses membrane proteins but, unlike active transport, does not require ATP directly.",
@@ -888,8 +888,8 @@
   },
   "takeHome": [
     "Diffusion is the net movement of particles down a concentration gradient and does not directly use ATP.",
-    "Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
-    "Sodium ions and glucose cannot pass through the hydrophobic tails, so they need a protein channel or carrier."
+    "Small non-polar and lipid-soluble molecules can cross the bilayer. Ions and many larger polar molecules cross using proteins. Water can cross the bilayer and also moves through aquaporin channels.",
+    "Sodium ions and glucose do not cross the hydrophobic core readily; they can cross using specific transport proteins."
   ],
   "sourceExamTraps": [
     {

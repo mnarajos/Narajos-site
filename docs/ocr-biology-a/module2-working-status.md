@@ -54,6 +54,7 @@ OCR work merely because an initial coverage addition exists.
   positive qualitative Benedict's test to allow the colour range, while
   retaining the original method comparison and credited handbook example.
   The rest of this linked simulation still needs individual review.
+- Diffusion Learn: reviewed the copied model, checks and practice tasks. Clarified that water can cross the lipid bilayer as well as through aquaporins, that ions may use channels or carriers, and that passive diffusion does not directly use ATP. The source remains intact; figures, exam support and linked activities still need review.
 - Diffusion: compared the 15 working Revise positions with OCR 2.1.5(d),
   qualifying direct ATP use, membrane transport routes and the conditions
   needed for increasing membrane area to increase facilitated diffusion.
