@@ -101,6 +101,10 @@ OCR work merely because an initial coverage addition exists.
   and made the lactose example's starting concentration explicit. The
   evaluation no longer claims the drink is symptom-free for most people or
   decides how the label is legally defined. Linked activities remain open.
+- Sugars support: checked the α/β glucose and disaccharide diagrams, the
+  open-chain D-ribose Fischer projection, the word help and the α-1,4 maltose
+  exam guidance against the lesson and recorded OCR mark-scheme evidence.
+  The generated word help verifies; other linked activities remain open.
 - Lipids: compared all 22 working Revise positions with OCR 2.1.2(h–j,q),
   including the credited photo question. Qualified the glycerol-based model,
   polymer comparison, tail packing and emulsion-test context. Figures and
