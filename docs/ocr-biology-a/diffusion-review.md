@@ -4,7 +4,10 @@ The full AQA source copy is `data/ocr-biology-a/module2/diffusion-source.json`;
 it is not a finished OCR lesson. OCR Biology A H420 v4.1 2.1.5(d) names
 simple and facilitated diffusion as passive, and requires practical
 investigations into factors affecting diffusion rates in model cells. The
-existing copy does not teach the model-cell investigation fully: add it to the
+existing diffusion copy does not teach the model-cell investigation fully. The
+complete overlapping AQA surface-area-to-volume lesson, including its agar-cube
+activities, is now also preserved in `data/ocr-biology-a/module2/model-cell-aqa-source.json`.
+Review and adapt that source and add the model-cell investigation to the
 copied lesson and supporting practice before presenting the lesson as ready.
 
 First review of the 15 copied topic-question positions:

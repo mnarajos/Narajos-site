@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const base='data/ocr-biology-a/module2/';
+const source=JSON.parse(readFileSync(base+'diffusion-source.json','utf8'));
+const review=JSON.parse(readFileSync(base+'diffusion-review.json','utf8'));
+assert.equal(review.status,'working-copy-not-for-learner-display');
+assert.equal(review.sourceCommit,source.sourceCommit);
+assert.deepEqual(review.questions.map(q=>q.t),source.revise.map(q=>q.t));
+assert.equal(review.family.model.length,source.teachingFamily.model.length);
+assert.equal(review.family.checks.length,source.teachingFamily.checks.length);
+assert.equal(review.family.tasks.length,source.teachingFamily.tasks.length);
+assert.deepEqual(review.family.stepFigures,source.teachingFamily.stepFigures);
+assert.deepEqual(review.challenge.ids,source.challenge.ids);
+assert.deepEqual(review.sourceExamTraps,source.examTraps);
+assert(review.remaining.some(item=>item.includes('model-cell')));
+console.log('Diffusion working copy retains every source question, Learn step, Challenge and source exam trap; still awaiting review.');
