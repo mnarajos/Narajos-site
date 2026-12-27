@@ -64,5 +64,8 @@ try {
   const runtimeFailure=checkRun(false);const runtimeException=JSON.parse(runtimeFailure.stderr.split('current hashes: ')[1]);
   runtimeException.reason='The reviewed OCR bank is derived from the existing AQA question set.';
   put(manifestFile,JSON.stringify({pairs:[withRuntime],exceptions:[runtimeException]}));checkRun(true);
+  const pilotSource='public/alevel/original-pilot.js',pilotCopy=pair.ocr+'pilot.js';put(pilotSource,'original pilot');put(pilotCopy,'copied pilot');
+  const pilotPair={...pair,aqaFamily:undefined,aqaPilot:pilotSource,lessonFile:pilotCopy};put(manifestFile,JSON.stringify({pairs:[pilotPair],exceptions:[]}));git('add','.');git('commit','-qm','pilot baseline');checkRun(true);
+  put(pilotSource,'changed pilot');checkRun(false);put(pilotCopy,'updated pilot');checkRun(true);
   console.log('OCR twins: unchanged, one-sided, paired, exception, stale exception, shared shell, figure, source bank, snapshot, runtime and removal checks passed.');
 } finally {rmSync(directory,{recursive:true,force:true});}

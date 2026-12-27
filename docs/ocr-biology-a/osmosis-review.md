@@ -38,3 +38,20 @@ OCR H420/01 June 2024 Q18(d) credits movement of water down a water
 potential gradient in its specific kidney context. This supports precise
 language about direction; it is not evidence for an exact definition mark
 scheme for every osmosis question.
+
+## Hidden working route
+
+The copied pilot now runs at `/ocr-biology-a/module2/osmosis/`, with its
+original Learn, Revise and Challenge task routes and a separate link to the
+26-position original topic-question bank. All routes remain marked In
+development while the individual scientific review is completed. The original
+plant-cell and red-blood-cell animations and controls are retained. The
+percentage generator and five original word-help entries are copied and
+verified separately; all 35 combinations in the generator have been checked.
+
+The course-specific pilot uses its own session-storage prefix and keeps its
+original hints, reteach and return routes. The AQA exam tip stays in the source
+snapshot; the displayed working tip is original practice tied to the OCR
+specification and a named marking point. Source, pilot, animations, questions,
+generator and word help are included in the paired-source gate. No OCR work
+has been merged.

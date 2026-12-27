@@ -682,6 +682,13 @@ jobs:
           node scripts/check-ocr-active-exam-tips.mjs
           node scripts/check-ocr-active-accessibility.mjs
           node scripts/check-ocr-active-vocabulary.mjs
+      - name: Test OCR osmosis working copy
+        run: |
+          node scripts/check-ocr-osmosis-pilot-browser.mjs
+          node scripts/check-ocr-osmosis-questions-session.mjs
+          node scripts/check-ocr-osmosis-exam-tips.mjs
+          node scripts/check-ocr-osmosis-accessibility.mjs
+          node scripts/check-ocr-osmosis-vocabulary.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support

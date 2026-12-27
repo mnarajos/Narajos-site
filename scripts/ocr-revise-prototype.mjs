@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -14,7 +14,7 @@ if(includeMembrane){
  const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/membrane-review.json'));
  if(review.status!=='science-and-scope-reviewed-not-for-learner-display')throw Error('Membrane review is not complete');
  const source=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/membrane-source.json'));
- copies.membrane={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
+ copies.membrane={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception,title:review.concept.title,spec:review.concept.spec};
  banks.membrane=review.questions;Object.assign(photos,source.photos||{});
 }
 if(includeDiffusion){
@@ -22,7 +22,7 @@ if(includeDiffusion){
  const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/diffusion-review.json'));
  if(review.status!=='working-copy-not-for-learner-display')throw Error('Diffusion working review status changed; reassess publication gate');
  if(review.questionEvidence.length!==review.questions.length || review.questionEvidence.some(x=>x.status!=='scope-checked-scientific-review-in-progress'))throw Error('Diffusion working bank requires a recorded scope check for each question');
- copies.diffusion={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
+ copies.diffusion={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception,title:review.concept.title,spec:review.concept.spec};
  banks.diffusion=review.questions;
 }
 if(includeActive){
@@ -30,10 +30,17 @@ if(includeActive){
  const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/active-review.json'));
  if(review.status!=='working-copy-not-for-learner-display')throw Error('Active working review status changed; reassess publication gate');
  if(review.questionEvidence.length!==review.questions.length||review.passageEvidence.length!==review.challenge.questions.length)throw Error('Active transport working banks need scope records for every copied question');
- copies.active={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
- copies.pass2={key:review.challenge.concept.key,gate:review.challenge.concept.gate,passage:review.challenge.concept.passage,title:review.challenge.concept.title};
+ copies.active={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception,title:review.concept.title,spec:review.concept.spec};
+ copies.pass2={key:review.challenge.concept.key,gate:review.challenge.concept.gate,passage:review.challenge.concept.passage,title:review.challenge.concept.title,spec:"OCR H420 application"};
  banks.active=[...review.questions,...review.additionalQuestions];banks.pass2=review.challenge.questions;
  Object.assign(photos,review.photos||{});
+}
+if(includeOsmosis){
+ if(!includeActive)throw Error('Osmosis requires the Module 2 shell');
+ const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/osmosis-review.json'));
+ if(review.status!=='working-copy-not-for-learner-display')throw Error('Osmosis working review status changed; reassess publication gate');
+ if(review.questionEvidence.length!==review.questions.length)throw Error('Osmosis working bank needs scope records for every copied question');
+ copies.osmosis={key:review.concept.key,gate:review.concept.gate,title:review.concept.title,spec:review.concept.spec};banks.osmosis=review.questions;
 }
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
@@ -42,7 +49,7 @@ function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a)
 replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>');
 replace('<body class="course-alevel" data-skin-dark>','<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../cells/microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";</script>');
 for(const [a,b] of [['keystone-aqa-alevel-biology-v1','narajos-ocr-prototype-v1'],['keystone-aqa-alevel-paused-lessons-v1','narajos-ocr-prototype-paused-v1'],['keystone-aqa-alevel-paused-activities-v1','narajos-ocr-prototype-activities-v1'],['src="/alevel/questions/a2.js"','src="/ocr-biology-a/engine-prototype/questions.js"'],['src="/alevel/photo-questions.js"','src="/ocr-biology-a/engine-prototype/photos.js"']])replace(a,b);
-replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;if(copy.passage)c.passage=copy.passage;if(copy.title)c.title=copy.title;});}');
+replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;if(copy.passage)c.passage=copy.passage;if(copy.title)c.title=copy.title;if(copy.spec)c.spec=copy.spec;});}');
 replace('function subtopicHasRoutes(t,c){','function subtopicHasRoutes(t,c){if(window.ocrId)return false;');
 replace('teachLink.href="#catchup-"+L.t+"-"+L.c.id;', 'teachLink.href=window.ocrId?"../cells/"+window.ocrSlug+"/":"#catchup-"+L.t+"-"+L.c.id;');
 replace('window.ALevelVocabulary?.setAssessment(f,{completed:true});','if(!window.ocrId)window.ALevelVocabulary?.setAssessment(f,{completed:true});');
@@ -88,6 +95,12 @@ if(includeActive){
  replace('membranes:"membrane",diffusion:"diffusion"','membranes:"membrane",diffusion:"diffusion",active:"active","active-challenge":"pass2"');
  replace('window.ocrReturn=window.ocrSlug==="diffusion"?', 'window.ocrReturn=(window.ocrSlug==="active"||window.ocrSlug==="active-challenge")?"/ocr-biology-a/module2/active/":window.ocrSlug==="diffusion"?');
  replace('diffusion:"Diffusion (In development)"})','diffusion:"Diffusion (In development)",active:"Active transport (In development)","active-challenge":"Active transport challenge (In development)"})');
+}
+if(includeOsmosis){
+ replace('src="/ocr-biology-a/module2/active-vocabulary.js"></script>','src="/ocr-biology-a/module2/active-vocabulary.js"></script><script src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script>');
+ replace('active:"active","active-challenge":"pass2"','active:"active","active-challenge":"pass2",osmosis:"osmosis"');
+ replace('window.ocrReturn=(window.ocrSlug===','window.ocrReturn=window.ocrSlug==="osmosis"?"/ocr-biology-a/module2/osmosis/":(window.ocrSlug===');
+ replace('"active-challenge":"Active transport challenge (In development)"})','"active-challenge":"Active transport challenge (In development)",osmosis:"Osmosis (In development)"})');
 }
 return {html:s,questions,photoScript};
 }

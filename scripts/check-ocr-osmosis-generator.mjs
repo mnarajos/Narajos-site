@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const source=JSON.parse(readFileSync('data/ocr-biology-a/module2/osmosis-support-source.json','utf8'));const starts=[2,2.5,4,5,8],changes=[-30,-20,-10,10,20,25,40];
+for(const start of starts)for(const change of changes){let count=0;const c={GEN:{},pick:()=>count++===0?start:change,r6:n=>Math.round(n*1e6)/1e6,numQ:(q,a,unit,why,options)=>({q,a,unit,why,options})};vm.runInNewContext(source.generator,c);const result=c.GEN.pct();const values=[...result.q.matchAll(/(?:mass of |and )([\d.]+) g/g)].map(x=>Number(x[1]));assert.equal(values.length,2);assert.equal(values[0],start);assert(Math.abs((values[1]-values[0])/values[0]*100-change)<1e-8);assert.equal(result.a,Math.abs(change));assert.equal(result.unit,'%');assert.equal(result.options.abs,true);}
+console.log('Original osmosis percentage generator: all 35 start/change combinations verified.');

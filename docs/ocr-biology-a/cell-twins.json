@@ -218,25 +218,56 @@
         "data/ocr-biology-a/module2/phago-source.json",
         "data/ocr-biology-a/cells/eukaryotic-source.json"
       ]
+    },
+    {
+      "id": "module2-osmosis",
+      "aqaConcept": "osmosis",
+      "aqaPilot": "public/alevel/osmosis-theory-pilot.js",
+      "ocr": "public/ocr-biology-a/module2/osmosis/",
+      "lessonFile": "public/ocr-biology-a/module2/osmosis/pilot.js",
+      "sources": [
+        "public/alevel/index.html",
+        "public/alevel/lesson-animations.js",
+        "public/assets/lesson-animation.js",
+        "public/assets/lesson-animation.css",
+        "public/alevel/catchup-guided-figures.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/osmosis-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/osmosis/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/osmosis-review.json",
+      "vocabularyGroup": "osmosis",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/osmosis/trial.js",
+        "public/ocr-biology-a/module2/osmosis-vocabulary.js",
+        "data/ocr-biology-a/module2/osmosis-support-source.json",
+        "scripts/build-ocr-osmosis-vocabulary.mjs"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "d6d0e689e2e72bbc2bc9a1de61bf7054076309c19c90e3c54700921a42c7c85c",
+      "ocr": "a0aec1f032236b8ca8140c3971b880af27d5c5f7c185e445fd6f1d30df827492",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "ca104378e470c34c0e58f5b0545d6cdda35cecfdeb5f79195ff0ea59970b4717",
+      "ocr": "a657e2347f3acc4a6b9cf295bf04ab6ebd0aec3a7532736f677bd89687063323",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "42d5b9cb7e1d205f16abfab25f4a5a2a3fabacdaceba0d584fbac6fae70bba6e",
+      "ocr": "d9009693523f69d956a97f37ced77ad40d0402a490d011b85bfd191732f5d51d",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
