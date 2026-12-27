@@ -11,10 +11,10 @@
       "meiosis"
     ],
     "key": [
-      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so the gametes get different combinations of maternal and paternal chromosomes.",
+      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so gametes can receive different combinations of maternal and paternal chromosomes.",
       "<b>Crossing over</b>: homologous chromosomes pair and form <b>chiasmata</b>. Sections of chromatids are exchanged, producing new combinations of alleles.",
-      "Ignoring crossing over, the number of possible maternal/paternal chromosome combinations from independent assortment is <b>2ⁿ</b>, where n is the number of homologous pairs.",
-      "<b>Random fertilisation</b> of gametes adds more variation: (2ⁿ)² combinations for a zygote, ignoring crossing over."
+      "Across many meioses, ignoring crossing over, the number of possible maternal/paternal chromosome-origin combinations is <b>2ⁿ</b>, where n is the number of homologous pairs.",
+      "For two parents each with n pairs, random fertilisation gives <b>(2ⁿ)²</b> possible parental-origin combinations across many zygotes, ignoring crossing over and treating origins as distinct."
     ],
     "gate": "Independent segregation mixes whole chromosomes; crossing over mixes alleles within a chromosome. Keep them separate in answers. Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes.",
     "st": 3,
@@ -25,15 +25,15 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: are the gametes made by meiosis genetically identical to each other?",
+      "q": "Which statement best describes genetic variation among gametes produced by meiosis?",
       "opts": [
-        "No – they are all different",
-        "Yes – they are identical",
-        "Only in plants",
-        "Only in males"
+        "Gametes can differ genetically",
+        "All gametes must be genetically identical",
+        "Variation occurs only in plants",
+        "Variation occurs only in males"
       ],
       "a": 0,
-      "why": "Meiosis produces genetically different gametes. This lesson explains how."
+      "why": "Meiosis can produce different allele combinations, although some gametes may match."
     },
     {
       "t": "tap",
@@ -73,7 +73,7 @@
     {
       "t": "match",
       "tier": "F",
-      "q": "Match each process to how it causes variation.",
+      "q": "For sexual reproduction involving male and female gametes, match each process to how it can increase variation.",
       "pairs": [
         [
           "Independent segregation",
@@ -85,7 +85,7 @@
         ],
         [
           "Random fertilisation",
-          "Any gamete can fuse with any other gamete"
+          "A compatible male gamete can fuse with a compatible female gamete"
         ]
       ],
       "why": "Three sources of variation in sexual reproduction."
@@ -98,7 +98,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A cell has 3 homologous pairs of chromosomes. How many different combinations of chromosomes are possible in its gametes?",
+      "q": "Across many meioses from cells with three homologous pairs, how many maternal/paternal chromosome-origin combinations are possible in gametes by independent assortment, ignoring crossing over?",
       "a": 8,
       "unit": "",
       "why": "2³ = 8.",
@@ -116,12 +116,11 @@
       "q": "Put these in order to describe crossing over.",
       "items": [
         "Homologous chromosomes pair up in meiosis I",
-        "Chromatids of the homologous chromosomes wrap around each other",
-        "Chiasmata form where they cross",
-        "Sections of chromatids break and rejoin with the other chromatid",
-        "Chromatids now have new combinations of alleles"
+        "Non-sister chromatids align at corresponding regions",
+        "Corresponding sections are exchanged at crossover sites (chiasmata)",
+        "Chromatids can carry new combinations of alleles"
       ],
-      "why": "Pair → cross → chiasmata → exchange → new allele combinations."
+      "why": "Homologues pair, non-sister chromatids exchange corresponding sections, and recombinant chromatids can carry new allele combinations."
     },
     {
       "t": "cloze",
@@ -138,7 +137,7 @@
       "t": "pick",
       "err": true,
       "tier": "F",
-      "q": "A student wrote this about meiosis.",
+      "q": "In the standard model of crossing over between homologous chromosomes, tap the word that is wrong.",
       "text": "Crossing over happens between sister chromatids, producing new combinations of alleles.",
       "asks": [
         [
@@ -146,7 +145,7 @@
           "sister"
         ]
       ],
-      "why": "Crossing over happens between chromatids of homologous chromosomes. Sister chromatids are identical, so swapping them makes no difference."
+      "why": "Crossing over that produces new allele combinations is between non-sister chromatids of homologous chromosomes."
     },
     {
       "t": "two",
@@ -175,8 +174,8 @@
       "tier": "H",
       "q": "Which answer explicitly links random chromosome alignment to different chromosome combinations?",
       "cards": [
-        "Homologous chromosomes are separated from each other in meiosis I, so each gamete gets one chromosome from each pair and the gametes are genetically different.",
-        "Homologous pairs line up randomly at the equator in meiosis I, so each gamete gets a different combination of maternal and paternal chromosomes."
+        "Homologous chromosomes are separated in meiosis I, so each gamete gets one chromosome from each pair; gametes can differ genetically.",
+        "Homologous pairs line up randomly at the equator in meiosis I, so gametes can receive different combinations of maternal and paternal chromosomes."
       ],
       "opts": [
         "Answer A",
@@ -207,13 +206,13 @@
         "Crossing over between homologous chromosomes",
         "Chiasmata form or sections of chromatids are exchanged",
         "Produces new combinations of alleles",
-        "Gametes are genetically different from each other"
+        "Gametes can carry different combinations of alleles"
       ]
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A cell has two pairs of homologous chromosomes. Ignoring crossing over, how many maternal/paternal chromosome combinations are possible in its gametes by independent assortment?",
+      "q": "Across many meioses from cells with two homologous pairs, how many maternal/paternal chromosome-origin combinations are possible in gametes by independent assortment, ignoring crossing over?",
       "opts": [
         "4",
         "2",
@@ -232,7 +231,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A cell has 4 homologous pairs of chromosomes. How many different combinations of chromosomes are possible in its gametes?",
+      "q": "Across many meioses from cells with four homologous pairs, how many maternal/paternal chromosome-origin combinations are possible in gametes by independent assortment, ignoring crossing over?",
       "a": 16,
       "unit": "",
       "why": "2⁴ = 16.",
@@ -268,7 +267,7 @@
           1
         ],
         [
-          "With 23 pairs gives 2²³ possible combinations",
+          "Across many meioses, 23 pairs allow 2²³ chromosome-origin combinations, ignoring crossing over",
           1
         ]
       ],
@@ -277,19 +276,19 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Gene mutation is one source of genetic variation within a species. Describe and explain the other processes that increase genetic variation.",
+      "q": "Describe and explain two processes in meiosis and one process at fertilisation that can create new combinations of alleles.",
       "marks": [
         "Independent segregation of homologous pairs in meiosis I gives different combinations of maternal and paternal chromosomes",
-        "Crossing over between homologous chromosomes exchanges alleles",
-        "Random fertilisation: any male gamete can fuse with any female gamete",
+        "Crossing over exchanges corresponding sections of non-sister chromatids, producing new allele combinations",
+        "Random fertilisation: a compatible male gamete can fuse at random with a compatible female gamete",
         "These processes produce new combinations of alleles"
       ],
-      "why": "“Fertilisation is random” alone earns no mark: say that gametes fuse at random. Do not include migration or natural selection, which change allele frequencies and do not create variation."
+      "why": "Explain that compatible gametes fuse at random. Independent segregation and crossing over also create combinations of alleles."
     }
   ],
   "photos": {},
   "challenge": {
-    "teaching": "<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes get different combinations of maternal and paternal chromosomes. Crossing over: homologous chromosomes form chiasmata and exchange sections of chromatids, producing new combinations of alleles. Combinations from independent segregation = 2ⁿ, where n is the number of homologous pairs. Random fertilisation gives (2ⁿ)² combinations for a zygote, ignoring crossing over.</p>",
+    "teaching": "<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes can receive different maternal/paternal chromosome combinations. Crossing over exchanges sections between non-sister chromatids and can produce new allele combinations. Across many meioses, independent segregation can give 2ⁿ chromosome-origin combinations, where n is the number of homologous pairs. Across many fertilisations, two parents each with n pairs can give (2ⁿ)² parental-origin combinations, ignoring crossing over and treating origins as distinct.</p>",
     "tasks": {
       "mv-chiasma": {
         "route": "challenge",
@@ -328,7 +327,7 @@
         "route": "challenge",
         "title": "Combinations",
         "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
-        "prompt": "How many different combinations of chromosomes can its gametes have from independent segregation alone?",
+        "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations can its gametes have from independent segregation alone?",
         "kind": "number",
         "answer": 16,
         "tolerance": 0,
@@ -345,7 +344,7 @@
         "route": "challenge",
         "title": "Random fertilisation",
         "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
-        "prompt": "How many combinations are possible in a zygote from two such parents, ignoring crossing over?",
+        "prompt": "Across many fertilisations from two such parents, how many parental-origin chromosome combinations are possible in zygotes, ignoring crossing over and treating the two parental origins as distinct?",
         "kind": "number",
         "answer": 256,
         "tolerance": 0,
@@ -375,7 +374,7 @@
         "route": "challenge",
         "title": "Human gametes",
         "intro": "<p>Humans have 23 pairs of homologous chromosomes.</p>",
-        "prompt": "Which value is the number of chromosome combinations in a human gamete from independent segregation alone?",
+        "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations are possible in human gametes from independent segregation alone?",
         "kind": "choice",
         "choices": [
           [
@@ -407,7 +406,7 @@
       "mv-why": {
         "route": "challenge",
         "title": "Why variation matters",
-        "intro": "<p>Asexual reproduction produces offspring identical to the parent.</p>",
+        "intro": "<p>Asexual reproduction normally produces genetically similar offspring, though mutations can occur.</p>",
         "prompt": "Explain why variation produced by meiosis can be an advantage to a population. (2 marks)",
         "kind": "written",
         "hints": [
@@ -420,14 +419,14 @@
       "mv-evaluate": {
         "route": "challenge",
         "title": "Evaluate the calculation",
-        "intro": "<p>A student calculates that humans can produce (2²³)² ≈ 70 trillion genetically different zygotes, and concludes that this is the total possible variation.</p>",
+        "intro": "<p>A student calculates that (2²³)² ≈ 70 trillion chromosome-origin combinations are possible from two human parents and concludes that this must be the total number of genetically different zygotes.</p>",
         "prompt": "Evaluate this conclusion. (3 marks)",
         "kind": "written",
         "hints": [
           "What does the formula leave out?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>The calculation includes independent segregation and random fertilisation.</li><li>It ignores crossing over, which produces even more combinations of alleles.</li><li>It also ignores mutation; so it is an underestimate, not the total.</li></ul><p>Any three.</p>",
-        "model": "The calculation covers independent segregation and random fertilisation, but it ignores crossing over, which creates new combinations of alleles on each chromosome, and mutation. The real variation is even greater, so the figure is an underestimate.",
+        "criteria": "<p>Consider:</p><ul><li>The calculation models independent segregation and random fertilisation, treating chromosome origins as distinct.</li><li>Crossing over and mutation can create additional allele combinations.</li><li>Different origin combinations need not all be genetically different if homologous chromosomes have the same alleles.</li></ul>",
+        "model": "The calculation models possible chromosome-origin combinations from independent segregation and fertilisation. It does not count additional allele combinations that crossing over or mutation can produce. It also assumes distinct chromosome origins correspond to distinct genetic outcomes; that need not hold when homologues carry the same alleles. It is therefore not a complete count of genetically different zygotes.",
         "next": null
       }
     },
@@ -452,7 +451,7 @@
   "takeHome": [
     "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
     "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
-    "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
+    "Across many meioses, 2ⁿ gives possible maternal/paternal chromosome-origin combinations (n = number of homologous pairs), ignoring crossing over. Two parents with n pairs can give (2ⁿ)² parental-origin combinations in zygotes.",
     "Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
   ],
   "sourceExamNotes": [],
@@ -488,7 +487,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 2,
@@ -498,7 +497,7 @@
     {
       "position": 3,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 4,
@@ -508,7 +507,7 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 6,
@@ -518,7 +517,7 @@
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 8,
@@ -528,7 +527,7 @@
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 10,
@@ -538,37 +537,38 @@
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 12,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     },
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified copied variation, compatibility, chromosome-origin counting or crossing-over wording; wider review remains open."
     }
   ],
   "changes": [
     "Copied the full AQA meiosis-variation lesson before adaptation.",
     "Clarified that 2ⁿ counts possible maternal/paternal chromosome combinations, not guaranteed genetically distinct gametes.",
-    "Reframed an uncited marking comparison as scientific reasoning and clarified the scope of a linkage question."
+    "Reframed an uncited marking comparison as scientific reasoning and clarified the scope of a linkage question.",
+    "Qualified chromosome-origin counting across many meioses, fertilisation, sister chromatids and the copied variation Challenge."
   ]
 }

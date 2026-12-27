@@ -114,3 +114,13 @@ OCR work merely because an initial coverage addition exists.
   and saturation assumptions, experimental controls and endpoint precision;
   checked all eight source rate-generator values. The figures, Challenges and
   linked practicals still need their individual review.
+- Mitosis: compared all 20 working Revise positions with OCR 2.1.6(a–e).
+  Distinguished mitosis from cytokinesis, qualified genetic identity and the
+  bacterial example, and corrected the homologous-chromosome explanation.
+  The root-tip practical, figures and Challenges still need individual review.
+- Meiosis and variation: compared all 39 working Revise positions with OCR
+  2.1.6(f–g). Qualified animal gamete formation, chromosome identity and the
+  possible outcomes of independent assortment across many meioses. The
+  copied combination generator and related Challenge no longer imply that a
+  single gamete contains millions of combinations or that every outcome is
+  genetically distinct. Figures and linked support still need full review.

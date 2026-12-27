@@ -28,7 +28,7 @@
       "tier": "F",
       "warm": true,
       "prerequisiteOnly": true,
-      "q": "From GCSE: which type of cell division makes gametes (sex cells)?",
+      "q": "In animals, which type of cell division produces haploid cells during gamete formation?",
       "opts": [
         "Meiosis",
         "Mitosis",
@@ -36,7 +36,7 @@
         "Fertilisation"
       ],
       "a": 0,
-      "why": "Meiosis makes gametes. Mitosis makes body cells."
+      "why": "In animals, meiosis produces haploid cells during gamete formation. Mitosis produces cells for growth and repair."
     },
     {
       "t": "sort",
@@ -123,7 +123,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "Look at the graph. What is the mass of DNA in each gamete?",
+      "q": "Assume the daughter cells become animal gametes. Look at the graph: what is the mass of DNA in each gamete?",
       "wordHelp": {
         "targets": [
           "gamete"
@@ -138,7 +138,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "In another species, a cell has 30 units of DNA before DNA replication. What is the mass of DNA in each gamete made by meiosis?",
+      "q": "A diploid germ cell in an animal has 30 units of DNA before replication. Assuming meiosis proceeds normally, what is the mass of DNA in each resulting gamete?",
       "a": 15,
       "unit": "arbitrary units",
       "why": "Replication doubles it to 60; meiosis I halves it to 30; meiosis II halves it again to 15.",
@@ -147,7 +147,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A cell in the testis has 46 chromosomes. How many chromosomes are in each sperm cell made by meiosis?",
+      "q": "A diploid germ cell in a human testis has 46 chromosomes. Assuming normal meiosis, how many chromosomes are in each resulting sperm cell?",
       "a": 23,
       "unit": "chromosomes",
       "why": "Meiosis halves the number of chromosomes: diploid 46 → haploid 23.",
@@ -201,9 +201,9 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Which is the odd one out?",
+      "q": "For typical division of a diploid starting cell, which description is the odd one out?",
       "opts": [
-        "Produces genetically identical cells",
+        "Normally produces genetically identical daughter cells",
         "Produces haploid cells",
         "Has two nuclear divisions, one after the other",
         "Homologous chromosomes pair up"
@@ -211,13 +211,13 @@
       "a": 0,
       "q2": "Why is it the odd one out?",
       "opts2": [
-        "It is the only one that describes mitosis",
+        "It is the description typical of mitosis in this comparison",
         "It is the only one about chromosomes",
         "It is the only one about division",
         "It is the only one that produces gametes"
       ],
       "a2": 0,
-      "why": "The other three describe meiosis."
+      "why": "The other three descriptions are typical of meiosis."
     },
     {
       "t": "two",
@@ -283,7 +283,7 @@
         ],
         [
           "Sister chromatids",
-          "Two identical copies of a chromosome joined at the centromere"
+          "Two chromosome copies joined at the centromere, normally matching immediately after replication"
         ]
       ],
       "decoys": [
@@ -324,7 +324,7 @@
       "decoys": [
         "Sister chromatids of one chromosome exchange sections"
       ],
-      "why": "Crossing over is between non-sister chromatids of a homologous pair. Swapping between identical sister chromatids would produce no new combination."
+      "why": "Crossing over is between non-sister chromatids of a homologous pair. In this model exchange between initially identical sister chromatids would not create new allele combinations."
     },
     {
       "t": "pick",
@@ -413,7 +413,7 @@
         "DNA replicates during interphase, so the mass doubles before meiosis I.",
         "DNA replicates before meiosis, so the mass must double first."
       ],
-      "why": "DNA replicates in interphase (mass doubles). Meiosis I separates homologous chromosomes (halves) and meiosis II separates chromatids (halves again), giving gametes with half the original mass."
+      "why": "DNA replicates in interphase (mass doubles). Meiosis I separates homologues and meiosis II separates chromatids, so each daughter cell has half the original DNA mass."
     },
     {
       "t": "num",
@@ -427,7 +427,7 @@
     {
       "t": "table",
       "tier": "F",
-      "q": "Complete the table comparing mitosis and meiosis.",
+      "q": "For a typical diploid starting cell, complete the table using the usual outcomes of mitosis and meiosis.",
       "cols": [
         "Feature",
         "Mitosis",
@@ -445,7 +445,7 @@
           "{#4}"
         ],
         [
-          "Are the daughter cells genetically identical?",
+          "Are the daughter cells normally genetically identical?",
           "{Yes}",
           "{No}"
         ],
@@ -471,7 +471,7 @@
     {
       "t": "match",
       "tier": "H",
-      "q": "Match each division to what it separates.",
+      "q": "For a diploid starting cell, match each division to what it separates.",
       "pairs": [
         [
           "Meiosis I",
@@ -500,7 +500,7 @@
       "a": 0,
       "q2": "What makes it the right explanation?",
       "opts2": [
-        "Meiosis I halves the chromosome number; only mitosis keeps it, with identical cells",
+        "In this comparison, meiosis I halves the chromosome number while mitosis normally keeps it",
         "Meiosis I keeps the chromosome number the same, but the two cells made are not identical",
         "Both divisions keep the number the same; only mitosis involves chromatids",
         "Meiosis I separates sister chromatids, whereas mitosis separates homologous chromosomes"
@@ -728,7 +728,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied animal gamete or cell-division context; wider review remains open."
     },
     {
       "position": 2,
@@ -748,17 +748,17 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied animal gamete or cell-division context; wider review remains open."
     },
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied animal gamete or cell-division context; wider review remains open."
     },
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied animal gamete or cell-division context; wider review remains open."
     },
     {
       "position": 8,
@@ -778,7 +778,7 @@
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 12,
@@ -793,12 +793,12 @@
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 16,
@@ -813,7 +813,7 @@
     {
       "position": 18,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied animal gamete or cell-division context; wider review remains open."
     },
     {
       "position": 19,
@@ -823,17 +823,17 @@
     {
       "position": 20,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 21,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 22,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(f,g); individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(f–g): qualified the copied cell-division, gamete or chromatid comparison; wider review remains open."
     },
     {
       "position": 23,
@@ -845,6 +845,7 @@
     "Copied both full AQA meiosis lessons before adaptation.",
     "Added initial coverage of the named OCR meiosis stages; individual review remains open.",
     "Removed an AQA-specific attribution and reframed an uncited marking comparison as scientific reasoning.",
-    "Added plausible fourth options where needed; retained the deliberately two-way mitosis-versus-meiosis choice."
+    "Added plausible fourth options where needed; retained the deliberately two-way mitosis-versus-meiosis choice.",
+    "Qualified animal gamete production, sister-chromatid identity and comparisons that assume a diploid starting cell."
   ]
 }

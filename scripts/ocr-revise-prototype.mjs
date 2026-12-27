@@ -336,6 +336,9 @@ if(includeMeiosis){
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrMeiosisConcept){var m4=DATA.a4.byId.meiosis;m4.key=window.OcrMeiosisConcept.key;m4.gate=window.OcrMeiosisConcept.gate;m4.title=window.OcrMeiosisConcept.title;m4.spec=window.OcrMeiosisConcept.spec;}');
 }
 if(includeMeiosisVariation){
+ replace("A cell has \"+(2*n)+\" chromosomes (\"+n+\" homologous pairs). How many different combinations of chromosomes are possible in its gametes, as a result of independent segregation?","Across many meioses, cells have \"+(2*n)+\" chromosomes (\"+n+\" homologous pairs). How many maternal/paternal chromosome-origin combinations are possible in gametes by independent segregation, ignoring crossing over?");
+ replace("An organism has \"+n+\" homologous pairs of chromosomes. Ignoring crossing over, how many different chromosome combinations are possible in a zygote formed by random fertilisation of two of its gametes?","Two parents each have \"+n+\" homologous chromosome pairs. Across many fertilisations, how many parental-origin chromosome combinations are possible in zygotes, ignoring crossing over and treating parental origins as distinct?");
+ replace("Each gamete: 2^\"+n+\" = \"+c+\" combinations. Zygote:","Each parent can produce 2^\"+n+\" = \"+c+\" chromosome-origin combinations. Two parents:");
  replace('src="/ocr-biology-a/module2/meiosis-vocabulary.js"></script>','src="/ocr-biology-a/module2/meiosis-vocabulary.js"></script><script src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script>');
  replace('mitindex:"mitindex",meiosis:"meiosis"','mitindex:"mitindex",meiosis:"meiosis","meiosis-variation":"meiosisvar"');
  replace('window.ocrReturn=window.ocrSlug==="meiosis"?', 'window.ocrReturn=window.ocrSlug==="meiosis-variation"?"/ocr-biology-a/module2/meiosis-variation/":window.ocrSlug==="meiosis"?');

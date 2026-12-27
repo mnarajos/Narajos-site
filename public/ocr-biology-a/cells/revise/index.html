@@ -2910,8 +2910,8 @@ GEN.indiv=function(h){
 };
 GEN.combos=function(h){
  var n=pick([2,3,4,5,6,7,8,10,12,23]),c=Math.pow(2,n);
- if(!h||n>12)return numQ("A cell has "+(2*n)+" chromosomes ("+n+" homologous pairs). How many different combinations of chromosomes are possible in its gametes, as a result of independent segregation?",c,"","Combinations = 2ⁿ, where n is the number of homologous pairs. 2^"+n+" = "+c+".");
- return numQ("An organism has "+n+" homologous pairs of chromosomes. Ignoring crossing over, how many different chromosome combinations are possible in a zygote formed by random fertilisation of two of its gametes?",c*c,"","Each gamete: 2^"+n+" = "+c+" combinations. Zygote: (2ⁿ)² = "+c+"² = "+(c*c)+".");
+ if(!h||n>12)return numQ("Across many meioses, cells have "+(2*n)+" chromosomes ("+n+" homologous pairs). How many maternal/paternal chromosome-origin combinations are possible in gametes by independent segregation, ignoring crossing over?",c,"","Combinations = 2ⁿ, where n is the number of homologous pairs. 2^"+n+" = "+c+".");
+ return numQ("Two parents each have "+n+" homologous chromosome pairs. Across many fertilisations, how many parental-origin chromosome combinations are possible in zygotes, ignoring crossing over and treating parental origins as distinct?",c*c,"","Each parent can produce 2^"+n+" = "+c+" chromosome-origin combinations. Two parents: (2ⁿ)² = "+c+"² = "+(c*c)+".");
 };
 GEN.zone=function(h){
  var dm=pick([8,10,12,14,16,18,20,22,24,26,30]),r=dm/2,a=Math.round(3.14*r*r*10)/10;

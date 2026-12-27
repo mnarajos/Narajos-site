@@ -8,10 +8,10 @@ window.OcrMeiosisVariationCopy = {
       "meiosis"
     ],
     "key": [
-      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so the gametes get different combinations of maternal and paternal chromosomes.",
+      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so gametes can receive different combinations of maternal and paternal chromosomes.",
       "<b>Crossing over</b>: homologous chromosomes pair and form <b>chiasmata</b>. Sections of chromatids are exchanged, producing new combinations of alleles.",
-      "Ignoring crossing over, the number of possible maternal/paternal chromosome combinations from independent assortment is <b>2ⁿ</b>, where n is the number of homologous pairs.",
-      "<b>Random fertilisation</b> of gametes adds more variation: (2ⁿ)² combinations for a zygote, ignoring crossing over."
+      "Across many meioses, ignoring crossing over, the number of possible maternal/paternal chromosome-origin combinations is <b>2ⁿ</b>, where n is the number of homologous pairs.",
+      "For two parents each with n pairs, random fertilisation gives <b>(2ⁿ)²</b> possible parental-origin combinations across many zygotes, ignoring crossing over and treating origins as distinct."
     ],
     "gate": "Independent segregation mixes whole chromosomes; crossing over mixes alleles within a chromosome. Keep them separate in answers. Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes.",
     "st": 3,
@@ -20,11 +20,11 @@ window.OcrMeiosisVariationCopy = {
   "takeHome": [
     "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
     "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
-    "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
+    "Across many meioses, 2ⁿ gives possible maternal/paternal chromosome-origin combinations (n = number of homologous pairs), ignoring crossing over. Two parents with n pairs can give (2ⁿ)² parental-origin combinations in zygotes.",
     "Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
   ],
   "challenge": {
-    "teaching": "<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes get different combinations of maternal and paternal chromosomes. Crossing over: homologous chromosomes form chiasmata and exchange sections of chromatids, producing new combinations of alleles. Combinations from independent segregation = 2ⁿ, where n is the number of homologous pairs. Random fertilisation gives (2ⁿ)² combinations for a zygote, ignoring crossing over.</p>",
+    "teaching": "<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes can receive different maternal/paternal chromosome combinations. Crossing over exchanges sections between non-sister chromatids and can produce new allele combinations. Across many meioses, independent segregation can give 2ⁿ chromosome-origin combinations, where n is the number of homologous pairs. Across many fertilisations, two parents each with n pairs can give (2ⁿ)² parental-origin combinations, ignoring crossing over and treating origins as distinct.</p>",
     "tasks": {
       "mv-chiasma": {
         "route": "challenge",
@@ -63,7 +63,7 @@ window.OcrMeiosisVariationCopy = {
         "route": "challenge",
         "title": "Combinations",
         "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
-        "prompt": "How many different combinations of chromosomes can its gametes have from independent segregation alone?",
+        "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations can its gametes have from independent segregation alone?",
         "kind": "number",
         "answer": 16,
         "tolerance": 0,
@@ -80,7 +80,7 @@ window.OcrMeiosisVariationCopy = {
         "route": "challenge",
         "title": "Random fertilisation",
         "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
-        "prompt": "How many combinations are possible in a zygote from two such parents, ignoring crossing over?",
+        "prompt": "Across many fertilisations from two such parents, how many parental-origin chromosome combinations are possible in zygotes, ignoring crossing over and treating the two parental origins as distinct?",
         "kind": "number",
         "answer": 256,
         "tolerance": 0,
@@ -110,7 +110,7 @@ window.OcrMeiosisVariationCopy = {
         "route": "challenge",
         "title": "Human gametes",
         "intro": "<p>Humans have 23 pairs of homologous chromosomes.</p>",
-        "prompt": "Which value is the number of chromosome combinations in a human gamete from independent segregation alone?",
+        "prompt": "Across many meioses, how many maternal/paternal chromosome-origin combinations are possible in human gametes from independent segregation alone?",
         "kind": "choice",
         "choices": [
           [
@@ -142,7 +142,7 @@ window.OcrMeiosisVariationCopy = {
       "mv-why": {
         "route": "challenge",
         "title": "Why variation matters",
-        "intro": "<p>Asexual reproduction produces offspring identical to the parent.</p>",
+        "intro": "<p>Asexual reproduction normally produces genetically similar offspring, though mutations can occur.</p>",
         "prompt": "Explain why variation produced by meiosis can be an advantage to a population. (2 marks)",
         "kind": "written",
         "hints": [
@@ -155,14 +155,14 @@ window.OcrMeiosisVariationCopy = {
       "mv-evaluate": {
         "route": "challenge",
         "title": "Evaluate the calculation",
-        "intro": "<p>A student calculates that humans can produce (2²³)² ≈ 70 trillion genetically different zygotes, and concludes that this is the total possible variation.</p>",
+        "intro": "<p>A student calculates that (2²³)² ≈ 70 trillion chromosome-origin combinations are possible from two human parents and concludes that this must be the total number of genetically different zygotes.</p>",
         "prompt": "Evaluate this conclusion. (3 marks)",
         "kind": "written",
         "hints": [
           "What does the formula leave out?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>The calculation includes independent segregation and random fertilisation.</li><li>It ignores crossing over, which produces even more combinations of alleles.</li><li>It also ignores mutation; so it is an underestimate, not the total.</li></ul><p>Any three.</p>",
-        "model": "The calculation covers independent segregation and random fertilisation, but it ignores crossing over, which creates new combinations of alleles on each chromosome, and mutation. The real variation is even greater, so the figure is an underestimate.",
+        "criteria": "<p>Consider:</p><ul><li>The calculation models independent segregation and random fertilisation, treating chromosome origins as distinct.</li><li>Crossing over and mutation can create additional allele combinations.</li><li>Different origin combinations need not all be genetically different if homologous chromosomes have the same alleles.</li></ul>",
+        "model": "The calculation models possible chromosome-origin combinations from independent segregation and fertilisation. It does not count additional allele combinations that crossing over or mutation can produce. It also assumes distinct chromosome origins correspond to distinct genetic outcomes; that need not hold when homologues carry the same alleles. It is therefore not a complete count of genetically different zygotes.",
         "next": null
       }
     },
