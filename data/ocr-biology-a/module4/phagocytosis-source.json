@@ -692,6 +692,10 @@
       "copy": "data/ocr-biology-a/module4/source-code/alevel/index.html",
       "sha256": "719e4816b01dcfa0293c623050dd022d2c8a3abbdfc83ca0eda164768b1ca8a0"
     },
+    "public/alevel/lesson-hub.js": {
+      "copy": "data/ocr-biology-a/module4/source-code/alevel/lesson-hub.js",
+      "sha256": "15e55cffcc9a77413b29854b1fb1df949f1a247694b623f5c74f1a6a9a1689cb"
+    },
     "public/alevel/teaching-data.js": {
       "copy": "data/ocr-biology-a/module4/source-code/alevel/teaching-data.js",
       "sha256": "59215d0c862f7e6557bfe92a1d946837549eead2b31e78e8b38f623d7f68b9a3"

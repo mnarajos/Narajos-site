@@ -11,7 +11,7 @@ const revision='82212994d70af6dc5670a586a6bbc0592d5ba896';
 const verify=process.argv.includes('--verify');
 const base='data/ocr-biology-a/module4/';
 const files=[
- 'public/alevel/index.html','public/alevel/teaching-data.js','public/alevel/questions/a2.js',
+ 'public/alevel/index.html','public/alevel/lesson-hub.js','public/alevel/teaching-data.js','public/alevel/questions/a2.js',
  'public/alevel/lesson-challenges/engine.js','public/alevel/lesson-challenges/topic2.js',
  'public/alevel/photo-questions.js','public/alevel/lesson-photos.js',
  'public/alevel/vocabulary-topics-1-4.js','public/assets/vocabulary-school-data.js',

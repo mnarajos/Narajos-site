@@ -11,6 +11,7 @@ try{
   await p.goto(base+'/ocr-biology-a/module4/phagocytosis/');
   assert.equal(await p.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');
   assert.match(await p.locator('main').innerText(),/In development/);
+  assert.equal(await p.getByRole('link',{name:'Watch the phagocytosis video'}).getAttribute('href'),'https://www.youtube.com/watch?v=GTbqp5La8ls');
   await p.locator('#lesson').waitFor();
   assert.match(await p.locator('#lesson').innerText(),/lysosome|antigen/i);
   await p.addScriptTag({content:axe.source});

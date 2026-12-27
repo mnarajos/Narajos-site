@@ -17,6 +17,7 @@ out['challenge.js']='/* Hidden OCR working copy of the original Challenge. */\nw
 let html=readFileSync('public/ocr-biology-a/cells/eukaryotic/index.html','utf8');
 html=html.replaceAll('Eukaryotic cell structure','Antigens and phagocytosis').replaceAll('Explore cell structure in OCR Biology A.','Explore phagocytosis in OCR Biology A.').replaceAll('/ocr-biology-a/cells/eukaryotic/','/ocr-biology-a/module4/phagocytosis/').replaceAll('OCR Biology A trial','OCR Biology A').replaceAll('OCR A-level Biology A · Cell structure','OCR A-level Biology A · In development');
 html=replace(html,'href="../trial.css"','href="/ocr-biology-a/cells/trial.css"');
+html=replace(html,'</nav><div id="lesson">','</nav><p><a href="https://www.youtube.com/watch?v=GTbqp5La8ls">Watch the phagocytosis video</a></p><div id="lesson">');
 html=replace(html,'src="../vocabulary.js"','src="vocabulary.js"');
 html=replace(html,'src="../trial-config.js"','src="trial-config.js"');
 html=replace(html,'src="../trial.js"','src="trial.js"');
@@ -53,4 +54,4 @@ bank=bank.slice(0,start)+'window.OcrPrototypeConcepts.phago='+JSON.stringify(dra
 out['revise/questions.js']=bank;
 const c={window:{}};vm.runInNewContext(readFileSync('public/ocr-biology-a/cells/revise/photos.js','utf8'),c);Object.assign(c.window.ALEVEL_PHOTO_QUESTIONS.photos,source.photos);out['revise/photos.js']='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify(c.window.ALEVEL_PHOTO_QUESTIONS)+';\n';
 for(const [name,content] of Object.entries(out)){const path=root+name;if(verify)assert.equal(readFileSync(path,'utf8'),content,`${path} is stale`);else{mkdirSync(path.slice(0,path.lastIndexOf('/')),{recursive:true});writeFileSync(path,content)}}
-console.log(`OCR phagocytosis working route ${verify?'verified':'built'}; linked activities and further review remain open.`);
+console.log(`OCR phagocytosis working route ${verify?'verified':'built'}; further review remains open.`);
