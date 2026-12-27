@@ -61,6 +61,8 @@
       const actual = unitKey(tail);
       if (!actual || actual !== expected) {
         const from = units.get(actual), to = units.get(expected);
+        if (expected === "percentagepoints" && from?.dimension === "percentage")
+          return {value:NaN,incompatibleUnit:true,message:"Enter a number in percentage points, without a % sign."};
         if (!from || !to || from.dimension !== to.dimension)
           return {value:NaN,incompatibleUnit:true,message:magnification ? "Magnification has no units. Type the number." : dimensionlessRatio ? "This ratio has no units. Type the number." : expectedUnit ? "Check the unit. This answer is measured in "+expectedUnit+"." : "Enter a value without a unit for this quantity."};
         if (from.factor !== to.factor)
