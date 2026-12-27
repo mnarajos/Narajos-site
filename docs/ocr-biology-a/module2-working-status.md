@@ -347,6 +347,9 @@ OCR work merely because an initial coverage addition exists.
   original positions; the vessel question now allows for perforated end walls
   and describes reduced resistance instead of completely unobstructed flow.
   The pinned GCSE source is unchanged; wider lesson review remains open.
+- Specialised-cell photo feedback: replaced the unqualified statement that
+  respiration uses oxygen with an explanation that applies to both aerobic
+  and anaerobic respiration. The root-hair question and its answer remain.
 - Differentiation examples: identified the xylem vessels in the credited
   photograph as vessel elements, and scoped the copied repair-and-replacement
   example to adult humans rather than assuming every animal stops growing.

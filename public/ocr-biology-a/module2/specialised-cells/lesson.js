@@ -350,7 +350,7 @@ window.OcrSpecialisedCopy = {
         null,
         "The leaves absorb light, not the root hairs.",
         "With fewer root hairs, less water enters the root. Plant cells also have a strong cell wall.",
-        "Leaves take in carbon dioxide for photosynthesis. Respiration uses oxygen."
+        "Leaves take in carbon dioxide for photosynthesis. Respiration releases energy from organic molecules."
       ],
       "hint": "What do root hair cells absorb from the soil?",
       "why": "Root hairs give the root a large surface area for absorbing water. With fewer root hairs, less water enters the plant by osmosis, so the plant may wilt."
