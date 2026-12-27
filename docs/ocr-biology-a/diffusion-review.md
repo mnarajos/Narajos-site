@@ -7,8 +7,10 @@ investigations into factors affecting diffusion rates in model cells. The
 existing diffusion copy does not teach the model-cell investigation fully. The
 complete overlapping AQA surface-area-to-volume lesson, including its agar-cube
 activities, is now also preserved in `data/ocr-biology-a/module2/model-cell-aqa-source.json`.
-Review and adapt that source and add the model-cell investigation to the
-copied lesson and supporting practice before presenting the lesson as ready.
+The 13 pinned source and supporting files are also copied under
+`data/ocr-biology-a/module2/source-code/model-cell-support/`, verified against
+the source snapshot. They are reference material, not a mounted lesson. Review
+and adapt the complete source and supporting practice before presenting it as ready.
 
 First review of the 15 copied topic-question positions:
 
