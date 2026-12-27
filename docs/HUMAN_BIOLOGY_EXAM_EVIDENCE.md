@@ -429,3 +429,7 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: egg cell redrawn without a spindle, with a caption note on metaphase II; partial pressure, insulin, diabetes, tissue section and prostate diagrams redrawn. Zygote is used for the single cell formed at fertilisation; one option line in F175 reworded to match.
 
 - 2026-12-27: insulin diagram now shows insulin in the blood binding to receptors on a target cell, not moving straight to it.
+
+- 2026-12-27: insulin diagram step 3 now shows insulin leaving the capillary into tissue fluid before binding to receptors.
+
+- 2026-12-27: insulin diagram step 4 added, glucose uptake through transporters into a muscle cell.
