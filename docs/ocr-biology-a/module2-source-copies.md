@@ -73,3 +73,8 @@ progress for OCR before using them in a working enzyme lesson.
 The AQA DNA-replication evidence pilot, independent practice and their common
 support files are preserved in `replication-support-source.json`. They are source
 copies only, awaiting OCR adaptation and review.
+The linked lactose-intolerance and spider-silk passage lessons have also been
+captured in full as `pass1-source.json` and `pass1b-source.json` before the
+enzyme and protein lessons are adapted. Their questions remain unchecked source
+copies; the passages must be adapted and reviewed along with their parent
+lessons.
