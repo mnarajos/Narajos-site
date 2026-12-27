@@ -14,6 +14,12 @@ replace("Both have a fructose unit at the end, joined by a glycosidic bond, so b
 replace("The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form", "The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate");
 replace("The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form", "The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate");
 replace('window.ALevelPolymerEvidence = {','window.OcrPolymerEvidence = {');
+replace("Inulin is unbranched; starch is (coiled and) branched.", "The inulin shown is unbranched; starch contains unbranched amylose and branched amylopectin.");
+replace("Inulin is unbranched, but starch is branched.", "The inulin shown is unbranched, whereas starch contains both unbranched amylose and branched amylopectin.");
+replace("Equal masses of inulin and agavin are used.", "Equal masses of inulin and agavin are used. Assume equal numbers of comparable-length molecules, with their ends equally accessible to the enzyme.");
+replace("The bacteria use the fructose in respiration, releasing energy for growth and cell division.", "The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.");
+replace("The bacteria use the fructose in respiration, releasing energy for growth and cell division, so their number increases.", "The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.");
+replace("Inulin has one glucose unit at one end.", "The model shows one glucose unit at one end.");
 replace("<p>“E-S” on its own does not get the mark. Ignore “lock and key”.</p>", "<p>Write enzyme–substrate complex in full and explain the active site.</p>");
 replace("<p>Ignore “same shape”. “E-S” on its own does not get the mark.</p>", "<p>Name the active site and write enzyme–substrate complex in full.</p>");
 replace('revise.href = `#lesson-a1-${concept}`;', "revise.href = '/ocr-biology-a/cells/revise/?lesson=polysaccharides#lesson-a1-polysac';");

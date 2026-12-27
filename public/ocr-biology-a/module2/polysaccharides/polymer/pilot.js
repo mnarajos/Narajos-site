@@ -124,7 +124,7 @@
       prompt: 'Which monosaccharide makes up most of an inulin molecule?', kind: 'choice',
       choices: [['fructose', 'Fructose'], ['glucose', 'Glucose'], ['galactose', 'Galactose'], ['sucrose', 'Sucrose']],
       answer: 'fructose', hints: ['Use the key: which shape is repeated along the chain?'],
-      correct: 'The repeated pentagon is fructose. Inulin has one glucose unit at one end.', retry: 'Use the key to name the shape that is repeated along the chain.',
+      correct: 'The repeated pentagon is fructose. The model shows one glucose unit at one end.', retry: 'Use the key to name the shape that is repeated along the chain.',
       model: 'Fructose.', next: 'poly-challenge-reaction'
     },
     'poly-challenge-reaction': {
@@ -149,8 +149,8 @@
       intro: `${figInulin}`,
       prompt: 'Give two differences between the structure of inulin and the structure of starch. (2 marks)', kind: 'written',
       hints: ['Compare the monomers, then compare the shape of the chain. Say what each molecule has.'],
-      criteria: marks(['Inulin is (mostly) made of fructose; starch is made of α-glucose.', 'Inulin is unbranched; starch is (coiled and) branched.', 'Inulin has a glucose unit at one end only / inulin contains two different monosaccharides; starch contains one.']) + '<p>Any two. Each point needs both molecules. Ignore “different monomers” or “different bonds” unless the difference is stated.</p>',
-      model: 'Inulin is made mostly of fructose, but starch is made of α-glucose. Inulin is unbranched, but starch is branched.', next: 'poly-challenge-store'
+      criteria: marks(['Inulin is (mostly) made of fructose; starch is made of α-glucose.', 'The inulin shown is unbranched; starch contains unbranched amylose and branched amylopectin.', 'Inulin has a glucose unit at one end only / inulin contains two different monosaccharides; starch contains one.']) + '<p>Any two. Each point needs both molecules. Ignore “different monomers” or “different bonds” unless the difference is stated.</p>',
+      model: 'Inulin is made mostly of fructose, but starch is made of α-glucose. The inulin shown is unbranched, whereas starch contains both unbranched amylose and branched amylopectin.', next: 'poly-challenge-store'
     },
     'poly-challenge-store': {
       route: 'challenge', title: 'Why store a polymer?',
@@ -162,7 +162,7 @@
     },
     'poly-challenge-branch': {
       route: 'challenge', title: 'Which releases fructose faster?',
-      intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used.</p>`,
+      intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used. Assume equal numbers of comparable-length molecules, with their ends equally accessible to the enzyme.</p>`,
       prompt: 'Which would release fructose more rapidly, and why?', kind: 'choice',
       choices: [['agavin', 'Agavin, because it has more chain ends where fructose can be removed'], ['inulin', 'Inulin, because it has more chain ends where fructose can be removed'], ['mass', 'Agavin, because it contains more fructose in the same mass'], ['same', 'Neither, because both are made of fructose']],
       answer: 'agavin', hints: ['The enzyme acts only at chain ends. Look at the shape of each molecule in the diagram: which has more ends?'],
@@ -281,8 +281,8 @@
       intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin. Some bacteria in the human large intestine do make such an enzyme.</p>${figInvertase}`,
       prompt: 'Suggest how eating inulin could increase the number of these bacteria in the large intestine. (3 marks)', kind: 'written',
       hints: ['Follow the inulin: what happens in the small intestine, and what can the bacteria do with it?'],
-      criteria: marks(['No human enzyme has an active site complementary to inulin, so inulin is not hydrolysed / not absorbed in the small intestine and reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use the fructose in respiration, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
-      model: 'No human digestive enzyme has an active site complementary to inulin, so it is not hydrolysed or absorbed in the small intestine and reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use the fructose in respiration, releasing energy for growth and cell division, so their number increases.', next: 'enz-challenge-evaluate'
+      criteria: marks(['No human enzyme has an active site complementary to inulin, so inulin is not hydrolysed / not absorbed in the small intestine and reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
+      model: 'No human digestive enzyme has an active site complementary to inulin, so it is not hydrolysed or absorbed in the small intestine and reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
     },
     'enz-challenge-evaluate': {
       route: 'challenge', title: 'Evaluate the claim',

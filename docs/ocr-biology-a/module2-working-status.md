@@ -131,12 +131,14 @@ OCR work merely because an initial coverage addition exists.
   narrowed a claim about chitin. The credited leaf photograph, figures and
   linked Challenge still need their individual review.
 - Polysaccharides and enzyme specificity: checked the four working Challenge
-  questions, the iodine-stained leaf photograph and the beginning of the
-  linked copied polymer pilot. Its inulin example now describes the sugar
-  units rather than implying a direct synthesis from free sugars. Its enzyme
-  feedback presents a possible explanation for a slower reaction as a
-  suggestion, and no longer displays an AQA examiner-report reference. The
-  remainder of the linked activities still needs review.
+  questions, the iodine-stained leaf photograph and the copied polymer pilot's
+  Learn and Challenge tasks. Its inulin example describes sugar units rather
+  than implying direct synthesis from free sugars; the comparison with starch
+  distinguishes amylose and amylopectin. A branching comparison now states
+  its assumptions, and bacterial metabolism can include fermentation. Enzyme
+  feedback presents a possible reason for a slower reaction as a suggestion
+  and no longer displays an AQA examiner-report reference. Other linked
+  activities and the wider lesson review remain open.
 - Polymer independent practice: checked the three copied sections, worked
   calculations and the three generated data sets. Reworded the buffer-control
   comparison as an additional decrease relative to the control, avoiding a
