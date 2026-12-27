@@ -764,6 +764,8 @@ jobs:
           node scripts/check-ocr-enzymes-revise-bank.mjs
           node scripts/check-ocr-enzyme-specificity.mjs
           node scripts/check-ocr-enzymes-accessibility.mjs
+          node scripts/check-ocr-enzyme-factors-browser.mjs
+          node scripts/check-ocr-enzyme-factors-revise-bank.mjs
           node scripts/check-ocr-tests-browser.mjs
           node scripts/check-ocr-tests-revise-bank.mjs
           node scripts/check-ocr-tests-revise-session.mjs

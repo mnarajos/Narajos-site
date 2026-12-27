@@ -8,7 +8,7 @@ figures/generators. The hidden enzymes working copy now includes the original te
 12-question lactose passage. It also includes the separate original enzyme
 specificity Learn and eight-task Challenge with its linked independent practice.
 It remains In development: individual scientific review and the remaining OCR
-scope below are unfinished. The two factors lessons remain source snapshots.
+scope below are unfinished. Both factors lessons now have hidden working copies with all original question positions and their linked evidence Challenge. Q10 practice and the OCR examples of cofactors and coenzymes have been added. They remain In development pending individual scientific review, full coverage and checks.
 
 The original AQA lesson renderer also links the enzyme lesson to the separate
 polymer-specificity Challenge and independent practice. The enzyme-rate practical
