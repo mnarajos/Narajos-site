@@ -26,4 +26,12 @@ rep("If the spot is under the solvent, the pigments dissolve into the solvent in
 rep("Propanone alone would make the spots run together near the front.","In this model, propanone alone makes the spots run together near the front.");
 rep("Longer runs and smaller spots both improve separation.","A longer run and a smaller initial spot can improve separation, although real spots can also spread during a run.");
 rep("Rf is a ratio, so short runs give the same Rf for separate spots.","In this ideal model, a short run gives a similar Rf for separate spots; real measurements can vary.");
+// Keep the simulated open-tube timing and setup feedback consistent with the model.
+rep('const TOP=100,FMAX=95,TF=18,END_T=TF*(TOP/FMAX)**2;            // front reaches the top edge at END_T min', 'const TOP=100,FMAX=95,TF=18;\nconst endTime=s=>TF*(TOP/(FMAX*(s.lid?1:.88)))**2; // model time at which the front reaches the top');
+rep('cr.t>END_T+1.5', 'cr.t>endTime(cr.s)+1.5');
+rep('Ink dyes dissolve and run with the pigments.', 'Ink dyes may dissolve and run with the pigments.');
+rep('The pigments will dissolve into the solvent in the tube.', 'The pigments can dissolve into the solvent in the tube.');
+rep('Solvent evaporates, so the front rises slowly and unevenly.', 'Solvent can evaporate, making the front uneven.');
+rep('That is the AQA example method.', 'Crushing a leaf disc onto the line is one way to apply a sample.');
+rep('Four errors: each would spoil the Rf values in a different way.', 'These four choices can make Rf values unreliable in different ways.');
 const dir='public/ocr-biology-a/module2/chromatography/practical/',path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),html);else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);}console.log('OCR chromatography simulation '+(process.argv.includes('--verify')?'verified':'copied')+'.');
