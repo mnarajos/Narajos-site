@@ -124,8 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
-      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      // Stacked fractions introduce line breaks; standalone equation lines omit
+      // sentence-final full stops. Retain decimal points and all equation content.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\.(?=\s|$)/g, '').replace(/\s+/g, '');
       assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
