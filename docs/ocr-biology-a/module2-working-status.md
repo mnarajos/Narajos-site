@@ -189,6 +189,7 @@ OCR work merely because an initial coverage addition exists.
   claim that the observation alone proves the cause. The original source is
   preserved. All practice questions and the accessibility check passed in
   the browser; the linked pilot still needs its remaining scientific review.
+- ATP Learn and exam support: checked ATP/ADP composition against OCR H420 2.1.3(c), and reviewed the copied hydrolysis, phosphorylation and ATP-resynthesis explanations, including the note that ATP synthase is not the only way to regenerate ATP. Word-help and source-copy checks pass.
 - ATP figures: visually checked the copied ATP hydrolysis and phosphorylation diagrams at phone width. The phosphorylation example now shows ATP transferring phosphate to a compound, producing ADP, instead of implying free phosphate is the donor. The AQA figure is unchanged and the issue was reported for separate review.
 - ATP Challenge: reviewed all seven copied tasks. The turnover calculation now states the constant-pool assumption, and the tablet evaluation specifies both its simplified absorption assumption and illustrative quantities. The source is unchanged; the lesson’s figures and supporting activities still need review.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
@@ -311,7 +312,7 @@ OCR work merely because an initial coverage addition exists.
   The initial source, question, Challenge, practice, figure and word-help
   review is now recorded; the lesson remains In development for owner review
   and is not a claim that the rest of Module 2 is complete.
-- Water and ions routes: Learn, the three-task thermal Challenge and Revise entry passed at 390/1280 px, including automated accessibility, layout and AQA-progress isolation.
+- Water and ions routes: Learn, the three-task thermal Challenge and Revise entry passed at 390/1280 px, including automated accessibility, layout and AQA-progress isolation. All 23 Revise positions were exercised at 390 px.
 - Water and ions exam support: retained the source evidence while changing the learner prompt from an AQA marking claim to an explanation of cohesion. Wrong-answer feedback, the correct explanation, hidden attribution and layout passed at 390/1280 px.
 - Sugars browser checks: Learn, Challenge and Revise routes passed at 390/1280 px; automated accessibility checks passed for Learn, Revise, Challenge and exam support.
 - Water and ions Learn: corrected an inherited gate that referred to only four
