@@ -100,3 +100,8 @@ OCR work merely because an initial coverage addition exists.
   comparisons, G–C stability and single-strand examples; checked all 192
   source generator combinations. Figures, the copied Challenge and the new
   extraction activity still need their full scientific review.
+- Proteins: compared all 25 working Revise positions with OCR 2.1.2(k–o)
+  and the owner's peptide-bond and primary-structure wording. Qualified the
+  amino-acid model, folding interactions, mutation example and the credited
+  denaturation photograph. The linked spider-silk passage, figures and other
+  supporting activities still need their individual review.

@@ -65,7 +65,7 @@
         "carboxyl group",
         "R group"
       ],
-      "why": "Every amino acid has an amine group (NH₂), a carboxyl group (COOH), a hydrogen and an R group on the central carbon. Only the R group differs.",
+      "why": "In the general model shown, the central carbon is attached to an amino group, a carboxyl group, a hydrogen and an R group. The R group varies.",
       "extra": [
         "ester bond"
       ],
@@ -121,11 +121,11 @@
       "a": 0,
       "fb": [
         null,
-        "All amino acids have the same amine group.",
-        "All amino acids have the same carboxyl group.",
+        "The general model has a common amino group; compare the R groups.",
+        "The general model has a common carboxyl group; compare the R groups.",
         "Free amino acids contain no peptide bonds."
       ],
-      "why": "The twenty amino acids that are common in all organisms differ only in their side group (R group).",
+      "why": "The 20 common amino acids share the general backbone but differ in their R groups.",
       "hintPrompt": "Compare the shared backbone of two amino acids. Which attached part can vary while that backbone stays the same?",
       "nomnem": true
     },
@@ -158,7 +158,7 @@
     {
       "t": "multi",
       "tier": "F",
-      "q": "Which three types of bond hold the tertiary structure of a protein in shape?",
+      "q": "Which three types of bond can stabilise a protein’s tertiary structure?",
       "n": 3,
       "opts": [
         "Hydrogen bonds",
@@ -173,7 +173,7 @@
         1,
         2
       ],
-      "why": "Hydrogen bonds, ionic bonds and disulfide bonds can stabilise tertiary structure. Hydrophobic interactions also help stabilise the folded shape.",
+      "why": "Hydrogen bonds, ionic bonds and disulfide bonds can stabilise tertiary structure; hydrophobic and hydrophilic interactions also contribute.",
       "hintPrompt": "Think about what can hold different parts of a folded polypeptide together. Separate those interactions from bonds used to assemble other biological molecules.",
       "nomnem": true
     },
@@ -262,7 +262,7 @@
       "a": 0,
       "fb": [
         null,
-        "A change of amino acid does not break peptide bonds.",
+        "An amino-acid substitution does not by itself mean the peptide bonds have been hydrolysed.",
         "It is still a protein.",
         "The sequence determines where hydrogen bonds, ionic bonds, and disulfide bridges form."
       ],
@@ -295,7 +295,7 @@
         "Secondary: folding into an α-helix or β-pleated sheet",
         "held by hydrogen bonds",
         "Tertiary: further folding into a specific 3D shape",
-        "stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic interactions",
+        "stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic and hydrophilic interactions",
         "Quaternary: more than one polypeptide chain"
       ],
       "hintPrompt": "For each level, say what is organised and how it is held together. Distinguish folding within one chain from bringing separate chains together.",
@@ -328,7 +328,7 @@
         "Joins amino acids by hydrolysis",
         "Forms between two amino groups"
       ],
-      "why": "Peptide bonds give the primary structure. Hydrogen bonds hold the secondary structure. Hydrogen bonds, ionic bonds, and disulfide bridges between R groups hold the tertiary structure.",
+      "why": "Peptide bonds join amino acids; hydrogen bonds stabilise secondary structure. Hydrogen bonds, ionic interactions and disulfide bridges can stabilise tertiary structure, including interactions involving side groups.",
       "nomnem": true,
       "hintPrompt": "Compare the groups each bond joins, not just its strength. Distinguish chain-building links from interactions that stabilise a fold."
     },
@@ -360,12 +360,12 @@
       "items": [
         "The base sequence of the gene changes",
         "The sequence of amino acids (primary structure) changes",
-        "Hydrogen bonds, ionic bonds or disulfide bridges form in different places",
+        "Interactions between parts of the polypeptide change",
         "The tertiary structure changes",
         "The active site is no longer complementary to the substrate",
         "Fewer enzyme–substrate complexes form"
       ],
-      "why": "This chain links DNA to protein function. Examiners look for each step: do not jump from ‘mutation’ straight to ‘enzyme does not work’.",
+      "why": "This is one possible pathway from a DNA change to altered enzyme function; not every mutation has this effect.",
       "nomnem": true,
       "hintPrompt": "For each step, ask what has to change before it can happen. Keep changes to the genetic message, the protein and substrate binding distinct."
     },
@@ -414,11 +414,11 @@
       "fb": [
         null,
         "Heating like this does not break peptide bonds. The sequence of amino acids stays the same.",
-        "Hydrolysis needs an enzyme, or heating with acid. Denatured proteins still have their peptide bonds.",
-        "The R groups are still there. The bonds between the R groups have broken."
+        "Denaturation does not necessarily hydrolyse peptide bonds; the polypeptide chains can remain intact.",
+        "The R groups are not removed; interactions stabilising the folded shape can be disrupted."
       ],
       "hint": "Which bonds hold the tertiary structure in shape? Which bonds join the amino acids?",
-      "why": "A high temperature breaks hydrogen bonds and ionic bonds between R groups. The tertiary structure changes. The peptide bonds do not break, so the primary structure stays the same."
+      "why": "Heating can disrupt interactions such as hydrogen bonds, changing tertiary structure. Peptide bonds generally remain intact, so primary structure is unchanged."
     },
     {
       "t": "mcq",
@@ -575,7 +575,7 @@
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 3,
@@ -585,7 +585,7 @@
     {
       "position": 4,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 5,
@@ -595,7 +595,7 @@
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 7,
@@ -620,7 +620,7 @@
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 12,
@@ -630,12 +630,12 @@
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 15,
@@ -645,7 +645,7 @@
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 17,
@@ -660,7 +660,7 @@
     {
       "position": 19,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
     },
     {
       "position": 20,
@@ -698,6 +698,7 @@
     "Applied the owner’s chosen peptide-bond and primary-structure wording and added OCR hydrophobic interactions.",
     "Reframed an uncited marking comparison as scientific reasoning and retained the complete multi-select set.",
     "Added OCR H420 named globular and fibrous examples, hydrophilic interactions and four practice questions; review remains open.",
-    "Explained hydrophilic and hydrophobic interactions in a soluble globular protein and added two questions."
+    "Explained hydrophilic and hydrophobic interactions in a soluble globular protein and added two questions.",
+    "Qualified protein structure, substitution and denaturation feedback, and added hydrophilic interactions to the structure explanation."
   ]
 }
