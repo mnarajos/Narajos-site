@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>JSON.parse(readFileSync(path,'utf8'));
+const base='data/ocr-biology-a/module2/';
+const source=read(base+'model-cell-aqa-source.json'), review=read(base+'model-cell-review.json');
+assert.equal(review.status,'working-copy-not-for-learner-display');
+assert.equal(review.sourceCommit,source.sourceCommit);
+assert.deepEqual(review.questions.map(q=>q.t),[...source.revise,...source.photoQuestions].map(q=>q.t));
+assert.deepEqual(review.challenge.ids,source.challenge.ids);
+assert.deepEqual(review.photos,source.photos);
+assert.deepEqual(review.sourceExamTraps,source.examTraps);
+assert.equal(review.questionEvidence.length,review.questions.length);
+assert.equal(review.challengeEvidence.length,review.challenge.ids.length);
+for(const [i,side] of [[3,10],[14,5]])assert.equal(review.questions[i].a,Math.round(6/side*100)/100);
+assert(review.remaining.length);
+console.log('Model-cell working copy retains all 18 question positions, seven Challenge tasks and source photo.');

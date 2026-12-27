@@ -6,16 +6,16 @@
   "concept": {
     "id": "sav",
     "title": "Surface area to volume ratio",
-    "spec": "3.3.1",
+    "spec": "OCR H420 2.1.5(d), 3.1.1(a–b)",
     "needs": [],
     "key": [
       "The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.",
-      "As an organism gets larger, its <b>surface area to volume ratio</b> gets smaller. Its surface is too small for diffusion alone to supply all its cells, and the diffusion distance to the cells in the middle is too long.",
-      "Larger organisms are adapted by a <b>flattened shape</b> or <b>specialised exchange surfaces</b> (gills, lungs, villi) and by <b>mass transport</b> systems.",
+      "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may not supply inner cells fast enough, and the diffusion distance to those cells is longer.",
+      "Many larger organisms have <b>specialised exchange surfaces</b> (such as gills, lungs or villi) and <b>mass transport</b> systems. Some organisms have a <b>flattened shape</b> that shortens diffusion distances.",
       "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
-      "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
+      "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature."
     ],
-    "gate": "Surface area to volume ratio explains why every exchange system in this topic exists. Every adaptation is about area, distance, or gradient.",
+    "gate": "Surface area, diffusion distance and maintained gradients help explain adaptations for exchange.",
     "st": 1,
     "qs": []
   },
@@ -37,7 +37,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In simple words, what happens to the surface area to volume ratio as an organism gets bigger?",
+      "q": "For organisms of the same shape, what happens to the surface area to volume ratio as size increases?",
       "opts": [
         "It gets smaller",
         "It gets bigger",
@@ -51,7 +51,7 @@
         "The ratio depends on size, so it does change.",
         "It does not change by a fixed amount."
       ],
-      "why": "Volume increases faster than surface area as size increases, so surface area to volume ratio decreases."
+      "why": "For similar shapes, volume increases faster than surface area as size increases, so the surface area to volume ratio decreases."
     },
     {
       "t": "gen",
@@ -70,11 +70,12 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Why can a single-celled organism get enough oxygen by diffusion across its surface, but a large animal is unable to?",
+      "q": "A small single-celled organism obtains enough oxygen by diffusion across its surface. Why can a large animal not rely on diffusion across its outer surface alone?",
       "opts": [
         "Its surface area to volume ratio is larger",
         "The single-celled organism has a smaller surface area to volume ratio",
-        "Both have the same surface area to volume ratio"
+        "Both have the same surface area to volume ratio",
+        "A large animal has no oxygen requirement"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -91,7 +92,7 @@
     {
       "t": "multi",
       "tier": "F",
-      "q": "Which three features make an exchange surface efficient?",
+      "q": "With other conditions unchanged, which three features make an exchange surface efficient?",
       "n": 3,
       "opts": [
         "A large surface area",
@@ -110,7 +111,7 @@
     {
       "t": "sort",
       "tier": "F",
-      "q": "Sort each adaptation by how it increases the rate of exchange.",
+      "q": "Sort each adaptation by the main exchange benefit listed. An adaptation can have more than one benefit.",
       "cats": [
         "Increases surface area",
         "Shortens diffusion distance",
@@ -142,13 +143,13 @@
           2
         ]
       ],
-      "why": "Every adaptation does one of three things: more area, shorter distance, or a steeper gradient."
+      "why": "Adaptations can increase area, shorten distance or help maintain a gradient; some can have more than one effect."
     },
     {
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about large organisms.",
-      "text": "Larger organisms have a/an {smaller} surface area to volume ratio. Diffusion across their surface is too slow, so they have specialised {exchange} surfaces. Some have a/an {flattened} shape, so that no cell is far from the surface. Most also have a/an {mass} transport system.",
+      "text": "Similarly shaped, larger organisms have a/an {smaller} surface area to volume ratio. Diffusion across their surface can be too slow to meet their needs, so many have specialised {exchange} surfaces. Some have a/an {flattened} shape, so that no cell is far from the surface. Many also have a/an {mass} transport system.",
       "extra": [
         "larger",
         "osmosis"
@@ -197,7 +198,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain why a flatworm does not need a specialised gas exchange system.” (2 marks) Which answer would score more marks?",
+      "q": "A practice question asks: “Explain why a flatworm does not need a specialised gas exchange system.” Which answer includes both a large surface area to volume ratio and a short diffusion distance?",
       "cards": [
         "Its flat shape gives it a large surface area to volume ratio, so the diffusion distance to every cell is short.",
         "Being flat means no cell is far from the surface, and its surface area is large compared with its volume."
@@ -209,25 +210,26 @@
       ],
       "fixed": true,
       "a": 2,
-      "q2": "What is the best reason?",
+      "q2": "Why do the two answers include the same two relevant ideas?",
       "opts2": [
         "Both give a large surface area to volume ratio and a short diffusion distance",
-        "Both explain the shape but neither mentions oxygen, so both lose a mark",
-        "Both are short, so neither can score two marks",
-        "Only answers that name diffusion can score, so both score one"
+        "Only the first answer describes a short diffusion distance",
+        "Only the second answer compares surface area with volume",
+        "Neither answer describes the flatworm’s shape"
       ],
       "a2": 0,
       "why": "Both make the same two points: large surface area to volume ratio and short diffusion distance.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      "hint": "Compare the scientific ideas expressed in the two answers."
     },
     {
       "t": "two",
       "tier": "H",
-      "q": "A shrew has a much higher metabolic rate per gram of body mass than an elephant. Which is the best explanation?",
+      "q": "A shrew and an elephant maintain similar body temperatures in a cooler environment. The shrew has a higher metabolic rate per gram. Which size-related factor can help explain this?",
       "opts": [
         "The shrew has a larger surface area to volume ratio",
         "The shrew has a smaller surface area to volume ratio",
-        "The shrew has a larger volume"
+        "The shrew has a larger volume",
+        "The shrew has no need to maintain body temperature"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -238,7 +240,7 @@
         "Smaller animals have more mitochondria in each cell"
       ],
       "a2": 0,
-      "why": "Large surface area to volume ratio → rapid heat loss → a high rate of respiration is needed to replace the heat.",
+      "why": "A larger surface area to volume ratio can increase heat loss per unit mass, contributing to a higher respiration rate needed to maintain body temperature.",
       "fixed": true
     },
     {
@@ -286,32 +288,32 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Marking trap. A student writes: “A larger organism has a smaller surface area, so it needs a specialised gas exchange system.” Would this answer gain the mark?",
+      "q": "For two similarly shaped organisms, a student says the larger one has a smaller surface area. Is that correct?",
       "opts": [
-        "Gains the mark",
-        "Does not gain it"
+        "Yes",
+        "No"
       ],
       "a": 1,
       "q2": "Which is the best reason?",
       "opts2": [
-        "It must refer to the surface area to volume ratio",
+        "The larger one has a larger surface area but a smaller surface area to volume ratio",
         "It is correct, because larger organisms have less surface",
         "It should say larger organisms have a slower metabolism",
         "It should say diffusion is faster in larger organisms"
       ],
       "a2": 0,
-      "why": "A larger organism has a larger surface area, but a smaller surface area to volume ratio. The ratio is what limits diffusion to all its cells.",
+      "why": "For similarly shaped organisms, the larger one has a larger surface area but a smaller surface area to volume ratio.",
       "nomnem": true
     },
     {
       "t": "short",
       "tier": "H",
-      "q": "Two adults have the same mass, but person A has a larger surface area to volume ratio than person B. Explain why person A is likely to have a higher metabolic rate.",
+      "q": "Two adults have the same mass, but person A has a larger surface area to volume ratio than person B. In a cooler environment, how could this affect heat loss and the respiration needed to maintain body temperature? Assume similar insulation and activity.",
       "marks": [
-        "Person A loses heat more quickly",
-        "So a higher rate of respiration is needed to release heat and maintain body temperature"
+        "Person A could lose heat more quickly because of the larger surface area relative to volume",
+        "A higher rate of respiration may be needed to release heat and maintain body temperature"
       ],
-      "why": "Energy is released, never produced. Link the ratio to heat loss, not to diffusion."
+      "why": "A larger surface area relative to volume can increase heat loss under comparable conditions; it does not establish a person’s actual metabolic rate on its own."
     },
     {
       "t": "mcq",
@@ -531,9 +533,9 @@
     }
   },
   "takeHome": [
-    "As an organism gets larger, its surface area to volume ratio falls, so diffusion alone cannot supply all its cells and the diffusion distance to central cells is too long.",
-    "Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
-    "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
+    "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may be too slow to supply inner cells.",
+    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained concentration gradient.",
+    "Small mammals can lose heat quickly relative to body mass in cool conditions, increasing the metabolic heat needed to maintain body temperature.",
     "Compare surface area to volume ratios, not total surface areas."
   ],
   "sourceExamTraps": [
@@ -564,93 +566,93 @@
   "questionEvidence": [
     {
       "sourceIndex": 1,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 2,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 3,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "scope-checked-generator-review-outstanding",
+      "evidence": "Cuboid SA:V generator is present in the pinned AQA engine; integration and numeric behaviour still need browser review."
     },
     {
       "sourceIndex": 4,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 5,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 6,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 7,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 8,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 9,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 10,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 11,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 12,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 13,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 14,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 15,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 16,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 17,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     },
     {
       "sourceIndex": 18,
-      "status": "awaiting-individual-review",
-      "evidence": "Original copied question; OCR scope and science review outstanding."
+      "status": "individual-question-reviewed",
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
     }
   ],
   "challengeEvidence": [
