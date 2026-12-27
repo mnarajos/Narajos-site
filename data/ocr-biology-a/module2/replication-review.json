@@ -39,12 +39,12 @@
       "tier": "F",
       "q": "Put the stages of DNA replication in order.",
       "items": [
-        "DNA helicase unwinds the double helix",
-        "Hydrogen bonds between complementary bases break",
+        "DNA helicase breaks hydrogen bonds and unwinds the double helix",
+        "Each original strand acts as a template",
         "Free DNA nucleotides pair with exposed bases on each template strand",
         "DNA polymerase joins adjacent nucleotides by condensation reactions"
       ],
-      "why": "Unwind → break hydrogen bonds → complementary base pairing → DNA polymerase joins nucleotides."
+      "why": "Helicase breaks hydrogen bonds as the strands unwind. Each strand is a template; complementary nucleotides pair with it and DNA polymerase joins adjacent nucleotides."
     },
     {
       "t": "mcq",
@@ -266,7 +266,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A drug stops DNA helicase working. What happens to DNA replication in a cell?",
+      "q": "In a simplified model, a drug prevents DNA helicase opening any region of DNA before replication begins. What happens when replication would start?",
       "opts": [
         "It stops",
         "It carries on more slowly",
@@ -282,7 +282,7 @@
         "Only the joining of nucleotides needs an enzyme in replication"
       ],
       "a2": 0,
-      "why": "Helicase breaks the hydrogen bonds between the strands. Without separated strands, free nucleotides cannot pair with template bases."
+      "why": "Helicase separates the strands by breaking hydrogen bonds. In this model, template bases are not exposed, so replication cannot start."
     },
     {
       "t": "cloze",
@@ -319,7 +319,7 @@
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(e) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(e): clarified coupled unwinding and bond breaking or the conditions in the helicase-inhibition example; wider review remains open."
     },
     {
       "position": 3,
@@ -379,7 +379,7 @@
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(e) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(e): clarified coupled unwinding and bond breaking or the conditions in the helicase-inhibition example; wider review remains open."
     },
     {
       "position": 15,

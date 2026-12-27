@@ -54,3 +54,8 @@ OCR work merely because an initial coverage addition exists.
   including the source percentage-change generator. The graph and practical
   questions now state the range, pressure or measurement assumptions they
   need; Learn, Challenge and linked practicals still need further review.
+- DNA replication: compared the 16 working Revise positions with OCR
+  2.1.3(e). The ordering question no longer presents unwinding and hydrogen
+  bond breakage as unrelated consecutive events; the helicase-inhibitor
+  question states its simplified starting conditions. The teaching, figures
+  and linked evidence activities still need individual review.
