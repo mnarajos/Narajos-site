@@ -901,3 +901,6 @@ html:has(.al-revision, .al-completed-review[open]) {
 @media (min-width: 40rem) { .al-model { scroll-margin-block-start: 5.5rem; } }
 /* On the narrowest phones a long worked equation may wrap, so the page never scrolls sideways. */
 @media (max-width: 360px) { .al-step-check .frac-nb { white-space: normal; } }
+
+/* Preserve separate equation lines in the worked teaching text. */
+.al-teaching .al-step p, .al-teaching.al-key > p { white-space: pre-line; }
