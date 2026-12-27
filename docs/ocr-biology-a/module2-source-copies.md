@@ -64,3 +64,9 @@ also preserved in `glucose-calibration-source.json` and its source-code folder.
 This is an unchecked source copy, including its original data attribution, not
 yet an OCR activity. Its route, wording, storage and science must be adapted and
 tested before it can be used in the OCR working lesson.
+
+The complete AQA enzyme-rate simulation, colorimeter activity, linked enzyme
+and polymer pilots, independent practices and common support files are now
+preserved in `enzyme-support-source.json` and its source-code folder. They
+remain unchecked source copies: adapt the full activities and separate their
+progress for OCR before using them in a working enzyme lesson.

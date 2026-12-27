@@ -523,25 +523,71 @@
         "scripts/build-ocr-atp-vocabulary.mjs",
         "data/ocr-biology-a/module2/source-code/alevel-index.html"
       ]
+    },
+    {
+      "id": "module2-tests",
+      "aqaTopic": "a1",
+      "aqaConcept": "tests",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/tests/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-challenges/topic1.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/photo-questions.js",
+        "public/assets/catchup-visuals.js",
+        "public/alevel/catchup-glucose-standards.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/tests-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/tests/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/tests-review.json",
+      "vocabularyGroup": "tests",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/tests/trial.js",
+        "public/ocr-biology-a/module2/tests-vocabulary.js",
+        "scripts/build-ocr-tests-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "data/ocr-biology-a/module2/glucose-calibration-source.json",
+        "scripts/ocr-glucose-calibration-source-copy.mjs",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/index.html",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/investigation.css",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/investigation.js",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/practical-route-shell.css",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/fractions.js",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.js",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.css",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.js",
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.css"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "a9ce6ea47b7ddde777cbe2871340c62a73ed4ff14c877df05a2013c0ed23b0ad",
+      "ocr": "b008efd055f6f870863785f89b717558d0df62c12e42257f8d8fba414ff6e7aa",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "9279aadc348ae61cfb7f5688c86f11562544612f0750a67b42b69b08056c047c",
+      "ocr": "2c689e0114550d5b0a73761f0c7064c9266df2effbbb53ee4f46d1fd69860cc5",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "f3ed64d08d3c05d05fe443005489c6e35a80579ab6d294ffa187cc1d4c004f35",
+      "ocr": "4b302b68d429df7bd0a02c9b7a23866f099cc3d6d9036390e736a26a70ba36dc",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

@@ -20,3 +20,15 @@ sources from OCR requirements; copy and adapt all its original activities and
 separate their progress from AQA. Individual review, complete linked-activity
 adaptation, generator verification, accessibility and course-state isolation
 remain open. Keep the lesson In development until complete.
+
+The copied teaching, figures, 18 question positions, credited photo question,
+seven Challenge tasks and word help now have a hidden working route. Its
+original dilution generator has been checked over all 12 source-bank input
+combinations. The separate calibration investigation is not yet adapted or
+linked; it and the full scientific review remain outstanding, so every route is
+labelled In development.
+The copied simulated graph uses quantitative Benedict's reagent and reports
+absorbance of the liquid above the precipitate; its plotted values give 5 mmol
+dm⁻³ at 0.55 and 8 mmol dm⁻³ at 0.37. This is distinct from the separately
+illustrated qualitative Benedict's suspension in Challenge, whose procedure
+still needs individual scientific review.

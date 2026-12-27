@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=JSON.parse(readFileSync('data/ocr-biology-a/module2/tests-source.json','utf8'));
+const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/tests-review.json','utf8'));
+assert.equal(draft.status,'working-copy-not-for-learner-display');
+assert.equal(draft.sourceCommit,source.sourceCommit);
+assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
+assert.deepEqual(draft.questions.slice(source.revise.length),source.photoQuestions);
+assert.deepEqual(draft.photos,source.photos);
+assert.deepEqual(draft.challenge,source.challenge);
+assert.equal(draft.questionEvidence.length,draft.questions.length);
+
+assert.ok(draft.remaining.length);
+const context={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/tests/lesson.js','utf8'),context);
+const rendered=JSON.parse(JSON.stringify(context.window.OcrTestsCopy));
+for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
+const html=readFileSync('public/ocr-biology-a/module2/tests/index.html','utf8');
+assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+console.log('Biochemical-tests working copy retains all 18 source questions, one photo question and seven Challenge tasks; scientific review is in progress.');
