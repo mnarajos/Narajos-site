@@ -311,6 +311,8 @@ OCR work merely because an initial coverage addition exists.
   The initial source, question, Challenge, practice, figure and word-help
   review is now recorded; the lesson remains In development for owner review
   and is not a claim that the rest of Module 2 is complete.
+- Water and ions exam support: retained the source evidence while changing the learner prompt from an AQA marking claim to an explanation of cohesion. Wrong-answer feedback, the correct explanation, hidden attribution and layout passed at 390/1280 px.
+- Sugars browser checks: Learn, Challenge and Revise routes passed at 390/1280 px; automated accessibility checks passed for Learn, Revise, Challenge and exam support.
 - Water and ions Learn: corrected an inherited gate that referred to only four
   ions, and added OCR's full named-ion list to the copied take-home points.
   OCR H420 2.1.2(p) names ten ions and expects their symbols to be recognised;

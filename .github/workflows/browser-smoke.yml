@@ -772,8 +772,10 @@ jobs:
           node scripts/check-ocr-enzyme-factors-browser.mjs
           node scripts/check-ocr-enzyme-factors-revise-bank.mjs
           node scripts/check-ocr-water-lesson-browser.mjs
+          node scripts/check-ocr-water-exam-tips.mjs
           node scripts/check-ocr-water-lesson-revise-bank.mjs
           node scripts/check-ocr-replication-browser.mjs
+          node scripts/check-ocr-replication-exam-tips.mjs
           node scripts/check-ocr-replication-revise-bank.mjs
           node scripts/check-ocr-gene-expression-browser.mjs
           node scripts/check-ocr-gene-expression-revise-bank.mjs
