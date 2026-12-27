@@ -29,3 +29,9 @@ independent practice. These are source material only: the OCR learner copy,
 adaptation and review are still outstanding. OCR H420 4.1.1(e) additionally
 names neutrophils, antigen-presenting cells, cytokines, opsonins, phagosomes,
 lysosomes and blood-smear observation and drawing.
+
+The initial non-public Module 4 review retains every source question and
+Challenge task. It applies the owner's agreed antigen definition and qualifies
+immune memory and antigen presentation in the copied guided teaching. The
+individual questions, other teaching and all linked activities still need
+review and OCR adaptation; there is no learner route yet.
