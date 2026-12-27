@@ -17,7 +17,8 @@
       "The primary structure influences how a polypeptide folds, which can affect the protein’s structure and function.",
       "<b>Globular proteins</b> have a compact shape. Haemoglobin is a conjugated globular protein: each of its four polypeptide chains has a non-protein haem group that can bind oxygen. Insulin is a globular protein hormone; amylase is a globular enzyme.",
       "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil.",
-      "In a soluble globular protein, <b>hydrophilic R groups</b> often face outward and interact with water; <b>hydrophobic R groups</b> tend to cluster away from water in the interior. These interactions contribute to the protein’s folding."
+      "In a soluble globular protein, <b>hydrophilic R groups</b> often face outward and interact with water; <b>hydrophobic R groups</b> tend to cluster away from water in the interior. These interactions contribute to the protein’s folding.",
+      "Hydrolysis uses water to break peptide bonds, splitting polypeptides into shorter peptides or amino acids."
     ],
     "gate": "A change in primary structure can alter folding and function, helping explain some effects of mutations on enzymes, antibodies and carrier proteins.",
     "st": 1,
@@ -503,6 +504,20 @@
       "a": 0,
       "why": "Hydrophobic R groups tend to cluster away from water, contributing to folding.",
       "hintPrompt": "Think about whether the R group interacts readily with water."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How are peptide bonds broken during hydrolysis?",
+      "opts": [
+        "Water is used to break the bonds",
+        "Water is released as the bonds are broken",
+        "Phosphate groups join the amino acids together",
+        "Amino acids are linked by condensation"
+      ],
+      "a": 0,
+      "why": "Hydrolysis uses water to break peptide bonds; condensation forms peptide bonds and releases water.",
+      "hintPrompt": "Compare the roles of water in hydrolysis and condensation."
     }
   ],
   "photos": {
@@ -533,7 +548,8 @@
     "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
     "Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds, disulfide bridges and hydrophobic and hydrophilic interactions; quaternary is more than one polypeptide.",
     "Primary structure influences how a polypeptide folds. A change in the amino acid sequence can alter the protein’s structure and function.",
-    "Globular proteins include haemoglobin, insulin and amylase. Fibrous proteins include collagen, keratin and elastin. Haemoglobin is conjugated because it has non-protein haem groups."
+    "Globular proteins include haemoglobin, insulin and amylase. Fibrous proteins include collagen, keratin and elastin. Haemoglobin is conjugated because it has non-protein haem groups.",
+    "Hydrolysis uses water to break peptide bonds in polypeptides."
   ],
   "sourceExamNotes": [],
   "sourceExamTraps": [
@@ -691,6 +707,11 @@
       "position": 25,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.2(m–n); individual scientific review remains open."
+    },
+    {
+      "position": 26,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(l)."
     }
   ],
   "changes": [
