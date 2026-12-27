@@ -21,7 +21,9 @@
       2,
       2,
       2,
-      2
+      2,
+      null,
+      null
     ],
     "stepHeadings": [
       "",
@@ -31,7 +33,9 @@
       "Step 1: the sodium pump",
       "Step 2: the co-transporter",
       "Step 3: into the blood",
-      "ATP is used indirectly"
+      "ATP is used indirectly",
+      "Endocytosis",
+      "Exocytosis"
     ],
     "model": [
       "",
@@ -41,7 +45,9 @@
       "In the ileum, the sodium–potassium pump on the blood side of the epithelial cell uses ATP to pump Na⁺ out into the blood. This keeps the Na⁺ concentration inside the cell low.",
       "Na⁺ diffuses from the lumen into the cell through a co-transporter, down its concentration gradient. It brings glucose with it, so glucose builds up in the cell.",
       "Glucose is now more concentrated in the cell than in the blood. It moves into the blood by facilitated diffusion through a carrier protein.",
-      "The co-transporter does not use ATP. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly."
+      "The co-transporter does not use ATP. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly.",
+      "In endocytosis, the cell-surface membrane encloses material and a vesicle forms inside the cell. Phagocytosis, in which a phagocyte engulfs a particle, is one example. This is a bulk-transport process that requires energy from ATP.",
+      "In exocytosis, a vesicle inside the cell fuses with the cell-surface membrane and releases its contents outside the cell. This is a bulk-transport process that requires energy from ATP."
     ],
     "checks": [
       {
@@ -267,6 +273,62 @@
         "hints": [
           "What happens to the Na⁺ gradient if Na⁺ is no longer moved out of the cell?"
         ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What happens in endocytosis?",
+        "options": [
+          [
+            "The cell-surface membrane encloses material to form a vesicle inside the cell",
+            ""
+          ],
+          [
+            "A vesicle fuses with the cell-surface membrane and releases its contents outside",
+            "That describes exocytosis."
+          ],
+          [
+            "Water moves down a water potential gradient",
+            "That describes osmosis."
+          ],
+          [
+            "Oxygen passes directly through the phospholipid bilayer",
+            "That describes simple diffusion."
+          ]
+        ],
+        "answer": 0,
+        "why": "Endocytosis brings material into a cell in a vesicle.",
+        "hints": [
+          "Think about the direction of the bulk movement and the vesicle."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "How are materials released from a cell by exocytosis?",
+        "options": [
+          [
+            "A vesicle fuses with the cell-surface membrane",
+            ""
+          ],
+          [
+            "The cell-surface membrane folds inwards to enclose the material",
+            "That describes endocytosis."
+          ],
+          [
+            "The material always crosses through a channel protein",
+            "Exocytosis uses vesicles rather than a channel for its contents."
+          ],
+          [
+            "Water carries it out by osmosis",
+            "Osmosis describes water movement."
+          ]
+        ],
+        "answer": 0,
+        "why": "A vesicle fuses with the cell-surface membrane, releasing its contents outside.",
+        "hints": [
+          "What happens when the vesicle reaches the cell surface?"
+        ]
       }
     ],
     "tasks": [
@@ -328,6 +390,18 @@
           "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
           "Glucose moves from the cell into the blood by facilitated diffusion."
         ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Compare endocytosis with exocytosis. Include the direction of movement, what the cell-surface membrane does and the role of ATP.",
+        "hints": [
+          "Which process forms a vesicle inside the cell? Which uses a vesicle already inside?"
+        ],
+        "points": [
+          "Endocytosis brings material into the cell in a vesicle formed from the cell-surface membrane.",
+          "Exocytosis releases material as a vesicle fuses with the cell-surface membrane.",
+          "Both processes require energy from ATP."
+        ]
       }
     ],
     "catchup": "a2-active",
@@ -346,7 +420,8 @@
       "<b>Active transport</b> moves substances against their concentration gradient, using <b>carrier proteins</b> and energy from the hydrolysis of <b>ATP</b>.",
       "<b>Co-transport</b>: a carrier protein moves two substances together. The movement of one down its gradient drives the other against its gradient.",
       "Absorption of glucose in the ileum: the sodium–potassium pump uses ATP directly to move sodium ions out of epithelial cells, keeping their sodium concentration low. Sodium ions move into the cell down their electrochemical gradient through a co-transporter, carrying glucose with them. The co-transporter does not use ATP directly. Glucose then moves into the blood by facilitated diffusion.",
-      "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>."
+      "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>.",
+      "<b>Endocytosis</b> brings material into a cell in a vesicle; <b>exocytosis</b> releases vesicle contents when the vesicle fuses with the cell-surface membrane. Both require energy from ATP."
     ],
     "gate": "Co-transport is the standard example of indirect active transport; it reappears in topic 3 (absorption in the ileum).",
     "st": 2,
@@ -357,7 +432,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: compared with diffusion, what extra does active transport need?",
+      "q": "Recall: compared with diffusion, what extra does an ATP-driven active transport pump need?",
       "opts": [
         "Energy from respiration",
         "A higher temperature",
@@ -365,7 +440,7 @@
         "A cell wall"
       ],
       "a": 0,
-      "why": "Active transport moves substances against a concentration gradient, so it needs energy from respiration.",
+      "why": "An ATP-driven pump uses energy from ATP hydrolysis to move substances against a gradient.",
       "hintPrompt": "Compare the direction of net movement with the concentration gradient. Could random particle movement alone sustain that direction?",
       "nomnem": true
     },
@@ -601,10 +676,10 @@
     {
       "t": "sort",
       "tier": "H",
-      "q": "Sort each type of transport: does it depend on ATP, directly or indirectly?",
+      "q": "Assume the passive concentration gradients below remain without ATP. Sort each example by whether ATP is used directly or needed to maintain the coupled sodium gradient.",
       "cats": [
-        "Needs ATP",
-        "Does not need ATP"
+        "Depends on ATP in this example",
+        "Does not depend on ATP in this example"
       ],
       "items": [
         [
@@ -628,7 +703,7 @@
           0
         ]
       ],
-      "why": "Diffusion, facilitated diffusion and osmosis are passive. Co-transport depends on the sodium–potassium pump, which uses ATP.",
+      "why": "In these examples the ATP-driven pump maintains the sodium gradient used for co-transport; the passive gradients are assumed to remain without ATP.",
       "hintPrompt": "For each process, consider what drives movement and whether maintaining that movement depends on an ATP-driven pump.",
       "nomnem": true
     },
@@ -660,7 +735,7 @@
       "t": "mcq",
       "tier": "H",
       "fig": "photo:ileum-villi-and-microvilli",
-      "q": "Picture A shows villi in the ileum. Picture B shows the epithelial cells that cover a villus. Microvilli cover the surface of each cell. In untreated coeliac disease, the villi become much flatter and many microvilli are lost.\nHow does this affect the absorption of glucose?",
+      "q": "Picture A shows villi in the ileum. Picture B shows the epithelial cells that cover a villus. Microvilli cover the surface of each cell. In untreated coeliac disease, the villi become much flatter and many microvilli are lost.\nAssume the same density of co-transport proteins per unit membrane area. How does this affect the absorption of glucose?",
       "opts": [
         "The smaller surface area has fewer co-transport proteins, so absorption is slower",
         "The diffusion pathway is shorter, so glucose is absorbed faster by co-transport",
@@ -675,7 +750,7 @@
         "Amylase hydrolyses starch. It does not transport glucose into cells."
       ],
       "hint": "What do villi and microvilli increase? What is in the membrane of the microvilli?",
-      "why": "Villi and microvilli give a large surface area. With fewer microvilli, there is less membrane and there are fewer co-transport proteins, so glucose is absorbed more slowly."
+      "why": "Villi and microvilli increase surface area. With less membrane and the stated equal protein density, there are fewer co-transport proteins, so glucose uptake is reduced."
     }
   ],
   "photos": {
@@ -956,7 +1031,8 @@
   "takeHome": [
     "Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
     "In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
-    "Active transport uses ATP and a carrier protein to move a substance against its concentration gradient."
+    "Active transport uses ATP and a carrier protein to move a substance against its concentration gradient.",
+    "Endocytosis brings materials into a cell in vesicles; exocytosis releases vesicle contents outside the cell. Both require ATP."
   ],
   "sourceExamTraps": [
     {
@@ -993,6 +1069,38 @@
     "Removed AQA-specific brush-border wording and made the directly ATP-driven pump explicit.",
     "Qualified gradual loss of the ion gradient and added fourth options to the copied three-option checks.",
     "All material remains a preliminary working copy pending full scientific and OCR scope review.",
-    "Also preserved the full overlapping phagocytosis source before considering it for endocytosis; the eukaryotic source already includes vesicle fusion and secretion."
+    "Also preserved the full overlapping phagocytosis source before considering it for endocytosis; the eukaryotic source already includes vesicle fusion and secretion.",
+    "Added two explicitly OCR-specified bulk-transport teaching steps, an original comparison task and two original practice questions, using the previously copied phagocytosis and eukaryotic-vesicle sources as background.",
+    "Qualified the passive-gradient assumption and the photo question’s transporter-density inference; identified ATP as the direct energy source for the pump."
+  ],
+  "additionalQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which description matches endocytosis?",
+      "opts": [
+        "The cell-surface membrane encloses material and forms a vesicle inside the cell",
+        "A vesicle fuses with the cell-surface membrane and releases material outside",
+        "Water moves from a higher to a lower water potential",
+        "Oxygen passes directly through the bilayer"
+      ],
+      "a": 0,
+      "why": "Endocytosis brings material into the cell in a vesicle formed from the cell-surface membrane.",
+      "hintPrompt": "Compare the direction of movement and what happens to the membrane."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which process releases vesicle contents outside a cell when the vesicle fuses with the cell-surface membrane?",
+      "opts": [
+        "Exocytosis",
+        "Endocytosis",
+        "Osmosis",
+        "Simple diffusion"
+      ],
+      "a": 0,
+      "why": "In exocytosis, the vesicle fuses with the cell-surface membrane and releases its contents.",
+      "hintPrompt": "Does the vesicle form at the surface to bring material in, or fuse with the surface to release material?"
+    }
   ]
 }
