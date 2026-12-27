@@ -20,6 +20,11 @@ replace("Qualitative (ordinary) Benedict's gives a brick-red precipitate: this i
 replace('When hot glucose touches a Cu²⁺ ion, the ion is reduced to copper(I); copper(I) ions join into precipitate that sinks.', 'In this simplified model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate that sinks. No reaction is shown at room temperature.');
 replace('What it does show: a Cu²⁺ ion is reduced only when glucose touches it, and only when hot; copper(I) joins into precipitate; when the Cu²⁺ is used up, extra glucose changes nothing.', 'In this model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate. No reaction is shown at room temperature during the animation; in reality, the reaction can proceed slowly without heating. When the Cu²⁺ is used up in the model, extra glucose changes nothing.');
 replace("qualitative (ordinary) Benedict\\'s gives a brick-red precipitate, not a white one.", "qualitative (ordinary) Benedict\\'s can give a coloured precipitate from green to brick-red, rather than the white precipitate of quantitative Benedict\\'s.");
+replace('The glucose has already reacted.', 'The added reading is explained by light scattered by the precipitate.');
+replace('The reaction has finished by the time of reading.', 'The tubes are cooled before reading; fingerprints on the cuvette affect the light reaching the detector.');
+replace('Diluting X changes how much glucose it contains', 'Diluting X destroys the glucose in the sample');
+replace('The dilution factor corrects for that.', 'Adding water lowers the concentration without destroying glucose; the dilution factor converts the reading back.');
+replace('Glucose is normally all reabsorbed in the PCT.', 'Glucose is normally almost completely reabsorbed in the PCT.');
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [
