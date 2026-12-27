@@ -1,10 +1,10 @@
 {
   "status": "unchecked-source-copy-not-for-learner-display",
-  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "sourceCommit": "bda1ce64f54b0af5160745f793088736e995e815",
   "files": {
     "public/gcse/index.html": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/index.html",
-      "sha256": "98cabbbe921ad19a3e13f1a24ac78621274253a6f641e2def0a3676f559ebc9e"
+      "sha256": "dc86807bc8f3aab0930d8f0b69d0b7d2ba99431d71fd0496285cc5ba2d4cee64"
     },
     "public/gcse/photo-questions.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/photo-questions.js",
@@ -12,7 +12,7 @@
     },
     "public/gcse/lesson-extras.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-extras.js",
-      "sha256": "95d0a82f62a32924b028ec775d653d7c6332fddce874ba7692be4275eb110801"
+      "sha256": "ae6efd9b5049ce7630a6c249cab7f5ea5209f2bd982f5fd797128932699a432c"
     },
     "public/gcse/lesson-videos.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-videos.js",
@@ -32,19 +32,19 @@
     },
     "public/assets/gcse-learn-text-b1.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-text-b1.js",
-      "sha256": "a3c40f9c8d72d16f727be1fcc53abbcc7e8be7e7835ec7eff01136d88d516dc5"
+      "sha256": "10a7a1321711221ed9005461df7e390d0d3d114824cdc4a95e2efad474c872b3"
     },
     "public/assets/gcse-learn-questions-b1.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-questions-b1.js",
-      "sha256": "d273608299ee3cbf2c39c9e597c8338dffef8d7ea750c480011ac45d97a361d6"
+      "sha256": "c034d969e0d55df89118c3e1e008d1254fad7ffb966cb3bcb3f42444c78531f3"
     },
     "public/assets/gcse-learn-photos.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-photos.js",
-      "sha256": "65f798e3ceedd60c23776d1b9cedbc346cb286906bf41ec69e4224ef591228ff"
+      "sha256": "cfa36ad68143683c05aba67d8cd72623a93728fdaca7320d5b6b5d5c7462c07a"
     },
     "public/assets/gcse-learn-figures.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-figures.js",
-      "sha256": "bb71d6d1cd5a35314d30cab0efcad07db6013fd81e79d5f24ac18d3c08b1b88b"
+      "sha256": "e972746df2700fd3e01f9b67d0eb7ace98b3183d5d125e108a3f7b1cda4790ef"
     },
     "public/assets/catchup-models.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/catchup-models.js",

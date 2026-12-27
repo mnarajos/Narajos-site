@@ -1511,20 +1511,20 @@
   "exceptions": [
     {
       "id": "microscopy",
-      "aqa": "2c4fb63f91c85b72daeb2ea0a6acaa547d70f41dade81ce6775cdce700776c36",
-      "ocr": "f26c92ae8ae527a2f718e9c5ffaf20ea106e6b6fbeb249bb88b4661395a6f500",
+      "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
+      "ocr": "6c35dec34216a2df148b100c8cb72794672ac37889b794d32959f8442ae1af93",
       "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     },
     {
       "id": "eukaryotic",
-      "aqa": "98dd2c981012484a21854bfe1eff315bd258aa29f2020934fa6a6bbfbafcb295",
-      "ocr": "35fe48c0c01341e31423a236be61e43aa0f53fe5a4b8e7772245c329c7bab7e7",
+      "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
+      "ocr": "b01e295e3a83221bd21c27132245eed454acb554e39d3af15eee87b3eb8fb308",
       "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     },
     {
       "id": "prokaryotic",
-      "aqa": "93d9b00f307b5109707fbd285937ed4242fba9df1820c7bc902f18f5b7b4416c",
-      "ocr": "67b705a79e48d1c7cb175d3c52c2596306920d8e79259627e30c7d1adf884ae2",
+      "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
+      "ocr": "84ee3fbd13269df11195022d50b2088446267210eb45e3aded4e5ce94b887081",
       "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     }
   ]

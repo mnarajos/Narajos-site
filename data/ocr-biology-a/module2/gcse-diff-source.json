@@ -2,7 +2,7 @@
   "status": "unchecked-source-copy-not-for-learner-display",
   "course": "AQA GCSE Combined Science Trilogy",
   "ocrTarget": "OCR Biology A H420 2.1.6(h–l)",
-  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "sourceCommit": "bda1ce64f54b0af5160745f793088736e995e815",
   "concept": {
     "id": "diff",
     "st": 2,
@@ -228,7 +228,7 @@
       ],
       [
         "A muscle cell",
-        "A muscle cell has protein fibres that shorten. It does not swim."
+        "A muscle cell has protein filaments that slide past one another. It does not swim."
       ]
     ],
     "parts": [

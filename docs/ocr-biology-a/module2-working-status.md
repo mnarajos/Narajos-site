@@ -378,6 +378,12 @@ OCR work merely because an initial coverage addition exists.
 - Acrosome wording: carried the owner's agreed description, enzymes that
   digest proteins around the egg cell, into the OCR teaching, checks and
   feedback. The original source and question positions remain intact.
+- GCSE specialised-cell source refresh: after #1626 merged, repinned the full
+  copied GCSE source to main at bda1ce64. Reviewed the changed specialised-
+  cell teaching, questions and muscle figure: the working OCR copy already
+  includes the owner's acrosome wording and sliding-filament correction. The
+  source's original Revise question positions are unchanged; unrelated source
+  changes are retained in the full snapshot. Earlier snapshots remain in Git.
 - OCR specialised-cell coverage: expanded the copied teaching to explain how
   erythrocyte shape and absence of a nucleus support oxygen transport, how
   neutrophil granule enzymes help digest engulfed material, and how cilia move

@@ -30,20 +30,20 @@ export const gcseLearnTextB1 = {
   take: [
    "A light microscope shows cells and larger structures. An electron microscope has a higher magnification and a higher resolving power, so it shows smaller structures such as ribosomes and the inside of mitochondria.",
    "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart. Electron microscopes helped scientists to see cell structures in much more detail.",
-   "When using a light microscope, start with the lowest-power objective lens. Total magnification = objective lens magnification × eyepiece magnification."
+   "When using a light microscope, start with the lowest-power objective lens. Total magnification uses both lenses.\ntotal magnification = objective lens magnification × eyepiece magnification"
   ]
  },
  "b1-micro2": {
   idea: "You can work out the real size of a cell from its image by using the magnification equation.",
   parts: [
-   ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
+   ["The equation", "Magnification compares image size with real size.\nmagnification = ⟦size of image|size of real object⟧\nRearrange the equation to find the quantity needed."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
    ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. What is the real length of the cell?\nmagnification = ⟦size of image|size of real object⟧\nRearrange: size of real object = ⟦size of image|magnification⟧\nSize of image = 30 × 1000 = 30 000 µm\nSize of real object = ⟦30 000|600⟧\nSize of real object = 50 µm\nThe diagram below shows the measurement. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
   take: [
-   "magnification = ⟦size of image|size of real object⟧, and you can rearrange it to find either of the other two quantities.",
+   "Rearrange the magnification equation to find either length.\nmagnification = ⟦size of image|size of real object⟧",
    "Convert the units first: 1 mm = 1000 µm.",
    "Use standard form to compare very small sizes by their powers of ten."
   ]
@@ -52,13 +52,13 @@ export const gcseLearnTextB1 = {
   idea: "Specialised cells have a structure that suits their job, so each type of cell does its job well.",
   parts: [
    ["Structure matches function", "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."],
-   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."],
+   ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that digest proteins around the egg cell. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."],
    ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells. The photo below shows root hairs on a young plant."]
   ],
   watch: "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
   take: [
    "A specialised cell has a structure that suits its function, so it does its job well.",
-   "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain fibres that contract.",
+   "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain protein filaments that slide past one another.",
    "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
   ]
  },

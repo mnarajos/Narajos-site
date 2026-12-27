@@ -2,7 +2,7 @@
   "status": "unchecked-source-copy-not-for-learner-display",
   "course": "AQA GCSE Combined Science Trilogy",
   "ocrTarget": "OCR Biology A H420 2.1.6(h–l)",
-  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "sourceCommit": "bda1ce64f54b0af5160745f793088736e995e815",
   "concept": {
     "id": "spec",
     "st": 1,
@@ -202,7 +202,7 @@
       ],
       [
         "Three animal examples",
-        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes to digest the egg cell membrane. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
+        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that digest proteins around the egg cell. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
       ],
       [
         "Three plant examples",
@@ -212,7 +212,7 @@
     "watch": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
     "take": [
       "A specialised cell has a structure that suits its function, so it does its job well.",
-      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain fibres that contract.",
+      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain protein filaments that slide past one another.",
       "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
     ]
   },
@@ -254,15 +254,15 @@
       ],
       [
         "What does the acrosome of a sperm cell contain?",
-        "Enzymes that digest the egg cell membrane",
-        "The acrosome has enzymes. They digest the membrane of the egg cell so the sperm can get in.",
+        "Enzymes that digest proteins around the egg cell",
+        "The acrosome has enzymes. They digest proteins around the egg cell so the sperm can get to it.",
         [
           "Mitochondria that release energy for swimming",
           "The mitochondria are in the middle part of the sperm cell, not in the acrosome."
         ],
         [
-          "Protein fibres that shorten to move the cell",
-          "Protein fibres that shorten are found in muscle cells."
+          "Protein filaments that slide to make a cell contract",
+          "Those filaments are part of muscle cells, not the sperm acrosome."
         ],
         [
           "DNA that makes the tail of the sperm cell",
@@ -292,11 +292,11 @@
       "They release energy for the cell to contract",
       "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
       [
-        "They make the protein fibres that shorten",
-        "The protein fibres are the parts that shorten. Mitochondria release energy for this."
+        "They build the protein filaments",
+        "Ribosomes make proteins; mitochondria release energy for contraction."
       ],
       [
-        "They digest the membrane of other cells",
+        "They digest proteins around an egg cell",
         "That is the job of the enzymes in the acrosome of a sperm cell."
       ],
       [
