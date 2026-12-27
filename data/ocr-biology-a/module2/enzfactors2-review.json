@@ -10,10 +10,10 @@
     "key": [
       "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
       "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
-      "A <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "In the standard reversible models, a <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
       "In an enzyme investigation, the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺].",
       "Some enzymes need a <b>cofactor</b>: chloride ions are a cofactor for amylase. Some need an organic <b>coenzyme</b>; vitamins can be sources of coenzymes.",
-      "Inhibition can be <b>reversible</b> or <b>irreversible</b>. In end-product inhibition, an end product reduces the activity of an enzyme earlier in its pathway, helping regulate its production."
+      "Inhibition can be <b>reversible</b>, when the inhibitor can dissociate from the enzyme, or <b>irreversible</b>, when it permanently inactivates the enzyme. The effect of increasing substrate on competitive inhibition described above assumes reversible binding. In end-product inhibition, an end product reduces the activity of an enzyme earlier in its pathway, helping regulate its production."
     ],
     "gate": "Enzyme investigations develop skills in variables, uncertainty, tangents and graphs.",
     "st": 4,
@@ -82,7 +82,7 @@
     {
       "t": "pairs",
       "tier": "H",
-      "q": "Match each term to its description.",
+      "q": "In the standard reversible models, match each term to its description.",
       "pairs": [
         [
           "Competitive inhibitor",
@@ -104,7 +104,7 @@
       "decoys": [
         "Binds to the active site and changes the substrate’s shape"
       ],
-      "why": "Competitive inhibitors compete for the active site, so more substrate overcomes them. Non-competitive inhibitors change the active site’s shape, so more substrate does not help.",
+      "why": "Competitive inhibitors compete for the active site, so more substrate reduces their effect. Non-competitive inhibitors change the active site’s shape, so more substrate does not help.",
       "hintPrompt": "Compare where the inhibitor binds and whether the description concerns a changed structure or the condition giving the highest rate.",
       "nomnem": true
     },
@@ -205,7 +205,7 @@
       "t": "cloze",
       "six": true,
       "tier": "H",
-      "q": "Describe how competitive and non-competitive inhibitors reduce the rate of an enzyme-controlled reaction.",
+      "q": "In the standard reversible models, describe how competitive and non-competitive inhibitors reduce the rate of an enzyme-controlled reaction.",
       "text": "A competitive inhibitor has a similar {shape|charge|mass} to the substrate. It binds to the {active site|allosteric site|R group}, so fewer enzyme-substrate complexes form. Adding more substrate {reduces|increases|does not change} its effect.¶A non-competitive inhibitor binds to a site {other than|inside|next to} the active site. This changes the {tertiary|primary|quaternary} structure, so the active site changes shape. Adding more substrate {does not reduce|reduces|reverses} its effect.",
       "why": "Competitive: same shape, active site, overcome by more substrate. Non-competitive: other site, active site changes shape, not overcome.",
       "hintPrompt": "Compare the two mechanisms using the same three features: binding location, effect on the enzyme, and response to extra substrate.",
@@ -214,7 +214,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on the rate of reaction at a high substrate concentration.” (2 marks) Which answer would score more marks?",
+      "q": "In the standard reversible models, a question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on the rate of reaction at a high substrate concentration.” (2 marks) Which answer would score more marks?",
       "cards": [
         "A competitive inhibitor binds to the active site of the enzyme. A non-competitive inhibitor binds somewhere else on the enzyme, at a site away from the active site.",
         "At a high substrate concentration, the rate with a competitive inhibitor is close to the rate with no inhibitor. With a non-competitive inhibitor, the rate stays lower."
@@ -255,7 +255,7 @@
     {
       "t": "sort",
       "tier": "F",
-      "q": "Sort each statement: does it describe a competitive inhibitor, a non-competitive inhibitor, or both?",
+      "q": "In the standard reversible models, sort each statement: does it describe a competitive inhibitor, a non-competitive inhibitor, or both?",
       "cats": [
         "Competitive inhibitor",
         "Non-competitive inhibitor",
@@ -398,6 +398,48 @@
         "The substrate is no longer complementary, so fewer enzyme–substrate complexes form"
       ],
       "why": "The inhibitor binds to the enzyme, never to the substrate."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What does reversible inhibition mean?",
+      "opts": [
+        "The inhibitor can dissociate from the enzyme",
+        "The inhibitor permanently destroys every substrate molecule",
+        "The enzyme is always converted into product",
+        "The inhibitor must be a substrate"
+      ],
+      "a": 0,
+      "why": "A reversible inhibitor can dissociate, allowing the enzyme to function again.",
+      "hintPrompt": "Think about whether the enzyme can resume activity and how the pathway is regulated."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is end-product inhibition?",
+      "opts": [
+        "A product reduces the activity of an enzyme earlier in its pathway",
+        "A substrate permanently activates the last enzyme in its pathway",
+        "An enzyme converts every product back to its starting substrate",
+        "A product always binds to DNA and stops transcription"
+      ],
+      "a": 0,
+      "why": "An end product can inhibit an enzyme earlier in the pathway, helping regulate how much product is made.",
+      "hintPrompt": "Think about whether the enzyme can resume activity and how the pathway is regulated."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What happens in irreversible inhibition?",
+      "opts": [
+        "The inhibitor permanently inactivates the enzyme",
+        "The inhibitor must leave the active site after every reaction",
+        "Extra substrate always restores the original rate",
+        "The enzyme changes every inhibitor into a substrate"
+      ],
+      "a": 0,
+      "why": "An irreversible inhibitor permanently inactivates the affected enzyme.",
+      "hintPrompt": "Think about whether the enzyme can resume activity and how the pathway is regulated."
     }
   ],
   "photos": {},
@@ -486,6 +528,21 @@
       "position": 17,
       "status": "scope-review-in-progress",
       "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+    },
+    {
+      "position": 18,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(f); individual review remains open."
+    },
+    {
+      "position": 19,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(f); individual review remains open."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(f); individual review remains open."
     }
   ]
 }

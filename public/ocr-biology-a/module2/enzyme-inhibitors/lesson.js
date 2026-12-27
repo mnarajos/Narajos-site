@@ -10,10 +10,10 @@ window.OcrEnzymeFactorsCopy = {
     "key": [
       "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
       "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
-      "A <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "In the standard reversible models, a <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
       "In an enzyme investigation, the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺].",
       "Some enzymes need a <b>cofactor</b>: chloride ions are a cofactor for amylase. Some need an organic <b>coenzyme</b>; vitamins can be sources of coenzymes.",
-      "Inhibition can be <b>reversible</b> or <b>irreversible</b>. In end-product inhibition, an end product reduces the activity of an enzyme earlier in its pathway, helping regulate its production."
+      "Inhibition can be <b>reversible</b>, when the inhibitor can dissociate from the enzyme, or <b>irreversible</b>, when it permanently inactivates the enzyme. The effect of increasing substrate on competitive inhibition described above assumes reversible binding. In end-product inhibition, an end product reduces the activity of an enzyme earlier in its pathway, helping regulate its production."
     ],
     "gate": "Enzyme investigations develop skills in variables, uncertainty, tangents and graphs.",
     "st": 4,
