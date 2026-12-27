@@ -124,6 +124,9 @@ OCR work merely because an initial coverage addition exists.
   genetic identity in the introductory teaching. Checked the credited
   three-stage fluorescence micrograph and root-tip micrograph against their
   captions and prompts.
+- Mitosis exam support: removed a prompt referring pupils to a mark scheme
+  that is no longer displayed. The feedback teaches the credited prophase
+  wording, and the source reference remains in the underlying evidence field.
 - Root-tip practical pilot: reviewed the copied teaching and eleven tasks,
   including sampling assumptions, mitotic-index calculations, size and
   magnification examples, and the credited field-A micrograph. Verified the
