@@ -1,0 +1,19 @@
+# ATP: OCR working review
+
+The full AQA source copy is `data/ocr-biology-a/module2/atp-source.json`,
+including its teaching, 17 original question positions, seven Challenge tasks,
+figures, exam support and word help. Adapt the complete copy for OCR; check for
+any linked activities before treating it as a finished lesson.
+
+OCR H420 specification v4.1 2.1.3(c) requires the structures of ATP and ADP
+as phosphorylated nucleotides: ribose, adenine and inorganic phosphates. The
+source also teaches hydrolysis, resynthesis, phosphorylation and applications;
+review those extensions for accuracy and mark-scheme support. The copied
+wording that ATP can be resynthesised by ATP synthase in photosynthesis and
+respiration should not be misread as a claim that ATP synthase is the only
+mechanism of ATP synthesis.
+
+Review every question, figure and original Challenge, and any linked resources,
+before building a full hidden Learn, Revise and Challenge lesson. Test its
+accessibility, source fidelity and course-state isolation. It remains In
+development until scientific review and OCR scope are complete.
