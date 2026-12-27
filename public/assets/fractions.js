@@ -277,7 +277,7 @@
   /* Put plain equals-sign equations on their own line too. Stop at prose
      connectors and punctuation; interactive controls retain their own layout. */
   function plainEquation(tn) {
-    if (!tn.parentNode || !/\s=\s/.test(tn.nodeValue) || rxnSkip(tn) || tn.parentNode.closest?.('.frac-eq,.frac-nb')) return;
+    if (!tn.parentNode || !/\s=\s/.test(tn.nodeValue) || rxnSkip(tn) || tn.parentNode.closest?.(".frac-eq,.frac-nb")) return;
     var text = tn.nodeValue, toks = [], re = /\S+/g, m;
     while ((m = re.exec(text))) toks.push({s:m[0],i:m.index,e:m.index+m[0].length});
     var eq = toks.findIndex(function(t) { return t.s === '='; });
