@@ -7,6 +7,7 @@
   for (const text of takeHome) { const item=document.createElement('li'); item.textContent=text; take.append(item); }
   const concept = {a2micro:'micro', a2euk:'euk', a2prok:'prok'}[family.id];
   const slug = {a2micro:'microscopy', a2euk:'eukaryotic', a2prok:'prokaryotic'}[family.id];
+  window.ALevelVocabulary.mount(document.querySelector('main'), {topic:'a2', concept, visible:true, sectional:true});
   for (let i = 0; i < catchup.key.length; i += 2) {
     const section = document.createElement('section');
     for (const text of catchup.key.slice(i,i+2)) {

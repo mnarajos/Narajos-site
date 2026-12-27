@@ -574,7 +574,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 }};
 </script>
 </head>
-<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise · In development";</script>
+<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href="../"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise";</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-inner">
@@ -628,7 +628,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
 <script src="/alevel/vocabulary-topics-5-8.js"></script>
 <script src="/alevel/vocabulary-skills.js"></script>
 <script src="/assets/vocabulary-engine.js"></script>
-<script src="/alevel/vocabulary.js"></script>
+<script src="/ocr-biology-a/cells/vocabulary.js"></script>
 <script src="/assets/option-order.js"></script>
 <script src="/alevel/lesson-hub.js"></script>
 <script src="/alevel/topic-navigation.js"></script>
@@ -3704,7 +3704,7 @@ function checkExtra(q,f){
     labs.forEach(function(l,i){$(".otext",l).insertAdjacentHTML("afterbegin",'<span class="mk-num" aria-hidden="true">'+(i+1)+'</span>');l.addEventListener("focusin",function(){cur(i);});l.addEventListener("pointerenter",function(){cur(i);});var cb=$("input",l);cb.addEventListener("change",function(){if(i+1<labs.length)cur(i+1);});});
     if(labs.length)cur(0);})($("#ms"));
    L.cur.compareDraft($("#ms"));
-   if(!window.ocrId)window.ALevelVocabulary?.setAssessment(f,{completed:true});
+   window.ALevelVocabulary?.setAssessment(f,{completed:true});
    $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
   }
   var got=$$("input[name=mk]:checked",f).length;
@@ -3780,7 +3780,7 @@ function checkExtra(q,f){
 if(window.name==="kstest")window.__k={finishWith:function(right,total){var m=new Map();for(var n=0;n<total;n++)m.set({t:"mcq"},n<right?"independent":"supported");L.first=m;finish();},practiceSelection:function(){var c={qs:[{q:"basic",warm:true,prerequisiteOnly:true},{q:"diagnostic",warm:true},{q:"stretch",tier:"H"}]};return {practice:qsFor(c,true).map(function(q){return q.q;}),all:qsFor(c).map(function(q){return q.q;})};},tierState:function(){return {tier:S.tier,old:S.best["a1:test"],mastered:isMastered("a1",{id:"test"}),count:qsFor({qs:[{tier:"F",q:"a"},{tier:"H",q:"b"}]}).length};},selectStats:function(i){var qs=DATA.p3s.byId.stats.qs.filter(function(q){return q.noAnswerHints;});L.queue=[qs[i]];L.i=0;L.phase="q";showQ();},fig:function(n){return figHTML(n);},aqa:function(k){return aqaHTML(k);},hx:function(){if(!L||!L.cur)return null;var q=L.cur.q,mc=mnemQ(q);var c="";try{c=keyCue(q)||"";}catch(e){}return {p:hintPrompt(q)||"",c:c,m:mnemSafe(mc,q)?mc.m.replace(/<[^>]+>/g,""):""};},fm:function(t,a){return fmatch(t,a);},fcc:function(){return F&&F.cur;},rd:function(k,w){return revDef(CARDS[k].filter(function(c){return c[1]===w;})[0]);},qs:function(t,id){var c=DATA[t].concepts.filter(function(x){return x.id===id;})[0];var q=qsFor(c);return q.length+":"+q.filter(function(x){return x.alt;}).map(function(x){return x.venn?"venn":x.t;}).join();},mc:function(g){var q=genQ({g:g,h:false});return {q:q.q,o:toMC(q,g).opts,a:q.a};},fc:function(){return F&&F.cur&&F.cur[1];},gc:function(){return G&&G.cur&&G.cur[1];},tg:function(){return G;},gq:function(g,h){return genQ({g:g,h:h});},tf:function(){return S.tf;},fast:function(){return !!document.getElementById("fast");},order:function(t,c){return orderLesson(qsFor(DATA[t].byId[c])).map(function(q){return q.t+(q.cards?"C":"")+(q.fig?"*":"")+(q.tier!=="F"?"H":"")+" "+(q.q||"").slice(0,40);});},gen:function(g,h){var q=genQ({g:g,h:h});return {q:q.q,a:q.a,s:easyScore(q)};},fig:function(n){return figHTML(n);},eq:function(){return eqSheet();},cur:function(){return L&&L.cur?{q:L.cur.q,gaps:L.cur.gaps,step:L.cur.step,slop:!!L.slop}:null;},sort:function(){L.cur.list.sort(function(a,b){return a-b;});drawOrder(false);}};
 
 var main=$("#main");
-if(!window.ocrId)window.ALevelVocabulary.mount(main);
+window.ALevelVocabulary.mount(main);
 var L=null;
 function render(h,focus){
  window.ALevelTopicNavigation.clear();
@@ -5094,7 +5094,7 @@ document.addEventListener("toggle",function(e){if(e.target&&e.target.id==="psg"&
 
 function clozeParts(q){var parts=q.text.split(/\{([^}]+)\}/),gaps=[],ch=[];for(var i=1;i<parts.length;i+=2){var o=parts[i].split("|");gaps.push(o[0]);ch.push(o.length>1?o.slice().sort(function(a,b){return a.localeCompare(b);}):null);}return {parts:parts,gaps:gaps,ch:ch};}
 
-function questionWordHelp(form){if(window.ocrId)return;
+function questionWordHelp(form){
  var activity=L,current=L.cur,policy=current.q.wordHelp;
  window.ALevelVocabulary?.setAssessment(form,{
   incidental:policy?.incidental,targets:policy?.targets,

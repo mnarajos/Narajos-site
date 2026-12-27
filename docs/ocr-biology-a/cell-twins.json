@@ -29,8 +29,13 @@
         "public/ocr-biology-a/cells/revise/questions.js",
         "public/ocr-biology-a/cells/revise/photos.js",
         "scripts/ocr-revise-prototype.mjs",
-        "scripts/build-ocr-cells-revise.mjs"
-      ]
+        "scripts/build-ocr-cells-revise.mjs",
+        "data/ocr-biology-a/cells/vocabulary-source.json",
+        "public/ocr-biology-a/cells/vocabulary.js",
+        "scripts/build-ocr-cell-vocabulary.mjs",
+        "public/assets/vocabulary-engine.js"
+      ],
+      "vocabularyGroup": "micro"
     },
     {
       "id": "eukaryotic",
@@ -61,8 +66,13 @@
         "public/ocr-biology-a/cells/revise/questions.js",
         "public/ocr-biology-a/cells/revise/photos.js",
         "scripts/ocr-revise-prototype.mjs",
-        "scripts/build-ocr-cells-revise.mjs"
-      ]
+        "scripts/build-ocr-cells-revise.mjs",
+        "data/ocr-biology-a/cells/vocabulary-source.json",
+        "public/ocr-biology-a/cells/vocabulary.js",
+        "scripts/build-ocr-cell-vocabulary.mjs",
+        "public/assets/vocabulary-engine.js"
+      ],
+      "vocabularyGroup": "euk"
     },
     {
       "id": "prokaryotic",
@@ -89,8 +99,13 @@
         "public/ocr-biology-a/cells/revise/questions.js",
         "public/ocr-biology-a/cells/revise/photos.js",
         "scripts/ocr-revise-prototype.mjs",
-        "scripts/build-ocr-cells-revise.mjs"
-      ]
+        "scripts/build-ocr-cells-revise.mjs",
+        "data/ocr-biology-a/cells/vocabulary-source.json",
+        "public/ocr-biology-a/cells/vocabulary.js",
+        "scripts/build-ocr-cell-vocabulary.mjs",
+        "public/assets/vocabulary-engine.js"
+      ],
+      "vocabularyGroup": "prok"
     }
   ],
   "exceptions": []

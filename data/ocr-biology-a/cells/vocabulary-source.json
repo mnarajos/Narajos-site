@@ -1,0 +1,620 @@
+{
+  "status": "source-copy-not-for-learner-display",
+  "sourceCommit": "31724eb4688b1b2989067345651a523e92edc119",
+  "entries": [
+    {
+      "id": "organelle",
+      "term": "Organelle",
+      "meaning": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
+      "topics": [
+        2,
+        5
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "organelles"
+      ],
+      "example": "A mitochondrion is an organelle."
+    },
+    {
+      "id": "eukaryotic-cell",
+      "term": "Eukaryotic cell",
+      "meaning": "A cell with its main store of DNA enclosed inside a nucleus.",
+      "topics": [
+        2,
+        4,
+        8
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "eukaryotic cells",
+        "eukaryote",
+        "eukaryotes",
+        "eukaryotic"
+      ]
+    },
+    {
+      "id": "nucleolus",
+      "term": "Nucleolus",
+      "meaning": "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "nucleoli"
+      ]
+    },
+    {
+      "id": "mitochondrion",
+      "term": "Mitochondrion",
+      "meaning": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
+      "topics": [
+        2,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "mitochondria"
+      ]
+    },
+    {
+      "id": "chloroplast",
+      "term": "Chloroplast",
+      "meaning": "A structure in plants and algae where photosynthesis takes place.",
+      "topics": [
+        2,
+        5
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "chloroplasts"
+      ]
+    },
+    {
+      "id": "ribosome",
+      "term": "Ribosome",
+      "meaning": "A small structure that uses the instructions in messenger RNA to join amino acids into a protein chain.",
+      "topics": [
+        2,
+        4
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "ribosomes"
+      ]
+    },
+    {
+      "id": "rough-endoplasmic-reticulum",
+      "term": "Rough endoplasmic reticulum",
+      "meaning": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "rough ER"
+      ],
+      "synonyms": [
+        "RER"
+      ]
+    },
+    {
+      "id": "smooth-endoplasmic-reticulum",
+      "term": "Smooth endoplasmic reticulum",
+      "meaning": "A network of membranes without attached ribosomes. One of its jobs is making lipids.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "smooth ER"
+      ],
+      "synonyms": [
+        "SER"
+      ]
+    },
+    {
+      "id": "golgi-apparatus",
+      "term": "Golgi apparatus",
+      "meaning": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "Golgi body",
+        "Golgi complex"
+      ]
+    },
+    {
+      "id": "vesicle",
+      "term": "Vesicle",
+      "meaning": "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+      "topics": [
+        2,
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "vesicles"
+      ]
+    },
+    {
+      "id": "lysosome",
+      "term": "Lysosome",
+      "meaning": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "lysosomes"
+      ]
+    },
+    {
+      "id": "chitin",
+      "term": "Chitin",
+      "meaning": "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.",
+      "topics": [
+        2,
+        3
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk"
+    },
+    {
+      "id": "tissue",
+      "term": "Tissue",
+      "meaning": "A group of similar cells working together to perform a function.",
+      "topics": [
+        2,
+        3,
+        6
+      ],
+      "prerequisites": [],
+      "status": "prerequisite",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-euk",
+      "variants": [
+        "tissues"
+      ]
+    },
+    {
+      "id": "prokaryotic-cell",
+      "term": "Prokaryotic cell",
+      "meaning": "A cell without a membrane-enclosed nucleus.",
+      "topics": [
+        2,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "variants": [
+        "prokaryotic cells",
+        "prokaryote",
+        "prokaryotes",
+        "prokaryotic"
+      ],
+      "example": "Bacteria are prokaryotes."
+    },
+    {
+      "id": "peptidoglycan",
+      "term": "Peptidoglycan",
+      "meaning": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "variants": [
+        "murein"
+      ]
+    },
+    {
+      "id": "plasmid",
+      "term": "Plasmid",
+      "meaning": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
+      "topics": [
+        2,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "variants": [
+        "plasmids"
+      ]
+    },
+    {
+      "id": "flagellum",
+      "term": "Flagellum",
+      "meaning": "A long structure extending from a cell’s surface that can move the cell.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "variants": [
+        "flagella"
+      ],
+      "here": "A bacterial flagellum rotates and helps propel the cell."
+    },
+    {
+      "id": "acellular",
+      "term": "Acellular",
+      "meaning": "Having no cells as part of its structure.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://openstax.org/books/biology-2e/pages/21-key-terms"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "here": "A virus particle is acellular. It uses a host cell to make copies of itself."
+    },
+    {
+      "id": "capsid",
+      "term": "Capsid",
+      "meaning": "A protein shell that encloses the genetic material of a virus.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://openstax.org/books/biology-2e/pages/21-key-terms"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "variants": [
+        "capsids"
+      ]
+    },
+    {
+      "id": "binary-fission",
+      "term": "Binary fission",
+      "meaning": "Division of one cell into two after its DNA is copied.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk",
+        "nucleic"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
+      ],
+      "catchup": "#catchup-a2-prok",
+      "here": "Bacteria usually reproduce this way."
+    },
+    {
+      "id": "magnification",
+      "term": "Magnification",
+      "meaning": "How many times larger an image is than the object itself.",
+      "topics": [
+        2,
+        3
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "magnified"
+      ]
+    },
+    {
+      "id": "micrograph",
+      "term": "Micrograph",
+      "meaning": "A picture made using a microscope.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "micrographs"
+      ]
+    },
+    {
+      "id": "scale-bar",
+      "term": "Scale bar",
+      "meaning": "A line on an image that shows how long that distance is in the real object.",
+      "topics": [
+        2,
+        3
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "scale bars"
+      ]
+    },
+    {
+      "id": "microscopy-resolution",
+      "term": "Resolution (microscopy)",
+      "meaning": "How close two points can be while still appearing as separate points in an image.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "resolution",
+        "microscope resolution",
+        "resolving power"
+      ],
+      "match": {
+        "cue": "microscop|image|specimen|magnification|points|wavelength|electrons|separate"
+      },
+      "here": "Better resolution makes two points appear separate at a smaller distance."
+    },
+    {
+      "id": "artefact",
+      "term": "Artefact",
+      "meaning": "A feature created by how a sample was prepared or observed, rather than by the original sample itself.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "artefacts",
+        "artifact",
+        "artifacts"
+      ],
+      "example": "A bubble trapped under a slide coverslip can look like part of the sample."
+    },
+    {
+      "id": "eyepiece-graticule",
+      "term": "Eyepiece graticule",
+      "meaning": "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "eyepiece graticules"
+      ]
+    },
+    {
+      "id": "stage-micrometer",
+      "term": "Stage micrometer",
+      "meaning": "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+      ],
+      "catchup": "#catchup-a2-micro",
+      "variants": [
+        "stage micrometers"
+      ]
+    }
+  ]
+}

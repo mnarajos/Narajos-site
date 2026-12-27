@@ -33,8 +33,8 @@ and copied into their OCR pages using the existing learning-pilot engine and
 separate session keys. The AQA exam tips have been replaced with the OCR-based
 activities described below. All three reviewed Revise banks are now accessible from their lessons using a
 generated standalone copy of the original question engine, with separate OCR
-storage. All three Revise routes remain labelled In development while their
-remaining content, interactions and accessibility are checked.
+storage. All three lessons and Revise routes remain hidden from course navigation and
+are prepared for owner review in this unmerged pull request.
 
 The microscopy Challenge was reviewed task by task: microscope choice and
 resolution against OCR 2.1.1(a,f,h) and June 2025 H420/02 Q16(a); magnification
@@ -107,8 +107,7 @@ against OCR scope, including its separately loaded photo question. The chitin
 and Golgi questions now supply the facts that OCR does not explicitly list as
 required recall; the Golgi self-review asks for one role without inventing a
 two-mark allocation. The labelled figure and photo have passed initial browser
-checks, including their descriptions and photo credit. They remain labelled
-In development while the full route is reviewed.
+checks, including their descriptions and photo credit. They remain in the hidden trial for owner review.
 The adapted scientific comparison about mitochondria cites the June 2024
 H420/03 Q4(b) scheme, which does not allow “produces energy”; it is not presented
 as a copied OCR examination question.
@@ -137,5 +136,13 @@ The generator refuses to emit a bank containing an unconfirmed question in any b
 load AQA topic question banks. Browser checks cover mobile and desktop entry,
 wrong and corrected answers, quick reteaching, complete sessions and independent
 resume for all three lessons.
-The generated page is a draft: OCR vocabulary integration and a wider range of
-accessibility and storage interactions still need review.
+The three lessons and Revise routes also use 27 copied cell word-help entries,
+checked against OCR Biology A scope. OCR-specific lesson links and a separate
+word-help preference replace the AQA context; chitin, capsid and binary fission
+are labelled as extensions where section 2.1.1 does not explicitly name them.
+The word help keeps the existing assessment gate and pictures. It does not offer
+an AQA dictionary-card mapping as an OCR card. Browser checks cover the three
+lessons, the unanswered-question gate, independent preference and the unchanged
+AQA dictionary mapping. Automated WCAG checks passed on Learn, Challenge and
+Revise, including the open word-help panel; keyboard checks also cover the cell
+labelling activities.

@@ -27,8 +27,14 @@ replace('main.innerHTML=h;wirePilotChecks(main);','main.innerHTML=h;if(window.oc
 replace('window.ALevelVocabulary.mount(main);','if(!window.ocrId)window.ALevelVocabulary.mount(main);');
 replace('function questionWordHelp(form){','function questionWordHelp(form){if(window.ocrId)return;');
 if(cellsReviewed){
+ replace('src="/alevel/vocabulary.js"','src="/ocr-biology-a/cells/vocabulary.js"');
+ replace('if(!window.ocrId)window.ALevelVocabulary.mount(main);','window.ALevelVocabulary.mount(main);');
+ replace('function questionWordHelp(form){if(window.ocrId)return;','function questionWordHelp(form){');
+ replace('if(!window.ocrId)window.ALevelVocabulary?.setAssessment(f,{completed:true});','window.ALevelVocabulary?.setAssessment(f,{completed:true});');
  s=s.replace('<p>OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise · In development</p>');
  replace('document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";', 'document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise · In development";');
+ s=s.replace('+\" · Revise · In development\";', '+\" · Revise\";');
+ s=s.replace('<p id="ocr-course-label">OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise</p>');
  s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
  replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
  replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>Cell structure Revise · OCR Biology A | Narajos</title>');

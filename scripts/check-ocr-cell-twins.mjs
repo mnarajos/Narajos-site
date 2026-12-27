@@ -33,6 +33,7 @@ function state(pair, rev) {
   const aqa = [fragment('public/alevel/index.html', ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
     fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev),
     fragment('public/alevel/questions/a2.js', ` ${pair.aqaConcept}:[`, '\n ],', rev),
+    ...(pair.vocabularyGroup ? [fragment('public/alevel/vocabulary-topics-1-4.js', `  group(2, "${pair.vocabularyGroup}",`, '\n  ]);', rev)] : []),
     ...(pair.generator ? [fragment('public/alevel/index.html', `GEN.${pair.generator}=function(h){`, '\n};', rev)] : []),
     ...(pair.figure ? [fragment('public/alevel/index.html', `FIGS.${pair.figure}=function(){`, '\nFIGS.', rev)] : []),
     ...(pair.photoFigure ? [fragment('public/alevel/photo-questions.js', ` "${pair.photoFigure}":{`, '\n', rev), fragment('public/alevel/photo-questions.js', ` ["a2-${pair.aqaConcept}",{`, '\n', rev)] : []),
@@ -51,7 +52,7 @@ try {
     const beforePair = original.pairs.find(p => p.id === pair.id);
     if (!beforePair) continue;
     if (['id','aqaConcept','aqaFamily','ocr'].some(key => pair[key] !== beforePair[key])) throw new Error(`${pair.id}: mapping changed; preserve the established twin`);
-    if (['snapshot','challengeFile','examTipsFile','reviseReviewFile','generator','figure','photoFigure'].some(key => beforePair[key] && pair[key] !== beforePair[key])) throw new Error(`${pair.id}: established copy file removed or changed`);
+    if (['snapshot','challengeFile','examTipsFile','reviseReviewFile','generator','figure','photoFigure','vocabularyGroup'].some(key => beforePair[key] && pair[key] !== beforePair[key])) throw new Error(`${pair.id}: established copy file removed or changed`);
     if ((beforePair.reviseFiles || []).some(path => !(pair.reviseFiles || []).includes(path))) throw new Error(`${pair.id}: established Revise file removed`);
     if ((beforePair.sources || []).some(path => !(pair.sources || []).includes(path))) throw new Error(`${pair.id}: source dependency removed`);
     const before=state(beforePair, base);
