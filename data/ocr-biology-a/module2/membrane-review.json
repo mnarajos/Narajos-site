@@ -527,7 +527,7 @@
         "Equal diameter and length give comparable surface areas and volumes, so specimen size is controlled.",
         "Distilled water is the reference for zero absorbance in this water-based method."
       ],
-      "why": "Time is a control variable. More time means more pigment leaks, so the results at different temperatures could not be compared.",
+      "why": "Time is a control variable. Different exposure times can affect how much pigment leaks, so the effect of temperature cannot be separated from the effect of time.",
       "hintPrompt": "Identify the variable being investigated. Could any other difference between the samples affect pigment release and prevent a fair comparison?",
       "nomnem": true
     },
@@ -740,7 +740,7 @@
           1
         ]
       ],
-      "why": "More pigment in the solution means higher absorbance. Heat and ethanol damage membranes, and cut cells that are not rinsed release pigment. Lower temperature, less time and less beetroot all mean less pigment leaks out.",
+      "why": "Under the stated conditions, more pigment in the solution gives higher absorbance. Heat and ethanol can disrupt membranes; cut cells that are not rinsed add pigment to the solution. Lower temperature, less time and less beetroot are likely to reduce pigment release.",
       "hintPrompt": "Separate changes to membrane permeability from changes in the amount of tissue or time available for pigment release. How would each affect pigment in the measured solution?",
       "nomnem": true
     },
