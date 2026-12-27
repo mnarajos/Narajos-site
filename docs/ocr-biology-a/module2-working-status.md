@@ -324,6 +324,12 @@ OCR work merely because an initial coverage addition exists.
   osmosis, lignin, plant meristems and tissues. The original photos, teaching
   positions and questions remain; their broader visual and teaching review is
   still open.
+- Specialised-cell plant examples: distinguished xylem vessel elements from
+  other xylem cells, and phloem sieve tube elements from other phloem cells.
+  The copied Learn text, Take home, matching and Revise feedback retain their
+  original positions; the vessel question now allows for perforated end walls
+  and describes reduced resistance instead of completely unobstructed flow.
+  The pinned GCSE source is unchanged; wider lesson review remains open.
 - Muscle-cell wording in both copied lessons: corrected the inherited claim
   that protein fibres themselves shorten. The teaching now says filaments
   slide past one another, allowing the cell to shorten; related distractor

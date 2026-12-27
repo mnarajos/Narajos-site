@@ -31,7 +31,7 @@
       ],
       [
         "Three plant examples",
-        "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells. The photo below shows root hairs on a young plant."
+        "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. Mature xylem vessel elements are hollow and strengthened with lignin; they form vessels that carry water and mineral ions up the plant and provide support. Phloem sieve tube elements have porous end walls, so dissolved sugars can pass between them. The photo below shows root hairs on a young plant."
       ],
       [
         "Additional animal cells",
@@ -46,7 +46,7 @@
     "take": [
       "A specialised cell has a structure that suits its function, so it does its job well.",
       "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain contractile proteins that allow them to shorten.",
-      "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
+      "Root hair cells have a large surface area for absorption. Mature xylem vessel elements are hollow and strengthened with lignin. Phloem sieve tube elements have pores in their end walls."
     ]
   },
   "learnQuestions": {
@@ -108,7 +108,7 @@
         "Lignin strengthens vessel walls, helping them resist collapse and supporting the plant.",
         [
           "It lets sugars pass between cells through pores",
-          "That describes a phloem cell, which has end walls with pores."
+          "That describes a phloem sieve tube element, which has end walls with pores."
         ],
         [
           "It increases the surface area for taking in water",
@@ -116,7 +116,7 @@
         ],
         [
           "It releases energy for the movement of the cell",
-          "Xylem cells are hollow when mature and do not release energy for movement."
+          "Mature xylem vessel elements are hollow and do not release energy for movement."
         ]
       ]
     ],
@@ -157,8 +157,8 @@
           "A long projection that gives a large surface area"
         ],
         [
-          "Xylem cell",
-          "Hollow tubes that carry water and mineral ions"
+          "Xylem vessel element",
+          "A hollow cell that forms part of a vessel carrying water and mineral ions"
         ]
       ],
       "why": "In each case, a feature of the structure helps the cell carry out its function.",
@@ -218,7 +218,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What do phloem cells transport?",
+      "q": "What do phloem sieve tubes transport?",
       "opts": [
         "Dissolved sugars",
         "Water and mineral ions",
@@ -256,9 +256,9 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "Xylem cells have no end walls and no cytoplasm. Why is this useful?",
+      "q": "Mature xylem vessel elements have no cytoplasm, and their end walls have openings or break down. Why is this useful?",
       "opts": [
-        "Water can flow up without obstruction",
+        "Water can flow along the vessel more easily",
         "Sugars can move up and down the plant",
         "Water can enter the cells by osmosis",
         "Minerals can be made inside the tubes"
@@ -270,7 +270,7 @@
         "Osmosis requires a partially permeable membrane, but the mature xylem vessel elements have lost their cell contents and membranes.",
         "Mineral ions are absorbed from the soil, not made in the xylem."
       ],
-      "why": "With nothing blocking the tube, water and mineral ions move up the plant easily."
+      "why": "The openings at the ends and lack of cell contents reduce resistance as water and mineral ions move along the vessel."
     },
     {
       "t": "mcq",
@@ -328,7 +328,7 @@
         null,
         "This describes a sperm cell. A sperm cell has one tail and no branches.",
         "This describes a root hair cell. It has one extension, not many branches.",
-        "This describes xylem. Xylem cells form long tubes."
+        "This describes xylem. Vessel elements form long tubes."
       ],
       "hint": "Look at the shape of the cell. What comes out from the centre?",
       "why": "A nerve cell has many branches. They connect with other cells, so it can carry electrical impulses from one part of the body to another."
@@ -425,9 +425,9 @@
       "why": "Lignin strengthens the vessel walls, helping them resist collapse as water moves through them and supporting the plant.",
       "fb": [
         null,
-        "That describes a phloem cell, which has end walls with pores.",
+        "That describes a phloem sieve tube element, which has end walls with pores.",
         "That describes a root hair cell, which has a long extension.",
-        "Xylem cells are hollow when mature and do not release energy for movement."
+        "Mature xylem vessel elements are hollow and do not release energy for movement."
       ]
     },
     {
