@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false,includeMitindex=false,includeMeiosis=false,includeMeiosisVariation=false,includeProteins=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -114,7 +114,15 @@ if(includeMeiosisVariation){
  meiosisVariation=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/meiosisvar-review.json'));
  if(meiosisVariation.status!=='working-copy-not-for-learner-display'||meiosisVariation.questionEvidence.length!==meiosisVariation.questions.length)throw Error('Meiosis-variation working bank requires scope records');
 }
-let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{})})+');\n':'');
+let proteins=null,spiderSilk=null;
+if(includeProteins){
+ if(!includeMeiosisVariation)throw Error('Proteins require the Module 2 shell');
+ proteins=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/proteins-review.json'));
+ spiderSilk=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/pass1b-review.json'));
+ for(const r of [proteins,spiderSilk])if(r.status!=='working-copy-not-for-learner-display'||r.questionEvidence.length!==r.questions.length)throw Error('Protein working banks require scope records');
+ Object.assign(photos,proteins.photos||{},spiderSilk.photos||{});
+}
+let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
 if(polysaccharides)questions = 'window.OcrPolysacConcept='+JSON.stringify(polysaccharides.concept)+';\n'+questions;
 if(lipids)questions = 'window.OcrLipidsConcept='+JSON.stringify(lipids.concept)+';\n'+questions;
@@ -123,6 +131,7 @@ if(atp)questions = 'window.OcrAtpConcept='+JSON.stringify(atp.concept)+';\n'+que
 if(tests)questions = 'window.OcrTestsConcept='+JSON.stringify(tests.concept)+';\n'+questions;
 if(meiosis)questions = 'window.OcrMeiosisConcept='+JSON.stringify(meiosis.concept)+';\n'+questions+'window.ALevelAddQuestions("a4",'+JSON.stringify({meiosis:meiosis.questions,...(meiosisVariation?{meiosisvar:meiosisVariation.questions}:{})})+');\n';
 if(meiosisVariation)questions = 'window.OcrMeiosisVariationConcept='+JSON.stringify(meiosisVariation.concept)+';\n'+questions;
+if(proteins)questions = 'window.OcrProteinConcept='+JSON.stringify(proteins.concept)+';\nwindow.OcrSpiderSilkConcept='+JSON.stringify(spiderSilk.concept)+';\n'+questions;
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
@@ -268,6 +277,14 @@ if(includeMeiosisVariation){
  replace('meiosis:"Meiosis (In development)"})','meiosis:"Meiosis (In development)","meiosis-variation":"Meiosis variation (In development)"})');
  replace('window.ocrTopic=window.ocrSlug==="meiosis"?"a4"', 'window.ocrTopic=(window.ocrSlug==="meiosis"||window.ocrSlug==="meiosis-variation")?"a4"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrMeiosisVariationConcept){var mv=DATA.a4.byId.meiosisvar;mv.key=window.OcrMeiosisVariationConcept.key;mv.gate=window.OcrMeiosisVariationConcept.gate;mv.title=window.OcrMeiosisVariationConcept.title;mv.spec=window.OcrMeiosisVariationConcept.spec;}');
+}
+if(includeProteins){
+ replace('src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script>','src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script><script src="/ocr-biology-a/module2/proteins-vocabulary.js"></script>');
+ replace('meiosis:"meiosis","meiosis-variation":"meiosisvar"','meiosis:"meiosis","meiosis-variation":"meiosisvar",proteins:"proteins","protein-challenge":"pass1b"');
+ replace('window.ocrReturn=window.ocrSlug==="meiosis-variation"?', 'window.ocrReturn=(window.ocrSlug==="proteins"||window.ocrSlug==="protein-challenge")?"/ocr-biology-a/module2/proteins/":window.ocrSlug==="meiosis-variation"?');
+ replace('"meiosis-variation":"Meiosis variation (In development)"})','"meiosis-variation":"Meiosis variation (In development)",proteins:"Proteins (In development)","protein-challenge":"Protein application (In development)"})');
+ replace('window.ocrSlug==="atp"||window.ocrSlug==="tests"','window.ocrSlug==="atp"||window.ocrSlug==="tests"||window.ocrSlug==="proteins"||window.ocrSlug==="protein-challenge"');
+ replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrProteinConcept){var pr=DATA.a1.byId.proteins;pr.key=window.OcrProteinConcept.key;pr.gate=window.OcrProteinConcept.gate;pr.title=window.OcrProteinConcept.title;pr.spec=window.OcrProteinConcept.spec;var sp=DATA.a1.byId.pass1b;sp.key=window.OcrSpiderSilkConcept.key;sp.gate=window.OcrSpiderSilkConcept.gate;sp.passage=window.OcrSpiderSilkConcept.passage;sp.title=window.OcrSpiderSilkConcept.title;sp.spec=window.OcrSpiderSilkConcept.spec;}');
 }
 return {html:s,questions,photoScript};
 }

@@ -769,25 +769,72 @@
         "scripts/ocr-diversity-support-source-copy.mjs",
         "scripts/ocr-diversity-lessons-source-copy.mjs"
       ]
+    },
+    {
+      "id": "module2-proteins",
+      "aqaTopic": "a1",
+      "aqaConcept": "proteins",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/proteins/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-challenges/topic1.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/photo-questions.js",
+        "public/assets/catchup-visuals.js",
+        "public/alevel/catchup-protein-detail.js",
+        "public/alevel/catchup-protein-detail.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-photos.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/proteins-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/proteins/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/proteins-review.json",
+      "vocabularyGroup": "proteins",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/proteins/trial.js",
+        "public/ocr-biology-a/module2/proteins-vocabulary.js",
+        "scripts/build-ocr-proteins-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "data/ocr-biology-a/module2/pass1b-source.json",
+        "data/ocr-biology-a/module2/pass1b-review.json",
+        "data/ocr-biology-a/module2/protein-figures-source.json",
+        "scripts/ocr-protein-figures-source-copy.mjs",
+        "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-protein-detail.js",
+        "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-molecules-figures.js",
+        "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-biomolecule-extra-figures.js",
+        "data/ocr-biology-a/module2/source-code/protein-figures/alevel/lesson-photos.js"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "0c54793fe18f71546a8bac9371d69f4e83e40837efd9b179b047fd87779524b6",
+      "ocr": "747d53597ca769efac4c18c13156c33f6e62ee714a82d24aa2b119b0d769846b",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "4067c46cf36db0308d2ca0d7b256e45db2143e4a16ad0e1081296c15488956bb",
+      "ocr": "0f53e47f864ca3b415a8ecfce5ccff0774d59b2fe7f7b51b344e6c0d9f3c453c",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "01bb94dd26f2b3a9a50d90961191b85e7ea7f1fd59afd9284386104eaf0503b3",
+      "ocr": "9022f6728d2c8c4ddc3d038728889f851d32d91c6d23990a0c7f50ffb3019df0",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

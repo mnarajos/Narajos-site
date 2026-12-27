@@ -755,6 +755,11 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test OCR biological molecule working copies
         run: |
+          node scripts/check-ocr-proteins-browser.mjs
+          node scripts/check-ocr-proteins-revise-bank.mjs
+          node scripts/check-ocr-proteins-revise-session.mjs
+          node scripts/check-ocr-proteins-challenge-session.mjs
+          node scripts/check-ocr-proteins-accessibility.mjs
           node scripts/check-ocr-tests-browser.mjs
           node scripts/check-ocr-tests-revise-bank.mjs
           node scripts/check-ocr-tests-revise-session.mjs
