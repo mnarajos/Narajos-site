@@ -13,7 +13,8 @@ window.OcrWaterCopy = {
       "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
       "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP.",
       "Water is a <b>habitat</b> as well as a solvent, transport medium and coolant; its properties support prokaryotic and eukaryotic organisms.",
-      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻."
+      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻.",
+      "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase."
     ],
     "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
     "st": 1,

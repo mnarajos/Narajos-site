@@ -13,7 +13,8 @@
       "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
       "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP.",
       "Water is a <b>habitat</b> as well as a solvent, transport medium and coolant; its properties support prokaryotic and eukaryotic organisms.",
-      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻."
+      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻.",
+      "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase."
     ],
     "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
     "st": 1,
@@ -296,6 +297,90 @@
       "a": 0,
       "why": "NH₄⁺ is ammonium. NO₃⁻ is nitrate, OH⁻ is hydroxide and HCO₃⁻ is hydrogencarbonate.",
       "hint": "Ammonium contains nitrogen and four hydrogen atoms and has a positive charge."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for sodium ions and phosphate ions, in that order?",
+      "opts": [
+        "Na⁺ and PO₄³⁻",
+        "K⁺ and PO₄³⁻",
+        "Na⁺ and NO₃⁻",
+        "Ca²⁺ and HCO₃⁻"
+      ],
+      "a": 0,
+      "why": "Sodium ions are Na⁺ and phosphate ions are PO₄³⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents nitrate?",
+      "opts": [
+        "NO₃⁻",
+        "NH₄⁺",
+        "HCO₃⁻",
+        "PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Nitrate is NO₃⁻; it supplies nitrogen for plant amino acid synthesis.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents hydrogencarbonate?",
+      "opts": [
+        "HCO₃⁻",
+        "CO₂",
+        "Cl⁻",
+        "OH⁻"
+      ],
+      "a": 0,
+      "why": "Hydrogencarbonate is HCO₃⁻ and helps transport carbon dioxide in the blood.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents calcium ions?",
+      "opts": [
+        "Ca²⁺",
+        "K⁺",
+        "Na⁺",
+        "H⁺"
+      ],
+      "a": 0,
+      "why": "Calcium ions are Ca²⁺.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for potassium ions and chloride ions, in that order?",
+      "opts": [
+        "K⁺ and Cl⁻",
+        "Ca²⁺ and Cl⁻",
+        "K⁺ and OH⁻",
+        "Na⁺ and PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Potassium is K⁺ and chloride is Cl⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for hydrogen ions and hydroxide ions, in that order?",
+      "opts": [
+        "H⁺ and OH⁻",
+        "H⁺ and HCO₃⁻",
+        "Na⁺ and OH⁻",
+        "NH₄⁺ and PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Hydrogen ions are H⁺ and hydroxide ions are OH⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
     }
   ],
   "photos": {},
@@ -369,6 +454,36 @@
       "position": 14,
       "status": "scope-review-in-progress",
       "evidence": "Original OCR ion-symbol practice; H420 v4.1 2.1.2(p)."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 16,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 17,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 18,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 19,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
     }
   ]
 }
