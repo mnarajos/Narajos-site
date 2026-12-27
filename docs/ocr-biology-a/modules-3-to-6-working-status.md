@@ -1,0 +1,22 @@
+# OCR modules 3–6: working status
+
+These hidden routes are working copies for owner review. They must not be
+merged or described as a complete OCR course. Each overlapping lesson starts
+with the whole AQA source, including teaching, questions, Challenge and linked
+materials; OCR-specific changes are reviewed against H420.
+
+## Module 3
+
+Surface area to volume and model cells uses the complete AQA `a3-sav` source
+copy already prepared on #1605. OCR H420 3.1.1(a–b) covers surface area to
+volume, metabolic activity and exchange surfaces; the same lesson also covers
+model-cell investigations in 2.1.5(d)(ii). The source snapshot, original
+questions, photograph, seven Challenge tasks and added practical-planning task
+are retained. Learn, exam support, Revise entry and all eight Challenge tasks
+have been exercised at phone and desktop widths. It remains In development
+while wider review continues. The module 3 link points to the same copy as
+module 2, so fixes apply in both places.
+
+## Modules 4–6
+
+A complete copied and adapted lesson for each module is still to be prepared.
