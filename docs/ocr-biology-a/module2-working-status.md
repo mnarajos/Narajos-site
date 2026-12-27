@@ -113,6 +113,10 @@ OCR work merely because an initial coverage addition exists.
   structural formulae, peptide-bond and protein-structure diagrams, and the
   credited egg-white photograph against their descriptions. Other linked
   activities and the full lesson review remain open.
+- Protein word help and exam support: checked the peptide-bond and primary
+  structure wording against the owner's choices, and the remaining amino-acid,
+  protein-level and bond entries against the lesson. The peptide-bond exam
+  guidance retains its source evidence; the generated word help verifies.
 - Enzyme action: compared all 21 working Revise positions with OCR 2.1.4(a–c).
   Clarified the induced-fit sequence, specificity and the assumptions in
   examples of energy transfer and mutation. The lactose passage, figures,
