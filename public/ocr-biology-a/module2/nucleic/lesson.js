@@ -26,7 +26,7 @@ window.OcrNucleicCopy = {
     "Complementary base pairs are held by hydrogen bonds, A with T and C with G."
   ],
   "challenge": {
-    "teaching": "<p>A nucleotide has a pentose sugar, a nitrogen-containing organic base and a phosphate group. DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and A, C, G and U. Nucleotides are joined by phosphodiester bonds in condensation reactions. DNA has two antiparallel strands in a double helix, with A–T and C–G pairs held by hydrogen bonds. RNA is usually single-stranded and shorter.</p>",
+    "teaching": "<p>A nucleotide has a pentose sugar, a nitrogen-containing organic base and a phosphate group. DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and A, C, G and U. Nucleotides are joined by phosphodiester bonds in condensation reactions. DNA has two antiparallel strands in a double helix, with A–T and C–G pairs held by hydrogen bonds. RNA is usually single-stranded; many RNA molecules are shorter than genomic DNA.</p>",
     "tasks": {
       "nu-rna": {
         "route": "challenge",
@@ -177,7 +177,7 @@ window.OcrNucleicCopy = {
       "nu-evaluate": {
         "route": "challenge",
         "title": "Evaluate the claim",
-        "intro": "<p>Scientists measured the bases in a nucleic acid from a virus.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Bases in a viral nucleic acid\"><table><caption>Percentage of each base</caption><thead><tr><th scope=\"col\">Base</th><th scope=\"col\">Percentage</th></tr></thead><tbody><tr><th scope=\"row\">Adenine</th><td>24</td></tr><tr><th scope=\"row\">Uracil</th><td>33</td></tr><tr><th scope=\"row\">Guanine</th><td>23</td></tr><tr><th scope=\"row\">Cytosine</th><td>20</td></tr></tbody></table></div>",
+        "intro": "<p>Scientists measured the bases in a nucleic acid from a virus. Assume these are all the bases present, their percentages are measured accurately, and any double-stranded molecule has fully paired complementary strands.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Bases in a viral nucleic acid\"><table><caption>Percentage of each base</caption><thead><tr><th scope=\"col\">Base</th><th scope=\"col\">Percentage</th></tr></thead><tbody><tr><th scope=\"row\">Adenine</th><td>24</td></tr><tr><th scope=\"row\">Uracil</th><td>33</td></tr><tr><th scope=\"row\">Guanine</th><td>23</td></tr><tr><th scope=\"row\">Cytosine</th><td>20</td></tr></tbody></table></div>",
         "prompt": "A student says: “This virus has double-stranded RNA.” Evaluate this claim. (3 marks)",
         "kind": "written",
         "hints": [

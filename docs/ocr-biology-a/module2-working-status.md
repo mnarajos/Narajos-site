@@ -173,12 +173,14 @@ OCR work merely because an initial coverage addition exists.
   claim that the observation alone proves the cause. The original source is
   preserved. All practice questions and the accessibility check passed in
   the browser; the linked pilot still needs its remaining scientific review.
+- ATP figures: visually checked the copied ATP hydrolysis and phosphorylation diagrams at phone width. The phosphorylation example now shows ATP transferring phosphate to a compound, producing ADP, instead of implying free phosphate is the donor. The AQA figure is unchanged and the issue was reported for separate review.
 - ATP Challenge: reviewed all seven copied tasks. The turnover calculation now states the constant-pool assumption, and the tablet evaluation specifies both its simplified absorption assumption and illustrative quantities. The source is unchanged; the lesson’s figures and supporting activities still need review.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
   later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
   ATP synthase as one resynthesis route, clarified phosphate transfer and
   specified a nucleotide unit within DNA. The copied Challenge and figures
   still need their full individual review.
+- Nucleic-acid Challenge: reviewed all seven copied tasks and their base-pairing, strand-direction and hydrogen-bond calculations. Clarified the RNA length comparison and stated the measurement and fully paired-strand assumptions needed for the viral base-composition inference. Figures and the linked extraction practical still need review.
 - Nucleic acids: compared the 25 working Revise positions with OCR 2.1.3(a–d)
   and the June 2025 H420/03 extraction mark scheme. Qualified the DNA/mRNA
   comparisons, G–C stability and single-strand examples; checked all 192
