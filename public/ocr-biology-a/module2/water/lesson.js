@@ -16,7 +16,8 @@ window.OcrWaterCopy = {
       "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻.",
       "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase.",
       "Water molecules are <b>polar</b>: the oxygen has a partial negative charge and the hydrogens have partial positive charges. A hydrogen bond can form between a partially positive hydrogen on one water molecule and the partially negative oxygen of another.",
-      "Water provides a solvent for reactions and transport in prokaryotic and eukaryotic cells. Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat."
+      "Water provides a solvent for reactions and transport in prokaryotic and eukaryotic cells. Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat.",
+      "<b>Ammonium ions</b> can provide nitrogen for amino-acid synthesis in plants. <b>Hydroxide ions</b> react with hydrogen ions and contribute to the acid–base balance of solutions."
     ],
     "gate": "Water’s properties and inorganic ions recur throughout OCR Biology A, including transport, gas exchange and absorption.",
     "st": 1,
@@ -27,6 +28,7 @@ window.OcrWaterCopy = {
     "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
     "Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
     "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP.",
-    "OCR names calcium, sodium, potassium, hydrogen, ammonium, nitrate, hydrogencarbonate, chloride, phosphate and hydroxide ions; recognise their symbols."
+    "OCR names calcium, sodium, potassium, hydrogen, ammonium, nitrate, hydrogencarbonate, chloride, phosphate and hydroxide ions; recognise their symbols.",
+    "Ammonium can supply nitrogen for plant amino-acid synthesis; hydroxide ions react with hydrogen ions in acid–base processes."
   ]
 };
