@@ -129,6 +129,10 @@ OCR work merely because an initial coverage addition exists.
   magnification examples, and the credited field-A micrograph. Verified the
   generated pilot and word help against their sources. The separate root-tip
   simulation and the remaining mitosis materials still need individual review.
+- Root-tip simulation: qualified its explanation of why stages are seen at
+  different frequencies, so the time comparison states its sampling and
+  cycling-cell assumptions. The pinned AQA source is preserved; the rest of the
+  simulation still needs review.
 - Meiosis and variation: compared all 39 working Revise positions with OCR
   2.1.6(f–g). Qualified animal gamete formation, chromosome identity and the
   possible outcomes of independent assortment across many meioses. The
