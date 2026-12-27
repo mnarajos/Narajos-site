@@ -20,3 +20,12 @@ module 2, so fixes apply in both places.
 ## Modules 4–6
 
 A complete copied and adapted lesson for each module is still to be prepared.
+
+Module 4 source capture: the complete AQA antigens and phagocytosis source is
+pinned at `82212994`, including the guided Learn family, 11 topic questions,
+photo question and credit, all seven Challenge tasks, take-home messages,
+figure sources, word-help sources, the linked immune-response step-through and
+independent practice. These are source material only: the OCR learner copy,
+adaptation and review are still outstanding. OCR H420 4.1.1(e) additionally
+names neutrophils, antigen-presenting cells, cytokines, opsonins, phagosomes,
+lysosomes and blood-smear observation and drawing.
