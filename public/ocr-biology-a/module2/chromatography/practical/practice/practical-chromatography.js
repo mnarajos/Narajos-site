@@ -77,16 +77,11 @@
           <tr><th scope="row">Copperleaf</th><td>Large round red spot</td><td>About 0</td></tr>
         </tbody>
       </table></div>`;
-    const photoLink = document.createElement("a");
-    photoLink.href = photograph;
-    photoLink.target = "_blank";
-    photoLink.rel = "noopener";
-    photoLink.textContent = "Open full-size photo (new tab)";
     const credit = document.createElement("p");
     credit.innerHTML = `Photograph by Adiga, Chandra P, Kikkeri, Praveen and Senapati, <a href="${study}">Figure 2C</a>, <a href="${license}">CC BY 4.0</a>. Cropped from the original figure.`;
     const task = document.createElement("p");
     task.textContent = "Measure the highest of the three distinct basswood spots first. Then measure the lowest of those three.";
-    card.append(task, control, readout, figure, alternative, photoLink, credit);
+    card.append(task, control, readout, figure, alternative, credit);
   }
 
   function mount(host, ui) {
