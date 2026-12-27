@@ -1,0 +1,2 @@
+# Preserve whitespace in the byte-for-byte AQA source snapshot.
+data/ocr-biology-a/module2/source-code/alevel-index.html whitespace=-trailing-space
