@@ -1,0 +1,538 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.2(a,p)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "water",
+    "title": "Water and inorganic ions",
+    "spec": "3.1.7 · 3.1.8",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.",
+      "Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little water loss. When sweat evaporates, energy is transferred from the skin. At the same air temperature and air speed, higher humidity generally slows evaporation.",
+      "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
+      "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP."
+    ],
+    "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "Which of these makes up most of the mass of a living cell?",
+      "opts": [
+        "Water",
+        "Protein",
+        "DNA",
+        "Fat"
+      ],
+      "a": 0,
+      "why": "Most of a cell is water, which is why its properties matter so much in biology."
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each property of water to why it is important.",
+      "pairs": [
+        [
+          "Relatively high heat capacity",
+          "Buffers changes in temperature"
+        ],
+        [
+          "Large latent heat of vaporisation",
+          "Cooling effect with little loss of water"
+        ],
+        [
+          "Strong cohesion",
+          "Supports columns of water in xylem"
+        ],
+        [
+          "Important solvent",
+          "Metabolic reactions occur in solution"
+        ]
+      ],
+      "why": "These are the four properties listed in the specification."
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each inorganic ion to its role.",
+      "pairs": [
+        [
+          "Hydrogen ions (H^+)",
+          "Determine pH"
+        ],
+        [
+          "Iron ions (Fe^2+)",
+          "Component of haemoglobin"
+        ],
+        [
+          "Sodium ions (Na^+)",
+          "Co-transport of glucose and amino acids"
+        ],
+        [
+          "Phosphate ions",
+          "Component of DNA and ATP"
+        ]
+      ],
+      "why": "These four ions and roles are named in the specification."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why does sweating cool the body with little loss of water?",
+      "opts": [
+        "Water has a high latent heat of vaporisation",
+        "Water has a low heat capacity, so it heats up quickly",
+        "Water molecules repel each other, so they leave the skin easily and carry away heat",
+        "Sweat contains ions that absorb heat"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Water has a relatively high heat capacity.",
+        "Water molecules attract each other by hydrogen bonds.",
+        "The cooling comes from evaporation of water."
+      ],
+      "why": "A lot of energy is needed to evaporate water, so the evaporation of a small volume gives a large cooling effect."
+    },
+    {
+      "t": "mcq",
+      "alt": "a1-water-b1",
+      "tier": "F",
+      "q": "Why do water molecules show strong cohesion?",
+      "opts": [
+        "Hydrogen bonds form between polar water molecules",
+        "Covalent bonds form between neighbouring water molecules",
+        "Ionic bonds form between water molecules",
+        "Water molecules have no charge, so they attract each other"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Covalent bonds are inside each molecule, not between molecules.",
+        "Water is not ionic.",
+        "Water molecules are polar: slightly negative O, slightly positive H."
+      ],
+      "why": "Hydrogen bonds between water molecules give cohesion, surface tension and a high heat capacity."
+    },
+    {
+      "t": "pick",
+      "tier": "F",
+      "q": "Read the text about water.",
+      "text": "Water is a metabolite in condensation and hydrolysis reactions. It is also an important solvent in which metabolic reactions occur. Hydrogen bonds between water molecules give strong cohesion, which supports columns of water in plants and produces surface tension.",
+      "asks": [
+        [
+          "Tap the word for a substance that takes part in metabolic reactions.",
+          "metabolite"
+        ],
+        [
+          "Tap the word for a liquid that other substances dissolve in.",
+          "solvent"
+        ],
+        [
+          "Tap the word for water molecules sticking to each other.",
+          "cohesion"
+        ]
+      ],
+      "why": "Metabolite, solvent and cohesion are all spec terms."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about water and ions.",
+      "text": "Water has a relatively high {heat} capacity, so it buffers changes in temperature. {Cohesion} between water molecules produces surface tension. Iron ions are a component of {haemoglobin}. {Phosphate} ions are components of DNA and ATP.",
+      "extra": [
+        "chlorophyll",
+        "Sodium"
+      ],
+      "why": "Spec: heat capacity, cohesion; iron ions in haemoglobin; phosphate ions in DNA and ATP."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain how a property of water helps organisms living in a pond.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Water has a relatively high heat capacity, so a lot of energy is needed to change its temperature. This keeps the pond temperature stable.",
+        "Water has a high latent heat of vaporisation, so a lot of energy is needed to change it into a gas. This means the pond does not freeze in winter."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B links the wrong property to not freezing",
+        "B does not name a property of water",
+        "A mentions energy, and energy is always on the mark scheme",
+        "B is longer, so it has more points"
+      ],
+      "a2": 0,
+      "why": "Latent heat of vaporisation is about evaporation (for example, cooling by sweating). A high heat capacity keeps the pond temperature stable.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Sodium ions are needed for glucose to be absorbed from the small intestine. Why?",
+      "opts": [
+        "Glucose is co-transported with sodium",
+        "Sodium ions hydrolyse disaccharides into glucose",
+        "Sodium ions form part of the glucose molecule",
+        "Sodium ions lower the pH so that glucose dissolves"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Hydrolysis is done by enzymes such as maltase.",
+        "Glucose contains only C, H and O.",
+        "Hydrogen ions, not sodium ions, determine pH."
+      ],
+      "why": "Sodium ions are used in the co-transport of glucose and amino acids. The details come in topic 3."
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Explain how the properties of water make it important for living organisms.",
+      "marks": [
+        "It is a metabolite in condensation and hydrolysis reactions",
+        "It is a solvent, so metabolic reactions can occur in solution",
+        "High heat capacity buffers changes in temperature",
+        "Large latent heat of vaporisation gives cooling with little loss of water",
+        "Cohesion supports columns of water in plants and produces surface tension"
+      ]
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about water. Tap the word that is wrong.",
+      "text": "Sweating cools the body effectively because water has a low latent heat of vaporisation.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "low"
+        ]
+      ],
+      "why": "Water has a large latent heat of vaporisation, so evaporating a small volume of sweat removes a lot of heat."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Iron ions are a component of haemoglobin. Why might a diet that is low in iron make a person feel tired?",
+      "opts": [
+        "Less haemoglobin, so less oxygen is carried for aerobic respiration",
+        "Less ATP is made, because iron ions are a component of ATP",
+        "Less water is absorbed, because iron ions control osmosis in the gut",
+        "Less glucose is absorbed, because iron ions are used in co-transport"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphate ions, not iron ions, are a component of ATP.",
+        "Iron ions are not involved in controlling osmosis.",
+        "Sodium ions are used in the co-transport of glucose."
+      ],
+      "why": "Follow the chain: less iron → less haemoglobin → less oxygen to cells → less aerobic respiration → less ATP."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "alt": "a1-water-b1",
+      "q": "Sort each statement by the property of water that best explains it.",
+      "cats": [
+        "Cohesion",
+        "High specific heat capacity",
+        "Good solvent",
+        "Large latent heat of vaporisation"
+      ],
+      "items": [
+        [
+          "Water is pulled up the xylem as a continuous column",
+          0
+        ],
+        [
+          "A pond changes temperature only slowly",
+          1
+        ],
+        [
+          "Ions and glucose are transported dissolved in blood plasma",
+          2
+        ],
+        [
+          "Sweat evaporating from the skin cools the body",
+          3
+        ],
+        [
+          "Small insects can walk on the surface of a pond",
+          0
+        ],
+        [
+          "Metabolic reactions take place in the cytoplasm because substances dissolve in it",
+          2
+        ]
+      ],
+      "why": "Hydrogen bonds between water molecules give cohesion and surface tension. Water’s high specific heat capacity buffers changes in temperature. Its polarity makes it a good solvent. Its large latent heat of vaporisation means evaporation has a cooling effect."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Cohesion is a property of water. Explain why it is important to plants.",
+      "marks": 1,
+      "pupil": "Water is cohesive, which aids transpiration.",
+      "ask": "Which rewrite gains the mark?",
+      "opts": [
+        "Cohesion makes water evaporate more quickly from the leaves",
+        "Cohesion means that water sticks to the walls of the xylem",
+        "Cohesion supports columns of water in the xylem",
+        "Cohesion stops the temperature of the plant from changing"
+      ],
+      "a": 2,
+      "fb": [
+        "Cohesion holds water molecules together. It does not make them evaporate faster.",
+        "Sticking to the xylem wall is adhesion.",
+        null,
+        "That is linked to the high heat capacity of water."
+      ],
+      "hint": "What does attraction between water molecules do inside a long, narrow tube?",
+      "why": "‘Aids transpiration’ is too vague. The answer must say what cohesion does to the water in the xylem.",
+      "write": "Cohesion between water molecules supports columns of water in the xylem.",
+      "from": "AQA report and mark scheme, June 2019, Paper 1: ‘aids transpiration’ was not credited."
+    }
+  ],
+  "takeHome": [
+    "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
+    "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
+    "Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
+    "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+  ],
+  "vocabulary": [
+    {
+      "id": "metabolite",
+      "term": "Metabolite",
+      "meaning": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "metabolites"
+      ]
+    },
+    {
+      "id": "metabolism",
+      "term": "Metabolism",
+      "meaning": "All the chemical reactions occurring in a cell or organism.",
+      "topics": [
+        1,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "prerequisite",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "metabolic reactions",
+        "metabolic reaction"
+      ]
+    },
+    {
+      "id": "solute",
+      "term": "Solute",
+      "meaning": "A substance dissolved in a liquid.",
+      "topics": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "prerequisite",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "solutes"
+      ]
+    },
+    {
+      "id": "solvent",
+      "term": "Solvent",
+      "meaning": "A substance that dissolves another substance. Water is the main solvent in cells.",
+      "topics": [
+        1,
+        2,
+        5
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "prerequisite",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "solvents"
+      ]
+    },
+    {
+      "id": "ion",
+      "term": "Ion",
+      "meaning": "A charged particle formed when an atom or group of atoms gains or loses electrons.",
+      "topics": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "prerequisite",
+      "support": "increased",
+      "sources": [
+        "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "ions"
+      ]
+    },
+    {
+      "id": "cohesion",
+      "term": "Cohesion",
+      "meaning": "Attraction between particles of the same substance.",
+      "topics": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "here": "Hydrogen bonds make water molecules stick to one another."
+    },
+    {
+      "id": "specific-heat-capacity",
+      "term": "Specific heat capacity",
+      "meaning": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water"
+    },
+    {
+      "id": "latent-heat-of-vaporisation",
+      "term": "Latent heat of vaporisation",
+      "meaning": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/2-2-water",
+        "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+      ],
+      "catchup": "#catchup-a1-water",
+      "variants": [
+        "latent heat of evaporation",
+        "latent heat of vaporization"
+      ]
+    }
+  ],
+  "inlineFigureNames": [],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7"
+  }
+}

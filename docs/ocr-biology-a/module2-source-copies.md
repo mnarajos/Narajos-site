@@ -50,3 +50,11 @@ The complete linked co-transport independent practice has also been copied to a
 hidden OCR working route, retaining its questions, diagrams and self-marking.
 Its marking guidance identifies the relevant OCR 2025 mark-scheme allowance.
 The activity remains in development pending final scientific review.
+
+The complete AQA source data and renderer have now also been captured for
+proteins, enzymes, both enzyme-factor lessons, DNA replication and water/ions.
+These are unchecked source snapshots, not OCR lessons. Several original routes
+have linked practical or independent-practice material (including the enzyme
+investigation), which must also be copied in full before adaptation. A missing
+`challenge` set in a snapshot means no set was registered in that challenge
+engine; it does not prove there is no separate linked activity.

@@ -1,0 +1,777 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.2(k–o)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "proteins",
+    "title": "Amino acids and protein structure",
+    "spec": "3.1.4.1",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "Proteins are built from amino acids linked in polypeptide chains. The twenty commonly occurring amino acids share a general structure but have different <b>R groups</b>.",
+      "Condensation links two amino acids with a <b>peptide bond</b>, yielding a dipeptide. Longer chains are polypeptides; a functioning protein may consist of one polypeptide or several associated chains.",
+      "<b>Primary</b> structure: the sequence of amino acids. <b>Secondary</b>: α-helix or β-pleated sheet, held by hydrogen bonds. <b>Tertiary</b>: further folding into a specific 3D shape, held by hydrogen bonds, ionic bonds, and disulfide bridges. <b>Quaternary</b>: more than one polypeptide.",
+      "The primary structure determines where these bonds form, so it determines the tertiary structure – and therefore the protein’s function."
+    ],
+    "gate": "‘Change in primary structure → change in tertiary structure → change in function’ explains enzymes, antibodies, carrier proteins, and mutations.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: proteins are made of long chains of which small molecules?",
+      "opts": [
+        "Amino acids",
+        "Glucose",
+        "Fatty acids",
+        "Glycerol"
+      ],
+      "a": 0,
+      "why": "Proteins are chains of amino acids, folded into a specific shape.",
+      "hintPrompt": "Recall what protein digestion produces before those products are absorbed. Those products can be joined again during protein synthesis.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "aminoAcid",
+      "q": "Label the general structure of an amino acid.",
+      "pts": [
+        [
+          30,
+          150
+        ],
+        [
+          300,
+          170
+        ],
+        [
+          230,
+          24
+        ]
+      ],
+      "labels": [
+        "amine group",
+        "carboxyl group",
+        "R group"
+      ],
+      "why": "Every amino acid has an amine group (NH₂), a carboxyl group (COOH), a hydrogen and an R group on the central carbon. Only the R group differs.",
+      "extra": [
+        "ester bond"
+      ],
+      "nomnem": true,
+      "hintPrompt": "Compare the atom symbols in the groups attached to the central carbon. Follow each leader to its group before choosing a label."
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "spot",
+      "fig": "dipeptide",
+      "q": "Tap the peptide bond.",
+      "pts": [
+        [
+          107,
+          75
+        ],
+        [
+          167,
+          75
+        ],
+        [
+          227,
+          75
+        ],
+        [
+          287,
+          75
+        ]
+      ],
+      "names": [
+        "Bond between the first central carbon and the C=O carbon",
+        "Bond between the C=O carbon and the N",
+        "Bond between the N and the second central carbon",
+        "Bond between the second central carbon and the final carbon"
+      ],
+      "a": 1,
+      "why": "The peptide bond is between the carbon of one amino acid’s carboxyl group and the nitrogen of the next amino acid’s amine group.",
+      "tip": "Tap one of the circles on the diagram.",
+      "need": "Tap a circle on the diagram first.",
+      "hintPrompt": "Use each R group to locate an amino-acid unit. Which marked bonds lie within a unit, and which connect the two units?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What makes the 20 common amino acids different from each other?",
+      "opts": [
+        "Their R groups",
+        "Their amine groups",
+        "Their carboxyl groups",
+        "The number of peptide bonds in each"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "All amino acids have the same amine group.",
+        "All amino acids have the same carboxyl group.",
+        "Free amino acids contain no peptide bonds."
+      ],
+      "why": "The twenty amino acids that are common in all organisms differ only in their side group (R group).",
+      "hintPrompt": "Compare the shared backbone of two amino acids. Which attached part can vary while that backbone stays the same?",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each level of protein structure to its description.",
+      "pairs": [
+        [
+          "Primary",
+          "The sequence of amino acids in a polypeptide"
+        ],
+        [
+          "Secondary",
+          "An α-helix or β-pleated sheet held by hydrogen bonds"
+        ],
+        [
+          "Tertiary",
+          "Further folding into a specific 3D shape"
+        ],
+        [
+          "Quaternary",
+          "More than one polypeptide chain"
+        ]
+      ],
+      "why": "Each level builds on the one before.",
+      "hintPrompt": "Work from the organisation of one chain to the association of separate chains. Distinguish a local repeating shape from the overall shape of a chain.",
+      "nomnem": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which three types of bond hold the tertiary structure of a protein in shape?",
+      "n": 3,
+      "opts": [
+        "Hydrogen bonds",
+        "Ionic bonds",
+        "Disulfide bridges",
+        "Glycosidic bonds",
+        "Ester bonds"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Spec: hydrogen bonds, ionic bonds, and disulfide bridges. Glycosidic bonds are in carbohydrates; ester bonds in lipids.",
+      "hintPrompt": "Think about what can hold different parts of a folded polypeptide together. Separate those interactions from bonds used to assemble other biological molecules.",
+      "nomnem": true
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "Build the word equation for forming a dipeptide.",
+      "tiles": [
+        "amino acid",
+        "+",
+        "amino acid",
+        "→",
+        "dipeptide",
+        "+",
+        "water"
+      ],
+      "extra": [
+        "glycerol"
+      ],
+      "chem": true,
+      "why": "Two amino acids join in a condensation reaction, forming a peptide bond and eliminating water.",
+      "hintPrompt": "Consider whether the reaction is joining units or splitting them. Decide which side of the arrow water belongs on, then account for both starting units.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about proteins.",
+      "text": "Amino acids join by {condensation} reactions to form {peptide} bonds. The sequence of amino acids is the {primary} structure. A protein made of more than one polypeptide has a/an {quaternary} structure.",
+      "extra": [
+        "hydrolysis",
+        "glycosidic"
+      ],
+      "why": "Condensation → peptide bonds → primary structure. Quaternary structure = more than one polypeptide.",
+      "hintPrompt": "Separate the reaction that joins units from the bond it forms. Then distinguish a chain’s sequence from the association of several chains.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "How many water molecules are released when a polypeptide of 120 amino acids is formed?",
+      "a": 119,
+      "unit": "molecules",
+      "why": "120 amino acids are joined by 119 peptide bonds. Each condensation reaction releases one water molecule.",
+      "alt": "a1-proteins-8",
+      "hintPrompt": "Model a short linear chain with a few amino acids. Count its joins, then relate the joins to the water molecules released.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Describe how a dipeptide is formed.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Two amino acids join in a condensation reaction. A peptide bond forms and a molecule of water is removed.",
+        "Two amino acids join together by a peptide bond to make a dipeptide. A molecule of water is used up in the reaction."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B says water is used, which describes hydrolysis",
+        "B does not name the peptide bond",
+        "A uses the word ‘condensation’, which is the only mark",
+        "B is longer, so it will score more"
+      ],
+      "a2": 0,
+      "why": "Condensation releases water. B’s ‘water is used up’ describes hydrolysis.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A mutation changes one amino acid in the primary structure of an enzyme. Why might the enzyme stop working?",
+      "opts": [
+        "Bonds form in new places, so the tertiary structure and active site change shape",
+        "The peptide bonds next to it are hydrolysed, so the polypeptide chain falls apart",
+        "The new amino acid makes the enzyme a polysaccharide instead of a protein",
+        "The amino acid sequence does not affect the shape of a protein, only its size"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "A change of amino acid does not break peptide bonds.",
+        "It is still a protein.",
+        "The sequence determines where hydrogen bonds, ionic bonds, and disulfide bridges form."
+      ],
+      "why": "Primary structure → position of bonds → tertiary structure → shape of the active site.",
+      "hintPrompt": "Trace the effect of changing a side group: what interactions might change, and how could that affect substrate binding?",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about protein structure.",
+      "text": "The secondary structure of a protein is held together by disulfide bonds between amino acids in the α-helix.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "disulfide"
+        ]
+      ],
+      "why": "Secondary structure (α-helix and β-pleated sheet) is held by hydrogen bonds. Disulfide bridges help hold the tertiary structure.",
+      "hintPrompt": "Identify the level of organisation being described. Check whether the named interaction fits a local repeating fold or a link between side groups.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe the structure of a protein, from its primary to its quaternary structure.",
+      "marks": [
+        "Primary: the sequence of amino acids, joined by peptide bonds",
+        "Secondary: folding into an α-helix or β-pleated sheet",
+        "held by hydrogen bonds",
+        "Tertiary: further folding into a specific 3D shape",
+        "held by hydrogen bonds, ionic bonds, and disulfide bridges",
+        "Quaternary: more than one polypeptide chain"
+      ],
+      "hintPrompt": "For each level, say what is organised and how it is held together. Distinguish folding within one chain from bringing separate chains together.",
+      "noAnswerHints": true,
+      "nomnem": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each bond to its role in protein structure.",
+      "pairs": [
+        [
+          "Peptide bond",
+          "Joins amino acids in the primary structure"
+        ],
+        [
+          "Hydrogen bonds",
+          "Hold the α-helix and β-pleated sheet in shape"
+        ],
+        [
+          "Disulfide bridge",
+          "Strong bond between sulfur atoms in two R groups"
+        ],
+        [
+          "Ionic bond",
+          "Forms between oppositely charged R groups"
+        ]
+      ],
+      "decoys": [
+        "Joins amino acids by hydrolysis",
+        "Forms between two amino groups"
+      ],
+      "why": "Peptide bonds give the primary structure. Hydrogen bonds hold the secondary structure. Hydrogen bonds, ionic bonds, and disulfide bridges between R groups hold the tertiary structure.",
+      "nomnem": true,
+      "hintPrompt": "Compare the groups each bond joins, not just its strength. Distinguish chain-building links from interactions that stabilise a fold."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Insulin is made of two polypeptide chains held together by disulfide bridges. Which statement is correct?",
+      "opts": [
+        "It has a quaternary structure, because it has more than one polypeptide",
+        "It has no quaternary structure, because that needs four polypeptides",
+        "It has no quaternary structure, because disulfide bridges are tertiary bonds",
+        "It has a quaternary structure, because it contains disulfide bridges"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Quaternary means more than one polypeptide. Haemoglobin has four, but four is not the rule.",
+        "Disulfide bridges can hold different polypeptides together as well as folding one chain.",
+        "Disulfide bridges are also found within a single polypeptide (tertiary structure). The number of chains is what matters."
+      ],
+      "why": "Quaternary structure = more than one polypeptide chain. Two is enough.",
+      "hintPrompt": "Distinguish folding within one chain from the association of separate chains. Which relationship is described here?",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "H",
+      "q": "Put these in order to explain how a change in DNA can stop an enzyme working.",
+      "items": [
+        "The base sequence of the gene changes",
+        "The sequence of amino acids (primary structure) changes",
+        "Hydrogen bonds, ionic bonds or disulfide bridges form in different places",
+        "The tertiary structure changes",
+        "The active site is no longer complementary to the substrate",
+        "Fewer enzyme–substrate complexes form"
+      ],
+      "why": "This chain links DNA to protein function. Examiners look for each step: do not jump from ‘mutation’ straight to ‘enzyme does not work’.",
+      "nomnem": true,
+      "hintPrompt": "For each step, ask what has to change before it can happen. Keep changes to the genetic message, the protein and substrate binding distinct."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "How many water molecules are released when a polypeptide of 85 amino acids is formed?",
+      "a": 84,
+      "unit": "molecules",
+      "why": "85 amino acids are joined by 84 peptide bonds. Each condensation reaction releases one water molecule.",
+      "alt": "a1-proteins-8",
+      "hintPrompt": "Model a short linear chain with a few amino acids. Count its joins, then relate the joins to the water molecules released.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Which statement about quaternary structure is correct?",
+      "opts": [
+        "It is a protein made of more than one polypeptide chain",
+        "It is a protein made of exactly four polypeptide chains",
+        "It is the fourth type of bond found in a protein",
+        "It is the final folding of one polypeptide chain"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Haemoglobin has four chains, but two or more is enough.",
+        "Quaternary describes a level of structure, not a bond.",
+        "The folding of one chain is the tertiary structure."
+      ],
+      "why": "Quaternary structure = more than one polypeptide chain."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:fried-egg-white-set",
+      "q": "Egg white contains a lot of dissolved protein. The photograph shows an egg in a hot frying pan. The egg white has turned from clear to white because its proteins have been denatured.\nWhat has happened to the protein molecules?",
+      "opts": [
+        "Hydrogen bonds have broken, so the tertiary structure has changed",
+        "Peptide bonds have broken, so the primary structure has changed",
+        "The proteins have been hydrolysed into separate amino acids",
+        "The R groups have been removed, so the polypeptides are shorter"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Heating like this does not break peptide bonds. The sequence of amino acids stays the same.",
+        "Hydrolysis needs an enzyme, or heating with acid. Denatured proteins still have their peptide bonds.",
+        "The R groups are still there. The bonds between the R groups have broken."
+      ],
+      "hint": "Which bonds hold the tertiary structure in shape? Which bonds join the amino acids?",
+      "why": "A high temperature breaks hydrogen bonds and ionic bonds between R groups. The tertiary structure changes. The peptide bonds do not break, so the primary structure stays the same."
+    }
+  ],
+  "photos": {
+    "fried-egg-white-set": {
+      "src": "/assets/catchup-photos/fried-egg-white-set.webp",
+      "w": 960,
+      "h": 720,
+      "alt": "A fried egg in a dark pan. The egg white around the yolk is white and solid. The yolk is yellow and shiny.",
+      "credit": [
+        [
+          "Fried egg cooking in a pan",
+          "https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg"
+        ],
+        [
+          "Horacio Cambeiro"
+        ],
+        [
+          "CC BY-SA 3.0",
+          "https://creativecommons.org/licenses/by-sa/3.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure.",
+      "marks": 5,
+      "pupil": "Amino acids are joined by peptide bonds, formed in condensation reactions. Hydrogen bonds hold the secondary structure. Interactions between R groups hold the tertiary structure. A quaternary structure has four polypeptides.",
+      "ask": "Which part must be corrected?",
+      "opts": [
+        "Amino acids are joined by peptide bonds",
+        "Hydrogen bonds hold the secondary structure",
+        "Interactions between R groups hold the tertiary structure",
+        "A quaternary structure has four polypeptides"
+      ],
+      "a": 3,
+      "fb": [
+        "This is correct. Peptide bonds join amino acids.",
+        "This is correct. Hydrogen bonds hold the α-helix and β-pleated sheet.",
+        "This is correct. These include hydrogen bonds, ionic bonds and disulfide bridges.",
+        null
+      ],
+      "hint": "Haemoglobin has four polypeptides. Does every protein with a quaternary structure?",
+      "why": "‘Quaternary’ does not mean four. Any protein with more than one polypeptide has a quaternary structure.",
+      "write": "A quaternary structure contains more than one polypeptide.",
+      "from": "AQA report, June 2023, Paper 1: some students thought that quaternary structure means four polypeptides."
+    }
+  ],
+  "takeHome": [
+    "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
+    "Primary structure is the amino acid sequence; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
+    "The primary structure determines where the bonds form, so it determines the tertiary structure and therefore the protein's function."
+  ],
+  "vocabulary": [
+    {
+      "id": "amino-acid",
+      "term": "Amino acid",
+      "meaning": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
+      "topics": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "amino acids"
+      ]
+    },
+    {
+      "id": "peptide-bond",
+      "term": "Peptide bond",
+      "meaning": "A bond that forms between two amino acids in a condensation reaction.",
+      "topics": [
+        1,
+        3,
+        4
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "here": "Peptide bonds are covalent.",
+      "variants": [
+        "peptide bonds",
+        "peptide link",
+        "peptide links"
+      ]
+    },
+    {
+      "id": "dipeptide",
+      "term": "Dipeptide",
+      "meaning": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
+      "topics": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "dipeptides"
+      ]
+    },
+    {
+      "id": "polypeptide",
+      "term": "Polypeptide",
+      "meaning": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
+      "topics": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "polypeptides",
+        "polypeptide chain",
+        "polypeptide chains"
+      ]
+    },
+    {
+      "id": "r-group",
+      "term": "R group (amino acid)",
+      "meaning": "The part of an amino acid that varies between different amino acids.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "R group",
+        "R groups",
+        "R-group",
+        "R-groups"
+      ],
+      "match": {
+        "cue": "amino acid|protein|peptide|fold"
+      },
+      "synonyms": [
+        "side chain"
+      ]
+    },
+    {
+      "id": "primary-structure",
+      "term": "Primary structure",
+      "meaning": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "primary protein structure"
+      ]
+    },
+    {
+      "id": "secondary-structure",
+      "term": "Secondary structure",
+      "meaning": "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins"
+    },
+    {
+      "id": "tertiary-structure",
+      "term": "Tertiary structure",
+      "meaning": "The overall three-dimensional folding of a single polypeptide chain.",
+      "topics": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins"
+    },
+    {
+      "id": "quaternary-structure",
+      "term": "Quaternary structure",
+      "meaning": "The arrangement of two or more polypeptide subunits in a protein.",
+      "topics": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "example": "Haemoglobin contains four protein chains."
+    },
+    {
+      "id": "disulfide-bridge",
+      "term": "Disulfide bridge",
+      "meaning": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "here": "Disulfide bridges can join polypeptide chains in quaternary structure.",
+      "variants": [
+        "disulfide bridges",
+        "disulphide bridge",
+        "disulphide bridges",
+        "disulfide bond",
+        "disulfide bonds",
+        "disulphide bond",
+        "disulphide bonds"
+      ]
+    },
+    {
+      "id": "beta-pleated-sheet",
+      "term": "β-pleated sheet",
+      "meaning": "A folded arrangement of parts of a protein chain, held in place by hydrogen bonds.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "proteins"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      ],
+      "catchup": "#catchup-a1-proteins",
+      "variants": [
+        "β-pleated sheets",
+        "beta-pleated sheet",
+        "beta-pleated sheets",
+        "beta sheet",
+        "β-sheet"
+      ]
+    }
+  ],
+  "inlineFigureNames": [
+    "aminoAcid",
+    "dipeptide"
+  ],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7",
+    "public/assets/catchup-photos/fried-egg-white-set.webp": "af0441c9ea1a7aa93e7fc3ffb5c9628542a7fc4fcbbe6d64b774faf6e53ab445"
+  }
+}

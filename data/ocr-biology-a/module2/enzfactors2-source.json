@@ -1,0 +1,477 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.4(d)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "enzfactors2",
+    "title": "Factors affecting enzyme activity (part 2)",
+    "spec": "3.1.4.2 · RP1",
+    "needs": [
+      "enzfactors"
+    ],
+    "key": [
+      "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
+      "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
+      "A <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "Required practical 1: the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺]."
+    ],
+    "gate": "Required practical 1 sets up the practical skills used all through the course: variables, uncertainty, tangents, and graphs.",
+    "st": 4,
+    "tier": "H",
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what happens to an enzyme at a very high temperature?",
+      "opts": [
+        "It is denatured",
+        "It is used up",
+        "It speeds up for ever",
+        "It turns into substrate"
+      ],
+      "a": 0,
+      "why": "High temperatures break bonds that hold the enzyme’s shape, so the active site changes and the enzyme is denatured.",
+      "hintPrompt": "Think about the interactions that maintain an active site’s shape. How could very high temperature affect substrate binding?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A regulator binds to an enzyme away from its active site and changes its activity. What is another name for the site where the regulator binds?",
+      "opts": [
+        "allosteric site",
+        "active site",
+        "binding site for the substrate",
+        "peptide site"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The active site is where the substrate binds; a competitive inhibitor binds there.",
+        "That is the active site.",
+        "There is no ‘peptide site’."
+      ],
+      "why": "An allosteric site is a site away from the active site where binding changes the enzyme’s activity. In June 2023 Paper 1 Q08.2, AQA credited both the term and a description of binding away from the active site.",
+      "hintPrompt": "Think about binding that regulates another part of the enzyme, rather than binding that brings substrate into the reaction.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A student measures how quickly trypsin hydrolyses a milk protein at five different pH values. Which is the most suitable control?",
+      "opts": [
+        "The same mixture at each pH, but with boiled trypsin",
+        "The same mixture at pH 7 only, with fresh trypsin",
+        "The same mixture with twice the volume of trypsin",
+        "The same mixture at each pH, at a higher temperature"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is just one more value of the independent variable, not a control.",
+        "Changing the enzyme volume changes another variable and does not show that the enzyme caused the result.",
+        "Changing temperature adds a second variable."
+      ],
+      "why": "At each pH, the boiled-trypsin comparison checks whether the measured change also occurs without active trypsin. Match the other conditions within each pair.",
+      "hintPrompt": "Which comparison would separate the action of active trypsin from changes caused by the pH or the mixture itself?",
+      "nomnem": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Competitive inhibitor",
+          "Similar shape to the substrate; binds to the active site"
+        ],
+        [
+          "Non-competitive inhibitor",
+          "Binds away from the active site and changes its shape"
+        ],
+        [
+          "Denatured",
+          "Tertiary structure changed so the active site no longer fits the substrate"
+        ],
+        [
+          "Optimum",
+          "Condition at which the rate of reaction is highest"
+        ]
+      ],
+      "decoys": [
+        "Binds to the active site and changes the substrate’s shape"
+      ],
+      "why": "Competitive inhibitors compete for the active site, so more substrate overcomes them. Non-competitive inhibitors change the active site’s shape, so more substrate does not help.",
+      "hintPrompt": "Compare where the inhibitor binds and whether the description concerns a changed structure or the condition giving the highest rate.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "In an amylase experiment, the rate of reaction falls steadily over 10 minutes at 30 °C. A student concludes: ‘The amylase has stopped working.’ Is the conclusion supported?",
+      "opts": [
+        "No",
+        "Yes",
+        "Only if the pH changed"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Substrate is used up, so fewer enzyme–substrate complexes form",
+        "Enzymes are used up in reactions, so less amylase is left",
+        "Each enzyme molecule can only catalyse a fixed number of reactions",
+        "Amylase is denatured by starch as the reaction goes on"
+      ],
+      "a2": 0,
+      "why": "Enzymes are not used up. The rate falls because the substrate concentration falls, so there are fewer collisions between substrate and active sites.",
+      "hintPrompt": "Track which molecules are consumed during catalysis. Could their availability change even if the enzyme remains intact?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Required practical 1: samples are tested with iodine every 30 seconds to find when the starch has gone. Which change finds the end point more accurately?",
+      "opts": [
+        "Test samples more often, for example every 10 seconds",
+        "Use a larger volume of starch solution",
+        "Use a more concentrated iodine solution",
+        "Repeat the whole experiment at a higher temperature"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "More starch would only make the reaction take longer.",
+        "Stronger iodine does not tell you sooner when the starch has gone.",
+        "Changing temperature changes the independent variable."
+      ],
+      "why": "Sampling more often narrows the interval in which the end point must lie, so the time recorded is closer to the true end point.",
+      "hintPrompt": "Place the true endpoint between two consecutive samples. How could you make that possible time interval narrower?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Required practical 1: the student judges by eye when the iodine stops turning blue-black. Why is this end point less accurate, and what is the best improvement?",
+      "opts": [
+        "Colour is judged by eye – use a colorimeter with a fixed absorbance end point",
+        "The iodine is too dilute – add more iodine solution to each well of the spotting tile",
+        "The stopwatch has poor resolution – use a digital timer that reads to 0.01 s",
+        "There are too few repeats – repeat it more times to make the results reliable"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "More iodine does not make the judgement less subjective.",
+        "Reaction time is not the problem; the judgement of colour is.",
+        "Repeats do not remove a subjective end point, and ‘reliable’ is vague."
+      ],
+      "why": "The problem is a subjective judgement of colour. A colorimeter gives a number, so the same end point is used every time.",
+      "hintPrompt": "Identify whether the uncertainty comes from timing resolution, repeated variation, or judging the endpoint. Match the improvement to that source.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Explain why the rate of an enzyme-controlled reaction decreases above the optimum temperature.” (3 marks) Which answer would score more marks?",
+      "cards": [
+        "Hydrogen and ionic bonds in the tertiary structure break. The active site changes shape, so it is no longer complementary to the substrate and fewer enzyme-substrate complexes form.",
+        "Above the optimum temperature, the enzyme is denatured because it gets too hot. The active site changes shape, so it is no longer complementary to the substrate and the rate decreases."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A says which bonds break to change the shape",
+        "B does not say the active site changes shape",
+        "B uses ‘denatured’, which earns all three marks by itself",
+        "B is longer, so it must score more"
+      ],
+      "a2": 0,
+      "why": "Mark scheme: bonds break → active site changes shape → fewer enzyme-substrate complexes. B gives only the middle step.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "six": true,
+      "tier": "H",
+      "q": "Describe how competitive and non-competitive inhibitors reduce the rate of an enzyme-controlled reaction.",
+      "text": "A competitive inhibitor has a similar {shape|charge|mass} to the substrate. It binds to the {active site|allosteric site|R group}, so fewer enzyme-substrate complexes form. Adding more substrate {reduces|increases|does not change} its effect.¶A non-competitive inhibitor binds to a site {other than|inside|next to} the active site. This changes the {tertiary|primary|quaternary} structure, so the active site changes shape. Adding more substrate {does not reduce|reduces|reverses} its effect.",
+      "why": "Competitive: same shape, active site, overcome by more substrate. Non-competitive: other site, active site changes shape, not overcome.",
+      "hintPrompt": "Compare the two mechanisms using the same three features: binding location, effect on the enzyme, and response to extra substrate.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on the rate of reaction at a high substrate concentration.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "A competitive inhibitor binds to the active site of the enzyme. A non-competitive inhibitor binds somewhere else on the enzyme, at a site away from the active site.",
+        "At a high substrate concentration, the rate with a competitive inhibitor is close to the rate with no inhibitor. With a non-competitive inhibitor, the rate stays lower."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B compares the same feature, the rate, for both inhibitors",
+        "A explains where each inhibitor binds, which is what the marks are for",
+        "B is longer, so it is more likely to include both marking points",
+        "Both name the two inhibitors, so they would score the same"
+      ],
+      "a2": 0,
+      "why": "‘Compare’ means say how the same feature differs. A describes each inhibitor separately and never mentions the rate, which is what the question asks about.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how to find the initial rate of an enzyme-controlled reaction from a graph of your results.",
+      "marks": [
+        "Plot the amount of product (or substrate) against time",
+        "Draw a tangent to the curve at time 0",
+        "Calculate the gradient of the tangent (change in y ÷ change in x)",
+        "Give the units of rate, such as cm³ s⁻¹"
+      ],
+      "hintPrompt": "Explain how to get from the plotted measurements to a rate at the start, including your choice of line and how its slope determines the units.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each statement: does it describe a competitive inhibitor, a non-competitive inhibitor, or both?",
+      "cats": [
+        "Competitive inhibitor",
+        "Non-competitive inhibitor",
+        "Both"
+      ],
+      "items": [
+        [
+          "Has a shape similar to the substrate",
+          0
+        ],
+        [
+          "Reduces the rate of reaction",
+          2
+        ],
+        [
+          "Binds at a site away from the active site",
+          1
+        ],
+        [
+          "Forms an enzyme–inhibitor complex",
+          2
+        ],
+        [
+          "Changes the shape of the active site",
+          1
+        ],
+        [
+          "Binds at the active site",
+          0
+        ],
+        [
+          "Its effect can be reduced by adding more substrate",
+          0
+        ]
+      ],
+      "why": "A competitive inhibitor binds at the active site and competes with the substrate, so more substrate reduces its effect. A non-competitive inhibitor binds elsewhere and changes the shape of the active site, so more substrate does not restore the rate.",
+      "hintPrompt": "For each statement, decide whether it depends on competing for the substrate-binding region or describes an effect shared by both mechanisms.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Marking trap. A student writes: “The substrate has the same shape as the active site, so it fits and forms an enzyme–substrate complex.” Would this answer gain the mark?",
+      "opts": [
+        "Gains the mark",
+        "Does not gain it"
+      ],
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The shapes are complementary, not the same",
+        "It is correct, because both shapes must be identical",
+        "It should say the enzyme is used up in the reaction",
+        "It needs the word ‘lock’ to gain the mark"
+      ],
+      "a2": 0,
+      "why": "Use ‘complementary’: the active site and substrate have shapes that fit together. ‘Same shape’ is a common reason for losing the mark.",
+      "nomnem": true,
+      "hintPrompt": "Use a familiar fit, such as a plug and socket, to judge whether fitting together requires two identical shapes."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” (3 marks) Which answer would score more marks?",
+      "cards": [
+        "The enzyme changes shape, so the substrate does not fit into it any more and the enzyme is denatured. This means the reaction cannot happen and no product is formed.",
+        "The bonds between R groups form in different places, so the tertiary structure changes. The active site is no longer complementary to the substrate, so no enzyme–substrate complexes form."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B names what changes at each step: bonds, tertiary structure, active site, complexes",
+        "A uses the key word ‘denatured’, which is the main marking point",
+        "A makes three statements, so it would get all three marks",
+        "Both say the substrate no longer fits, so they would score the same"
+      ],
+      "a2": 0,
+      "why": "‘Changes shape’ is too vague, and a mutation does not denature an enzyme. Marks are for the specific chain: bonds → tertiary structure → active site → enzyme–substrate complexes.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "An enzyme-controlled reaction is slower at 20 °C than at 37 °C. Which explanation fits?",
+      "opts": [
+        "Molecules have less kinetic energy, so fewer enzyme–substrate complexes form",
+        "The enzyme is partly denatured, so fewer of its active sites are complementary"
+      ],
+      "a": 0,
+      "q2": "What makes it the right explanation?",
+      "opts2": [
+        "Denaturation happens above the optimum temperature, not below it",
+        "Fewer collisions happen at high temperatures too, so this is the only option",
+        "Low temperatures break hydrogen bonds, changing the active site’s shape"
+      ],
+      "a2": 0,
+      "why": "Below the optimum, a lower temperature means fewer collisions. Denaturation is for temperatures above the optimum – examiners report students using it for any temperature effect.",
+      "fit": true,
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Adding more substrate removes the effect of an inhibitor. Which explanation fits?",
+      "opts": [
+        "It is a competitive inhibitor: more substrate outcompetes it for the active site",
+        "It is a non-competitive inhibitor: more substrate pushes it off its binding site"
+      ],
+      "a": 0,
+      "q2": "What makes it the right explanation?",
+      "opts2": [
+        "Only a competitive inhibitor competes with the substrate for the same site",
+        "A non-competitive inhibitor binds the active site, so substrate can displace it",
+        "Substrate can always displace an inhibitor if enough of it is added"
+      ],
+      "a2": 0,
+      "why": "A non-competitive inhibitor binds away from the active site and changes its shape, so more substrate does not help.",
+      "fit": true,
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain how a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
+      "marks": [
+        "The inhibitor binds to the enzyme at a site other than the active site",
+        "This changes the tertiary structure, so the active site changes shape",
+        "The substrate is no longer complementary, so fewer enzyme–substrate complexes form"
+      ],
+      "why": "The inhibitor binds to the enzyme, never to the substrate."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Explain how a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
+      "marks": 3,
+      "pupil": "The inhibitor binds away from the active site. This makes the enzyme lose its specificity, so it does not work as well.",
+      "ask": "Which sentence should replace the second sentence?",
+      "opts": [
+        "The inhibitor blocks the active site, so the substrate cannot enter it and fewer products form",
+        "The active site changes shape and is no longer complementary, so fewer enzyme–substrate complexes form",
+        "The enzyme is killed by the inhibitor, so the substrate can no longer react",
+        "The inhibitor binds to the substrate, so it no longer fits"
+      ],
+      "a": 1,
+      "fb": [
+        "That describes a competitive inhibitor.",
+        null,
+        "Enzymes are not alive, so they cannot be killed.",
+        "The inhibitor binds to the enzyme, not to the substrate."
+      ],
+      "hint": "Follow the chain: inhibitor binds, then what changes, then what can no longer happen?",
+      "why": "‘Loses its specificity’ does not say what happens to the active site or to the substrate.",
+      "write": "This changes the tertiary structure of the active site. The substrate is no longer complementary, so fewer enzyme–substrate complexes form.",
+      "from": "AQA report, June 2023, Paper 1: ‘loss of specificity’ was not enough."
+    },
+    {
+      "exam": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation.",
+      "marks": 3,
+      "ask": "Which control is suitable?",
+      "opts": [
+        "The same enzyme and concentration of substrate, in a buffer at pH 7",
+        "The same enzyme and concentration of substrate, with an inhibitor added",
+        "A different enzyme, with the same concentration of substrate at pH 5",
+        "The same volume of buffer and concentration of substrate, with denatured enzyme"
+      ],
+      "a": 3,
+      "fb": [
+        "This changes the pH, which is the condition being tested. It is not a control.",
+        "This tests an inhibitor. It does not show what happens without a working enzyme.",
+        "This tests another enzyme. It does not show what happens without a working enzyme.",
+        null
+      ],
+      "hint": "The control must show that any change in the substrate is caused by the active enzyme. What should be the only difference?",
+      "why": "Only the activity of the enzyme differs. If the substrate concentration falls in the test but not in the control, the working enzyme caused the change.",
+      "write": "Use the same volume of buffer, the same starting concentration of substrate and the same concentration of denatured enzyme.",
+      "from": "AQA report, June 2022, Paper 1: only 2% of students scored two or three marks. Many changed the enzyme or the pH."
+    }
+  ],
+  "takeHome": [
+    "Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
+    "High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
+    "A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
+    "The initial rate is the gradient of a tangent drawn at time 0."
+  ],
+  "vocabulary": [],
+  "inlineFigureNames": [],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7"
+  }
+}
