@@ -247,7 +247,7 @@
       prompt: 'Which is the best judgement?', kind: 'choice',
       choices: [['two', 'Answer 2 scores more, because it names the active site, links it to tertiary structure and says no enzyme–substrate complexes form'], ['same', 'They score the same, because both say “not complementary”'], ['one', 'Answer 1 scores more, because it is more concise'], ['twolong', 'Answer 2 scores more, because it is longer']],
       answer: 'two', hints: ['Which answer says where on the enzyme cellulose would need to bind?'],
-      correct: 'Answer 1 does not name the active site, which AQA examiners reported as a common reason for losing marks.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
+      correct: 'Answer 1 does not name the active site.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
       model: 'Answer 2 scores more: it names the active site, links its shape to tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
     },
     'enz-challenge-explain': {

@@ -254,6 +254,15 @@ try {
    await page.goto(base+'/human-biology/#catchup/f170/1.1.3');
    await page.waitForSelector('main h1');
    assert.equal(await page.locator('.hb-contents').count(),0,'short lessons get no contents list');
+   // Lesson questions share the question box layout: the main action spans the box, on phones and computers.
+   for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(base+'/human-biology/#catchup/f170/1.1.1');
+    await page.locator('.hb-seq-card .hb-controls').first().waitFor();
+    const narrow=await page.evaluate(()=>[...document.querySelectorAll('.hb-seq-card .hb-controls > .primary, .et-human .et-row:not(.et-nav) > .primary')]
+     .filter(b=>b.offsetWidth).map(b=>b.offsetWidth-b.parentElement.clientWidth).filter(gap=>gap<-2).length);
+    assert.equal(narrow,0,'every visible Check spans its question box at '+width+'px');
+   }
   } finally {await page.close();}
  }
  console.log('Human challenge support passed: direct route, immediate Hint, timed Help, retry, honest Help continuation, keyboard, checked praise, Reteach and phone layouts.');

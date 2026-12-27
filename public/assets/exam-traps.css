@@ -38,3 +38,8 @@
 .et-gcse .et-row:not(.et-nav) .btn{margin:0;width:100%;min-height:48px;text-align:center;justify-content:center}
 .et-gcse .et-row:not(.et-nav) .btn.primary{grid-column:1/-1}
 .et-gcse .et-row:not(.et-nav) .btn[data-et="hint"]:last-child{grid-column:1/-1}
+/* Human Biology exam traps follow the same layout: Check full width, the help buttons under it. */
+.et-human .et-row:not(.et-nav){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+.et-human .et-row:not(.et-nav) .button{margin:0;width:100%;min-height:48px;text-align:center;justify-content:center}
+.et-human .et-row:not(.et-nav) .button.primary{grid-column:1/-1}
+.et-human .et-row:not(.et-nav) .button[data-et="hint"]:last-child{grid-column:1/-1}

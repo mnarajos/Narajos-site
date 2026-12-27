@@ -24,6 +24,13 @@
       caption: "A living tardigrade, or water bear, seen through a light microscope. This tiny animal has short, stubby legs with claws. A light microscope can be used to watch living things move. The dark pointed line is not part of the animal.",
       description: "A see-through animal with a rounded, plump body and short legs moves across a bright circle of light. Part of its body is yellow-green. It bends and turns over about eleven seconds, and goes in and out of focus."
     },
+    "own-aphids-and-ants-on-stem": {
+      own: true, file: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem.mp4", poster: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem-poster.webp",
+      width: 720, height: 1280,
+      title: "Aphids feeding on a stem",
+      caption: "Aphids are small insects that push their mouthparts into phloem and feed on the sugary sap. The ants among them collect a sweet liquid that the aphids give out.",
+      description: "A plant stem densely covered in small dark aphids, with ants moving over them. The camera moves closer and then back."
+    },
     "own-thermal-imaging-camera": {
       own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
       width: 720, height: 1280,

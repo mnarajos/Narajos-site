@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -631,19 +631,10 @@ try{
  assert((await desktop.locator("main").innerText()).includes("Key idea 2"),"Catch-up step did not advance");
  await screen(desktop,"human-vaccines");
  await desktop.goto(base+"/human-biology/#catchup/f170/3.2.1",{waitUntil:"load"});
- // One-page lesson: the reflex tracer sits with the pathway teaching, after the opening check.
- const reflexOpening=desktop.locator('[data-hb-seq-card="pre"]');
- await reflexOpening.getByText("A muscle or gland that produces a response.").click();
- await reflexOpening.getByRole("button",{name:"Check",exact:true}).click();
- await desktop.getByText("Trace a withdrawal reflex",{exact:true}).click();
- const reflex=desktop.locator('science-sequence[kind="reflex"]');
- await reflex.locator("svg").waitFor({state:"visible"});
- const reflexNext=reflex.getByRole("button",{name:"Next step"});
- for(let step=0;step<4;step++) await reflexNext.click();
- await reflex.getByRole("status").filter({hasText:"Effector muscle"}).waitFor();
- assert.equal(await reflexNext.getAttribute("aria-disabled"),"true");
- await reflex.getByRole("button",{name:"Previous step"}).press("Enter");
- await reflex.getByRole("status").filter({hasText:"Motor neurone"}).waitFor();
+ // One-page lesson: one reflex arc drawing sits with the teaching.
+ await desktop.locator(".hb-sequence").waitFor({state:"visible"});
+ assert((await desktop.locator('img[src$="/reflex-pathway.svg"]').count())>=1,"Reflex arc drawing missing");
+ assert.equal(await desktop.locator('science-sequence[kind="reflex"]').count(),0);
  // 1.1.2 is a one-page lesson: its micrographs load beside the comparison table.
  await desktop.goto(base+"/human-biology/#catchup/f170/1.1.2",{waitUntil:"load"});
  await desktop.locator(".hb-sequence").waitFor();

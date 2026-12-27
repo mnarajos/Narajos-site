@@ -294,7 +294,6 @@ var curated={
  "f170/2.1.2":{diagram:"heartAnatomy",links:["cardiac"]},
  "f170/2.1.3":{diagram:"alveolus",check:["What if there is less alveolar surface area?","If other conditions are the same, less surface is available for diffusion at one time. Gas exchange can therefore be slower."]},
  "f170/2.2.1":{diagram:"systems"},
- "f170/3.2.1":{sequence:"reflex"},
  "f170/3.3.1":{diagram:"reproduction",outside:true},
  "f171/1.2.1.hiatus":{diagram:"hiatus"},
  "f171/a3":{diagram:"vaccines"},

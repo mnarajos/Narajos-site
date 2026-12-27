@@ -1511,21 +1511,21 @@
   "exceptions": [
     {
       "id": "microscopy",
-      "aqa": "7b95cb92c8c6d53e24f91f44a9697b80718cd530c614145d923457576074ee2b",
-      "ocr": "279f470b8fa3fa8ccd9dbba8b9848984322065e019106239a7642419f14b8ab5",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells. The OCR active bank now includes one immediate-ATP practice question. The latest OCR-only specialised-cell bank uses the owner’s acrosome wording."
+      "aqa": "2c4fb63f91c85b72daeb2ea0a6acaa547d70f41dade81ce6775cdce700776c36",
+      "ocr": "f26c92ae8ae527a2f718e9c5ffaf20ea106e6b6fbeb249bb88b4661395a6f500",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     },
     {
       "id": "eukaryotic",
-      "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "ed9fed34974a331c30c5c854dfbe713aec1854a6fa0a1584771a1f1c0e17e3a3",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells. The OCR active bank now includes one immediate-ATP practice question. The latest OCR-only specialised-cell bank uses the owner’s acrosome wording."
+      "aqa": "98dd2c981012484a21854bfe1eff315bd258aa29f2020934fa6a6bbfbafcb295",
+      "ocr": "35fe48c0c01341e31423a236be61e43aa0f53fe5a4b8e7772245c329c7bab7e7",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     },
     {
       "id": "prokaryotic",
-      "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "9341bdcdf802d31eca23e8df4e5dea6f4f0ebc36c192a82d0577b5d61be31be3",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells. The OCR active bank now includes one immediate-ATP practice question. The latest OCR-only specialised-cell bank uses the owner’s acrosome wording."
+      "aqa": "93d9b00f307b5109707fbd285937ed4242fba9df1820c7bc902f18f5b7b4416c",
+      "ocr": "67b705a79e48d1c7cb175d3c52c2596306920d8e79259627e30c7d1adf884ae2",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
     }
   ]
 }

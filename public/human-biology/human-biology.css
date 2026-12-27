@@ -465,6 +465,13 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
+/* Lesson questions use the same layout: Check (or Try again, Next question) full width, then Hint and Reteach side by
+   side; Show answer takes its own line (owner decisions, 23 December 2026). */
+.hb-controls,.hb-seq-card .hb-seq-next{display:flex;flex-wrap:wrap;gap:.5rem}
+.hb-controls>.button.primary,.hb-seq-next>.button.primary{flex:1 1 100%;justify-content:center;min-height:50px}
+.hb-controls>.button.secondary{flex:1 1 0;min-width:0;justify-content:center;min-height:47px;text-align:center}
+.hb-controls>.button.quiet{flex:1 1 100%;justify-content:center}
+.hb-controls[hidden],.hb-seq-next[hidden],.hb-controls>[hidden]{display:none}
 
 /* Reading and question zones on one-page lessons.
    Colours are variables so a dark theme can swap them; the app is light-only today,
@@ -683,3 +690,5 @@ body.course-human-biology{--card:var(--paper,#fff)}
 /* Course home: room between the exams panel and the next section. */
 .hb-overview exam-countdown[data-layout="panel"]{margin-bottom:1.75rem}
 .k-action-grid{grid-auto-rows:1fr}
+
+.k-number-row{display:flex;align-items:center;gap:.5rem}.k-number-row input{min-width:0;max-width:14rem;background:var(--paper);color:var(--ink);font:inherit;padding:12px 14px;border:1px solid #a8bcb5;border-radius:11px}

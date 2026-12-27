@@ -425,3 +425,14 @@ Third teacher review (26 December 2026). Valve diagram redrawn with the atrium, 
 Fluke and hydatid figures redrawn as full life cycles with where each can be broken (stages checked against CDC DPDx); ribosome formation and ER figures simplified.
 
 - 2026-12-26: redrew eight F170/F171 diagrams for a clear single point (inflamed joint, oocyte, alveolar barrier, Toxoplasma routes, activity and breathlessness, curative and supportive care, starting movement, risk prevention); removed stick figures from these.
+
+- 2026-12-27: egg cell redrawn without a spindle, with a caption note on metaphase II; partial pressure, insulin, diabetes, tissue section and prostate diagrams redrawn. Zygote is used for the single cell formed at fertilisation; one option line in F175 reworded to match.
+
+- 2026-12-27: insulin diagram now shows insulin in the blood binding to receptors on a target cell, not moving straight to it.
+
+- 2026-12-27: insulin diagram step 3 now shows insulin leaving the capillary into tissue fluid before binding to receptors.
+
+- 2026-12-27: insulin diagram step 4 added, glucose uptake through transporters into a muscle cell.
+- 2026-12-27: replaced the reproductive tissue schematic with labels on the three real micrographs; redrew the epithelium, colon water and walking diagrams; removed the second reflex arc drawing.
+- 2026-12-27: took five icon pictures off F171 lessons (journey plan, care timeline, reflux with meal and bed, fastener aid, examination icons); the lesson text already makes each point.
+- 2026-12-27: two-antibodies challenge revised so both antibodies increase uptake and only P neutralises (example data).
