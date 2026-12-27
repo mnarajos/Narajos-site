@@ -344,7 +344,7 @@
         "There are no gaps between the phospholipids"
       ],
       "a2": 0,
-      "why": "Ions are charged, so they cannot pass through the hydrophobic core. They use channel proteins.",
+      "why": "Ions are charged, so they do not readily cross the hydrophobic core of the bilayer. They can cross using appropriate transport proteins, including ion channels.",
       "fixed": true,
       "hintPrompt": "How does an ion differ from a small non-polar molecule, and how would that affect its interaction with the bilayer’s interior?",
       "nomnem": true
@@ -790,7 +790,7 @@
     }
   },
   "takeHome": [
-    "Diffusion is the net movement of molecules down a concentration gradient and does not use ATP.",
+    "Diffusion is the net movement of particles down a concentration gradient and does not directly use ATP.",
     "Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
     "Sodium ions and glucose cannot pass through the hydrophobic tails, so they need a protein channel or carrier."
   ],
@@ -828,7 +828,8 @@
     "Distinguished net particle movement from individual random motion and qualified membrane passage and carrier saturation examples.",
     "Added fourth options to the original three-option teaching checks and specified assumptions in the carrier comparison.",
     "This is a preliminary working copy and is not evidence that each item has passed final review.",
-    "Qualified a simulated-data conclusion: two points are consistent with proportionality, but cannot establish it generally; carrier saturation is a possible explanation rather than an independently measured result."
+    "Qualified a simulated-data conclusion: two points are consistent with proportionality, but cannot establish it generally; carrier saturation is a possible explanation rather than an independently measured result.",
+    "Prepared an original directional-language exam trap using OCR H420/03 June 2024 Q4(c)(i); source AQA exam trap remains in the source snapshot."
   ],
   "modelCellInvestigation": {
     "status": "draft-not-for-learner-display",
@@ -890,5 +891,104 @@
       "Review the method, measurements and exact OCR scope, including which quantity represents a diffusion rate, before publication.",
       "Retain and adapt the complete copied SA:V lesson; these two tasks are contextual additions, not a substitute for the full source."
     ]
+  },
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 2,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 3,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 4,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 5,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 6,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 7,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 8,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 9,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 10,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 11,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme. For the co-transport context, OCR H420/03 June 2025 Q1(c) credits movement of sucrose with protons and warns against describing sucrose movement itself as direct active transport in that question.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 12,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 13,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 14,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 15,
+      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "status": "scope-checked-scientific-review-in-progress"
+    }
+  ],
+  "examTrap": {
+    "exam": "In an illuminated chloroplast, protons move from a higher concentration outside the chloroplast to a lower concentration inside. Describe the direction of their net movement.",
+    "marks": 1,
+    "ask": "Which wording gives a clear direction?",
+    "opts": [
+      "Down the concentration gradient",
+      "Up the concentration gradient",
+      "Along a concentration gradient, without a direction",
+      "From lower to higher concentration"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "Down a concentration gradient means from higher to lower concentration.",
+      "Along does not say whether movement is up or down.",
+      "This is the opposite direction to the one given."
+    ],
+    "hint": "Compare the concentrations at the start and end.",
+    "why": "State the direction: from higher to lower concentration, or down the concentration gradient.",
+    "write": "The net movement of protons is down their concentration gradient.",
+    "from": "OCR H420/03 June 2024 Q4(c)(i) credits diffusion or movement down a concentration gradient and ignores “along” without a direction. This is an original practice example."
   }
 }
