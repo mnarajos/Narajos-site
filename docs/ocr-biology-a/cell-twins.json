@@ -839,7 +839,11 @@
         "public/alevel/polymer-specificity/learning.js",
         "public/alevel/polymer-specificity/learning.css",
         "public/alevel/enzyme-rate/index.html",
-        "public/alevel/enzyme-rate/colorimeter/index.html"
+        "public/alevel/enzyme-rate/colorimeter/index.html",
+        "public/alevel/enzyme-rate-evidence/learning.js",
+        "public/alevel/enzyme-rate-evidence/learning.css",
+        "public/alevel/independent-practice/enzyme-rate-evidence/index.html",
+        "public/alevel/independent-practice/enzyme-rate-evidence/marking.js"
       ],
       "snapshot": "data/ocr-biology-a/module2/enzymes-source.json",
       "examTipsFile": "public/ocr-biology-a/module2/enzymes/exam-tips.js",
@@ -866,7 +870,15 @@
         "public/ocr-biology-a/module2/enzymes/polymer/trial.js",
         "scripts/build-ocr-enzyme-simulations.mjs",
         "public/ocr-biology-a/module2/enzymes/practical/index.html",
-        "public/ocr-biology-a/module2/enzymes/practical/colorimeter/index.html"
+        "public/ocr-biology-a/module2/enzymes/practical/colorimeter/index.html",
+        "scripts/build-ocr-enzyme-evidence-pilot.mjs",
+        "scripts/build-ocr-enzyme-evidence-practice.mjs",
+        "public/ocr-biology-a/module2/enzymes/practical/learn/index.html",
+        "public/ocr-biology-a/module2/enzymes/practical/learn/pilot.js",
+        "public/ocr-biology-a/module2/enzymes/practical/learn/learning.css",
+        "public/ocr-biology-a/module2/enzymes/practical/learn/trial.js",
+        "public/ocr-biology-a/module2/enzymes/practical/practice/index.html",
+        "public/ocr-biology-a/module2/enzymes/practical/practice/marking.js"
       ]
     }
   ],

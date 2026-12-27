@@ -817,6 +817,9 @@ jobs:
           node scripts/check-ocr-enzyme-simulation-accessibility.mjs
           node scripts/check-ocr-enzyme-colorimeter.mjs
           node scripts/check-ocr-enzyme-colorimeter-accessibility.mjs
+          node scripts/check-ocr-enzyme-evidence.mjs
+          node scripts/check-ocr-enzyme-evidence-routes.mjs
+          node scripts/check-ocr-enzyme-evidence-practice.mjs
 
   ocr-cell-division:
     needs: scope
