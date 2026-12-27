@@ -1,0 +1,666 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.6",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "mitosis",
+    "title": "Mitosis and the cell cycle",
+    "spec": "3.2.2",
+    "needs": [
+      "euk"
+    ],
+    "key": [
+      "Not all cells in a multicellular organism keep the ability to divide. Those that do follow the <b>cell cycle</b>.",
+      "<b>DNA replication</b> happens during <b>interphase</b>, so each chromosome is made of two identical sister chromatids.",
+      "Mitosis has four stages: <b>prophase</b> (chromosomes condense, nuclear envelope breaks down, spindle forms), <b>metaphase</b> (chromosomes line up at the equator, attached to spindle fibres), <b>anaphase</b> (centromeres divide; chromatids are pulled to opposite poles) and <b>telophase</b> (nuclear envelopes reform). <b>Cytokinesis</b> then divides the cytoplasm.",
+      "Mitosis produces two genetically identical daughter cells.",
+      "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
+      "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them."
+    ],
+    "gate": "The behaviour of chromosomes in mitosis is the baseline you compare with meiosis in topic 4.",
+    "st": 2,
+    "qs": []
+  },
+  "teachingFamily": null,
+  "stepPhotos": {},
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: a cell divides by mitosis. How many cells are produced?",
+      "opts": [
+        "Two",
+        "One",
+        "Four",
+        "Eight"
+      ],
+      "a": 0,
+      "why": "Mitosis produces two genetically identical cells.",
+      "nomnem": true,
+      "hintPrompt": "Sketch the separated chromosome groups, then divide the cytoplasm so each new cell contains a group."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "When is DNA replicated in the cell cycle?",
+      "opts": [
+        "Interphase",
+        "Prophase",
+        "Anaphase",
+        "Cytokinesis"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Chromosomes condense in prophase, but they were already replicated.",
+        "Chromatids separate in anaphase, so they must already have been made.",
+        "Cytokinesis divides the cytoplasm after mitosis."
+      ],
+      "why": "DNA replicates in interphase, so each chromosome enters mitosis as two sister chromatids.",
+      "nomnem": true,
+      "hintPrompt": "What must already be present before the spindle can separate sister chromatids?"
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Look at the diagram. Put the cells in the order they would appear during mitosis.",
+      "hintPrompt": "Compare chromosome arrangement and the appearance of nuclei across the drawings. Which changes must happen before others?",
+      "items": [
+        "Cell C",
+        "Cell A",
+        "Cell D",
+        "Cell B"
+      ],
+      "why": "C = prophase (chromosomes visible, envelope breaking down). A = metaphase (on the equator). D = anaphase (chromatids pulled apart). B = telophase (new nuclei, cell dividing).",
+      "fig": "mitosisFig"
+    },
+    {
+      "t": "mcq",
+      "alt": "ft-mitosis-1",
+      "tier": "F",
+      "fixed": true,
+      "q": "Look at the diagram. Which cell is in anaphase?",
+      "opts": [
+        "Cell A",
+        "Cell B",
+        "Cell C",
+        "Cell D"
+      ],
+      "a": 3,
+      "fb": [
+        "In cell A the chromosomes are lined up on the equator: metaphase.",
+        "In cell B new nuclei are forming: telophase.",
+        "In cell C the chromosomes are condensing inside a nucleus: prophase.",
+        null
+      ],
+      "why": "In anaphase the sister chromatids are pulled to opposite poles, so they look V-shaped as the spindle fibres shorten.",
+      "fig": "mitosisFig",
+      "nomnem": true,
+      "hintPrompt": "Compare the arrangement of genetic material in each cell. Are chromosomes positioned together or have copies moved apart?"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why are the two cells produced by mitosis genetically identical?",
+      "hintPrompt": "What happens to the genetic material before division, and how are the copies distributed?",
+      "opts": [
+        "The DNA was copied exactly",
+        "Each cell receives a random mix of maternal and paternal chromosomes from the parent cell",
+        "The chromosomes pair up and swap sections before dividing"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Replication makes identical chromatids",
+        "Mitosis halves the number of chromosomes, so each daughter cell receives exactly the same set of genes",
+        "Both cells receive the same organelles during cytokinesis",
+        "Mutations cannot happen during mitosis"
+      ],
+      "a2": 0,
+      "why": "Replication copies the DNA exactly. In anaphase sister chromatids separate, so each cell gets one copy of every chromosome.",
+      "fixed": true,
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about cell division in other organisms.",
+      "text": "Prokaryotic cells divide by {binary} fission. The circular DNA and any {plasmids} are replicated, then the {cytoplasm} divides. Viruses do not undergo cell division. After viral nucleic acid enters a cell, the infected {host} cell’s machinery makes new virus particles.",
+      "extra": [
+        "mitosis",
+        "nucleus"
+      ],
+      "why": "Binary fission: replicate circular DNA and plasmids, divide the cytoplasm. Viruses rely on the host cell.",
+      "hintPrompt": "Distinguish a prokaryotic cell dividing from a virus using another cell’s machinery. Which materials must be copied or shared?",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about mitosis.",
+      "text": "During metaphase the centromeres divide and the spindle fibres shorten, pulling the sister chromatids to opposite poles of the cell.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "metaphase"
+        ]
+      ],
+      "why": "This describes anaphase. In metaphase the chromosomes line up at the equator.",
+      "nomnem": true,
+      "hintPrompt": "Compare chromosome position with whether sister chromatids have separated. Does the named stage agree with those events?"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Some cancer drugs stop spindle fibres forming. Explain how this slows the growth of a tumour.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Without spindle fibres, the chromosomes cannot line up, so the cancer cells die and the tumour shrinks.",
+        "Without spindle fibres, chromatids cannot be separated in anaphase. So mitosis stops and the tumour cells cannot divide."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A says the cells die; the drug stops them dividing",
+        "A does not mention spindle fibres",
+        "B names anaphase, and naming the stage is the only mark available",
+        "A is shorter, so it has fewer marks"
+      ],
+      "a2": 0,
+      "why": "Without a spindle, chromatids are not separated, so mitosis cannot be completed and the cells cannot divide.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A cancer drug affects all cells that are dividing. Which body tissue would you expect to be most affected?",
+      "hintPrompt": "Which tissue needs to replace its cells frequently, and how does that affect the proportion dividing?",
+      "opts": [
+        "Hair follicles",
+        "Mature nerve cells",
+        "Fat tissue"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Their cells divide frequently, so many are in the cell cycle at any time",
+        "Their cells are the largest, so the drug enters them most easily",
+        "They store the most fat, so they absorb more of the drug",
+        "Their cells have the most mitochondria, so they need the most energy to divide"
+      ],
+      "a2": 0,
+      "why": "The drug targets cell division, so tissues with rapidly dividing cells (hair follicles, gut lining, bone marrow) are affected most. Mature nerve cells do not divide.",
+      "fixed": true,
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Describe the behaviour of chromosomes during mitosis.",
+      "marks": [
+        "Prophase: chromosomes condense and become visible",
+        "Each chromosome is two sister chromatids joined at a centromere",
+        "Metaphase: chromosomes line up on the equator, attached to spindle fibres",
+        "Anaphase: centromeres divide",
+        "Spindle fibres shorten and pull sister chromatids to opposite poles",
+        "Telophase: chromosomes uncoil and nuclear envelopes reform"
+      ],
+      "nomnem": true,
+      "hintPrompt": "Follow one chromosome to the formation of daughter nuclei. Link its appearance, position and movement to what happens to its copies.",
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each stage to what happens.",
+      "pairs": [
+        [
+          "Interphase",
+          "DNA replicates and the cell grows"
+        ],
+        [
+          "Prophase",
+          "Chromosomes condense and the nuclear envelope breaks down"
+        ],
+        [
+          "Metaphase",
+          "Chromosomes line up at the equator of the spindle"
+        ],
+        [
+          "Anaphase",
+          "Sister chromatids are pulled to opposite poles"
+        ],
+        [
+          "Telophase",
+          "Nuclear envelopes reform and chromosomes uncoil"
+        ]
+      ],
+      "decoys": [
+        "Homologous chromosomes are pulled to opposite poles"
+      ],
+      "why": "Homologous chromosomes separate in meiosis I, not in mitosis. DNA replicates in interphase, which is part of the cell cycle but not part of mitosis.",
+      "hintPrompt": "Distinguish preparation for division from mitosis itself. Use chromosome position and the state of the nuclear envelope to compare the stages.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about mitosis. Tap the word that is wrong.",
+      "text": "The chromatids of each chromosome are separated in anaphase. This is possible because the DNA is replicated earlier, in prophase.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "prophase"
+        ]
+      ],
+      "why": "DNA is replicated in interphase, before mitosis begins. Interphase is part of the cell cycle, but not part of mitosis.",
+      "nomnem": true,
+      "hintPrompt": "Separate DNA copying from chromosome condensation and chromatid movement. Which must happen before mitosis can begin?"
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A cell in a root tip has 16 chromosomes. How many chromosomes are in each daughter cell after mitosis, and how do they compare?",
+      "opts": [
+        "16, genetically identical",
+        "8, genetically identical",
+        "16, genetically different"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "DNA is replicated, then the sister chromatids are separated",
+        "Homologous chromosomes are separated into different cells",
+        "The chromosomes are shared out, so each cell gets half",
+        "Crossing over takes place between the chromatids in prophase"
+      ],
+      "a2": 0,
+      "why": "Mitosis keeps the chromosome number the same. Separating homologous chromosomes and crossing over happen in meiosis, not mitosis.",
+      "nomnem": true,
+      "hintPrompt": "Track the chromosome copies. Distinguish the number reaching one daughter cell from the total number being separated in the dividing cell."
+    },
+    {
+      "t": "table",
+      "alt": "ft-mitosis-1",
+      "tier": "F",
+      "q": "Complete the table by naming each stage of mitosis.",
+      "cols": [
+        "Stage",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "{Prophase}",
+          "Chromosomes condense and the nuclear envelope breaks down"
+        ],
+        [
+          "{Metaphase}",
+          "Chromosomes line up at the equator, attached to spindle fibres"
+        ],
+        [
+          "{Anaphase}",
+          "Centromeres divide and chromatids are pulled to opposite poles"
+        ],
+        [
+          "{Telophase}",
+          "Nuclear envelopes form around each set of chromosomes"
+        ]
+      ],
+      "extra": [
+        [
+          "Interphase",
+          "Cytokinesis"
+        ],
+        []
+      ],
+      "why": "Cytokinesis divides the cytoplasm; it can overlap late mitosis and is distinct from nuclear division. DNA replicates in interphase, before mitosis.",
+      "nomnem": true,
+      "hintPrompt": "Use both chromosome arrangement and nuclear-envelope state; do not infer a stage from chromosome visibility alone."
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each statement about the cell cycle: correct, or a common mistake?",
+      "cats": [
+        "Correct",
+        "Common mistake"
+      ],
+      "items": [
+        [
+          "DNA replicates during interphase",
+          0
+        ],
+        [
+          "DNA replicates during prophase",
+          1
+        ],
+        [
+          "Interphase is part of the cell cycle",
+          0
+        ],
+        [
+          "Mitosis separates homologous chromosomes",
+          1
+        ],
+        [
+          "Mitosis separates sister chromatids",
+          0
+        ]
+      ],
+      "why": "Interphase is the longest part of the cell cycle. Homologous chromosomes are separated in meiosis I.",
+      "alt": "a2-traps2-2",
+      "hintPrompt": "Place growth, DNA copying and chromosome separation in sequence. Distinguish the whole cell cycle from nuclear division.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each statement about mitosis: correct, or a common mistake?",
+      "cats": [
+        "Correct",
+        "Common mistake"
+      ],
+      "items": [
+        [
+          "Spindle fibres attach to the centromeres",
+          0
+        ],
+        [
+          "Sister chromatids separate in anaphase",
+          0
+        ],
+        [
+          "Cells make proteins and organelles in interphase",
+          0
+        ],
+        [
+          "The cell cycle is the same as mitosis",
+          1
+        ],
+        [
+          "Chromosomes line up in homologous pairs in mitosis",
+          1
+        ]
+      ],
+      "why": "The cell cycle includes interphase as well as mitosis. Chromosomes line up individually at the equator in mitosis; homologous pairs line up in meiosis I.",
+      "alt": "a2-traps2-2",
+      "hintPrompt": "Distinguish the whole cell cycle from nuclear division. Compare the arrangement and movement of individual chromosomes with homologous pairs.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe what happens to the chromosomes during prophase and during anaphase of mitosis.",
+      "marks": [
+        "Prophase: the chromosomes condense and become visible",
+        "Prophase: the chromosomes attach to spindle fibres by their centromeres",
+        "Anaphase: the centromeres divide",
+        "Anaphase: the chromatids are pulled to opposite poles of the cell"
+      ],
+      "why": "Two points for each stage. Do not write homologous chromosomes: they separate in meiosis, not in mitosis."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:hb-sister-chromatid",
+      "q": "The photograph shows human chromosomes during metaphase. The chromosome in the white box is shown larger on the right. The two arrows point to its two sister chromatids.\nHow did this chromosome come to have two chromatids?",
+      "opts": [
+        "Its DNA was replicated during interphase",
+        "It split into two halves during prophase",
+        "It joined with its homologous chromosome",
+        "One chromatid came from each parent"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Chromosomes condense during prophase. The two chromatids are already there.",
+        "The two chromatids are identical copies of the same DNA. Homologous chromosomes are not identical.",
+        "One chromosome of each homologous pair comes from each parent. The two chromatids of one chromosome are copies of each other."
+      ],
+      "hint": "What happens to the DNA before mitosis starts?",
+      "why": "DNA is replicated during the S phase of interphase, before mitosis starts. Each chromosome then has two identical sister chromatids, joined at the centromere."
+    }
+  ],
+  "photos": {
+    "hb-sister-chromatid": {
+      "src": "/assets/micrographs/hb-sister-chromatid.webp",
+      "w": 512,
+      "h": 381,
+      "alt": "White human chromosomes on a black background. A white box surrounds one of them. The same chromosome is shown larger on the right, with two arrows that point to its two parallel halves.",
+      "credit": [
+        [
+          "Sister chromatid",
+          "https://commons.wikimedia.org/wiki/File:SisterChromatid1.png"
+        ],
+        [
+          "Ascendinglotus2"
+        ],
+        [
+          "CC BY-SA 3.0",
+          "https://creativecommons.org/licenses/by-sa/3.0/"
+        ],
+        [
+          "converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>DNA replicates in interphase, so each chromosome has two identical sister chromatids. Prophase: chromosomes condense, the nuclear envelope breaks down and the spindle forms. Metaphase: chromosomes line up at the equator on spindle fibres. Anaphase: centromeres divide and chromatids are pulled to opposite poles. Telophase: nuclear envelopes reform. Cytokinesis divides the cytoplasm, giving two genetically identical cells. Prokaryotes divide by binary fission.</p>",
+    "tasks": {
+      "mi-stage": {
+        "route": "challenge",
+        "title": "Name the stage",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:30rem\"><img src=\"/assets/catchup-photos/mitosis-three-stages.webp\" width=\"640\" height=\"212\" alt=\"Fluorescence micrograph of three human cells in mitosis, with chromosomes stained blue and spindle fibres red.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Laura Trinkle-Mulcahy, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The photograph shows three human cells in mitosis. Chromosomes are blue and spindle fibres are red. In the middle cell, chromatids are moving towards opposite poles of the spindle.</p>",
+        "prompt": "Which stage is this?",
+        "kind": "choice",
+        "choices": [
+          [
+            "ana",
+            "Anaphase"
+          ],
+          [
+            "meta",
+            "Metaphase"
+          ],
+          [
+            "pro",
+            "Prophase"
+          ],
+          [
+            "telo",
+            "Telophase"
+          ]
+        ],
+        "answer": "ana",
+        "hints": [
+          "When do centromeres divide?"
+        ],
+        "correct": "In anaphase the centromeres divide and chromatids are pulled to opposite poles.",
+        "retry": "In metaphase the chromosomes are lined up at the equator.",
+        "model": "Anaphase.",
+        "next": "mi-order"
+      },
+      "mi-order": {
+        "route": "challenge",
+        "title": "Put them in order",
+        "intro": "<p>Four events in mitosis: (W) nuclear envelopes reform; (X) chromosomes line up at the equator; (Y) chromosomes condense; (Z) chromatids separate.</p>",
+        "prompt": "What is the correct order?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Y, X, Z, W"
+          ],
+          [
+            "wrong1",
+            "X, Y, Z, W"
+          ],
+          [
+            "wrong2",
+            "Y, Z, X, W"
+          ],
+          [
+            "wrong3",
+            "W, Y, X, Z"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Prophase, metaphase, anaphase, telophase."
+        ],
+        "correct": "Condense (prophase), line up (metaphase), separate (anaphase), envelopes reform (telophase).",
+        "retry": "Start with prophase.",
+        "model": "Y, X, Z, W.",
+        "next": "mi-dna"
+      },
+      "mi-dna": {
+        "route": "challenge",
+        "title": "DNA content",
+        "intro": "<p>A cell in early interphase contains 12 pg of DNA.</p>",
+        "prompt": "How much DNA does it contain at metaphase?",
+        "kind": "number",
+        "answer": 24,
+        "tolerance": 0,
+        "unitLabel": "pg",
+        "hints": [
+          "When is DNA replicated?"
+        ],
+        "correct": "DNA is replicated in interphase, so at metaphase there is twice as much: 24 pg.",
+        "retry": "Each chromosome is two chromatids by metaphase.",
+        "model": "24 pg.",
+        "next": "mi-time"
+      },
+      "mi-time": {
+        "route": "challenge",
+        "title": "Time in each stage",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:22rem\"><img src=\"/assets/catchup-photos/onion-root-mitosis.webp\" width=\"640\" height=\"656\" alt=\"Light micrograph of stained onion root-tip cells. Most cells have a round nucleus; a few show condensed chromosomes at different stages of mitosis.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">staticd, Wikimedia Commons. CC BY-SA 3.0.</figcaption></figure><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Cells at each stage\"><table><caption>Root-tip cells counted (simulated)</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Number of cells</th></tr></thead><tbody><tr><th scope=\"row\">Interphase</th><td>180</td></tr><tr><th scope=\"row\">Prophase</th><td>10</td></tr><tr><th scope=\"row\">Metaphase</th><td>4</td></tr><tr><th scope=\"row\">Anaphase</th><td>2</td></tr><tr><th scope=\"row\">Telophase</th><td>4</td></tr></tbody></table></div><p>The cell cycle in these root-tip cells takes 20 hours. Assume the proportion of cells in a stage is proportional to the time spent in it.</p>",
+        "prompt": "Calculate how long these cells spend in prophase, in minutes.",
+        "kind": "number",
+        "answer": 60,
+        "tolerance": 0,
+        "unitLabel": "minutes",
+        "hints": [
+          "10 out of 200 cells are in prophase."
+        ],
+        "correct": "Total = 200 cells; ⟦10|200⟧ = 0.05; 0.05 × 20 h = 1 h = 60 minutes.",
+        "retry": "Find the fraction in prophase, multiply by 20 hours, then convert to minutes.",
+        "model": "60 minutes.",
+        "next": "mi-identical"
+      },
+      "mi-identical": {
+        "route": "challenge",
+        "title": "Explain why identical",
+        "intro": "<p>A skin cell divides by mitosis to repair a cut.</p>",
+        "prompt": "Explain why the two daughter cells are genetically identical. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What happens to DNA in interphase, and to chromatids in anaphase?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>DNA is replicated (semi-conservatively) in interphase, so sister chromatids are identical.</li><li>In anaphase, sister chromatids are separated, one to each pole, so each daughter cell gets one copy of every chromosome.</li></ul>",
+        "model": "Each chromosome is copied in interphase, forming two identical sister chromatids. In anaphase the chromatids of each chromosome are pulled to opposite poles, so each new nucleus gets an identical set.",
+        "next": "mi-cancer"
+      },
+      "mi-cancer": {
+        "route": "challenge",
+        "title": "Treating cancer",
+        "intro": "<p>Vincristine is a cancer drug. It stops spindle fibres forming.</p>",
+        "prompt": "Explain how vincristine slows the growth of a tumour. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Which stages need spindle fibres?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Without spindle fibres, chromosomes cannot line up / chromatids cannot be separated (metaphase / anaphase).</li><li>So mitosis stops and cancer cells cannot divide / the rate of cell division falls.</li></ul>",
+        "model": "Spindle fibres attach to chromosomes and pull chromatids apart. Without them, cells cannot complete metaphase and anaphase, so mitosis stops and tumour cells cannot divide.",
+        "next": "mi-evaluate"
+      },
+      "mi-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the drug",
+        "intro": "<p>Vincristine stops spindle fibres forming in all dividing cells. Cancer cells divide much more often than most body cells, but cells in hair follicles and bone marrow also divide often.</p>",
+        "prompt": "A student says: “Vincristine only harms cancer cells.” Evaluate this statement. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Which other cells divide often?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: cancer cells divide most often, so they are affected most.</li><li>Against: the drug acts on every dividing cell, not only cancer cells.</li><li>Hair follicle and bone marrow cells also divide often, so side effects such as hair loss / fewer blood cells are likely.</li></ul>",
+        "model": "Cancer cells divide most often, so they are affected most. But vincristine acts on any cell that is dividing, including hair follicle and bone marrow cells, so it also harms healthy cells, causing side effects such as hair loss.",
+        "next": null
+      }
+    },
+    "ids": [
+      "mi-stage",
+      "mi-order",
+      "mi-dna",
+      "mi-time",
+      "mi-identical",
+      "mi-cancer",
+      "mi-evaluate"
+    ],
+    "previousTask": {
+      "mi-order": "mi-stage",
+      "mi-dna": "mi-order",
+      "mi-time": "mi-dna",
+      "mi-identical": "mi-time",
+      "mi-cancer": "mi-identical",
+      "mi-evaluate": "mi-cancer"
+    }
+  },
+  "examNotes": [
+    [
+      "DNA replicates in interphase, which is part of the cell cycle but not part of mitosis. Mitosis separates sister chromatids, not homologous chromosomes.",
+      "sister chromatids joined"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "Describe the behaviour of chromosomes during prophase and anaphase of mitosis.",
+      "marks": 4,
+      "pupil": "In prophase, chromosomes condense and become visible. In anaphase, homologous chromosomes move to opposite poles.",
+      "ask": "Which sentence should replace the one about anaphase?",
+      "opts": [
+        "The centromeres divide and the chromatids move to opposite poles",
+        "The DNA replicates and the chromatids move to opposite poles",
+        "The chromosomes line up at the equator and then cross over",
+        "The chromosomes shorten because the spindle fibres pull them"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "DNA replicates in interphase, before mitosis begins.",
+        "Chromosomes line up in metaphase. Crossing over happens in meiosis.",
+        "Chromosomes condense in prophase, not because spindle fibres pull them."
+      ],
+      "hint": "What separates in anaphase of mitosis? What separates in meiosis I?",
+      "why": "Homologous chromosomes separate in meiosis I. In mitosis, the sister chromatids separate.",
+      "write": "In anaphase, the centromeres divide and the chromatids are pulled to opposite poles.",
+      "from": "AQA report and mark scheme, June 2024, Paper 1: ‘homologous chromosomes’ moving apart was rejected."
+    }
+  ],
+  "takeHome": [
+    "Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
+    "Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
+    "Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
+    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+  ],
+  "figures": {
+    "mitosisFig": "FIGS.mitosisFig=function(){var g=\"\";function X(x,y){return '<path class=\"f-ink\" style=\"stroke-width:3\" d=\"M'+(x-5)+' '+(y-5)+'L'+(x+5)+' '+(y+5)+'M'+(x+5)+' '+(y-5)+'L'+(x-5)+' '+(y+5)+'\"/>';}\n function V(x,y,d){return '<path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M'+(x-d*8)+' '+(y-4)+'L'+x+' '+y+'L'+(x-d*8)+' '+(y+4)+'\"/>';}\n // A metaphase\n g+='<circle class=\"f-cyto\" cx=\"50\" cy=\"70\" r=\"34\"/>';[52,64,76,88].forEach(function(y){g+=Ln(22,70,50,y,\"f-thin\")+Ln(78,70,50,y,\"f-thin\")+X(50,y);});\n // B telophase\n g+='<path class=\"f-cyto\" d=\"M130 40Q172 40 172 70Q172 100 130 100Q128 86 128 70Q128 54 130 40ZM130 40Q88 40 88 70Q88 100 130 100Q132 86 132 70Q132 54 130 40Z\"/>'+'<circle cx=\"108\" cy=\"70\" r=\"14\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:3 2\"/><circle cx=\"152\" cy=\"70\" r=\"14\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:3 2\"/>'+\n  '<path class=\"f-ink\" style=\"fill:none\" d=\"M102 66q4-6 8 0t8 0M100 76q4-6 8 0t8 0M146 66q4-6 8 0t8 0M144 76q4-6 8 0t8 0\"/>';\n // C prophase\n g+='<circle class=\"f-cyto\" cx=\"210\" cy=\"70\" r=\"34\"/><circle cx=\"210\" cy=\"70\" r=\"22\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:4 3\"/>'+X(200,62)+X(218,58)+X(204,80)+X(220,78);\n // D anaphase\n g+='<ellipse class=\"f-cyto\" cx=\"290\" cy=\"70\" rx=\"40\" ry=\"32\"/>';[50,63,76,89].forEach(function(y){g+=Ln(254,70,272,y,\"f-thin\")+Ln(326,70,308,y,\"f-thin\")+V(272,y,-1)+V(308,y,1);});\n [\"A\",\"B\",\"C\",\"D\"].forEach(function(l,i){g+=T_([50,130,210,290][i],128,l);});\n return svg(\"0 0 340 140\",\"Four cells, A to D, at different stages of mitosis. A: X-shaped chromosomes lined up down the middle of the cell, attached to spindle fibres from both poles. B: the cell is pinching in the middle, with a new nucleus forming in each half. C: X-shaped chromosomes scattered inside a nucleus whose envelope is breaking down. D: V-shaped chromatids being pulled towards opposite ends of the cell.\",g);};"
+  },
+  "attachments": {
+    "public/alevel/catchup-cell-figures.js": "41167b7e37bc595604ae83cb9c0eec9295312b9f12cfcf11744a8ea47696ae8a",
+    "public/assets/micrographs/hb-sister-chromatid.webp": "7def282c34efc0d8ade0774a98dae27291598d5726fe10e41d9aac6feadbba3e",
+    "public/assets/catchup-photos/onion-root-mitosis.webp": "c497bb962093aa5c6caa10ce3820a7e9f13dd32fec9ba3fed69e8798b387ebce"
+  }
+}

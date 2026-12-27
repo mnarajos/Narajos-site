@@ -9,6 +9,8 @@ import vm from 'node:vm';
 const base='data/ocr-biology-a/module2/';
 const paths=['public/alevel/teaching-data.js','public/alevel/questions/a2.js','public/alevel/take-home-data-1.js','public/alevel/exam-notes-data.js','public/alevel/exam-traps-data.js','public/alevel/lesson-challenges/engine.js','public/alevel/lesson-challenges/topic2.js','public/alevel/photo-questions.js','public/alevel/lesson-photos.js'];
 const rows=[
+ {id:'mitosis',ocr:'2.1.6',pinned:true,figures:['mitosisFig'],assets:['public/alevel/catchup-cell-figures.js','public/assets/micrographs/hb-sister-chromatid.webp','public/assets/catchup-photos/onion-root-mitosis.webp']},
+ {id:'mitindex',family:'a2mitindex',pilot:'public/alevel/mitosis-pilot.js',ocr:'2.1.6',pinned:true,figures:[],assets:['public/alevel/root-tip-mitosis/index.html','public/alevel/catchup-figures.js','public/alevel/catchup-cell-figures.js','public/assets/micrographs/hb-root-field.webp','public/assets/catchup-photos/onion-root-mitosis.webp','public/assets/sim-help.js','public/assets/sim-help.css']},
  {id:'phago',family:'a2phago',ocr:'2.1.5 (bulk transport supporting example)',figures:[],assets:['public/alevel/catchup-cell-reuse-figures.js','public/alevel/catchup-context-reuse.js','public/alevel/catchup-immunity-figures.js','public/assets/catchup-photos/phagocytosis-tem.webp']},
  {id:'membrane',family:'a2membrane',ocr:'2.1.5',figures:['fluidMosaic','beetGraph'],assets:['public/alevel/catchup-figures.js','public/alevel/catchup-membrane-fluidity.js','public/alevel/catchup-exchange-disease-figures.js','public/assets/own-photos/colorimeter-red-and-green-readings.webp']},
  {id:'diffusion',family:'a2diffusion',ocr:'2.1.5',figures:['diffGraph'],assets:['public/alevel/catchup-compact-cells.js','public/alevel/catchup-cell-reuse-figures.js']},
@@ -23,7 +25,7 @@ if(only&&!rows.some(row=>row.id===only))throw Error('Unknown source row '+only);
 for(const row of rows.filter(row=>!only||row.id===only)){
  const dest=base+row.id+'-source.json';
  const previous=verify?JSON.parse(readFileSync(dest,'utf8')):null;
- const rev=previous?.sourceCommit||(row.id==='phago'?JSON.parse(readFileSync(base+'active-source.json','utf8')).sourceCommit:defaultRev);
+ const rev=previous?.sourceCommit||((row.id==='phago'||row.pinned)?JSON.parse(readFileSync(base+'active-source.json','utf8')).sourceCommit:defaultRev);
  const get=(path,encoding='utf8')=>execFileSync('git',['show',`${rev}:${path}`],{encoding,stdio:['ignore','pipe','ignore']});
  const c={window:{}};c.window.ALevelAddQuestions=(t,banks)=>{if(t==='a2')c.banks=banks};
  for(const file of paths)vm.runInNewContext(get(file),c,{filename:file});
@@ -35,6 +37,7 @@ for(const row of rows.filter(row=>!only||row.id===only)){
  let challenge=c.window.ALevelLessonChallenges.set('a2',row.id),pilotSource=null;
  if(row.passage){const concept=sourceConcept(row.passage),questions=c.banks[row.passage];assert(questions?.length,'Missing linked Challenge passage questions');challenge={type:'linked-passage',concept,questions,takeHome:c.window.ALevelTakeHomeData['a2-'+row.passage]||[]};}
  if(row.pilot){
+  if(row.id==='mitindex')vm.runInNewContext(get('public/alevel/catchup-figures.js'),c);
   vm.runInNewContext(get('public/alevel/catchup-guided-figures.js'),c);
   let config; c.window.NarajosLearningPilot={create(value){config=value;return {};}};
   pilotSource=get(row.pilot);vm.runInNewContext(pilotSource,c);
