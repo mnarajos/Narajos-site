@@ -74,3 +74,7 @@ OCR work merely because an initial coverage addition exists.
   Corrected an odd-one-out explanation that overlooked ATP's use in other
   processes, and qualified the ribosome-stall and splicing examples. The
   source figures, exam support and attached activities still need review.
+- Monomers and polymers: compared the 18 working Revise positions with OCR
+  2.1.2(b–c), including the added elements questions. Corrected feedback that
+  wrongly implied condensation or hydrolysis cannot involve other bonds
+  breaking or forming. Figures and the linked activities still need review.

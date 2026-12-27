@@ -47,7 +47,7 @@
         ]
       },
       "opts": [
-        "Two molecules join and a molecule of water is removed",
+        "Two molecules join and a molecule of water is released",
         "Two molecules join and a molecule of water is added",
         "A molecule splits and a molecule of water is used",
         "A molecule splits and a molecule of water is released"
@@ -59,7 +59,7 @@
         "Splitting a molecule using water is hydrolysis.",
         "Condensation joins molecules but does not split them."
       ],
-      "why": "Condensation joins two molecules and removes water. Hydrolysis is the reverse: hydrolysis uses water to split molecules.",
+      "why": "Condensation joins two molecules by a covalent bond and releases water. Hydrolysis uses water to split a bond.",
       "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
       "nomnem": true
     },
@@ -83,7 +83,7 @@
         null,
         "This is the definition of hydrolysis.",
         "Condensation eliminates water rather than using water.",
-        "Condensation forms a bond but does not break one."
+        "Condensation forms a new bond between the joined molecules and releases water."
       ],
       "why": "Condensation joins molecules by forming a covalent bond and releasing water.",
       "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
@@ -109,7 +109,7 @@
         null,
         "Removing water to form a bond is condensation.",
         "Hydrolysis means ‘splitting with water’ – water is always used.",
-        "Hydrolysis breaks bonds rather than forming them."
+        "Hydrolysis uses water to split a bond, producing smaller molecules."
       ],
       "why": "‘Hydro’ = water, ‘lysis’ = splitting. Water is used to break the bond.",
       "hintPrompt": "Break the reaction name into its two parts. Relate those word parts to what happens in the reaction, then check both clauses of each option.",
@@ -135,7 +135,7 @@
         null,
         "This is the definition of condensation.",
         "Hydrolysis uses water rather than eliminating it.",
-        "Hydrolysis breaks a bond but does not join molecules."
+        "This describes joining molecules; hydrolysis uses water to split a bond."
       ],
       "why": "Hydrolysis uses water to break a covalent bond within a molecule.",
       "hintPrompt": "Break the reaction name into its two parts. Relate those word parts to what happens in the reaction, then check both clauses of each option.",
@@ -283,7 +283,7 @@
       "marks": [
         "Condensation joins two molecules together",
         "forming a chemical bond and eliminating a molecule of water",
-        "Hydrolysis breaks a chemical bond between two molecules",
+        "Hydrolysis breaks a covalent bond within a molecule",
         "and involves the use of a water molecule"
       ],
       "hintPrompt": "Compare the two reactions using the same headings: what happens to the bond, and how water is involved. Link each bond change to the water's role.",
@@ -604,22 +604,22 @@
     {
       "sourceIndex": 2,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+      "evidence": "OCR H420 v4.1 2.1.2(b): clarified copied condensation and hydrolysis feedback without implying no other bonds form or break; wider review remains open."
     },
     {
       "sourceIndex": 3,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+      "evidence": "OCR H420 v4.1 2.1.2(b): clarified copied condensation and hydrolysis feedback without implying no other bonds form or break; wider review remains open."
     },
     {
       "sourceIndex": 4,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+      "evidence": "OCR H420 v4.1 2.1.2(b): clarified copied condensation and hydrolysis feedback without implying no other bonds form or break; wider review remains open."
     },
     {
       "sourceIndex": 5,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+      "evidence": "OCR H420 v4.1 2.1.2(b): clarified copied condensation and hydrolysis feedback without implying no other bonds form or break; wider review remains open."
     },
     {
       "sourceIndex": 6,
@@ -649,7 +649,7 @@
     {
       "sourceIndex": 11,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+      "evidence": "OCR H420 v4.1 2.1.2(b): clarified copied condensation and hydrolysis feedback without implying no other bonds form or break; wider review remains open."
     },
     {
       "sourceIndex": 12,
@@ -751,6 +751,7 @@
     "Replaced AQA-specific specification claims with clear original definitions; corrected the hydrolysis wording to describe a bond within a molecule.",
     "Qualified the triglyceride comparison and used the named OCR monomer/polymer mark scheme for an original practice tip.",
     "Corrected the condensation feedback and described polymers as chains of linked monomer units without implying that every unit in a biological polymer is identical.",
-    "Added OCR-listed elements in biological molecules and four practice questions, allowing for sulfur not being present in every protein."
+    "Added OCR-listed elements in biological molecules and four practice questions, allowing for sulfur not being present in every protein.",
+    "Qualified copied condensation and hydrolysis feedback and clarified that hydrolysis splits a bond within a molecule."
   ]
 }
