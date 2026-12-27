@@ -50,7 +50,7 @@
       var items = data[topic + "-" + id];
       var home = items && items.length
         ? '<section class="al-take-home" aria-labelledby="al-take-home-h"><h2 id="al-take-home-h">Take home messages</h2><ul>' +
-          items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>"
+          items.map(function (t) { return "<li>" + esc(t).replace(/\n/g, "<br>") + "</li>"; }).join("") + "</ul></section>"
         : "";
       return home;
     }
