@@ -83,9 +83,10 @@ OCR work merely because an initial coverage addition exists.
 - DNA replication: compared the 16 working Revise positions with OCR
   2.1.3(e). The ordering question no longer presents unwinding and hydrogen
   bond breakage as unrelated consecutive events; the helicase-inhibitor
-  question states its simplified starting conditions. The teaching, figures
+  question states its simplified starting conditions. The polymerase feedback
+  no longer presents copied AQA phrasing as a quotation from the OCR specification. The teaching, figures
   and linked evidence activities still need individual review.
-- Replication Learn and exam support: checked the five teaching points and two source-based correction tasks against OCR H420 2.1.3(e). The exam support now asks about scientific correctness rather than presenting an AQA mark-scheme rejection as an OCR marking rule; the source evidence remains recorded. The three source figures were rendered and visually checked: parental and new strands, antiparallel base pairing, and the qualitative density-band pattern match their captions. Replication-specific word help was checked; its generator, the evidence pilot and the independent-practice generator all verify against the pinned sources. The original shared figures remain unchanged; remaining browser checks remain open.
+- Replication Learn and exam support: checked the five teaching points and two source-based correction tasks against OCR H420 2.1.3(e). The exam support now asks about scientific correctness rather than presenting an AQA mark-scheme rejection as an OCR marking rule; the source evidence remains recorded. The three source figures were rendered and visually checked: parental and new strands, antiparallel base pairing, and the qualitative density-band pattern match their captions. Replication-specific word help was checked; its generator, the evidence pilot and the independent-practice generator all verify against the pinned sources. The original shared figures remain unchanged. Learn, Challenge routing and Revise routing passed browser and accessibility checks at 390/1280 px before the wording-only Revise feedback change; the separate Challenge question checks remain in progress.
 - Replication evidence: reviewed the seven copied model-comparison tasks and
   calculations. The setup now states the equal-mixing assumption used for its
   idealised dispersive-model prediction; the complete copied source remains

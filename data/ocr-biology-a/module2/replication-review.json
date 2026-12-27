@@ -63,7 +63,7 @@
         "Hydrogen bonds form between bases as they pair; the enzyme joins the backbone.",
         "This is also the role of DNA helicase."
       ],
-      "why": "Spec wording: the role of DNA polymerase in the condensation reaction that joins adjacent nucleotides."
+      "why": "DNA polymerase catalyses the condensation reaction that joins adjacent nucleotides."
     },
     {
       "t": "mcq",
