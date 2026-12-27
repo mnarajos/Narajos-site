@@ -26,3 +26,9 @@ Points identified for individual review include the following:
 
 Full scientific review, adaptation, testing and any missing coverage remain
 open; the OCR lesson must stay In development until complete.
+
+OCR H420/01 June 2024 Q15 offers as the incorrect option the claim that lipids
+have lower energy values than proteins because of a low ratio of hydrogen and
+carbon atoms to oxygen atoms; the mark scheme answers C. This supports using
+the hydrogen/carbon-to-oxygen comparison in an adapted original exercise,
+while retaining the distinction between overall oxidation and bond breaking.
