@@ -427,3 +427,4 @@ OCR work merely because an initial coverage addition exists.
 - Enzyme-rate hints: moved the initial-rate equation onto its own line and
   removed attached punctuation while retaining the tangent explanation.
 - Chromatography: distinguished paper from silica-coated thin-layer plates in Learn and Take home, and added one original OCR H420 2.1.2(s) practice question. The copied AQA lesson and its practical remain available. All 21 Revise positions and Learn, Challenge and Revise at 390/1280 px passed; the wider scientific review remains open.
+- Enzyme-factor Revise: made the non-competitive model explicit in the mercury-ion question, so the answer does not rely on inferring inhibition kinetics from the binding site alone. Qualified two distractor explanations. All 22 enzyme-factor and 20 inhibitor question positions passed the browser check; source and twin checks passed.

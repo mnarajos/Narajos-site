@@ -349,7 +349,7 @@
         null,
         "That describes competitive inhibition, which extra substrate can overcome.",
         "Inhibitors are not used up like substrates.",
-        "Substrate does not denature enzymes."
+        "In this model adding substrate does not reverse inhibition by denaturing the enzyme."
       ],
       "why": "In this model the inhibitor binds at another site and can alter the enzyme’s shape and activity; extra substrate does not reverse that effect.",
       "seq": "noncomp",
@@ -361,7 +361,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In a simplified model, mercury ions inhibit an enzyme by binding away from its active site. What happens if more substrate is added?",
+      "q": "In a simplified non-competitive model, mercury ions inhibit an enzyme by binding away from its active site. What happens if more substrate is added?",
       "opts": [
         "The rate remains below the uninhibited comparison, because inhibition persists",
         "The rate recovers, as substrate competes for the active site",
@@ -373,13 +373,13 @@
         null,
         "The ions are not in the active site, so there is nothing for substrate to compete with.",
         "Substrate does not remove bound ions.",
-        "No inhibitor can make the enzyme work above its maximum rate."
+        "In this model the inhibitor reduces the maximum rate; adding substrate cannot raise it above the uninhibited maximum."
       ],
-      "why": "Like a non-competitive inhibitor, the ions change the shape of the active site, so more substrate cannot restore the rate.",
+      "why": "In this simplified model, the ions inhibit the enzyme without competing for the active site, so adding substrate does not restore the uninhibited maximum rate.",
       "seq": "noncomp",
       "alt": "r0-a1-enzfactors",
       "altv": 1,
-      "hintPrompt": "Use the stated binding location. Decide whether extra substrate could compete directly with the bound ions.",
+      "hintPrompt": "Use the stated non-competitive model. Decide whether extra substrate could compete directly with the bound ions.",
       "nomnem": true
     },
     {
