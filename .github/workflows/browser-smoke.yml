@@ -829,6 +829,11 @@ jobs:
           node scripts/check-ocr-root-tip-accessibility.mjs
           node scripts/check-ocr-mitosis-practical-pilot.mjs
           node scripts/check-ocr-mitosis-practical-accessibility.mjs
+          node scripts/check-ocr-mitindex-browser.mjs
+          node scripts/check-ocr-mitindex-revise-bank.mjs
+          node scripts/check-ocr-mitindex-revise-session.mjs
+          node scripts/check-ocr-mitindex-accessibility.mjs
+          node scripts/check-ocr-mitindex-exam-tips.mjs
           node scripts/check-ocr-mitosis-browser.mjs
           node scripts/check-ocr-mitosis-revise-bank.mjs
           node scripts/check-ocr-mitosis-revise-session.mjs

@@ -28,3 +28,11 @@ run on hidden OCR routes with separate progress. The source AQA handbook method
 and drawing guidance retain their attribution and are presented as examples,
 not OCR requirements. All routes remain In development pending individual
 scientific review.
+
+A separate hidden mitotic-index working route now retains the copied seven-step
+teaching family and 22 original question positions and links to the full copied
+root-tip practical. Its original 11-task Learn/Revise/Challenge pilot and
+simulation remain In development. The two original mitotic-index generator
+variants were checked over all 432 input combinations; all source positions and
+their feedback were exercised. OCR scope and individual scientific review still
+remain open.

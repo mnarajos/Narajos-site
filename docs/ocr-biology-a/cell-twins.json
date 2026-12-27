@@ -652,25 +652,68 @@
         "public/ocr-biology-a/module2/mitosis/root-tip/learn/trial.js",
         "data/ocr-biology-a/module2/source-code/rp2-onion-field-a.webp"
       ]
+    },
+    {
+      "id": "module2-mitindex",
+      "aqaConcept": "mitindex",
+      "aqaFamily": "a2mitindex",
+      "ocr": "public/ocr-biology-a/module2/mitindex/",
+      "sources": [
+        "public/alevel/index.html",
+        "public/alevel/questions/a2.js",
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-cell-figures.js",
+        "public/alevel/mitosis-pilot.js",
+        "public/alevel/root-tip-mitosis/index.html",
+        "public/alevel/lesson-photos.js",
+        "public/assets/micrographs/hb-root-field.webp",
+        "public/assets/catchup-photos/onion-root-mitosis.webp",
+        "public/assets/required-practicals/rp2-onion-field-a.webp"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/mitindex-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/mitindex/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/mitindex-review.json",
+      "vocabularyGroup": "mitindex",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/mitindex/trial.js",
+        "public/ocr-biology-a/module2/mitindex/config.js",
+        "public/ocr-biology-a/module2/mitindex-vocabulary.js",
+        "data/ocr-biology-a/module2/mitindex-vocabulary-source.json",
+        "scripts/build-ocr-mitindex-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/mitosis-pilot.js",
+        "data/ocr-biology-a/module2/source-code/root-tip-mitosis.html",
+        "data/ocr-biology-a/module2/source-code/rp2-onion-field-a.webp",
+        "public/ocr-biology-a/module2/mitosis/root-tip/index.html",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/index.html",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/pilot.js",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/trial.js",
+        "scripts/build-ocr-mitosis-practical-pilot.mjs",
+        "scripts/build-ocr-root-tip-simulation.mjs"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "814dd6806423731e6ba1aa9bc17368b9f5b24b66e42ea89b267e563fbfaffb60",
+      "ocr": "d3491e3d15515fb4951eaa6900a83d6558122ac73283200a553c4c9a4fc6d152",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "0542935535f8c4f6ef25999d87dbf5fd516afd907a9e071bf0d34de7be7fb5fd",
+      "ocr": "c29d9cc50aa9abaf6dce5428b6011a9be859df5c0da7b022d79a53e59f968677",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "eaf84f11294844dbbc56bdc366ed21ae088fc79143ba4b7126a1ecbdd0fe38f6",
+      "ocr": "fddd547596f1f3efa16170c689a6c2bcae5ca820b0fc51b7e9f67a85006af342",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

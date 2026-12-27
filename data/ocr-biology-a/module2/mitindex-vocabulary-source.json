@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "entries": [
+    {
+      "id": "meristem",
+      "term": "Meristem",
+      "meaning": "Plant tissue containing cells that divide to allow growth.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "mitosis"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/30-2-stems"
+      ],
+      "catchup": "#catchup-a2-mitindex",
+      "variants": [
+        "meristems"
+      ],
+      "example": "The growing tips of shoots and roots contain meristems."
+    },
+    {
+      "id": "mitotic-index",
+      "term": "Mitotic index",
+      "meaning": "The fraction of cells counted that are in mitosis.",
+      "topics": [
+        2
+      ],
+      "prerequisites": [
+        "mitosis"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF",
+        "https://openstax.org/books/biology-2e/pages/30-2-stems"
+      ],
+      "catchup": "#catchup-a2-mitindex",
+      "here": "Count the cells in mitosis and divide by the total number of cells counted."
+    }
+  ]
+}
