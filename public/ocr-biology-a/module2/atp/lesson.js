@@ -8,7 +8,7 @@ window.OcrAtpCopy = {
       "nucleic"
     ],
     "key": [
-      "A molecule of adenosine triphosphate (<b>ATP</b>) is a nucleotide derivative, formed from a molecule of <b>ribose</b>, a molecule of <b>adenine</b> and three <b>phosphate groups</b>.",
+      "A molecule of adenosine triphosphate (<b>ATP</b>) is a nucleotide derivative, formed from a molecule of <b>ribose</b>, a molecule of <b>adenine</b> and three <b>phosphate groups</b>. <b>ADP</b> (adenosine diphosphate) also contains ribose and adenine, but has two phosphate groups.",
       "Hydrolysis of ATP to ADP and an inorganic phosphate (Pi) is catalysed by <b>ATP hydrolase</b>. It can be coupled to energy-requiring reactions in cells. For example, the sodium–potassium pump uses ATP directly to move ions against their concentration gradients.",
       "The Pi released can be used to <b>phosphorylate</b> other compounds, often making them more reactive.",
       "ATP is resynthesised by the condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during photosynthesis or respiration."
@@ -18,7 +18,7 @@ window.OcrAtpCopy = {
     "qs": []
   },
   "takeHome": [
-    "ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups.",
+    "ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups. ADP has the same sugar and base, with two phosphate groups.",
     "ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
     "ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
     "ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
