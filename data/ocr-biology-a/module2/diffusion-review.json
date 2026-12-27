@@ -392,7 +392,7 @@
       "t": "mcq",
       "tier": "F",
       "fixed": true,
-      "q": "Look at the graph. Why does line B level off?",
+      "q": "In the graph, line B represents uptake through carrier proteins as external concentration increases. Why does line B level off?",
       "opts": [
         "All the carrier proteins are in use",
         "The concentration difference has disappeared",
@@ -402,11 +402,11 @@
       "a": 0,
       "fb": [
         null,
-        "Line A keeps rising, so the external concentration is still going up.",
+        "The graph varies external concentration; it does not show that the concentration difference has disappeared.",
         "Facilitated diffusion does not use ATP.",
         "Line B is facilitated diffusion, not simple diffusion."
       ],
-      "why": "Line B is facilitated diffusion. When all the carrier proteins are occupied, adding more substance cannot increase the rate.",
+      "why": "In the model, the carriers become saturated, so their number limits the rate of uptake.",
       "fig": "diffGraph",
       "hintPrompt": "As the concentration gradient increases, what could limit how many molecules the available transport proteins move each second?",
       "nomnem": true
@@ -438,7 +438,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain how oxygen enters a cell.” (2 marks) Which answer would score more marks?",
+      "q": "Original practice: “Explain how oxygen enters a cell.” The suggested points are movement down a concentration gradient and directly through the phospholipid bilayer. Which answer includes more of these points?",
       "cards": [
         "Oxygen moves in by facilitated diffusion through carrier proteins, from a high to a low concentration.",
         "Oxygen moves in by simple diffusion, directly through the phospholipid bilayer, down its concentration gradient."
@@ -702,13 +702,13 @@
         "route": "challenge",
         "title": "Why does it level off?",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div>",
-        "prompt": "Explain why the rate of glucose uptake levels off above 10 mmol dm⁻³. (2 marks)",
+        "prompt": "Assuming carrier saturation causes the pattern, explain why glucose uptake approaches a maximum as external concentration increases. (2 marks)",
         "kind": "written",
         "hints": [
           "What limits facilitated diffusion when glucose is plentiful?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>Glucose enters by facilitated diffusion through carrier proteins.</li><li>At high concentration all the carrier proteins are in use / saturated, so the number of carriers limits the rate.</li></ul>",
-        "model": "Glucose enters through carrier proteins. At high concentrations all the carriers are working as fast as they can, so adding more glucose cannot increase the rate: the number of carrier proteins is limiting.",
+        "criteria": "<p>Suggested points:</p><ul><li>Glucose enters by facilitated diffusion through carrier proteins.</li><li>As the carriers become saturated, the number of carriers limits the rate.</li></ul>",
+        "model": "Glucose enters through carrier proteins. As the carriers become saturated, their number limits the rate, so raising the concentration further has less effect.",
         "next": "di-cf"
       },
       "di-cf": {
@@ -829,7 +829,9 @@
     "Added fourth options to the original three-option teaching checks and specified assumptions in the carrier comparison.",
     "This is a preliminary working copy and is not evidence that each item has passed final review.",
     "Qualified a simulated-data conclusion: two points are consistent with proportionality, but cannot establish it generally; carrier saturation is a possible explanation rather than an independently measured result.",
-    "Prepared an original directional-language exam trap using OCR H420/03 June 2024 Q4(c)(i); source AQA exam trap remains in the source snapshot."
+    "Prepared an original directional-language exam trap using OCR H420/03 June 2024 Q4(c)(i); source AQA exam trap remains in the source snapshot.",
+    "Made the copied line-B graph explicitly carrier-mediated and labelled the oxygen comparison as original practice with its own stated marking points.",
+    "Made carrier saturation an explicit assumption in the simulated data explanation, since the uptake data alone do not prove the mechanism."
   ],
   "modelCellInvestigation": {
     "status": "draft-not-for-learner-display",
