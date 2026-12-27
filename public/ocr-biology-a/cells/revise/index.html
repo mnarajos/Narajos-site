@@ -4370,7 +4370,7 @@ function showReceptorEvidence(concept,params,focus){
 function showNeuralEvidence(params,focus){
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a6-synapse';
  L=null;window._tc='a6';
- render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="neural-evidence-heading">Neural signalling evidence</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a6-synapse">Return to your question</a></p>':'')+'<div id="neural-evidence-pilot"></div><p><a href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="neural-evidence-heading">Neural signalling evidence</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a6-synapse">Return to your question</a></p>':'')+'<div id="neural-evidence-pilot"></div><p><a href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p><a href="/alevel/synapse/" target="_blank" rel="noopener noreferrer">Cholinergic synapse step-through (opens in a new tab)</a></p>',focus);
  var host=$('#neural-evidence-pilot');leaveOsmosisPilot=window.ALevelNeuralEvidence.mount(host,{task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
