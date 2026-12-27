@@ -658,6 +658,7 @@ jobs:
           node scripts/check-ocr-cells-revise-isolation.mjs
           node scripts/check-ocr-cell-vocabulary.mjs
           node scripts/check-ocr-cell-accessibility.mjs
+          node scripts/check-ocr-microscopy-owner-feedback.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
