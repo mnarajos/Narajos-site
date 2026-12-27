@@ -72,6 +72,17 @@ OCR work merely because an initial coverage addition exists.
   bond breakage as unrelated consecutive events; the helicase-inhibitor
   question states its simplified starting conditions. The teaching, figures
   and linked evidence activities still need individual review.
+- Replication evidence: reviewed the seven copied model-comparison tasks and
+  calculations. The setup now states the equal-mixing assumption used for its
+  idealised dispersive-model prediction; the complete copied source remains
+  unchanged. The separate independent-practice activity still needs review.
+- Replication independent practice: checked the copied questions and three
+  generated data sets. The later-generation prediction now states that it
+  assumes semi-conservative replication; the base-composition question
+  specifies double-stranded DNA. Corrected the 3′-end explanation and avoided
+  implying that a polymerase inhibitor instantly prevents every tumour cell
+  from dividing. The pinned source is unchanged; all practice questions and
+  accessibility checks passed in the browser.
 - Genetic code: compared the 17 working Revise positions with OCR 2.1.3(f–g)
   and the June 2025 H420/03 splicing mark scheme. Corrected the overlapping-code
   error-spotting item, qualified universality and coding-region assumptions,

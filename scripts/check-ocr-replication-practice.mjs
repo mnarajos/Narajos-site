@@ -35,6 +35,10 @@ for (const page of PAGES) {
   const cfg = await loadConfig(page);
   const html = await readFile(page.dir + 'index.html', 'utf8');
   assert.ok(cfg && cfg.id && cfg.questions.length, `${page.dir}: config`);
+  assert.match(html, /Assuming semi-conservative replication, predict/);
+  assert.match(html, /sample of double-stranded DNA/);
+  assert.match(cfg.questions[2].parts[0].points[1], /free 3′ end of a growing strand/);
+  assert.doesNotMatch(cfg.questions[2].model.join(' '), /active site.*complementary only to/i);
   assert.deepEqual([...cfg.questions].map(q => q.n), [...cfg.questions].map((_, i) => i + 1), 'questions run in order');
   // The page shows the same parts and marks as the mark scheme.
   const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);

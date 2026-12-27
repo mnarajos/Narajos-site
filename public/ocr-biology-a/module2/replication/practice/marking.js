@@ -54,17 +54,17 @@
         { id: '2c', marks: 2, learn: copying, points: ['The two original light strands remain, each in one molecule', 'All the other molecules are made of two heavy strands'] }
       ] },
       { n: 3, model: [
-        'The two DNA strands are **antiparallel**. The **active site** of DNA polymerase is complementary only to the **3′ end** of a strand, so it can only add nucleotides in the **5′ to 3′ direction**.',
+        'The two DNA templates are **antiparallel**. DNA polymerase adds nucleotides to the free **3′ end** of each growing strand, so both strands are synthesised in the **5′ to 3′ direction**.',
         'A pairs with T, so T is also {a}%. C and G make up the rest, so guanine is **{g}%**.',
-        'New DNA strands are not made, so **DNA is not replicated** and the tumour cells **cannot divide by mitosis**.'
+        'Without working DNA polymerase, cells cannot replicate DNA for later cell cycles, reducing tumour-cell division and slowing growth.'
       ], parts: [
-        { id: '3a', marks: 3, learn: copying, ask: 'Say how the two strands are arranged, then what the enzyme’s active site will fit.', points: [
+        { id: '3a', marks: 3, learn: copying, ask: 'Say how the templates are arranged, then where DNA polymerase adds a nucleotide.', points: [
           'The two DNA strands are antiparallel',
-          'The active site of DNA polymerase is complementary only to the 3′ end of a strand',
+          'DNA polymerase adds nucleotides to the free 3′ end of a growing strand',
           'So it can only add nucleotides in the 5′ to 3′ direction'
         ] },
         { id: '3b', marks: 1, points: ['{g}%'] },
-        { id: '3c', marks: 2, learn: copying, points: ['New DNA strands are not made, so DNA is not replicated', 'So the tumour cells cannot divide by mitosis'] }
+        { id: '3c', marks: 2, learn: copying, points: ['The cells cannot replicate DNA for later cell cycles', 'So further tumour-cell division and growth are reduced'] }
       ] }
     ]
   };
