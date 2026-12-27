@@ -12,9 +12,9 @@
   const cysts = fig('f171-kidney-cysts', 350,
     'A schematic kidney with no cysts shown is compared with an enlarged kidney containing several fluid-filled cysts. Cysts can displace or damage functioning kidney tissue.',
     'Compare the fictional kidney outlines and locate the cysts. Enlarging cysts may displace or damage functioning tissue; sizes and number are illustrative.');
-  const filtration = fig('f171-kidney-volume-filtration',272,
-  'Two visits with the same volume of urine. At the first visit most of the waste, urea, passes into the urine. At the later visit more stays in the blood and less is in the urine.',
-  'Compare the dots, not the volume. The same amount of urine can carry away less waste. This is an illustrative example.');
+  const filtration = fig('f171-kidney-volume-filtration',346,
+  'Two visits. At the first the kidneys filter well and most urea, a waste, leaves in the urine. At the later visit the kidneys filter less: the amount of urine is the same, but more urea stays in the blood.',
+  'The brown dots are urea, not blood. At the later visit the urine volume is unchanged but it carries away less waste, so more stays in the blood. Example only.');
   const node = fig('f171-lymph-node-airway', 380,
     'Schematic views compare an airway beside an ordinary-sized lymph node with an enlarged node pressing on the outside of the airway. Enlarged nodes have several possible causes, and pressure on an airway can contribute to cough.',
     'Compare the airway openings and locate the enlarged node outside the airway. Local pressure can contribute to cough; enlargement alone does not identify its cause.');
