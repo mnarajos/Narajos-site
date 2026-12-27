@@ -222,6 +222,7 @@ OCR work merely because an initial coverage addition exists.
   structure wording against the owner's choices, and the remaining amino-acid,
   protein-level and bond entries against the lesson. The peptide-bond exam
   guidance retains its source evidence; the generated word help verifies.
+- Enzyme exam support: clarified that substrate-bond strain is one possible induced-fit explanation, rather than the only way enzymes lower activation energy; retained the original source evidence. Wrong/correct feedback, source privacy and layout passed at 390/1280 px.
 - Enzyme action: compared all 21 working Revise positions with OCR 2.1.4(a–c).
   Clarified the induced-fit sequence, specificity and the assumptions in
   examples of energy transfer and mutation. The lactose passage, figures,
