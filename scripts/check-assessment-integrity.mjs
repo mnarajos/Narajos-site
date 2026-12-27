@@ -23,6 +23,7 @@ for(const [raw,unit] of [["1 mm","µm"],["5 × 10¹⁴ Hz","× 10¹⁴ Hz"],["10
 }
 assert.equal(parse("×400", "", "Calculate the magnification.").value,400);
 assert.equal(parse("400×", "", "Calculate the magnification.").value,400);
+assert.match(parse("16%", "percentage points").message,/without a % sign/i);
 assert.match(parse("400 mm", "", "Calculate the magnification.").message,/no units/i);
 assert.equal(context.NarajosAssessment.quantityInfo("times (×)","magnification").hint,"Magnification has no units. Type the number.");
 assert.equal(context.NarajosAssessment.quantityInfo("times (×)","magnification").notation,"times (×)");
