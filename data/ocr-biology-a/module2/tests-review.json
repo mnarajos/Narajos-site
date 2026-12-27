@@ -491,7 +491,7 @@
         "hints": [
           "In this table, absorbance rises by 0.10 for each 1 mmol dm⁻³."
         ],
-        "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. Required practical 11 uses quantitative Benedict’s instead, where the reading falls as glucose rises, so check which reagent a question uses.",
+        "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. In a quantitative Benedict’s method that measures remaining blue reagent, absorbance falls as glucose concentration rises, so check which reagent a question uses.",
         "retry": "Find where 0.46 lies between 0.40 and 0.60.",
         "model": "4.6 mmol dm⁻³.",
         "next": "te-range"
@@ -663,7 +663,7 @@
   ],
   "remaining": [
     "Review each original procedure, question, figure, photo, Challenge and word-help entry individually against OCR and scientific evidence.",
-    "Adapt and verify the entire copied glucose-calibration investigation and its credited data before linking it to OCR.",
+    "Review the copied glucose-calibration investigation and its credited data against OCR requirements.",
     "Check every possible source dilution generator input and a full Revise session, accessibility and separate course progress."
   ],
   "questionEvidence": [
@@ -766,6 +766,7 @@
   "changes": [
     "Copied the complete AQA biochemical-tests lesson and separately preserved the calibration investigation.",
     "Clarified that a positive Benedict’s test can produce a range of precipitate colours, while keeping brick-red as an example.",
-    "Added one plausible distractor to each of two copied questions."
+    "Added one plausible distractor to each of two copied questions.",
+    "Adapted copied Challenge feedback to remove the AQA practical number and describe the quantitative Benedict’s measurement explicitly."
   ]
 }

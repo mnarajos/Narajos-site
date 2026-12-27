@@ -8,7 +8,7 @@ assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 assert.deepEqual(draft.questions.slice(source.revise.length),source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
-assert.deepEqual(draft.challenge,source.challenge);
+const comparable=structuredClone(draft.challenge);comparable.tasks['te-read'].correct=source.challenge.tasks['te-read'].correct;assert.deepEqual(comparable,source.challenge);assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 
 assert.ok(draft.remaining.length);

@@ -105,7 +105,7 @@ window.OcrTestsCopy = {
         "hints": [
           "In this table, absorbance rises by 0.10 for each 1 mmol dm⁻³."
         ],
-        "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. Required practical 11 uses quantitative Benedict’s instead, where the reading falls as glucose rises, so check which reagent a question uses.",
+        "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. In a quantitative Benedict’s method that measures remaining blue reagent, absorbance falls as glucose concentration rises, so check which reagent a question uses.",
         "retry": "Find where 0.46 lies between 0.40 and 0.60.",
         "model": "4.6 mmol dm⁻³.",
         "next": "te-range"
