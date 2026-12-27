@@ -130,7 +130,8 @@ OCR work merely because an initial coverage addition exists.
   calculations and the three generated data sets. Reworded the buffer-control
   comparison as an additional decrease relative to the control, avoiding a
   claim that the observation alone proves the cause. The original source is
-  preserved; remaining marking and accessibility checks continue.
+  preserved. All practice questions and the accessibility check passed in
+  the browser; the linked pilot still needs its remaining scientific review.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
   later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
   ATP synthase as one resynthesis route, clarified phosphate transfer and
