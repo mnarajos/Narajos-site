@@ -173,6 +173,7 @@ OCR work merely because an initial coverage addition exists.
   claim that the observation alone proves the cause. The original source is
   preserved. All practice questions and the accessibility check passed in
   the browser; the linked pilot still needs its remaining scientific review.
+- ATP Challenge: reviewed all seven copied tasks. The turnover calculation now states the constant-pool assumption, and the tablet evaluation specifies both its simplified absorption assumption and illustrative quantities. The source is unchanged; the lesson’s figures and supporting activities still need review.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
   later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
   ATP synthase as one resynthesis route, clarified phosphate transfer and

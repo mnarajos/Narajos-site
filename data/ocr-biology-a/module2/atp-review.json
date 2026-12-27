@@ -476,8 +476,8 @@
       "at-turnover": {
         "route": "challenge",
         "title": "Turnover of ATP",
-        "intro": "<p>A resting adult uses about 40 kg of ATP per day, but the body contains only about 0.25 kg of ATP at any time.</p>",
-        "prompt": "On average, how many times is each ATP molecule resynthesised per day?",
+        "intro": "<p>In an illustrative calculation, a resting adult uses the equivalent of 40 kg of ATP per day and has an ATP pool of 0.25 kg. Assume the pool size stays constant.</p>",
+        "prompt": "How many equivalent ATP-pool turnovers does this represent per day?",
         "kind": "number",
         "answer": 160,
         "tolerance": 0,
@@ -485,9 +485,9 @@
         "hints": [
           "⟦40|0.25⟧."
         ],
-        "correct": "⟦40|0.25⟧ = 160 times per day.",
-        "retry": "Divide the daily use by the amount present.",
-        "model": "160 times.",
+        "correct": "40 ÷ 0.25 = 160 equivalent pool turnovers per day. This is an average comparison, not a count for each individual molecule.",
+        "retry": "Divide the daily amount used by the assumed constant pool size.",
+        "model": "160 equivalent pool turnovers per day.",
         "next": "at-pump"
       },
       "at-pump": {
@@ -545,7 +545,7 @@
         "choices": [
           [
             "react",
-            "It makes the glucose more reactive"
+            "It can make glucose more reactive for subsequent reactions"
           ],
           [
             "store",
@@ -564,22 +564,22 @@
         "hints": [
           "The key point says what phosphorylation often does."
         ],
-        "correct": "Adding phosphate often makes a compound more reactive, so it can take part in the next reaction.",
-        "retry": "Phosphorylation usually increases reactivity.",
-        "model": "It makes glucose more reactive.",
+        "correct": "Phosphorylation can make glucose more reactive for subsequent reactions.",
+        "retry": "Consider how adding phosphate can change glucose for the next reaction.",
+        "model": "It can make glucose more reactive for subsequent reactions.",
         "next": "at-evaluate"
       },
       "at-evaluate": {
         "route": "challenge",
         "title": "Evaluate the claim",
-        "intro": "<p>A supplement company sells ATP tablets, claiming: “Taking ATP gives your muscles instant energy.” When swallowed, ATP is hydrolysed in the gut.</p>",
+        "intro": "<p>A supplement company sells a tablet containing 0.4 g of ATP, claiming: “Taking ATP gives your muscles instant energy.” For this simplified example, assume the ATP in the tablet is hydrolysed before it can be absorbed intact. Compare this with an illustrative daily ATP turnover of 40 kg.</p>",
         "prompt": "Evaluate the company’s claim. (3 marks)",
         "kind": "written",
         "hints": [
-          "Will the ATP reach the muscles intact? How much ATP does the body make anyway?"
+          "Under the stated assumption, can the tablet’s ATP reach the muscles intact? How does the tablet amount compare with daily turnover?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>ATP is hydrolysed in the gut, so little or no intact ATP reaches the muscles.</li><li>Cells make their own ATP from ADP and Pi by respiration; ATP is resynthesised continuously (very large amounts per day).</li><li>A tablet’s ATP is tiny compared with daily turnover; no evidence of an effect is given.</li></ul><p>Any three.</p>",
-        "model": "Swallowed ATP is hydrolysed in the gut, so it will not reach the muscles intact. Muscle cells make their own ATP by respiration, recycling ADP and Pi many times a day, and a tablet holds only a tiny amount compared with this. No evidence is given, so the claim is not supported.",
+        "criteria": "<p>Mark points:</p><ul><li>Under the stated assumption the tablet’s ATP is hydrolysed before absorption, so it does not reach the muscles intact.</li><li>Muscle cells resynthesise ATP from ADP and Pi, including through respiration.</li><li>0.4 g is tiny compared with 40 kg of daily turnover; the claim gives no evidence of an instant effect.</li></ul><p>Any three.</p>",
+        "model": "Under the stated assumption, ATP in the tablet is hydrolysed before absorption and does not reach the muscles intact. Muscle cells resynthesise ATP from ADP and Pi, including through respiration. The 0.4 g tablet is tiny compared with the illustrative 40 kg daily turnover, and no evidence is given for the instant-effect claim.",
         "next": null
       }
     },
@@ -745,5 +745,42 @@
     "Qualified a distractor about enzyme catalysis to avoid implying chemical ATP hydrolysis is impossible without an enzyme.",
     "Made the OCR-specified composition of ADP explicit and added two questions.",
     "Qualified ATP synthase as one route of ATP resynthesis, clarified phosphate transfer and distinguished a nucleotide unit within DNA from a free nucleotide."
+  ],
+  "challengeEvidence": [
+    {
+      "id": "at-parts",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-enzyme",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-turnover",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-pump",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-synth",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-phos",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    },
+    {
+      "id": "at-evaluate",
+      "status": "individual-task-reviewed",
+      "evidence": "Copied source task reviewed against OCR H420 2.1.3(c) ATP synthesis, hydrolysis and phosphorylation; numerical and model assumptions stated where needed."
+    }
   ]
 }
