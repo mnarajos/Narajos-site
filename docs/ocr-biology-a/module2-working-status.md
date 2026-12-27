@@ -105,6 +105,10 @@ OCR work merely because an initial coverage addition exists.
   amino-acid model, folding interactions, mutation example and the credited
   denaturation photograph. The linked spider-silk passage, figures and other
   supporting activities still need their individual review.
+- Protein Learn: clarified that a change in primary structure can affect
+  folding and function, rather than implying every change must do so, and
+  separated disulfide bonds from hydrophobic interactions in the list.
+  The full copied teaching and its additional OCR examples remain in place.
 - Enzyme action: compared all 21 working Revise positions with OCR 2.1.4(a–c).
   Clarified the induced-fit sequence, specificity and the assumptions in
   examples of energy transfer and mutation. The lactose passage, figures,
