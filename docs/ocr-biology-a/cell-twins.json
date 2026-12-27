@@ -401,7 +401,11 @@
         "public/alevel/exam-notes-data.js",
         "public/alevel/photo-questions.js",
         "public/assets/catchup-visuals.js",
-        "public/alevel/catchup-cellulose-structure.js"
+        "public/alevel/catchup-cellulose-structure.js",
+        "public/alevel/polymer-specificity/learning.js",
+        "public/alevel/polymer-specificity/learning.css",
+        "public/alevel/independent-practice/polymer-evidence/index.html",
+        "public/alevel/independent-practice/polymer-evidence/marking.js"
       ],
       "snapshot": "data/ocr-biology-a/module2/polysac-source.json",
       "examTipsFile": "public/ocr-biology-a/module2/polysaccharides/exam-tips.js",
@@ -417,7 +421,21 @@
         "public/ocr-biology-a/module2/polysaccharides-vocabulary.js",
         "scripts/build-ocr-polysaccharides-vocabulary.mjs",
         "data/ocr-biology-a/module2/source-code/alevel-index.html",
-        "data/ocr-biology-a/module2/source-code/catchup-cellulose-structure.js"
+        "data/ocr-biology-a/module2/source-code/catchup-cellulose-structure.js",
+        "data/ocr-biology-a/module2/enzyme-support-source.json",
+        "scripts/ocr-enzyme-support-source-copy.mjs",
+        "scripts/build-ocr-polymer-pilot.mjs",
+        "scripts/build-ocr-polymer-practice.mjs",
+        "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/polymer-specificity/learning.js",
+        "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/polymer-specificity/learning.css",
+        "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/polymer-evidence/index.html",
+        "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/polymer-evidence/marking.js",
+        "public/ocr-biology-a/module2/polysaccharides/polymer/index.html",
+        "public/ocr-biology-a/module2/polysaccharides/polymer/trial.js",
+        "public/ocr-biology-a/module2/polysaccharides/polymer/pilot.js",
+        "public/ocr-biology-a/module2/polysaccharides/polymer/learning.css",
+        "public/ocr-biology-a/module2/polysaccharides/practice/index.html",
+        "public/ocr-biology-a/module2/polysaccharides/practice/marking.js"
       ]
     },
     {
@@ -567,7 +585,11 @@
         "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.js",
         "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.css",
         "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.js",
-        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.css"
+        "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.css",
+        "public/ocr-biology-a/module2/tests/calibration/index.html",
+        "public/ocr-biology-a/module2/tests/calibration/investigation.js",
+        "public/ocr-biology-a/module2/tests/calibration/investigation.css",
+        "scripts/build-ocr-glucose-calibration.mjs"
       ]
     }
   ],

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const source='data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/';
+const target='public/ocr-biology-a/module2/tests/calibration/';
+let html=readFileSync(source+'index.html','utf8');
+const replace=(a,b)=>{assert(html.includes(a),`Missing source anchor: ${a}`);html=html.replace(a,b);};
+replace('<head>','<head><meta name="robots" content="noindex, nofollow">');
+html=html.replaceAll('https://narajos.com/alevel/glucose-calibration/','https://narajos.com/ocr-biology-a/module2/tests/calibration/');
+replace('<title>Glucose calibration curve (RP11) – Narajos Keystone</title>','<title>Glucose calibration · OCR Biology A working copy</title>');
+replace('in an interactive RP11 simulation','in an interactive glucose-calibration simulation');
+replace('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','href="/ocr-biology-a/module2/tests/" aria-label="OCR Biology A biochemical tests"');
+replace('AQA A-level&nbsp;Biology</span></a>','OCR Biology A</span></a>');
+replace('<p class="crumb"><a href="/alevel/#practical-11">← Back to required practical 11</a></p>','<p class="crumb"><a href="/ocr-biology-a/module2/tests/">← Back to biochemical tests</a></p>');
+replace('<p class="spec">3.6.4.2 · Required practical 11</p>','<p class="spec">OCR Biology A · In development</p>');
+replace('<h1>Glucose calibration curve</h1>','<h1>Glucose calibration curve</h1><p><strong>In development.</strong> The AQA handbook method and readings are credited examples; they are not an OCR requirement.</p>');
+html=html.replaceAll('/alevel/#catchup-a6-glucal','/ocr-biology-a/module2/tests/').replaceAll('/alevel/#practical-11-practice','/ocr-biology-a/module2/tests/');
+html=html.replaceAll('href="/ocr-biology-a/module2/tests/">Worked practice</a>','href="/ocr-biology-a/module2/tests/">Biochemical tests lesson</a>');
+replace('const SKEY="kst-rp11-v3";','const SKEY="narajos.ocr-a.biology.tests.calibration.v1";');
+// Preserve the complete multi-select sets; the source's five-option single-choice
+// task is reduced to four, with the fifth option's teaching retained in feedback.
+for(const tail of [
+  `{t:"Colour after heating",ok:false,fb:"The colour is what you are measuring."}],`,
+  `{t:"Using a 600 nm filter",ok:false,fb:"The handbook's filter for qualitative Benedict's."}],`,
+  `{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],`
+]){assert(html.includes(tail));html=html.replace(tail,tail+'setOk:true,');}
+const fifth=',O("0, 0.25, 0.5, 0.75, 1.0, 1.25","Too narrow: the estimate of 1.3 is beyond the top standard of 1.25.")';
+assert(html.includes(fifth));html=html.replace(fifth,'');
+html=html.replace('Several standards around Y can better define the local curve', 'A range ending at 1.25 mmol dm⁻³ would be too narrow for an estimate of 1.3. Several standards around Y can better define the local curve');
+const files={'index.html':html,'investigation.js':readFileSync(source+'investigation.js','utf8'),'investigation.css':readFileSync(source+'investigation.css','utf8')};
+if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data,`${name} differs`);console.log('OCR glucose calibration matches the copied source and declared adaptations.');}
+else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated hidden OCR glucose-calibration working copy.');}

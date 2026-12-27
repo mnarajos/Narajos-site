@@ -3,9 +3,10 @@
 The full AQA source lesson has been preserved in
 `data/ocr-biology-a/module2/polysac-source.json`: its teaching, 17 original
 Revise questions, an additional photo question and the photo's attribution,
-figures, exam support and seven word-help entries. The captured source has no
-separate Challenge set; do not describe one as copied or silently omit a
-Challenge when building the OCR lesson.
+figures, exam support and seven word-help entries. The captured source has no set in the general Challenge engine, but its
+separate polymer-specificity Challenge and independent practice are linked
+from the AQA lesson. Their sources are preserved in `enzyme-support-source.json`
+and now run on hidden OCR working routes; their scientific review remains open.
 
 OCR H420 specification v4.1 2.1.2(e–g) requires glycosidic-bond synthesis and
 breakdown; the structures of amylose, amylopectin, glycogen and cellulose; and
@@ -31,3 +32,9 @@ OCR's June 2024 mark scheme. The route remains In development: the original
 and new activities still need full individual scientific review.
 The copied original cellulose-chain illustration is also included explicitly;
 the source module is preserved and checked alongside the OCR working copy.
+
+The four new working Challenge questions do not replace the linked original
+polymer-specificity pilot and independent practice. Both now run as full
+copied OCR working activities with separate progress, pending scientific review.
+The previous statement about a missing Challenge referred only to the general
+Challenge engine, not to these separate activities.

@@ -785,6 +785,26 @@ jobs:
           node scripts/check-ocr-monomers-accessibility.mjs
           node scripts/check-ocr-monomers-vocabulary.mjs
 
+  ocr-practical-support:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test copied OCR practical and linked polymer activities
+        run: |
+          node scripts/check-ocr-glucose-calibration.mjs chromium
+          node scripts/check-ocr-polymer-pilot.mjs
+          node scripts/check-ocr-polymer-practice.mjs
+
   alevel-hint-interactions:
     needs: scope
     if: needs.scope.outputs.browser_required == 'true'
@@ -903,7 +923,7 @@ jobs:
 
   chromium-smoke:
     if: ${{ always() }}
-    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, alevel-hint-interactions, chromium-lesson-support]
+    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, ocr-practical-support, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -1016,7 +1036,7 @@ jobs:
   gate:
     name: Browser checks gate
     if: ${{ always() }}
-    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, ocr-practical-support, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -463,14 +463,17 @@
     "Review all original teaching, figures, photo and 18 question positions individually for OCR scope and scientific accuracy.",
     "Review the new original Challenge: no separate source Challenge set was present in the captured AQA lesson.",
     "Check linked materials, word help and mark-scheme evidence.",
-    "Implement full hidden Learn, Revise and Challenge routes, and test source fidelity, accessibility and progress isolation."
+    "Implement full hidden Learn, Revise and Challenge routes, and test source fidelity, accessibility and progress isolation.",
+    "Review the full copied polymer-specificity pilot and independent practice on their hidden OCR working routes; the four new questions do not replace those activities."
   ],
   "changes": [
     "Copied the complete AQA lesson source and recorded that it has no separate Challenge set.",
     "Added distinction between unbranched amylose and branched amylopectin; corrected the copied comparison activity.",
     "Removed the unsupported blanket assertion that separate lists always score nothing.",
     "Added a fourth plausible option to each of two copied comparison questions.",
-    "Added a new, explicitly original working Challenge because the copied AQA source has no separate Challenge set; review remains open."
+    "Added a new, explicitly original working Challenge because the copied AQA source has no separate Challenge set; review remains open.",
+    "Identified the separate AQA polymer-specificity pilot and independent practice after the initial general Challenge-engine capture; their complete source is preserved in enzyme-support-source.json and adaptation remains open.",
+    "Adapted and linked the complete copied polymer-specificity Learn/Challenge pilot and independent practice as hidden OCR working activities with separate progress; scientific review remains open."
   ],
   "challenge": {
     "teaching": "<p>Starch and glycogen store energy; cellulose is structural. Amylose is unbranched, amylopectin and glycogen branch, and cellulose chains are linked by hydrogen bonds.</p>",

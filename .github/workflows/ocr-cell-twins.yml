@@ -26,7 +26,9 @@ jobs:
           node scripts/ocr-molecules-source-copy.mjs --verify
           node scripts/ocr-molecules-expansion-copy.mjs --verify
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
+          node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify
+          node scripts/ocr-replication-support-source-copy.mjs --verify
           node scripts/check-ocr-monomers-working-copy.mjs
           node scripts/check-ocr-sugars-working-copy.mjs
           node scripts/check-ocr-polysaccharides-working-copy.mjs
@@ -43,6 +45,8 @@ jobs:
           node scripts/build-ocr-nucleic-vocabulary.mjs --verify
           node scripts/build-ocr-atp-vocabulary.mjs --verify
           node scripts/build-ocr-tests-vocabulary.mjs --verify
+          node scripts/build-ocr-polymer-pilot.mjs --verify
+          node scripts/build-ocr-polymer-practice.mjs --verify
       - name: Verify copied co-transport independent practice
         run: |
           node scripts/ocr-cotransport-source-copy.mjs --verify

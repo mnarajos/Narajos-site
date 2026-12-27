@@ -24,9 +24,12 @@ remain open. Keep the lesson In development until complete.
 The copied teaching, figures, 18 question positions, credited photo question,
 seven Challenge tasks and word help now have a hidden working route. Its
 original dilution generator has been checked over all 12 source-bank input
-combinations. The separate calibration investigation is not yet adapted or
-linked; it and the full scientific review remain outstanding, so every route is
-labelled In development.
+combinations. The complete copied calibration investigation now runs on a hidden OCR
+working route with separate progress. AQA handbook data retain their source
+credit and are identified as an example, not an OCR requirement. One original
+five-choice question now has four choices, with the removed option’s teaching
+retained in its feedback. Scientific review remains outstanding, so every route
+is labelled In development.
 The copied simulated graph uses quantitative Benedict's reagent and reports
 absorbance of the liquid above the precipitate; its plotted values give 5 mmol
 dm⁻³ at 0.55 and 8 mmol dm⁻³ at 0.37. This is distinct from the separately
