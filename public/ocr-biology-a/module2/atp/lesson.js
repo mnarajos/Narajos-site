@@ -10,8 +10,8 @@ window.OcrAtpCopy = {
     "key": [
       "A molecule of adenosine triphosphate (<b>ATP</b>) is a nucleotide derivative, formed from a molecule of <b>ribose</b>, a molecule of <b>adenine</b> and three <b>phosphate groups</b>. <b>ADP</b> (adenosine diphosphate) also contains ribose and adenine, but has two phosphate groups.",
       "Hydrolysis of ATP to ADP and an inorganic phosphate (Pi) is catalysed by <b>ATP hydrolase</b>. It can be coupled to energy-requiring reactions in cells. For example, the sodium–potassium pump uses ATP directly to move ions against their concentration gradients.",
-      "The Pi released can be used to <b>phosphorylate</b> other compounds, often making them more reactive.",
-      "ATP is resynthesised by the condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during photosynthesis or respiration."
+      "A phosphate group can be transferred from ATP to another compound, <b>phosphorylating</b> it and often making it more reactive.",
+      "ATP can be resynthesised by condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during oxidative phosphorylation or photophosphorylation. Other reactions also regenerate ATP."
     ],
     "gate": "ATP links topic 1 to photosynthesis and respiration in topic 5 and to muscle contraction in topic 6.",
     "st": 2,
@@ -19,12 +19,12 @@ window.OcrAtpCopy = {
   },
   "takeHome": [
     "ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups. ADP has the same sugar and base, with two phosphate groups.",
-    "ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
-    "ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
-    "ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
+    "ATP hydrolysis can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to another compound, often making it more reactive.",
+    "ATP synthase resynthesises ATP by condensation of ADP and Pi during oxidative phosphorylation or photophosphorylation; other reactions also regenerate ATP.",
+    "ATP hydrolase hydrolyses ATP to ADP and Pi; ATP can transfer a phosphate group to another compound."
   ],
   "challenge": {
-    "teaching": "<p>ATP is a nucleotide derivative: ribose, adenine and three phosphate groups. ATP hydrolase hydrolyses ATP to ADP and inorganic phosphate (Pi); this can be coupled to energy-requiring reactions. The Pi can phosphorylate other compounds, often making them more reactive. ATP is resynthesised by condensation of ADP and Pi, catalysed by ATP synthase during photosynthesis and respiration.</p>",
+    "teaching": "<p>ATP is a nucleotide derivative: ribose, adenine and three phosphate groups. ATP hydrolase hydrolyses ATP to ADP and inorganic phosphate (Pi); this can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to other compounds, often making them more reactive. ATP synthase resynthesises ATP from ADP and Pi during oxidative phosphorylation and photophosphorylation; other reactions can also regenerate ATP.</p>",
     "tasks": {
       "at-parts": {
         "route": "challenge",
@@ -118,8 +118,8 @@ window.OcrAtpCopy = {
         "hints": [
           "What happens to ATP, and how is its energy used?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>ATP is hydrolysed (by ATP hydrolase) to ADP and Pi, releasing energy.</li><li>The reaction is coupled to the pump / the energy (or Pi phosphorylating the pump) is used to move the ions.</li></ul>",
-        "model": "ATP hydrolase hydrolyses ATP to ADP and Pi, releasing energy. This reaction is coupled to the pump, so the energy (and the phosphate, which phosphorylates the pump protein) is used to move the ions against their gradients.",
+        "criteria": "<p>Mark points:</p><ul><li>ATP transfers a phosphate group to the pump during its cycle.</li><li>The coupled changes in the pump drive ion movement against the gradients.</li></ul>",
+        "model": "ATP is hydrolysed and a phosphate group is transferred to the pump. This is coupled to changes in the pump’s shape that move sodium and potassium ions against their gradients; phosphate is released later in the cycle.",
         "next": "at-synth"
       },
       "at-synth": {
@@ -158,7 +158,7 @@ window.OcrAtpCopy = {
       "at-phos": {
         "route": "challenge",
         "title": "Phosphorylation",
-        "intro": "<p>Glucose entering a cell is phosphorylated using Pi from ATP.</p>",
+        "intro": "<p>Glucose entering a cell is phosphorylated by transfer of a phosphate group from ATP.</p>",
         "prompt": "Suggest why phosphorylating glucose is useful to the cell.",
         "kind": "choice",
         "choices": [

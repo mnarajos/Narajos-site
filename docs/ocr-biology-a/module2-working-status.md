@@ -90,3 +90,8 @@ OCR work merely because an initial coverage addition exists.
   2.1.2(e–g). Qualified the cellulose-digestion and amylase examples and
   narrowed a claim about chitin. The credited leaf photograph, figures and
   linked Challenge still need their individual review.
+- ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
+  later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
+  ATP synthase as one resynthesis route, clarified phosphate transfer and
+  specified a nucleotide unit within DNA. The copied Challenge and figures
+  still need their full individual review.

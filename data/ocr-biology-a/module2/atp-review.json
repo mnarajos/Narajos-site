@@ -13,8 +13,8 @@
     "key": [
       "A molecule of adenosine triphosphate (<b>ATP</b>) is a nucleotide derivative, formed from a molecule of <b>ribose</b>, a molecule of <b>adenine</b> and three <b>phosphate groups</b>. <b>ADP</b> (adenosine diphosphate) also contains ribose and adenine, but has two phosphate groups.",
       "Hydrolysis of ATP to ADP and an inorganic phosphate (Pi) is catalysed by <b>ATP hydrolase</b>. It can be coupled to energy-requiring reactions in cells. For example, the sodium–potassium pump uses ATP directly to move ions against their concentration gradients.",
-      "The Pi released can be used to <b>phosphorylate</b> other compounds, often making them more reactive.",
-      "ATP is resynthesised by the condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during photosynthesis or respiration."
+      "A phosphate group can be transferred from ATP to another compound, <b>phosphorylating</b> it and often making it more reactive.",
+      "ATP can be resynthesised by condensation of ADP and Pi, catalysed by <b>ATP synthase</b> during oxidative phosphorylation or photophosphorylation. Other reactions also regenerate ATP."
     ],
     "gate": "ATP links topic 1 to photosynthesis and respiration in topic 5 and to muscle contraction in topic 6.",
     "st": 2,
@@ -33,7 +33,7 @@
         "Diffusion"
       ],
       "a": 0,
-      "why": "Respiration releases energy from glucose. At A-level, that energy is used to make ATP."
+      "why": "Respiration releases energy from glucose. Some of this energy is used to make ATP."
     },
     {
       "t": "tap",
@@ -139,12 +139,12 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about ATP.",
-      "text": "ATP is made of {adenine}, ribose and three phosphate groups. It is hydrolysed to ADP and Pi by ATP {hydrolase}. ATP is resynthesised by the {condensation} of ADP and Pi, catalysed by ATP {synthase}.",
+      "text": "ATP is made of {adenine}, ribose and three phosphate groups. It is hydrolysed to ADP and Pi by ATP {hydrolase}. ATP can be resynthesised from ADP and Pi by {condensation}, for example catalysed by ATP {synthase}.",
       "extra": [
         "deoxyribose",
         "hydrolysis"
       ],
-      "why": "Spec wording: hydrolysis catalysed by ATP hydrolase; resynthesis by condensation, catalysed by ATP synthase."
+      "why": "ATP hydrolase catalyses ATP hydrolysis. ATP synthase catalyses ATP synthesis in oxidative phosphorylation and photophosphorylation; other reactions can also make ATP."
     },
     {
       "t": "mcq",
@@ -164,7 +164,7 @@
         "Phosphorylation adds a phosphate group. ATP synthase catalyses ATP formation from ADP and Pi during respiration and photosynthesis.",
         "Phosphorylation adds phosphate."
       ],
-      "why": "The Pi released when ATP is hydrolysed can be used to phosphorylate other compounds, often making them more reactive."
+      "why": "ATP can transfer a phosphate group to another compound, phosphorylating it and often making it more reactive."
     },
     {
       "t": "mcq",
@@ -183,7 +183,7 @@
         "ATP is made by condensation of ADP and Pi.",
         "ATP contains ribose and adenine."
       ],
-      "why": "Like a nucleotide it has a base (adenine), a pentose sugar (ribose) and phosphate – but three phosphates."
+      "why": "ATP has a base (adenine), the pentose sugar ribose and three phosphate groups."
     },
     {
       "t": "mcq",
@@ -212,7 +212,7 @@
         "ATP is hydrolysed to ADP and Pi",
         "by the enzyme ATP hydrolase",
         "The hydrolysis is coupled to an energy-requiring reaction",
-        "The Pi can phosphorylate another compound, making it more reactive"
+        "ATP can transfer a phosphate group to another compound, often making it more reactive"
       ]
     },
     {
@@ -240,7 +240,7 @@
       "decoys": [
         "Removing phosphate from glucose to release energy"
       ],
-      "why": "ATP is resynthesised by ATP synthase during respiration and photosynthesis. Pi released by hydrolysis can phosphorylate other compounds."
+      "why": "ATP synthase resynthesises ATP during oxidative phosphorylation and photophosphorylation. ATP can transfer a phosphate group to another compound."
     },
     {
       "t": "pick",
@@ -366,10 +366,10 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Use the diagram. Give two ways in which the structure of ATP differs from that of a DNA nucleotide.",
+      "q": "Use the diagram. Give two ways in which ATP differs from a nucleotide unit within a DNA strand.",
       "marks": [
         "ATP contains ribose, whereas a DNA nucleotide contains deoxyribose",
-        "ATP has three phosphate groups, whereas a DNA nucleotide has one"
+        "ATP has three phosphate groups, whereas a nucleotide unit within a DNA strand has one"
       ],
       "why": "Write each difference as a comparison.",
       "fig": "atpFig"
@@ -405,7 +405,7 @@
   ],
   "photos": {},
   "challenge": {
-    "teaching": "<p>ATP is a nucleotide derivative: ribose, adenine and three phosphate groups. ATP hydrolase hydrolyses ATP to ADP and inorganic phosphate (Pi); this can be coupled to energy-requiring reactions. The Pi can phosphorylate other compounds, often making them more reactive. ATP is resynthesised by condensation of ADP and Pi, catalysed by ATP synthase during photosynthesis and respiration.</p>",
+    "teaching": "<p>ATP is a nucleotide derivative: ribose, adenine and three phosphate groups. ATP hydrolase hydrolyses ATP to ADP and inorganic phosphate (Pi); this can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to other compounds, often making them more reactive. ATP synthase resynthesises ATP from ADP and Pi during oxidative phosphorylation and photophosphorylation; other reactions can also regenerate ATP.</p>",
     "tasks": {
       "at-parts": {
         "route": "challenge",
@@ -499,8 +499,8 @@
         "hints": [
           "What happens to ATP, and how is its energy used?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>ATP is hydrolysed (by ATP hydrolase) to ADP and Pi, releasing energy.</li><li>The reaction is coupled to the pump / the energy (or Pi phosphorylating the pump) is used to move the ions.</li></ul>",
-        "model": "ATP hydrolase hydrolyses ATP to ADP and Pi, releasing energy. This reaction is coupled to the pump, so the energy (and the phosphate, which phosphorylates the pump protein) is used to move the ions against their gradients.",
+        "criteria": "<p>Mark points:</p><ul><li>ATP transfers a phosphate group to the pump during its cycle.</li><li>The coupled changes in the pump drive ion movement against the gradients.</li></ul>",
+        "model": "ATP is hydrolysed and a phosphate group is transferred to the pump. This is coupled to changes in the pump’s shape that move sodium and potassium ions against their gradients; phosphate is released later in the cycle.",
         "next": "at-synth"
       },
       "at-synth": {
@@ -539,7 +539,7 @@
       "at-phos": {
         "route": "challenge",
         "title": "Phosphorylation",
-        "intro": "<p>Glucose entering a cell is phosphorylated using Pi from ATP.</p>",
+        "intro": "<p>Glucose entering a cell is phosphorylated by transfer of a phosphate group from ATP.</p>",
         "prompt": "Suggest why phosphorylating glucose is useful to the cell.",
         "kind": "choice",
         "choices": [
@@ -603,9 +603,9 @@
   },
   "takeHome": [
     "ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups. ADP has the same sugar and base, with two phosphate groups.",
-    "ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
-    "ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
-    "ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
+    "ATP hydrolysis can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to another compound, often making it more reactive.",
+    "ATP synthase resynthesises ATP by condensation of ADP and Pi during oxidative phosphorylation or photophosphorylation; other reactions also regenerate ATP.",
+    "ATP hydrolase hydrolyses ATP to ADP and Pi; ATP can transfer a phosphate group to another compound."
   ],
   "sourceExamNotes": [
     [
@@ -646,7 +646,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 2,
@@ -671,17 +671,17 @@
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 8,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 9,
@@ -691,12 +691,12 @@
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 12,
@@ -726,7 +726,7 @@
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
     },
     {
       "position": 18,
@@ -743,6 +743,7 @@
     "Copied the full AQA ATP source lesson first.",
     "Reframed the copied energy-conservation question as scientific reasoning rather than an uncited OCR marking claim.",
     "Qualified a distractor about enzyme catalysis to avoid implying chemical ATP hydrolysis is impossible without an enzyme.",
-    "Made the OCR-specified composition of ADP explicit and added two questions."
+    "Made the OCR-specified composition of ADP explicit and added two questions.",
+    "Qualified ATP synthase as one route of ATP resynthesis, clarified phosphate transfer and distinguished a nucleotide unit within DNA from a free nucleotide."
   ]
 }
