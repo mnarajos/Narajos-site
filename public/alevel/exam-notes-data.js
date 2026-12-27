@@ -1,4 +1,5 @@
-/* Examiner's report notes for A-level Learn pages. Each key is topic-lesson (for example a1-nucleic).
+/* Learner-facing exam guidance. Evidence retained in docs/review-evidence/alevel-exam-notes-source.txt.
+   Examiner's report notes for A-level Learn pages. Each key is topic-lesson (for example a1-nucleic).
    Each entry is [note text, phrase]: the note is shown straight after the Learn paragraph that contains the phrase
    (a regular expression, case-insensitive). An optional third item replaces the heading “Examiner’s report”, for a
    warning that does not come from an examiners’ report. Placed by take-home.js. */
@@ -16,61 +17,61 @@
     ],
     "p3s-practical": [
       ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "is a separate test in which the factor"],
-      ["‘As a control’ or ‘to compare’ on its own did not earn the mark in June 2023 (Q06.2) or June 2024 (Q02.3). Say what the control shows, for example that the factor, and not something else, caused the change. For variables to keep constant, ‘other than those stated’ means do not repeat the ones in the question.", "A good control changes"],
+      ["Explain what the control shows, such as whether the factor being tested caused the change. When asked for variables other than those stated, do not repeat the ones in the question.", "A good control changes"],
       ["AQA defines valid, repeatable and reproducible. It does not define \u2018reliable\u2019, so say repeatable or reproducible, whichever you mean.", "a different person, or different equipment"]
     ],
     "p3s-graphstats": [
-      ["In June 2023 only 30% of students gained all three marks for drawing a graph (Q06.3). Common faults were awkward or non-linear scales and standard deviation bars that did not match the data they belonged to.", "Choose a linear scale"],
-      ["AQA accepts both ‘reject the null hypothesis’ and ‘accept the null hypothesis’ (June 2024 Paper 2 used both in one question). Whichever you write, say what it means: the difference is significant, or it is not significant. AQA also accepts ‘not due to chance’ for ‘significant’.", "At the stated threshold"],
-      ["AQA examiners report that students often write ‘no stats test’ even when the question gives a test result or says not to mention tests. In 2022 many mixed up P > 0.05 with P > 0.5, and the marks went to answers about the difference between groups, not ‘the results’.", "The P value is the probability"],
-      ["In June 2023 only 15% gained both marks for working back from a colony count to the original culture (Q03.2). The common wrong answers were the mean on its own, or the mean multiplied by 100 000 and nothing else. Use every number the question gives, and show each step.", "multiply the colonies counted"]
+      ["Use a linear scale and plot each standard deviation bar against the correct data point.", "Choose a linear scale"],
+      ["State whether the difference is significant at the given threshold and explain what that means for the null hypothesis.", "At the stated threshold"],
+      ["Use the test result given in the question. Read the P value carefully and name the difference between the groups.", "The P value is the probability"],
+      ["Use every relevant number when working back from a colony count and show each step.", "multiply the colonies counted"]
     ],
     "p3s-stats": [
-      ["AQA accepts both ‘reject the null hypothesis’ and ‘accept the null hypothesis’ (June 2024 Paper 2 used both in one question). Whichever you write, say what it means: the difference is significant, or it is not significant. AQA also accepts ‘not due to chance’ for ‘significant’.", "At the stated threshold"],
-      ["In June 2025 many students wrote ‘the results are significant’ for P < 0.01 and did not say what was significant (Q02.3). Name the difference or the correlation, and say it is significant at the stated level.", "The P value is the probability"]
+      ["State whether the difference is significant at the given threshold and explain what that means for the null hypothesis.", "At the stated threshold"],
+      ["Name the difference or correlation and state whether it is significant at the specified level.", "The P value is the probability"]
     ],
     "p3s-logscale": [
-      ["In June 2025 (Q01.2) many students used the calculator’s log button when the question needed the 10ˣ button. Others gave the number they read off a log axis without converting it back to the real value.", "log₁₀ scale"]
+      ["To recover a value from its base-10 logarithm, use the 10ˣ function. Convert a value read from a logarithmic axis when needed.", "log₁₀ scale"]
     ],
     "p3e-evidence": [
-      ["AQA examiners ask for figures from the data when you use or justify it. In June 2023 (Q06.4) this was generally not done, or not done correctly, and in 2025 (Q04.4) many described the data when asked to explain a decision.", "Quote values from the table"],
-      ["Reports from 2022 to 2025 criticise rote criticisms: ‘no stats test’, ‘small sample size’ and ‘no control’ written when the question already gave one. In 2025 students were told not to mention sample size and did. Examiners also say to assume the scientists did the work correctly unless the question says otherwise.", "apply to the data in the question"],
-      ["‘Small sample size’ on its own does not earn the mark. AQA reports (2022, 2025) want you to check it applies, and to say why it matters, for example that the sample may not be representative.", "representative sample"],
-      ["In June 2025 (Q06.7) many students wrote ‘correlation does not equal causation’ without using the information given. In June 2024 (Q06.5, Q06.6) many ignored the time scale on the axis and suggested a species had evolved in 30 years. Name a real alternative factor, and check the time scale.", "Do not extend a conclusion beyond the data"]
+      ["Quote relevant figures when using data to justify a decision, and explain how they support it.", "Quote values from the table"],
+      ["Check that a limitation applies to the investigation described. Follow any restrictions in the question and do not assume an error without evidence.", "apply to the data in the question"],
+      ["Check that sample size is a limitation and explain why it matters, for example because the sample may not be representative.", "representative sample"],
+      ["Use the information given to suggest a specific alternative explanation for a correlation, and check the time scale before drawing a conclusion.", "Do not extend a conclusion beyond the data"]
     ],
     "p3e-graphread": [
-      ["In June 2024 (Q06.7) some students said the standard deviations showed ‘no significant difference’ while also saying no test had been done, which contradicts itself. Standard deviation bars show spread; a significance claim needs a test.", "When a question explicitly asks you to interpret"]
+      ["Standard deviation bars describe spread. A claim about statistical significance needs an appropriate test.", "When a question explicitly asks you to interpret"]
     ],
     "p3e-wordp3": [
-      ["AQA reports repeat the same command-word faults. Students gave only a suggestion or only an explanation for ‘suggest and explain’ (2023 and 2025: about half scored nothing in 2025 Q05.3), and ignored ‘other than those stated’ or ‘apart from’ (2022, 2023, 2024).", "Evaluation marks depend on precise words"]
+      ["Follow every part of the command: for example, give both a suggestion and an explanation when asked for both. Check phrases such as “other than those stated”.", "Evaluation marks depend on precise words"]
     ],
     "p3w-drills": [
-      ["Most essays stall at 15. In June 2022, 68% of students scored no higher, and reports from 2022 to 2025 give the same reason: the importance was missing or only at GCSE depth.", "How the mark is decided"],
-      ["Every report from 2022 to 2025 says introductions and conclusions earn no marks and use up time. In 2024 and 2025 most essays ran to six to nine pages, more than 45 minutes allows.", "No introduction or conclusion"],
-      ["Wrong verbs cost marks. In June 2024 examiners saw water moving by active transport and ions moving by osmosis.", "One vague word"],
-      ["In June 2024 examiners saw reduced NADP described as providing energy like ATP, and ATP described as pumping hydrogen ions in the electron transfer chain.", "Every fix names"],
-      ["In June 2023, students wrote at length about a loosely linked topic, such as glycolysis after sodium–glucose co-transport. This was marked as irrelevant.", "does this help answer the title"],
-      ["In June 2022 examiners quoted ‘without respiration we would die’ as a theme point that was too shallow to credit at A-level.", "Longer is not deeper"],
-      ["June 2025 significant errors included hydrogen bonds or water being hydrolysed, and myosin heads binding to actin by condensation.", "AQA examiners report seeing"]
+      ["Explain the biological importance of each example at A-level depth.", "How the mark is decided"],
+      ["Use the available time to develop relevant biological points; an introduction or conclusion does not earn marks on its own.", "No introduction or conclusion"],
+      ["Choose accurate verbs: water moves by osmosis, while active transport moves substances against their concentration gradient.", "One vague word"],
+      ["Reduced NADP and ATP have different roles. Describe how electron transfer establishes the proton gradient and how ATP is made.", "Every fix names"],
+      ["Develop an idea only while it helps answer the essay title.", "does this help answer the title"],
+      ["Explain a specific biological consequence at A-level depth rather than making a broad statement.", "Longer is not deeper"],
+      ["Hydrogen bonds can be broken; water is used in hydrolysis. Myosin heads bind to actin, not by condensation.", "AQA examiners report seeing"]
     ],
     "p3w-paragraph": [
-      ["In June 2022 many described protein synthesis at length and mentioned ATP only at the end. In June 2025 a page on synaptic transmission mentioned hydrolysis only in its last lines.", "must develop the biology"],
-      ["In June 2022 some tried to show importance by moving to another topic and describing it in detail, without ever linking back to the title. Make the link, then stop.", "Stop when the consequence"],
-      ["In June 2023, for the importance of membranes in cells, some wrote about the whole organism, such as running from predators, and not about the cell.", "only answer half the title"],
-      ["In June 2025 examiners reported that students wrote everything they knew about a topic instead of selecting. A precise first sentence tells you what to leave out.", "help because a precise claim"],
-      ["In June 2024, essays on phosphorus-containing substances that wrote only about ATP limited what they could show. Read every word of the title before choosing.", "Read the title word by word"]
+      ["Develop the biology and link the mechanism to the essay title throughout the paragraph.", "must develop the biology"],
+      ["Make the link back to the title, then stop before unrelated detail.", "Stop when the consequence"],
+      ["Match the scale of the explanation to the title, such as the function of a cell rather than the whole organism.", "only answer half the title"],
+      ["Select the detail that supports a precise claim linked to the title.", "help because a precise claim"],
+      ["Read the whole title and choose a suitable range of relevant examples.", "Read the title word by word"]
     ],
     "p3w-planning": [
-      ["In June 2024 students counted parts of one topic as separate topics: haemoglobin, blood circulation, the cardiac cycle and tissue fluid. The same happened with xylem and phloem, and with gas exchange in different organisms.", "one section count as one area"],
-      ["In June 2023 examiners saw ideas that stayed at GCSE level, such as food chains, the carbon cycle, and camel and polar bear adaptations. Choose areas you can explain at A-level depth.", "Choose ideas you know securely"],
-      ["In June 2022, for ‘The importance of cycles in biology’, some outlined all of photosynthesis or respiration. The title asked about cycles, so this was irrelevant.", "Choose between two titles"],
-      ["In June 2024 some wrote three to four pages on protein synthesis that could have been summarised in half a page. A few ordered notes keep the detail that matters.", "Three or four brief notes"]
+      ["Choose distinct areas of the course rather than counting closely related examples as separate areas.", "one section count as one area"],
+      ["Choose examples that you can explain at A-level depth.", "Choose ideas you know securely"],
+      ["Select the part of a process that directly answers the title.", "Choose between two titles"],
+      ["Brief notes can help select relevant detail and keep the essay focused.", "Three or four brief notes"]
     ],
     "p3w-writing": [
-      ["Muscle contraction often goes wrong. In June 2024 examiners saw ATP hydrolysis used to explain every part of it. Say which step ATP is needed for.", "whole paragraph"],
-      ["In June 2025 some tried to link their areas to each other, which led to weak, forced links. Each area only needs to link to the title.", "both answering the same title"],
-      ["In June 2024 some essays that had reached 24 or 25 marks then added weaker, irrelevant paragraphs, which dropped their level.", "deserves a place"],
-      ["In June 2025 some wrote about six or more topics in little detail, instead of four at the right depth.", "four developed areas beat six"]
+      ["State the specific step of muscle contraction for which ATP is needed.", "whole paragraph"],
+      ["Link each area to the essay title; do not force links between unrelated examples.", "both answering the same title"],
+      ["Include a paragraph only when it adds accurate, relevant biology.", "deserves a place"],
+      ["Develop a suitable range of relevant areas at A-level depth.", "four developed areas beat six"]
     ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]

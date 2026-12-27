@@ -768,7 +768,10 @@ function inputForm(q,answer){
  if(q.type==="order")return orderForm(q,answer);
  if(q.type==="sort")return sortForm(q,answer);
  if(q.type==="match")return matchForm(q,answer);
- if(q.type==="number")return '<label class="k-field">Your calculation'+(q.answerUnit?' · '+esc(q.answerUnit):'')+'<input id="k-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the number" value="'+esc(answer.text||"")+'"></label>';
+ if(q.type==="number"){
+  var qty=NarajosAssessment.quantityInfo(q.answerUnit,q.stem);
+  return '<label class="k-field" for="k-number">Your calculation</label><div class="k-number-row">'+(qty.prefix?'<span aria-hidden="true">'+esc(qty.prefix)+'</span>':'')+'<input id="k-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the number" value="'+esc(answer.text||"")+'">'+(qty.unit?'<span>'+esc(qty.unit)+'</span>':'')+'</div><p>'+esc(qty.hint)+'</p>';
+ }
  if(q.type==="short")return '<label class="k-field">Your answer<input id="k-text" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="'+esc(answer.text||"")+'"></label>';
  // "State" and "Outline" questions do not ask for an explanation.
  return '<label class="k-field">'+(q.tariff?"Your answer":"Explain in your own words")+'<textarea id="k-written" rows="'+(q.marks?12:5)+'" placeholder="'+(q.tariff?"Write your answer before you see the points":"Write an explanation before seeing the suggested points")+'">'+esc(answer.text||"")+'</textarea></label>';

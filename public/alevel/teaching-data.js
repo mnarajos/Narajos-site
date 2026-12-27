@@ -574,7 +574,7 @@ window.ALevelTeachingFamilies = {
     topics: ["a2"],
     papers: ["p1", "p3"],
     principle:
-      "Magnification = ⟦image size|actual size⟧, with both in the same unit. Resolution is how close two objects can be and still be seen as separate.",
+      "Use the same unit for image size and actual size.\nmagnification = ⟦image size|actual size⟧\nResolution is how close two objects can be and still be seen as separate.",
     figureFamily: "micro",
     keyFigure: 0,
     stepFigures: [null, 0, 1, 2, 3, 0, null],
@@ -590,7 +590,7 @@ window.ALevelTeachingFamilies = {
     ],
     model: [
       "",
-      "Magnification is how many times bigger the image is than the real object: magnification = ⟦image size|actual size⟧.",
+      "Magnification compares image size with actual size.\nmagnification = ⟦image size|actual size⟧",
       "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
       "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
       "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives 3D images of surfaces. Both need a vacuum, so the specimens are dead.",
@@ -598,8 +598,8 @@ window.ALevelTeachingFamilies = {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
+      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "unit": "µm", "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Rearrange the equation: actual size is image size divided by magnification."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
       {"label": "Quick check", "kind": "number", "prompt": "Convert 2.5 mm into µm.", "answer": 2500, "why": "2.5 × 1000 = 2500 µm.", "hints": ["µm is the smaller unit, so multiply by 1000."], "unit": "µm", "numberFeedback": {"0.0025": "Going to a smaller unit, multiply by 1000.", "250": "Multiply by 1000, not 100."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."], ["Their lenses are made of better glass", "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which microscope gives a 3D image of a cell's surface?", "options": [["TEM", "TEM gives 2D images of thin sections."], ["SEM", ""], ["Light microscope", "Light microscopes do not give 3D surface images at this detail."]], "answer": 1, "why": "SEM scans the surface to give a 3D image.", "hints": ["Compare how the electron microscopes examine a specimen."]},

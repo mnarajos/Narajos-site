@@ -55,7 +55,7 @@ try {
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${key} ${n}: fits ${width}px`);
       if (width === 320) {
         await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });

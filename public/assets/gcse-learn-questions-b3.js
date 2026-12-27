@@ -365,7 +365,7 @@ export const gcseLearnQuestionsB3 = {
     ["A contraceptive pill", "The hormones in the pill stop eggs maturing. The pill is not a barrier."],
     ["A skin patch", "A skin patch slowly releases progesterone, which stops eggs maturing and being released."],
     ["A spermicidal agent", "A spermicidal agent kills or disables sperm. It is not a barrier."]],
-   ["How can a copper intrauterine device (IUD) prevent pregnancy?", "The copper stops sperm from reaching and fertilising an egg", "AQA's June 2022 mark scheme credits copper stopping the passage of sperm. It also credits an IUD that prevents an embryo implanting, or that releases a hormone.",
+   ["How can a copper intrauterine device (IUD) prevent pregnancy?", "The copper stops sperm from reaching and fertilising an egg", "Copper impairs sperm movement and helps prevent fertilisation. Some intrauterine devices also prevent implantation or release a hormone.",
     ["The copper inhibits FSH, so that no eggs mature in the ovary", "Hormones in the pill do this. Copper is not a hormone."],
     ["The device covers the opening of the uterus to keep sperm out", "This describes a diaphragm. An IUD is placed inside the uterus."],
     ["The device blocks the oviducts, so eggs cannot pass along them", "This describes female sterilisation."]],
@@ -403,8 +403,8 @@ export const gcseLearnQuestionsB3 = {
     ["It is unnatural, so some people think that it is wrong to use it", "“Unnatural” gives no reason, so it gains no mark."]],
    ["A student writes: “IVF is unethical.” Why does this gain no mark?", "It does not give the reason for the objection", "The student could add that unused embryos may be destroyed, and that some people believe an embryo is a potential life.",
     ["It is an opinion, so it can never gain a mark", "An ethical objection can gain a mark when its reason is given."],
-    ["It should say that the embryo cannot consent", "AQA did not credit this in June 2023. It credited embryos that are created but not used."],
-    ["It should say that IVF makes “designer babies”", "IVF does not change the genes of an embryo. AQA did not credit this in June 2023."]]
+    ["It should say that the embryo cannot consent", "A clear objection is that unused embryos may be destroyed."],
+    ["It should say that IVF makes “designer babies”", "IVF does not change the genes of an embryo."]]
   ],
   apply: ["A woman's ovaries release eggs, but her oviducts are blocked. Which treatment could help her, and why?", "IVF, because the eggs are fertilised outside her body", "Sperm cannot reach an egg through a blocked oviduct. In IVF, the eggs are collected and fertilised in the laboratory.",
    ["A fertility drug, because it opens her blocked oviducts", "FSH and LH act on the ovaries. They do not open blocked oviducts."],

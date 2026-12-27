@@ -34,7 +34,7 @@ const slashCases = [
 ];
 for (const [input, want] of slashCases) assert.equal(show(allParts(input)), want, input);
 const site = await servePublic();
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
 try {
   for (const width of [320, 390, 1024]) {
     const page = await (await browser.newContext({viewport: {width, height: 800}})).newPage();
@@ -44,14 +44,17 @@ try {
     // Text written after the page loaded (as hints and feedback are) is converted too.
     await page.evaluate(() => {
       const d = document.createElement('div'); d.id = 'frac-test';
-      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="eqkeep">Clue: Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.</p><p id="e">Chance = 1/4 and m/s stays</p>';
+      d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="eqkeep">Clue: Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.</p><p id="e">Chance = 1/4 and m/s stays</p><p id="reaction">Example: 2H2 + O2 → 2H2O. The water forms.</p>';
       document.body.prepend(d);
     });
     await page.waitForSelector('#a .frac');
     await page.waitForSelector('#eqlong .frac');
     assert.equal(await page.locator('#eqlong .frac-eq').count(), 1, 'a long equation with a fraction sits on its own line');
     assert.equal(await page.locator('#eqkeep .frac').count(), 1, 'a fraction after the equation words is never dropped');
-    assert.equal(await page.locator('#eqshort .frac-eq').count(), 0, 'a very short equation stays in the sentence');
+    assert.equal(await page.locator('#eqshort .frac-eq').count(), 1, 'a short equation also has its own line');
+    assert(!/[.,;:]$/.test((await page.locator('#eqlong .frac-eq').innerText()).trim()), 'equations have no attached punctuation');
+    assert.equal(await page.locator('#reaction .rxn-eq').count(),1, 'reaction has its own line');
+    assert(!/[.,;:]$/.test((await page.locator('#reaction .rxn-eq').innerText()).trim()), 'reaction has no attached punctuation');
     const row = await page.evaluate(() => {
       const eq = document.querySelector('#eqlong .frac-eq'), f = eq.querySelector('.frac'), r = f.getBoundingClientRect();
       const nbs = eq.querySelectorAll('.frac-nb'), t = nbs[nbs.length - 1].firstChild, i = t.nodeValue.indexOf('='), rg = document.createRange(); rg.setStart(t, i); rg.setEnd(t, i + 1);
