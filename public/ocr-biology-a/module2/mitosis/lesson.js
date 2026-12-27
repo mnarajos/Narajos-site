@@ -15,7 +15,8 @@ window.OcrMitosisCopy = {
       "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
       "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
-      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall."
+      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall.",
+      "Mitosis followed by cell division contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
     ],
     "gate": "Compare the behaviour of chromosomes in mitosis with their behaviour in meiosis.",
     "st": 2,
@@ -26,7 +27,8 @@ window.OcrMitosisCopy = {
     "Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
     "Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
     "Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis.",
+    "Mitosis contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi."
   ],
   "challenge": {
     "teaching": "<p>DNA replicates in interphase, so each chromosome normally has two identical sister chromatids. Prophase: chromosomes condense, the nuclear envelope breaks down and the spindle forms. Metaphase: chromosomes line up at the equator on spindle fibres. Anaphase: centromeres divide and chromatids are pulled to opposite poles. Telophase: nuclear envelopes reform. Cytokinesis divides the cytoplasm, normally giving two genetically identical cells. Prokaryotes divide by binary fission.</p>",

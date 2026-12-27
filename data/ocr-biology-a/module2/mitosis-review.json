@@ -18,7 +18,8 @@
       "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
       "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
-      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall."
+      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall.",
+      "Mitosis followed by cell division contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
     ],
     "gate": "Compare the behaviour of chromosomes in mitosis with their behaviour in meiosis.",
     "st": 2,
@@ -461,6 +462,20 @@
       "a": 0,
       "why": "A cell plate forms between the daughter nuclei and develops into a new cell wall.",
       "hintPrompt": "Think about how a plant cell divides when it has a rigid cell wall."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which processes can involve mitosis?",
+      "opts": [
+        "Growth, tissue repair and asexual reproduction",
+        "Only the production of gametes by meiosis",
+        "Only fertilisation",
+        "Only binary fission in bacteria"
+      ],
+      "a": 0,
+      "why": "Mitosis followed by cell division contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi.",
+      "hintPrompt": "Think about processes that produce more genetically similar cells."
     }
   ],
   "photos": {
@@ -653,7 +668,8 @@
     "Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
     "Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
     "Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis.",
+    "Mitosis contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi."
   ],
   "sourceExamNotes": [
     [
@@ -791,6 +807,11 @@
       "position": 20,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.6(c); individual scientific and wording review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; H420 v4.1 2.1.6(e)."
     }
   ],
   "changes": [
