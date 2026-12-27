@@ -732,25 +732,62 @@
         "scripts/ocr-diversity-support-source-copy.mjs",
         "scripts/ocr-diversity-lessons-source-copy.mjs"
       ]
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqaTopic": "a4",
+      "aqaConcept": "meiosisvar",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/meiosis-variation/",
+      "sources": [
+        "public/alevel/questions/a4.js",
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-genetics-figures.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/lesson-challenges/topic4.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/vocabulary-topics-1-4.js",
+        "public/assets/catchup-visuals.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/meiosisvar-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/meiosis-variation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/meiosisvar-review.json",
+      "vocabularyGroup": "meiosisvar",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/meiosis-variation/trial.js",
+        "public/ocr-biology-a/module2/meiosis-variation-vocabulary.js",
+        "scripts/build-ocr-meiosis-variation-vocabulary.mjs",
+        "data/ocr-biology-a/module2/diversity-support-source.json",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "scripts/ocr-diversity-support-source-copy.mjs",
+        "scripts/ocr-diversity-lessons-source-copy.mjs"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "b3246d2e839b10088e54c2b2613f8f0a5fc92cec25d6f4c487975bf6222b54a8",
+      "ocr": "0c54793fe18f71546a8bac9371d69f4e83e40837efd9b179b047fd87779524b6",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "44d69931b9e6fd8220c1bdca9fd1aab9c983d518ced1822b3e89e7b8778d5aca",
+      "ocr": "4067c46cf36db0308d2ca0d7b256e45db2143e4a16ad0e1081296c15488956bb",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "e67d9534b0b3b89d6945acf8854e2f5e5129803bca6cb031f63d64aa1d9f40ab",
+      "ocr": "01bb94dd26f2b3a9a50d90961191b85e7ea7f1fd59afd9284386104eaf0503b3",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

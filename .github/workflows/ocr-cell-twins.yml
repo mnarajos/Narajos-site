@@ -41,6 +41,8 @@ jobs:
           node scripts/check-ocr-mitosis-working-copy.mjs
           node scripts/check-ocr-mitindex-working-copy.mjs
           node scripts/check-ocr-meiosis-working-copy.mjs
+          node scripts/check-ocr-meiosis-variation-working-copy.mjs
+          node scripts/check-ocr-meiosis-variation-generator.mjs
           node scripts/check-ocr-mitindex-generator.mjs
           node scripts/ocr-mitosis-figures-source-copy.mjs --verify
           node scripts/build-ocr-root-tip-simulation.mjs --verify
@@ -57,6 +59,7 @@ jobs:
           node scripts/build-ocr-mitosis-vocabulary.mjs --verify
           node scripts/build-ocr-mitindex-vocabulary.mjs --verify
           node scripts/build-ocr-meiosis-vocabulary.mjs --verify
+          node scripts/build-ocr-meiosis-variation-vocabulary.mjs --verify
           node scripts/build-ocr-polymer-pilot.mjs --verify
           node scripts/build-ocr-polymer-practice.mjs --verify
       - name: Verify copied co-transport independent practice

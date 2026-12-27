@@ -21,6 +21,11 @@ scope are complete.
 
 The copied introductory lesson now has a hidden working route with its original
 23 question positions, seven original Challenge tasks, original figures and word
-help. Initial teaching of the eight named stages has been added for OCR. The
-separate variation lesson and the full scientific review remain outstanding, so
-all routes are labelled In development.
+help. Initial teaching of the eight named stages has been added for OCR. The full scientific review remains outstanding, so all routes are labelled In
+development.
+
+A second hidden working route now retains the complete copied AQA variation
+lesson, its 16 original question positions, seven original Challenge tasks,
+figures and word help. Both original combination-generator positions were
+checked across all 20 possible inputs. The two lessons remain In development
+pending their complete scientific and OCR scope reviews.

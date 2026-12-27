@@ -8,7 +8,7 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{window.name='kstest';window.__ksNoSupportWait=true;});
  const saved={};
- for(const [slug,id,section,topic='a2'] of [['microscopy','micro','cells'],['eukaryotic','euk','cells'],['prokaryotic','prok','cells'],['membranes','membrane','module2'],['diffusion','diffusion','module2'],['active','active','module2'],['active-challenge','pass2','module2'],['osmosis','osmosis','module2'],['monomers','monopoly','module2','a1'],['sugars','sugars','module2','a1'],['polysaccharides','polysac','module2','a1'],['lipids','lipids','module2','a1'],['nucleic','nucleic','module2','a1'],['atp','atp','module2','a1'],['tests','tests','module2','a1'],['mitosis','mitosis','module2','a2'],['mitindex','mitindex','module2','a2'],['meiosis','meiosis','module2','a4']]){
+ for(const [slug,id,section,topic='a2'] of [['microscopy','micro','cells'],['eukaryotic','euk','cells'],['prokaryotic','prok','cells'],['membranes','membrane','module2'],['diffusion','diffusion','module2'],['active','active','module2'],['active-challenge','pass2','module2'],['osmosis','osmosis','module2'],['monomers','monopoly','module2','a1'],['sugars','sugars','module2','a1'],['polysaccharides','polysac','module2','a1'],['lipids','lipids','module2','a1'],['nucleic','nucleic','module2','a1'],['atp','atp','module2','a1'],['tests','tests','module2','a1'],['mitosis','mitosis','module2','a2'],['mitindex','mitindex','module2','a2'],['meiosis','meiosis','module2','a4'],['meiosis-variation','meiosisvar','module2','a4']]){
   await page.goto(`${base}/ocr-biology-a/${section}/${slug==='active-challenge'?'active':slug}/`);
   await page.locator(`[data-route="${slug==='active-challenge'?'challenge':slug==='osmosis'?'questions':'revise'}"]`).click();
   await page.waitForURL(url=>url.hash==='#lesson-'+topic+'-'+id&&url.searchParams.get('lesson')===slug);
@@ -36,7 +36,7 @@ try {
   await page.waitForURL(url=>url.pathname===`/ocr-biology-a/${section}/${slug==='active-challenge'?'active':slug}/`);
  }
  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-ocr-microscopy-revise-paused-v1')));
- assert(state['a2:micro']&&state['a2:euk']&&state['a2:prok']&&state['a2:membrane']&&state['a2:diffusion']&&state['a2:active']&&state['a2:pass2']&&state['a2:osmosis']&&state['a1:monopoly']&&state['a1:sugars']&&state['a1:polysac']&&state['a1:lipids']&&state['a1:nucleic']&&state['a1:atp']&&state['a1:tests']&&state['a2:mitosis']&&state['a2:mitindex']&&state['a4:meiosis'],'All lesson states should be stored independently');
+ assert(state['a2:micro']&&state['a2:euk']&&state['a2:prok']&&state['a2:membrane']&&state['a2:diffusion']&&state['a2:active']&&state['a2:pass2']&&state['a2:osmosis']&&state['a1:monopoly']&&state['a1:sugars']&&state['a1:polysac']&&state['a1:lipids']&&state['a1:nucleic']&&state['a1:atp']&&state['a1:tests']&&state['a2:mitosis']&&state['a2:mitindex']&&state['a4:meiosis']&&state['a4:meiosisvar'],'All lesson states should be stored independently');
  await page.goto(base+'/ocr-biology-a/cells/microscopy/');await page.locator('[data-route="revise"]').click();await page.waitForSelector('#qf',{timeout:45000});
  assert.equal(await page.locator('#qf legend').innerText(),saved.micro);
  assert.deepEqual(errors,[]);console.log('The OCR cells, membrane, diffusion, active, passage, osmosis and biological molecule lessons retain separate paused questions.');
