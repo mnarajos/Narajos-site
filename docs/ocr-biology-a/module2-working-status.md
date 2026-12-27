@@ -126,6 +126,9 @@ OCR work merely because an initial coverage addition exists.
   and saturation assumptions, experimental controls and endpoint precision;
   checked all eight source rate-generator values. The figures, Challenges and
   linked practicals still need their individual review.
+- Enzyme factors Learn: qualified the first lesson's comparison of competitive
+  and non-competitive inhibitors as the standard reversible models, matching
+  the qualification already present in the second lesson and the Revise bank.
 - Mitosis: compared all 20 working Revise positions with OCR 2.1.6(a–e).
   Distinguished mitosis from cytokinesis, qualified genetic identity and the
   bacterial example, and corrected the homologous-chromosome explanation.
