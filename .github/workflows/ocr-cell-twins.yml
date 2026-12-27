@@ -25,6 +25,8 @@ jobs:
         run: node scripts/ocr-model-cell-source-copy.mjs --verify
       - name: Check diffusion working-copy completeness
         run: node scripts/check-ocr-diffusion-working-copy.mjs
+      - name: Verify OCR diffusion word help
+        run: node scripts/build-ocr-diffusion-vocabulary.mjs --verify
       - name: Verify OCR membrane word help
         run: node scripts/build-ocr-membrane-vocabulary.mjs --verify
       - name: Check the membrane copy review
