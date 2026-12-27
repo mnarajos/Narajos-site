@@ -21,7 +21,7 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2>' + (human ? "" : '<p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p>") + "</div>"; /* Human Biology lessons show no question counters. */
-    if (s.at === 0) h += '<p class="et-intro">' + (n > 1 ? "Each one" : "This question") + ' is based on an error that ' + (human ? "OCR examiners have described" : "AQA examiners have reported") + '. Decide what gains the marks.</p>';
+    if (s.at === 0) h += '<p class="et-intro">Practise giving the detail needed to earn the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark" : " marks") + (q.higher ? ',</span> <span class="et-marks">Higher tier' : "") + ")</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       q.table.rows.map(function (row) { return "<tr>" + row.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : '<th scope="row">' + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
@@ -32,7 +32,7 @@
       (r.wrong > 1 ? '<button type="button" class="' + B + S + '" data-et="show">Show answer</button>' : "") + "</div>";
     if (r.hint && !r.done) h += '<p class="et-hint"><strong>Hint:</strong> ' + esc(q.hint) + "</p>";
     h += '<div class="et-fb" role="status" tabindex="-1">';
-    if (r.done) h += "<p><strong>" + (r.shown ? "Answer: " + esc(q.opts[q.a]) + "." : "Correct.") + "</strong> " + esc(q.why) + '</p><p class="et-write"><strong>Write this in the exam:</strong> ' + esc(q.write) + '</p><p class="et-from">' + esc(q.from) + "</p>";
+    if (r.done) h += "<p><strong>" + (r.shown ? "Answer: " + esc(q.opts[q.a]) + "." : "Correct.") + "</strong> " + esc(q.why) + '</p><p class="et-write"><strong>Write this in the exam:</strong> ' + esc(q.write) + "</p>";
     else if (r.checked) h += "<p>" + (r.pick === null ? "Choose an answer first." : "<strong>Not quite.</strong> " + esc(q.fb[r.pick]) + " Try again.") + "</p>";
     h += "</div>";
     if (n > 1) h += '<div class="et-row et-nav">' + (s.at ? '<button type="button" class="' + B + S + '" data-et="prev">Previous question</button>' : "") + (s.at < n - 1 ? '<button type="button" class="' + B + S + ' et-next" data-et="next">Next question</button>' : "") + "</div>";

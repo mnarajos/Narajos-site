@@ -69,7 +69,7 @@ try {
       assert.equal(await box.locator('.stepwork li').count(), n, `${where}: finished steps stay as working`);
       await act.click(); assert.match(await msg.innerText(), /first\./);
       if (s.opts) await box.locator('input[value="2"]').check(); else await box.locator('#stepin').fill(String(s.slips.length ? s.slips[0][0] : 987654));
-      await act.click(); assert.match(await msg.innerText(), /^Not quite\. .{15,} Try again\.$/s, `${where} step ${n + 1}`); await fits();
+      await act.click(); assert.match(await msg.innerText(), /^Not quite\.\s+.{15,}\s+Try again\.$/s, `${where} step ${n + 1}`); await fits();
       await answer(s);
     }
     assert.equal(await box.locator('.stepwork li').count(), q.steps.length, `${where}: full working at the end`);

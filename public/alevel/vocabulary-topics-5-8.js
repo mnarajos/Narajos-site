@@ -250,7 +250,7 @@
     status: "core", support: "increased", prerequisites: ["a2-diffusion"],
     meaning: "A membrane protein that transfers glucose across the membrane by facilitated diffusion, down its concentration gradient. GLUT4 is a glucose carrier in muscle and fat cells.",
     here: "For insulin-stimulated glucose uptake, AQA accepts ‘glucose carrier’ or ‘glucose channel’. We use glucose carrier because GLUT4 is a carrier, rather than a channel.",
-    example: "June 2019 A-level Paper 2, question 05.3 explicitly accepts carrier proteins or GLUT4 for channel proteins.",
+    example: "GLUT4 is a carrier protein that transports glucose across a membrane.",
     sources: ["https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF"],
     catchup: "#catchup-a6-glucose"
   });

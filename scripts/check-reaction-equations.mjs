@@ -1,5 +1,5 @@
-/* Reaction equations (word, symbol, nuclear) are read in one piece (rule U20): a long one sits on its own line and breaks only
-   before "+" or the arrow; a short one never splits; arrows in buttons and links are left alone. */
+/* Reaction equations sit on their own line and break only before "+" or the arrow;
+   arrows in buttons and links are left alone. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
@@ -9,7 +9,7 @@ const browser = await chromium.launch();
 try {
   for (const width of [320, 390, 1024]) {
     const page = await browser.newPage({viewport: {width, height: 800}});
-    await page.goto(site.base + '/alevel/');
+    await page.goto(site.base + '/alevel/', {waitUntil: 'domcontentloaded'});
     await page.evaluate(() => {
       const d = document.createElement('div'); d.id = 'rx';
       d.innerHTML = '<p id="n">The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He.</p>' +
@@ -25,8 +25,8 @@ try {
       const t = await page.locator(`#${id} .rxn-eq`).innerText();
       assert(!/\n/.test(t.trim()) || width < 400, `${id}: no forced break`);
     }
-    assert.equal(await page.locator('#t .rxn-eq').count(), 0, 'a very short equation stays in the sentence');
-    assert.equal(await page.locator('#t .rxn-nb').count(), 1, 'a short equation cannot split');
+    assert.equal(await page.locator('#t .rxn-eq').count(), 1, 'a short equation also sits on its own line');
+    assert.equal(await page.locator('#t .rxn-eq .rxn-nb').count(), 2, 'terms of a short equation cannot split');
     assert.equal(await page.locator('#plain .rxn-eq, #plain .rxn-nb, #cue .rxn-eq, #cue .rxn-nb').count(), 0, 'plain flows and colour changes are not reactions');
     assert.equal(await page.locator('#b .rxn-eq, #b .rxn-nb, #a .rxn-eq, #a .rxn-nb').count(), 0, 'arrows in buttons and links are untouched');
     const lines = await page.evaluate(() => {

@@ -181,11 +181,11 @@
    art: `<text style="font-size:18px" x="150" y="30" text-anchor="middle">Degrees of freedom</text><text style="font-size:18px" x="150" y="58" text-anchor="middle" font-weight="700">= categories − 1</text><text style="font-size:18px" x="150" y="104" text-anchor="middle">3 : 1  →  2 − 1 = 1</text><text style="font-size:18px" x="150" y="136" text-anchor="middle">9 : 3 : 3 : 1  →  ?</text>`
   },
   "chi/4": {
-   h: 204,
+   h: 228,
    title: "Compare with the critical value",
    alt: "A chi-squared number line with 5% critical value 3.84 for 1 degree of freedom: values below are not significant, values above are significant. The calculated value 0.53 is below 3.84, so do not reject the null hypothesis at this threshold; the result does not prove the 3 to 1 ratio.",
    caption: "",
-   art: `<rect x="20" y="62" width="160" height="36" fill="#e4f1ee" opacity=".7"/><rect x="180" y="62" width="100" height="36" fill="#f8efe1" opacity=".8"/><path d="M20 80H280" stroke="#344958" stroke-width="3"/><path d="M180 54V106" stroke="#a76125" stroke-width="3"/><text style="font-size:18px" x="180" y="44" text-anchor="middle">3.84</text><circle cx="43" cy="80" r="7" fill="#32776d"/><text style="font-size:18px" x="43" y="128" text-anchor="middle">0.53</text><text style="font-size:18px" x="95" y="154" text-anchor="middle">not significant</text><text style="font-size:18px" x="240" y="154" text-anchor="middle">significant</text><text style="font-size:18px" x="150" y="190" text-anchor="middle">1 degree of freedom, p = 0.05</text>`
+   art: `<rect x="20" y="62" width="160" height="36" fill="#e4f1ee" opacity=".7"/><rect x="180" y="62" width="100" height="36" fill="#f8efe1" opacity=".8"/><path d="M20 80H280" stroke="#344958" stroke-width="3"/><path d="M180 54V106" stroke="#a76125" stroke-width="3"/><text style="font-size:18px" x="180" y="44" text-anchor="middle">3.84</text><circle cx="43" cy="80" r="7" fill="#32776d"/><text style="font-size:18px" x="43" y="128" text-anchor="middle">0.53</text><text style="font-size:18px" x="95" y="154" text-anchor="middle">not significant</text><text style="font-size:18px" x="240" y="154" text-anchor="middle">significant</text><text style="font-size:18px" x="150" y="185" text-anchor="middle">1 degree of freedom</text><text style="font-size:18px" x="150" y="211" text-anchor="middle">p = 0.05</text>`
   },
   "act/0": {
    h: 244,
@@ -272,11 +272,11 @@
    art: `<path d="M40 20V220H290" stroke="#344958" stroke-width="2" fill="none"/><text transform="rotate(-90 26 120)" x="26" y="120" text-anchor="middle">antibody concentration</text><path d="M50 218 C80 216 90 180 110 180 C130 180 140 216 170 216" stroke="#537a94" stroke-width="3" fill="none"/><path d="M180 218 C192 214 198 40 220 40 C240 40 250 200 286 210" stroke="#a76125" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="110" y="166" text-anchor="middle">primary</text><text x="206" y="50" text-anchor="end">secondary</text><text x="288" y="244" text-anchor="end">time</text><path d="M176 222V230" stroke="#344958"/><text x="176" y="268" text-anchor="middle">second infection</text>`
   },
   "micro/0": {
-   h: 292,
-   title: "The magnification triangle",
-   alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
-   caption: "Cover the one you want: M = ⟦I|A⟧, A = ⟦I|M⟧, I = A × M.",
-   art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
+   h: 180,
+   title: "The magnification equation",
+   alt: "Magnification equals image size divided by actual size. Both lengths must use the same unit.",
+   caption: "Convert both lengths to the same unit before dividing.",
+   art: `<text x="150" y="50" text-anchor="middle">magnification =</text><text x="150" y="92" text-anchor="middle">image size ÷ actual size</text><text x="150" y="145" text-anchor="middle">Use the same unit for both sizes</text>`
   },
   "micro/1": {
    h: 310,

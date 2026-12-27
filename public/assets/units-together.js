@@ -160,6 +160,19 @@ function relax(){
    }
   }
  }
+ // A value can overflow a narrow exam card even when it still fits inside
+ // the viewport. In that case, relax only values wider than their available
+ // block or flex-item content width; values that fit stay together.
+ for(i=0;i<spans.length;i++){
+  el=spans[i];var card=el.closest(".exam-traps");if(!card||scrolls(el))continue;
+  var available=Infinity,p=el.parentElement;
+  while(p&&p!==document.body){
+   var style=window.getComputedStyle(p),display=style.display;
+   if(display!=="inline"&&p.clientWidth>0){var width=p.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);if(width>0)available=Math.min(available,width);}
+   if(p===card)break;p=p.parentElement;
+  }
+  if(el.getBoundingClientRect().width>available+1&&over.indexOf(el)<0)over.push(el);
+ }
  over.forEach(function(e){if(!scrolls(e)){e.setAttribute(RELAXED,"");e.style.whiteSpace="normal";}});
  relaxing=false;
 }
@@ -188,6 +201,8 @@ function start(){
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relaxLater);
  if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){if(!relaxing)relaxLater();}).observe(document.documentElement);
  if(typeof MutationObserver==="undefined")return;
+ // Text-size settings may change the root style without resizing the viewport.
+ new MutationObserver(relaxLater).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
  new MutationObserver(function(records){
   records.forEach(function(r){
    if(r.type==="attributes")relaxLater();

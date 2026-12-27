@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+const normaliseEquationText = text => text.replace(/[.,](?=\s|$)/g, '').replace(/\s+/g, '');
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
@@ -25,6 +26,7 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await page.route(/^https:\/\/fonts\./, route => route.abort());
     // Written lessons, such as c6-collision, open at the address that the GCSE topic page uses.
     // Without a route, respiration-exercise opens on Revise. The GCSE page links to its Learn route.
     const written = /^[bcp]\d+-/.test(key);
@@ -40,13 +42,13 @@ try {
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
       // The page sets a ÷ b as a stacked fraction, so text with ÷ is not compared word for word.
-      assert(q.fb[wrong].includes('÷') || (await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      assert(q.fb[wrong].includes('÷') || normaliseEquationText(await box.locator('.et-fb').innerText()).includes(normaliseEquationText(q.fb[wrong])), `${key} ${n}: specific feedback`);
       await box.getByRole('button', { name: 'Hint', exact: true }).click();
       assert(await box.locator('.et-hint').isVisible());
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert.match(done, /Correct\./); assert((q.write.includes('÷') || normaliseEquationText(done).includes(normaliseEquationText(q.write))) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       for (const size of width === 320 ? ['', '200%'] : ['']) {
         await page.evaluate(s => { document.documentElement.style.fontSize = s; }, size);
         assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${key} ${n}: fits at ${width}px ${size}`);

@@ -537,7 +537,9 @@
         if (saved.revealed && !saved.correct) window.ALevelCross.fill(c, saved);
         form.append(window.ALevelCross.square(c, saved, persist, done));
       } else {
-        const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
+        const quantity = NarajosAssessment.quantityInfo(c.unit, c.prompt);
+        const label = node("label", "Your answer");
+        if (quantity.prefix) label.append(node("span", quantity.prefix));
         const input = node("input");
         input.type = "text";
         input.inputMode = "decimal";
@@ -546,7 +548,9 @@
         input.value = saved.response ?? "";
         input.disabled = done;
         label.append(input);
-        form.append(label);
+        if (quantity.unit) label.append(node("span", quantity.unit));
+        if (quantity.notation) label.append(node("span", quantity.notation));
+        form.append(label, node("p", quantity.hint, "al-number-hint"));
       }
       function retainStepDraft() {
         if (done) return;
@@ -711,6 +715,7 @@
         });
         panel.replaceChildren(steps, node("p", (index + 1) + " of " + (last + 1), "al-task-count"));
       }
+      panel.hidden = !panel.textContent.trim();
       announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
         : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);

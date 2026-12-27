@@ -124,8 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
-      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      // Stacked fractions introduce line breaks; standalone equation lines omit
+      // sentence-final full stops. Retain decimal points and all equation content.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\.(?=\s|$)/g, '').replace(/\s+/g, '');
       assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
@@ -786,7 +787,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const groups = page.locator(".k-recap-group");
       assert.equal(await groups.count(), figures.length);
-      assert.equal((await groups.locator(".k-catchup-text").allTextContents()).join(" "), text);
+      // Equation layout omits a sentence-final full stop beside the equation; keep decimal points.
+      const recapText = value => value.replace(/\.(?=\s|$)/g, "");
+      assert.equal(recapText((await groups.locator(".k-catchup-text").allTextContents()).join(" ")), recapText(text));
       for (let i = 0; i < figures.length; i++) assert(await groups.nth(i).locator(`img[src$="/${figures[i]}"]`).isVisible());
     }
     await open("catchup/f170/1.1.1/1");
