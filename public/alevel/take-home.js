@@ -6,7 +6,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   var warn = '<svg class="al-exam-note-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.15" fill="currentColor"/></svg>';
   function noteHtml(text, title) {
-    title = esc(title || "Examiner’s report");
+    title = esc(title || "Exam guidance");
     return '<aside class="al-exam-note" data-exam-note="1" aria-label="' + title + '"><h2>' + warn + "<span>" + title + "</span></h2><p>" + esc(text) + "</p></aside>";
   }
   // Put each note straight after the Learn paragraph it is about. Learn pages are drawn in several ways

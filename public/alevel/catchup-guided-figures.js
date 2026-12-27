@@ -181,11 +181,11 @@
    art: `<text style="font-size:18px" x="150" y="30" text-anchor="middle">Degrees of freedom</text><text style="font-size:18px" x="150" y="58" text-anchor="middle" font-weight="700">= categories − 1</text><text style="font-size:18px" x="150" y="104" text-anchor="middle">3 : 1  →  2 − 1 = 1</text><text style="font-size:18px" x="150" y="136" text-anchor="middle">9 : 3 : 3 : 1  →  ?</text>`
   },
   "chi/4": {
-   h: 204,
+   h: 228,
    title: "Compare with the critical value",
    alt: "A chi-squared number line with 5% critical value 3.84 for 1 degree of freedom: values below are not significant, values above are significant. The calculated value 0.53 is below 3.84, so do not reject the null hypothesis at this threshold; the result does not prove the 3 to 1 ratio.",
    caption: "",
-   art: `<rect x="20" y="62" width="160" height="36" fill="#e4f1ee" opacity=".7"/><rect x="180" y="62" width="100" height="36" fill="#f8efe1" opacity=".8"/><path d="M20 80H280" stroke="#344958" stroke-width="3"/><path d="M180 54V106" stroke="#a76125" stroke-width="3"/><text style="font-size:18px" x="180" y="44" text-anchor="middle">3.84</text><circle cx="43" cy="80" r="7" fill="#32776d"/><text style="font-size:18px" x="43" y="128" text-anchor="middle">0.53</text><text style="font-size:18px" x="95" y="154" text-anchor="middle">not significant</text><text style="font-size:18px" x="240" y="154" text-anchor="middle">significant</text><text style="font-size:18px" x="150" y="190" text-anchor="middle">1 degree of freedom, p = 0.05</text>`
+   art: `<rect x="20" y="62" width="160" height="36" fill="#e4f1ee" opacity=".7"/><rect x="180" y="62" width="100" height="36" fill="#f8efe1" opacity=".8"/><path d="M20 80H280" stroke="#344958" stroke-width="3"/><path d="M180 54V106" stroke="#a76125" stroke-width="3"/><text style="font-size:18px" x="180" y="44" text-anchor="middle">3.84</text><circle cx="43" cy="80" r="7" fill="#32776d"/><text style="font-size:18px" x="43" y="128" text-anchor="middle">0.53</text><text style="font-size:18px" x="95" y="154" text-anchor="middle">not significant</text><text style="font-size:18px" x="240" y="154" text-anchor="middle">significant</text><text style="font-size:18px" x="150" y="185" text-anchor="middle">1 degree of freedom</text><text style="font-size:18px" x="150" y="211" text-anchor="middle">p = 0.05</text>`
   },
   "act/0": {
    h: 244,

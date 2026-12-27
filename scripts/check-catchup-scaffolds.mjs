@@ -254,6 +254,16 @@ export async function checkCatchupScaffolds(browser, base) {
       assert.match(await all.innerText(), /Gut lumen[\s\S]*Carrier protein/);
       assert.equal(await page.locator("[data-catchup-check]").getByRole("img", {name: /carrier moves them/}).count(), 0);
       await narrow(all, `active transport at ${width}px`);
+      if (width === 1280) {
+        // One reading column (owner, 27 December 2026): answer choices share the edges of the main action.
+        const column = await page.evaluate(() => {
+          const button = document.querySelector(".ks3-lesson button.ks3-check-button");
+          const choice = button?.closest(".practice-card").querySelector(".ks3-choices li");
+          return {page: document.querySelector("main").offsetWidth, gap: choice ? button.offsetWidth - choice.offsetWidth : 0};
+        });
+        assert(column.page <= 790, `lesson column is ${column.page}px wide`);
+        assert(Math.abs(column.gap) <= 8, `answer choices and Check differ by ${column.gap}px`);
+      }
       await page.evaluate(key => localStorage.removeItem(key), activeKey);
     }
     await page.setViewportSize({width: 320, height: 780});

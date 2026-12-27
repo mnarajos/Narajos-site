@@ -10,7 +10,7 @@
   if (!kit || !T || !window.KeystoneHumanLessons) return;
   const FIGS = {
     "f170/1.2.2/0": [
-      {"src": "/human-biology/epithelia-comparison.svg", "width": 280, "height": 350, "compact": true, "alt": "Three schematic epithelial layers: a thin squamous layer, ciliated cells with surface cilia, and cuboidal cells. An arrow indicates movement over the cilia.", "caption": "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete."},
+      {"src": "/human-biology/epithelia-comparison.svg", "width": 280, "height": 340, "compact": true, "alt": "Three types of epithelium. Thin, flat squamous cells, with a wavy arrow crossing them. Ciliated cells with an arrow moving material over their surface. Block-shaped cuboidal cells.", "caption": "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete."},
     ],
     "f170/1.2.2/1": [
       {"src": "/human-biology/muscle-tissue-comparison.svg", "width": 280, "height": 320, "compact": true, "alt": "Three simplified muscle shapes: a long striated skeletal fibre, a branched striated cardiac cell, and a spindle-shaped smooth muscle cell without striations.", "caption": "Compare the striations and branching. The drawings show selected features, not size or an identification test."},

@@ -80,8 +80,11 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 /* Page-specific: the car, the two graphs and their controls */
 .sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
 .pick{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 0 .8rem}
-#modes{gap:0;max-width:44rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
-#modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+#modes{gap:0;max-width:44rem;grid-template-columns:repeat(5,minmax(0,1fr));margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
+#modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
+#modes button span{display:block;font-size:.875rem;font-weight:400}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
+#verdict{display:flex;gap:.5rem;margin:.3rem 0;font-weight:700;font-size:.92rem}#verdict[hidden]{display:none}#verdict span{flex:1;text-align:center;border:2px solid;border-radius:10px;padding:.3rem}#verdict .good{border-color:#1b6b3a;background:#e4f3e8}#verdict .bad{border-color:#a3231f;background:#fbe9e7}#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
 #modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
 .pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
 .pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
@@ -114,7 +117,7 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 .more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center;max-width:100%}
 .frac>span{display:block;padding:0 .25em}.frac>span:first-child{border-bottom:.09em solid currentColor}
-.frac-eq{display:block;margin:.45em 0}.frac-nb{white-space:nowrap}
+.frac-eq{display:block;margin:.45em 0}.frac-nb{white-space:nowrap}.frac-nb.frac-wide{white-space:normal}
 @media(min-width:860px){.graphs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}.graphs .pic{max-width:none}}
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
@@ -132,7 +135,7 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 <main id="main" class="wrap" tabindex="-1">
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-dtgraph">← Motion graph lessons</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <h1>Motion graphs</h1>
-  <p class="lead">Drive the car and see how its motion appears on a distance–time graph and a velocity–time graph.</p>
+  <p class="lead">Drive the car, then read, describe and calculate from motion graphs, one step at a time.</p>
   <h2 class="sr-only">The model</h2>
   <div class="pick" id="modes" role="group" aria-label="What to do"></div>
   <div id="predict"></div>
@@ -140,10 +143,12 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
   <p class="readout" id="readout"></p>
   <div id="ctl"></div>
   <p class="sr-only" id="say" role="status" aria-live="polite"></p>
-  <div class="graphs">
-    <figure class="pic"><figcaption id="capd">Distance from the start against time.</figcaption><svg id="gd" role="img"></svg></figure>
+  <p id="verdict" hidden></p>
+  <div class="graphs" id="graphs">
     <figure class="pic"><figcaption id="capv">Velocity against time.</figcaption><svg id="gv" role="img"></svg></figure>
+    <figure class="pic"><figcaption id="capd">Distance from the start against time.</figcaption><svg id="gd" role="img"></svg></figure>
   </div>
+  <div id="result"></div>
   <div id="work"></div>
   <details class="more" id="ask"><summary>Exam traps: questions</summary>
   <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
@@ -190,7 +195,7 @@ function scene(dist,a,v){
 
 /* ---------- motion ---------- */
 const VMAX=20,TMAX=20,ACC={up:2,hold:0,brake:-4};
-const S={mode:"predict",act:"hold",t:0,v:0,d:0,run:false,d_:[[0,0]],v_:[[0,0]],stop:TMAX,sec:0,tool:"gradient",task:0,pd:null,pv:null,done:false};
+const S={mode:"drive",act:"hold",t:0,v:0,d:0,run:false,d_:[[0,0]],v_:[[0,0]],stop:TMAX,sec:0,tool:"gradient",task:0,pd:null,pv:null,done:false};
 let raf=0,last=0;
 function step(dt){
  if(!S.run)return;
@@ -205,87 +210,161 @@ function step(dt){
 function loop(n){if(!S.run){raf=0;return;}if(last)step(Math.min(.1,(n-last)/1000));last=n;if(S.run)raf=requestAnimationFrame(loop);else raf=0;}
 function start(){S.run=true;last=0;if(!raf)raf=requestAnimationFrame(loop);}
 function halt(){S.run=false;cancelAnimationFrame(raf);raf=0;}
-function reset(v){halt();S.t=0;S.d=0;S.v=v||0;S.d_=[[0,0]];S.v_=[[0,S.v]];S.done=false;}
+function reset(v,d){halt();S.t=0;S.d=d||0;S.v=v||0;S.d_=[[0,S.d]];S.v_=[[0,S.v]];S.done=false;}
 function readout(){const a=S.run?((S.act==="up"&&S.v<VMAX)?2:(S.act==="brake"&&S.v>0)?-4:0):0;
- $("readout").innerHTML=`<span>time <b>${num(S.t)} s</b></span><span>distance <b>${Math.round(S.d)} m</b></span><span>velocity <b>${num(S.v)} m/s</b></span><span>acceleration <b>${num(a).replace("-","−")} m/s²</b></span>`;scene(S.d,a,S.v);}
-const AX=()=>S.mode==="predict"?{tmax:6,tstep:1,tminor:2,d:[80,20],v:[20,5]}:{tmax:20,tstep:5,d:[400,100],v:[20,5]};
+ $("readout").innerHTML=`<span>velocity <b>${num(S.v)} m/s</b></span><span>distance <b>${Math.round(S.d)} m</b></span>`;scene(S.d,a,S.v);}
+const AX=()=>free()?{tmax:20,tstep:5,d:[400,100],v:[20,5]}:{tmax:6,tstep:1,tminor:2,d:[80,20],v:[20,5]};
 function drawLive(){readout();const x=AX();
- graph($("gd"),{kind:"d",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,ymax:x.d[0],ystep:x.d[1],lines:[S.d_]});
- graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
+ graph($("gd"),{kind:"d",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.d[0],ystep:x.d[1],lines:[S.d_]});
+ graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
  $("gd").setAttribute("aria-label",`Distance–time graph. At ${num(S.t)} seconds the distance is ${Math.round(S.d)} metres.`);
  $("gv").setAttribute("aria-label",`Velocity–time graph. At ${num(S.t)} seconds the velocity is ${num(S.v)} metres per second.`);}
-function finish(){if(S.mode==="predict"){S.done=true;controls();predict();$("pfb").focus({preventScroll:true});}else{controls();say("The journey has finished at 20 seconds.");}}
+function finish(){if(!free()){S.done=true;controls();predict();say("Journey finished.");$("verdict").scrollIntoView({block:"start"});}else{controls();say("The journey has finished at 20 seconds.");}}
 
-/* ---------- predict first ---------- */
-const SHAPES={d:[["flat","a flat line","M6 22H54"],["line","a straight line sloping up","M6 40L54 8"],["steeper","a curve that gets steeper","M6 40Q40 38 54 6"],["levels","a curve that levels off","M6 40Q20 10 54 8"]],
- v:[["flat","a flat line above zero","M6 18H54"],["up","a straight line sloping up","M6 40L54 8"],["down","a straight line sloping down","M6 8L54 40"],["zero","a flat line along zero","M6 42H54"]]};
-const PT=[{name:"Speed up",ask:"The car starts at rest and speeds up steadily.",act:"up",v:0,d:"steeper",vv:"up",why:"The velocity rises by the same amount each second. The car covers more distance in each second than in the one before, so the distance–time graph gets steeper."},
- {name:"Steady speed",ask:"The car moves at a steady 10 m/s.",act:"hold",v:10,d:"line",vv:"flat",why:"A flat line on a velocity–time graph means constant velocity, not stationary. The car covers the same distance each second, so the distance–time graph is a straight sloping line."},
- {name:"Brake",ask:"The car is moving at 20 m/s and brakes steadily.",act:"brake",v:20,d:"levels",vv:"down",why:"The car is still moving forwards, so the distance keeps increasing, but by less each second. The velocity falls to zero."}];
-const shape=(k,key,label,d,on)=>`<button type="button" class="shape" data-shape="${k}" data-key="${key}" aria-pressed="${on}" aria-label="${k==="d"?"Distance":"Velocity"}: ${label}"><svg viewBox="0 0 60 48" aria-hidden="true"><path class="axis" d="M6 4V42H56" fill="none"/><path class="line ${k}" d="${d}"/></svg></button>`;
-function predict(){const el=$("predict");if(S.mode!=="predict"){el.innerHTML="";return;}const t=PT[S.task];
- const row=k=>`<p class="q">${k==="d"?"Distance–time":"Velocity–time"} graph</p><div class="shapes">${SHAPES[k].map(x=>shape(k,x[0],x[1],x[2],(k==="d"?S.pd:S.pv)===x[0])).join("")}</div>`;
- const right=S.pd===t.d&&S.pv===t.vv;
- el.innerHTML=`<div class="row areas" role="group" aria-label="Journey">${PT.map((p,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${p.name}</button>`).join("")}</div>
- <div class="task"><h2>Predict first</h2><p>${t.ask} What shape will each graph be?</p>${S.done?`<div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both correct":"Compare your prediction"}</h3><p>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+SHAPES.d.find(x=>x[0]===t.d)[1]}.<br>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+SHAPES.v.find(x=>x[0]===t.vv)[1]}.</p><p>${t.why}</p></div>`:row("d")+row("v")}
- <div class="row"><button type="button" class="btn primary" data-go="1"${S.pd&&S.pv?"":" disabled"}>${S.done?"Drive it again":"Drive it"}</button></div></div>`;}
-function drivePrediction(){const t=PT[S.task];reset(t.v);S.act=t.act;S.stop=t.act==="brake"?6:6;S.done=false;predict();drawLive();start();$("scenefig").scrollIntoView({block:"start"});}
+/* ---------- stage 1: predict, then drive ---------- */
+const SHAPES={v:[["flat","a flat line above zero","M6 18H54"],["up","a straight line sloping up","M6 40L54 8"],["down","a straight line sloping down","M6 8L54 40"],["zero","a flat line along zero","M6 42H54"]],
+ d:[["flat","a flat line above zero","M6 22H54"],["line","a straight line sloping up","M6 40L54 8"],["steeper","a curve that gets steeper","M6 40Q40 38 54 6"],["levels","a curve that levels off","M6 40Q20 10 54 8"]]};
+const PT=[{name:"Speed up",ask:"The car starts at rest and speeds up steadily.",act:"up",v:0,d0:0,vv:"up",d:"steeper",why:"The velocity rises by the same amount each second. The car covers more distance each second, so the distance–time graph gets steeper."},
+ {name:"Steady",ask:"The car moves at a steady 10 m/s.",act:"hold",v:10,d0:0,vv:"flat",d:"line",why:"Flat on a velocity–time graph means constant velocity. The distance rises by the same amount each second."},
+ {name:"Brake",ask:"The car is moving at 20 m/s and brakes steadily.",act:"brake",v:20,d0:0,vv:"down",d:"levels",why:"The car is still moving forwards, so the distance keeps increasing, but by less each second."},
+ {name:"Stopped",ask:"The car waits, not moving, 40 m from the start.",act:"hold",v:0,d0:40,vv:"zero",d:"flat",why:"The car is stationary. Its velocity stays at zero and its distance stays at 40 m. A flat line means something different on each graph."}];
+const free=()=>S.task===PT.length;
+const shapeName=(k,key)=>SHAPES[k].find(x=>x[0]===key)[1];
+const shape=(k,key,label,path)=>`<button type="button" class="shape" data-shape="${k}" data-key="${key}" aria-label="${k==="d"?"Distance":"Velocity"}: ${label}"><svg viewBox="0 0 60 48" aria-hidden="true"><path class="axis" d="M6 4V42H56" fill="none"/><path class="line ${k}" d="${path}"/></svg></button>`;
+function predict(){const el=$("predict");$("result").innerHTML="";$("verdict").hidden=true;if(S.mode!=="drive"){el.innerHTML="";return;}
+ const top=`<div class="row areas" role="group" aria-label="Journey">${[...PT.map(p=>p.name),"Free drive"].map((n,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${n}</button>`).join("")}</div>`;
+ if(free()){el.innerHTML=top;return;}
+ const t=PT[S.task];
+ if(S.done){const right=S.pv===t.vv&&S.pd===t.d;
+  $("result").innerHTML=`<div class="task"><div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div><div class="row"><button type="button" class="btn" data-go="1">Drive it again</button></div></div>`;
+  const mark=(ok,l)=>`<span class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${l}</span>`;
+  $("verdict").innerHTML=mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=false;
+  el.innerHTML=top;return;}
+ let body;
+ if(S.run)body=`<p>Watch both graphs.</p>`;
+ else{const k=!S.pv?"v":!S.pd?"d":"";
+  body=k?`<p class="q">Which shape will the ${k==="v"?"velocity":"distance"}–time graph be?</p><div class="shapes">${SHAPES[k].map(x=>shape(k,x[0],x[1],x[2])).join("")}</div>`
+   :`<p>Velocity–time: ${shapeName("v",S.pv)}.<br>Distance–time: ${shapeName("d",S.pd)}.</p><div class="row"><button type="button" class="btn" data-change="1">Change</button><button type="button" class="btn primary" data-go="1">Drive it</button></div>`;}
+ el.innerHTML=top+`<div class="task"><p>${t.ask}</p>${body}</div>`;}
+function drivePrediction(){const t=PT[S.task];reset(t.v,t.d0);S.act=t.act;S.stop=6;S.done=false;start();predict();drawLive();$("scenefig").scrollIntoView({block:"start"});}
 
-/* ---------- gradient and area ---------- */
+/* ---------- stages 2 to 5: one graph, one step at a time ---------- */
 const J=[{k:"A",t0:0,t1:5,v0:0,v1:10,d0:0},{k:"B",t0:5,t1:11,v0:10,v1:10,d0:25},{k:"C",t0:11,t1:16,v0:10,v1:0,d0:85},{k:"D",t0:16,t1:20,v0:0,v1:0,d0:110}];
 const jd=(p,t)=>{const x=t-p.t0,a=(p.v1-p.v0)/(p.t1-p.t0);return p.d0+p.v0*x+a*x*x/2;};
 const jline=k=>{const out=[];for(const p of J)for(let i=0;i<=20;i++){const t=p.t0+(p.t1-p.t0)*i/20;out.push([t,k==="d"?jd(p,t):p.v0+(p.v1-p.v0)*i/20]);}return out;};
 const frac=(a,b)=>`⟦${a}|${b}⟧`;
-function read(){const p=J[S.sec],dt=p.t1-p.t0,dv=p.v1-p.v0,a=dv/dt,d0=p.d0,d1=jd(p,p.t1),dd=d1-d0,area=S.tool==="area",m=(p.t0+p.t1)/2,vm=(p.v0+p.v1)/2,dm=jd(p,m);
- const band=(X,Y,top)=>`<rect class="band" x="${X(p.t0)}" y="${Y(top)}" width="${X(p.t1)-X(p.t0)}" height="${Y(0)-Y(top)}"/>`;
- const letters=(X,Y,top)=>J.map(q=>`<text class="sec" x="${X((q.t0+q.t1)/2)}" y="${Y(top)+14}" text-anchor="middle">${q.k}</text>`).join("");
- graph($("gd"),{kind:"d",tmax:20,tstep:5,ymax:140,ystep:20,yminor:4,lines:[jline("d")],under:(X,Y)=>band(X,Y,140)+letters(X,Y,140),over:(X,Y)=>{
-  if(area)return dd?`<path class="rise" d="M${X(p.t1)} ${Y(d0)}V${Y(d1)}"/><path class="guide" d="M${X(p.t0)} ${Y(d0)}H${X(p.t1)}"/>`:"";
-  if(!dd)return"";if(a)return`<path class="rise" d="M${X(m-1.2)} ${Y(dm-1.2*vm)}L${X(m+1.2)} ${Y(dm+1.2*vm)}"/><circle cx="${X(m)}" cy="${Y(dm)}" r="4"/>`;
-  return`<path class="rise" d="M${X(p.t0)} ${Y(d0)}H${X(p.t1)}V${Y(d1)}"/>`;}});
- graph($("gv"),{kind:"v",tmax:20,tstep:5,ymax:12,ystep:2,yminor:2,lines:[jline("v")],under:(X,Y)=>band(X,Y,12)+letters(X,Y,12)+(area&&(p.v0||p.v1)?`<polygon class="area" points="${X(p.t0)},${Y(0)} ${X(p.t0)},${Y(p.v0)} ${X(p.t1)},${Y(p.v1)} ${X(p.t1)},${Y(0)}"/>`:""),over:(X,Y)=>!area&&a?`<path class="rise" d="M${X(p.t0)} ${Y(p.v0)}H${X(p.t1)}V${Y(p.v1)}"/>`:""});
- $("gd").setAttribute("aria-label","Distance–time graph. A: curve getting steeper, 0 to 25 metres. B: straight line to 85 metres. C: curve levelling off to 110 metres. D: flat.");
- $("gv").setAttribute("aria-label","Velocity–time graph. A: rises from 0 to 10 metres per second in 5 seconds. B: flat at 10. C: falls to 0. D: flat at zero.");
- const seg=`<div class="row areas" role="group" aria-label="Section of the journey">${J.map((q,i)=>`<button type="button" class="btn" data-sec="${i}" aria-pressed="${i===S.sec}">${q.k}: ${q.t0}–${q.t1} s</button>`).join("")}</div>`;
- let h;
- if(!area){
-  const vt=a?`<p>acceleration = gradient = ${frac("change in velocity","time taken")}</p><p>= ${frac(`${p.v1} − ${p.v0}`,dt)} = <b>${num(a).replace("-","−")} m/s²</b></p><p>${a<0?"The negative sign shows deceleration. The car is still moving forwards.":"The velocity is increasing."}</p>`
-   :`<p>The line is flat, so the gradient is zero: <b>no acceleration</b>.</p><p>${p.v0?`The car is <b>not</b> stationary. It has a constant velocity of ${p.v0} m/s.`:"The velocity is zero, so the car is stationary."}</p>`;
-  const dg=!dd?`<p>The line is flat: the distance does not change. The car is <b>stationary</b>.</p>`
-   :!a?`<p>speed = gradient = ${frac("change in distance","time taken")}</p><p>= ${frac(`${d1} − ${d0}`,dt)} = <b>${num(dd/dt)} m/s</b></p>`
-   :`<p>The line is curved, so the speed is changing.</p><p><span class="badge">Higher</span> Draw a tangent. Its gradient is the speed at that time: at ${num(m)} s it is <b>${num(vm)} m/s</b>.</p>`;
-  h=`<h3>Velocity–time graph</h3>${vt}<h3>Distance–time graph</h3>${dg}`;
- }else{
-  const calc=!p.v0&&!p.v1?`<p>There is no area under the line, so the distance travelled is <b>0 m</b>.</p>`
-   :!a?`<p>area of rectangle = velocity × time</p><p>= ${p.v0} × ${dt} = <b>${dd} m</b></p>`
-   :`<p>area of triangle = ½ × base × height</p><p>= ½ × ${dt} × ${Math.max(p.v0,p.v1)} = <b>${dd} m</b></p>`;
-  h=`<h3>Area under the velocity–time graph</h3>${calc}<p>The distance–time graph ${dd?`rises by the same ${dd} m, from ${d0} m to ${d1} m`:"stays flat"}.</p><p class="note">The area under a <b>distance</b>–time graph does not tell you anything.</p>`;
- }
- $("work").innerHTML=seg+`<div class="pick" role="group" aria-label="What to find"><button type="button" class="btn" data-tool="gradient" aria-pressed="${!area}">Gradient</button><button type="button" class="btn" data-tool="area" aria-pressed="${area}">Area (Higher)</button></div><div class="task" id="working">${h}</div>`;
- if(window.narajosFractions)window.narajosFractions($("work"));}
+const N=(ask,ans,fb,line,x={})=>({ask,ans,fb,line,...x});
+const M=(ask,opts,line,x={})=>({ask,opts,line,...x});
+/* graph spec: kind, points, tmax, tstep, small squares per step, ymax, ystep, small squares per step, words */
+const G=(kind,pts,tmax,tstep,tminor,ymax,ystep,yminor,alt)=>({kind,pts,tmax,tstep,tminor,ymax,ystep,yminor,alt});
+const tri=(a,b)=>(X,Y)=>`<path class="rise" d="M${X(a[0])} ${Y(a[1])}H${X(b[0])}V${Y(b[1])}"/>`;
+const dot=(t,y)=>(X,Y)=>`<path class="guide" d="M${X(0)} ${Y(y)}H${X(t)}V${Y(0)}"/><circle cx="${X(t)}" cy="${Y(y)}" r="4"/>`;
+const cursor=t=>(X,Y,g)=>`<path class="guide" d="M${X(t)} ${Y(0)}V${Y(g.ymax)}"/>`;
+
+const g1=G("v",[[0,0],[5,15],[10,25]],10,5,5,30,10,5,"Velocity rises from 0 to 15 m/s in 5 s, then to 25 m/s at 10 s.");
+const g2=G("d",[[0,0],[4,40],[10,85]],10,2,2,100,20,4,"Distance rises from 0 to 40 m in 4 s, then to 85 m at 10 s.");
+const read=(g,t,y,unit,square,what,other,worth)=>({graph:g,title:`Find the ${what} at ${t} s.`,steps:[
+ N(`On the ${what} axis, what is one small square worth?`,square,v=>v===g.ystep?`${g.ystep} is the gap between two numbers. It is split into small squares.`:`Count the small squares between 0 and ${g.ystep}, then divide ${g.ystep} by that number.`,`one small square = ${square} ${unit}`,{unit}),
+ N(`What is the ${what} at ${t} s?`,y,v=>v===t?"That is the time. Read across to the other axis.":`Go up from ${t} s to the line, then straight across. Count up in small squares of ${square} ${unit}.`,`${what} at ${t} s = ${y} ${unit}`,{unit,show:cursor(t),done:dot(t,y)})]});
+
+const SEC=["A","B","C","D"];
+const describe=(kind,answers,why)=>{const g={...(kind==="v"?G("v",jline("v"),20,5,5,12,2,2,"A: rises from 0 to 10 m/s in 5 s. B: flat at 10 m/s. C: falls to 0. D: flat at zero."):G("d",jline("d"),20,5,5,140,20,4,"A: curve getting steeper, 0 to 25 m. B: straight line to 85 m. C: curve levelling off to 110 m. D: flat.")),letters:1};
+ const opts=kind==="v"?["stationary","constant velocity","accelerating","decelerating"]:["stationary","constant speed","increasing speed","decreasing speed"];
+ const name=kind==="v"?"velocity":"distance";
+ return{graph:g,title:`Describe this ${name}–time graph.`,steps:[
+  M(`What does the gradient of a ${name}–time graph tell you?`,(kind==="v"?["acceleration","speed","distance travelled","time taken"]:["speed","acceleration","distance travelled","time taken"]).map((o,i)=>[o,i===0?"":o==="distance travelled"?(kind==="v"?"Distance comes from the area under a velocity–time graph, not the gradient.":"Read the distance from the axis. The gradient is how quickly it changes."):o==="time taken"?"Time is read along the bottom axis.":kind==="v"?"Here the line shows velocity. Its gradient is how quickly the velocity changes.":"Acceleration is the gradient of a velocity–time graph. Check this axis."]),`gradient = ${kind==="v"?"acceleration":"speed"}`),
+  ...answers.map((a,i)=>M(`What is the car doing in section ${SEC[i]}?`,opts.map(o=>[o,o===opts[a]?"":why[i]]),`${SEC[i]}: ${opts[a]}`,{band:i}))]};};
+
+const grad=(o)=>{const g=o.graph,[a,b]=o.pts,dy=Math.abs(b[1]-a[1]),dt=b[0]-a[0],ans=Math.round(dy/dt*100)/100,q=o.q,unit=o.unit;
+ return{graph:g,title:o.title,steps:[
+  N(o.first,dy,v=>v===b[1]||v===a[1]?`${v} ${o.yu} is one value. Find the difference between the two values.`:`Read the ${q} at ${a[0]} s and at ${b[0]} s, then subtract.`,`${o.change} = ${Math.max(a[1],b[1])} − ${Math.min(a[1],b[1])} = ${dy} ${o.yu}`,{unit:o.yu,show:(X,Y,g)=>cursor(a[0])(X,Y,g)+cursor(b[0])(X,Y,g),done:tri(a,b)}),
+  N("What is the time taken for that change?",dt,v=>v===b[0]?`${b[0]} s is the time at the end. Take away the time at the start.`:`Subtract ${a[0]} s from ${b[0]} s.`,`time taken = ${b[0]} − ${a[0]} = ${dt} s`,{unit:"s"}),
+  N(`Now calculate the ${o.what}.`,ans,v=>Math.abs(v-dt/dy)<.05?"You divided the time by the change. Divide the change by the time.":`Divide the change in ${q} by the time taken.`,`<div>${o.what} = ${frac(o.change,"time taken")}</div><div>${o.what} = ${frac(dy,dt)} = ${ans}</div>`,{abs:o.abs}),
+  M(`Which unit does ${o.what} have?`,["m/s","m/s²","m","s"].map(u=>[u,u===unit?"":u==="m/s"?"m/s is the unit of speed and velocity.":u==="m/s²"?"m/s² is the unit of acceleration.":u==="m"?"m is the unit of distance.":"s is the unit of time."]),`${o.what} = ${ans} ${unit}`)]};};
+
+const g3=G("v",[[0,4],[2,4],[7,20],[9,20]],10,2,2,24,4,2,"Velocity is 4 m/s until 2 s, rises to 20 m/s at 7 s, then stays at 20 m/s.");
+const g4=G("v",[[0,18],[3,18],[8,6],[10,6]],10,2,2,24,4,2,"Velocity is 18 m/s until 3 s, falls to 6 m/s at 8 s, then stays at 6 m/s.");
+const g5=G("d",[[0,10],[3,10],[8,50],[10,50]],10,2,2,60,10,2,"Distance is 10 m until 3 s, rises to 50 m at 8 s, then stays at 50 m.");
+
+const shade=pts=>(X,Y)=>`<polygon class="area" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+const area2={graph:G("v",[[0,4],[6,16]],8,2,2,20,4,2,"Velocity rises in a straight line from 4 m/s at 0 s to 16 m/s at 6 s."),title:"Calculate the distance travelled in the first 6 s.",under:shade([[0,0],[0,4],[6,16],[6,0]]),over:(X,Y)=>`<path class="rise" d="M${X(0)} ${Y(4)}H${X(6)}"/>`,steps:[
+ N("The shaded area is split into two shapes. What is the area of the rectangle at the bottom?",24,v=>v===96?"That uses 16 m/s for the whole time. The rectangle only goes up to 4 m/s.":"rectangle = base × height. The height is 4 m/s.","rectangle = 6 × 4 = 24 m",{unit:"m"}),
+ N("What is the area of the triangle on top?",36,v=>v===72?"Halve it: a triangle is ½ × base × height.":v===48?"The height of the triangle is from 4 to 16, not from 0.":"triangle = ½ × base × height. Find the height first.","triangle = ½ × 6 × 12 = 36 m",{unit:"m"}),
+ N("What distance did the car travel?",60,()=>"Add the two areas.","distance = 24 + 36 = 60 m",{unit:"m"})]};
+const curveV=Array.from({length:25},(_,i)=>{const t=i/4;return[t,8*t*t/36];});
+const squares={graph:G("v",curveV,6,1,1,10,2,1,"Velocity rises along a curve from 0 at 0 s to 8 m/s at 6 s."),title:"Estimate the distance travelled in 6 s by counting squares.",under:shade([[0,0],...curveV,[6,0]]),steps:[
+ N("What distance does one square stand for? (width × height)",2,v=>v===1?"A square is 1 s wide and 2 m/s tall.":"Multiply the width in seconds by the height in m/s.","one square = 1 s × 2 m/s = 2 m",{unit:"m"}),
+ N("Count the shaded squares. Count a part square if it is half or more shaded. How many?",8,()=>"Count whole squares first, then the part squares that are at least half shaded.","number of squares = about 8",{lo:7,hi:9}),
+ N("Estimate the distance travelled.",16,()=>"Multiply the number of squares by the distance for one square.","distance = 8 × 2 = about 16 m",{lo:14,hi:18,unit:"m"})]};
+const curveD=Array.from({length:33},(_,i)=>{const t=i/4;return[t,t*t];});
+const tangent=grad({graph:G("d",curveD,8,1,1,70,10,2,"A curved distance–time graph through 25 m at 5 s, with a tangent touching it there, from 0 m at 2.5 s to 50 m at 7.5 s."),title:"Find the speed at 5 s. The dashed line is a tangent at 5 s.",pts:[[2.5,0],[7.5,50]],q:"distance",change:"change in distance",first:"On the tangent, what is the change in distance from 2.5 s to 7.5 s?",yu:"m",what:"speed",unit:"m/s"});
+tangent.over=(X,Y)=>`<path class="rise" d="M${X(2.5)} ${Y(0)}L${X(7.5)} ${Y(50)}"/><circle cx="${X(5)}" cy="${Y(25)}" r="4"/>`;
+for(const s of tangent.steps){delete s.show;delete s.done;}
+
+const STAGES={
+ read:[read(g1,3,9,"m/s",2,"velocity"),read(g1,7,19,"m/s",2,"velocity"),read(g2,3,30,"m",5,"distance"),read(g2,8,70,"m",5,"distance")],
+ describe:[describe("v",[2,1,3,0],["The velocity is rising.","The line is flat above zero. The velocity is not changing.","The velocity is falling.","The velocity is zero."]),describe("d",[2,1,3,0],["The line gets steeper.","The line is straight and sloping: the same distance every second.","The line gets less steep.","The distance is not changing."])],
+ calc:[grad({graph:g3,title:"Calculate the acceleration between 2 s and 7 s.",pts:[[2,4],[7,20]],q:"velocity",change:"change in velocity",first:"What is the change in velocity?",yu:"m/s",what:"acceleration",unit:"m/s²"}),
+  grad({graph:g4,title:"Calculate the deceleration between 3 s and 8 s.",pts:[[3,18],[8,6]],q:"velocity",change:"change in velocity",first:"How much does the velocity fall?",yu:"m/s",what:"deceleration",unit:"m/s²",abs:1}),
+  grad({graph:g5,title:"Calculate the speed between 3 s and 8 s.",pts:[[3,10],[8,50]],q:"distance",change:"change in distance",first:"What is the change in distance?",yu:"m",what:"speed",unit:"m/s"})],
+ higher:[area2,squares,tangent]};
+const INTRO={read:"Read values from the axes",describe:"Say what the line shows",calc:"Use the gradient",higher:"Area and tangents (Higher tier)"};
+const W={}; /* where the student is in each stage */
+const at=()=>W[S.mode]||(W[S.mode]={item:0,step:0,fb:null,misses:0});
+const item=()=>STAGES[S.mode][at().item];
+function drawWork(){const el=$("gw");if(!el)return;const w=at(),it=item(),g=it.graph,done=it.steps.slice(0,w.step),now=it.steps[w.step];
+ graph(el,{kind:g.kind,tmax:g.tmax,tstep:g.tstep,tminor:g.tminor,ymax:g.ymax,ystep:g.ystep,yminor:g.yminor,h:204,lines:[g.pts],
+  under:(X,Y)=>{let s=it.under?it.under(X,Y):"";if(g.letters){if(now&&now.band!==undefined){const p=J[now.band];s+=`<rect class="band" x="${X(p.t0)}" y="${Y(g.ymax)}" width="${X(p.t1)-X(p.t0)}" height="${Y(0)-Y(g.ymax)}"/>`;}s+=J.map(q=>`<text class="sec" x="${X((q.t0+q.t1)/2)}" y="${Y(g.ymax)+14}" text-anchor="middle">${q.k}</text>`).join("");}return s;},
+  over:(X,Y)=>(it.over?it.over(X,Y):"")+(now&&now.show?now.show(X,Y,g):"")+done.map(s=>s.done?s.done(X,Y,g):"").join("")});
+ el.setAttribute("aria-label",g.alt);}
+function work(){const el=$("work"),list=STAGES[S.mode];if(!list){el.innerHTML="";return;}
+ const w=at(),it=item(),st=it.steps[w.step],g=it.graph;
+ const lines=it.steps.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
+ let h=`<p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2>`;
+ let q="";
+ if(st){q=`<p class="q">${st.ask}</p>`;
+  if(st.opts)q+=`<div class="choices">${st.opts.map((o,i)=>`<button type="button" class="btn" data-pick="${i}">${o[0]}</button>`).join("")}</div>`;
+  else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer${st.unit?" in "+st.unit:""}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off">${st.unit?`<span>${st.unit}</span>`:""}<button type="button" class="btn primary" data-check="1">Check</button></div>`;}
+ const fb=w.fb?`<div class="fb ${w.fb.ok?"good":"bad"}" id="wfb" tabindex="-1"><p><b>${w.fb.ok?"Correct.":"Not yet."}</b> ${w.fb.text||""}</p></div>`:"";
+ const show=st&&w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"";
+ const nav=`<div class="row">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next graph"}</button>`:!st&&S.mode!=="higher"?`<button type="button" class="btn primary" data-next="1">Next stage</button>`:""}</div>`;
+ el.innerHTML=`<div class="task">${h}</div><figure class="pic"><figcaption>${g.kind==="d"?"Distance from the start against time.":"Velocity against time."}</figcaption><svg id="gw" role="img"></svg></figure><div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fb}${q}${show}${nav}</div>`;
+ drawWork();if(window.narajosFractions)window.narajosFractions(el);}
+function answer(ok,text){const w=at();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
+ work();say(ok?"Correct.":"Not yet. "+text);const f=$("wfb");if(f)f.focus({preventScroll:true});fit();}
+function checkStep(){const st=item().steps[at().step],raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
+ const v=+raw,x=st.abs?Math.abs(v):v,ok=st.lo!==undefined?x>=st.lo&&x<=st.hi:Math.abs(x-st.ans)<.05;answer(ok,ok?"":st.fb(v));}
 
 /* ---------- controls ---------- */
 function controls(){
- $("modes").innerHTML=[["predict","Predict first"],["drive","Free drive"],["read","Gradient and area"]].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join("");
- const c=$("ctl");if(S.mode!=="drive"){c.innerHTML="";return;}
+ $("modes").innerHTML=[["drive","Drive"],["read","Read"],["describe","Describe"],["calc","Calculate"],["higher","Higher"]].map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
+ const c=$("ctl");if(S.mode!=="drive"||!free()){c.innerHTML="";return;}
  const over=S.t>=TMAX-1e-9;
- c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${S.t&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
-function mode(m){halt();S.mode=m;const read_=m==="read";$("scenefig").hidden=read_;$("readout").hidden=read_;$("work").innerHTML="";
- $("capd").textContent=read_?"Distance from the start against time, for one journey in four sections.":"Distance from the start against time.";
- $("capv").textContent=read_?"Velocity against time, for the same journey.":"Velocity against time.";
- S.stop=m==="predict"?6:TMAX;reset(m==="predict"?PT[S.task].v:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(read_)read();else drawLive();}
-document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#tasks"))return;const d=b.dataset,keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
- if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);}
- else if(d.task){S.task=+d.task;mode("predict");keep(`[data-task="${d.task}"]`);}
- else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep(`[data-shape="${d.shape}"][data-key="${d.key}"]`);}
+ c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${(S.run||S.t)&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
+function mode(m){halt();S.mode=m;const d=m==="drive";$("scenefig").hidden=!d;$("readout").hidden=!d;$("graphs").hidden=!d;
+ const t=d&&!free()?PT[S.task]:null;S.stop=t?6:TMAX;reset(t?t.v:0,t?t.d0:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(STAGES[m])at().fb=null;work();if(d)drawLive();}
+/* puts the stage at the top of the screen, then moves down only as far as needed to show the answer buttons */
+function fit(top){const from=$(top||"work");from.scrollIntoView({block:"start",behavior:"auto"});
+ const need=document.querySelector("#work .enter, #work .choices, #work .row");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy({top:over,behavior:"auto"});}}
+const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#tasks"))return;const d=b.dataset;
+ if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);if(STAGES[d.mode])fit("modes");}
+ else if(d.task){S.task=+d.task;mode("drive");keep(`[data-task="${d.task}"]`);if(free())$("scenefig").scrollIntoView({block:"start"});}
+ else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep("#predict .shape, #predict [data-go]");}
+ else if(d.change){S.pv=S.pd=null;predict();keep("#predict .shape");}
  else if(d.go){drivePrediction();}
- else if(d.act){if(S.t>=TMAX)return;S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
+ else if(d.act){if(S.t>=TMAX)return;if(!S.t)$("scenefig").scrollIntoView({block:"start"});S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
  else if(d.run==="pause"){if(S.run)halt();else start();controls();keep('[data-run="pause"]');readout();}
  else if(d.run==="again"){mode("drive");keep('[data-run="again"]');}
- else if(d.sec){S.sec=+d.sec;read();keep(`[data-sec="${d.sec}"]`);}
- else if(d.tool){S.tool=d.tool;read();keep(`[data-tool="${d.tool}"]`);}});
-let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="read")read();else drawLive();if($("ask").open)show();},120);});
-window.__motion={S,step,halt,J,jd};
+ else if(d.pick){const o=item().steps[at().step].opts[+d.pick];answer(!o[1],o[1]);}
+ else if(d.check){checkStep();}
+ else if(d.reveal){const w=at();w.step++;w.misses=0;w.fb=null;work();keep("#wn, #work .choices button, #work [data-item='1'], #wh");fit();}
+ else if(d.item){const w=at();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.redo){const w=at();w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.next){const n=["read","describe","calc","higher"];mode(n[n.indexOf(S.mode)+1]);keep(`[data-mode="${S.mode}"]`);fit("modes");}});
+$("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();checkStep();}});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="drive")drawLive();else drawWork();if($("ask").open)show();},120);});
+window.__motion={S,step,halt,J,jd,PT,STAGES};
 
 /* ---------- exam trap questions ---------- */
 const KEY="narajos-sim-motion-graphs-v1";
@@ -396,7 +475,7 @@ $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num
 Object.assign(window.__motion,{TASKS,TEACH,get saved(){return P;}});
 
 $("ask").addEventListener("toggle",()=>{if($("ask").open)show();});
-mode("predict");
+mode("drive");
 })();
 </script>
 </body>

@@ -811,3 +811,7 @@ Dr Narajos' own photographs (credit "Author's own photograph"), cropped, bank no
 ### Tardigrade clip, fossil fish and shore and field photographs: added 26 December 2026
 
 Dr Narajos' own material, bank nos. 446, 452, 456 and 459: `fossil-fish-on-slab` (cropped to leave out the person holding it, turned so the label reads), `sea-lily-fossil-in-rock`, `barnacles-covering-rocks`, `bull-grazing-hillside` (credit "Author's own photograph"), and the clip `own-tardigrade-under-microscope` (credit "Author's own video", no sound). The fish is named as on its printed label.
+
+## Ladybirds, aphid clip and rusty chain: added 27 December 2026
+
+The owner's own photographs and video, credited as such. The harlequin composite, the rusty chain (replacing a Commons photograph in GCSE, KS3 and a flashcard), a cardinal beetle flashcard and the aphid clip. Clip muted and metadata removed.
