@@ -15,10 +15,12 @@ leaf-pigment context is one example; do not imply it is an OCR prescribed
 method. Individual source, scientific, accessibility and progress checks remain
 open.
 
-All 20 working Revise positions have had a first scientific and OCR-scope
+All 21 working Revise positions have had a first scientific and OCR-scope
 comparison. Preparation steps that can occur in either order are no longer
 marked as a single compulsory order, and the separation explanations mention
 both phases. The photo question asks only for the observed Rf and does not
-infer why the spot stayed at the origin. The practical pilot, simulation,
-source figures, attribution and wider teaching still require individual
-review; the lesson remains In development.
+infer why the spot stayed at the origin. The worked-practice tasks, diagram and credited photograph have had a first
+review, and the simulation has had an initial wording, journey and model check.
+Further simulation and wider teaching review remain open; the lesson remains
+In development. Paper and thin-layer setups are distinguished in Learn and
+Take home, with an additional OCR-specific practice question.
