@@ -167,7 +167,7 @@
           ],
           [
             "It reverses",
-            "Diffusion always goes down the gradient."
+            "The question says the gradient remains unchanged; facilitated diffusion has net movement down the gradient."
           ],
           [
             "It starts using ATP",
@@ -711,7 +711,7 @@
           ],
           [
             "cyan",
-            "Cyanide speeds up carrier proteins"
+            "The inhibitor speeds up carrier proteins"
           ],
           [
             "active",
