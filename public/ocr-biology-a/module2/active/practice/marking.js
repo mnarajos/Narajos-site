@@ -13,7 +13,7 @@
     materials: 'your exercise book, your usual writing pen and another colour pen for marking, for example purple.',
     problemSets: null,
     learn: learn,
-    back: { href: '/alevel/', label: 'Return to A-level Biology' },
+    back: { href: '/ocr-biology-a/module2/active/', label: 'Return to active transport' },
     next: {
       practice: { href: '/ocr-biology-a/cells/revise/?lesson=active#lesson-a2-active', label: 'Revise: active transport and co-transport' }
     },
@@ -31,7 +31,7 @@
           'So glucose can still enter when its concentration is **already higher inside the cell**.'
         ],
         parts: [{ id: '2', marks: 2, any: 'any two', points: [
-          { short: 'Na⁺ moving down its gradient provides the energy', small: 'Reject: “the carrier uses ATP”.' },
+          { short: 'Na⁺ moving down its gradient provides the energy', small: 'The co-transporter does not hydrolyse ATP directly; the sodium gradient depends on ATP used by the pump.' },
           'Glucose moves against its gradient or into the cell even when its concentration is higher inside',
           'Through the same carrier or co-transport'
         ] }] },
