@@ -16,7 +16,7 @@
       "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature.",
       "In a model-cell investigation, agar cubes containing an indicator are placed in a suitable solution. The changing colour gives an estimate of how far the solution has penetrated.",
       "Measure the time for the colour change to reach the centre of cubes of different sizes. Keep solution composition and concentration, temperature, solution volume and agar composition the same, and repeat each size.",
-      "Alternatively, remove cubes after the same measured time, cut them and measure how far the colour boundary moved from a face. Divide penetration depth by time to estimate a mean boundary movement rate; it is an indirect measure of diffusion.",
+      "Alternatively, remove cubes after the same measured time, before the smallest cube is fully penetrated. Cut them and measure how far the colour boundary moved from a face. Divide penetration depth by time to estimate a mean boundary movement rate; it is an indirect measure of diffusion.",
       "A longer time to reach the centre is not by itself a direct measurement of diffusion speed. Agar has no cell-surface membrane, metabolism or transport system, so it is a limited model of a living cell."
     ],
     "gate": "Surface area, diffusion distance and maintained gradients help explain adaptations for exchange.",
@@ -439,7 +439,7 @@
         "correct": "In these simulated data, each doubling of side length increases the time fourfold. Larger cubes have a longer distance to the centre; these data do not establish a universal fourfold rule.",
         "retry": "Divide each time by the one before.",
         "model": "About four times longer for each doubling.",
-        "next": "sa-explain"
+        "next": "sa-plan"
       },
       "sa-explain": {
         "route": "challenge",
@@ -516,12 +516,26 @@
         "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
         "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
         "next": null
+      },
+      "sa-plan": {
+        "route": "challenge",
+        "title": "Plan a model-cell investigation",
+        "intro": "<p>You have indicator-containing agar cubes of different sizes and a suitable solution that changes the indicator colour as it penetrates.</p>",
+        "prompt": "Plan how to compare penetration in different cube sizes. Include a measurement, how you will estimate a mean boundary movement rate, two controls, repeats and one limitation. (6 marks)",
+        "kind": "written",
+        "hints": [
+          "Consider using the same measured time for each cube, then cut the cube to measure the distance from a face to the colour boundary. What must be kept the same?"
+        ],
+        "criteria": "<p>Possible points:</p><ul><li>Use measured cubes of different side lengths and place each in the solution for the same measured time, short enough that every cube retains an uncoloured core.</li><li>Cut each cube and measure penetration depth from a face to the colour boundary.</li><li>Divide depth by time to estimate a mean boundary movement rate.</li><li>Control two suitable variables, such as solution concentration, temperature, solution volume or agar composition.</li><li>Repeat each size and calculate a mean.</li><li>Give a limitation: the indicator boundary is an indirect estimate, or agar has no cell-surface membrane.</li></ul>",
+        "model": "Use cubes with measured side lengths and expose each to the same solution for the same measured time, short enough that every cube retains an uncoloured core. Cut each cube and measure the depth of the colour change from a face. Divide depth by time for a mean boundary movement rate. Keep solution concentration, temperature, volume and agar composition constant, repeat each size and calculate a mean. The colour boundary is an indirect estimate, and agar has no cell-surface membrane.",
+        "next": "sa-explain"
       }
     },
     "ids": [
       "sa-ratio",
       "sa-calc",
       "sa-time",
+      "sa-plan",
       "sa-explain",
       "sa-shrew",
       "sa-rate",
@@ -530,7 +544,8 @@
     "previousTask": {
       "sa-calc": "sa-ratio",
       "sa-time": "sa-calc",
-      "sa-explain": "sa-time",
+      "sa-plan": "sa-time",
+      "sa-explain": "sa-plan",
       "sa-shrew": "sa-explain",
       "sa-rate": "sa-shrew",
       "sa-evaluate": "sa-rate"
@@ -695,12 +710,16 @@
       "id": "sa-evaluate",
       "status": "individual-task-reviewed",
       "evidence": "Reviewed copied task as original practice in the OCR 2.1.5(d) model-cell and exchange context; quantitative examples are explicitly simulated where appropriate."
+    },
+    {
+      "id": "sa-plan",
+      "status": "original-ocr-practical-practice",
+      "evidence": "Original planning question linked to OCR H420 2.1.5(d)(ii) model-cell investigations. The colour boundary is an indirect estimate; the copied seven source tasks are retained."
     }
   ],
   "remaining": [
-    "Finish scientific and visual review of copied figures, original photo attribution and linked practical support.",
-    "Check the complete hidden Learn, Revise and Challenge routes, progress isolation and accessibility at phone and desktop widths.",
-    "Review original exam support and source provenance against OCR requirements before presenting the lesson as ready."
+    "Complete source-provenance and OCR-evidence review of the original exam support and model-cell method.",
+    "Confirm the full hidden Learn, Revise and Challenge routes and accessibility after the new practical task."
   ],
   "examTrap": {
     "exam": "In a cool environment, a small mammal loses heat and maintains its body temperature.",

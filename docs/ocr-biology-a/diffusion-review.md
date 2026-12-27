@@ -12,7 +12,7 @@ The 13 pinned source and supporting files are also copied under
 the source snapshot. The reference material remains pinned. A complete working copy is now mounted at
 `/ocr-biology-a/module2/model-cell/`, with Learn, Revise and Challenge labelled
 In development. Its source questions, Challenge and initial teaching have been
-reviewed; figures and linked practical support need further review before it is ready.
+reviewed; two source figures and the original photograph have been visually checked, and an additional original practical-planning task has been added. OCR-evidence and practical-method review remain open.
 
 First review of the 15 copied topic-question positions:
 
