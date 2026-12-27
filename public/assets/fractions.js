@@ -292,7 +292,8 @@
       var b = toks[right+1];
       if (STOP.has(bare(b.s))) break;
       right++;
-      if (/[.,;:!?]$/.test(b.s)) break;
+      // A spaced colon between numbers is part of a ratio, not sentence punctuation.
+      if (/[.,;:!?]$/.test(b.s) && !(b.s === ':' && /^\d/.test(toks[right+1]?.s || ''))) break;
     }
     if (left === eq || right === eq) return;
     var start=toks[left].i, end=toks[right].e, core=text.slice(start,end).replace(/[.,;:!?]+$/, '');
