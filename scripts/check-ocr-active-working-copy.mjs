@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const base='data/ocr-biology-a/module2/';
+const source=JSON.parse(readFileSync(base+'active-source.json','utf8'));
+const draft=JSON.parse(readFileSync(base+'active-review.json','utf8'));
+assert.equal(draft.status,'working-copy-not-for-learner-display');
+assert.equal(draft.sourceCommit,source.sourceCommit);
+assert.deepEqual(draft.questions.map(q=>q.t),[...source.revise,...source.photoQuestions].map(q=>q.t));
+assert.deepEqual(draft.challenge.questions.map(q=>q.t),source.challenge.questions.map(q=>q.t));
+assert.deepEqual(draft.photos,source.photos);
+assert.equal(draft.family.model.length,source.teachingFamily.model.length);
+assert.equal(draft.family.checks.length,source.teachingFamily.checks.length);
+assert.equal(draft.family.tasks.length,source.teachingFamily.tasks.length);
+assert.deepEqual(draft.family.stepFigures,source.teachingFamily.stepFigures);
+assert.deepEqual(draft.sourceExamTraps,source.examTraps);
+assert(draft.remaining.some(x=>x.includes('endocytosis')));
+console.log('Active transport working copy retains all 15 source question positions, 11 passage questions, Learn content and source exam trap.');

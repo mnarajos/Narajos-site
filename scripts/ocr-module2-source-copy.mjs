@@ -9,6 +9,7 @@ import vm from 'node:vm';
 const base='data/ocr-biology-a/module2/';
 const paths=['public/alevel/teaching-data.js','public/alevel/questions/a2.js','public/alevel/take-home-data-1.js','public/alevel/exam-notes-data.js','public/alevel/exam-traps-data.js','public/alevel/lesson-challenges/engine.js','public/alevel/lesson-challenges/topic2.js','public/alevel/photo-questions.js','public/alevel/lesson-photos.js'];
 const rows=[
+ {id:'phago',family:'a2phago',ocr:'2.1.5 (bulk transport supporting example)',figures:[],assets:['public/alevel/catchup-cell-reuse-figures.js','public/alevel/catchup-context-reuse.js','public/alevel/catchup-immunity-figures.js','public/assets/catchup-photos/phagocytosis-tem.webp']},
  {id:'membrane',family:'a2membrane',ocr:'2.1.5',figures:['fluidMosaic','beetGraph'],assets:['public/alevel/catchup-figures.js','public/alevel/catchup-membrane-fluidity.js','public/alevel/catchup-exchange-disease-figures.js','public/assets/own-photos/colorimeter-red-and-green-readings.webp']},
  {id:'diffusion',family:'a2diffusion',ocr:'2.1.5',figures:['diffGraph'],assets:['public/alevel/catchup-compact-cells.js','public/alevel/catchup-cell-reuse-figures.js']},
  {id:'active',family:'a2active',passage:'pass2',ocr:'2.1.5',figures:[],assets:['public/alevel/catchup-guided-figures.js','public/assets/micrographs/ileum-villi-and-microvilli.webp']},
@@ -16,10 +17,13 @@ const rows=[
 ];
 const verify=process.argv.includes('--verify');
 const defaultRev=execFileSync('git',['rev-parse','origin/main'],{encoding:'utf8'}).trim();
-for(const row of rows){
+const onlyIndex=process.argv.indexOf('--only');
+const only=onlyIndex>=0?process.argv[onlyIndex+1]:null;
+if(only&&!rows.some(row=>row.id===only))throw Error('Unknown source row '+only);
+for(const row of rows.filter(row=>!only||row.id===only)){
  const dest=base+row.id+'-source.json';
  const previous=verify?JSON.parse(readFileSync(dest,'utf8')):null;
- const rev=previous?.sourceCommit||defaultRev;
+ const rev=previous?.sourceCommit||(row.id==='phago'?JSON.parse(readFileSync(base+'active-source.json','utf8')).sourceCommit:defaultRev);
  const get=(path,encoding='utf8')=>execFileSync('git',['show',`${rev}:${path}`],{encoding,stdio:['ignore','pipe','ignore']});
  const c={window:{}};c.window.ALevelAddQuestions=(t,banks)=>{if(t==='a2')c.banks=banks};
  for(const file of paths)vm.runInNewContext(get(file),c,{filename:file});
