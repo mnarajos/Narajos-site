@@ -51,3 +51,16 @@ point is evidence about directional language, not a membrane-carrier mark scheme
 All source tasks, figures and context remain preserved. Word help, complete
 Learn/Revise/Challenge interactions, accessibility, OCR-only saved progress and
 source divergence checks are still required before a student-facing preview.
+
+## Hidden working route
+
+The complete copied diffusion lesson now runs at the hidden
+`/ocr-biology-a/module2/diffusion/` route. Its Learn, Revise and Challenge
+routes are explicitly **In development**: the 15 copied question positions have
+scope records but still need full scientific review. The original seven
+Challenge activities are retained; the two copied agar-cube activities and a
+model-cell teaching step have been added. The original exam trap is preserved
+in the source copy and a separate original OCR-evidenced practice trap is
+shown. Separate OCR storage, AQA state, word help, mobile and desktop layouts,
+question interactions and automated accessibility are checked. Neither this
+working route nor the cells trial has been merged.

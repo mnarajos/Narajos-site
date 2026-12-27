@@ -8,7 +8,7 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{window.name='kstest';window.__ksNoSupportWait=true;});
  const saved={};
- for(const [slug,id,section] of [['microscopy','micro','cells'],['eukaryotic','euk','cells'],['prokaryotic','prok','cells'],['membranes','membrane','module2']]){
+ for(const [slug,id,section] of [['microscopy','micro','cells'],['eukaryotic','euk','cells'],['prokaryotic','prok','cells'],['membranes','membrane','module2'],['diffusion','diffusion','module2']]){
   await page.goto(`${base}/ocr-biology-a/${section}/${slug}/`);
   await page.locator('[data-route="revise"]').click();
   await page.waitForURL(url=>url.hash==='#lesson-a2-'+id&&url.searchParams.get('lesson')===slug);
@@ -21,8 +21,8 @@ try {
   await page.waitForURL(url=>url.pathname===`/ocr-biology-a/${section}/${slug}/`);
  }
  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-ocr-microscopy-revise-paused-v1')));
- assert(state['a2:micro']&&state['a2:euk']&&state['a2:prok']&&state['a2:membrane'],'All lesson states should be stored independently');
+ assert(state['a2:micro']&&state['a2:euk']&&state['a2:prok']&&state['a2:membrane']&&state['a2:diffusion'],'All lesson states should be stored independently');
  await page.goto(base+'/ocr-biology-a/cells/microscopy/');await page.locator('[data-route="revise"]').click();await page.waitForSelector('#qf',{timeout:45000});
  assert.equal(await page.locator('#qf legend').innerText(),saved.micro);
- assert.deepEqual(errors,[]);console.log('The OCR cells and membrane lessons retain separate paused questions.');
+ assert.deepEqual(errors,[]);console.log('The OCR cells, membrane and diffusion lessons retain separate paused questions.');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

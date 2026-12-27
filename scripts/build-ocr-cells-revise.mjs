@@ -2,15 +2,16 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {buildOcrRevisePrototype} from './ocr-revise-prototype.mjs';
 
 // The standalone page is generated from the existing AQA question engine and
-// the individually reviewed OCR cells copies. Unreviewed OCR banks are not emitted.
+// the reviewed OCR cells and membrane copies. The diffusion working bank is
+// explicitly labelled In development until its scientific review is complete.
 const dir='public/ocr-biology-a/cells/revise/';
-const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true});
+const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true,includeDiffusion:true});
 const files={'index.html':result.html,'questions.js':result.questions,'photos.js':result.photoScript};
 if(process.argv.includes('--verify')){
  for(const [name,contents] of Object.entries(files))if(readFileSync(dir+name,'utf8')!==contents)throw Error(`${dir+name} is stale; rebuild and review its changes`);
- console.log('Generated OCR cells Revise matches its source engine and reviewed bank.');
+ console.log('Generated OCR Revise matches the source engine and declared course banks.');
 }else{
  mkdirSync(dir,{recursive:true});
  for(const [name,contents] of Object.entries(files))writeFileSync(dir+name,contents);
- console.log('Generated OCR cells Revise from the current source engine and reviewed bank.');
+ console.log('Generated OCR Revise from the source engine and declared course banks.');
 }

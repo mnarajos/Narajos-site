@@ -425,6 +425,7 @@
         "More ATP in the cell",
         "A thicker membrane"
       ],
+      "setOk": true,
       "a": [
         0,
         1,

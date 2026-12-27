@@ -17,7 +17,7 @@ for(const entry of additions){
 }
 const entries=JSON.parse(JSON.stringify(inherited)).concat(additions);
 assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
-const output=`// Generated from copied AQA cell, membrane and diffusion word help, adapted for OCR Biology A.\n(function(){\n  "use strict";\n  const entries=${JSON.stringify(entries)};\n  const vocabulary=window.NarajosVocabularyEngine.create({\n    entries, preferenceKey:"narajos.ocr-a.biology.cells.vocabulary.v1",\n    dictionaryCards:false, catchupHref:href=>href\n  });\n  window.NarajosVocabulary={append:vocabulary.append};\n  window.ALevelVocabulary=vocabulary;\n})();\n`;
+const output=`// Generated from copied AQA cell, membrane and diffusion word help, adapted for OCR Biology A.\n(function(){\n  "use strict";\n  if(window.ocrSlug && window.ocrSlug!=="diffusion")return;\n  const entries=${JSON.stringify(entries)};\n  const vocabulary=window.NarajosVocabularyEngine.create({\n    entries, preferenceKey:"narajos.ocr-a.biology.cells.vocabulary.v1",\n    dictionaryCards:false, catchupHref:href=>href\n  });\n  window.NarajosVocabulary={append:vocabulary.append};\n  window.ALevelVocabulary=vocabulary;\n})();\n`;
 const path='public/ocr-biology-a/module2/diffusion-vocabulary.js';
 if(process.argv.includes('--verify')){assert.equal(readFileSync(path,'utf8'),output,'OCR diffusion word help is stale');console.log('OCR diffusion word help matches its copied sources and course links.');}
 else{writeFileSync(path,output);console.log('Generated OCR diffusion word help.');}

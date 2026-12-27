@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -16,6 +16,14 @@ if(includeMembrane){
  const source=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/membrane-source.json'));
  copies.membrane={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
  banks.membrane=review.questions;Object.assign(photos,source.photos||{});
+}
+if(includeDiffusion){
+ if(!includeMembrane)throw Error('Diffusion requires the shared Module 2 shell');
+ const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/diffusion-review.json'));
+ if(review.status!=='working-copy-not-for-learner-display')throw Error('Diffusion working review status changed; reassess publication gate');
+ if(review.questionEvidence.length!==review.questions.length || review.questionEvidence.some(x=>x.status!=='scope-checked-scientific-review-in-progress'))throw Error('Diffusion working bank requires a recorded scope check for each question');
+ copies.diffusion={key:review.concept.key,gate:review.concept.gate,misconception:review.family.misconception};
+ banks.diffusion=review.questions;
 }
 const questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n';
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
@@ -57,6 +65,12 @@ if(includeMembrane){
  replace('window.ocrId=ocrNames[window.ocrSlug]||"micro";', 'window.ocrId=ocrNames[window.ocrSlug]||"micro";window.ocrReturn=window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":"/ocr-biology-a/cells/"+window.ocrSlug+"/";');
  replace('prokaryotic:"Prokaryotic cells"})', 'prokaryotic:"Prokaryotic cells",membranes:"Cell membranes"})');
  s=s.replaceAll('../"+window.ocrSlug+"/','"+window.ocrReturn+"');
+}
+if(includeDiffusion){
+ replace('src="/ocr-biology-a/module2/vocabulary.js"></script>','src="/ocr-biology-a/module2/vocabulary.js"></script><script src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script>');
+ replace('prokaryotic:"prok",membranes:"membrane"','prokaryotic:"prok",membranes:"membrane",diffusion:"diffusion"');
+ replace('window.ocrReturn=window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":','window.ocrReturn=window.ocrSlug==="diffusion"?"/ocr-biology-a/module2/diffusion/":window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":');
+ replace('membranes:"Cell membranes"})','membranes:"Cell membranes",diffusion:"Diffusion (In development)"})');
 }
 return {html:s,questions,photoScript};
 }

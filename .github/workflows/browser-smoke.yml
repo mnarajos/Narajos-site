@@ -666,6 +666,14 @@ jobs:
           node scripts/check-ocr-membrane-vocabulary.mjs
           node scripts/check-ocr-membrane-accessibility.mjs
           node scripts/check-ocr-membrane-exam-tips.mjs
+      - name: Test OCR diffusion working copy
+        run: |
+          node scripts/check-ocr-diffusion-browser.mjs
+          node scripts/check-ocr-diffusion-challenge-browser.mjs
+          node scripts/check-ocr-diffusion-revise-session.mjs
+          node scripts/check-ocr-diffusion-exam-tips.mjs
+          node scripts/check-ocr-diffusion-accessibility.mjs
+          node scripts/check-ocr-diffusion-vocabulary.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
