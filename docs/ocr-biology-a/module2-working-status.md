@@ -121,8 +121,9 @@ OCR work merely because an initial coverage addition exists.
 - Mitosis Challenge: reviewed the seven copied prompts, model answers and
   calculation against the copied teaching and OCR cell-cycle scope. Specified
   G1 before DNA replication in the DNA-content calculation and qualified
-  genetic identity in the introductory teaching. The credited photographs and
-  linked root-tip practical still need their individual review.
+  genetic identity in the introductory teaching. Checked the credited
+  three-stage fluorescence micrograph and root-tip micrograph against their
+  captions and prompts. The linked root-tip practical still needs review.
 - Meiosis and variation: compared all 39 working Revise positions with OCR
   2.1.6(f–g). Qualified animal gamete formation, chromosome identity and the
   possible outcomes of independent assortment across many meioses. The
