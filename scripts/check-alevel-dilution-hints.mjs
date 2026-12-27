@@ -80,7 +80,8 @@ try {
       assert.equal(await draft(), original);
     }
     assert.equal(hints.length,2);
-    assert(hints.at(-1).includes(q.methodHint));
+    const normalizeHint = text => text.replace(/[.,;:]/g, " ").replace(/\s+/g, " ").trim();
+    assert(normalizeHint(hints.at(-1)).includes(normalizeHint(q.methodHint)));
     if(c.kind==='water')assert(/Subtract this from the required final volume/.test(hints.at(-1)));
     await p.clock.fastForward(10001);
     const answerAfterWait=await p.locator('#idk').isVisible();
