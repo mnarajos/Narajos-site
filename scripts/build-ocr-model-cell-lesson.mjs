@@ -17,7 +17,7 @@ let trial=readFileSync('public/ocr-biology-a/module2/monomers/trial.js','utf8');
 for(const [a,b] of [['OcrMonomersCopy','OcrModelCellCopy'],['monomers','model-cell'],['monopoly','sav'],["'a1'","'a3'"],['#lesson-a1-sav','#lesson-a3-sav'],['ALevelBiomoleculeExtraFigures','ALevelRiskSurfaceFigures']]){assert(trial.includes(a),`Missing trial anchor ${a}`);trial=trial.replaceAll(a,b);}
 const lesson='/* OCR Biology A: unmerged working copy; review remains in progress. */\nwindow.OcrModelCellCopy = '+JSON.stringify({concept:review.concept,takeHome:review.takeHome,challenge:review.challenge},null,2)+';\n';
 const restored=structuredClone(JSON.parse(readFileSync('data/ocr-biology-a/module2/model-cell-aqa-source.json','utf8')).examTraps[0]);
-restored.exam='In the same cool environment, a mouse and a horse maintain their body temperatures. The mouse has a higher metabolic rate per gram. Explain why.';
+restored.exam='In the same cool environment, a mouse and a horse maintain their body temperatures. Assume similar insulation and skin-to-air temperature differences. The mouse has a higher metabolic rate per gram. Explain why.';
 restored.ask='Which word should be changed to describe energy transfer precisely?';
 restored.why='Energy is transferred rather than created. Respiration transfers energy, some of which is released as heat.';
 const exam='/* Adapted original practice; source is retained in the review data. */\nwindow.OcrExamTrapKey="module2-model-cell";\nwindow.OcrExamTraps={"module2-model-cell":['+JSON.stringify(review.examTrap)+',\n    '+JSON.stringify(restored,null,2).replace(/\n/g,'\n    ')+'\n  ]};\n';
