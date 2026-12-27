@@ -15,6 +15,9 @@ try {
   await box.getByRole('button',{name:'Hint',exact:true}).click(); assert(await box.locator('.et-hint').count());
   await box.locator('input[value="0"]').check(); await box.getByRole('button',{name:'Check',exact:true}).click();
   assert.match(await box.innerText(),/Correct/); assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][0].from), /OCR H420/); assert.doesNotMatch(await box.innerText(), /OCR H420|AQA/);
+  await box.getByRole('button',{name:'Next question'}).click();
+  await box.locator('input[value="3"]').check();await box.getByRole('button',{name:'Check',exact:true}).click();
+  assert.match(await box.innerText(),/Osmosis is the net movement of water from higher to lower water potential across a partially permeable membrane/i);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)); assert.deepEqual(errors,[]);
   console.log(`OCR active exam trap at ${width}px: wrong answer, hint, correct answer and source privacy passed.`); await page.close();
  }

@@ -109,6 +109,10 @@ OCR work merely because an initial coverage addition exists.
 - Active transport summary: scoped the microvilli, carrier and mitochondria
   example to ileum epithelial cells, rather than implying all cells adapted for
   rapid transport have microvilli. The original source remains unchanged.
+- Active transport exam support: the copied ion-transport question now explains
+  that osmosis describes water movement across a partially permeable membrane,
+  without implying it is the only way water can move. The copied item and its
+  underlying source attribution remain available.
 - Bulk transport and ATP: matched the two added Learn steps and summary to
   OCR H420 v4.1 2.1.5(d), which names ATP as an immediate energy source for
   endocytosis and exocytosis. Added a practice question that distinguishes

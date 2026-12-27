@@ -40,7 +40,7 @@ window.OcrExamTraps = {
         "Active transport uses energy from the hydrolysis of ATP.",
         null,
         "Active transport moves substances against the concentration gradient.",
-        "Water moves by osmosis, not by active transport."
+        "Osmosis is the net movement of water from higher to lower water potential across a partially permeable membrane; this question is about active transport of ions."
       ],
       "hint": "Which type of protein changes shape when ATP is hydrolysed?",
       "why": "Channel proteins provide pathways for facilitated diffusion; active transport in this example uses carrier proteins to move ions against their gradient.",
