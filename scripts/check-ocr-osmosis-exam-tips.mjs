@@ -12,8 +12,8 @@ try {
   await box.locator('input[value="2"]').check(); await box.getByRole('button',{name:'Check',exact:true}).click(); assert.match(await box.innerText(),/Not quite/);
   await box.getByRole('button',{name:'Hint',exact:true}).click(); assert(await box.locator('.et-hint').count());
   await box.locator('input[value="0"]').check(); await box.getByRole('button',{name:'Check',exact:true}).click();
-  assert.match(await box.innerText(),/Correct/); assert.match(await box.innerText(),/OCR H420/); assert.doesNotMatch(await box.innerText(),/AQA/);
+  assert.match(await box.innerText(),/Correct/); assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][0].from), /OCR H420/); assert.doesNotMatch(await box.innerText(), /OCR H420|AQA/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)); assert.deepEqual(errors,[]);
-  console.log(`OCR osmosis exam trap at ${width}px: wrong answer, hint, correct answer and source passed.`); await page.close();
+  console.log(`OCR osmosis exam trap at ${width}px: wrong answer, hint, correct answer and source privacy passed.`); await page.close();
  }
 } finally {if(browser)await browser.close(); await new Promise(resolve=>server.close(resolve));}
