@@ -7,7 +7,7 @@ for(const [original,info] of Object.entries(manifest.files)){let text=readFileSy
  }
  if(rel==='marking.js'){
   assert(text.includes("id: 'alevel/co-transport'"));text=text.replace("id: 'alevel/co-transport'","id: 'ocr-biology-a/co-transport'").replaceAll('/alevel/#catchup-a2-active','/ocr-biology-a/module2/active/').replaceAll('/alevel/#lesson-a2-active','/ocr-biology-a/cells/revise/?lesson=active#lesson-a2-active');
-  const old='Reject: “facilitated diffusion” and “active transport” on its own.';assert(text.includes(old));text=text.replace(old,'Name co-transport. OCR H420/03 June 2025 Q1(c) also accepts “facilitated diffusion of carbohydrate together with protons” in that context; “active transport of sucrose” alone is not credited for that point.');
+  const old='Reject: “facilitated diffusion” and “active transport” on its own.';assert(text.includes(old));text=text.replace(old,'Name co-transport. Describe carbohydrate moving together with protons; “active transport of sucrose” alone does not explain the mechanism.');
  }
  files[to+rel]=text;
 }

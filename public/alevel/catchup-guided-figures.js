@@ -272,11 +272,11 @@
    art: `<path d="M40 20V220H290" stroke="#344958" stroke-width="2" fill="none"/><text transform="rotate(-90 26 120)" x="26" y="120" text-anchor="middle">antibody concentration</text><path d="M50 218 C80 216 90 180 110 180 C130 180 140 216 170 216" stroke="#537a94" stroke-width="3" fill="none"/><path d="M180 218 C192 214 198 40 220 40 C240 40 250 200 286 210" stroke="#a76125" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="110" y="166" text-anchor="middle">primary</text><text x="206" y="50" text-anchor="end">secondary</text><text x="288" y="244" text-anchor="end">time</text><path d="M176 222V230" stroke="#344958"/><text x="176" y="268" text-anchor="middle">second infection</text>`
   },
   "micro/0": {
-   h: 292,
-   title: "The magnification triangle",
-   alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
-   caption: "Cover the one you want: M = ⟦I|A⟧, A = ⟦I|M⟧, I = A × M.",
-   art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
+   h: 180,
+   title: "The magnification equation",
+   alt: "Magnification equals image size divided by actual size. Both lengths must use the same unit.",
+   caption: "Convert both lengths to the same unit before dividing.",
+   art: `<text x="150" y="50" text-anchor="middle">magnification =</text><text x="150" y="92" text-anchor="middle">image size ÷ actual size</text><text x="150" y="145" text-anchor="middle">Use the same unit for both sizes</text>`
   },
   "micro/1": {
    h: 310,

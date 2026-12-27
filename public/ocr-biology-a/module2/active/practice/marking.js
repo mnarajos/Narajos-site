@@ -67,7 +67,7 @@
           'H⁺ moves from 60 to 5, **down its gradient**. Sucrose moves from 3 to 12, **against its gradient**.'
         ],
         parts: [{ id: '5', marks: 2, any: 'any two', points: [
-          { short: 'Co-transport', small: 'Name co-transport. OCR H420/03 June 2025 Q1(c) also accepts “facilitated diffusion of carbohydrate together with protons” in that context; “active transport of sucrose” alone is not credited for that point.' },
+          { short: 'Co-transport', small: 'Name co-transport. Describe carbohydrate moving together with protons; “active transport of sucrose” alone does not explain the mechanism.' },
           'H⁺ moves down its gradient (60 to 5)',
           'Sucrose moves against its gradient (3 to 12)'
         ] }] },

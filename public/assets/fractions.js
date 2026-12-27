@@ -226,8 +226,7 @@
     var after = node.nextSibling; /* the block ends the line, so drop the line break that followed the value */
     if (after && after.nodeType === 3 && /^[ \t]*\n/.test(after.nodeValue) && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace)) after.nodeValue = after.nodeValue.replace(/^[ \t]*\n/, "");
   }
-  /* Reaction equations (word, symbol and nuclear) are read in one piece: the terms cannot break apart, a long one wraps only
-     before "+" or the arrow, and one longer than a few characters sits on its own line. */
+  /* Reaction equations sit on their own line and wrap only before "+" or the arrow. */
   var RXN_STOP = new Set(("and or so then but because if when to is are was were gives give means mean would will can could which that " +
     "from for with using use as than not get gets find the a an written shown equation equations reaction reactions symbol word " +
     "makes make becomes become forms form produces produce by in of it its this these into also example e.g. i.e.").split(" "));
@@ -264,20 +263,15 @@
     var start = toks[L].i, end = toks[R].e, core = text.slice(start, end), tail = core.match(/[.,;:!?]+$/), punct = "";
     if (tail) { punct = tail[0]; core = core.slice(0, -punct.length); }
     if (!/[+]|[₀-₉⁰-⁹]|[A-Z][a-z]?\d|\d[A-Z]/.test(core)) return; /* colour changes and memory cues ("Blue → green") are not reactions */
-    var pieces = core.split(/\s+([+→⇌])\s+/), visible = core.replace(/\s+/g, "").length, frag = document.createDocumentFragment(), box;
+    var pieces = core.split(/\s+([+→⇌])\s+/), frag = document.createDocumentFragment(), box;
     function nb(str) { var sp = document.createElement("span"); sp.className = "rxn-nb"; sp.appendChild(document.createTextNode(str)); return sp; }
     function build(into) { /* same characters as the source; each term (with the sign before it) cannot break inside */
       into.appendChild(nb(pieces[0]));
       for (var q = 1; q < pieces.length; q += 2) { into.appendChild(document.createTextNode(" ")); into.appendChild(nb(pieces[q] + " " + pieces[q + 1])); }
     }
     if (start) frag.appendChild(document.createTextNode(text.slice(0, start)));
-    if (visible > SHORT_EQ) {
-      box = document.createElement("span"); box.className = "rxn-eq"; build(box); if (punct) box.appendChild(document.createTextNode(punct)); frag.appendChild(box);
-    } else {
-      box = document.createElement("span"); box.className = "rxn-nb"; box.appendChild(document.createTextNode(core)); frag.appendChild(box);
-      if (punct) frag.appendChild(document.createTextNode(punct));
-    }
-    var rest = text.slice(end); if (rest) frag.appendChild(document.createTextNode(visible > SHORT_EQ ? rest.replace(/^\s+/, "") : rest));
+    box = document.createElement("span"); box.className = "rxn-eq"; build(box); frag.appendChild(box);
+    var rest = text.slice(end); if (rest) frag.appendChild(document.createTextNode(rest.replace(/^\s+/, "")));
     tn.parentNode.replaceChild(frag, tn);
   }
   var NOAUTO = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|TITLE|NOSCRIPT)$/;
@@ -305,7 +299,7 @@
 
   /* An equation that contains a fraction is kept in one piece: the spaces around "=" cannot break, and an equation longer
      than a few characters sits on its own line instead of running on inside a paragraph. */
-  var HOLE = "\uE000", NODE = "\uE001", SHORT_EQ = 14, PH = /[\uE000\uE001]/;
+  var HOLE = "\uE000", NODE = "\uE001", PH = /[\uE000\uE001]/;
   /* Some text shows its line breaks (white-space: pre-line). There, a new line starts a new clause. */
   function lined(node) { return node.nodeValue.indexOf("\n") > -1 && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace); }
   function equations(frag, lines) {
@@ -349,7 +343,7 @@
       }
       var startTok = words[L], endTok = words[R], i0 = 0, before, core, after;
       before = toks.slice(0, startTok).join(""); core = toks.slice(startTok, endTok + 1).join(""); after = toks.slice(endTok + 1).join("");
-      var trail = core.match(/[.,;:!?]+$/); if (trail && core.indexOf(HOLE) < core.length - trail[0].length - 1) { core = core.slice(0, -trail[0].length); after = trail[0] + after; }
+      var trail = core.match(/[.,;:!?]+$/); if (trail) { core = core.slice(0, -trail[0].length); after = trail[0] + after; }
       var nh = core.split(HOLE).length - 1;
       if (!nh) { emit(seg, out); continue; }
       var nodeLen = 0, ni = hi + (before.match(/[\uE000\uE001]/g) || []).length; (core.match(/[\uE000\uE001]/g) || []).forEach(function (ch, q) { if (ch === NODE) nodeLen += (holes[ni + q].textContent || "").length - 1; });
@@ -360,17 +354,15 @@
       /* A name of several words stays whole: an equation that needs two lines breaks before "=", never inside the name. */
       var whole = cutAt > 0 && name.length <= 26 && !PH.test(name); if (whole) cutAt = eqi;
       function nbSpan(txt) { var nb = document.createElement("span"); nb.className = (holeLen > 14 || visible + holeLen > 34) ? "frac-nb frac-wide" : "frac-nb"; emit(txt, nb); return nb; }
-      /* After "Rearrange:" on the same line, a short equation stays on that line. */
-      var midLine = lines && c > 0 && !/\n[ \t]*$/.test(flat.slice(0, cuts[c]));
-      var wholeClause = !midLine && !before.replace(/[\s\uE001]/g, "") && /^[.,;:!?\s]*$/.test(after);
-      if (wholeClause || visible + holeLen > SHORT_EQ) {
+      /* Keep each equation on its own line, including short equations. */
+      {
         var box = document.createElement("span"); box.className = "frac-eq";
         if (whole) { var nm = document.createElement("span"); nm.className = "frac-nb"; nm.textContent = name; box.appendChild(nm); box.appendChild(document.createTextNode(" ")); }
         else emit(core.slice(0, cutAt), box);
         box.appendChild(nbSpan(core.slice(cutAt)));
-        var pm = after.match(/^[.,;:!?]+/); if (pm) { box.appendChild(document.createTextNode(pm[0])); after = after.slice(pm[0].length).replace(/^\s+/, ""); }
+        var pm = after.match(/^[.,;:!?]+/); if (pm) after = after.slice(pm[0].length).replace(/^\s+/, "");
         out.appendChild(box);
-      } else out.appendChild(nbSpan(core));
+      }
       emit(after, out);
       changed = true;
     }

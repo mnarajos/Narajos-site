@@ -4,7 +4,7 @@
   const lesson = document.getElementById('lesson');
   const notes = document.getElementById('catchup');
   const take = document.getElementById('take-home');
-  for (const text of takeHome) { const item=document.createElement('li'); item.textContent=text; take.append(item); }
+  for (const text of takeHome) { const item=document.createElement('li'); for (const line of text.split('\n')) { const paragraph=document.createElement('p'); paragraph.textContent=line; item.append(paragraph); } take.append(item); }
   const concept = {a2micro:'micro', a2euk:'euk', a2prok:'prok'}[family.id];
   const slug = {a2micro:'microscopy', a2euk:'eukaryotic', a2prok:'prokaryotic'}[family.id];
   window.ALevelVocabulary.mount(document.querySelector('main'), {topic:'a2', concept, visible:true, sectional:true});
