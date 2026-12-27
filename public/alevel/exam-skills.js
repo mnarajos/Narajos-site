@@ -549,6 +549,7 @@
         input.disabled = done;
         label.append(input);
         if (quantity.unit) label.append(node("span", quantity.unit));
+        if (quantity.notation) label.append(node("span", quantity.notation));
         form.append(label, node("p", quantity.hint, "al-number-hint"));
       }
       function retainStepDraft() {
