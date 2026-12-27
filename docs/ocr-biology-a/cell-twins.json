@@ -591,25 +591,72 @@
         "public/ocr-biology-a/module2/tests/calibration/investigation.css",
         "scripts/build-ocr-glucose-calibration.mjs"
       ]
+    },
+    {
+      "id": "module2-mitosis",
+      "aqaTopic": "a2",
+      "aqaConcept": "mitosis",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/mitosis/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-challenges/topic2.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/photo-questions.js",
+        "public/assets/catchup-visuals.js",
+        "public/alevel/catchup-gene-techniques.js",
+        "public/alevel/catchup-mitosis-cancer.js",
+        "public/alevel/catchup-viral-assembly.js",
+        "public/alevel/lesson-photos.js",
+        "public/alevel/catchup-cell-figures.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/mitosis-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/mitosis/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/mitosis-review.json",
+      "vocabularyGroup": "mitosis",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/mitosis/trial.js",
+        "public/ocr-biology-a/module2/mitosis-vocabulary.js",
+        "scripts/build-ocr-mitosis-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "data/ocr-biology-a/module2/mitosis-figures-source.json",
+        "data/ocr-biology-a/module2/mitosis-vocabulary-source.json",
+        "scripts/ocr-mitosis-figures-source-copy.mjs",
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-gene-techniques.js",
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-mitosis-cancer.js",
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-viral-assembly.js",
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/lesson-photos.js",
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-cell-figures.js"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "b008efd055f6f870863785f89b717558d0df62c12e42257f8d8fba414ff6e7aa",
+      "ocr": "814dd6806423731e6ba1aa9bc17368b9f5b24b66e42ea89b267e563fbfaffb60",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "2c689e0114550d5b0a73761f0c7064c9266df2effbbb53ee4f46d1fd69860cc5",
+      "ocr": "0542935535f8c4f6ef25999d87dbf5fd516afd907a9e071bf0d34de7be7fb5fd",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "4b302b68d429df7bd0a02c9b7a23866f099cc3d6d9036390e736a26a70ba36dc",
+      "ocr": "eaf84f11294844dbbc56bdc366ed21ae088fc79143ba4b7126a1ecbdd0fe38f6",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

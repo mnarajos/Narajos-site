@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false,includeNucleic=false,includeAtp=false,includeTests=false,includeMitosis=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -88,6 +88,13 @@ if(includeTests){
  tests=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/tests-review.json'));
  if(tests.status!=='working-copy-not-for-learner-display'||tests.questionEvidence.length!==tests.questions.length)throw Error('Biochemical-tests working bank requires scope records');
  Object.assign(photos,tests.photos||{});
+}
+if(includeMitosis){
+ if(!includeTests)throw Error('Mitosis requires the Module 2 shell');
+ const review=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/mitosis-review.json'));
+ if(review.status!=='working-copy-not-for-learner-display'||review.questionEvidence.length!==review.questions.length)throw Error('Mitosis working bank requires scope records');
+ copies.mitosis={key:review.concept.key,gate:review.concept.gate,title:review.concept.title,spec:review.concept.spec};
+ banks.mitosis=review.questions;Object.assign(photos,review.photos||{});
 }
 let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
@@ -212,6 +219,12 @@ if(includeTests){
  replace('atp:"ATP (In development)"})','atp:"ATP (In development)",tests:"Biochemical tests (In development)"})');
  replace('window.ocrSlug==="nucleic"||window.ocrSlug==="atp"','window.ocrSlug==="nucleic"||window.ocrSlug==="atp"||window.ocrSlug==="tests"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrTestsConcept){var b=DATA.a1.byId.tests;b.key=window.OcrTestsConcept.key;b.gate=window.OcrTestsConcept.gate;b.title=window.OcrTestsConcept.title;b.spec=window.OcrTestsConcept.spec;}');
+}
+if(includeMitosis){
+ replace('src="/ocr-biology-a/module2/tests-vocabulary.js"></script>','src="/ocr-biology-a/module2/tests-vocabulary.js"></script><script src="/ocr-biology-a/module2/mitosis-vocabulary.js"></script>');
+ replace('atp:"atp",tests:"tests"','atp:"atp",tests:"tests",mitosis:"mitosis"');
+ replace('window.ocrReturn=window.ocrSlug==="tests"?', 'window.ocrReturn=window.ocrSlug==="mitosis"?"/ocr-biology-a/module2/mitosis/":window.ocrSlug==="tests"?');
+ replace('tests:"Biochemical tests (In development)"})','tests:"Biochemical tests (In development)",mitosis:"Mitosis (In development)"})');
 }
 return {html:s,questions,photoScript};
 }

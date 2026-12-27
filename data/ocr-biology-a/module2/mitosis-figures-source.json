@@ -1,0 +1,26 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/catchup-gene-techniques.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-gene-techniques.js",
+      "sha256": "fe65e1ca78a45b0bd5655858a10353e02b9bbf4f2ecbbfffd6bd544c7d0a273b"
+    },
+    "public/alevel/catchup-mitosis-cancer.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-mitosis-cancer.js",
+      "sha256": "1de79f978a6bd947debc566ff3069aacda8e292aaeacafe774e808c9a236135d"
+    },
+    "public/alevel/catchup-viral-assembly.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-viral-assembly.js",
+      "sha256": "08b8aae008cf2e382fafd497f0c777f7c446db168592b1afb006045b3c71d5f4"
+    },
+    "public/alevel/lesson-photos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/lesson-photos.js",
+      "sha256": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf"
+    },
+    "public/alevel/catchup-cell-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-cell-figures.js",
+      "sha256": "41167b7e37bc595604ae83cb9c0eec9295312b9f12cfcf11744a8ea47696ae8a"
+    }
+  }
+}

@@ -19,3 +19,10 @@ Review each copied question, photograph and activity against OCR, preserve the
 original source, and add missing OCR checkpoint and cycle details. Keep the
 lesson and practical In development until scientific review, OCR scope,
 accessibility, source fidelity and progress isolation are complete.
+
+A hidden working route now contains the copied lesson, the original tumour and
+viral-assembly figure modules, 17 question positions, credited chromosome
+photo, seven Challenge tasks and word help. Initial OCR G1/S/G2 and checkpoint
+teaching and a source-grounded prophase tip have been added. The complete
+root-tip practical remains separate and has not yet been adapted; all routes
+remain In development pending that work and individual scientific review.
