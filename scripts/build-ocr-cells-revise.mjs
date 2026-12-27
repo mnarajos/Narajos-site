@@ -1,5 +1,4 @@
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
-import assert from 'node:assert/strict';
 import {buildOcrRevisePrototype} from './ocr-revise-prototype.mjs';
 
 // The standalone page is generated from the existing AQA question engine and
@@ -8,7 +7,7 @@ const dir='public/ocr-biology-a/cells/revise/';
 const result=buildOcrRevisePrototype({cellsReviewed:true});
 const files={'index.html':result.html,'questions.js':result.questions,'photos.js':result.photoScript};
 if(process.argv.includes('--verify')){
- for(const [name,contents] of Object.entries(files))assert.equal(readFileSync(dir+name,'utf8'),contents,`${dir+name} is stale; rebuild and review its changes`);
+ for(const [name,contents] of Object.entries(files))if(readFileSync(dir+name,'utf8')!==contents)throw Error(`${dir+name} is stale; rebuild and review its changes`);
  console.log('Generated OCR cells Revise matches its source engine and reviewed bank.');
 }else{
  mkdirSync(dir,{recursive:true});
