@@ -109,6 +109,10 @@ OCR work merely because an initial coverage addition exists.
   folding and function, rather than implying every change must do so, and
   separated disulfide bonds from hydrophobic interactions in the list.
   The full copied teaching and its additional OCR examples remain in place.
+- Protein illustrations: checked the copied amino-acid and dipeptide
+  structural formulae, peptide-bond and protein-structure diagrams, and the
+  credited egg-white photograph against their descriptions. Other linked
+  activities and the full lesson review remain open.
 - Enzyme action: compared all 21 working Revise positions with OCR 2.1.4(a–c).
   Clarified the induced-fit sequence, specificity and the assumptions in
   examples of energy transfer and mutation. The lactose passage, figures,
