@@ -15,7 +15,8 @@
       "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
       "Disaccharides: <b>maltose</b> = α-glucose + α-glucose; <b>sucrose</b> = glucose + fructose; <b>lactose</b> = glucose + galactose.",
       "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β.",
-      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP."
+      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
+      "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring."
     ],
     "gate": "The α/β difference decides whether glucose builds starch and glycogen or cellulose.",
     "st": 1,
@@ -322,6 +323,20 @@
       "why": "A pentose contains five carbon atoms. Ribose is a pentose; glucose is a six-carbon hexose.",
       "hintPrompt": "The prefix penta- means five.",
       "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "The open-chain formula for ribose can be written CHO–CH(OH)–CH(OH)–CH(OH)–CH₂OH. How many carbon atoms does one molecule contain?",
+      "opts": [
+        "Five",
+        "Three",
+        "Four",
+        "Six"
+      ],
+      "a": 0,
+      "why": "There are five carbon atoms in the chain, so ribose is a pentose.",
+      "hintPrompt": "Count each C in the formula, including the carbon in CHO and CH₂OH."
     }
   ],
   "photos": {},
@@ -517,9 +532,9 @@
   "sourceExamTraps": [],
   "remaining": [
     "Review and adapt each copied activity and its feedback against OCR evidence, including the original figures and practical links.",
-    "Add teaching and assessment on ribose and pentose versus hexose; check scientific accuracy and attribution.",
-    "Complete the copied polysaccharides lesson separately for OCR 2.1.2(e–g), with its linked materials.",
-    "Implement and test the full hidden Learn, Revise, Challenge and word-help routes before considering release.",
+    "Review the added ribose structure and pentose versus hexose teaching and assessment for scientific accuracy and attribution.",
+    "Complete the individual review of the copied polysaccharides lesson for OCR 2.1.2(e–g), including its linked materials.",
+    "Review the full hidden Learn, Revise, Challenge and word-help routes, including their tests, before considering release.",
     "Review every source answer and feedback individually; the current fixes do not constitute completed scientific review."
   ],
   "changes": [
@@ -529,7 +544,8 @@
     "Added α-glucose and α-1,4 linkage to feedback on maltose formation, following the OCR June 2024 mark scheme.",
     "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
     "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment.",
-    "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers."
+    "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers.",
+    "Added an original accessible open-chain D-ribose structure and a carbon-counting question for OCR 2.1.2(d)."
   ],
   "questionEvidence": [
     {
@@ -601,6 +617,11 @@
       "position": 14,
       "status": "scope-checked-scientific-review-in-progress",
       "evidence": "Ribose as pentose and hexose/pentose difference: OCR 2.1.2(d)."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(d); individual scientific review remains open."
     }
   ],
   "challengeEvidence": [

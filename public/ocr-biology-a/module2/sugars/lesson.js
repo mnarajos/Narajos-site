@@ -12,7 +12,8 @@ window.OcrSugarsCopy = {
       "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
       "Disaccharides: <b>maltose</b> = α-glucose + α-glucose; <b>sucrose</b> = glucose + fructose; <b>lactose</b> = glucose + galactose.",
       "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β.",
-      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP."
+      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
+      "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring."
     ],
     "gate": "The α/β difference decides whether glucose builds starch and glycogen or cellulose.",
     "st": 1,

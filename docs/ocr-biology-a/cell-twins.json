@@ -381,7 +381,8 @@
         "public/ocr-biology-a/module2/sugars/trial.js",
         "public/ocr-biology-a/module2/sugars-vocabulary.js",
         "scripts/build-ocr-sugars-vocabulary.mjs",
-        "data/ocr-biology-a/module2/source-code/alevel-index.html"
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "public/ocr-biology-a/module2/sugars/ribose.svg"
       ]
     },
     {
@@ -1511,19 +1512,19 @@
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "77f91d796485f9ac38897bb0dfba9f3160a3ab4ba886b475b4d30ab5dd2322e5",
+      "ocr": "3da42a2a0ce14dec11ea6d380ac893370cd1003f046a9685455826a24ecd4b45",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "5d1e55bb66c5ea639b94b80755ac025c210399c15e4fccdad2ea869ad8db7427",
+      "ocr": "f5cc8c366d0aebc27b135db4a5f529c23f8a91d8c1f3ba6c9463f3c3e3208feb",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "eb1caa22c665bfdfbf8c59c924265bdeae28718d26ba76fa37fa908df94650e8",
+      "ocr": "4cfd705f9b3e9c6adbd15d2d6f03f2886c103eb2d5be37e2ae3546ae403a3e0d",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
