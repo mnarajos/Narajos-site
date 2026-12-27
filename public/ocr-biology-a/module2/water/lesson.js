@@ -18,7 +18,7 @@ window.OcrWaterCopy = {
       "Water molecules are <b>polar</b>: the oxygen has a partial negative charge and the hydrogens have partial positive charges. A hydrogen bond can form between a partially positive hydrogen on one water molecule and the partially negative oxygen of another.",
       "Water provides a solvent for reactions and transport in prokaryotic and eukaryotic cells. Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat."
     ],
-    "gate": "Water’s properties and these four ions are recalled in transport, gas exchange and absorption in topic 3.",
+    "gate": "Water’s properties and inorganic ions recur throughout OCR Biology A, including transport, gas exchange and absorption.",
     "st": 1,
     "qs": []
   },
@@ -26,6 +26,7 @@ window.OcrWaterCopy = {
     "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
     "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
     "Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
-    "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+    "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP.",
+    "OCR names calcium, sodium, potassium, hydrogen, ammonium, nitrate, hydrogencarbonate, chloride, phosphate and hydroxide ions; recognise their symbols."
   ]
 };

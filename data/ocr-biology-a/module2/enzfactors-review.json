@@ -185,7 +185,7 @@
       "unit": "cm³ s⁻¹",
       "why": "Gradient of the tangent = ⟦40 cm³|20 s⟧ = 2 cm³ s⁻¹.",
       "fig": "tangentGraph",
-      "hint": "Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.",
+      "hint": "Use the gradient of the tangent.\nInitial rate = ⟦change in volume|change in time⟧",
       "alt": "fx2",
       "hintPrompt": "Choose two well-separated points on the tangent drawn at time zero, rather than averaging over the reaction curve. Use their changes in volume and time."
     },
@@ -196,7 +196,7 @@
       "a": 1.5,
       "unit": "cm³ s⁻¹",
       "why": "Gradient of the tangent = ⟦30 cm³|20 s⟧ = 1.5 cm³ s⁻¹.",
-      "hint": "Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.",
+      "hint": "Use the gradient of the tangent.\nInitial rate = ⟦change in volume|change in time⟧",
       "alt": "fx2",
       "hintPrompt": "Choose two well-separated points on the tangent drawn at time zero, rather than averaging over the reaction curve. Use their changes in volume and time."
     },

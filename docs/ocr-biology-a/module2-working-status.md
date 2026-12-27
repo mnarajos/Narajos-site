@@ -157,3 +157,16 @@ OCR work merely because an initial coverage addition exists.
   Qualified the cardiomyocyte example so it does not suggest that every
   unipotent cell forms heart muscle. The vocabulary and remaining teaching
   presentation still need their individual review.
+- Stem-cell word help and exam support: checked the seven course-specific
+  explanations, credited neuron micrograph and copied exam-trap guidance.
+  The three copied potency figures were checked against the teaching text.
+  The initial source, question, Challenge, practice, figure and word-help
+  review is now recorded; the lesson remains In development for owner review
+  and is not a claim that the rest of Module 2 is complete.
+- Water and ions Learn: corrected an inherited gate that referred to only four
+  ions, and added OCR's full named-ion list to the copied take-home points.
+  OCR H420 2.1.2(p) names ten ions and expects their symbols to be recognised;
+  the copied AQA examples remain in place. Figures and the linked thermal
+  Challenge still need their individual review.
+- Enzyme-rate hints: moved the initial-rate equation onto its own line and
+  removed attached punctuation while retaining the tangent explanation.
