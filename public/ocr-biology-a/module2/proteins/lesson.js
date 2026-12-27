@@ -13,7 +13,8 @@ window.OcrProteinsCopy = {
       "<b>Primary structure</b>: the sequence of amino acids in a polypeptide joined together by peptide bonds. <b>Secondary</b>: α-helix or β-pleated sheet, held by hydrogen bonds. <b>Tertiary</b>: further folding, stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds hydrophobic interactions and hydrophilic interactions. <b>Quaternary</b>: association of more than one polypeptide chain.",
       "The primary structure determines where these bonds form, so it determines the tertiary structure – and therefore the protein’s function.",
       "<b>Globular proteins</b> have a compact shape. Haemoglobin is a conjugated globular protein: each of its four polypeptide chains has a non-protein haem group that can bind oxygen. Insulin is a globular protein hormone; amylase is a globular enzyme.",
-      "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil."
+      "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil.",
+      "In a soluble globular protein, <b>hydrophilic R groups</b> often face outward and interact with water; <b>hydrophobic R groups</b> tend to cluster away from water in the interior. These interactions contribute to the protein’s folding."
     ],
     "gate": "‘Change in primary structure → change in tertiary structure → change in function’ explains enzymes, antibodies, carrier proteins, and mutations.",
     "st": 1,

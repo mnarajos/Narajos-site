@@ -16,7 +16,8 @@
       "<b>Primary structure</b>: the sequence of amino acids in a polypeptide joined together by peptide bonds. <b>Secondary</b>: α-helix or β-pleated sheet, held by hydrogen bonds. <b>Tertiary</b>: further folding, stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds hydrophobic interactions and hydrophilic interactions. <b>Quaternary</b>: association of more than one polypeptide chain.",
       "The primary structure determines where these bonds form, so it determines the tertiary structure – and therefore the protein’s function.",
       "<b>Globular proteins</b> have a compact shape. Haemoglobin is a conjugated globular protein: each of its four polypeptide chains has a non-protein haem group that can bind oxygen. Insulin is a globular protein hormone; amylase is a globular enzyme.",
-      "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil."
+      "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil.",
+      "In a soluble globular protein, <b>hydrophilic R groups</b> often face outward and interact with water; <b>hydrophobic R groups</b> tend to cluster away from water in the interior. These interactions contribute to the protein’s folding."
     ],
     "gate": "‘Change in primary structure → change in tertiary structure → change in function’ explains enzymes, antibodies, carrier proteins, and mutations.",
     "st": 1,
@@ -474,6 +475,34 @@
       "a": 0,
       "why": "Insulin is a protein hormone and amylase is an enzyme; both are globular proteins.",
       "hintPrompt": "Think about the shape, function and components of the proteins named."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where are hydrophilic R groups often found in a soluble globular protein?",
+      "opts": [
+        "Facing the surrounding water",
+        "Only inside the haem group",
+        "Always joined to DNA",
+        "Only in the middle of a lipid bilayer"
+      ],
+      "a": 0,
+      "why": "Hydrophilic R groups can face outward and interact with water.",
+      "hintPrompt": "Think about whether the R group interacts readily with water."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where do hydrophobic R groups tend to cluster in a soluble globular protein?",
+      "opts": [
+        "Away from water in the interior",
+        "Exclusively in the surrounding water",
+        "Inside the cell nucleus as free nucleotides",
+        "In a separate phospholipid bilayer"
+      ],
+      "a": 0,
+      "why": "Hydrophobic R groups tend to cluster away from water, contributing to folding.",
+      "hintPrompt": "Think about whether the R group interacts readily with water."
     }
   ],
   "photos": {
@@ -652,12 +681,23 @@
       "position": 23,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.2(n–o); individual scientific and wording review remains open."
+    },
+    {
+      "position": 24,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(m–n); individual scientific review remains open."
+    },
+    {
+      "position": 25,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(m–n); individual scientific review remains open."
     }
   ],
   "changes": [
     "Copied the complete AQA lesson and linked spider-silk passage first.",
     "Applied the owner’s chosen peptide-bond and primary-structure wording and added OCR hydrophobic interactions.",
     "Reframed an uncited marking comparison as scientific reasoning and retained the complete multi-select set.",
-    "Added OCR H420 named globular and fibrous examples, hydrophilic interactions and four practice questions; review remains open."
+    "Added OCR H420 named globular and fibrous examples, hydrophilic interactions and four practice questions; review remains open.",
+    "Explained hydrophilic and hydrophobic interactions in a soluble globular protein and added two questions."
   ]
 }
