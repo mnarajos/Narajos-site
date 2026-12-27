@@ -17,7 +17,8 @@
       "Mitosis followed by cytokinesis normally produces two genetically identical daughter cells; mutations can occur.",
       "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
-      "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation."
+      "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
+      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall."
     ],
     "gate": "The behaviour of chromosomes in mitosis is the baseline you compare with meiosis in topic 4.",
     "st": 2,
@@ -432,6 +433,34 @@
       ],
       "hint": "What happens to the DNA before mitosis starts?",
       "why": "DNA is replicated during the S phase of interphase, before mitosis starts. Each chromosome then has two identical sister chromatids, joined at the centromere."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What happens to the cell surface membrane during cytokinesis in an animal cell?",
+      "opts": [
+        "It pinches in to separate the daughter cells",
+        "It forms a cell plate between the nuclei",
+        "It dissolves into chromosomes",
+        "It becomes the spindle fibres"
+      ],
+      "a": 0,
+      "why": "In animal-cell cytokinesis the cell surface membrane pinches in, dividing the cytoplasm.",
+      "hintPrompt": "Think about how a plant cell divides when it has a rigid cell wall."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How does cytokinesis in a plant cell differ from that in an animal cell?",
+      "opts": [
+        "A cell plate forms between the daughter nuclei",
+        "The chromosome number doubles after cytokinesis",
+        "The spindle is replaced by DNA",
+        "The plant cell has no cell surface membrane"
+      ],
+      "a": 0,
+      "why": "A cell plate forms between the daughter nuclei and develops into a new cell wall.",
+      "hintPrompt": "Think about how a plant cell divides when it has a rigid cell wall."
     }
   ],
   "photos": {
@@ -658,7 +687,7 @@
   ],
   "remaining": [
     "Review every copied Learn point, 18 question positions, photo, seven Challenge activities, diagrams and word-help entry against OCR and the mark scheme.",
-    "Adapt the complete copied root-tip investigation and practical pilot, including all original tasks and credited images.",
+    "Review the copied root-tip investigation and practical pilot, including their original tasks and credited images, against OCR requirements.",
     "Complete OCR checkpoint, mitotic-stage and plant-tissue coverage and verify accessibility and saved progress."
   ],
   "questionEvidence": [
@@ -751,6 +780,16 @@
       "position": 18,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.6(a–e); individual review remains open."
+    },
+    {
+      "position": 19,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.6(c); individual scientific and wording review remains open."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.6(c); individual scientific and wording review remains open."
     }
   ],
   "changes": [
@@ -758,6 +797,7 @@
     "Added G1, S, G2 and checkpoint overview required by OCR and qualified genetic identity for possible mutations.",
     "Reframed the spindle-drug comparison without an unsupported blanket claim about cell death.",
     "Added plausible fourth choices while retaining all source question positions.",
-    "Qualified the copied vincristine and genetic-identity Challenge contexts: rapidly dividing healthy cells can also be affected, and replication errors can occur."
+    "Qualified the copied vincristine and genetic-identity Challenge contexts: rapidly dividing healthy cells can also be affected, and replication errors can occur.",
+    "Added OCR mitotic centriole and cell membrane details and animal/plant cytokinesis practice."
   ]
 }

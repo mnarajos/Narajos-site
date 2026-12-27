@@ -14,7 +14,8 @@ window.OcrMitosisCopy = {
       "Mitosis followed by cytokinesis normally produces two genetically identical daughter cells; mutations can occur.",
       "Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments control the rate of cell division.",
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
-      "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation."
+      "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
+      "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall."
     ],
     "gate": "The behaviour of chromosomes in mitosis is the baseline you compare with meiosis in topic 4.",
     "st": 2,
