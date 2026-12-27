@@ -336,7 +336,8 @@ const SOLV={aqa:"1 propanone : 9 petroleum ether",prop:"Propanone only",water:"W
 const LEAF={sun:{n:"Spinach (shade-intolerant)",amt:{car:.7,xan:.6,cha:1,chb:.45}},shade:{n:"Shade-tolerant woodland plant",amt:{car:.45,xan:.45,cha:1,chb:.85}},
  beet:{n:"Red-leaved beet",amt:{car:.6,xan:.5,cha:.85,chb:.4,red:.9}},autumn:{n:"Autumn (yellow) leaf",amt:{car:.8,xan:.95,cha:.15,chb:.1,pha:.4}}};
 const CSTD={leaf:"sun",solv:"aqa",origin:"pencil",level:"below",spot:"small",lid:true,touch:false};
-const TOP=100,FMAX=95,TF=18,END_T=TF*(TOP/FMAX)**2;            // front reaches the top edge at END_T min
+const TOP=100,FMAX=95,TF=18;
+const endTime=s=>TF*(TOP/(FMAX*(s.lid?1:.88)))**2; // model time at which the front reaches the top
 const Ff=(s,t)=>Math.min(TOP,FMAX*Math.sqrt(Math.max(0,t)/TF)*(s.lid?1:.88));
 const s0Of=s=>s.spot==="large"?4.5:s.spot==="faint"?1.4:1.7;
 const spotR=(s,d)=>s0Of(s)+.10*Math.sqrt(Math.max(0,d));
@@ -378,7 +379,7 @@ $("#cguide").onclick=()=>{guides=!guides;cUpdate();};
 function cStep(dt){const mv=MOVE_S[cr.status];
  if(mv){cr.mp=Math.min(1,cr.mp+dt*(RM.matches?2.5:1)/mv);cr.L=LOUT*(cr.status==="lowering"?1-ease(cr.mp):ease(cr.mp));
   if(cr.mp>=1){if(cr.status==="lowering"){cr.L=0;cr.status="running";cUpdate();say(cr.s.level==="above"?"The paper is in, but the solvent covers the starting line.":"The paper is in the solvent with the tube closed. Watch the solvent rise.");}else cLifted();}}
- if(cr.status==="running"){const spm=speed==="fast"?.25:1;cr.t+=dt/spm;if(Ff(cr.s,cr.t)>=TOP&&cr.t>END_T+1.5&&!cr.offTop){cr.offTop=true;say("The solvent front has reached the top of the paper and run off the edge.");}cText();}
+ if(cr.status==="running"){const spm=speed==="fast"?.25:1;cr.t+=dt/spm;if(Ff(cr.s,cr.t)>=TOP&&cr.t>endTime(cr.s)+1.5&&!cr.offTop){cr.offTop=true;say("The solvent front has reached the top of the paper and run off the edge.");}cText();}
  cDrawDyn();}
 /* ---------- apparatus drawing (2 px per mm; origin at y 236) ---------- */
 const OY=236,PX=2;
