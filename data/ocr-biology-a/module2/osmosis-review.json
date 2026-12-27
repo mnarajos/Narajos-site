@@ -204,7 +204,7 @@
         "Only percentages can be plotted on a graph"
       ],
       "a2": 0,
-      "why": "Different starting masses mean the actual change is not comparable. Percentage change allows a fair comparison.",
+      "why": "The same mass change can be a different proportion of each starting mass. Percentage change makes relative changes easier to compare.",
       "fixed": true
     },
     {
@@ -302,7 +302,7 @@
       "hintPrompt": "Sketch the low- and high-concentration ends first. Compare solution and tissue water potentials at each end, then link water movement to the sign of the mass change.",
       "nomnem": true,
       "tier": "F",
-      "q": "Potato cylinders are left in sucrose solutions of different concentrations. Which graph shows the percentage change in mass?",
+      "q": "Potato cylinders are left in a range of sucrose concentrations that includes solutions both below and above the concentration with the same water potential as the tissue. Which graph could show the percentage change in mass?",
       "ax": [
         "Sucrose concentration",
         "% change in mass"
@@ -322,7 +322,7 @@
       "a": 0,
       "fb": [
         null,
-        "As the solution becomes more concentrated, its water potential becomes more negative, so the cylinders lose mass, not gain it.",
+        "Across the stated range, the solution becomes more concentrated and the trend changes from mass gain to mass loss.",
         "In very concentrated solutions the water potential of the solution is more negative than the cells, so they lose water and mass.",
         "In dilute solutions water enters the cells by osmosis, so the mass increases at first."
       ],
@@ -332,7 +332,7 @@
       "t": "mcq",
       "hintPrompt": "Order the two signed water potentials first. Then use the direction of net water movement by osmosis to choose the arrow.",
       "tier": "F",
-      "q": "Cell A has a water potential of −300 kPa. Cell B, next to it, has a water potential of −500 kPa. Which way does water move by osmosis?",
+      "q": "Cell A has a water potential of −300 kPa. Cell B, next to it, has a water potential of −500 kPa. What is the initial net movement of water by osmosis?",
       "opts": [
         "From A to B",
         "From B to A",
@@ -401,7 +401,7 @@
       "t": "mcq",
       "hintPrompt": "What would the balance weigh besides the tissue if solution remained on its surface? Consider how that affects the final mass and calculated change.",
       "tier": "F",
-      "q": "In a plant-tissue investigation, a student forgets to blot the potato cylinders dry before the final weighing. What is the effect?",
+      "q": "In a plant-tissue investigation, a student forgets to blot the potato cylinders and some solution remains on their surfaces before final weighing. What is the effect?",
       "opts": [
         "The final masses are too high, so the calculated changes are too high",
         "The final masses are too low, so losses are overestimated",
@@ -431,8 +431,8 @@
       "a": 0,
       "fb": [
         null,
-        "Bigger cylinders do not help locate the crossing point more exactly.",
-        "Less time means less change in mass, which is harder to measure.",
+        "Adding concentrations near the crossing locates the intercept more directly than changing cylinder size.",
+        "A shorter time can give a smaller mass change, making it harder to measure.",
         "Without a range of concentrations there is no line to read from."
       ],
       "why": "Extra concentrations near zero mass change help locate the intercept; the stated calibration then relates that concentration to water potential."
@@ -452,7 +452,7 @@
       "fb": [
         null,
         "Larger cylinders do not deal with variation between cylinders.",
-        "A shorter time gives a smaller change, which is harder to measure.",
+        "A shorter time can give a smaller mass change, making it harder to measure.",
         "A balance reading to 1 g has poorer resolution, not better."
       ],
       "why": "Cylinders vary. Several per concentration show the variation and give a mean less affected by one unusual cylinder."
@@ -462,14 +462,14 @@
       "hintPrompt": "Compare how increasing sucrose concentration affects water potential. Check each neighbouring pair against the requested highest-to-lowest direction.",
       "tier": "F",
       "alt": "a2-osmosis-b1",
-      "q": "Put these in order, from the highest water potential to the lowest.",
+      "q": "At atmospheric pressure, put these in order from the highest water potential to the lowest.",
       "items": [
         "Pure water",
         "0.1 mol dm⁻³ sucrose solution",
         "0.5 mol dm⁻³ sucrose solution",
         "1.0 mol dm⁻³ sucrose solution"
       ],
-      "why": "Pure water has the highest water potential, 0 kPa. Adding solute makes the water potential more negative, so the more concentrated the solution, the more negative its water potential."
+      "why": "At atmospheric pressure pure water has the highest water potential, 0 kPa. Increasing sucrose concentration makes water potential more negative."
     },
     {
       "t": "num",
@@ -487,7 +487,7 @@
       "hintPrompt": "What observation would indicate equal water potentials in tissue and solution? Use that to decide what to look for in the results before converting concentration to water potential.",
       "noAnswerHints": true,
       "tier": "H",
-      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. Explain how a student can use the results to estimate the water potential of potato tissue.",
+      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. Assuming mass change reflects net water movement, explain how the student can estimate the water potential of the potato tissue.",
       "marks": [
         "Plot percentage change in mass against concentration of sucrose solution",
         "Draw a line or curve of best fit",
@@ -992,7 +992,8 @@
     "Removed the AQA practical number and distinguished the zero-change solution concentration from water potential; full OCR and scientific review is still needed.",
     "Qualified the initial direction, cell-wall effects and graph-calibration assumptions; made the original comparison an explicitly described practice rubric.",
     "Kept complete three-way direction choices; added plausible fourth alternatives to the other copied pilot choices and prepared an original OCR-evidenced directional-language exam tip.",
-    "Removed the overgeneralisation that all solute particles are too large to cross a partially permeable membrane."
+    "Removed the overgeneralisation that all solute particles are too large to cross a partially permeable membrane.",
+    "Clarified sample range, net movement, atmospheric pressure and experimental assumptions in the copied osmosis questions."
   ],
   "examTrap": {
     "exam": "A partially permeable bag contains a sucrose solution and is placed in pure water. Initially the water potential inside the bag is lower than outside. Explain the initial movement of water.",
@@ -1065,7 +1066,7 @@
     {
       "sourceIndex": 10,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 11,
@@ -1095,12 +1096,12 @@
     {
       "sourceIndex": 16,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 17,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 18,
@@ -1115,22 +1116,22 @@
     {
       "sourceIndex": 20,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 21,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 22,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 23,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 24,
@@ -1140,7 +1141,7 @@
     {
       "sourceIndex": 25,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.5(e): water-potential gradients, plant and animal cells, and practical investigations; this is adapted original practice."
+      "evidence": "OCR H420 v4.1 2.1.5(e): qualified the copied interpretation, experimental conditions or assumptions; wider scientific review remains open."
     },
     {
       "sourceIndex": 26,

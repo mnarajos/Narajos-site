@@ -50,3 +50,7 @@ OCR work merely because an initial coverage addition exists.
   2.1.5(d), clarifying ATP-driven pumps, the stated glucose gradient and
   the distinction between villi and the whole intestinal wall. The copied
   passage Challenge, teaching and supporting activities need further review.
+- Osmosis: compared the 26 working Revise positions with OCR 2.1.5(e),
+  including the source percentage-change generator. The graph and practical
+  questions now state the range, pressure or measurement assumptions they
+  need; Learn, Challenge and linked practicals still need further review.
