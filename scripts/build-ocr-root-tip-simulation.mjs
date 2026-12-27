@@ -28,4 +28,5 @@ for(const tail of [
   `{t:"Labels written outside the drawing",ok:false,fb:"Labels belong outside the drawing: that is correct."}],`,
   `{t:"Use a different stain at each temperature",ok:false,fb:"Stain should be kept the same."}],`
 ]){assert(html.includes(tail));html=html.replace(tail,tail+'setOk:true,');}
+rep('Many of these are root cap cells: large, rounded and pale. They do not divide.', 'Many of these are root cap cells: large, rounded and pale. In this model they do not divide.');
 const out='public/ocr-biology-a/module2/mitosis/root-tip/index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(out,'utf8'),html);console.log('OCR root-tip simulation matches copied source and declared adaptations.');}else{mkdirSync('public/ocr-biology-a/module2/mitosis/root-tip/',{recursive:true});writeFileSync(out,html);console.log('Generated hidden OCR root-tip simulation.');}

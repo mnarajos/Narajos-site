@@ -547,7 +547,7 @@ function fieldInfo(sl,x,y){const all=fieldCells(sl,x,y),cc=all.filter(c=>!c.un);
 function suitability(sl,x,y){const f=fieldInfo(sl,x,y),tip=sl.s.samp==="tip";
  if(f.all<(tip?8:3))return{ok:false,f,msg:"There are too few cells in the grid. Move to where the squash has more cells."};
  if(f.un/f.all>.3)return{ok:false,f,msg:"Many cells here overlap or are damaged, so you could not classify them. Move to where cells lie side by side in a single layer."};
- if(tip&&f.cap>f.n*.25)return{ok:false,f,msg:"Many of these are root cap cells: large, rounded and pale. They do not divide. Move towards the small, square cells of the meristem."};
+ if(tip&&f.cap>f.n*.25)return{ok:false,f,msg:"Many of these are root cap cells: large, rounded and pale. In this model they do not divide. Move towards the small, square cells of the meristem."};
  if(tip&&f.n&&f.mer<f.n*.75)return{ok:false,f,msg:"These cells are long and narrow with off-centre nuclei: they are not meristem cells. Move towards the small, square cells."};
  if(f.n<(tip?20:3))return{ok:false,f,msg:`Fewer than ${tip?20:3} cells in the grid could be counted. Move to where cells lie side by side.`};
  return{ok:true,f,msg:""};}
