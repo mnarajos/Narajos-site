@@ -22,8 +22,10 @@ OCR work merely because an initial coverage addition exists.
 
 - Course signposting: removed inherited AQA topic numbers from the membrane,
   lipids, ATP, active transport, mitosis and nucleic-acid teaching links. The
-  polysaccharides practice return link now names the OCR lesson. Each source
-  copy remains pinned and its corresponding working-copy check passes.
+  polysaccharides practice return link now names the OCR lesson. Glucose
+  calibration and root-tip social cards use the neutral Keystone image instead
+  of an AQA-branded image. Each source copy remains pinned and its
+  corresponding working-copy check passes.
 
 - Water and ions: compared all 23 working Revise positions with the OCR
   specification (2.1.2(a,p) and the transport context in 3.1.2). The copied
@@ -91,7 +93,7 @@ OCR work merely because an initial coverage addition exists.
   question states its simplified starting conditions. The polymerase feedback
   no longer presents copied AQA phrasing as a quotation from the OCR specification. The teaching, figures
   and linked evidence activities still need individual review.
-- Nucleic acids figures: rendered and visually checked the nucleotide, antiparallel base-pairing and DNA/RNA comparison diagrams against their captions. They are retained as schematic source figures. Browser route and accessibility checks are running.
+- Nucleic acids figures: rendered and visually checked the nucleotide, antiparallel base-pairing and DNA/RNA comparison diagrams against their captions. They are retained as schematic source figures. Learn, Challenge and Revise routing passed at 390/1280 px; automated accessibility checks passed for Learn, Revise, Challenge and exam support.
 - Nucleic acids Learn and take-home: matched the RNA length comparison to the Challenge wording (“many RNA molecules are shorter than genomic DNA”) rather than implying every DNA molecule is longer than every RNA molecule. Source copies remain pinned.
 - Nucleic acids Revise: replaced two inherited AQA-specific labels (“Spec wording” and “Topic 1”) with direct explanations of the bonds. All copied questions remain; the OCR generated bank and source-copy checks pass.
 - Replication Learn and exam support: checked the five teaching points and two source-based correction tasks against OCR H420 2.1.3(e). The exam support now asks about scientific correctness rather than presenting an AQA mark-scheme rejection as an OCR marking rule; the source evidence remains recorded. The three source figures were rendered and visually checked: parental and new strands, antiparallel base pairing, and the qualitative density-band pattern match their captions. Replication-specific word help was checked; its generator, the evidence pilot and the independent-practice generator all verify against the pinned sources. The original shared figures remain unchanged. Learn, Challenge routing and Revise routing passed browser and accessibility checks at 390/1280 px before the wording-only Revise feedback change; the separate seven-task Challenge and accessibility checks passed at 320/1280 px, including feedback and progress isolation. The exam-help panel passed wrong-answer, hint, correct-answer, source-privacy and layout checks at 390/1280 px.

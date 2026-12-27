@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 let html=readFileSync('data/ocr-biology-a/module2/source-code/root-tip-mitosis.html','utf8');
 const rep=(a,b)=>{assert(html.includes(a),`Missing source anchor: ${a}`);html=html.replace(a,b);};
+html=html.replaceAll("https://narajos.com/assets/social/alevel-v1.png", "https://narajos.com/assets/social/keystone-v1.png").replaceAll("Narajos Keystone logo with AQA A-level Biology", "Narajos Keystone logo");
 rep('<head>','<head><meta name="robots" content="noindex, nofollow">');
 html=html.replaceAll('https://narajos.com/alevel/root-tip-mitosis/','https://narajos.com/ocr-biology-a/module2/mitosis/root-tip/').replaceAll('Mitosis in root tips (RP2)','Mitosis in root tips');
 rep('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','href="/ocr-biology-a/module2/mitosis/" aria-label="OCR Biology A mitosis"');

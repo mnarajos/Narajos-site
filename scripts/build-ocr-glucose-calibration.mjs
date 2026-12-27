@@ -4,6 +4,7 @@ const source='data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/
 const target='public/ocr-biology-a/module2/tests/calibration/';
 let html=readFileSync(source+'index.html','utf8');
 const replace=(a,b)=>{assert(html.includes(a),`Missing source anchor: ${a}`);html=html.replace(a,b);};
+html=html.replaceAll("https://narajos.com/assets/social/alevel-v1.png", "https://narajos.com/assets/social/keystone-v1.png").replaceAll("Narajos Keystone logo with AQA A-level Biology", "Narajos Keystone logo");
 replace('<head>','<head><meta name="robots" content="noindex, nofollow">');
 html=html.replaceAll('https://narajos.com/alevel/glucose-calibration/','https://narajos.com/ocr-biology-a/module2/tests/calibration/');
 replace('<title>Glucose calibration curve (RP11) – Narajos Keystone</title>','<title>Glucose calibration · OCR Biology A working copy</title>');
