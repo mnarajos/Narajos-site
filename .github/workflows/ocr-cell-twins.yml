@@ -77,6 +77,7 @@ jobs:
           node scripts/check-ocr-water-lesson-working-copy.mjs
           node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
           node scripts/check-ocr-enzyme-factors-working-copy.mjs
+          node scripts/check-ocr-enzyme-rate-generator.mjs
           node scripts/build-ocr-enzymes-vocabulary.mjs --verify
           node scripts/check-ocr-enzymes-working-copy.mjs
           node scripts/check-ocr-meiosis-variation-generator.mjs

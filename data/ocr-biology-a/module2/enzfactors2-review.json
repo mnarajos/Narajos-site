@@ -25,7 +25,7 @@
       "t": "mcq",
       "tier": "F",
       "warm": true,
-      "q": "From GCSE: what happens to an enzyme at a very high temperature?",
+      "q": "From GCSE: what happens to most enzymes at a very high temperature?",
       "opts": [
         "It is denatured",
         "It is used up",
@@ -33,7 +33,7 @@
         "It turns into substrate"
       ],
       "a": 0,
-      "why": "High temperatures break bonds that hold the enzyme’s shape, so the active site changes and the enzyme is denatured.",
+      "why": "Sufficiently high temperatures can disrupt interactions that maintain an enzyme’s shape, changing its active site and denaturing it.",
       "hintPrompt": "Think about the interactions that maintain an active site’s shape. How could very high temperature affect substrate binding?",
       "nomnem": true
     },
@@ -121,20 +121,20 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Substrate is used up, so fewer enzyme–substrate complexes form",
+        "Substrate concentration can fall, reducing enzyme–substrate complex formation even when amylase remains active",
         "Enzymes are used up in reactions, so less amylase is left",
         "Each enzyme molecule can only catalyse a fixed number of reactions",
         "Amylase is denatured by starch as the reaction goes on"
       ],
       "a2": 0,
-      "why": "Enzymes are not used up. The rate falls because the substrate concentration falls, so there are fewer collisions between substrate and active sites.",
+      "why": "A falling rate does not by itself prove that amylase stopped working. Falling substrate concentration is one possible explanation.",
       "hintPrompt": "Track which molecules are consumed during catalysis. Could their availability change even if the enzyme remains intact?",
       "nomnem": true
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when the starch has gone. Which change finds the end point more accurately?",
+      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when starch has gone. Which change narrows the time interval containing the end point?",
       "opts": [
         "Test samples more often, for example every 10 seconds",
         "Use a larger volume of starch solution",
@@ -148,7 +148,7 @@
         "Stronger iodine does not tell you sooner when the starch has gone.",
         "Changing temperature changes the independent variable."
       ],
-      "why": "Sampling more often narrows the interval in which the end point must lie, so the time recorded is closer to the true end point.",
+      "why": "Sampling more often narrows the interval in which the end point must lie.",
       "hintPrompt": "Place the true endpoint between two consecutive samples. How could you make that possible time interval narrower?",
       "nomnem": true
     },
@@ -169,14 +169,14 @@
         "Reaction time is not the problem; the judgement of colour is.",
         "Repeats do not remove a subjective end point, and ‘reliable’ is vague."
       ],
-      "why": "The problem is a subjective judgement of colour. A colorimeter gives a number, so the same end point is used every time.",
+      "why": "A calibrated colorimeter and a defined absorbance threshold reduce the subjectivity of judging colour, though measurement uncertainty remains.",
       "hintPrompt": "Identify whether the uncertainty comes from timing resolution, repeated variation, or judging the endpoint. Match the improvement to that source.",
       "nomnem": true
     },
     {
       "t": "two",
       "tier": "H",
-      "q": "A question asks: “Explain why the rate of an enzyme-controlled reaction decreases above the optimum temperature.” (3 marks) Which answer would score more marks?",
+      "q": "A practice question asks why the rate falls above the optimum temperature. Compare the answers against these points: interactions are disrupted, the active site changes, and fewer enzyme–substrate complexes form. Which includes more of those points?",
       "cards": [
         "Hydrogen and ionic bonds in the tertiary structure break. The active site changes shape, so it is no longer complementary to the substrate and fewer enzyme-substrate complexes form.",
         "Above the optimum temperature, the enzyme is denatured because it gets too hot. The active site changes shape, so it is no longer complementary to the substrate and the rate decreases."
@@ -197,7 +197,7 @@
         "B is longer, so it must score more"
       ],
       "a2": 0,
-      "why": "Mark scheme: bonds break → active site changes shape → fewer enzyme-substrate complexes. B gives only the middle step.",
+      "why": "A explicitly mentions bond disruption and fewer complexes as well as the active-site change; B does not explicitly include all those points.",
       "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
       "nomnem": true
     },
@@ -207,7 +207,7 @@
       "tier": "H",
       "q": "In the standard reversible models, describe how competitive and non-competitive inhibitors reduce the rate of an enzyme-controlled reaction.",
       "text": "A competitive inhibitor has a similar {shape|charge|mass} to the substrate. It binds to the {active site|allosteric site|R group}, so fewer enzyme-substrate complexes form. Adding more substrate {reduces|increases|does not change} its effect.¶A non-competitive inhibitor binds to a site {other than|inside|next to} the active site. This changes the {tertiary|primary|quaternary} structure, so the active site changes shape. Adding more substrate {does not reduce|reduces|reverses} its effect.",
-      "why": "Competitive: same shape, active site, overcome by more substrate. Non-competitive: other site, active site changes shape, not overcome.",
+      "why": "In these reversible models, a competitive inhibitor is similar to the substrate and competes for the active site; a non-competitive inhibitor acts at another site.",
       "hintPrompt": "Compare the two mechanisms using the same three features: binding location, effect on the enzyme, and response to extra substrate.",
       "nomnem": true
     },
@@ -245,7 +245,7 @@
       "marks": [
         "Plot the amount of product (or substrate) against time",
         "Draw a tangent to the curve at time 0",
-        "Calculate the gradient of the tangent (change in y ÷ change in x)",
+        "Calculate the gradient of the tangent; use its magnitude when reporting a positive rate of substrate consumption",
         "Give the units of rate, such as cm³ s⁻¹"
       ],
       "hintPrompt": "Explain how to get from the plotted measurements to a rate at the start, including your choice of line and how its slope determines the units.",
@@ -323,7 +323,7 @@
       "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” (3 marks) Which answer would score more marks?",
       "cards": [
         "The enzyme changes shape, so the substrate does not fit into it any more and the enzyme is denatured. This means the reaction cannot happen and no product is formed.",
-        "The bonds between R groups form in different places, so the tertiary structure changes. The active site is no longer complementary to the substrate, so no enzyme–substrate complexes form."
+        "Hydrogen, ionic or disulfide interactions can change, altering tertiary structure. The active site may no longer be complementary to the substrate, so fewer enzyme–substrate complexes form."
       ],
       "opts": [
         "Answer A",
@@ -341,7 +341,7 @@
         "Both say the substrate no longer fits, so they would score the same"
       ],
       "a2": 0,
-      "why": "‘Changes shape’ is too vague, and a mutation does not denature an enzyme. Marks are for the specific chain: bonds → tertiary structure → active site → enzyme–substrate complexes.",
+      "why": "B identifies a possible link from changed interactions to tertiary structure, active-site shape and complex formation. A change in amino-acid sequence is not itself temperature-induced denaturation.",
       "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
     },
     {
@@ -447,7 +447,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified copied enzyme or rate wording; wider review remains open."
     },
     {
       "position": 2,
@@ -467,27 +467,27 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified the copied experimental interpretation or model answer; wider review remains open."
     },
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified the copied experimental interpretation or model answer; wider review remains open."
     },
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified the copied experimental interpretation or model answer; wider review remains open."
     },
     {
       "position": 8,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified the copied experimental interpretation or model answer; wider review remains open."
     },
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified copied enzyme or rate wording; wider review remains open."
     },
     {
       "position": 10,
@@ -497,7 +497,7 @@
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified copied enzyme or rate wording; wider review remains open."
     },
     {
       "position": 12,
@@ -512,7 +512,7 @@
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(d,f): qualified the copied experimental interpretation or model answer; wider review remains open."
     },
     {
       "position": 15,

@@ -53,7 +53,7 @@
       "a": 0,
       "fb": [
         null,
-        "Enzymes do not change the temperature.",
+        "Enzymes catalyse reactions by lowering activation energy, not by directly heating the mixture.",
         "Enzymes do not supply energy; they lower the energy needed.",
         "Raising the activation energy would slow the reaction."
       ],
@@ -109,11 +109,11 @@
       "q": "Put the stages of enzyme action in order.",
       "items": [
         "The substrate collides with the active site",
-        "The active site changes shape slightly around the substrate",
-        "An enzyme-substrate complex forms",
+        "The substrate binds, forming an enzyme–substrate complex as the active site changes shape",
+        "The reaction converts the bound substrate to product",
         "The products are released and the active site can be used again"
       ],
-      "why": "Collision → induced fit → enzyme-substrate complex → products released. The enzyme is not used up.",
+      "why": "Substrate binding forms a complex and can induce a shape change; the reaction occurs and products are released.",
       "hintPrompt": "For each event, ask what must already have happened. Separate substrate binding from the release that makes another reaction possible.",
       "nomnem": true
     },
@@ -142,7 +142,7 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about enzymes.",
-      "text": "Enzymes lower the {activation} energy of reactions. The substrate binds to the {active} site, forming an enzyme-substrate {complex}. Enzymes are {specific}: each catalyses one type of reaction.",
+      "text": "Enzymes lower the {activation} energy of reactions. The substrate binds to the {active} site, forming an enzyme-substrate {complex}. Enzymes are {specific}: they catalyse particular reactions with suitable substrates.",
       "extra": [
         "denatured",
         "peptide"
@@ -177,7 +177,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A student explains how an enzyme catalyses a reaction. Which answer gives the more accurate explanation?",
+      "q": "A student describes how a simple enzyme catalyst speeds a reaction without coupling to another reaction. Which answer is more accurate?",
       "cards": [
         "The active site has a shape complementary to the substrate. The enzyme then supplies energy to the substrate, so it reacts faster.",
         "The substrate binds to the complementary active site, forming an enzyme-substrate complex. This lowers the activation energy."
@@ -198,13 +198,13 @@
         "A is longer, but B uses better vocabulary"
       ],
       "a2": 0,
-      "why": "Enzymes do not supply energy. Answer B correctly links the complementary active site, enzyme–substrate complex and lower activation energy.",
+      "why": "In this simple model the enzyme lowers activation energy rather than supplying energy to the substrate.",
       "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "The lock-and-key model was replaced by the induced-fit model. Which observation best supports induced fit?",
+      "q": "Which observation supports induced fit over a rigid lock-and-key model?",
       "opts": [
         "Images show the active site changing shape as the substrate binds",
         "Enzymes show specificity for particular substrates",
@@ -218,14 +218,14 @@
         "Both models explain denaturation as a change in active site shape.",
         "Both models agree on this."
       ],
-      "why": "Only induced fit predicts that the active site changes shape on binding, which was later observed.",
+      "why": "Induced fit predicts that the active site can change shape on binding; the rigid lock-and-key model does not.",
       "hintPrompt": "Compare the predictions of the two models. Which observation could distinguish them, rather than being explained by both?",
       "nomnem": true
     },
     {
       "t": "short",
       "tier": "F",
-      "q": "Use the induced-fit model to explain how an enzyme lowers the activation energy of a reaction.",
+      "q": "In a simplified induced-fit model, explain how a shape change that strains substrate bonds can lower activation energy.",
       "marks": [
         "The substrate binds to the active site, which has a complementary shape",
         "The active site changes shape slightly as the substrate binds",
@@ -289,14 +289,14 @@
         "It strains the glycosidic bonds, lowering the activation energy",
         "It gives the enzyme–substrate complex more kinetic energy to react with",
         "It lets the enzyme bind to many different types of polysaccharide",
-        "It breaks the hydrogen bonds that hold the active site in shape"
+        "It permanently destroys the enzyme’s primary structure"
       ],
       "a": 0,
       "fb": [
         null,
         "Enzymes do not supply energy; they lower the activation energy needed.",
-        "Induced fit does not make an enzyme less specific.",
-        "That would describe denaturation, which stops the enzyme working."
+        "Induced fit still depends on suitable binding interactions; it does not imply binding every substrate.",
+        "The induced-fit model describes a binding-related shape change, not destruction of the amino-acid sequence."
       ],
       "why": "Induced fit: the active site moulds around the substrate, straining its bonds so they break more easily.",
       "hintPrompt": "The question already identifies the bond type. Focus on what binding does to those bonds, and how that affects the energy needed to break them.",
@@ -307,7 +307,7 @@
       "tier": "F",
       "warm": true,
       "alt": "enzymes-warmup",
-      "q": "Which of these speeds up reactions in living cells?",
+      "q": "Which of these acts as a biological catalyst in living cells?",
       "opts": [
         "Enzymes",
         "Water",
@@ -347,11 +347,11 @@
           0
         ],
         [
-          "Enzymes give the substrate more energy",
+          "Enzymes speed reactions by giving substrates more kinetic energy",
           1
         ]
       ],
-      "why": "Enzymes are not living things: they can be denatured, not killed. They are not used up, and they lower the activation energy – they do not supply energy.",
+      "why": "Enzymes are not living things: they can be denatured, not killed. They are not used up, and they lower activation energy rather than directly heating substrates.",
       "alt": "a1-traps1-2"
     },
     {
@@ -394,14 +394,14 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "A mutation changes one amino acid in an enzyme, and the enzyme no longer works. Explain why.",
+      "q": "A mutation changes one amino acid in an enzyme, and the enzyme no longer works. Explain one possible way this change could stop catalysis.",
       "marks": [
         "The primary structure (amino acid sequence) is changed",
-        "So hydrogen bonds, ionic bonds or disulfide bridges form in different places, changing the tertiary structure",
+        "Interactions within the protein can change, altering its tertiary structure",
         "The active site changes shape and is no longer complementary to the substrate",
-        "So enzyme–substrate complexes cannot form"
+        "So fewer enzyme–substrate complexes form"
       ],
-      "why": "Write tertiary structure in full, and say complementary, not the same shape."
+      "why": "This is one possible mechanism; not every amino-acid substitution has this effect."
     },
     {
       "t": "mcq",
@@ -456,7 +456,7 @@
     {
       "position": 2,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 3,
@@ -471,7 +471,7 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 6,
@@ -481,7 +481,7 @@
     {
       "position": 7,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 8,
@@ -491,17 +491,17 @@
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 12,
@@ -516,17 +516,17 @@
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 17,
@@ -536,7 +536,7 @@
     {
       "position": 18,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+      "evidence": "OCR H420 v4.1 2.1.4(a–c): clarified the copied model, binding sequence or assumptions; wider review remains open."
     },
     {
       "position": 19,

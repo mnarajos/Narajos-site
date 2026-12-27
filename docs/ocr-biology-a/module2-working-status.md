@@ -105,3 +105,12 @@ OCR work merely because an initial coverage addition exists.
   amino-acid model, folding interactions, mutation example and the credited
   denaturation photograph. The linked spider-silk passage, figures and other
   supporting activities still need their individual review.
+- Enzyme action: compared all 21 working Revise positions with OCR 2.1.4(a–c).
+  Clarified the induced-fit sequence, specificity and the assumptions in
+  examples of energy transfer and mutation. The lactose passage, figures,
+  Challenge and practical support still need individual review.
+- Enzyme factors and inhibition: compared all 42 working Revise positions with
+  OCR 2.1.4(d,f). Qualified the reversible-inhibition models, temperature
+  and saturation assumptions, experimental controls and endpoint precision;
+  checked all eight source rate-generator values. The figures, Challenges and
+  linked practicals still need their individual review.
