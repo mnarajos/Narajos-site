@@ -232,6 +232,8 @@ jobs:
         run: node scripts/check-motion-graphs-simulation.mjs
       - name: Check acceleration practical simulation
         run: node scripts/check-acceleration-practical-simulation.mjs
+      - name: Check falling and parachutes simulation
+        run: node scripts/check-falling-parachutes-simulation.mjs
       - name: Check Reteach on the Topic 8 simulations
         run: node scripts/check-simulation-reteach.mjs
       - name: Check Show answer on the simulations
