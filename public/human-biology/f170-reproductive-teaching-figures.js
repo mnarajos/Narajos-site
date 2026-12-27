@@ -31,15 +31,15 @@
     changes:'Left-middle field cropped, resized and converted to WebP.'
   };
   const figure = (file,height,alt,caption) => ({src:'/human-biology/'+file+'.svg',width:280,height,compact:true,alt,caption});
-  const patterns = figure('f170-reproductive-tissue-patterns',550,
+  const patterns = figure('f170-reproductive-tissue-patterns',580,
     'Schematic sections compare endometrial gland profiles below a free surface, a large oocyte with smaller follicle cells, and layers of cells around a seminiferous-tubule lumen.',
     'Compare the position of the surface, large cell or lumen. These are simplified patterns, not scale-matched sections; stains can change colour.');
   const sperm = figure('f170-sperm-structure',365,
     'A sperm cell has an acrosome and nucleus in its head, mitochondria in its midpiece (the section behind the head) and a long flagellum.',
     'Locate the acrosome at the head and mitochondria in the midpiece, behind the head. The flagellum propels the cell; mitochondria supply some of the ATP.');
-  const oocyte = figure('f170-oocyte-structure',302,
-    'A released egg cell (secondary oocyte) has a large cytoplasm, cortical granules inside its cell membrane and a surrounding zona pellucida. Its chromosomes are on a spindle, with no nuclear membrane.',
-    'Locate the large cytoplasm and cortical granules. After sperm entry, released material changes the zona pellucida and helps prevent another sperm entering. There is no nucleus: meiosis has paused at metaphase II. The diagram is not to scale.');
+  const oocyte = figure('f170-oocyte-structure',292,
+    'A released egg cell (secondary oocyte) has a large cytoplasm, cortical granules inside its cell membrane and a surrounding zona pellucida. Its chromosomes are near the edge of the cell.',
+    'Locate the large cytoplasm and cortical granules. After sperm entry, released material changes the zona pellucida and helps prevent another sperm entering. The diagram is not to scale.\n\nIn reality it is more complicated: a released egg is paused in meiosis II, at metaphase II, so its chromosomes are not yet inside a nucleus.');
   lesson.photo = null;
   lesson.explainPhotos = {...lesson.explainPhotos,0:[uterine,ovarian,testis]};
   lesson.explainDiagrams = {...lesson.explainDiagrams,1:[patterns]};

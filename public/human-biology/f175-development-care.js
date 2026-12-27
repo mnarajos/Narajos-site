@@ -24,7 +24,7 @@
     (kit, e) => [
       { type: "input", key: "early", heading: "The first eight weeks", paragraphs: [e[0]] },
       choice(kit, "implants", "Which structure implants in the lining of the uterus?", "The hollow blastocyst.",
-        [["The single-celled zygote.", "The zygote divides many times before it reaches the uterus."], ["The developing fetus.", "The fetal stage comes weeks after implantation."], ["The unfertilised egg cell.", "An egg that is not fertilised does not implant."]],
+        [["The single-celled zygote.", "The zygote divides, and its cells keep dividing before they reach the uterus."], ["The developing fetus.", "The fetal stage comes weeks after implantation."], ["The unfertilised egg cell.", "An egg that is not fertilised does not implant."]],
         "The zygote has become a blastocyst by the time it implants.", "What has the zygote turned into after about a week?", "Revisit the first eight weeks."),
       { type: "input", key: "later", heading: "The fetal stage", paragraphs: [e[1]] },
       choice(kit, "term", "A baby is born at 34 weeks of pregnancy. How is this described?", "Premature, before 37 weeks.",
