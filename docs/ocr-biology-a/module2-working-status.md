@@ -124,3 +124,7 @@ OCR work merely because an initial coverage addition exists.
   copied combination generator and related Challenge no longer imply that a
   single gamete contains millions of combinations or that every outcome is
   genetically distinct. Figures and linked support still need full review.
+- Mitotic index: compared all 22 working Revise positions with OCR 2.1.6(d)
+  and PAG1. Qualified sampling, staining, mature-root comparisons and the
+  inference from a zero count. All 432 source-generator combinations were
+  checked; the copied root-tip simulation and practical pilot need full review.

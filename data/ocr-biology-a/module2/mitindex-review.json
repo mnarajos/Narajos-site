@@ -283,7 +283,7 @@
       "opts": [
         "The tips of roots and shoots",
         "The middle of old leaves",
-        "The bark of the stem",
+        "Mature xylem vessels in the stem",
         "The petals of flowers"
       ],
       "a": 0,
@@ -320,14 +320,14 @@
         ],
         [
           "Add a stain",
-          "Makes the chromosomes visible"
+          "Increases contrast so chromosomes can be distinguished"
         ],
         [
           "Press down on the coverslip",
           "Spreads the cells out into a single layer"
         ]
       ],
-      "why": "Acid separates the cells; the stain shows the chromosomes; squashing gives a single layer so cells can be seen clearly.",
+      "why": "Acid helps separate cells; staining increases chromosome contrast; squashing spreads cells so they can be seen clearly.",
       "hintPrompt": "Imagine omitting each step. What would then be difficult to see, separate or count in the sample?",
       "nomnem": true
     },
@@ -351,21 +351,21 @@
       "alt": "a2-mitindex-b2",
       "tier": "F",
       "fixed": true,
-      "q": "A student wants a valid mitotic index for a root tip. Which method is invalid?",
+      "q": "A student wants a representative mitotic index for the meristematic region just behind a root tip. Which method is least likely to give a representative sample?",
       "opts": [
         "Counting the cells in one small part of one field of view",
         "Counting cells in several fields of view",
-        "Counting cells only in the region just behind the tip",
+        "Counting cells only in the stated meristematic region",
         "Using a set rule for counting cells cut by the edge of the field"
       ],
       "a": 0,
       "fb": [
         null,
         "Several fields of view give a more representative sample.",
-        "This is valid: it is where the dividing cells are.",
+        "This matches the stated region being investigated.",
         "A set rule makes the counts consistent, so it is valid."
       ],
-      "why": "One small area may not be representative, so the result is not valid. Count many cells across several fields of view.",
+      "why": "One small area may not represent the stated region. Sampling many cells in several fields can reduce this risk.",
       "hintPrompt": "What makes a sample of cells representative of the root tip?"
     },
     {
@@ -527,7 +527,7 @@
       "q": "Root-tip investigation: a student forgets to add the stain to the root tip squash. What is the effect?",
       "hintPrompt": "What needs to be visible to recognise a cell as dividing?",
       "opts": [
-        "Chromosomes are hard to see, so dividing cells are missed",
+        "Chromosomes may be harder to distinguish, so some dividing cells may be missed",
         "Cells divide more slowly, so fewer cells are in mitosis",
         "The cells burst open and so cannot be counted at all",
         "The mitotic index appears higher than it really is"
@@ -535,19 +535,19 @@
       "a": 0,
       "fb": [
         null,
-        "The stain does not affect division; the root tip is already dead and fixed.",
-        "Staining does not burst cells.",
-        "Missing dividing cells makes the index lower, not higher."
+        "Staining makes structures easier to see; it does not explain a prior reduction in the division rate.",
+        "The main issue is reduced contrast, not cells bursting.",
+        "Missing dividing cells can make the index appear lower, not higher."
       ],
-      "why": "The stain binds to DNA, so condensed chromosomes show up. Without it, dividing cells are easily missed and the index is underestimated."
+      "why": "Staining increases chromosome contrast. Without it, some dividing cells may be missed and the index can be underestimated."
     },
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Root-tip investigation: a student uses cells from the whole root instead of only the tip. What is the effect on the mitotic index?",
+      "q": "A student includes cells from the whole root rather than only the tip. Assume the mature region has a lower proportion of dividing cells. How can this affect the mitotic index?",
       "hintPrompt": "How might the proportion of dividing cells differ across the root?",
       "opts": [
-        "It is lower, as cells away from the tip rarely divide",
+        "It can be lower because the mature region has fewer dividing cells as a proportion",
         "It is higher, because many more cells are counted",
         "There is no effect, because all root cells divide often",
         "It cannot be calculated from these cells at all"
@@ -556,16 +556,16 @@
       "fb": [
         null,
         "Counting more cells does not raise the proportion dividing.",
-        "Only meristem cells at the tip divide often.",
+        "The stated mature region has a lower proportion of dividing cells.",
         "It can be calculated, but it will not represent the meristem."
       ],
-      "why": "Mitosis happens mainly in the meristem at the root tip, so including older cells lowers the mitotic index."
+      "why": "Including a region with a lower proportion of dividing cells can lower the overall index; specify the sampled region."
     },
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Root-tip investigation: a student counts cells only in the field of view where mitosis is easiest to see. What is the problem?",
-      "hintPrompt": "How might choosing the easiest field affect which cells are represented?",
+      "q": "A student counts only the field of view with the highest visible proportion of dividing cells. What is the problem?",
+      "hintPrompt": "How might deliberately choosing the field with the highest proportion affect representation?",
       "opts": [
         "The sample is biased, so the index does not represent the whole root tip",
         "The field of view is too small for the cells to be seen clearly at that magnification",
@@ -579,7 +579,7 @@
         "Choosing the field with most mitosis makes the index too high, not too low.",
         "The stain works on all the cells."
       ],
-      "why": "Choosing the ‘best’ field biases the count. Choose several fields at random so the sample represents the root tip."
+      "why": "Selecting the highest field can bias the index. Sampling several fields across the defined region can reduce selection bias."
     },
     {
       "t": "num",
@@ -613,13 +613,13 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "A student counts cells at different distances from the tip of a root. The mitotic index is highest close to the tip and is 0 at 2 mm from the tip. Explain what this shows.",
+      "q": "A student counts cells at different distances from a root tip. In the sampled cells, the mitotic index is highest close to the tip and is 0 at 2 mm. Explain what this shows and one limit of the result.",
       "marks": [
-        "A larger proportion of cells close to the tip are in mitosis",
-        "Further from the tip, more of the cells are in interphase",
-        "At 2 mm from the tip, no cells are in mitosis: all the cells are in interphase"
+        "A larger proportion of the sampled cells close to the tip are in mitosis",
+        "At 2 mm, none of the counted cells were identified in mitosis",
+        "A zero count in this sample does not prove that no cell in the whole region is dividing"
       ],
-      "why": "Turn the numbers into statements about cells and stages. Do not only describe the trend."
+      "why": "Describe the sampled cells and avoid extending a zero count to every cell in the region."
     }
   ],
   "photos": {},
@@ -961,7 +961,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 2,
@@ -976,7 +976,7 @@
     {
       "position": 4,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 5,
@@ -986,7 +986,7 @@
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 7,
@@ -1041,17 +1041,17 @@
     {
       "position": 17,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 18,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 19,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     },
     {
       "position": 20,
@@ -1066,13 +1066,14 @@
     {
       "position": 22,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
     }
   ],
   "changes": [
     "Copied the complete AQA lesson, root-tip simulation, source practical pilot and images before OCR adaptation.",
     "Replaced the AQA required-practical number with OCR scope; kept the sampling assumptions explicit.",
     "Added a fourth option to a copied comparison question.",
-    "Added plausible fourth options to the copied family checks and practice, and made the sampling assumptions explicit in both time estimates."
+    "Added plausible fourth options to the copied family checks and practice, and made the sampling assumptions explicit in both time estimates.",
+    "Qualified copied root-tip sampling, stain visibility and zero-count inference."
   ]
 }
