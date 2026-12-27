@@ -14,7 +14,9 @@
       "A triglyceride contains one <b>glycerol</b> molecule linked to three <b>fatty acids</b>. Each linkage is an <b>ester bond</b>, formed when glycerol and a fatty acid undergo condensation.",
       "The R-group of a fatty acid may be <b>saturated</b> (no C=C double bonds) or <b>unsaturated</b> (one or more C=C double bonds).",
       "In a typical <b>phospholipid</b>, a phosphate-containing group occupies one of the positions that holds a fatty acid in a triglyceride.",
-      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes."
+      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes.",
+      "Hydrolysis uses water to break the ester bonds of a triglyceride, producing glycerol and fatty acids.",
+      "<b>Cholesterol</b> has a small hydrophilic region and a largely hydrophobic region. It fits between phospholipids in animal cell membranes and helps regulate membrane fluidity and stability. At higher temperatures it restricts phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely."
     ],
     "gate": "Phospholipid structure explains the cell-surface membrane in topic 2 and transport across it.",
     "st": 1,
@@ -462,6 +464,48 @@
       ],
       "hint": "Which type of molecule dissolves in ethanol but does not dissolve in water?",
       "why": "This is the emulsion test for lipids. Lipids dissolve in ethanol but not in water. When water is added, the lipid forms an emulsion of tiny droplets, which looks cloudy white."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What breaks the ester bonds in a triglyceride during hydrolysis?",
+      "opts": [
+        "Water is used in the reaction",
+        "A peptide bond is formed",
+        "A glycosidic bond is formed",
+        "Water is released when fatty acids join glycerol"
+      ],
+      "a": 0,
+      "why": "Hydrolysis uses water to break ester bonds, producing glycerol and fatty acids.",
+      "hintPrompt": "Recall the structure and behaviour of membrane components."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where is cholesterol found in an animal cell membrane?",
+      "opts": [
+        "Between phospholipids in the bilayer",
+        "Inside the DNA double helix",
+        "Only in the aqueous cytoplasm",
+        "In peptide bonds between amino acids"
+      ],
+      "a": 0,
+      "why": "Cholesterol fits between phospholipids and helps regulate membrane fluidity.",
+      "hintPrompt": "Recall the structure and behaviour of membrane components."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can cholesterol affect a membrane at low temperatures?",
+      "opts": [
+        "It helps prevent phospholipids packing too closely",
+        "It hydrolyses all the phospholipids",
+        "It converts phospholipids into DNA",
+        "It permanently stops all movement of molecules"
+      ],
+      "a": 0,
+      "why": "At low temperatures cholesterol helps prevent phospholipids packing too closely.",
+      "hintPrompt": "Recall the structure and behaviour of membrane components."
     }
   ],
   "photos": {
@@ -768,6 +812,21 @@
       "position": 19,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
+    },
+    {
+      "position": 22,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
     }
   ],
   "changes": [
@@ -775,6 +834,7 @@
     "Used OCR H420/01 June 2024 Q15 to clarify the energy comparison as hydrogen and carbon relative to oxygen.",
     "Qualified source kink and packing examples to cis-unsaturated fatty acids rather than all unsaturated fatty acids; detailed figure review remains open.",
     "Kept the source diagram question as identification of an unsaturated chain: its bond drawing alone does not specify cis geometry.",
-    "Reframed the copied bilayer comparison as scientific reasoning rather than claiming a specific mark total without a cited OCR mark scheme."
+    "Reframed the copied bilayer comparison as scientific reasoning rather than claiming a specific mark total without a cited OCR mark scheme.",
+    "Added OCR cholesterol properties and hydrolysis of triglycerides, with three questions."
   ]
 }

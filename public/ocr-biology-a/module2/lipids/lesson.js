@@ -11,7 +11,9 @@ window.OcrLipidsCopy = {
       "A triglyceride contains one <b>glycerol</b> molecule linked to three <b>fatty acids</b>. Each linkage is an <b>ester bond</b>, formed when glycerol and a fatty acid undergo condensation.",
       "The R-group of a fatty acid may be <b>saturated</b> (no C=C double bonds) or <b>unsaturated</b> (one or more C=C double bonds).",
       "In a typical <b>phospholipid</b>, a phosphate-containing group occupies one of the positions that holds a fatty acid in a triglyceride.",
-      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes."
+      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes.",
+      "Hydrolysis uses water to break the ester bonds of a triglyceride, producing glycerol and fatty acids.",
+      "<b>Cholesterol</b> has a small hydrophilic region and a largely hydrophobic region. It fits between phospholipids in animal cell membranes and helps regulate membrane fluidity and stability. At higher temperatures it restricts phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely."
     ],
     "gate": "Phospholipid structure explains the cell-surface membrane in topic 2 and transport across it.",
     "st": 1,
