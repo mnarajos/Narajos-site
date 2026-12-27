@@ -51,6 +51,7 @@ OCR work merely because an initial coverage addition exists.
   against its description. Clarified that its question asks for an
   instrument-based numerical estimate, because comparing with known standards
   visually can also give an approximate estimate.
+- Glucose-calibration reaction close-up: clarified that the animation shows no reaction at room temperature as a simplification, and that the real reaction can proceed slowly without heating. The source AQA wording was flagged for follow-up; the original source stays pinned. The generated OCR copy verifies.
 - Glucose-calibration simulation: corrected the general explanation of a
   positive qualitative Benedict's test to allow the colour range, while
   retaining the original method comparison and credited handbook example.

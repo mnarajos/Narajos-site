@@ -17,6 +17,8 @@ html=html.replaceAll('/alevel/#catchup-a6-glucal','/ocr-biology-a/module2/tests/
 html=html.replaceAll('href="/ocr-biology-a/module2/tests/">Worked practice</a>','href="/ocr-biology-a/module2/tests/">Biochemical tests lesson</a>');
 replace('const SKEY="kst-rp11-v3";','const SKEY="narajos.ocr-a.biology.tests.calibration.v1";');
 replace("Qualitative (ordinary) Benedict's gives a brick-red precipitate: this is the result to expect in most questions.","Qualitative (ordinary) Benedict's can give a coloured precipitate ranging from green to brick-red, depending on concentration and conditions.");
+replace('When hot glucose touches a Cu²⁺ ion, the ion is reduced to copper(I); copper(I) ions join into precipitate that sinks.', 'In this simplified model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate that sinks. No reaction is shown at room temperature.');
+replace('What it does show: a Cu²⁺ ion is reduced only when glucose touches it, and only when hot; copper(I) joins into precipitate; when the Cu²⁺ is used up, extra glucose changes nothing.', 'In this model, heated glucose reduces Cu²⁺ to copper(I), which joins into precipitate. No reaction is shown at room temperature during the animation; in reality, the reaction can proceed slowly without heating. When the Cu²⁺ is used up in the model, extra glucose changes nothing.');
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [
