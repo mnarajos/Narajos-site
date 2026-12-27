@@ -48,12 +48,12 @@
         ] }
       ] },
       { n: 2, model: [
-        'The buffer shows how much M is lost **without an enzyme**, so any extra loss with X or Y is **due to the enzymes**.',
+        'The buffer shows how much M is lost **without an enzyme**, so extra loss with X or Y can be compared with the **buffer-only baseline**.',
         'With X, 100 − {x15} = {xd}. With buffer, 100 − {b15} = {bd}. So {xd} − {bd} = **{corr} percentage points**.',
         '⟦100 − {x5}|5⟧ = **{per} percentage points per minute**',
         'There is **less M left** to break down, so **fewer enzyme–substrate complexes** form each minute.'
       ], parts: [
-        { id: '2a', marks: 2, points: ['To show how much M is lost without an enzyme', 'So any extra loss with X or Y is due to the enzymes'] },
+        { id: '2a', marks: 2, points: ['To show how much M is lost without an enzyme', 'So extra loss with X or Y can be compared with the buffer-only baseline'] },
         { id: '2b', marks: 2, points: ['100 − {x15} = {xd} and 100 − {b15} = {bd}', '{xd} − {bd} = {corr} percentage points'] },
         { id: '2c', marks: 1, points: ['{per} percentage points per minute'] },
         { id: '2d', marks: 2, points: ['There is less M left to break down', 'So fewer enzyme–substrate complexes form each minute'] }

@@ -126,6 +126,11 @@ OCR work merely because an initial coverage addition exists.
   feedback presents a possible explanation for a slower reaction as a
   suggestion, and no longer displays an AQA examiner-report reference. The
   remainder of the linked activities still needs review.
+- Polymer independent practice: checked the three copied sections, worked
+  calculations and the three generated data sets. Reworded the buffer-control
+  comparison as an additional decrease relative to the control, avoiding a
+  claim that the observation alone proves the cause. The original source is
+  preserved; remaining marking and accessibility checks continue.
 - ATP and ADP: compared all 19 working Revise positions with OCR 2.1.3(c),
   later OCR respiration/photosynthesis requirements and AQA 3.1.6. Qualified
   ATP synthase as one resynthesis route, clarified phosphate transfer and
