@@ -1,0 +1,837 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.6(f,g)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "meiosis",
+    "title": "Meiosis",
+    "spec": "3.4.3",
+    "needs": [
+      "chromut"
+    ],
+    "key": [
+      "Crossing over and independent assortment during meiosis generate <b>genetic variation</b> among daughter cells.",
+      "From a diploid starting cell, <b>two nuclear divisions</b> normally produce <b>four haploid</b> daughter cells.",
+      "In <b>meiosis I</b>, homologous chromosomes pair up and are separated. In <b>meiosis II</b>, sister chromatids are separated.",
+      "Compare with mitosis: one division normally produces two genetically identical cells with the same chromosome number as the parent cell."
+    ],
+    "gate": "Read meiosis diagrams by counting chromosomes and asking: are homologues or chromatids being separated?",
+    "st": 2,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: which type of cell division makes gametes (sex cells)?",
+      "opts": [
+        "Meiosis",
+        "Mitosis",
+        "Binary fission",
+        "Fertilisation"
+      ],
+      "a": 0,
+      "why": "Meiosis makes gametes. Mitosis makes body cells."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "For typical division of a diploid cell, sort each statement: mitosis, meiosis, or both?",
+      "cats": [
+        "Mitosis only",
+        "Meiosis only",
+        "Both"
+      ],
+      "items": [
+        [
+          "Normally produces genetically identical daughter cells",
+          0
+        ],
+        [
+          "One nuclear division",
+          0
+        ],
+        [
+          "Normally produces four haploid cells",
+          1
+        ],
+        [
+          "Homologous chromosomes pair up",
+          1
+        ],
+        [
+          "Two nuclear divisions",
+          1
+        ],
+        [
+          "DNA is replicated before the division starts",
+          2
+        ]
+      ],
+      "why": "From a diploid starting cell, mitosis normally produces two genetically identical diploid cells. Meiosis normally produces four haploid cells and generates genetic variation.",
+      "alt": "a4-meiosis-1"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "Look at the graph. When does meiosis I end?",
+      "opts": [
+        "4 hours",
+        "8 hours",
+        "12 hours",
+        "15 hours"
+      ],
+      "a": 2,
+      "fb": [
+        "At 4 hours DNA replication is starting.",
+        "At 8 hours DNA replication has just finished.",
+        null,
+        "At 15 hours meiosis II ends."
+      ],
+      "why": "The mass of DNA halves at 12 hours, when homologous chromosomes are separated into two cells.",
+      "fig": "dnaGraph"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Look at the graph. Why does the mass of DNA double between 4 and 8 hours?",
+      "opts": [
+        "DNA is replicated",
+        "Meiosis I happens",
+        "The cell divides"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Each chromosome is copied in interphase before meiosis begins",
+        "Homologous chromosomes are separated",
+        "The cell takes in DNA nucleotides from outside and stores them",
+        "The chromosomes condense"
+      ],
+      "a2": 0,
+      "why": "DNA replication in interphase doubles the DNA, ready for two divisions.",
+      "fig": "dnaGraph",
+      "fixed": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the graph. What is the mass of DNA in each gamete?",
+      "wordHelp": {
+        "targets": [
+          "gamete"
+        ]
+      },
+      "a": 10,
+      "unit": "arbitrary units",
+      "why": "After meiosis II the mass of DNA has halved twice: 40 → 20 → 10.",
+      "fig": "dnaGraph",
+      "alt": "fx14"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "In another species, a cell has 30 units of DNA before DNA replication. What is the mass of DNA in each gamete made by meiosis?",
+      "a": 15,
+      "unit": "arbitrary units",
+      "why": "Replication doubles it to 60; meiosis I halves it to 30; meiosis II halves it again to 15.",
+      "alt": "fx14"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A cell in the testis has 46 chromosomes. How many chromosomes are in each sperm cell made by meiosis?",
+      "a": 23,
+      "unit": "chromosomes",
+      "why": "Meiosis halves the number of chromosomes: diploid 46 → haploid 23.",
+      "alt": "a4-meiosis-6"
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each division to what is separated.",
+      "pairs": [
+        [
+          "Meiosis I",
+          "Homologous chromosomes"
+        ],
+        [
+          "Meiosis II",
+          "Sister chromatids"
+        ],
+        [
+          "Mitosis",
+          "Sister chromatids, in one division only"
+        ]
+      ],
+      "why": "Meiosis I halves the chromosome number; meiosis II is like mitosis."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about meiosis from a diploid starting cell.",
+      "text": "Meiosis involves {two} nuclear divisions. It normally produces {four} daughter cells that are {haploid}. Crossing over and independent assortment generate genetic {variation}.",
+      "extra": [
+        "one",
+        "diploid"
+      ],
+      "why": "Two divisions normally produce four haploid cells; crossing over and independent assortment generate variation."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about meiosis from a diploid starting cell.",
+      "text": "Meiosis normally produces two haploid cells from one diploid cell.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "two"
+        ]
+      ],
+      "why": "Two divisions normally produce four haploid cells from one diploid starting cell."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which is the odd one out?",
+      "opts": [
+        "Produces genetically identical cells",
+        "Produces haploid cells",
+        "Has two nuclear divisions, one after the other",
+        "Homologous chromosomes pair up"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that describes mitosis",
+        "It is the only one about chromosomes",
+        "It is the only one about division",
+        "It is the only one that produces gametes"
+      ],
+      "a2": 0,
+      "why": "The other three describe meiosis."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Why is it important that gametes are haploid?",
+      "opts": [
+        "To keep chromosome number constant",
+        "So gametes can then divide by mitosis straight after fertilisation",
+        "So gametes are smaller and can move more easily"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Gametes fuse to restore diploid",
+        "It halves the number of different genes in the zygote",
+        "It stops crossing over from happening",
+        "It doubles the chromosome number each generation"
+      ],
+      "a2": 0,
+      "why": "Haploid + haploid = diploid, so the number stays the same from one generation to the next.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Starting with a diploid cell, give two differences between mitosis and meiosis.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Mitosis has one division, meiosis has two. Mitosis makes diploid cells, but meiosis makes haploid cells.",
+        "Mitosis normally produces two genetically identical cells; meiosis normally produces four haploid cells and generates variation."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Each gives two valid differences",
+        "Neither mentions crossing over, so both lose a mark",
+        "Both mention four cells, so they score the same",
+        "Both are short, so each scores one mark"
+      ],
+      "a2": 0,
+      "why": "Each gives two relevant differences for a diploid starting cell. Meiosis generates genetic variation, although individual gametes may share the same combination.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "These words appear in AQA questions and mark schemes on meiosis. Match each to its meaning.",
+      "pairs": [
+        [
+          "Bivalent",
+          "A pair of homologous chromosomes together in meiosis I"
+        ],
+        [
+          "Chiasma",
+          "Point where non-sister chromatids cross over"
+        ],
+        [
+          "Sister chromatids",
+          "Two identical copies of a chromosome joined at the centromere"
+        ]
+      ],
+      "decoys": [
+        "Two chromosomes from different species paired together"
+      ],
+      "why": "A bivalent is a homologous pair. Crossing over happens at chiasmata (plural) between non-sister chromatids."
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Haploid",
+          "One set of chromosomes"
+        ],
+        [
+          "Diploid",
+          "Two sets of chromosomes"
+        ],
+        [
+          "Crossing over",
+          "Homologous chromosomes exchange sections of chromatid"
+        ],
+        [
+          "Independent segregation",
+          "Homologous pairs line up and separate randomly"
+        ],
+        [
+          "Non-disjunction",
+          "Chromosomes fail to separate in meiosis"
+        ],
+        [
+          "Chiasma",
+          "Point where chromatids of homologous chromosomes cross over"
+        ]
+      ],
+      "decoys": [
+        "Sister chromatids of one chromosome exchange sections"
+      ],
+      "why": "Crossing over is between non-sister chromatids of a homologous pair. Swapping between identical sister chromatids would produce no new combination."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about meiosis. Tap the word that is wrong.",
+      "text": "Meiosis I separates the homologous chromosomes of each pair. The two cells produced are therefore diploid.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "diploid"
+        ]
+      ],
+      "why": "After meiosis I each cell has one chromosome from each pair, so each cell is haploid – although each chromosome still has two chromatids."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "For typical division of a diploid cell, tap where each feature goes: mitosis only, both, or meiosis only.",
+      "venn": [
+        "Mitosis",
+        "Meiosis"
+      ],
+      "cats": [
+        "Mitosis only",
+        "Both",
+        "Meiosis only"
+      ],
+      "items": [
+        [
+          "Daughter cells normally genetically identical",
+          0
+        ],
+        [
+          "One division",
+          0
+        ],
+        [
+          "DNA replicates beforehand",
+          1
+        ],
+        [
+          "Chromatids separate",
+          1
+        ],
+        [
+          "Two divisions",
+          2
+        ],
+        [
+          "Crossing over",
+          2
+        ],
+        [
+          "Halves chromosome number",
+          2
+        ]
+      ],
+      "why": "DNA replicates before both, and chromatids separate in both. Meiosis has two divisions and generates variation; mitosis normally gives genetically identical cells.",
+      "alt": "a4-meiosis-1"
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Which graph shows the mass of DNA in a cell before and during meiosis?",
+      "ax": [
+        "Time",
+        "Mass of DNA per cell"
+      ],
+      "opts": [
+        "Doubles, then halves, then halves again",
+        "Doubles, then halves once",
+        "Stays the same throughout",
+        "Halves twice without doubling first"
+      ],
+      "graphs": [
+        "mei",
+        "mit",
+        "flat",
+        "halve2"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is mitosis: one division after replication.",
+        "DNA replicates during interphase, so the mass doubles before meiosis I.",
+        "DNA replicates before meiosis, so the mass must double first."
+      ],
+      "why": "DNA replicates in interphase (mass doubles). Meiosis I separates homologous chromosomes (halves) and meiosis II separates chromatids (halves again), giving gametes with half the original mass."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A body cell of a fruit fly has 8 chromosomes. How many chromosomes are in each gamete made by meiosis?",
+      "a": 4,
+      "unit": "chromosomes",
+      "why": "Meiosis halves the number of chromosomes: diploid 8 → haploid 4.",
+      "alt": "a4-meiosis-6"
+    },
+    {
+      "t": "table",
+      "tier": "F",
+      "q": "Complete the table comparing mitosis and meiosis.",
+      "cols": [
+        "Feature",
+        "Mitosis",
+        "Meiosis"
+      ],
+      "rows": [
+        [
+          "Number of nuclear divisions",
+          "{#1}",
+          "{#2}"
+        ],
+        [
+          "Number of daughter cells from one cell",
+          "{#2}",
+          "{#4}"
+        ],
+        [
+          "Are the daughter cells genetically identical?",
+          "{Yes}",
+          "{No}"
+        ],
+        [
+          "Chromosome number of daughter cells",
+          "{Same as the parent cell (diploid)}",
+          "{Half the parent cell (haploid)}"
+        ]
+      ],
+      "extra": [
+        [],
+        [
+          "No",
+          "Half the parent cell (haploid)"
+        ],
+        [
+          "Yes",
+          "Same as the parent cell (diploid)"
+        ]
+      ],
+      "why": "Meiosis halves the chromosome number and produces variation by crossing over and independent segregation."
+    },
+    {
+      "t": "match",
+      "tier": "H",
+      "q": "Match each division to what it separates.",
+      "pairs": [
+        [
+          "Meiosis I",
+          "Homologous chromosomes"
+        ],
+        [
+          "Meiosis II",
+          "Sister chromatids, giving haploid cells"
+        ],
+        [
+          "Mitosis",
+          "Sister chromatids, giving diploid cells"
+        ]
+      ],
+      "why": "After meiosis I the cells are already haploid. Each chromosome still has two chromatids until meiosis II."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A cell divides into two cells with the same number of chromosomes and identical genetic information. Which explanation fits?",
+      "opts": [
+        "Mitosis: sister chromatids separate, so each cell gets an identical copy",
+        "Meiosis I: homologous chromosomes separate, so each cell gets one of each pair"
+      ],
+      "a": 0,
+      "q2": "What makes it the right explanation?",
+      "opts2": [
+        "Meiosis I halves the chromosome number; only mitosis keeps it, with identical cells",
+        "Meiosis I keeps the chromosome number the same, but the two cells made are not identical",
+        "Both divisions keep the number the same; only mitosis involves chromatids"
+      ],
+      "a2": 0,
+      "why": "Mitosis separates sister chromatids. Meiosis I separates homologous chromosomes and halves the chromosome number.",
+      "fit": true,
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use the graph. Explain the changes in the mass of DNA at 12 hours and at 15 hours.",
+      "marks": [
+        "At 12 hours the mass halves because the cell divides after homologous chromosomes separate (meiosis I)",
+        "At 15 hours the mass halves again because the cell divides after sister chromatids separate (meiosis II)"
+      ],
+      "why": "Two falls mean two divisions. Say what separates in each.",
+      "fig": "dnaGraph"
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": {
+    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment produce genetic variation. Mitosis has one division, producing two genetically identical cells with the same chromosome number as the parent.</p>",
+    "tasks": {
+      "me2-count": {
+        "route": "challenge",
+        "title": "Count the cells",
+        "intro": "<p>One cell in a testis undergoes meiosis.</p>",
+        "prompt": "How many cells are produced?",
+        "kind": "choice",
+        "choices": [
+          [
+            "4",
+            "Four haploid cells"
+          ],
+          [
+            "2d",
+            "Two diploid cells"
+          ],
+          [
+            "2h",
+            "Two haploid cells"
+          ],
+          [
+            "4d",
+            "Four diploid cells"
+          ]
+        ],
+        "answer": "4",
+        "hints": [
+          "Meiosis has two divisions."
+        ],
+        "correct": "Two nuclear divisions give four haploid cells.",
+        "retry": "Mitosis gives two diploid cells.",
+        "model": "Four haploid cells.",
+        "next": "me2-dog"
+      },
+      "me2-dog": {
+        "route": "challenge",
+        "title": "Chromosome number",
+        "intro": "<p>A dog’s body cells have 78 chromosomes.</p>",
+        "prompt": "How many chromosomes are in a dog’s sperm cell?",
+        "kind": "number",
+        "answer": 39,
+        "tolerance": 0,
+        "unitLabel": "chromosomes",
+        "hints": [
+          "Gametes are haploid."
+        ],
+        "correct": "⟦78|2⟧ = 39.",
+        "retry": "Halve the diploid number.",
+        "model": "39.",
+        "next": "me2-which"
+      },
+      "me2-which": {
+        "route": "challenge",
+        "title": "Which division?",
+        "intro": "<p>In one division, homologous chromosomes are pulled to opposite poles.</p>",
+        "prompt": "Which division is this?",
+        "kind": "choice",
+        "choices": [
+          [
+            "m1",
+            "Meiosis I"
+          ],
+          [
+            "m2",
+            "Meiosis II"
+          ],
+          [
+            "mit",
+            "Mitosis"
+          ],
+          [
+            "both",
+            "Both meiosis I and II"
+          ]
+        ],
+        "answer": "m1",
+        "hints": [
+          "In meiosis II, chromatids separate."
+        ],
+        "correct": "Homologous chromosomes separate in meiosis I.",
+        "retry": "Sister chromatids separate in meiosis II.",
+        "model": "Meiosis I.",
+        "next": "me2-dna"
+      },
+      "me2-dna": {
+        "route": "challenge",
+        "title": "DNA content",
+        "intro": "<p>A diploid cell in early interphase contains 6.0 pg of DNA. It replicates its DNA and undergoes meiosis.</p>",
+        "prompt": "How much DNA is in each cell at the end of meiosis?",
+        "kind": "number",
+        "answer": 3,
+        "tolerance": 0.001,
+        "unitLabel": "pg",
+        "hints": [
+          "12 pg after replication, then halved twice."
+        ],
+        "correct": "6.0 → 12.0 after replication → 6.0 after meiosis I → 3.0 after meiosis II.",
+        "retry": "DNA doubles once and halves twice.",
+        "model": "3.0 pg.",
+        "next": "me2-compare"
+      },
+      "me2-compare": {
+        "route": "challenge",
+        "title": "Compare with mitosis",
+        "intro": "<p>A student is comparing mitosis and meiosis.</p>",
+        "prompt": "Give three differences between mitosis and meiosis. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Number of divisions, number of cells, chromosome number, variation."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Mitosis has one division; meiosis has two.</li><li>Mitosis produces two cells; meiosis four.</li><li>Mitosis cells are diploid / same number as parent; meiosis cells are haploid.</li><li>Mitosis cells are genetically identical; meiosis cells are genetically different (crossing over, independent assortment).</li></ul><p>Any three.</p>",
+        "model": "Mitosis has one division producing two diploid, genetically identical cells. Meiosis has two divisions producing four haploid cells that are genetically different because of crossing over and independent assortment.",
+        "next": "me2-why"
+      },
+      "me2-why": {
+        "route": "challenge",
+        "title": "Why haploid?",
+        "intro": "<p>Sexual reproduction involves the fusion of two gametes.</p>",
+        "prompt": "Explain why gametes must be haploid. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What happens to chromosome number at fertilisation?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>At fertilisation, two gametes fuse, adding their chromosomes together.</li><li>Haploid gametes restore the diploid number, so chromosome number stays the same each generation.</li></ul>",
+        "model": "At fertilisation the chromosomes of two gametes combine. Because each gamete is haploid, the zygote is diploid, so the chromosome number stays constant from generation to generation.",
+        "next": "me2-evaluate"
+      },
+      "me2-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>A student says: “Meiosis is just mitosis twice.”</p>",
+        "prompt": "Evaluate this statement. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What happens in meiosis I that never happens in mitosis?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: meiosis II is similar to mitosis, separating sister chromatids.</li><li>Against: in meiosis I homologous chromosomes pair and are separated, which does not happen in mitosis.</li><li>Against: DNA is replicated only once / crossing over and independent assortment produce variation; the products are haploid, not identical.</li></ul><p>Any three.</p>",
+        "model": "Meiosis II is similar to mitosis because sister chromatids are separated. But in meiosis I homologous chromosomes pair and separate, which never happens in mitosis, and DNA replicates only once before both divisions. Crossing over and independent assortment make the four haploid cells genetically different, so the statement is wrong.",
+        "next": null
+      }
+    },
+    "ids": [
+      "me2-count",
+      "me2-dog",
+      "me2-which",
+      "me2-dna",
+      "me2-compare",
+      "me2-why",
+      "me2-evaluate"
+    ],
+    "previousTask": {
+      "me2-dog": "me2-count",
+      "me2-which": "me2-dog",
+      "me2-dna": "me2-which",
+      "me2-compare": "me2-dna",
+      "me2-why": "me2-compare",
+      "me2-evaluate": "me2-why"
+    }
+  },
+  "examNotes": [
+    [
+      "Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids.",
+      "In meiosis I, homologous"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "What is meant by a homologous pair of chromosomes?",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "Two chromosomes that carry the same alleles",
+        "Two chromosomes that carry the same genes",
+        "Two identical chromatids joined at the centromere",
+        "One maternal and one paternal chromosome"
+      ],
+      "a": 1,
+      "fb": [
+        "They have the same genes, but the alleles may differ.",
+        null,
+        "These are sister chromatids, which are copies of one chromosome.",
+        "This is not enough. Any maternal and any paternal chromosome would fit this description."
+      ],
+      "hint": "What is the same on both chromosomes, even if a person is heterozygous?",
+      "why": "Homologous chromosomes have the same genes at the same loci, but they can have different alleles.",
+      "write": "Two chromosomes that carry the same genes.",
+      "from": "AQA report and mark scheme, June 2018, Paper 1: 36.9% of students were correct. ‘Same alleles’ was rejected."
+    }
+  ],
+  "takeHome": [
+    "Meiosis normally gives four haploid daughter cells from a diploid cell after two nuclear divisions.",
+    "In meiosis I, homologous chromosomes pair up and are separated; in meiosis II, sister chromatids are separated.",
+    "Crossing over and independent assortment generate genetic variation among the daughter cells; mitosis normally gives two genetically identical cells with the same chromosome number as the parent."
+  ],
+  "vocabulary": [
+    {
+      "id": "meiosis",
+      "term": "Meiosis",
+      "meaning": "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "mitosis",
+        "dnachrom"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosis",
+      "variants": [
+        "meiotic"
+      ],
+      "here": "In animals this process makes the cells that form gametes."
+    },
+    {
+      "id": "gamete",
+      "term": "Gamete",
+      "meaning": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "mitosis",
+        "dnachrom"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosis",
+      "here": "Two gametes can fuse at fertilisation.",
+      "variants": [
+        "gametes"
+      ]
+    },
+    {
+      "id": "haploid",
+      "term": "Haploid",
+      "meaning": "Having one complete set of chromosomes.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "mitosis",
+        "dnachrom"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosis"
+    },
+    {
+      "id": "diploid",
+      "term": "Diploid",
+      "meaning": "Having two complete sets of chromosomes.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "mitosis",
+        "dnachrom"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosis"
+    },
+    {
+      "id": "homologous-chromosomes",
+      "term": "Homologous chromosomes",
+      "meaning": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "mitosis",
+        "dnachrom"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosis",
+      "variants": [
+        "homologous chromosome",
+        "homologous pairs",
+        "homologous pair"
+      ]
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/diversity-support-source.json"
+}

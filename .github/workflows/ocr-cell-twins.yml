@@ -25,6 +25,8 @@ jobs:
         run: |
           node scripts/ocr-molecules-source-copy.mjs --verify
           node scripts/ocr-molecules-expansion-copy.mjs --verify
+          node scripts/ocr-diversity-support-source-copy.mjs --verify
+          node scripts/ocr-diversity-lessons-source-copy.mjs --verify
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify

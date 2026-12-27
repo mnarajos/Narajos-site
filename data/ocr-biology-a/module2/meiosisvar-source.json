@@ -1,0 +1,532 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.6(f,g)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "meiosisvar",
+    "title": "How meiosis produces genetic variation",
+    "spec": "3.4.3",
+    "needs": [
+      "meiosis"
+    ],
+    "key": [
+      "<b>Independent segregation</b> of homologous chromosomes: the way each pair lines up in meiosis I is random, so the gametes get different combinations of maternal and paternal chromosomes.",
+      "<b>Crossing over</b>: homologous chromosomes pair and form <b>chiasmata</b>. Sections of chromatids are exchanged, producing new combinations of alleles.",
+      "Number of chromosome combinations from independent segregation = <b>2ⁿ</b>, where n = number of homologous pairs.",
+      "<b>Random fertilisation</b> of gametes adds more variation: (2ⁿ)² combinations for a zygote, ignoring crossing over."
+    ],
+    "gate": "Independent segregation mixes whole chromosomes; crossing over mixes alleles within a chromosome. Keep them separate in answers. Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes.",
+    "st": 3,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: are the gametes made by meiosis genetically identical to each other?",
+      "opts": [
+        "No – they are all different",
+        "Yes – they are identical",
+        "Only in plants",
+        "Only in males"
+      ],
+      "a": 0,
+      "why": "Meiosis produces genetically different gametes. This lesson explains how."
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "crossOver",
+      "q": "Label the diagram of crossing over.",
+      "pts": [
+        [
+          20,
+          72
+        ],
+        [
+          89,
+          14
+        ],
+        [
+          156,
+          192
+        ],
+        [
+          200,
+          16
+        ]
+      ],
+      "labels": [
+        "centromere",
+        "chiasma",
+        "chromatid",
+        "recombinant chromatid"
+      ],
+      "why": "The centromere joins sister chromatids. A chiasma is where chromatids of homologous chromosomes cross. After crossing over, some chromatids carry a new combination of alleles: recombinant chromatids.",
+      "extra": [
+        "spindle fibre"
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each process to how it causes variation.",
+      "pairs": [
+        [
+          "Independent segregation",
+          "Homologous pairs line up randomly, giving different combinations of chromosomes"
+        ],
+        [
+          "Crossing over",
+          "Sections of chromatids are swapped, giving new combinations of alleles"
+        ],
+        [
+          "Random fertilisation",
+          "Any gamete can fuse with any other gamete"
+        ]
+      ],
+      "why": "Three sources of variation in sexual reproduction."
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "combos"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A cell has 3 homologous pairs of chromosomes. How many different combinations of chromosomes are possible in its gametes?",
+      "a": 8,
+      "unit": "",
+      "why": "2³ = 8.",
+      "alt": "a4-meiosisvar-4"
+    },
+    {
+      "t": "gen",
+      "tier": "H",
+      "g": "combos",
+      "h": true
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put these in order to describe crossing over.",
+      "items": [
+        "Homologous chromosomes pair up in meiosis I",
+        "Chromatids of the homologous chromosomes wrap around each other",
+        "Chiasmata form where they cross",
+        "Sections of chromatids break and rejoin with the other chromatid",
+        "Chromatids now have new combinations of alleles"
+      ],
+      "why": "Pair → cross → chiasmata → exchange → new allele combinations."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about crossing over.",
+      "text": "Crossing over happens between {homologous} chromosomes in meiosis {I}. The points where they cross are called {chiasmata}. It produces new combinations of {alleles}.",
+      "extra": [
+        "II",
+        "genes only"
+      ],
+      "why": "Homologous chromosomes, meiosis I, chiasmata, new allele combinations."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about meiosis.",
+      "text": "Crossing over happens between sister chromatids, producing new combinations of alleles.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "sister"
+        ]
+      ],
+      "why": "Crossing over happens between chromatids of homologous chromosomes. Sister chromatids are identical, so swapping them makes no difference."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Crossing over is less likely between genes that are very close together on a chromosome. What happens to the variation produced?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Alleles close together are usually inherited together",
+        "Close genes undergo more independent segregation",
+        "Closer genes have more chiasmata forming between them in meiosis",
+        "Crossing over always happens between all genes"
+      ],
+      "a2": 0,
+      "why": "Fewer chiasmata form between close genes, so fewer recombinant combinations appear.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Explain how independent segregation produces genetic variation.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Homologous chromosomes are separated from each other in meiosis I, so each gamete gets one chromosome from each pair and the gametes are genetically different.",
+        "Homologous pairs line up randomly at the equator in meiosis I, so each gamete gets a different combination of maternal and paternal chromosomes."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B says the pairs line up randomly; A misses ‘random’",
+        "A does not mention homologous chromosomes",
+        "B mentions the equator, which is the only extra mark",
+        "B is shorter, so it scores less"
+      ],
+      "a2": 0,
+      "why": "The variation comes from the random orientation of each pair, giving different combinations.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe and explain two ways in which meiosis produces genetic variation.",
+      "marks": [
+        "Independent segregation of homologous chromosomes",
+        "Pairs line up randomly or different combinations of maternal and paternal chromosomes",
+        "Crossing over between homologous chromosomes",
+        "Chiasmata form or sections of chromatids are exchanged",
+        "Produces new combinations of alleles",
+        "Gametes are genetically different from each other"
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A cell has two pairs of homologous chromosomes. Ignoring crossing over, how many genetically different gametes can it produce by independent segregation?",
+      "opts": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Each pair can line up two ways: 2 × 2.",
+        "That would need three pairs.",
+        "That would need four pairs."
+      ],
+      "why": "Number of combinations = 2ⁿ, where n is the number of pairs of homologous chromosomes: 2² = 4."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A cell has 4 homologous pairs of chromosomes. How many different combinations of chromosomes are possible in its gametes?",
+      "a": 16,
+      "unit": "",
+      "why": "2⁴ = 16.",
+      "alt": "a4-meiosisvar-4"
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each statement: does it describe crossing over or independent segregation?",
+      "cats": [
+        "Crossing over",
+        "Independent segregation"
+      ],
+      "items": [
+        [
+          "Homologous chromosomes swap sections of chromatids",
+          0
+        ],
+        [
+          "Happens at points called chiasmata",
+          0
+        ],
+        [
+          "Makes new combinations of alleles on one chromosome",
+          0
+        ],
+        [
+          "Depends on how homologous pairs line up at the equator",
+          1
+        ],
+        [
+          "Maternal and paternal chromosomes reach the poles in random combinations",
+          1
+        ],
+        [
+          "With 23 pairs gives 2²³ possible combinations",
+          1
+        ]
+      ],
+      "why": "Crossing over mixes alleles within a chromosome. Independent segregation mixes whole chromosomes between gametes."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Gene mutation is one source of genetic variation within a species. Describe and explain the other processes that increase genetic variation.",
+      "marks": [
+        "Independent segregation of homologous pairs in meiosis I gives different combinations of maternal and paternal chromosomes",
+        "Crossing over between homologous chromosomes exchanges alleles",
+        "Random fertilisation: any male gamete can fuse with any female gamete",
+        "These processes produce new combinations of alleles"
+      ],
+      "why": "“Fertilisation is random” alone earns no mark: say that gametes fuse at random. Do not include migration or natural selection, which change allele frequencies and do not create variation."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": {
+    "teaching": "<p>Independent segregation: each homologous pair lines up randomly in meiosis I, so gametes get different combinations of maternal and paternal chromosomes. Crossing over: homologous chromosomes form chiasmata and exchange sections of chromatids, producing new combinations of alleles. Combinations from independent segregation = 2ⁿ, where n is the number of homologous pairs. Random fertilisation gives (2ⁿ)² combinations for a zygote, ignoring crossing over.</p>",
+    "tasks": {
+      "mv-chiasma": {
+        "route": "challenge",
+        "title": "Name the structure",
+        "intro": "<p>The diagram shows a pair of homologous chromosomes during meiosis I. Gene A and gene B are on the same chromosome.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 326\" role=\"img\" aria-labelledby=\"mv-fig-x-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"mv-fig-x-t\">Two diagrams of a pair of homologous chromosomes, each with two chromatids. Top: during meiosis I the inner two chromatids cross at a point labelled X between gene A and gene B. Bottom: after crossing over, one chromatid carries A and b, and another carries a and B.</title><text x=\"12\" y=\"16\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">During meiosis I</text><path d=\"M14 40H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 124H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 64H146L182 100H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M14 100H146L182 64H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><circle cx=\"48\" cy=\"52\" r=\"5\" fill=\"#4a5560\"/><circle cx=\"48\" cy=\"112\" r=\"5\" fill=\"#4a5560\"/><text x=\"100\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"100\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"230\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><text x=\"230\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><path d=\"M166 82H196\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"200\" y=\"87\" font-size=\"14\" fill=\"#000\">X</text><text x=\"12\" y=\"180\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">After crossing over</text><path d=\"M14 204H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 288H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 228H158\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M158 228H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 264H158\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M158 264H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"48\" cy=\"216\" r=\"5\" fill=\"#4a5560\"/><circle cx=\"48\" cy=\"276\" r=\"5\" fill=\"#4a5560\"/><text x=\"100\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"269\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"100\" y=\"293\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"230\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><text x=\"230\" y=\"269\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"293\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><path d=\"M274 228H284V264H274\" stroke=\"#000\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"M284 246V302\" stroke=\"#000\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"296\" y=\"318\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">recombinant chromatids</text></svg></div><figcaption>Blue: chromatids of one homologous chromosome. Orange: chromatids of the other. The dots are centromeres.</figcaption></figure>",
+        "prompt": "What is the point labelled X called?",
+        "kind": "choice",
+        "choices": [
+          [
+            "chi",
+            "A chiasma"
+          ],
+          [
+            "cent",
+            "A centromere"
+          ],
+          [
+            "locus",
+            "A locus"
+          ],
+          [
+            "spindle",
+            "A spindle fibre"
+          ]
+        ],
+        "answer": "chi",
+        "hints": [
+          "It is where crossing over happens."
+        ],
+        "correct": "Chromatids exchange sections at a chiasma (plural chiasmata).",
+        "retry": "A centromere joins sister chromatids.",
+        "model": "A chiasma.",
+        "next": "mv-2n"
+      },
+      "mv-2n": {
+        "route": "challenge",
+        "title": "Combinations",
+        "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
+        "prompt": "How many different combinations of chromosomes can its gametes have from independent segregation alone?",
+        "kind": "number",
+        "answer": 16,
+        "tolerance": 0,
+        "unitLabel": "combinations",
+        "hints": [
+          "2ⁿ with n = 4."
+        ],
+        "correct": "2⁴ = 16.",
+        "retry": "Use 2 to the power of the number of pairs.",
+        "model": "16.",
+        "next": "mv-zygote"
+      },
+      "mv-zygote": {
+        "route": "challenge",
+        "title": "Random fertilisation",
+        "intro": "<p>A fruit fly has 4 pairs of homologous chromosomes.</p>",
+        "prompt": "How many combinations are possible in a zygote from two such parents, ignoring crossing over?",
+        "kind": "number",
+        "answer": 256,
+        "tolerance": 0,
+        "unitLabel": "combinations",
+        "hints": [
+          "(2ⁿ)²."
+        ],
+        "correct": "(2⁴)² = 16² = 256.",
+        "retry": "Square the number for one gamete.",
+        "model": "256.",
+        "next": "mv-explain"
+      },
+      "mv-explain": {
+        "route": "challenge",
+        "title": "Explain crossing over",
+        "intro": "<p>A parent has alleles A and B on one chromosome, and a and b on its homologous chromosome.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 326\" role=\"img\" aria-labelledby=\"mv-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"mv-fig-t\">Two diagrams of a pair of homologous chromosomes, each with two chromatids. Top: during meiosis I the inner two chromatids cross at a point labelled chiasma between gene A and gene B. Bottom: after crossing over, one chromatid carries A and b, and another carries a and B.</title><text x=\"12\" y=\"16\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">During meiosis I</text><path d=\"M14 40H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 124H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 64H146L182 100H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M14 100H146L182 64H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><circle cx=\"48\" cy=\"52\" r=\"5\" fill=\"#4a5560\"/><circle cx=\"48\" cy=\"112\" r=\"5\" fill=\"#4a5560\"/><text x=\"100\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"100\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"230\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"69\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><text x=\"230\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><path d=\"M166 82H196\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"200\" y=\"87\" font-size=\"14\" fill=\"#000\">chiasma</text><text x=\"12\" y=\"180\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">After crossing over</text><path d=\"M14 204H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 288H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 228H158\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M158 228H262\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M14 264H158\" stroke=\"#f2c590\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M158 264H262\" stroke=\"#9fc3e6\" stroke-width=\"15\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"48\" cy=\"216\" r=\"5\" fill=\"#4a5560\"/><circle cx=\"48\" cy=\"276\" r=\"5\" fill=\"#4a5560\"/><text x=\"100\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text><text x=\"100\" y=\"269\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"100\" y=\"293\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">a</text><text x=\"230\" y=\"209\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><text x=\"230\" y=\"269\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">B</text><text x=\"230\" y=\"293\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">b</text><path d=\"M274 228H284V264H274\" stroke=\"#000\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"M284 246V302\" stroke=\"#000\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"296\" y=\"318\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">recombinant chromatids</text></svg></div><figcaption>Blue: chromatids of one homologous chromosome. Orange: chromatids of the other. The dots are centromeres.</figcaption></figure>",
+        "prompt": "Explain how crossing over can produce a gamete with alleles A and b. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Where must the exchange happen?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Homologous chromosomes pair in meiosis I.</li><li>Chromatids break and rejoin at a chiasma between the two loci, exchanging sections.</li><li>One chromatid now carries A and b, which goes into a gamete.</li></ul>",
+        "model": "In meiosis I the homologous chromosomes pair up. Non-sister chromatids cross over at a chiasma between the A/a and B/b loci and exchange sections, so one chromatid carries A with b. This chromatid ends up in a gamete.",
+        "next": "mv-human"
+      },
+      "mv-human": {
+        "route": "challenge",
+        "title": "Human gametes",
+        "intro": "<p>Humans have 23 pairs of homologous chromosomes.</p>",
+        "prompt": "Which value is the number of chromosome combinations in a human gamete from independent segregation alone?",
+        "kind": "choice",
+        "choices": [
+          [
+            "big",
+            "2²³, about 8.4 million"
+          ],
+          [
+            "46",
+            "46"
+          ],
+          [
+            "23",
+            "23 × 2 = 46"
+          ],
+          [
+            "sq",
+            "23²"
+          ]
+        ],
+        "answer": "big",
+        "hints": [
+          "2ⁿ with n = 23."
+        ],
+        "correct": "2²³ ≈ 8.4 million combinations.",
+        "retry": "Use the formula 2ⁿ.",
+        "model": "2²³.",
+        "next": "mv-why"
+      },
+      "mv-why": {
+        "route": "challenge",
+        "title": "Why variation matters",
+        "intro": "<p>Asexual reproduction produces offspring identical to the parent.</p>",
+        "prompt": "Explain why variation produced by meiosis can be an advantage to a population. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Think about a changing environment."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Offspring have different combinations of alleles / genetic variation.</li><li>If the environment changes, some individuals are more likely to have characteristics that let them survive and reproduce.</li></ul>",
+        "model": "Meiosis gives offspring different combinations of alleles. If the environment changes, for example a new disease, some individuals are more likely to have alleles that help them survive and reproduce, so the population is less likely to die out.",
+        "next": "mv-evaluate"
+      },
+      "mv-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the calculation",
+        "intro": "<p>A student calculates that humans can produce (2²³)² ≈ 70 trillion genetically different zygotes, and concludes that this is the total possible variation.</p>",
+        "prompt": "Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What does the formula leave out?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The calculation includes independent segregation and random fertilisation.</li><li>It ignores crossing over, which produces even more combinations of alleles.</li><li>It also ignores mutation; so it is an underestimate, not the total.</li></ul><p>Any three.</p>",
+        "model": "The calculation covers independent segregation and random fertilisation, but it ignores crossing over, which creates new combinations of alleles on each chromosome, and mutation. The real variation is even greater, so the figure is an underestimate.",
+        "next": null
+      }
+    },
+    "ids": [
+      "mv-chiasma",
+      "mv-2n",
+      "mv-zygote",
+      "mv-explain",
+      "mv-human",
+      "mv-why",
+      "mv-evaluate"
+    ],
+    "previousTask": {
+      "mv-2n": "mv-chiasma",
+      "mv-zygote": "mv-2n",
+      "mv-explain": "mv-zygote",
+      "mv-human": "mv-explain",
+      "mv-why": "mv-human",
+      "mv-evaluate": "mv-why"
+    }
+  },
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe how meiosis increases genetic variation.",
+      "marks": 2,
+      "ask": "Which answer gains a mark?",
+      "opts": [
+        "Natural selection changes the frequency of alleles",
+        "Mutations are caused when homologous chromosomes cross over in meiosis",
+        "Individuals migrate and bring new alleles into the population that they join",
+        "Independent segregation gives new combinations of maternal and paternal chromosomes"
+      ],
+      "a": 3,
+      "fb": [
+        "This is a change in a population. It does not happen during meiosis.",
+        "Crossing over exchanges alleles. It does not cause mutations.",
+        "Migration is not part of meiosis.",
+        null
+      ],
+      "hint": "Rule out anything that does not happen during meiosis.",
+      "why": "Variation from meiosis comes from new combinations of existing alleles.",
+      "write": "Independent segregation of homologous chromosomes gives new combinations of maternal and paternal chromosomes. Crossing over gives new combinations of alleles.",
+      "from": "AQA report, June 2023, Paper 1: some students wrote about natural selection or migration, and many left out homologous pairs."
+    }
+  ],
+  "takeHome": [
+    "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
+    "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
+    "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
+    "Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
+  ],
+  "vocabulary": [
+    {
+      "id": "crossing-over",
+      "term": "Crossing over",
+      "meaning": "Exchange of corresponding pieces of DNA between two paired chromosomes during meiosis.",
+      "topics": [
+        4
+      ],
+      "prerequisites": [
+        "meiosis"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosisvar",
+      "variants": [
+        "crossing-over"
+      ],
+      "here": "The exchange happens between chromatids from different chromosomes of the pair. It can create new combinations of alleles."
+    },
+    {
+      "id": "independent-segregation",
+      "term": "Independent segregation",
+      "meaning": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "topics": [
+        4,
+        7
+      ],
+      "prerequisites": [
+        "meiosis"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      ],
+      "catchup": "#catchup-a4-meiosisvar",
+      "variants": [
+        "independent assortment",
+        "random segregation"
+      ]
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/diversity-support-source.json"
+}

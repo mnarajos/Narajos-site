@@ -13,9 +13,19 @@ The original linked root-tip simulation is also copied in full at
 `data/ocr-biology-a/module2/source-code/root-tip-mitosis.html`, with its
 supporting asset hashes recorded. The mitotic-index generator and nine
 original word-help entries are copied separately and checked against the pinned
-AQA source. It is not served to learners. Adapt the
-complete copies for OCR Biology A H420 2.1.6, including interphase stages,
+AQA source. The root-tip simulation and 11-task pilot now run on hidden OCR working routes.
+Adapt and review the complete copies for OCR Biology A H420 2.1.6, including interphase stages,
 checkpoints, changes during mitosis, stained tissue and the practical context;
 remove AQA required-practical numbering, check illustrations, question wording,
 answers and evidence, and preserve the original activities where appropriate.
 The OCR course and all copies remain hidden and unmerged.
+
+The complete overlapping AQA meiosis, meiosis variation and stem-cell source
+lessons are now also captured in `meiosis-source.json`,
+`meiosisvar-source.json` and `stemcells-source.json`, with the source renderer,
+question banks, figures and linked stem-cell evidence material preserved by
+`diversity-support-source.json`. These are unchecked source copies only. The
+stem-cell lesson has a separate linked evidence Challenge and independent
+practice even though no set is registered in the general Challenge engine;
+those complete linked activities must be adapted before the OCR lesson is
+considered complete.
