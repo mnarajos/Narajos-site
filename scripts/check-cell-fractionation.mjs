@@ -109,6 +109,18 @@ try {
     await page.context().close();
   }
 
+  // ---- spun in turn, each pellet from a good preparation holds one kind of organelle, as A-level teaches it
+  page = await open();
+  const turns = await page.evaluate(() => Object.entries(window.__frac.TISSUE).map(([name, t]) => {
+    let left = Object.entries(t.n).flatMap(([k, n]) => Array.from({ length: n }, () => ({ t: k, d: '', h: .9 })));
+    return [name, [600, 2000, 10000].map(G => { window.__frac.state.parts = left; window.__frac.settle(G); const down = left.filter(p => p.down); left = left.filter(p => !p.down); return [...new Set(down.map(p => p.t))].filter(k => 'NCM'.includes(k)).join(''); })];
+  }));
+  for (const [name, [first, second, third]] of turns) {
+    const has = k => k === 'N' ? name !== 'blood' : k === 'C' ? name === 'leaf' : name !== 'blood';
+    assert.deepEqual([first, second, third], ['N', 'C', 'M'].map(k => has(k) ? k : ''), name);
+  }
+  await page.context().close();
+
   // ---- with the questions folded, the model offers no check button
   page = await open(); await prepare(page, 'leaf'); await ctl(page, 'spin', '2000'); await ctl(page, 'look', 'pellet');
   assert.equal(await page.locator('#ctl [data-act="checkit"]').count(), 0);
