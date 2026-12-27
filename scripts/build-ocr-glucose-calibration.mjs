@@ -26,6 +26,7 @@ replace('The reaction has finished by the time of reading.', 'The tubes are cool
 replace('Diluting X changes how much glucose it contains', 'Diluting X destroys the glucose in the sample');
 replace('The dilution factor corrects for that.', 'Adding water lowers the concentration without destroying glucose; the dilution factor converts the reading back.');
 replace('Glucose is normally all reabsorbed in the PCT.', 'Glucose is normally almost completely reabsorbed in the PCT.');
+replace('Normally they reabsorb all of the glucose, so none is left in the urine.', 'Normally they reabsorb almost all of the glucose, so little is left in the urine.');
 replace("Qualitative Benedict's: sample P has a lower % transmission than sample Q. Which contains more glucose?", "Qualitative Benedict's: samples P and Q contain glucose as their only reducing sugar and are tested under matching conditions. P has a lower % transmission. Which contains more glucose?");
 replace("Fresh question: quantitative Benedict's. Sample P has a lower % transmission than sample Q. Which contains more glucose?", "Fresh question: quantitative Benedict's. Samples P and Q contain glucose as their only reducing sugar and are tested under matching conditions. P has a lower % transmission. Which contains more glucose?");
 replace('Diluting brings Z into the range of the standards; the dilution factor converts the reading back.', 'Dilute Z by a known factor and check that its reading falls within the standards; then use the factor to calculate the original concentration.');

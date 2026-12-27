@@ -77,6 +77,7 @@ OCR work merely because an initial coverage addition exists.
   instrument-based numerical estimate, because comparing with known standards
   visually can also give an approximate estimate.
 - Glucose-calibration dilution model: exercised the proportional, serial and example custom series in memory, and sampled 196 valid custom series with successive 0.05 steps; all 1,176 sampled standards matched their nominal concentrations and ended at 2 cm³ before reagent. The 0.625 standard is displayed rounded to 0.63. Clarified the first-dilution question’s coverage criterion because a different first dilution can be reasonable under different assumptions. This is an internal model check, not experimental validation; wider review remains open.
+- Glucose-calibration Apply tasks: reviewed the nine graph, method, dilution, kidney and interpretation questions against their displayed information and answer guidance. Corrected the kidney Reteach to say that almost all glucose is normally reabsorbed, matching the question feedback. The linked simulation and broader lesson remain in development.
 - Glucose-calibration reaction close-up: clarified that the animation shows no reaction at room temperature as a simplification, and that the real reaction can proceed slowly without heating. The source AQA wording was flagged for follow-up; the original source stays pinned. The generated OCR copy verifies.
 - Glucose-calibration simulation: corrected the general explanation of a
   positive qualitative Benedict's test to allow the colour range, while
