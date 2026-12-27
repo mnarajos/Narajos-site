@@ -10,6 +10,12 @@ try {
     await page.route(/^https:\/\/fonts\./,route=>route.abort());
     const root=base+'/ocr-biology-a/cells/microscopy/';
     await page.goto(root,{waitUntil:'domcontentloaded'});
+    const summary=page.locator('.ocr-catchup summary').first();await summary.click();
+    const lines=page.locator('#take-home > li').first().locator('p');await lines.first().waitFor({timeout:45000});
+    assert.equal(await lines.count(),4,'same-unit sentence and three separate equation paragraphs');
+    assert.match(await lines.nth(0).innerText(),/same unit/i);
+    for(const [i,label] of [[1,/magnification\s*=/i],[2,/actual size\s*=/i],[3,/image size\s*=/i]])assert.match(await lines.nth(i).innerText(),label);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await summary.click();
     await page.getByRole('button',{name:'Start step by step'}).click({timeout:45000});
     assert.equal(await page.locator('#lesson .al-step').first().isVisible(),false);
     const check=page.locator('#lesson .al-step-check-host');
