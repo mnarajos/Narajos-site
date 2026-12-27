@@ -95,3 +95,8 @@ OCR work merely because an initial coverage addition exists.
   ATP synthase as one resynthesis route, clarified phosphate transfer and
   specified a nucleotide unit within DNA. The copied Challenge and figures
   still need their full individual review.
+- Nucleic acids: compared the 25 working Revise positions with OCR 2.1.3(a–d)
+  and the June 2025 H420/03 extraction mark scheme. Qualified the DNA/mRNA
+  comparisons, G–C stability and single-strand examples; checked all 192
+  source generator combinations. Figures, the copied Challenge and the new
+  extraction activity still need their full scientific review.

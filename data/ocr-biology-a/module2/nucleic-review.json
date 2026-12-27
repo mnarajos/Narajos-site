@@ -28,7 +28,7 @@
       "tier": "F",
       "warm": true,
       "prerequisiteOnly": true,
-      "q": "From GCSE: what shape is a DNA molecule?",
+      "q": "What shape does a typical double-stranded DNA molecule have?",
       "opts": [
         "A double helix",
         "A single straight chain",
@@ -36,7 +36,7 @@
         "A flat sheet"
       ],
       "a": 0,
-      "why": "DNA is made of two strands wound into a double helix.",
+      "why": "Its two strands wind into a double helix.",
       "hintPrompt": "Think about how the two strands are arranged in three dimensions, rather than the shape of a single building unit.",
       "nomnem": true
     },
@@ -149,10 +149,10 @@
     {
       "t": "sort",
       "tier": "F",
-      "q": "Sort each feature: DNA only, RNA only, or both?",
+      "q": "Sort the features of typical cellular DNA and mature mRNA: DNA only, mRNA only, or both?",
       "cats": [
         "DNA only",
-        "RNA only",
+        "mRNA only",
         "Both"
       ],
       "items": [
@@ -185,7 +185,7 @@
           0
         ]
       ],
-      "why": "DNA: deoxyribose, thymine, double helix. RNA: ribose, uracil, single short chain. Both: phosphodiester bonds and A, C, G.",
+      "why": "Typical cellular DNA contains deoxyribose and thymine and is double-stranded. Mature mRNA contains ribose and uracil and is usually single-stranded. Both contain phosphodiester bonds and A, C and G.",
       "alt": "a1-nucleic-4",
       "hintPrompt": "Compare one feature at a time: the sugar, the bases, the way nucleotides join, or the number of strands. A shared feature belongs in both groups.",
       "nomnem": true
@@ -217,7 +217,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Which base is the odd one out?",
+      "q": "Which of these standard bases is found in RNA but not ordinarily in DNA?",
       "opts": [
         "uracil",
         "adenine",
@@ -227,20 +227,20 @@
       "a": 0,
       "q2": "Why is it the odd one out?",
       "opts2": [
-        "It is the only one that is found in RNA but not in DNA",
+        "It is a standard RNA base rather than a standard DNA base",
         "It is the only base that forms hydrogen bonds with another base",
         "It is the only one of the four that contains nitrogen",
         "It is the only base found in RNA molecules"
       ],
       "a2": 0,
-      "why": "Uracil replaces thymine in RNA. Adenine, cytosine and guanine are in both DNA and RNA.",
+      "why": "In the standard bases, RNA contains uracil where DNA contains thymine. Both contain adenine, cytosine and guanine.",
       "hintPrompt": "Choose one chemical feature to compare across all four bases, then use that same feature to justify which differs.",
       "nomnem": true
     },
     {
       "t": "mcq",
       "tier": "H",
-      "q": "DNA with a higher proportion of G–C pairs needs a higher temperature to separate its strands. Why?",
+      "q": "Two otherwise comparable double-stranded DNA molecules have the same length. One has more G–C pairs and needs a higher temperature to separate its strands. Which explanation contributes?",
       "opts": [
         "G–C pairs are joined by three hydrogen bonds, not two, so more energy is needed",
         "G–C pairs are joined by strong phosphodiester bonds instead of hydrogen bonds",
@@ -252,9 +252,9 @@
         null,
         "Phosphodiester bonds are in the backbone, not between bases.",
         "Mass is not the reason; bonding is.",
-        "Uracil is not found in DNA."
+        "Uracil is a standard RNA base; it does not replace thymine in this DNA comparison."
       ],
-      "why": "More hydrogen bonds between strands = more energy needed to separate them.",
+      "why": "G–C pairs have three hydrogen bonds, versus two in A–T pairs. Base stacking and other conditions also influence DNA stability.",
       "hintPrompt": "Compare the interactions associated with one base pair of each type. How would that difference affect the energy needed to separate the strands?",
       "nomnem": true
     },
@@ -271,7 +271,7 @@
       "a": 0,
       "fb": [
         null,
-        "DNA is found in all living cells.",
+        "Bacteria, plants and animals contain DNA, although some specialised cells lack it.",
         "DNA is coiled and packed into the nucleus.",
         "DNA is a stable molecule."
       ],
@@ -282,9 +282,9 @@
     {
       "t": "short",
       "tier": "F",
-      "q": "Describe the structure of a DNA molecule.",
+      "q": "Describe the structure of a typical double-stranded DNA molecule.",
       "marks": [
-        "A polymer of nucleotides (a polynucleotide)",
+        "Each polynucleotide strand is a polymer of nucleotides",
         "Each nucleotide has deoxyribose, a phosphate group and an organic base",
         "Nucleotides are joined by phosphodiester bonds",
         "Two strands form a double helix",
@@ -348,7 +348,7 @@
       "tier": "H",
       "q": "Some viruses contain single-stranded DNA. In one virus, 25% of the bases are adenine and 33% are thymine. Why is this still consistent with the base-pairing rule?",
       "opts": [
-        "There is no second strand, so the bases are not paired",
+        "There is no fully complementary second strand requiring the overall A and T counts to match",
         "Viruses use a different rule for pairing their bases",
         "In viruses, adenine pairs with uracil, not thymine",
         "The percentages must have been measured incorrectly"
@@ -356,26 +356,26 @@
       "a": 0,
       "fb": [
         null,
-        "The genetic code and base pairing are the same in viruses.",
+        "The absence of a fully complementary second strand means the overall base counts need not match.",
         "Uracil is found in RNA, and this virus contains DNA.",
         "Use the information in the question before doubting the data."
       ],
-      "why": "A = T and C = G only apply to double-stranded DNA, where every base is paired. Read the question: this DNA is single-stranded.",
+      "why": "Equal A and T, and equal C and G, follow from complete complementary pairing in double-stranded DNA. A single strand need not have equal totals even if parts pair internally.",
       "hintPrompt": "Check the structural condition needed for paired-base proportions to be equal. Does the molecule described satisfy that condition?",
       "nomnem": true
     },
     {
       "t": "sort",
       "tier": "F",
-      "q": "Tap where each feature goes: DNA only, both, or RNA only.",
+      "q": "For typical cellular DNA and mature mRNA, tap where each feature goes.",
       "venn": [
         "DNA",
-        "RNA"
+        "mRNA"
       ],
       "cats": [
         "DNA only",
         "Both",
-        "RNA only"
+        "mRNA only"
       ],
       "items": [
         [
@@ -407,7 +407,7 @@
           2
         ]
       ],
-      "why": "Both are polynucleotides joined by phosphodiester bonds and both contain adenine. DNA has deoxyribose, thymine, and two strands; RNA has ribose and uracil and is a single, shorter strand.",
+      "why": "Both are polynucleotides containing adenine and phosphodiester bonds. Typical cellular DNA has deoxyribose, thymine and two strands; mature mRNA has ribose and uracil and is usually single-stranded.",
       "alt": "a1-nucleic-4",
       "hintPrompt": "Compare one feature at a time: the sugar, the bases, the way nucleotides join, or the number of strands. A shared feature belongs in the overlap.",
       "nomnem": true
@@ -838,7 +838,7 @@
     {
       "position": 1,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 2,
@@ -858,7 +858,7 @@
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 6,
@@ -878,22 +878,22 @@
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 10,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 11,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 12,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 13,
@@ -908,12 +908,12 @@
     {
       "position": 15,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 16,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+      "evidence": "OCR H420 v4.1 2.1.3(a–d): qualified copied comparisons for typical cellular DNA, mature mRNA or complete base pairing; wider review remains open."
     },
     {
       "position": 17,
@@ -967,6 +967,7 @@
     "Added initial purine and pyrimidine teaching and original practice required by OCR; full structure and practical review remain open.",
     "Clarified the peptide-bond match using the owner’s chosen condensation-reaction wording.",
     "Added fourth answer choices to the copied bond comparison.",
-    "Added DNA extraction and purification teaching and practice, informed by OCR H420/03 June 2025 Q4(c); AQA source search found no overlapping dedicated extraction activity."
+    "Added DNA extraction and purification teaching and practice, informed by OCR H420/03 June 2025 Q4(c); AQA source search found no overlapping dedicated extraction activity.",
+    "Qualified copied DNA/RNA, base-pairing and cellular examples to avoid excluding single-stranded viral DNA or double-stranded RNA."
   ]
 }
