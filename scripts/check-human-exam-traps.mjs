@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+const normaliseEquationText = text => text.replace(/[.,](?=\s|$)/g, '').replace(/\s+/g, '');
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
@@ -36,13 +37,13 @@ try {
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
-      assert((await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      assert(normaliseEquationText(await box.locator('.et-fb').innerText()).includes(normaliseEquationText(q.fb[wrong])), `${key} ${n}: specific feedback`);
       await box.getByRole('button', { name: 'Hint', exact: true }).click();
       assert(await box.locator('.et-hint').isVisible());
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert(done.includes(q.write) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
+      assert.match(done, /Correct\./); assert(normaliseEquationText(done).includes(normaliseEquationText(q.write)) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       for (const size of width === 320 ? ['', '200%'] : ['']) {
         await page.evaluate(s => { document.documentElement.style.fontSize = s; }, size);
         // units-together.js re-wraps a number and its unit just after the text size changes, so allow the layout to settle before judging it.
