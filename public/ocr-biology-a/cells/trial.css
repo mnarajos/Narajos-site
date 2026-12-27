@@ -467,4 +467,4 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 #water-thermal-pilot .osm-table-wrap th:last-child{width:43%}
 
 /* OCR A trial shell: lesson content and progress are separate. */
-.ocr-routes{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.ocr-routes .btn{transition:none}.ocr-routes button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}.ocr-catchup{margin:1rem 0}.ocr-catchup summary{cursor:pointer;min-height:44px;font-weight:700}.ocr-catchup figure{max-width:100%}.ocr-catchup svg,.ocr-catchup img{max-width:100%;height:auto}
+.ocr-routes{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.ocr-routes button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}.ocr-catchup{margin:1rem 0}.ocr-catchup summary{cursor:pointer;min-height:44px;font-weight:700}.ocr-catchup figure{max-width:100%}.ocr-catchup svg,.ocr-catchup img{max-width:100%;height:auto}
