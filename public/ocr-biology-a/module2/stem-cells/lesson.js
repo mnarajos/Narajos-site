@@ -11,10 +11,10 @@ window.OcrStemCellCopy = {
       "For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.",
       "Totipotent cells occur only for a limited time in early mammalian embryos.",
       "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
-      "Unipotent cells in the heart can form cardiomyocytes.",
+      "Unipotent cells can form cardiomyocytes.",
       "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
       "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
-      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells are made from the patient’s own body cells, so no embryo is destroyed and rejection is less likely. Any dividing stem cells could divide uncontrollably and form a tumour.",
+      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
       "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, stem cells give rise to specialised tissues including xylem vessels and phloem sieve tubes.",
       "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety."
     ],
@@ -24,7 +24,7 @@ window.OcrStemCellCopy = {
   },
   "takeHome": [
     "Totipotent cells can divide and produce any type of cell, including those that form extraembryonic tissues; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
-    "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
+    "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells can form cardiomyocytes).",
     "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can self-renew and differentiate into almost any body cell type and could be used to treat human disorders.",
     "An ethical issue needs its reason: collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells avoid this."
   ]

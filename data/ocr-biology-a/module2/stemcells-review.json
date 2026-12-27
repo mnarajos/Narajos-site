@@ -11,10 +11,10 @@
       "For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.",
       "Totipotent cells occur only for a limited time in early mammalian embryos.",
       "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
-      "Unipotent cells in the heart can form cardiomyocytes.",
+      "Unipotent cells can form cardiomyocytes.",
       "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
       "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
-      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells are made from the patient’s own body cells, so no embryo is destroyed and rejection is less likely. Any dividing stem cells could divide uncontrollably and form a tumour.",
+      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
       "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, stem cells give rise to specialised tissues including xylem vessels and phloem sieve tubes.",
       "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety."
     ],
@@ -103,7 +103,7 @@
           2
         ],
         [
-          "Cells in the heart that form cardiomyocytes",
+          "Unipotent cells that form cardiomyocytes",
           2
         ],
         [
@@ -117,13 +117,13 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about iPS cells.",
-      "text": "Induced pluripotent stem cells are made from adult {somatic} cells. Genes are switched on by adding appropriate protein {transcription factors}. The cells can then divide in {unlimited} numbers.",
+      "text": "Induced pluripotent stem cells can be made from adult {somatic} cells. Appropriate protein {transcription factors} can reprogram them. They can {self-renew} and differentiate into many cell types.",
       "extra": [
         "sex",
         "antibodies",
-        "limited"
+        "divide only once"
       ],
-      "why": "iPS cells avoid destroying embryos, and cells from the patient are less likely to be rejected."
+      "why": "iPS cells can self-renew. Using a patient’s own cells can reduce the risk of rejection and avoids destroying an embryo."
     },
     {
       "t": "mcq",
@@ -131,14 +131,14 @@
       "q": "Which cells could be used to treat a patient whose bone marrow makes too few blood cells?",
       "opts": [
         "Multipotent stem cells from a donor’s bone marrow",
-        "Unipotent stem cells from the heart",
+        "Unipotent cells that form cardiomyocytes",
         "Specialised red blood cells, which can divide",
         "Gametes, which can form any cell"
       ],
       "a": 0,
       "fb": [
         null,
-        "Unipotent heart cells only form cardiomyocytes.",
+        "These unipotent cells form cardiomyocytes, not a range of blood cells.",
         "Red blood cells have no nucleus and cannot divide.",
         "Gametes are haploid and are not stem cells."
       ],
@@ -366,17 +366,17 @@
     {
       "position": 4,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.6(h–m). Individual scientific review remains open."
+      "evidence": "AQA 7402 v1.6 3.8.2.1 and OCR H420 v4.1 2.1.6(j–m); wording qualified while the wider individual review remains open."
     },
     {
       "position": 5,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.6(h–m). Individual scientific review remains open."
+      "evidence": "AQA 7402 v1.6 3.8.2.1 and OCR H420 v4.1 2.1.6(j–m); wording qualified while the wider individual review remains open."
     },
     {
       "position": 6,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.6(h–m). Individual scientific review remains open."
+      "evidence": "AQA 7402 v1.6 3.8.2.1 and OCR H420 v4.1 2.1.6(j–m); wording qualified while the wider individual review remains open."
     },
     {
       "position": 7,
