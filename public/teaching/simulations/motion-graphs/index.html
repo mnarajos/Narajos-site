@@ -84,7 +84,7 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 #modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 #modes button span{display:block;font-size:.875rem;font-weight:400}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
-#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
+#verdict{display:flex;gap:.5rem;margin:.3rem 0;font-weight:700;font-size:.92rem}#verdict[hidden]{display:none}#verdict span{flex:1;text-align:center;border:2px solid;border-radius:10px;padding:.3rem}#verdict .good{border-color:#1b6b3a;background:#e4f3e8}#verdict .bad{border-color:#a3231f;background:#fbe9e7}#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
 #modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
 .pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
 .pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
@@ -143,6 +143,7 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
   <p class="readout" id="readout"></p>
   <div id="ctl"></div>
   <p class="sr-only" id="say" role="status" aria-live="polite"></p>
+  <p id="verdict" hidden></p>
   <div class="graphs" id="graphs">
     <figure class="pic"><figcaption id="capv">Velocity against time.</figcaption><svg id="gv" role="img"></svg></figure>
     <figure class="pic"><figcaption id="capd">Distance from the start against time.</figcaption><svg id="gd" role="img"></svg></figure>
@@ -218,7 +219,7 @@ function drawLive(){readout();const x=AX();
  graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
  $("gd").setAttribute("aria-label",`Distance–time graph. At ${num(S.t)} seconds the distance is ${Math.round(S.d)} metres.`);
  $("gv").setAttribute("aria-label",`Velocity–time graph. At ${num(S.t)} seconds the velocity is ${num(S.v)} metres per second.`);}
-function finish(){if(!free()){S.done=true;controls();predict();say("Journey finished.");$("pfb").scrollIntoView({block:"nearest"});}else{controls();say("The journey has finished at 20 seconds.");}}
+function finish(){if(!free()){S.done=true;controls();predict();say("Journey finished.");$("verdict").scrollIntoView({block:"start"});}else{controls();say("The journey has finished at 20 seconds.");}}
 
 /* ---------- stage 1: predict, then drive ---------- */
 const SHAPES={v:[["flat","a flat line above zero","M6 18H54"],["up","a straight line sloping up","M6 40L54 8"],["down","a straight line sloping down","M6 8L54 40"],["zero","a flat line along zero","M6 42H54"]],
@@ -230,12 +231,14 @@ const PT=[{name:"Speed up",ask:"The car starts at rest and speeds up steadily.",
 const free=()=>S.task===PT.length;
 const shapeName=(k,key)=>SHAPES[k].find(x=>x[0]===key)[1];
 const shape=(k,key,label,path)=>`<button type="button" class="shape" data-shape="${k}" data-key="${key}" aria-label="${k==="d"?"Distance":"Velocity"}: ${label}"><svg viewBox="0 0 60 48" aria-hidden="true"><path class="axis" d="M6 4V42H56" fill="none"/><path class="line ${k}" d="${path}"/></svg></button>`;
-function predict(){const el=$("predict");$("result").innerHTML="";if(S.mode!=="drive"){el.innerHTML="";return;}
+function predict(){const el=$("predict");$("result").innerHTML="";$("verdict").hidden=true;if(S.mode!=="drive"){el.innerHTML="";return;}
  const top=`<div class="row areas" role="group" aria-label="Journey">${[...PT.map(p=>p.name),"Free drive"].map((n,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${n}</button>`).join("")}</div>`;
  if(free()){el.innerHTML=top;return;}
  const t=PT[S.task];
  if(S.done){const right=S.pv===t.vv&&S.pd===t.d;
   $("result").innerHTML=`<div class="task"><div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div><div class="row"><button type="button" class="btn" data-go="1">Drive it again</button></div></div>`;
+  const mark=(ok,l)=>`<span class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${l}</span>`;
+  $("verdict").innerHTML=mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=false;
   el.innerHTML=top;return;}
  let body;
  if(S.run)body=`<p>Watch both graphs.</p>`;
