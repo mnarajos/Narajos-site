@@ -565,6 +565,8 @@ fieldset.ks3-big-points{margin:.6rem 0;padding:0;border:0;min-width:0}
 [data-catchup-check] > .catchup-help > a,
 [data-catchup-check] > .catchup-help > details > details > summary{box-sizing:border-box;min-height:47px;display:flex;align-items:center;justify-content:center;padding:.4rem .7rem;border:1px solid var(--skin-accent,#175e59);border-radius:var(--skin-radius-control,8px);background:var(--skin-panel,#fff);color:var(--skin-accent,#175e59);font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;list-style:none}
 [data-catchup-check] > .catchup-help summary::-webkit-details-marker{display:none}
+/* The Stop and Play button under the particle drawings looks like the other outlined lesson buttons. */
+.ks3-particle-models > button{box-sizing:border-box;grid-column:1/-1;flex:1 0 100%;min-height:47px;padding:.4rem .7rem;border:1px solid var(--skin-accent,#175e59);border-radius:var(--skin-radius-control,8px);background:var(--skin-panel,#fff);color:var(--skin-accent,#175e59);font:inherit;font-weight:700;cursor:pointer}
 [data-catchup-check] > .catchup-help summary::marker{content:""}
 [data-catchup-check] > .catchup-help > details > summary{width:calc(50% - .25rem)}
 [data-catchup-check] > .catchup-help > details:only-child > summary{width:100%}
