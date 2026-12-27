@@ -27,6 +27,11 @@ replace('The dilution factor corrects for that.', 'Adding water lowers the conce
 replace('Glucose is normally all reabsorbed in the PCT.', 'Glucose is normally almost completely reabsorbed in the PCT.');
 replace("Qualitative Benedict's: sample P has a lower % transmission than sample Q. Which contains more glucose?", "Qualitative Benedict's: samples P and Q contain glucose as their only reducing sugar and are tested under matching conditions. P has a lower % transmission. Which contains more glucose?");
 replace("Fresh question: quantitative Benedict's. Sample P has a lower % transmission than sample Q. Which contains more glucose?", "Fresh question: quantitative Benedict's. Samples P and Q contain glucose as their only reducing sugar and are tested under matching conditions. P has a lower % transmission. Which contains more glucose?");
+replace('Diluting brings Z into the range of the standards; the dilution factor converts the reading back.', 'Dilute Z by a known factor and check that its reading falls within the standards; then use the factor to calculate the original concentration.');
+replace('It works only if Z is below 20, and it lands on the flattest part of the curve.', 'It brings Z within the standards only up to 20 and may leave the reading in the flatter part of the curve.');
+replace('Z would read close to zero, and errors are multiplied by 100.', 'It may put the diluted reading close to zero, and errors are multiplied by 100.');
+replace('Z: above the top standard, so it cannot be read or extrapolated', 'Z: above the top standard, so extrapolation would not give a reliable estimate');
+replace('Z read above the top standard, so it could not be read or extrapolated;', 'Z read above the top standard, so extrapolation would not give a reliable estimate;');
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [
