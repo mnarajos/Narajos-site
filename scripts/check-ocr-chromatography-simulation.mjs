@@ -48,6 +48,13 @@ try {
   let data = await stored();
   const runA = data.cRuns.at(-1);
   assert(runA.front > 0 && runA.spots.some(x => x.visible));
+  await page.evaluate(()=>{document.querySelector("#legacy-work").open=false;});
+  await page.locator("#rf-answer").waitFor({state:"visible"});
+  assert.match(await page.locator("#journey").innerText(),/Rf has no units/);
+  await page.locator("#rf-answer").fill("0.5 mm"); await page.locator('[data-journey="check-rf"]').click();
+  assert.match(await page.locator("#rf-feedback").innerText(),/Rf has no units/);
+  await page.evaluate(()=>{document.querySelector("#legacy-work").open=true;});
+  await page.locator("#tasks").waitFor({state:"visible"});
   assert.match(await page.locator("#tasks").innerText(), /Review the feedback/);
   assert.equal(data.state.res.l2, undefined);
   await page.locator('[data-act="revise-prediction"]').click();
@@ -63,6 +70,9 @@ try {
   await seed(data);
   const expectedA = runA.spots.find(x => x.p === "cha").d;
   assert.match(await page.locator("#measure-run").innerText(), new RegExp(`run ${runA.id}\\b`));
+  assert.match(await page.locator("#task-l5").innerText(), /The unit is given/);
+  await page.locator("#in-l5").fill("3 cm"); await page.locator('[data-act="num"]').click();
+  assert.match(await page.locator("#task-l5").innerText(), /answer is in mm/);
   await page.locator("#in-l5").fill(String(expectedA));
   await page.locator('[data-act="num"]').click();
   assert.match(await page.locator("#tasks").innerText(), new RegExp(`${expectedA} mm`));
@@ -81,6 +91,9 @@ try {
   assert.match(await page.locator("#measure-run").innerText(), new RegExp(`run ${runA.id}\\b`));
   await page.locator('[data-act="adv"]').click();
   const rfA = Math.round(expectedA / runA.front * 100) / 100;
+  assert.match(await page.locator("#task-l6").innerText(), /Rf has no units/);
+  await page.locator("#in-l6").fill("0.5 mm"); await page.locator('[data-act="num"]').click();
+  assert.match(await page.locator("#task-l6").innerText(), /Rf has no units/);
   await page.locator("#in-l6").fill(String(rfA));
   await page.locator('[data-act="num"]').click();
   assert.match(await page.locator("#tasks").innerText(), /Correct/);
