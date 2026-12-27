@@ -20,6 +20,7 @@ window.OcrNucleicCopy = {
     "qs": []
   },
   "takeHome": [
+    "Name the correct bond: glycosidic in carbohydrates, ester in lipids, peptide in proteins, phosphodiester within nucleic acid strands, and hydrogen between complementary DNA bases and in protein structure.",
     "DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
     "DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and the bases A, C, G and U.",
     "Nucleotides join by phosphodiester bonds. DNA is usually two antiparallel strands in a double helix, with complementary bases paired by hydrogen bonds (A–T, C–G); RNA is typically single-stranded; many RNA molecules are shorter than genomic DNA.",

@@ -449,6 +449,7 @@ window.OcrOsmosisCopy = {
     "qs": []
   },
   "takeHome": [
+    "Osmosis describes the net movement of water, not the movement of dissolved ions or tissue fluid.",
     "Water moves by osmosis from a higher water potential to a lower water potential across a partially permeable membrane.",
     "Water molecules move both ways, but initially more move from the higher to the lower water potential across the partially permeable membrane.",
     "The net movement of water is from the solution with the higher water potential to the one with the lower water potential."

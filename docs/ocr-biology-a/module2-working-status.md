@@ -20,6 +20,12 @@ OCR work merely because an initial coverage addition exists.
 
 ## Review notes
 
+- Source exam-note audit: restored the copied note points in the collapsed take-home
+  sections for osmosis, nucleic acids, active transport, ATP, mitosis, enzymes
+  and transcription, with OCR-appropriate scientific wording. The meiosis note
+  was already present. Six routes were checked at phone width, with transcription
+  wording refined afterwards; all seven working-copy/source checks pass. The pinned originals remain unchanged.
+
 - Course signposting: removed inherited AQA topic numbers from the membrane,
   lipids, ATP, active transport, mitosis and nucleic-acid teaching links. The
   polysaccharides practice return link now names the OCR lesson. Glucose
