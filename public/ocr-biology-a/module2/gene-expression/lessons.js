@@ -92,8 +92,8 @@
     transcription: {
       'tr-mrna': {
         route: 'challenge', title: 'Transcribe the template',
-        intro: '<p class="sequence">DNA template strand: TAC GGA TTC</p>',
-        prompt: 'Which mRNA is transcribed from this template strand?', kind: 'choice',
+        intro: '<p class="sequence">DNA template strand: 3′–TAC GGA TTC–5′</p>',
+        prompt: 'Which mRNA sequence, written 5′ to 3′, is transcribed from this template strand?', kind: 'choice',
         choices: [['right', 'AUG CCU AAG'], ['thymine', 'ATG CCT AAG'], ['copy', 'UAC GGA UUC'], ['mixed', 'AUG CCT AAG']],
         answer: 'right', hints: ['Pair each template base: A with U, T with A, C with G, G with C.'],
         correct: 'mRNA is complementary to the template, with uracil in place of thymine.', retry: 'RNA contains U, not T, and is complementary to the template, not a copy of it.',
@@ -111,26 +111,26 @@
       'tr-percent': {
         route: 'challenge', title: 'Predict the bases',
         intro: table('Bases in one DNA template strand / %', ['Base', 'Percentage'], [['Adenine', '22'], ['Thymine', '30'], ['Cytosine', '28'], ['Guanine', '20']]),
-        prompt: 'What percentage of the bases in the mRNA transcribed from this strand are uracil?', unitLabel: '%', kind: 'number', answer: 22, tolerance: 0,
+        prompt: 'Assuming the entire strand shown is transcribed and no bases are removed or added during processing, what percentage of bases in the mRNA are uracil?', unitLabel: '%', kind: 'number', answer: 22, tolerance: 0,
         hints: ['Which template base pairs with uracil?'],
         correct: 'Uracil pairs with adenine on the template, so the mRNA has 22% uracil.', retry: 'Uracil in mRNA pairs with one base in the template.',
         model: '22%: uracil pairs with adenine.', next: 'tr-splice'
       },
       'tr-splice': {
         route: 'challenge', title: 'Pre-mRNA and mRNA',
-        intro: '<p>In a eukaryotic cell, the pre-mRNA transcribed from one gene is 6000 nucleotides long. The mRNA that leaves the nucleus is 1500 nucleotides long.</p>',
+        intro: '<p>In a simplified eukaryotic example, the pre-mRNA transcribed from one gene is 6000 nucleotides long. After introns are removed, 1500 nucleotides remain; ignore other RNA-processing changes.</p>',
         prompt: 'Explain the difference. (2 marks)', kind: 'written',
         hints: ['What is removed from pre-mRNA before it leaves the nucleus?'],
-        criteria: marks(['Pre-mRNA is spliced.', 'Introns / non-coding sequences are removed (so the mRNA contains only exons).']),
+        criteria: marks(['Pre-mRNA is spliced.', 'Introns are removed and the remaining exons are joined.']),
         model: 'The pre-mRNA is spliced: the introns are removed, so the mRNA is shorter.', next: 'tr-bacteria'
       },
       'tr-bacteria': {
         route: 'challenge', title: 'A gene in bacteria',
-        intro: '<p>Scientists put a human gene, including its introns, into bacteria. The bacteria do not make the human protein.</p>',
+        intro: '<p>Scientists put a human gene, including its introns, into bacteria. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
         prompt: 'Which is the most likely explanation?', kind: 'choice',
         choices: [['splice', 'Bacteria do not splice pre-mRNA, so the introns are not removed'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
         answer: 'splice', hints: ['Prokaryotes make mRNA directly. What step do they not carry out?'],
-        correct: 'Prokaryotes produce mRNA directly and do not splice, so the introns stay in the mRNA.', retry: 'Bacteria do transcribe DNA and use the same code. What happens to introns in eukaryotes?',
+        correct: 'Prokaryotes produce mRNA directly and do not splice, so the introns stay in the mRNA.', retry: 'Bacteria transcribe DNA and use an almost universal genetic code. What happens to introns in eukaryotes?',
         model: 'Bacteria do not splice pre-mRNA, so the introns remain.', next: 'tr-uracil'
       },
       'tr-uracil': {
