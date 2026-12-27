@@ -30,12 +30,14 @@ jobs:
           node scripts/check-ocr-polysaccharides-working-copy.mjs
           node scripts/check-ocr-lipids-working-copy.mjs
           node scripts/check-ocr-nucleic-working-copy.mjs
+          node scripts/check-ocr-atp-working-copy.mjs
           node scripts/check-ocr-nucleic-generator.mjs
           node scripts/build-ocr-monomers-vocabulary.mjs --verify
           node scripts/build-ocr-sugars-vocabulary.mjs --verify
           node scripts/build-ocr-polysaccharides-vocabulary.mjs --verify
           node scripts/build-ocr-lipids-vocabulary.mjs --verify
           node scripts/build-ocr-nucleic-vocabulary.mjs --verify
+          node scripts/build-ocr-atp-vocabulary.mjs --verify
       - name: Verify copied co-transport independent practice
         run: |
           node scripts/ocr-cotransport-source-copy.mjs --verify

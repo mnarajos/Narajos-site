@@ -17,3 +17,8 @@ Review every question, figure and original Challenge, and any linked resources,
 before building a full hidden Learn, Revise and Challenge lesson. Test its
 accessibility, source fidelity and course-state isolation. It remains In
 development until scientific review and OCR scope are complete.
+
+A hidden working route now retains the copied teaching, figures, 17 original
+question positions, seven original Challenge tasks and word help. An original
+ATP/ADP structure practice tip cites OCR's specification. All routes remain In
+development pending the complete scientific and linked-activity review.

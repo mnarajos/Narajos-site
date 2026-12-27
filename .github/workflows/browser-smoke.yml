@@ -699,6 +699,10 @@ jobs:
           node scripts/check-ocr-osmosis-vocabulary.mjs
       - name: Test OCR monomers working copy
         run: |
+          node scripts/check-ocr-atp-browser.mjs
+          node scripts/check-ocr-atp-revise-bank.mjs
+          node scripts/check-ocr-atp-revise-session.mjs
+          node scripts/check-ocr-atp-accessibility.mjs
           node scripts/check-ocr-nucleic-browser.mjs
           node scripts/check-ocr-nucleic-revise-bank.mjs
           node scripts/check-ocr-nucleic-revise-session.mjs
