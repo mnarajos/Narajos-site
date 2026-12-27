@@ -9,8 +9,10 @@ complete overlapping AQA surface-area-to-volume lesson, including its agar-cube
 activities, is now also preserved in `data/ocr-biology-a/module2/model-cell-aqa-source.json`.
 The 13 pinned source and supporting files are also copied under
 `data/ocr-biology-a/module2/source-code/model-cell-support/`, verified against
-the source snapshot. They are reference material, not a mounted lesson. Review
-and adapt the complete source and supporting practice before presenting it as ready.
+the source snapshot. The reference material remains pinned. A complete working copy is now mounted at
+`/ocr-biology-a/module2/model-cell/`, with Learn, Revise and Challenge labelled
+In development. Its source questions, Challenge and initial teaching have been
+reviewed; figures and linked practical support need further review before it is ready.
 
 First review of the 15 copied topic-question positions:
 

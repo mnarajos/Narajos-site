@@ -5,7 +5,7 @@
   "scope": "OCR H420 2.1.5(d): investigations into factors affecting diffusion rates in model cells.",
   "concept": {
     "id": "sav",
-    "title": "Surface area to volume ratio",
+    "title": "Surface area to volume and model cells",
     "spec": "OCR H420 2.1.5(d), 3.1.1(a–b)",
     "needs": [],
     "key": [
@@ -13,7 +13,11 @@
       "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may not supply inner cells fast enough, and the diffusion distance to those cells is longer.",
       "Many larger organisms have <b>specialised exchange surfaces</b> (such as gills, lungs or villi) and <b>mass transport</b> systems. Some organisms have a <b>flattened shape</b> that shortens diffusion distances.",
       "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
-      "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature."
+      "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature.",
+      "In a model-cell investigation, agar cubes containing an indicator are placed in a suitable solution. The changing colour gives an estimate of how far the solution has penetrated.",
+      "Measure the time for the colour change to reach the centre of cubes of different sizes. Keep solution composition and concentration, temperature, solution volume and agar composition the same, and repeat each size.",
+      "Alternatively, remove cubes after the same measured time, cut them and measure how far the colour boundary moved from a face. Divide penetration depth by time to estimate a mean boundary movement rate; it is an indirect measure of diffusion.",
+      "A longer time to reach the centre is not by itself a direct measurement of diffusion speed. Agar has no cell-surface membrane, metabolism or transport system, so it is a limited model of a living cell."
     ],
     "gate": "Surface area, diffusion distance and maintained gradients help explain adaptations for exchange.",
     "st": 1,
@@ -352,7 +356,7 @@
     }
   },
   "challenge": {
-    "teaching": "<p>As an organism gets larger, its surface area to volume ratio gets smaller, so its surface is too small for diffusion alone and the diffusion distance to central cells is too long. Larger organisms have flattened shapes, specialised exchange surfaces and mass transport systems. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient. Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.</p>",
+    "teaching": "<p>For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may then be too slow to supply inner cells, and diffusion distances are longer. Many larger organisms have specialised exchange surfaces and mass transport; some have flattened shapes. Efficient exchange surfaces have a large area, short diffusion distance and maintained concentration gradient. In comparable cool conditions, small mammals can lose heat faster per unit mass and may need more metabolic heat to maintain body temperature.</p>",
     "tasks": {
       "sa-ratio": {
         "route": "challenge",
@@ -536,7 +540,8 @@
     "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may be too slow to supply inner cells.",
     "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained concentration gradient.",
     "Small mammals can lose heat quickly relative to body mass in cool conditions, increasing the metabolic heat needed to maintain body temperature.",
-    "Compare surface area to volume ratios, not total surface areas."
+    "Compare surface area to volume ratios, not total surface areas.",
+    "Model-cell investigations can compare how long a colour change takes to reach the centre of agar cubes; control conditions and repeat measurements. Agar is a limited model of a living cell."
   ],
   "sourceExamTraps": [
     {
@@ -576,8 +581,8 @@
     },
     {
       "sourceIndex": 3,
-      "status": "numeric-generator-reviewed-integration-outstanding",
-      "evidence": "The copied AQA cuboid generator was checked across 200 dimension combinations for both surface area and surface-area-to-volume ratio; OCR course integration and browser review remain open."
+      "status": "numeric-generator-and-engine-tested-in-development",
+      "evidence": "Copied generator recalculated for 200 dimension combinations; the OCR Revise engine rendered and checked its generated question. The lesson remains In development."
     },
     {
       "sourceIndex": 4,
@@ -693,8 +698,31 @@
     }
   ],
   "remaining": [
-    "Compare every copied question, Learn statement, Challenge task and photo with OCR scope and scientific evidence.",
-    "Copy and review linked practicals and supporting figures; mount Learn, Revise and Challenge only as In development.",
-    "Check routes, progress isolation, exam support, source provenance and accessibility."
-  ]
+    "Finish scientific and visual review of copied figures, original photo attribution and linked practical support.",
+    "Check the complete hidden Learn, Revise and Challenge routes, progress isolation and accessibility at phone and desktop widths.",
+    "Review original exam support and source provenance against OCR requirements before presenting the lesson as ready."
+  ],
+  "examTrap": {
+    "exam": "In a cool environment, a small mammal loses heat and maintains its body temperature.",
+    "marks": 3,
+    "pupil": "A student writes: “Respiration produces energy to replace heat that is lost.”",
+    "ask": "Which rewrite describes the energy transfer correctly?",
+    "opts": [
+      "Respiration releases energy, some of which is transferred as heat",
+      "Respiration creates energy from nothing",
+      "Heat is a substance produced by mitochondria",
+      "A smaller animal cannot lose heat"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "Energy is transferred, not created.",
+      "Heat is energy transferred because of a temperature difference, not a substance.",
+      "Animals can lose heat to cooler surroundings."
+    ],
+    "hint": "What does respiration do to energy stored in respiratory substrates?",
+    "why": "Respiration transfers energy from respiratory substrates; some energy is transferred as heat.",
+    "write": "Respiration releases energy from respiratory substrates, some of which is transferred as heat.",
+    "from": "Adapted from the copied AQA June 2019 Paper 1 teaching point about precise energy language; original source remains in the AQA snapshot."
+  }
 }
