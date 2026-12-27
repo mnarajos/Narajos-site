@@ -30,7 +30,7 @@
     derive: derive,
     learn: main,
     back: { href: '/ocr-biology-a/', label: 'Return to OCR Biology A' },
-    next: { practice: { href: '/alevel/gene-expression-challenge/', label: 'Challenge: gene expression' } },
+    next: { practice: { href: '/ocr-biology-a/module2/gene-expression/code/#?route=challenge', label: 'Challenge: gene expression' } },
     questions: [
       { n: 1, model: [
         '**AUG GAA GGC CUU AGG UAA**',
@@ -55,14 +55,14 @@
       { n: 2, model: [
         'GAA and GAG **both code for Glu**, because the genetic code is **degenerate**.',
         'The codon CUU becomes **UAA**, a **stop codon**, so the polypeptide is **shorter**.',
-        'Met replaces Arg, so the **primary structure** changes. **Hydrogen or ionic bonds** form in different places, so the **tertiary structure** changes and the protein may no longer be **complementary** to its target.'
+        'Met replaces Arg, so the **primary structure** changes. **Hydrogen or ionic bonds** may form in different places, so the **tertiary structure** may change and the protein may no longer be **complementary** to its target.'
       ], parts: [
         { id: '2a', marks: 2, learn: code, points: ['GAA and GAG both code for Glu', 'The genetic code is degenerate'] },
         { id: '2b', marks: 2, learn: mutation, points: ['The codon CUU becomes UAA, a stop codon', 'So the polypeptide is shorter'] },
         { id: '2c', marks: 3, learn: mutation, ask: 'Follow the change from the amino acid, to the bonds, to the shape.', points: [
           'Met replaces Arg, so the primary structure changes',
-          'Hydrogen or ionic bonds form in different places',
-          'So the tertiary structure changes, and the protein may no longer be complementary to its target'
+          'Hydrogen or ionic bonds may form in different places',
+          'The tertiary structure may change, so the protein may no longer be complementary to its target'
         ] }
       ] },
       { n: 3, model: [
