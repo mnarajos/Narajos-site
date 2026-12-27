@@ -803,6 +803,7 @@ jobs:
           node scripts/check-ocr-sugars-revise-session.mjs
           node scripts/check-ocr-sugars-accessibility.mjs
           node scripts/check-ocr-monomers-browser.mjs
+          node scripts/check-ocr-monomers-revise-bank.mjs
           node scripts/check-ocr-monomers-revise-session.mjs
           node scripts/check-ocr-monomers-exam-tips.mjs
           node scripts/check-ocr-monomers-accessibility.mjs

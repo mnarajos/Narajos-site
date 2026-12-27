@@ -6,14 +6,15 @@
   "concept": {
     "id": "monopoly",
     "title": "Monomers, polymers, condensation, and hydrolysis",
-    "spec": "OCR H420 2.1.2(b)",
+    "spec": "OCR H420 2.1.2(b–c)",
     "needs": [],
     "key": [
       "A <b>monomer</b> is a small molecular unit capable of joining to other units. A <b>polymer</b> contains many monomer units linked into a larger molecule.",
       "Biologically important monomers include monosaccharides, amino acids, and nucleotides.",
       "In a <b>condensation reaction</b>, molecules become joined by a new covalent bond and a molecule of water is released.",
       "In <b>hydrolysis</b>, a molecule of water is used to break a covalent bond, such as the bond linking two units of a polymer.",
-      "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products."
+      "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products.",
+      "Biological molecules contain different elements: carbohydrates and lipids contain <b>carbon, hydrogen and oxygen</b>; proteins also contain <b>nitrogen</b> and may contain <b>sulfur</b>; nucleic acids contain carbon, hydrogen, oxygen, nitrogen and <b>phosphorus</b>."
     ],
     "gate": "Condensation and hydrolysis come back in every topic: carbohydrates, lipids, proteins, nucleic acids, ATP, and digestion.",
     "st": 1,
@@ -360,6 +361,62 @@
       "why": "The bond between two amino acids is a peptide bond. Glycosidic bonds join monosaccharides; ester bonds join glycerol and fatty acids.",
       "hintPrompt": "Identify the kinds of units being joined. Check whether the bond name belongs to that class of molecule rather than another.",
       "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which elements are present in carbohydrates?",
+      "opts": [
+        "Carbon, hydrogen and oxygen",
+        "Carbon, hydrogen and nitrogen only",
+        "Nitrogen, sulfur and phosphorus only",
+        "Carbon, sulfur and phosphorus only"
+      ],
+      "a": 0,
+      "why": "Carbohydrates contain carbon, hydrogen and oxygen.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which element is present in all proteins in addition to carbon, hydrogen and oxygen?",
+      "opts": [
+        "Nitrogen",
+        "Phosphorus",
+        "Iron",
+        "Chlorine"
+      ],
+      "a": 0,
+      "why": "Proteins contain nitrogen; some also contain sulfur.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which set lists the elements found in nucleic acids?",
+      "opts": [
+        "Carbon, hydrogen, oxygen, nitrogen and phosphorus",
+        "Carbon, hydrogen and oxygen only",
+        "Carbon, hydrogen, oxygen and iron only",
+        "Carbon, hydrogen, oxygen and sulfur only"
+      ],
+      "a": 0,
+      "why": "Nucleic acids contain carbon, hydrogen, oxygen, nitrogen and phosphorus.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which element may be found in proteins but is not present in every protein?",
+      "opts": [
+        "Sulfur",
+        "Carbon",
+        "Hydrogen",
+        "Nitrogen"
+      ],
+      "a": 0,
+      "why": "Some amino acids contain sulfur, so some proteins contain sulfur.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
     }
   ],
   "photos": {},
@@ -608,6 +665,26 @@
       "sourceIndex": 14,
       "status": "scope-checked-scientific-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis. OCR H420/01 June 2024 Q16(a) distinguishes monomers, amylopectin and sucrose; the activities are original practice."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(c); individual scientific review remains open."
+    },
+    {
+      "position": 16,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(c); individual scientific review remains open."
+    },
+    {
+      "position": 17,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(c); individual scientific review remains open."
+    },
+    {
+      "position": 18,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(c); individual scientific review remains open."
     }
   ],
   "challengeEvidence": [
@@ -673,6 +750,7 @@
     "Copied the full original AQA lesson, its question bank, Challenge, word help, figures and renderer before adaptation.",
     "Replaced AQA-specific specification claims with clear original definitions; corrected the hydrolysis wording to describe a bond within a molecule.",
     "Qualified the triglyceride comparison and used the named OCR monomer/polymer mark scheme for an original practice tip.",
-    "Corrected the condensation feedback and described polymers as chains of linked monomer units without implying that every unit in a biological polymer is identical."
+    "Corrected the condensation feedback and described polymers as chains of linked monomer units without implying that every unit in a biological polymer is identical.",
+    "Added OCR-listed elements in biological molecules and four practice questions, allowing for sulfur not being present in every protein."
   ]
 }

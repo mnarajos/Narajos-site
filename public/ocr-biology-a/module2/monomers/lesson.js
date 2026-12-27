@@ -3,14 +3,15 @@ window.OcrMonomersCopy = {
   "concept": {
     "id": "monopoly",
     "title": "Monomers, polymers, condensation, and hydrolysis",
-    "spec": "OCR H420 2.1.2(b)",
+    "spec": "OCR H420 2.1.2(b–c)",
     "needs": [],
     "key": [
       "A <b>monomer</b> is a small molecular unit capable of joining to other units. A <b>polymer</b> contains many monomer units linked into a larger molecule.",
       "Biologically important monomers include monosaccharides, amino acids, and nucleotides.",
       "In a <b>condensation reaction</b>, molecules become joined by a new covalent bond and a molecule of water is released.",
       "In <b>hydrolysis</b>, a molecule of water is used to break a covalent bond, such as the bond linking two units of a polymer.",
-      "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products."
+      "Focus on the chemical change rather than memorising a particular sentence: hydrolysis splits a bond within a larger molecule, and water supplies the H and OH groups added to the products.",
+      "Biological molecules contain different elements: carbohydrates and lipids contain <b>carbon, hydrogen and oxygen</b>; proteins also contain <b>nitrogen</b> and may contain <b>sulfur</b>; nucleic acids contain carbon, hydrogen, oxygen, nitrogen and <b>phosphorus</b>."
     ],
     "gate": "Condensation and hydrolysis come back in every topic: carbohydrates, lipids, proteins, nucleic acids, ATP, and digestion.",
     "st": 1,
