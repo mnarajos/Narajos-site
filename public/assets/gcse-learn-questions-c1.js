@@ -340,7 +340,11 @@ export const gcseLearnQuestionsC1 = {
    ["Why does bromine (Br₂) have a higher boiling point than chlorine (Cl₂)?", "Its larger molecules have stronger intermolecular forces", "More energy is needed to overcome the stronger forces between the molecules.",
     ["Its covalent bonds are much stronger and harder to break", "The covalent bonds do not break when a substance boils."],
     ["Its molecules have an overall electric charge", "Bromine molecules have no overall charge."],
-    ["Its atoms share more pairs of electrons", "In both molecules, the two atoms share one pair of electrons."]]
+    ["Its atoms share more pairs of electrons", "In both molecules, the two atoms share one pair of electrons."]],
+   ["A ball and stick model of a molecule has 2 carbon atoms and 6 hydrogen atoms. What is its molecular formula?", "C₂H₆", "A molecular formula gives the number of each kind of atom in one molecule.",
+    ["CH₃", "This is the simplest ratio. A molecular formula counts every atom in one molecule."],
+    ["C₆H₂", "This is the wrong way round. There are 2 carbon atoms and 6 hydrogen atoms."],
+    ["2C6H", "Write each number small, after its symbol."]]
   ],
   apply: ["Sulfur dioxide is a gas at room temperature. It boils at −10 °C. What does this tell you about sulfur dioxide?", "It is made of small molecules with weak intermolecular forces", "Little energy is needed to overcome the weak forces, so the boiling point is low.",
    ["It is made of small molecules with weak covalent bonds", "The covalent bonds are strong. They do not break when it boils."],
@@ -604,7 +608,15 @@ export const gcseLearnQuestionsC1 = {
    ["Aluminium ions are Al³⁺ and chloride ions are Cl⁻. What is the formula of aluminium chloride?", "AlCl₃", "Three chloride ions balance one aluminium ion.",
     ["AlCl", "The charges do not balance: 3+ and 1−."],
     ["Al₃Cl", "Three aluminium ions have a charge of 9+."],
-    ["AlCl₂", "Two chloride ions have a charge of 2−. This does not balance 3+."]]
+    ["AlCl₂", "Two chloride ions have a charge of 2−. This does not balance 3+."]],
+   ["A model of a compound shows 6 potassium ions and 3 sulfide ions. What is its empirical formula?", "K₂S", "6 : 3 simplifies to 2 : 1, so there are two potassium ions for each sulfide ion.",
+    ["K₆S₃", "This counts the ions in the model. Write the simplest ratio."],
+    ["KS₂", "This is the wrong way round. There are two potassium ions for each sulfide ion."],
+    ["KS", "The model has twice as many potassium ions as sulfide ions."]],
+   ["What is one limitation of a ball and stick model of sodium chloride?", "It shows gaps that are not really there", "The model spreads the ions out so that you can see inside. In the real lattice they are packed closely.",
+    ["It shows the ions in only one flat layer", "This is true of a two-dimensional diagram. A ball and stick model is three-dimensional."],
+    ["It shows only where each electron came from", "This describes a dot and cross diagram."],
+    ["It shows two kinds of ion in a regular pattern", "Sodium chloride does have this, so it is not a limitation."]]
   ],
   apply: ["Substance Z melts at 714 °C. It does not conduct electricity when it is solid, but it does when it is molten. What type of structure does Z have?", "A giant ionic lattice", "The melting point is high, and the ions can move only when it is molten.",
    ["Small molecules", "A substance made of small molecules has a low melting point and does not conduct."],

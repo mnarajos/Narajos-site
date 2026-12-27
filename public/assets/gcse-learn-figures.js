@@ -702,6 +702,33 @@ export function ionLattice() {
     "This shows one layer. In the real lattice, there are also ions above and below, so the forces act in all directions.");
 }
 
+// Ions to count: 4 calcium and 8 fluoride, so the simplest ratio is 1 : 2.
+export function ionCountModel() {
+  const ion = (c, r) => { const x = 62 + c * 52, y = 32 + r * 46, pos = (c + r) % 3 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 15 : 19}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; };
+  return picture("Ions to count",
+    diagram("Twelve ions in four rows of three. Four are small ions marked plus, which are calcium ions. Eight are larger ions marked minus, which are fluoride ions.", `
+      ${[0, 1, 2, 3].flatMap(r => [0, 1, 2].map(c => ion(c, r))).join("")}
+      <circle cx="236" cy="60" r="15" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(258, 67, "Ca²⁺", "start")}
+      <circle cx="236" cy="116" r="19" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(262, 123, "F⁻", "start")}
+      `, 320, 198),
+    "The model shows how many ions of each kind there are. It does not show their exact places in the lattice.");
+}
+
+// A small ball and stick model: one cube of sodium chloride, with sodium and chloride ions at alternate corners.
+export function ionBallStick() {
+  const at = (i, j, k) => [66 + i * 104 + k * 56, 172 - j * 104 - k * 40];
+  const corners = [1, 0].flatMap(k => [0, 1].flatMap(j => [0, 1].map(i => [i, j, k])));
+  const sticks = corners.flatMap(([i, j, k]) => [[1, j, k, i], [i, 1, k, j], [i, j, 1, k]].filter(e => e[3] === 0).map(([a, b, c]) => { const [x1, y1] = at(i, j, k), [x2, y2] = at(a, b, c); return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#59636f" stroke-width="3"/>`; })).join("");
+  const balls = corners.map(([i, j, k]) => { const [x, y] = at(i, j, k), pos = (i + j + k) % 2 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 13 : 18}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; }).join("");
+  return picture("A ball and stick model of sodium chloride",
+    diagram("A cube of eight ions joined by sticks. Small ions marked plus and larger ions marked minus sit at alternate corners.", `
+      ${sticks}${balls}
+      <circle cx="266" cy="70" r="13" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(286, 77, "Na⁺", "start")}
+      <circle cx="266" cy="124" r="18" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(290, 131, "Cl⁻", "start")}
+      `, 340, 204),
+    "This shows eight ions. The real lattice goes on in all directions. Not to scale.");
+}
+
 // 2Mg + O2 -> 2MgO, with the atoms drawn so that they can be counted.
 export function balancedMagnesium() {
   const mg = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#d9dee3" stroke="#59636f" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="middle" fill="#000">Mg</text>`;
