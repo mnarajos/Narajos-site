@@ -13,7 +13,9 @@
       "<b>Induced-fit model</b>: the active site changes shape slightly as the substrate binds, putting strain on bonds in the substrate and lowering the activation energy.",
       "Enzymes show <b>specificity</b>: the active site's shape and chemical environment help determine which substrates bind and react. Some enzymes act on more than one related substrate. Models of enzyme action changed (lock and key → induced fit) as new evidence was found.",
       "In an enzyme-controlled reaction, substrate binding forms an <b>enzyme–substrate complex</b>. After the reaction an <b>enzyme–product complex</b> forms; products leave and the enzyme can catalyse another reaction.",
-      "<b>Catalase</b> catalyses an intracellular reaction inside cells. <b>Amylase</b> catalyses an extracellular reaction outside cells, for example in the digestive system."
+      "<b>Catalase</b> catalyses an intracellular reaction inside cells. <b>Amylase</b> catalyses an extracellular reaction outside cells, for example in the digestive system.",
+      "In the <b>lock-and-key model</b>, the active site is already complementary to the substrate before binding. In the <b>induced-fit model</b>, binding causes the active site to change shape. Both describe an enzyme–substrate complex, but the models differ in how they describe binding.",
+      "Catalase breaks down hydrogen peroxide inside cells to water and oxygen. Amylase can be secreted into the digestive system, where it acts outside cells on starch."
     ],
     "gate": "Complementary shape and tertiary structure explain inhibitors, denaturation, antibodies, and receptors throughout the course.",
     "st": 2,
@@ -400,6 +402,48 @@
         "So enzyme–substrate complexes cannot form"
       ],
       "why": "Write tertiary structure in full, and say complementary, not the same shape."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How does the induced-fit model differ from the lock-and-key model?",
+      "opts": [
+        "The active site changes shape as the substrate binds",
+        "The enzyme is used up in the reaction",
+        "The enzyme raises activation energy",
+        "The substrate never binds to the enzyme"
+      ],
+      "a": 0,
+      "why": "Induced fit describes a change in the active site as the substrate binds; lock and key describes an already complementary active site.",
+      "hintPrompt": "Think about the enzyme mechanism and where each reaction occurs."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is an intracellular enzyme reaction?",
+      "opts": [
+        "Catalase breaks down hydrogen peroxide inside cells",
+        "Amylase acts on starch in the digestive tract",
+        "A receptor binds a hormone outside a cell",
+        "A lipid forms a membrane bilayer"
+      ],
+      "a": 0,
+      "why": "Catalase catalyses the breakdown of hydrogen peroxide inside cells.",
+      "hintPrompt": "Think about the enzyme mechanism and where each reaction occurs."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which example describes an extracellular enzyme action?",
+      "opts": [
+        "Amylase acts on starch in the digestive tract",
+        "Catalase acts on hydrogen peroxide inside a cell",
+        "Ribosomes assemble a polypeptide in a cell",
+        "A cell copies its DNA in the nucleus"
+      ],
+      "a": 0,
+      "why": "Amylase can act on starch outside cells in the digestive system.",
+      "hintPrompt": "Think about the enzyme mechanism and where each reaction occurs."
     }
   ],
   "photos": {},
@@ -493,6 +537,21 @@
       "position": 18,
       "status": "scope-review-in-progress",
       "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4 applies. Individual scientific review remains open."
+    },
+    {
+      "position": 19,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(b–c); individual scientific review remains open."
+    },
+    {
+      "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(b–c); individual scientific review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.4(b–c); individual scientific review remains open."
     }
   ]
 }
