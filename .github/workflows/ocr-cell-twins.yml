@@ -38,6 +38,8 @@ jobs:
           node scripts/check-ocr-tests-working-copy.mjs
           node scripts/check-ocr-mitosis-working-copy.mjs
           node scripts/ocr-mitosis-figures-source-copy.mjs --verify
+          node scripts/build-ocr-root-tip-simulation.mjs --verify
+          node scripts/build-ocr-mitosis-practical-pilot.mjs --verify
           node scripts/check-ocr-tests-generator.mjs
           node scripts/check-ocr-nucleic-generator.mjs
           node scripts/build-ocr-monomers-vocabulary.mjs --verify

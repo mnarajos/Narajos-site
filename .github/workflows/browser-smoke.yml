@@ -821,6 +821,14 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test OCR mitosis working copy
         run: |
+          node scripts/check-ocr-root-tip-variants.mjs
+          node scripts/check-ocr-root-tip-rounding.mjs
+          node scripts/check-ocr-root-tip-distance.mjs
+          node scripts/check-ocr-root-tip-measure-sampling.mjs
+          node scripts/check-ocr-root-tip-troubleshooting.mjs
+          node scripts/check-ocr-root-tip-accessibility.mjs
+          node scripts/check-ocr-mitosis-practical-pilot.mjs
+          node scripts/check-ocr-mitosis-practical-accessibility.mjs
           node scripts/check-ocr-mitosis-browser.mjs
           node scripts/check-ocr-mitosis-revise-bank.mjs
           node scripts/check-ocr-mitosis-revise-session.mjs

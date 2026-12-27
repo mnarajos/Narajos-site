@@ -23,6 +23,8 @@ accessibility, source fidelity and progress isolation are complete.
 A hidden working route now contains the copied lesson, the original tumour and
 viral-assembly figure modules, 17 question positions, credited chromosome
 photo, seven Challenge tasks and word help. Initial OCR G1/S/G2 and checkpoint
-teaching and a source-grounded prophase tip have been added. The complete
-root-tip practical remains separate and has not yet been adapted; all routes
-remain In development pending that work and individual scientific review.
+teaching and a source-grounded prophase tip have been added. The complete copied root-tip simulation and its 11-task practical pilot now
+run on hidden OCR routes with separate progress. The source AQA handbook method
+and drawing guidance retain their attribution and are presented as examples,
+not OCR requirements. All routes remain In development pending individual
+scientific review.

@@ -613,7 +613,10 @@
         "public/alevel/catchup-mitosis-cancer.js",
         "public/alevel/catchup-viral-assembly.js",
         "public/alevel/lesson-photos.js",
-        "public/alevel/catchup-cell-figures.js"
+        "public/alevel/catchup-cell-figures.js",
+        "public/alevel/mitosis-pilot.js",
+        "public/alevel/root-tip-mitosis/index.html",
+        "public/assets/required-practicals/rp2-onion-field-a.webp"
       ],
       "snapshot": "data/ocr-biology-a/module2/mitosis-source.json",
       "examTipsFile": "public/ocr-biology-a/module2/mitosis/exam-tips.js",
@@ -636,7 +639,18 @@
         "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-mitosis-cancer.js",
         "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-viral-assembly.js",
         "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/lesson-photos.js",
-        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-cell-figures.js"
+        "data/ocr-biology-a/module2/source-code/mitosis-figures/alevel/catchup-cell-figures.js",
+        "data/ocr-biology-a/module2/source-code/mitosis-pilot.js",
+        "data/ocr-biology-a/module2/source-code/root-tip-mitosis.html",
+        "data/ocr-biology-a/module2/mitindex-source.json",
+        "scripts/ocr-root-tip-source-copy.mjs",
+        "scripts/build-ocr-root-tip-simulation.mjs",
+        "scripts/build-ocr-mitosis-practical-pilot.mjs",
+        "public/ocr-biology-a/module2/mitosis/root-tip/index.html",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/index.html",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/pilot.js",
+        "public/ocr-biology-a/module2/mitosis/root-tip/learn/trial.js",
+        "data/ocr-biology-a/module2/source-code/rp2-onion-field-a.webp"
       ]
     }
   ],
