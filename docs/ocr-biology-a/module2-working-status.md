@@ -32,3 +32,7 @@ OCR work merely because an initial coverage addition exists.
 - Stem cells: qualified self-renewal and patient-derived iPS wording, while
   retaining the copied AQA lesson and its questions. Individual review remains
   open.
+- Chromatography: compared all 20 working Revise positions with OCR 2.1.2(s).
+  The method-order question now permits the extraction and pencil line to be
+  prepared in either order, and feedback reflects both chromatographic phases.
+  The linked practical activities and figures still need individual review.
