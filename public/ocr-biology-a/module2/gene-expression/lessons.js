@@ -52,7 +52,7 @@
         prompt: 'Which is the best judgement?', kind: 'choice',
         choices: [['two', 'Answer 2 is correct; Answer 1 has the idea the wrong way round'], ['one', 'Answer 1 is correct; Answer 2 describes a different property'], ['both', 'Both are correct ways of saying the same thing'], ['neither', 'Neither is correct, because degenerate means non-overlapping']],
         answer: 'two', hints: ['Look at the key: does any triplet appear against two amino acids?'],
-        correct: 'Several triplets code for the same amino acid; each triplet codes for only one amino acid.', retry: 'In the key, count the triplets for alanine, then check whether any triplet codes for two amino acids.',
+        correct: 'Several triplets can code for the same amino acid. Each triplet specifies at most one amino acid; some signal stop.', retry: 'In the key, count the triplets for alanine, then check whether any triplet codes for two amino acids.',
         model: 'Answer 2: more than one triplet codes for the same amino acid.', next: 'code-overlap'
       },
       'code-overlap': {
