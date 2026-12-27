@@ -2348,7 +2348,7 @@ const MU=(function(){
     {id:"c3",type:"mcq",q:"A student writes: “The substitution caused a frame shift.” Is the student correct?",
      hint:"Look at the count of bases before and after the substitution.",
      opts:[K("No. A substitution does not change the number of bases, so only one triplet is changed."),X("Yes. Changing any base changes all the triplets after it.","A base was replaced, not removed or added, so the triplets after it are still grouped the same way."),X("Yes, because an amino acid changed.","An amino acid can change without a frame shift. A frame shift needs a change in the number of bases."),X("No. Only a deletion can cause a frame shift.","The answer is no, but the reason is wrong: an addition or a duplication can also cause a frame shift.")],
-     ok:"Examiners report this error often. Only mutations that change the number of bases can cause a frame shift."},
+     ok:"Only mutations that change the number of bases can cause a frame shift."},
     {id:"c4",at:7,type:"make",q:"Delete one base from triplet 7.",
      hint:"Choose Deletion, keep the number of bases at 1, then choose any base in triplet 7.",
      check:m=>m&&m.type==="del"&&m.n===1&&inT(m,7)?true:"Delete exactly one base, in triplet 7.",
