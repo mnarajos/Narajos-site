@@ -12,6 +12,8 @@ OCR Biology A H420 v4.1 2.1.2(a,p) requires hydrogen bonding and water's roles
 as solvent, transport medium, coolant and habitat, illustrated with examples of
 prokaryotes and eukaryotes. It names Ca²⁺, Na⁺, K⁺, H⁺, NH₄⁺, NO₃⁻, HCO₃⁻,
 Cl⁻, PO₄³⁻ and OH⁻; learners should recognise their symbols. The initial
-working copy lists the ions and includes one original symbol question. More
-practice and explicit organism examples, an individual scientific review and
-checks remain before this can be marked complete.
+working copy lists the ions, includes symbol practice for all ten and uses
+cyanobacteria and fish as examples of organisms in aquatic habitats. The 23
+Revise positions, copied diagrams, thermal Challenge and word help have had an
+initial review. Further review and checks remain before this can be marked
+complete; it stays In development for the owner.

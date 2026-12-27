@@ -23,8 +23,8 @@ OCR work merely because an initial coverage addition exists.
 - Water and ions: compared all 23 working Revise positions with the OCR
   specification (2.1.2(a,p) and the transport context in 3.1.2). The copied
   feedback no longer presents AQA's four-ion selection as OCR's list, and the
-  cytoplasm and osmotic feedback have been qualified. Figures, original
-  Challenge and linked activity still need their own scientific review.
+  cytoplasm and osmotic feedback have been qualified. The separate note below
+  records the subsequent figures, thermal Challenge and word-help review.
 - Biochemical tests: a copied Challenge explanation no longer refers to AQA's
   numbered required practical as an OCR requirement. The separately linked
   AQA handbook investigation is retained and explicitly identified as an
@@ -155,8 +155,8 @@ OCR work merely because an initial coverage addition exists.
 - Stem-cell Learn: checked the copied potency diagrams, teaching text and
   take-home points against OCR 2.1.6(j–m), with the AQA source preserved.
   Qualified the cardiomyocyte example so it does not suggest that every
-  unipotent cell forms heart muscle. The vocabulary and remaining teaching
-  presentation still need their individual review.
+  unipotent cell forms heart muscle. The separate note below records the
+  subsequent vocabulary and exam-support review.
 - Stem-cell word help and exam support: checked the seven course-specific
   explanations, credited neuron micrograph and copied exam-trap guidance.
   The three copied potency figures were checked against the teaching text.
