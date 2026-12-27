@@ -304,7 +304,7 @@
         null,
         "That describes glycogen, a storage molecule. The rotation of monomers gives straight chains, not branches.",
         "That describes amylose. A helix forms when the monomers are not rotated.",
-        "Structural polysaccharides are insoluble, so they do not affect water potential."
+        "Chitin is insoluble, so it does not lower water potential by dissolving."
       ],
       "why": "Apply what you know about cellulose: rotating alternate monomers gives straight, unbranched chains. Hydrogen bonds between chains form strong fibres – ideal for support.",
       "hintPrompt": "Use the structural feature given to make an analogy with cellulose. Trace how repeated changes in monomer orientation could affect the chain and interactions between chains.",
@@ -473,7 +473,8 @@
     "Added a fourth plausible option to each of two copied comparison questions.",
     "Added a new, explicitly original working Challenge because the copied AQA source has no separate Challenge set; review remains open.",
     "Identified the separate AQA polymer-specificity pilot and independent practice after the initial general Challenge-engine capture; their complete source is preserved in enzyme-support-source.json and adaptation remains open.",
-    "Adapted and linked the complete copied polymer-specificity Learn/Challenge pilot and independent practice as hidden OCR working activities with separate progress; scientific review remains open."
+    "Adapted and linked the complete copied polymer-specificity Learn/Challenge pilot and independent practice as hidden OCR working activities with separate progress; scientific review remains open.",
+    "Narrowed the chitin application feedback to avoid a blanket claim about every structural polysaccharide."
   ],
   "challenge": {
     "teaching": "<p>Starch and glycogen store energy; cellulose is structural. Amylose is unbranched, amylopectin and glycogen branch, and cellulose chains are linked by hydrogen bonds.</p>",
@@ -692,7 +693,7 @@
     {
       "position": 14,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(e–g); individual science and source-attribution review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(e–g): original application about chitin retained; narrowed feedback to chitin rather than all structural polysaccharides. Further review remains open."
     },
     {
       "position": 15,

@@ -327,16 +327,16 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "The open-chain formula for ribose can be written CHO–CH(OH)–CH(OH)–CH(OH)–CH₂OH. How many carbon atoms does one molecule contain?",
+      "q": "The open-chain formula for ribose is CHO–CH(OH)–CH(OH)–CH(OH)–CH₂OH. What is its molecular formula?",
       "opts": [
-        "Five",
-        "Three",
-        "Four",
-        "Six"
+        "C₅H₁₀O₅",
+        "C₆H₁₂O₆",
+        "C₅H₁₀O₄",
+        "C₁₂H₂₂O₁₁"
       ],
       "a": 0,
-      "why": "There are five carbon atoms in the chain, so ribose is a pentose.",
-      "hintPrompt": "Count each C in the formula, including the carbon in CHO and CH₂OH."
+      "why": "Counting the atoms in the open-chain structure gives five carbons, ten hydrogens and five oxygens: C₅H₁₀O₅.",
+      "hintPrompt": "Count the atoms of each element, including the H in each OH group."
     }
   ],
   "photos": {},
@@ -545,7 +545,7 @@
     "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
     "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment.",
     "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers.",
-    "Added an original accessible open-chain D-ribose structure and a carbon-counting question for OCR 2.1.2(d)."
+    "Added an original accessible open-chain D-ribose structure and a molecular-formula question for OCR 2.1.2(d)."
   ],
   "questionEvidence": [
     {
