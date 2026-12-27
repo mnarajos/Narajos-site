@@ -681,7 +681,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/1.2.1.renal/3", ["f171-care-activity-timeline.svg"]], ["f171/1.2.1.oxygen/4", ["f171-activity-breathlessness.svg", "f171-care-activity-timeline.svg"]], ["f171/1.2.1.tissues/3", ["f171-walking-mechanisms.svg"]],
       ["f171/3.2.1/2", ["f171-immune-targets.svg"]], ["f171/3.2.1/3", ["f171-graft-immune-tradeoff.svg"]],
       ["f171/2.2/1", ["f171-functional-outcome.svg"]],
-      ["f175/2.1/1", ["f175-history-ultrasound.svg"]], ["f170/3.3.1/2", ["hb-endometrium.webp", "hb-follicle-teaching.webp", "hb-tubule-teaching.webp"]],
+      ["f175/2.1/1", ["f175-history-ultrasound.svg"]], ["f170/3.3.1/2", ["hb-endometrium-labelled.svg", "hb-follicle-labelled.svg", "hb-tubule-labelled.svg"]],
       ["f170/3.3.1/1", ["f170-sperm-route.svg"]], ["f170/3.3.2/2", ["f170-gamete-patterns.svg"]],
       ["f170/3.3.3/0", ["f170-menopause-change.svg"]], ["f170/3.3.3/1", ["f170-menopause-therapy.svg"]], ["f170/3.3.3/2", ["f170-prostate-enlargement.svg", "f170-age-fertility.svg"]],
       ["f170/3.3.2/1", ["f170-ovarian-lining.svg", "f170-testicular-hormones.svg", "f170-testosterone-puberty.svg"]],
@@ -794,7 +794,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await proteinGroup.locator("img").count(), 1, "protein handling group contains only its matching diagram");
     assert.equal(await proteinGroup.locator("img").getAttribute("src"), "/human-biology/cell-protein-routing.svg");
     await open("catchup/f170/3.3.1/2");
-    for (const file of ["hb-endometrium.webp", "hb-follicle-teaching.webp", "hb-tubule-teaching.webp"]) {
+    for (const file of ["hb-endometrium-labelled.svg", "hb-follicle-labelled.svg", "hb-tubule-labelled.svg"]) {
       const photo = page.locator('figure').filter({has: page.locator(`img[src$="/${file}"]`)});
       assert.equal(await photo.locator("figcaption a").count(), 2, "recap specimen retains source and licence");
     }

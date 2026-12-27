@@ -433,3 +433,4 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: insulin diagram step 3 now shows insulin leaving the capillary into tissue fluid before binding to receptors.
 
 - 2026-12-27: insulin diagram step 4 added, glucose uptake through transporters into a muscle cell.
+- 2026-12-27: replaced the reproductive tissue schematic with labels on the three real micrographs; redrew the epithelium, colon water and walking diagrams; removed the second reflex arc drawing.
