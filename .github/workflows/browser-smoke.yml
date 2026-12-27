@@ -165,6 +165,8 @@ jobs:
         run: node scripts/check-lipid-evidence.mjs
       - name: Test microscopy evidence
         run: node scripts/check-microscopy-evidence.mjs
+      - name: Test microscopy equations and feedback
+        run: node scripts/check-microscopy-owner-feedback.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
