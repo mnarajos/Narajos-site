@@ -204,25 +204,5 @@ window.OcrCellChallenge = {
       "next": null
     }
   },
-  "ids": [
-    "di-oxygen",
-    "di-passive",
-    "di-read",
-    "di-level",
-    "di-cf",
-    "di-sa",
-    "di-evaluate",
-    "sa-time",
-    "sa-evaluate"
-  ],
-  "previousTask": {
-    "di-passive": "di-oxygen",
-    "di-read": "di-passive",
-    "di-level": "di-read",
-    "di-cf": "di-level",
-    "di-sa": "di-cf",
-    "di-evaluate": "di-sa",
-    "sa-time": "di-evaluate",
-    "sa-evaluate": "sa-time"
-  }
+  "first": "di-oxygen"
 };

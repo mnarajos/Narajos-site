@@ -26,6 +26,7 @@ const page={window:{}};for(const file of ['lesson.js','challenge.js','exam-tips.
 const copy=JSON.parse(JSON.stringify(page.window.OcrCellCopy));
 assert.deepEqual(copy.family,review.family);assert.deepEqual(copy.catchup.key,review.concept.key);assert.deepEqual(copy.takeHome,review.takeHome);
 assert.deepEqual(JSON.parse(JSON.stringify(page.window.OcrCellChallenge.tasks)),review.challenge.tasks);
+assert.equal(page.window.OcrCellChallenge.first,'di-oxygen','Challenge must open at its first task');
 assert.deepEqual(JSON.parse(JSON.stringify(page.window.OcrExamTraps['module2-diffusion'][0])),review.examTrap);
 const html=readFileSync('public/ocr-biology-a/module2/diffusion/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
 console.log('Diffusion working copy retains every source question, Learn step, Challenge and source exam trap; still awaiting review.');
