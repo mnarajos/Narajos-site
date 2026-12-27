@@ -1373,7 +1373,7 @@ const SECTIONS=[
   out:[K("Negative, and lower as glucose rises"),O("Positive, and higher as glucose rises","Is a sample bluer or less blue than the 0 tube?"),O("Zero for every tube","Different tubes have different amounts of blue.")],
   why:[K("Every sample is less blue than the blank"),O("Glucose turns the samples darker than the blank","Glucose removes blue here."),O("The blank has no Benedict's in it","The heated 0 tube contains Benedict's.")],
   res:r=>`the 10 standard read ${f2(sA(r,10))}; the samples read below zero.`,
-  because:"The 0 tube is the bluest tube, so every other tube absorbs less than the blank and reads below zero. The calibration still works, because standards and samples share the blank; some procedures use water instead to keep readings positive."}]},
+  because:"In this model the 0 tube is the bluest, so the other tubes absorb less than the blank and have negative readings. A colorimeter must be able to display those readings for this calibration to work. Some procedures use water as the blank instead."}]},
 
 {id:"prep",area:"explore",name:"Preparing the sample",card:"Shaking, settling, precipitate, fingerprints and heating time: what each does to the readings.",start:N({tech:"bad"}),model:"lab",help:true,intro:"Small differences in handling change the readings. Each task sets up one change.",tasks:[
  {id:"p1",type:"predict",m:"lab",need:N({tech:"bad"}),title:"Not shaking (qualitative)",skill:"Explain why qualitative Benedict's tubes are shaken and read at once",
