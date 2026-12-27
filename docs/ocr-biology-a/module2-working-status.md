@@ -249,6 +249,7 @@ OCR work merely because an initial coverage addition exists.
   genetic identity in the introductory teaching. Checked the credited
   three-stage fluorescence micrograph and root-tip micrograph against their
   captions and prompts.
+- Mitosis Learn and figures: reviewed the cell-cycle, mitosis, cytokinesis, checkpoint and plant/animal teaching. Visually checked all five rendered source diagrams at phone width: chromosome replication, mitotic stages, binary fission, tumour growth and viral assembly. The source figures remain unchanged.
 - Mitosis exam support: removed a prompt referring pupils to a mark scheme
   that is no longer displayed. The feedback teaches the credited prophase
   wording, and the source reference remains in the underlying evidence field.
