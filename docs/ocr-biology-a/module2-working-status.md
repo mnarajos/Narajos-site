@@ -115,6 +115,17 @@ OCR work merely because an initial coverage addition exists.
   including the credited photo question. Qualified the glycerol-based model,
   polymer comparison, tail packing and emulsion-test context. Figures and
   linked activities still need individual review.
+- Lipids Challenge and illustrations: checked all seven copied tasks and the
+  energy-store calculation, the labelled triglyceride diagram, the saturated
+  and unsaturated chain and phospholipid-bilayer schematics, and the credited
+  four-tube photograph against their descriptions. Linked activities and the
+  wider lesson review remain open.
+- Lipids word help: checked the triglyceride, fatty-acid, ester-bond,
+  saturated/unsaturated and phospholipid definitions against the teaching;
+  the generated word help verifies against its copied source.
+- Lipids exam guidance: removed a learner-facing reference to a paper that is
+  no longer displayed and qualified the energy comparison as general. The OCR
+  source remains recorded in the evidence field.
 - Polysaccharides: compared all 18 working Revise positions with OCR
   2.1.2(e–g). Qualified the cellulose-digestion and amylase examples and
   narrowed a claim about chitin. The credited leaf photograph, figures and
