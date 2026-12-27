@@ -27,5 +27,7 @@ A hidden working route now renders the copied Learn, 19 original question
 positions, the credited photo question, all seven original Challenge tasks,
 figures and word help. It also includes initial purine/pyrimidine teaching and
 original practice. Both original DNA base-frequency generator positions were
-checked over all 192 input combinations. The practical and complete scientific
-review remain outstanding, and all routes are labelled In development.
+checked over all 192 input combinations. The additional three-task extraction practice has been checked against the
+recorded OCR mark scheme, with accessibility and layout checks at 320 and
+1280 px. The teaching diagrams have been visually checked. The wider scientific
+review remains outstanding, and all routes are labelled In development.
