@@ -25,7 +25,8 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/alevel/#catchup-${key}`);
+    await page.route(/^https:\/\/fonts\./, route => route.abort());
+    await page.goto(`${base}/alevel/#catchup-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
     // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
@@ -55,7 +56,7 @@ try {
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${key} ${n}: fits ${width}px`);
       if (width === 320) {
         await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
