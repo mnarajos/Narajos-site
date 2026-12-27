@@ -704,6 +704,7 @@ jobs:
           node scripts/check-ocr-membrane-browser.mjs
           node scripts/check-ocr-membrane-practice.mjs
           node scripts/check-ocr-cotransport-practice.mjs
+          node scripts/check-ocr-beetroot-simulation-model.mjs
           node scripts/check-ocr-beetroot-simulation.mjs
           node scripts/check-ocr-beetroot-practical-pilot.mjs
           node scripts/check-ocr-beetroot-practical-accessibility.mjs
