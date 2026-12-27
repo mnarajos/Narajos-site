@@ -774,6 +774,8 @@ jobs:
           node scripts/check-ocr-gene-expression-revise-bank.mjs
           node scripts/check-ocr-stem-cells-browser.mjs
           node scripts/check-ocr-stem-cells-revise-bank.mjs
+          node scripts/check-ocr-specialised-browser.mjs
+          node scripts/check-ocr-specialised-revise-bank.mjs
           node scripts/check-ocr-tests-browser.mjs
           node scripts/check-ocr-tests-revise-bank.mjs
           node scripts/check-ocr-tests-revise-session.mjs

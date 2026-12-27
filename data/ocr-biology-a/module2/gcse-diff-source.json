@@ -190,6 +190,118 @@
       }
     ]
   },
+  "learnText": {
+    "idea": "Differentiation is the process by which a cell changes to become specialised for its job.",
+    "parts": [
+      [
+        "What happens",
+        "As an organism develops, cells differentiate. The cell gains the sub-cellular structures it needs for its job, such as the contractile fibres in a muscle cell. This changes the cell so that it is adapted to its function."
+      ],
+      [
+        "Animals and plants differ",
+        "Most types of animal cell differentiate early in life. Many of them then lose the ability to change. In mature animals, cell division is mainly to repair and to replace cells. In plants, many types of cell can differentiate throughout life, because some plant cells can develop into any type of plant cell. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."
+      ],
+      [
+        "Why it matters",
+        "Differentiation makes tissues and organs possible. Cells of the same type group together as a tissue, and tissues work together as an organ."
+      ]
+    ],
+    "watch": "Specialised cells in most animals usually cannot change into another type. Plant cells can keep differentiating through life.",
+    "take": [
+      "Differentiation is the process by which a cell becomes specialised for a particular job.",
+      "Most animal cells differentiate early in life. Many plant cells can differentiate throughout life.",
+      "In mature animals, cell division is mainly for repair and replacement."
+    ]
+  },
+  "learnQuestions": {
+    "prior": [
+      "Which type of cell has a tail and many mitochondria so that it can swim?",
+      "A sperm cell",
+      "A sperm cell has a tail to swim and many mitochondria to release energy.",
+      [
+        "A nerve cell",
+        "A nerve cell is long with branched endings to carry impulses. It has no tail."
+      ],
+      [
+        "A root hair cell",
+        "A root hair cell has a long extension to take in water. It does not swim."
+      ],
+      [
+        "A muscle cell",
+        "A muscle cell has protein fibres that shorten. It does not swim."
+      ]
+    ],
+    "parts": [
+      [
+        "What happens to a cell during differentiation?",
+        "It gains the structures its job needs",
+        "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
+        [
+          "It divides to make two identical cells",
+          "Dividing to make identical cells is mitosis, not differentiation."
+        ],
+        [
+          "It loses its nucleus and then stops working properly",
+          "A differentiated cell still works. It has the structures its job needs."
+        ],
+        [
+          "It grows larger so that it can hold more cytoplasm",
+          "Differentiation is about gaining the structures for a job, not just getting bigger."
+        ]
+      ],
+      [
+        "Which statement about differentiation is correct?",
+        "Many plant cells can keep differentiating throughout life",
+        "Many types of plant cell can differentiate throughout life, because some plant cells can develop into any type of plant cell.",
+        [
+          "Most animal cells keep differentiating throughout life",
+          "Most animal cells differentiate early in life and then lose the ability to change."
+        ],
+        [
+          "Plant cells stop differentiating early in their life",
+          "Many plant cells can keep differentiating throughout life."
+        ],
+        [
+          "Mature animal cells divide mainly to grow new organs",
+          "In mature animals, cell division is mainly for repair and to replace cells."
+        ]
+      ],
+      [
+        "How are tissues and organs related?",
+        "Tissues work together to form an organ",
+        "Cells of the same type form a tissue, and tissues work together as an organ.",
+        [
+          "An organ is made of cells of one type only",
+          "That describes a tissue. An organ is made of different tissues."
+        ],
+        [
+          "A tissue is made of several organs together",
+          "It is the other way round. An organ is made of tissues."
+        ],
+        [
+          "Organs are groups of cells that are identical",
+          "Cells of the same type form a tissue. An organ contains several tissues."
+        ]
+      ]
+    ],
+    "apply": [
+      "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
+      "Most animal cells cannot change once differentiated",
+      "Most types of animal cell differentiate early in life, and then many lose the ability to change.",
+      [
+        "Muscle cells have no nucleus to give them instructions",
+        "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus."
+      ],
+      [
+        "Only plant cells are able to differentiate at any time",
+        "Animal cells differentiate too. Many do so early in life."
+      ],
+      [
+        "Nerve cells can only be made from existing muscle cells",
+        "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
+      ]
+    ]
+  },
   "photoQuestions": [
     {
       "t": "mcq",

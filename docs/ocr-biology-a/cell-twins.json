@@ -1391,25 +1391,101 @@
         "public/ocr-biology-a/module2/stem-cells/practice/marking.js"
       ],
       "aqaStart": " {id:\"stemcells\",learnRoutes:true,title:"
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqaCourse": "gcse",
+      "aqaTopic": "b1",
+      "aqaConcept": "spec",
+      "ocr": "public/ocr-biology-a/module2/specialised-cells/",
+      "sources": [
+        "public/gcse/photo-questions.js",
+        "public/gcse/lesson-extras.js",
+        "public/gcse/lesson-videos.js",
+        "public/gcse/learning-directory.js",
+        "public/gcse/skill-steps.js",
+        "public/assets/gcse-learn-photos.js",
+        "public/assets/gcse-learn-figures.js",
+        "public/assets/catchup-models.js",
+        "public/assets/leaf-section.js",
+        "public/assets/gcse-learn-biology-drawings.js",
+        "public/assets/gcse-learn-chemistry-drawings.js",
+        "public/assets/gcse-learn-physics-drawings.js",
+        "public/assets/gcse-learn-physics-triple-drawings.js",
+        "public/assets/gcse-learn-videos.js",
+        "public/science-catch-up/lesson/index.html"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/gcse-spec-source.json",
+      "reviseReviewFile": "data/ocr-biology-a/module2/specialised-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/specialised-cells/trial.js",
+        "public/ocr-biology-a/module2/stem-cells-vocabulary.js",
+        "scripts/build-ocr-stem-cells-vocabulary.mjs",
+        "data/ocr-biology-a/module2/specialised-gcse-source.json",
+        "scripts/ocr-specialised-gcse-source-copy.mjs"
+      ]
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqaCourse": "gcse",
+      "aqaTopic": "b1",
+      "aqaConcept": "diff",
+      "ocr": "public/ocr-biology-a/module2/cell-differentiation/",
+      "sources": [
+        "public/gcse/photo-questions.js",
+        "public/gcse/lesson-extras.js",
+        "public/gcse/lesson-videos.js",
+        "public/gcse/learning-directory.js",
+        "public/gcse/skill-steps.js",
+        "public/assets/gcse-learn-photos.js",
+        "public/assets/gcse-learn-figures.js",
+        "public/assets/catchup-models.js",
+        "public/assets/leaf-section.js",
+        "public/assets/gcse-learn-biology-drawings.js",
+        "public/assets/gcse-learn-chemistry-drawings.js",
+        "public/assets/gcse-learn-physics-drawings.js",
+        "public/assets/gcse-learn-physics-triple-drawings.js",
+        "public/assets/gcse-learn-videos.js",
+        "public/science-catch-up/lesson/index.html"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/gcse-diff-source.json",
+      "reviseReviewFile": "data/ocr-biology-a/module2/differentiation-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/cell-differentiation/trial.js",
+        "public/ocr-biology-a/module2/stem-cells-vocabulary.js",
+        "scripts/build-ocr-stem-cells-vocabulary.mjs",
+        "data/ocr-biology-a/module2/specialised-gcse-source.json",
+        "scripts/ocr-specialised-gcse-source-copy.mjs"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "864e1516249d293274a7fb94997500c5c6c6e6b170864b95b7a9f24d811b9311",
+      "ocr": "4a84c201d5ba71ac2eed8d1cdc92dbdd1088dd2f3c5f79ab3dec0f443d7cb65a",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "ab1b11d941d59eb6bad5aacf5a14f6c1b8edb9e18f73d7f535c3e9ca8f955c99",
+      "ocr": "c84e7959ce8d885c8fa6148f593555cdf077df7bf1a90e7d2bbe12b365f52705",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "ed8b7838f6faa69e20632e0a8aa27271d861430d779b3d6a99e3849bcf92e011",
+      "ocr": "0ce32ac948cefdeb7410365b81182c44e8daf3633b4c914a237d40a26bc3ee87",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

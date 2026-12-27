@@ -26,6 +26,54 @@
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/skill-steps.js",
       "sha256": "57628fda690560c7feebf0b24c489a5d896e2b5cf4f0ed942dd370fe9c69b6f5"
     },
+    "public/science-catch-up/lesson/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/science-catch-up/lesson/index.html",
+      "sha256": "0a82e1fb6df7db5f2deb9e8c1ee74725095225c2a6bf02f47602b66c4d33f684"
+    },
+    "public/assets/gcse-learn-text-b1.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-text-b1.js",
+      "sha256": "a3c40f9c8d72d16f727be1fcc53abbcc7e8be7e7835ec7eff01136d88d516dc5"
+    },
+    "public/assets/gcse-learn-questions-b1.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-questions-b1.js",
+      "sha256": "d273608299ee3cbf2c39c9e597c8338dffef8d7ea750c480011ac45d97a361d6"
+    },
+    "public/assets/gcse-learn-photos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-photos.js",
+      "sha256": "65f798e3ceedd60c23776d1b9cedbc346cb286906bf41ec69e4224ef591228ff"
+    },
+    "public/assets/gcse-learn-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-figures.js",
+      "sha256": "bb71d6d1cd5a35314d30cab0efcad07db6013fd81e79d5f24ac18d3c08b1b88b"
+    },
+    "public/assets/catchup-models.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/catchup-models.js",
+      "sha256": "e8244923cc6f4c358fb054c4ebdbd0492f41e4187271f5e654a1873d6c45006a"
+    },
+    "public/assets/leaf-section.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/leaf-section.js",
+      "sha256": "82e9420d71acc39f4b6837d64e413e7cace4a5ca1230ea601cd1ecb3e44dbb8c"
+    },
+    "public/assets/gcse-learn-chemistry-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-chemistry-drawings.js",
+      "sha256": "14dcf222d44c3975fca4a69069ab01997a23f5d2b80f410950fece52804850f0"
+    },
+    "public/assets/gcse-learn-physics-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-physics-drawings.js",
+      "sha256": "b66f9981a0f4c65d29daa7c3c7119e6fef653e368305ca4a812fc4a9933b369f"
+    },
+    "public/assets/gcse-learn-physics-triple-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-physics-triple-drawings.js",
+      "sha256": "ff3705147e51c5e2342dfdaabbd5d15769550fbe8df1481064f5869f53b82a24"
+    },
+    "public/assets/gcse-learn-biology-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-biology-drawings.js",
+      "sha256": "8091a5791266ea4291620a84064d2779bf48fa803b4b931736ac58c255f4997b"
+    },
+    "public/assets/gcse-learn-videos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-videos.js",
+      "sha256": "bfc9855880c703292f029e82f40cd6bf57a013579c44666f1ef849e97b39281e"
+    },
     "public/assets/vocabulary-school-data.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/vocabulary-school-data.js",
       "sha256": "ef2c4d334713b536c89b13be7a01c0a3a1229a5ecda1ddee812c6842d31db593"
