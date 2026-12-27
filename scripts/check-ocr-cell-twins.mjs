@@ -32,7 +32,7 @@ function fragment(path, start, end, rev) {
 function state(pair, rev) {
   const topic = pair.aqaTopic || 'a2';
   if (!/^a[1-8]$/.test(topic)) throw new Error(`Invalid source topic ${topic}`);
-  const aqa = [fragment('public/alevel/index.html', ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
+  const aqa = [fragment('public/alevel/index.html', pair.aqaStart || ` {id:"${pair.aqaConcept}",title:`, '\n  qs:[]},', rev),
     ...(pair.aqaFamily ? [fragment('public/alevel/teaching-data.js', `  ${pair.aqaFamily}: {`, '\n  },', rev)] : [sourceFile(pair.aqaPilot || pair.aqaLearnSource, rev)]),
     fragment(`public/alevel/questions/${topic}.js`, ` ${pair.aqaConcept}:[`, '\n ],', rev),
     ...(pair.vocabularyGroup ? [fragment('public/alevel/vocabulary-topics-1-4.js', `  group(${topic.slice(1)}, "${pair.vocabularyGroup}",`, '\n  ]);', rev)] : []),

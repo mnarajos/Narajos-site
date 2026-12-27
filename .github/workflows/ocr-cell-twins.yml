@@ -33,6 +33,11 @@ jobs:
           node scripts/build-ocr-gene-expression-practice.mjs --verify
           node scripts/build-ocr-gene-expression-vocabulary.mjs --verify
           node scripts/check-ocr-gene-expression-working-copy.mjs
+          node scripts/build-ocr-stem-cell-evidence-pilot.mjs --verify
+          node scripts/build-ocr-stem-cell-evidence-practice.mjs --verify
+          node scripts/build-ocr-stem-cells-vocabulary.mjs --verify
+          node scripts/check-ocr-stem-cells-working-copy.mjs
+          node scripts/ocr-specialised-gcse-source-copy.mjs --verify
           node scripts/ocr-glucose-calibration-source-copy.mjs --verify
           node scripts/build-ocr-glucose-calibration.mjs --verify
           node scripts/ocr-enzyme-support-source-copy.mjs --verify

@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('stem-cell-evidence-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');leave=window.OcrStemCellEvidence.mount(host,p.get('task'));}window.addEventListener('hashchange',mount);mount();})();

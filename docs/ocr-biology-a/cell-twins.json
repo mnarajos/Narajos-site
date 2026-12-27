@@ -1346,25 +1346,70 @@
         "public/ocr-biology-a/module2/gene-expression/practice/index.html",
         "public/ocr-biology-a/module2/gene-expression/practice/marking.js"
       ]
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqaTopic": "a8",
+      "aqaConcept": "stemcells",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/stem-cells/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-gene-techniques.js",
+        "public/alevel/catchup-genetics-figures.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/stem-cell-evidence/challenge.js",
+        "public/alevel/independent-practice/stem-cell-evidence/index.html",
+        "public/alevel/independent-practice/stem-cell-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/lesson-photos.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/vocabulary-topics-5-8.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/stemcells-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/stem-cells/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/stemcells-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/stem-cells/trial.js",
+        "public/ocr-biology-a/module2/stem-cells-vocabulary.js",
+        "scripts/build-ocr-stem-cells-vocabulary.mjs",
+        "data/ocr-biology-a/module2/diversity-support-source.json",
+        "data/ocr-biology-a/module2/source-code/diversity-support/alevel/catchup-gene-techniques.js",
+        "scripts/build-ocr-stem-cell-evidence-pilot.mjs",
+        "scripts/build-ocr-stem-cell-evidence-practice.mjs",
+        "public/ocr-biology-a/module2/stem-cells/evidence/index.html",
+        "public/ocr-biology-a/module2/stem-cells/evidence/pilot.js",
+        "public/ocr-biology-a/module2/stem-cells/evidence/trial.js",
+        "public/ocr-biology-a/module2/stem-cells/practice/index.html",
+        "public/ocr-biology-a/module2/stem-cells/practice/marking.js"
+      ],
+      "aqaStart": " {id:\"stemcells\",learnRoutes:true,title:"
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "5c48ef86bcce222b9c85de894deda2613c78d535686ab2b9abadda29e9047c7b",
+      "ocr": "864e1516249d293274a7fb94997500c5c6c6e6b170864b95b7a9f24d811b9311",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "929cae6b2841007fede1d66907074f29a8835c98ecace424de945569a384a5e9",
+      "ocr": "ab1b11d941d59eb6bad5aacf5a14f6c1b8edb9e18f73d7f535c3e9ca8f955c99",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "549dc56d1a97712668a3c8ec6ab6d8eb4e818e7e96ece8644ac51c5080bccda8",
+      "ocr": "ed8b7838f6faa69e20632e0a8aa27271d861430d779b3d6a99e3849bcf92e011",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
