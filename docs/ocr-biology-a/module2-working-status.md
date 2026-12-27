@@ -59,6 +59,7 @@ OCR work merely because an initial coverage addition exists.
   needed for increasing membrane area to increase facilitated diffusion.
   Learn, Challenge, exam tips and attached activities still need individual
   review.
+- Active transport passage: reviewed all 11 copied cholera and rehydration questions and both numerical calculations. Corrected the displayed specification reference, clarified that the pump moves sodium out of the cells towards the blood, and made the written answer include the ATP-powered gradient and sodium movement down that gradient. The AQA source remains intact. Learn, figures and linked activities still need review.
 - Active transport: compared all 15 working Revise positions with OCR
   2.1.5(d), clarifying ATP-driven pumps, the stated glucose gradient and
   the distinction between villi and the whole intestinal wall. The copied

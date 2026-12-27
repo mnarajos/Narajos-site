@@ -4,7 +4,7 @@ window.OcrActiveChallenge = {
   "concept": {
     "id": "pass2",
     "title": "Read the passage: cholera and oral rehydration",
-    "spec": "3.2",
+    "spec": "OCR H420 2.1.5(d–e)",
     "needs": [
       "osmosis",
       "active"
@@ -24,7 +24,7 @@ window.OcrActiveChallenge = {
         "so water moves out of the cells into the lumen by osmosis, causing severe diarrhoea.",
         "A person with cholera can lose several litres of water in a day.",
         "Oral rehydration solution is a drink of water, glucose, and sodium chloride.",
-        "In the cells lining the ileum, sodium ions are actively transported into the blood,",
+        "In the cells lining the ileum, sodium ions are actively transported out of the cells towards the blood,",
         "keeping the sodium ion concentration inside the cells low.",
         "Sodium ions and glucose then enter the cells together through a co-transporter protein.",
         "The water potential inside the cells becomes more negative, so water follows by osmosis.",
@@ -49,7 +49,7 @@ window.OcrActiveChallenge = {
         "Evaporation"
       ],
       "a": 0,
-      "why": "Osmosis is the movement of water across a partially permeable membrane.",
+      "why": "Osmosis is the net movement of water from higher to lower water potential through a partially permeable membrane.",
       "hintPrompt": "Distinguish water crossing a membrane from solutes moving through a transport protein.",
       "nomnem": true
     },
@@ -209,8 +209,8 @@ window.OcrActiveChallenge = {
       "tier": "H",
       "q": "Use information from the passage and your own knowledge to explain how oral rehydration solution helps a person with cholera.",
       "marks": [
-        "Sodium ions are actively transported out of the epithelial cells into the blood",
-        "Sodium ions and glucose enter the cells together by co-transport",
+        "ATP drives sodium ions out of epithelial cells, maintaining a lower sodium concentration inside the cells than in the lumen",
+        "Sodium ions move down their concentration gradient into the cells through a co-transporter, carrying glucose",
         "The water potential inside the cells becomes more negative",
         "Water is absorbed by osmosis, replacing water lost in diarrhoea"
       ],
