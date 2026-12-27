@@ -11,7 +11,7 @@ window.OcrSpecialisedCopy = {
       "<b>Differentiation</b> is the process by which a cell becomes specialised. As it differentiates, it acquires the sub-cellular structures it needs to carry out a certain function.",
       "Many animal cells become specialised during development. Adult stem cells can also produce new specialised cells throughout life.",
       "Many plant cells keep the ability to differentiate <b>throughout life</b>.",
-      "In mature animals, cell division is mainly for <b>repair and replacement</b>.",
+      "In adult humans, cell division is important for <b>repair and replacement</b>.",
       "A <b>tissue</b> is a group of similar cells working together, often with extracellular material. Tissues form organs; organs work together in organ systems. Examples of tissues include squamous and ciliated epithelia, cartilage, muscle, xylem and phloem.",
       "In bone marrow, stem cells give rise to erythrocytes and neutrophils. In plant meristems, stem cells give rise to differentiated cells including xylem vessels and phloem sieve tubes."
     ],
@@ -28,7 +28,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "Animals and plants differ",
-        "Many animal cells become specialised during development. In adults, some stem cells continue to divide and produce specialised cells for repair and replacement. Plants retain meristems containing cells that can divide and produce cells that differentiate throughout life. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem cells, which are specialised to carry water."
+        "Many animal cells become specialised during development. In adults, some stem cells continue to divide and produce specialised cells for repair and replacement. Plants retain meristems containing cells that can divide and produce cells that differentiate throughout life. The photo below shows plant tissue: the large cells with thick, red-stained walls are xylem vessel elements, which are specialised to carry water."
       ],
       [
         "Why it matters",
@@ -47,7 +47,7 @@ window.OcrSpecialisedCopy = {
     "take": [
       "Differentiation is the process by which a cell becomes specialised for a particular job.",
       "Many animal cells specialise during development. Adult stem cells and plant meristem cells can produce new specialised cells throughout life.",
-      "In mature animals, cell division is mainly for repair and replacement."
+      "In adult humans, cell division is important for repair and replacement."
     ]
   },
   "learnQuestions": {
@@ -99,8 +99,8 @@ window.OcrSpecialisedCopy = {
           "Many plant cells can keep differentiating throughout life."
         ],
         [
-          "Mature animal cells divide mainly to grow new organs",
-          "In mature animals, cell division is mainly for repair and to replace cells."
+          "Adult human cells divide mainly to grow new organs",
+          "In adult humans, cell division is important for repair and replacement of cells."
         ]
       ],
       [
@@ -231,7 +231,7 @@ window.OcrSpecialisedCopy = {
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In mature animals, what is cell division mainly used for?",
+      "q": "In adult humans, what is cell division mainly used for?",
       "opts": [
         "Repair and replacement",
         "Growth in height",
@@ -241,11 +241,11 @@ window.OcrSpecialisedCopy = {
       "a": 0,
       "fb": [
         null,
-        "Adult animals have mostly stopped growing.",
-        "Organs form during development, not in mature animals.",
+        "Adult humans have generally stopped growing in height.",
+        "Many organs form during development; cell division in adults is important for repair and replacement.",
         "Stem cells are not the main product of cell division in adults."
       ],
-      "why": "Adult animals have mostly stopped growing, so cell division mainly repairs and replaces cells."
+      "why": "Adult humans have generally stopped growing in height, while cell division continues to repair and replace cells."
     },
     {
       "t": "match",
@@ -313,7 +313,7 @@ window.OcrSpecialisedCopy = {
       "t": "mcq",
       "tier": "F",
       "fig": "photo:xylem-cells-thick-red-walls",
-      "q": "The photograph shows cells from inside a plant stem. The large cells with thick, red-stained walls are xylem cells. They are hollow, and they carry water up the plant.\nThese cells were once unspecialised. What happened to them?",
+      "q": "The photograph shows cells from inside a plant stem. The large cells with thick, red-stained walls are xylem vessel elements. They are hollow, and they carry water up the plant.\nThese cells were once unspecialised. What happened to them?",
       "opts": [
         "They differentiated, so their structure changed",
         "They divided by meiosis, so they became gametes",
@@ -323,12 +323,12 @@ window.OcrSpecialisedCopy = {
       "a": 0,
       "fb": [
         null,
-        "Meiosis makes gametes, such as egg cells. Xylem cells are not gametes.",
+        "Meiosis makes gametes, such as egg cells. Xylem vessel elements are not gametes.",
         "The thick, red-stained walls are still there. The contents of the cells have gone.",
         "The genes in the cells did not change. A different set of features developed."
       ],
       "hint": "What is the word for a cell becoming specialised?",
-      "why": "When a cell differentiates, it becomes specialised for its function. Xylem cells develop thick walls and lose their contents, so water can flow through them."
+      "why": "When a cell differentiates, it becomes specialised for its function. Xylem vessel elements develop thick walls and lose their contents, so water can flow through them."
     },
     {
       "t": "mcq",
@@ -376,7 +376,7 @@ window.OcrSpecialisedCopy = {
         "Many plant cells can keep differentiating throughout life",
         "All animal cells can change into any cell type throughout life",
         "Plant cells stop differentiating early in their life",
-        "Mature animal cells divide mainly to grow new organs"
+        "Adult human cells divide mainly to grow new organs"
       ],
       "a": 0,
       "why": "Plants retain meristems containing cells that can divide and produce cells that differentiate throughout the plant’s life.",
@@ -384,7 +384,7 @@ window.OcrSpecialisedCopy = {
         null,
         "Most differentiated animal cells cannot simply change into any other cell type; adult stem cells can produce some specialised cells.",
         "Many plant cells can keep differentiating throughout life.",
-        "In mature animals, cell division is mainly for repair and to replace cells."
+        "In adult humans, cell division is important for repair and replacement of cells."
       ]
     },
     {

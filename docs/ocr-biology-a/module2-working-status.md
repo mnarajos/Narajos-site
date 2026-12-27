@@ -330,6 +330,10 @@ OCR work merely because an initial coverage addition exists.
   original positions; the vessel question now allows for perforated end walls
   and describes reduced resistance instead of completely unobstructed flow.
   The pinned GCSE source is unchanged; wider lesson review remains open.
+- Differentiation examples: identified the xylem vessels in the credited
+  photograph as vessel elements, and scoped the copied repair-and-replacement
+  example to adult humans rather than assuming every animal stops growing.
+  Original teaching and question positions remain; wider review stays open.
 - Muscle-cell wording in both copied lessons: corrected the inherited claim
   that protein fibres themselves shorten. The teaching now says filaments
   slide past one another, allowing the cell to shorten; related distractor
