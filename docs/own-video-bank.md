@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (65)
+## Files (71)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -93,3 +93,9 @@ Added 20 December 2026, credit "Author's own video": zip wire ride and rope swin
 Placed with the credit "Author's own video" (linking to /terms/): seedlings turning in a time-lapse (A-level tropisms), fallow deer in the rut (A-level species and courtship), thermal imaging camera (A-level homeostasis; a still from it is in GCSE Physics `p6-uses` as `infrared-camera-and-screen.webp`), locust on glass (A-level insect gas exchange). Drawn model animations carry no credit.
 
 Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3 forces), drone hovering and descending (GCSE Physics resultant force), bumblebee on blossom (GCSE interdependence; KS3 reproduction), logs burning in a wood stove (GCSE exothermic reactions). The Marmore Falls rainbow is in the KS3 light and sound lesson and is the starting clip of the KS3 rainbow Challenge. The Cartesian diver is the clip for the KS3 gas pressure Challenge (see KS3 Challenge in docs/learning-and-ui-standards.md). Not placed yet because no lesson text makes the point: river weir, coral, hermit crabs and rock pool anemones.
+| `own-web-on-tree-trunk.mp4` | 720 x 1280 | 7.1 s | sheet of silk web over a tree trunk, probably made by caterpillars such as ermine moths. Added 27 December 2026. |
+| `own-ladybird-walking-on-stem.mp4` | 720 x 1280 | 18.8 s | seven-spot ladybird walking along a willow-like stem onto a leaf. Added 27 December 2026. |
+| `own-bee-on-flower.mp4` | 720 x 1280 | 9.8 s | bee feeding on a pale flower. Possible use: pollination. Added 27 December 2026. |
+| `own-aphids-and-ants-on-stem.mp4` | 720 x 1280 | 20.4 s | dense colony of dark aphids on a stem with ants among them. Used: GCSE b2-transpiration (translocation). Added 27 December 2026. |
+| `own-caterpillar-web-on-blossom.mp4` | 720 x 1280 | 18.9 s | silk web with caterpillars on a flowering tree, probably bird cherry ermine moth, then ladybirds on the leaves. Possible use: defence, food chains. Added 27 December 2026. |
+| `own-fly-on-windowsill.mp4` | 720 x 1280 | 9.6 s | fly on a white windowsill, moving on its back. Added 27 December 2026. |

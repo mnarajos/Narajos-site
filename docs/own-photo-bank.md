@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (471 numbers)
+## Files (493 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -500,3 +500,25 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-469.webp` | 1255 x 1169 | Evening sky with stars, including Orion rising and two bright stars side by side high up (Castor and Pollux), above a dark tree line. A roof edge is cropped out. No place recorded. Added 27 December 2026. |
 | `own-470.webp` | 960 x 1280 | Evening sky full of stars above winter trees: Orion's Belt low left, the Pleiades right, and Jupiter as the brightest point (Jupiter in Taurus dates it to about winter 2024 to 2025). No place recorded. Used: GCSE p8-solar. Added 27 December 2026. |
 | `own-471.webp` | 1280 x 519 | Extension lead with four UK sockets, three in use, red indicator light. Used: GCSE p2-series. Added 27 December 2026. |
+| `own-472.webp` | 720 x 1280 | Harlequin ladybird with plain orange wing cases on a fingertip. Used: part A of the composite in GCSE b6-variation. Added 27 December 2026. |
+| `own-473.webp` | 720 x 1280 | Seven-spot ladybird on fingers, grass behind. Added 27 December 2026. |
+| `own-474.webp` | 960 x 1280 | Red beetle with four black spots and long antennae on a palm: probably a false ladybird (Endomychus coccineus), not a true ladybird (not confirmed). Possible use: classification. Added 27 December 2026. |
+| `own-475.webp` | 960 x 1280 | Ladybird with many spots on a young leaf, probably a harlequin. Added 27 December 2026. |
+| `own-476.webp` | 720 x 1280 | Two-spot ladybird on a buddleia leaf. Added 27 December 2026. |
+| `own-477.webp` | 720 x 1280 | Harlequin ladybird with many spots on a pebble. Used: part C of the composite in GCSE b6-variation. Added 27 December 2026. |
+| `own-478.webp` | 1280 x 1280 | Black ladybird with red patches on fingers (harlequin or a dark two-spot; ASK or check before naming). Added 27 December 2026. |
+| `own-479.webp` | 960 x 1280 | Close-up of a seven-spot ladybird on bark beside a leaf. Possible use: classification, predators, biological control. Added 27 December 2026. |
+| `own-480.webp` | 960 x 1280 | Harlequin ladybird with a few small spots on a thumb. Used: part B of the composite in GCSE b6-variation. Added 27 December 2026. |
+| `own-481.webp` | 960 x 1280 | Red mite with eight legs on a white surface. Possible use: classification (arachnids have eight legs). Added 27 December 2026. |
+| `own-482.webp` | 960 x 1280 | Orange leaf beetle with thick hind legs, probably a flea beetle. Possible use: classification, adaptations. Added 27 December 2026. |
+| `own-483.webp` | 960 x 1280 | Earwig on a leaf, with pincers. Possible use: decomposers, classification. Added 27 December 2026. |
+| `own-484.webp` | 960 x 1280 | Grey insect or shed skin upside down on a hogweed leaf (ASK what it is). Added 27 December 2026. |
+| `own-485.webp` | 960 x 1280 | The same grey insect or shed skin, closer (ASK). Added 27 December 2026. |
+| `own-486.webp` | 960 x 1280 | The same grey insect or shed skin, another view (ASK). Added 27 December 2026. |
+| `own-487.webp` | 960 x 1280 | Red beetle with black legs, probably a red-headed cardinal beetle. Used: flashcard (arthropods). Added 27 December 2026. |
+| `own-488.webp` | 960 x 1280 | Green beetle with swollen hind legs on white flowers, probably a male thick-legged flower beetle. Possible use: pollination, differences between males and females. Added 27 December 2026. |
+| `own-489.webp` | 960 x 1280 | Small winged insect on a yellow sticky trap. Possible use: sampling insects, pest control. Added 27 December 2026. |
+| `own-490.webp` | 1280 x 1280 | Dragonfly on a rusty chain, colour enhanced. Possible use: insects, classification. Added 27 December 2026. |
+| `own-491.webp` | 960 x 1280 | Dragonfly on a rusty chain, probably a female or young darter. The chain below it is cropped for GCSE c10-corrosion, KS3 chemical reactions and a flashcard. Added 27 December 2026. |
+| `own-492.webp` | 720 x 1280 | Pale ladybird with many spots on a dead flower head. Added 27 December 2026. |
+| `own-493.webp` | 720 x 1280 | Harlequin ladybird with many spots on a buddleia leaf. Added 27 December 2026. |

@@ -61,8 +61,8 @@ export const gcseLearnPhotos = {
       note: "A precipitate is a solid that forms in a solution. This one is white. Its colour, and the reagents added, help you to name the ion."}
   ],
   "c10-corrosion": [
-    {after: 0, id: "rusty-chain-in-rain", title: "A rusty chain",
-      note: "This iron chain has been left wet in the air. Both water and oxygen are needed for it to rust."}
+    {after: 0, id: "rusty-chain-on-grass", title: "A rusty chain",
+      note: "This iron chain has been left outside, in the air and the rain. Both water and oxygen are needed for it to rust."}
   ],
   "c10-alloys": [
     {after: 0, id: "bronze-lion-statue", title: "A bronze statue",
@@ -243,7 +243,8 @@ export const gcseLearnPhotos = {
   "b2-transpiration": [
     {after: 0, build: plantTransport},
     {after: 1, id: "xylem-cells-thick-red-walls", title: "Xylem cells in a plant",
-      note: "The large cells with thick, red-stained walls and empty centres are xylem cells. The walls are strengthened with lignin."}
+      note: "The large cells with thick, red-stained walls and empty centres are xylem cells. The walls are strengthened with lignin."},
+    {after: 3, animation: "own-aphids-and-ants-on-stem"}
   ],
   "p2-resistance": [
     {after: 2, build: voltmeterParallel},
@@ -941,6 +942,8 @@ export const gcseLearnPhotos = {
   "b6-variation": [
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
     note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
+    {after: 1, id: "harlequin-ladybirds-three-patterns", title: "One species, different patterns",
+    note: "A, B and C are all harlequin ladybirds. They belong to the same species, but the number of spots varies from none to many. Differences between members of a species are called variation."},
     {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
     note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
     {after: 2, id: "peppered-moths-dark-and-pale", title: "Two forms of the peppered moth",
