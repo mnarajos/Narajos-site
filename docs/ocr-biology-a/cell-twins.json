@@ -1512,20 +1512,20 @@
     {
       "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
-      "ocr": "6c35dec34216a2df148b100c8cb72794672ac37889b794d32959f8442ae1af93",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
+      "ocr": "dd614e9c95711b40d5216eb263bf9de60226f5c72a00c18537b25ee70b4ce19f",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; the latest bank change adds nucleic-acid hydrolysis. No AQA cells lesson change is needed."
     },
     {
       "id": "eukaryotic",
       "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
-      "ocr": "b01e295e3a83221bd21c27132245eed454acb554e39d3af15eee87b3eb8fb308",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
+      "ocr": "fc9772657768939ad5e1fe801eb1c5abbb5f48319e04bbf041aed28d77f1479f",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; the latest bank change adds nucleic-acid hydrolysis. No AQA cells lesson change is needed."
     },
     {
       "id": "prokaryotic",
       "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
-      "ocr": "84ee3fbd13269df11195022d50b2088446267210eb45e3aded4e5ce94b887081",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
+      "ocr": "daa40a5d986960ca8148f389dd684a7d6e97d193064ebbec1e68c9b144a63b9f",
+      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; the latest bank change adds nucleic-acid hydrolysis. No AQA cells lesson change is needed."
     }
   ]
 }
