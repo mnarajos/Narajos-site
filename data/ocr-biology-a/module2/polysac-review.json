@@ -201,7 +201,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "Humans make amylase but are unable to digest cellulose. What is the best explanation?",
+      "q": "Human digestive enzymes include amylase, but they do not hydrolyse cellulose. What is the best explanation?",
       "opts": [
         "Its active site is not complementary to cellulose",
         "Cellulose contains no glycosidic bonds to hydrolyse",
@@ -215,7 +215,7 @@
         "Cellulose is a polysaccharide.",
         "Cellulose is insoluble."
       ],
-      "why": "Amylase hydrolyses glycosidic bonds between α-glucose molecules. The different shape of chains of β-glucose is not complementary to its active site.",
+      "why": "Amylase hydrolyses α-glycosidic bonds in starch. The arrangement of β-glucose units in cellulose is not complementary to its active site.",
       "hintPrompt": "Think about the first step in an enzyme-catalysed reaction. Compare how the arrangement of the glucose units could affect that step.",
       "nomnem": true
     },
@@ -278,14 +278,14 @@
       "err": true,
       "tier": "H",
       "q": "A student wrote this about digestion. Tap the word that is wrong.",
-      "text": "Amylase hydrolyses the glycosidic bonds in starch. The product of this reaction is glucose.",
+      "text": "In the simplified model of starch digestion, amylase hydrolyses starch into glucose.",
       "asks": [
         [
           "Tap the word that is wrong.",
           "glucose"
         ]
       ],
-      "why": "Amylase hydrolyses starch to maltose. A second enzyme, membrane-bound maltase, then hydrolyses maltose to glucose.",
+      "why": "In this simplified model, amylase breaks starch into maltose; maltase hydrolyses maltose to glucose. Amylase can also produce other short sugars.",
       "hintPrompt": "Track the enzyme actually named and its immediate product. Keep the first stage of starch digestion separate from the final absorbable products.",
       "nomnem": true
     },
@@ -474,7 +474,8 @@
     "Added a new, explicitly original working Challenge because the copied AQA source has no separate Challenge set; review remains open.",
     "Identified the separate AQA polymer-specificity pilot and independent practice after the initial general Challenge-engine capture; their complete source is preserved in enzyme-support-source.json and adaptation remains open.",
     "Adapted and linked the complete copied polymer-specificity Learn/Challenge pilot and independent practice as hidden OCR working activities with separate progress; scientific review remains open.",
-    "Narrowed the chitin application feedback to avoid a blanket claim about every structural polysaccharide."
+    "Narrowed the chitin application feedback to avoid a blanket claim about every structural polysaccharide.",
+    "Qualified the amylase and cellulose example and identified the simplified starch-digestion model."
   ],
   "challenge": {
     "teaching": "<p>Starch and glycogen store energy; cellulose is structural. Amylose is unbranched, amylopectin and glycogen branch, and cellulose chains are linked by hydrogen bonds.</p>",
@@ -668,7 +669,7 @@
     {
       "position": 9,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(e–g); individual science and source-attribution review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(f–g): qualified enzyme specificity or the simplified starch-digestion example; wider review remains open."
     },
     {
       "position": 10,
@@ -688,7 +689,7 @@
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(e–g); individual science and source-attribution review remains open."
+      "evidence": "OCR H420 v4.1 2.1.2(f–g): qualified enzyme specificity or the simplified starch-digestion example; wider review remains open."
     },
     {
       "position": 14,

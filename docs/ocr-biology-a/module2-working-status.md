@@ -86,3 +86,7 @@ OCR work merely because an initial coverage addition exists.
   including the credited photo question. Qualified the glycerol-based model,
   polymer comparison, tail packing and emulsion-test context. Figures and
   linked activities still need individual review.
+- Polysaccharides: compared all 18 working Revise positions with OCR
+  2.1.2(e–g). Qualified the cellulose-digestion and amylase examples and
+  narrowed a claim about chitin. The credited leaf photograph, figures and
+  linked Challenge still need their individual review.
