@@ -14,7 +14,8 @@
       "DNA stores genetic information, while RNA has several roles in gene expression and protein synthesis. Ribosomes contain ribosomal RNA alongside proteins.",
       "A nucleotide is made of a <b>pentose sugar</b>, a <b>nitrogen-containing organic base</b> and a <b>phosphate group</b>.",
       "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
-      "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. A phosphodiester bond is a covalent bond formed between the phosphate group of one nucleotide and the pentose of another. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA."
+      "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. A phosphodiester bond is a covalent bond formed between the phosphate group of one nucleotide and the pentose of another. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA.",
+      "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA."
     ],
     "gate": "Base pairing underpins replication, protein synthesis (topic 4) and gene expression (topic 8).",
     "st": 1,
@@ -425,7 +426,7 @@
         ],
         [
           "Peptide bond",
-          "Two amino acids"
+          "Two amino acids joined in a condensation reaction"
         ],
         [
           "Phosphodiester bond",
@@ -449,7 +450,7 @@
         ],
         [
           "Peptide bond",
-          "Two amino acids"
+          "Two amino acids joined in a condensation reaction"
         ],
         [
           "Phosphodiester bond",
@@ -468,14 +469,17 @@
       "q": "Heating DNA to 95 °C separates the two strands, but each strand stays in one piece. Which explanation fits?",
       "opts": [
         "Hydrogen bonds between complementary bases break; phosphodiester bonds do not",
-        "Phosphodiester bonds between the nucleotides break, so the two strands separate"
+        "Phosphodiester bonds between the nucleotides break, so the two strands separate",
+        "Both hydrogen bonds and phosphodiester bonds break",
+        "Neither hydrogen bonds nor phosphodiester bonds break"
       ],
       "a": 0,
       "q2": "What makes it the right explanation?",
       "opts2": [
         "Hydrogen bonds hold the strands together; phosphodiester bonds hold each strand",
         "Phosphodiester bonds are weaker than hydrogen bonds, so they break first",
-        "Each strand is held together by hydrogen bonds between its neighbouring bases"
+        "Each strand is held together by hydrogen bonds between its neighbouring bases",
+        "Ester bonds connect complementary DNA bases"
       ],
       "a2": 0,
       "why": "Phosphodiester bonds form each strand’s sugar–phosphate backbone. Hydrogen bonds between bases hold the two strands together.",
@@ -502,6 +506,27 @@
       ],
       "hint": "Which part of a nucleotide contains nitrogen?",
       "why": "The bases contain nitrogen. Complementary bases are joined by hydrogen bonds in the middle of the molecule. The sugar–phosphate backbone of each strand is on the outside."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair of bases are purines?",
+      "opts": [
+        "Adenine and guanine",
+        "Cytosine and thymine",
+        "Thymine and uracil",
+        "Cytosine and uracil"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Cytosine and thymine are pyrimidines.",
+        "Thymine and uracil are pyrimidines.",
+        "Cytosine and uracil are pyrimidines."
+      ],
+      "why": "Adenine and guanine are purines; cytosine, thymine and uracil are pyrimidines.",
+      "hintPrompt": "Recall which bases have the double-ring structure.",
+      "nomnem": true
     }
   ],
   "photos": {
@@ -852,10 +877,18 @@
       "position": 20,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.3(a,b,d); individual review remains open."
+    },
+    {
+      "position": 21,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.3(a) explicitly requires identification of purines and pyrimidines."
     }
   ],
   "changes": [
     "Copied the complete AQA lesson before OCR adaptation.",
-    "Applied the owner’s chosen phosphodiester-bond wording to the original teaching and bond-identification feedback."
+    "Applied the owner’s chosen phosphodiester-bond wording to the original teaching and bond-identification feedback.",
+    "Added initial purine and pyrimidine teaching and original practice required by OCR; full structure and practical review remain open.",
+    "Clarified the peptide-bond match using the owner’s chosen condensation-reaction wording.",
+    "Added fourth answer choices to the copied bond comparison."
   ]
 }

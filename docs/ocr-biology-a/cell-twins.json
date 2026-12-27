@@ -452,25 +452,60 @@
         "scripts/build-ocr-lipids-vocabulary.mjs",
         "data/ocr-biology-a/module2/source-code/alevel-index.html"
       ]
+    },
+    {
+      "id": "module2-nucleic",
+      "aqaTopic": "a1",
+      "aqaConcept": "nucleic",
+      "aqaLearnSource": "public/alevel/index.html",
+      "ocr": "public/ocr-biology-a/module2/nucleic/",
+      "sources": [
+        "public/alevel/catchup-figures.js",
+        "public/alevel/catchup-molecules-figures.js",
+        "public/alevel/catchup-biomolecule-extra-figures.js",
+        "public/alevel/lesson-challenges/topic1.js",
+        "public/alevel/lesson-challenges/engine.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/photo-questions.js",
+        "public/assets/catchup-visuals.js",
+        "public/alevel/catchup-nucleic-comparison.js"
+      ],
+      "snapshot": "data/ocr-biology-a/module2/nucleic-source.json",
+      "examTipsFile": "public/ocr-biology-a/module2/nucleic/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module2/nucleic-review.json",
+      "vocabularyGroup": "nucleic",
+      "reviseFiles": [
+        "public/ocr-biology-a/cells/revise/index.html",
+        "public/ocr-biology-a/cells/revise/questions.js",
+        "public/ocr-biology-a/cells/revise/photos.js",
+        "scripts/ocr-revise-prototype.mjs",
+        "scripts/build-ocr-cells-revise.mjs",
+        "public/ocr-biology-a/module2/nucleic/trial.js",
+        "public/ocr-biology-a/module2/nucleic-vocabulary.js",
+        "scripts/build-ocr-nucleic-vocabulary.mjs",
+        "data/ocr-biology-a/module2/source-code/alevel-index.html"
+      ]
     }
   ],
   "exceptions": [
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "654960636aba9f04667961cb2720e7e9be4482650439cfd576ea14db63381135",
+      "ocr": "6e2b70ffbd4025a6f0e242c2dce7f3e7acf300fc0fdd3af5b14353347dea55f4",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "17fd74bca1acd777b7b870806bcd08244754ba37fe601f09375fe33b80a6388e",
+      "ocr": "3121b4b4baf35da70214eaac319285c6d4deb34b29de538c70240bcfbd58dc8c",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "547b799f64d5306f283057b3fbe6ed42bef80fcdd1cdacdc53e8c9ca86032d1d",
+      "ocr": "e00c0fab90474370d241439a5580afb75add6099e6dbf5c07b70d6f250016afa",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]
