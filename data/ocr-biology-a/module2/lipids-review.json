@@ -74,7 +74,7 @@
       "tier": "F",
       "mode": "spot",
       "fig": "triglycS",
-      "q": "Tap the fatty acid with a cis double bond.",
+      "q": "Tap the unsaturated fatty acid.",
       "pts": [
         [
           300,
@@ -95,7 +95,7 @@
         "Bottom fatty acid chain"
       ],
       "a": 1,
-      "why": "The middle chain has a cis C=C double bond, which introduces a bend. The other two have only single bonds and are saturated.",
+      "why": "The middle chain has a C=C double bond, so it is unsaturated. The other two have only single bonds, so they are saturated.",
       "tip": "Tap one of the circles on the diagram.",
       "need": "Tap a circle on the diagram first.",
       "hint": "Look for a double line between two carbons in a chain.",
@@ -200,7 +200,7 @@
         "They are insoluble, which is why they do not affect water potential.",
         "Triglycerides contain no phosphate."
       ],
-      "why": "Fatty acids have a high ratio of hydrogen and carbon atoms to oxygen atoms. Overall oxidation transfers energy; breaking a C–H bond alone requires energy. Triglycerides are insoluble.",
+      "why": "Fatty acids have a high ratio of hydrogen and carbon atoms to oxygen atoms compared with carbohydrate. Overall oxidation transfers energy; breaking a C–H bond alone requires energy. Triglycerides are insoluble.",
       "hintPrompt": "Relate the composition of fatty acid chains to the reactions of respiration. Explain an overall chemical change rather than assuming that breaking a bond alone releases energy.",
       "nomnem": true
     },
@@ -772,6 +772,7 @@
   "changes": [
     "Copied the full AQA lipid lesson before adaptation.",
     "Used OCR H420/01 June 2024 Q15 to clarify the energy comparison as hydrogen and carbon relative to oxygen.",
-    "Qualified source kink and packing examples to cis-unsaturated fatty acids rather than all unsaturated fatty acids; detailed figure review remains open."
+    "Qualified source kink and packing examples to cis-unsaturated fatty acids rather than all unsaturated fatty acids; detailed figure review remains open.",
+    "Kept the source diagram question as identification of an unsaturated chain: its bond drawing alone does not specify cis geometry."
   ]
 }
