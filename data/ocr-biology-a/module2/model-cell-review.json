@@ -105,6 +105,7 @@
         "A thick wall to protect it",
         "A small number of blood vessels"
       ],
+      "setOk": true,
       "a": [
         0,
         1,
@@ -212,6 +213,7 @@
         "Answer B",
         "They would score the same"
       ],
+      "setOk": true,
       "fixed": true,
       "a": 2,
       "q2": "Why do the two answers include the same two relevant ideas?",
@@ -297,6 +299,7 @@
         "Yes",
         "No"
       ],
+      "setOk": true,
       "a": 1,
       "q2": "Which is the best reason?",
       "opts2": [
