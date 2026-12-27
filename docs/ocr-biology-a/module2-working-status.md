@@ -315,6 +315,7 @@ OCR work merely because an initial coverage addition exists.
   rather than the only mechanism. Checked the Challenge at mobile and desktop
   widths and exercised all practice questions and accessibility checks.
 - Differentiation: adapted the copied Learn and Revise material to distinguish differentiated animal cells from adult stem cells, which can continue to produce specialised cells. Reworked the plant-cutting explanation so it does not attribute the loss of a human finger to one simplistic difference. All 18 differentiation Revise positions passed individual browser checks; one answer label was clarified afterwards without changing the answer. The copied Learn, figures, Challenge and Revise routes then passed at 390/1280 px. The original lesson positions remain; broader review is still open.
+- Specialised-cell and differentiation visuals: visually checked the copied muscle diagram, neuron, root-hair and xylem photographs at phone width. The OCR muscle caption now says filaments slide past one another, consistent with the teaching; the source-caption issue is prepared for a separate AQA follow-up. The neuron caption says its branches help it connect to other nerve cells. Broader lesson review remains open.
 - Specialised cells and differentiation Learn: the copied per-option feedback
   is now displayed after an incorrect answer and restored after a reload.
   Corrected the copied explanations about mitochondria, DNA replication,
