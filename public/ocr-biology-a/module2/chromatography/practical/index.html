@@ -905,7 +905,7 @@ const SECTIONS=[
    {t:"An uneven or poorly marked front, for example from evaporation without a bung",re:[/front/i,/evapor/i,/bung|lid/i]},
    {t:"Conditions differ from the published ones: solvent mixture, paper, temperature",re:[/temperature|paper|composition|mixture|conditions/i]},
    {t:"Rf varies a little between runs, so repeat and use a mean",re:[/repeat|mean|average/i]}],
-  model:"Judging the centre of a spot and the position of the front is uncertain by about a millimetre, which changes Rf by about 0.01 to 0.02. If the tube was not closed, evaporation can make the front uneven. The published value may have been measured with a slightly different solvent mixture, paper or temperature. Rf values vary a little between runs, so repeats and a mean give a better comparison."}]},
+  model:"Judging the centre of a spot and the position of the front introduces measurement uncertainty. Its effect on Rf depends on the distances measured. If the tube was not closed, evaporation can make the front uneven. The published value may have been measured with a slightly different solvent mixture, paper or temperature. Rf values vary a little between runs, so repeats and a mean give a better comparison."}]},
 
 {phase:"Apply",name:"Unfamiliar chromatograms",model:"chr",help:false,intro:"New diagrams with less support. Use the information given; measure carefully, to the centre of each spot.",tasks:[
  {id:"a1",type:"num",panel:{diag:"tlc"},noGuides:true,title:"A thin-layer plate",skill:"Calculate Rf on a thin-layer plate",hint:"Which two distances start at the same line, and which belongs in the denominator?",

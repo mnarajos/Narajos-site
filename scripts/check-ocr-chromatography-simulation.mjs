@@ -27,11 +27,12 @@ try {
   await page.locator('[data-act="lock"]').click();
   await page.locator('input[name="cspeed"][value="fast"]').check({ force: true });
 
+  // Animation runs in real time and can slow substantially while another browser job is active.
   async function startTo(front) {
     await page.locator("#cstart").click();
-    await page.waitForFunction(n => parseFloat(document.querySelector("#cfront").textContent) >= n, front, { timeout: 15000 });
+    await page.waitForFunction(n => parseFloat(document.querySelector("#cfront").textContent) >= n, front, { timeout: 45000 });
     await page.locator("#cremove").click();
-    await page.waitForFunction(() => document.querySelector("#cstate").textContent === "Removed", null, { timeout: 6000 });
+    await page.waitForFunction(() => document.querySelector("#cstate").textContent === "Removed", null, { timeout: 20000 });
   }
   async function finish(markFront = true, markSpots = true) {
     if (await page.locator("#cmark").isEnabled()) await page.locator(markFront ? "#cmark" : "#cskipfront").click();
@@ -153,7 +154,7 @@ try {
   assert.equal(await page.locator("#msvg ellipse").count(), 0);
   assert.match(await page.locator("#results tbody tr").last().innerText(), /no spots recorded/i);
   await page.locator("#cstart").click();
-  await page.waitForFunction(() => document.querySelector("#cfront").textContent === "Unavailable", null, { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#cfront").textContent === "Unavailable", null, { timeout: 45000 });
   await page.locator("#cremove").click();
   await page.waitForFunction(() => document.querySelector("#cstate").textContent === "Removed");
   assert.equal(await page.locator("#cmark").isEnabled(), false);
@@ -179,7 +180,7 @@ try {
   assert.equal(restored.cr.id, before.cr.id);
   assert.equal(restored.cr.t, before.cr.t);
   await page.locator("#cstart").click();
-  await page.waitForFunction(t => JSON.parse(localStorage.getItem("narajos.ocr-a.biology.chromatography.simulation-v2")).cr.t > t, before.cr.t, { timeout: 4000 });
+  await page.waitForFunction(t => JSON.parse(localStorage.getItem("narajos.ocr-a.biology.chromatography.simulation-v2")).cr.t > t, before.cr.t, { timeout: 10000 });
   const liveRun = await stored();
   await page.reload();
   assert.equal(await page.locator("#cstate").innerText(), "Paused");
@@ -187,7 +188,7 @@ try {
   assert.equal(interrupted.cr.id, liveRun.cr.id);
   assert(interrupted.cr.t >= liveRun.cr.t);
   await page.locator("#cstart").click();
-  await page.waitForFunction(t => JSON.parse(localStorage.getItem("narajos.ocr-a.biology.chromatography.simulation-v2")).cr.t > t, interrupted.cr.t, { timeout: 4000 });
+  await page.waitForFunction(t => JSON.parse(localStorage.getItem("narajos.ocr-a.biology.chromatography.simulation-v2")).cr.t > t, interrupted.cr.t, { timeout: 10000 });
 
   // Losing evidence clears its answer and completion together, with a visible notice.
   data = await stored(); data.state.sec = 0; data.state.adv = { l1: true, l2: true, l3: true, l4: true, l5: true };
