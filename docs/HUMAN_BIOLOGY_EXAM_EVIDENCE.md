@@ -435,3 +435,4 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: insulin diagram step 4 added, glucose uptake through transporters into a muscle cell.
 - 2026-12-27: replaced the reproductive tissue schematic with labels on the three real micrographs; redrew the epithelium, colon water and walking diagrams; removed the second reflex arc drawing.
 - 2026-12-27: took five icon pictures off F171 lessons (journey plan, care timeline, reflux with meal and bed, fastener aid, examination icons); the lesson text already makes each point.
+- 2026-12-27: two-antibodies challenge revised so both antibodies increase uptake and only P neutralises (example data).
