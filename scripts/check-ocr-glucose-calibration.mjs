@@ -263,6 +263,7 @@ try {
  await checkInvestigation(320,820);
  if(process.env.RP11_INVESTIGATION_ONLY!=='1'){
  await page.goto(url);await fresh();
+ const dilutionPrompt=await page.evaluate(()=>window.__rp11.SECTIONS.flatMap(section=>section.tasks).find(task=>task.id==='h5').v[0].q);assert.match(dilutionPrompt,/cover concentrations up to about 40/i);
  // A previously saved run keeps its readings and assessment evidence under the new labels.
  const oldReadings=await page.evaluate(()=>{
   const d=JSON.parse(localStorage.getItem('narajos.ocr-a.biology.tests.calibration.v1')),r=window.__rp11.simRun(window.__rp11.CSTD,27),old={Jo:'Tom',Sam:'Dick',Liv:'Harry'};

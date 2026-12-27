@@ -34,6 +34,8 @@ replace('Z would read close to zero, and errors are multiplied by 100.', 'It may
 replace('Z: above the top standard, so it cannot be read or extrapolated', 'Z: above the top standard, so extrapolation would not give a reliable estimate');
 replace('Z read above the top standard, so it could not be read or extrapolated;', 'Z read above the top standard, so extrapolation would not give a reliable estimate;');
 replace('The 0 tube is the bluest tube, so every other tube absorbs less than the blank and reads below zero. The calibration still works, because standards and samples share the blank; some procedures use water instead to keep readings positive.', 'In this model the 0 tube is the bluest, so the other tubes absorb less than the blank and have negative readings. A colorimeter must be able to display those readings for this calibration to work. Some procedures use water as the blank instead.');
+// Make the chosen dilution criterion explicit; another dilution can be reasonable with different information.
+replace("You do not know how far above 10 mmol dm⁻³ Z is. Which dilution is the best first choice?", "Your first dilution should cover concentrations up to about 40 mmol dm⁻³ without making the sample unnecessarily dilute. Which choice fits that aim?");
 // Preserve the complete multi-select sets; the source's five-option single-choice
 // task is reduced to four, with the fifth option's teaching retained in feedback.
 for(const tail of [
