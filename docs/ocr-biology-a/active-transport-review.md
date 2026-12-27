@@ -78,5 +78,8 @@ included in the twin gate. Neither OCR pull request has been merged.
 The source lesson also links to a separate co-transport independent-practice
 activity. Its complete HTML, marking and refresher scripts, and all seven
 original diagrams have now been copied under `source-code/co-transport/` and
-are checked against the pinned source. They still need OCR-specific adaptation
-and testing before this working lesson can be considered complete.
+are checked against the pinned source. Its hidden OCR working route now keeps
+all seven practice questions and separates its return link and progress from
+AQA. The pump and co-transporter explanations distinguish direct ATP use from
+the gradient's indirect ATP dependence. All seven questions have had an initial
+scientific review and browser checks; the broader lesson review remains open.

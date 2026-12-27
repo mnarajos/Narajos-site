@@ -1512,20 +1512,20 @@
     {
       "id": "microscopy",
       "aqa": "7b95cb92c8c6d53e24f91f44a9697b80718cd530c614145d923457576074ee2b",
-      "ocr": "e7d74ae8288eea24ea954e72af33f141dcb06225548e72f8d96d1788f7390f1b",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes."
+      "ocr": "59d98c1fca55ac023c3d17adea556159c93638cbe366dbc4143e7cd65505adc5",
+      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "21a797e8f4a6793069b77da1b13101259cbc1d4459a612f0a79b2a42f63bbd4c",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes."
+      "ocr": "6f3c9460e81d0b9ac840006939ec71ed029d620d3e872da11672259923aaea29",
+      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "592a633cb8f94b433420bf2f95678dd62a9e9e035eb82e40b9dd8cc7db376702",
-      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes."
+      "ocr": "490398cb1cd0c61ae691625bbd703cc4bd6caefb6b7b76cc6e1d35a3942daa9d",
+      "reason": "OCR-only Module 2 banks, return routes and word help extend the shared OCR shell; the latest question-bank changes affect specialised cells and differentiation. The AQA cell lessons do not require changes. The latest OCR-only change scopes microvilli to ileum epithelial cells."
     }
   ]
 }

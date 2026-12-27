@@ -411,7 +411,7 @@ window.OcrCellCopy = {
       "<b>Active transport</b> moves substances against their concentration gradient, using <b>carrier proteins</b> and energy from the hydrolysis of <b>ATP</b>.",
       "<b>Co-transport</b>: a carrier protein moves two substances together. The movement of one down its gradient drives the other against its gradient.",
       "Absorption of glucose in the ileum: the sodium–potassium pump uses ATP directly to move sodium ions out of epithelial cells, keeping their sodium concentration low. Sodium ions move into the cell down their electrochemical gradient through a co-transporter, carrying glucose with them. The co-transporter does not use ATP directly. Glucose then moves into the blood by facilitated diffusion.",
-      "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>.",
+      "Ileum epithelial cells adapted for rapid absorption have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>.",
       "<b>Endocytosis</b> brings material into a cell in a vesicle; <b>exocytosis</b> releases vesicle contents when the vesicle fuses with the cell-surface membrane. Both require energy from ATP."
     ],
     "gate": "Co-transport is an example of indirect active transport, including absorption in the ileum.",
