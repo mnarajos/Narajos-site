@@ -2,10 +2,6 @@
   "status": "unchecked-source-copy-not-for-learner-display",
   "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
   "files": {
-    "public/alevel/index.html": {
-      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/index.html",
-      "sha256": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d"
-    },
     "public/alevel/questions/a4.js": {
       "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/questions/a4.js",
       "sha256": "21d136aa9ba113f1db8243dbb8b72c6e11b71a42d0f31d56eb98a9acfec82e3f"
