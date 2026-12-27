@@ -107,6 +107,7 @@ OCR work merely because an initial coverage addition exists.
   and aligned the exon, intron and non-protein-coding wording with the copied
   figure. The linked activities and individual mark-scheme coverage still need
   further review.
+- Transcription and translation Learn summaries: reviewed the copied key ideas and take-home messages. Nuclear transcription is now identified as transcription of nuclear genes, and the initiating tRNA is paired with the start codon rather than an unspecified first codon. AQA topic numbers were removed from the OCR translation link. Visually checked the ten copied code, transcription and translation figures at phone width; the shared overview now describes RNA processing and splicing only where introns are present, and the peptide diagram identifies its simplification. Source assets remain unchanged; linked activities and wider review remain open.
 - Transcription: compared the 20 working Revise positions with OCR 2.1.3(g)
   and H420/03 June 2025 Q4(b). The examples now state when a gene has introns,
   distinguish a single gene's template from whole-DNA replication, and account
