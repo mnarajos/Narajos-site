@@ -29,7 +29,7 @@
       {"src": "/human-biology/organoid-context.svg", "width": 280, "height": 290, "compact": true, "alt": "A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.", "caption": "Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces the entire body's physiology."},
     ],
     "f170/2.1.1/0": [
-      {"src": "/human-biology/f170-alveolar-barrier.svg", "width": 280, "height": 295, "compact": true, "alt": "A schematic alveolar barrier separates air and capillary blood. Oxygen moves from air to blood and carbon dioxide moves in the opposite direction.", "caption": "Anatomy describes the thin barrier; physiology investigates processes such as gas movement across it. The layers are enlarged for clarity."},
+      {"src": "/human-biology/f170-alveolar-barrier.svg", "width": 280, "height": 288, "compact": true, "alt": "A schematic alveolar barrier separates air and capillary blood. Oxygen moves from air to blood and carbon dioxide moves in the opposite direction.", "caption": "Anatomy describes the thin barrier; physiology investigates processes such as gas movement across it. The layers are enlarged for clarity."},
     ],
     "f170/2.1.1/1": [
       {"src": "/human-biology/pulse-measurement-context.svg", "width": 280, "height": 300, "compact": true, "alt": "A resting person and a person after activity each lead to a clock, representing pulse counts over the same time interval with conditions recorded.", "caption": "Compare the two conditions when measuring pulse. This is a method, not a set of measured results."},
