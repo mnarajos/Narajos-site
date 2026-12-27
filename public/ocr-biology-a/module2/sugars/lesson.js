@@ -10,8 +10,8 @@ window.OcrSugarsCopy = {
     "key": [
       "A <b>monosaccharide</b> is a single sugar unit that can contribute to larger carbohydrates. Common examples are glucose, galactose, and fructose.",
       "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
-      "Disaccharides: <b>maltose</b> = α-glucose + α-glucose; <b>sucrose</b> = glucose + fructose; <b>lactose</b> = glucose + galactose.",
-      "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β.",
+      "<b>Maltose</b> contains two α-glucose units; <b>sucrose</b> contains glucose and fructose; <b>lactose</b> contains glucose and galactose.",
+      "D-glucose can form two cyclic isomers, <b>α-glucose</b> and <b>β-glucose</b>. In the standard orientation, the OH group on carbon 1 is below the ring in α and above it in β.",
       "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
       "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring."
     ],
@@ -22,12 +22,12 @@ window.OcrSugarsCopy = {
   "takeHome": [
     "Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
     "Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
-    "Glucose has two isomers: α-glucose has the OH on carbon 1 below the ring, β-glucose has it above.",
+    "D-glucose can form α- and β-glucose. In the standard orientation, the OH on carbon 1 is below the ring in α and above it in β.",
     "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
     "Glucose is a six-carbon hexose; ribose is a five-carbon pentose."
   ],
   "challenge": {
-    "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above the ring in β.</p>",
+    "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. In the standard orientation, α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above it in β.</p>",
     "tasks": {
       "su-lactose": {
         "route": "challenge",
@@ -55,9 +55,9 @@ window.OcrSugarsCopy = {
         ],
         "answer": "gal",
         "hints": [
-          "Maltose is glucose + glucose; sucrose is glucose + fructose."
+          "Maltose contains two glucose units; sucrose contains glucose and fructose units."
         ],
-        "correct": "Lactose = glucose + galactose.",
+        "correct": "Lactose contains glucose and galactose units.",
         "retry": "Sucrose contains fructose; maltose contains two glucose.",
         "model": "Glucose and galactose.",
         "next": "su-isomer"
@@ -88,18 +88,18 @@ window.OcrSugarsCopy = {
         ],
         "answer": "beta",
         "hints": [
-          "Look at carbon 1. In α-glucose the OH on carbon 1 is below the ring."
+          "Look at carbon 1. In this orientation, α-glucose has the OH on carbon 1 below the ring."
         ],
-        "correct": "The OH on carbon 1 is above the ring, so this is β-glucose.",
-        "retry": "α has the OH below the ring.",
+        "correct": "In this orientation, the OH on carbon 1 is above the ring, so this is β-glucose.",
+        "retry": "In this orientation, α has the OH below the ring.",
         "model": "β-glucose.",
         "next": "su-bond"
       },
       "su-bond": {
         "route": "challenge",
         "title": "Making sucrose",
-        "intro": "<p>Sugar cane makes sucrose from glucose and fructose.</p>",
-        "prompt": "Which reaction joins them, and which bond forms?",
+        "intro": "<p>Sucrose contains glucose and fructose units.</p>",
+        "prompt": "Which type of reaction joins the monosaccharides, and which bond forms?",
         "kind": "choice",
         "choices": [
           [
@@ -152,10 +152,10 @@ window.OcrSugarsCopy = {
         "prompt": "Explain why lactose-free milk tastes sweeter than ordinary milk, even though no sugar is added. (2 marks)",
         "kind": "written",
         "hints": [
-          "How many sugar molecules are there before and after?"
+          "Which monosaccharides form, and how sweet is glucose compared with lactose?"
         ],
         "criteria": "<p>Mark points:</p><ul><li>Lactase hydrolyses lactose into glucose and galactose.</li><li>There are now two monosaccharide molecules for every lactose molecule / glucose tastes sweeter than lactose.</li></ul>",
-        "model": "Lactase hydrolyses each lactose molecule into glucose and galactose. This doubles the number of sugar molecules, and glucose tastes sweeter than lactose, so the milk tastes sweeter without any sugar being added.",
+        "model": "Lactase hydrolyses each lactose molecule into glucose and galactose. Each lactose molecule produces two monosaccharide molecules, and glucose tastes sweeter than lactose, so the milk can taste sweeter without any sugar being added.",
         "next": "su-percent"
       },
       "su-percent": {
@@ -178,14 +178,14 @@ window.OcrSugarsCopy = {
       "su-evaluate": {
         "route": "challenge",
         "title": "Evaluate the label",
-        "intro": "<p>A lactose-free milk carton says: “Suitable for people with lactose intolerance. 0.1 g lactose per 100 cm³.” People with lactose intolerance produce little lactase.</p>",
+        "intro": "<p>A lactose-free milk carton says: “Suitable for people with lactose intolerance. 0.1 g lactose per 100 cm³.” Before treatment, the milk contained 4.8 g lactose per 100 cm³. People with lactose intolerance produce little lactase.</p>",
         "prompt": "A student says: “This milk contains no lactose, so it is completely safe for everyone with lactose intolerance.” Evaluate this statement. (3 marks)",
         "kind": "written",
         "hints": [
           "Is 0.1 g the same as none?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>The milk still contains some lactose (0.1 g per 100 cm³), so “no lactose” is wrong.</li><li>Most (about 98%) has been hydrolysed, so most people are unlikely to have symptoms.</li><li>People differ in how much lactase they make / how much milk they drink, so some may still have symptoms.</li></ul><p>Any three.</p>",
-        "model": "The milk is not lactose-free: it still has 0.1 g per 100 cm³. About 98% has been hydrolysed, so most people with lactose intolerance will probably be fine. But people differ in how much lactase they make and how much they drink, so it may not be safe for everyone.",
+        "criteria": "<p>Mark points:</p><ul><li>The milk still contains some lactose (0.1 g per 100 cm³), so “no lactose” is wrong.</li><li>Compared with the starting amount, about 98% has been hydrolysed; the lower lactose content may help some people.</li><li>People differ in how much lactase they make / how much milk they drink, so some may still have symptoms.</li></ul><p>Any three.</p>",
+        "model": "The milk still contains 0.1 g lactose per 100 cm³. Compared with the starting amount, about 98% has been hydrolysed. People differ in how much lactose they tolerate and how much they drink, so the figures cannot guarantee no symptoms for everyone.",
         "next": null
       }
     },

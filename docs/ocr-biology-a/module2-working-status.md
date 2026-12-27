@@ -95,6 +95,12 @@ OCR work merely because an initial coverage addition exists.
   and the 2024 H420/01 maltose mark scheme. Qualified diagram orientation,
   a glucose-residue explanation and the non-reducing disaccharide context.
   Figures and attached activities still need individual review.
+- Sugars Challenge and Learn: checked all seven copied tasks. Specified the
+  usual diagram orientation for α- and β-glucose, avoided implying that
+  sucrose manufacture in a plant directly joins free glucose and fructose,
+  and made the lactose example's starting concentration explicit. The
+  evaluation no longer claims the drink is symptom-free for most people or
+  decides how the label is legally defined. Linked activities remain open.
 - Lipids: compared all 22 working Revise positions with OCR 2.1.2(h–j,q),
   including the credited photo question. Qualified the glycerol-based model,
   polymer comparison, tail packing and emulsion-test context. Figures and
