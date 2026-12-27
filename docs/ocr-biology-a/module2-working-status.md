@@ -17,3 +17,18 @@ The specification crosswalk in `coverage.md` records the initial comparison
 with AQA source material. It must not be read as an up-to-date statement that
 an OCR lesson has passed review. Do not remove In development labels or merge
 OCR work merely because an initial coverage addition exists.
+
+## Review notes
+
+- Water and ions: compared all 23 working Revise positions with the OCR
+  specification (2.1.2(a,p) and the transport context in 3.1.2). The copied
+  feedback no longer presents AQA's four-ion selection as OCR's list, and the
+  cytoplasm and osmotic feedback have been qualified. Figures, original
+  Challenge and linked activity still need their own scientific review.
+- Biochemical tests: a copied Challenge explanation no longer refers to AQA's
+  numbered required practical as an OCR requirement. The separately linked
+  AQA handbook investigation is retained and explicitly identified as an
+  example; its original data remain attributed.
+- Stem cells: qualified self-renewal and patient-derived iPS wording, while
+  retaining the copied AQA lesson and its questions. Individual review remains
+  open.

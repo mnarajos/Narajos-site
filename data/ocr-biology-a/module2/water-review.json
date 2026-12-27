@@ -242,7 +242,7 @@
       "fb": [
         null,
         "Phosphate ions, not iron ions, are a component of ATP.",
-        "Iron ions are not involved in controlling osmosis.",
+        "This question concerns iron’s role in haemoglobin. Osmotic water movement depends on water potential.",
         "Sodium ions are used in the co-transport of glucose."
       ],
       "why": "Follow the chain: less iron → less haemoglobin → less oxygen to cells → less aerobic respiration → less ATP."
@@ -280,7 +280,7 @@
           0
         ],
         [
-          "Metabolic reactions take place in the cytoplasm because substances dissolve in it",
+          "Many metabolic reactions take place in the cytoplasm, where substances dissolve",
           2
         ]
       ],
@@ -487,12 +487,12 @@
     {
       "position": 12,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "OCR H420 v4.1 2.1.2(a,p) and 3.1.2: narrowed the copied osmotic feedback; full lesson review remains open."
     },
     {
       "position": 13,
       "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "evidence": "OCR H420 v4.1 2.1.2(a): qualified the copied cytoplasm example because not every metabolic reaction occurs in solution in the cytoplasm."
     },
     {
       "position": 14,
