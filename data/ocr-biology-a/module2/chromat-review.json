@@ -11,7 +11,8 @@
       "Place the paper in a solvent, with the origin <b>above</b> the solvent level. Remove before the solvent reaches the top and mark the <b>solvent front</b>.",
       "<b>Rf = distance moved by the pigment ÷ distance moved by the solvent</b>, both measured from the origin. Use the centre of the pigment spot. Compare with reference pigments run under the same conditions to help identify a pigment.",
       "Different pigments absorb different <b>wavelengths</b> of light, so having several lets a leaf absorb more light for photosynthesis.",
-      "In paper or thin-layer chromatography, substances separate because they differ in their interactions with the <b>stationary phase</b> and the moving solvent, the <b>mobile phase</b>."
+      "In paper or thin-layer chromatography, substances separate because they differ in their interactions with the <b>stationary phase</b> and the moving solvent, the <b>mobile phase</b>.",
+      "In paper chromatography, a sheet of paper stays in place. In thin-layer chromatography, a plate is coated with a thin layer of a stationary material such as silica. In both, a solvent moves as the mobile phase."
     ],
     "gate": "Rf is a ratio with no units. Its values range from 0 at the origin to 1 at the solvent front.",
     "st": 4,
@@ -353,6 +354,20 @@
       "a": 0,
       "why": "The mobile phase is the solvent that moves through the stationary phase.",
       "hint": "Which part moves and carries dissolved substances?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which setup is used for thin-layer chromatography?",
+      "opts": [
+        "A plate coated with a thin layer of silica",
+        "A sheet of paper with no coating",
+        "A beaker containing solvent only",
+        "A microscope slide with no stationary phase"
+      ],
+      "a": 0,
+      "why": "Thin-layer chromatography uses a plate coated with a thin layer of stationary material, such as silica.",
+      "hint": "Think about the stationary layer used on a plate."
     }
   ],
   "photos": {
@@ -477,6 +492,11 @@
     },
     {
       "position": 20,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; H420 v4.1 2.1.2(s)."
+    },
+    {
+      "position": 21,
       "status": "scope-review-in-progress",
       "evidence": "Original OCR-specific practice; H420 v4.1 2.1.2(s)."
     }
