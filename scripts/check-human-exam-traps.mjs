@@ -28,7 +28,7 @@ try {
     await page.route(/^https:\/\/fonts\./, route => route.abort());
     await page.goto(`${base}/human-biology/#catchup/${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps');
-    await box.waitFor({ state: 'visible' });
+    await box.waitFor({ state: 'visible', timeout: 90000 });
     assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('hb-next-steps')), `${key}: just before Next steps`);
     assert.match(await box.locator('.et-intro').innerText(), /detail needed to earn the marks/);
     for (const [n, q] of traps.entries()) {

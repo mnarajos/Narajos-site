@@ -11,6 +11,20 @@ const site=await servePublic();
 const browser=await chromium.launch({executablePath:!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined});
 const plain=text=>text.replace(/\u00a0/g,' ').replace(/\u2060/g,'');
 try{
+ // A value can overflow a narrow card without overflowing the viewport. It
+ // should wrap only when the complete value cannot fit that card.
+ const cardPage=await browser.newPage({viewport:{width:390,height:800}});
+ await cardPage.setContent(`<base href="${site.base}/"><div class="exam-traps" id="narrow" style="width:240px;font:32px sans-serif">520 beats per minute</div><div class="exam-traps" id="wide" style="width:360px;font:16px sans-serif">75 beats per minute</div><div class="exam-traps" id="zoom" style="width:240px;font:1rem sans-serif">520 beats per minute</div><script src="/assets/units-together.js"></script>`);
+ await cardPage.waitForFunction(()=>document.querySelector('#narrow .units-together')&&document.querySelector('#wide .units-together'));
+ await cardPage.waitForTimeout(200);
+ const cards=await cardPage.evaluate(()=>Object.fromEntries(['narrow','wide'].map(id=>{const el=document.getElementById(id),u=el.querySelector('.units-together');return [id,{width:el.clientWidth,scroll:el.scrollWidth,white:getComputedStyle(u).whiteSpace}]})));
+ assert(cards.narrow.scroll<=cards.narrow.width+1,'An oversized value must not overflow its exam card');
+ assert.equal(cards.wide.white,'nowrap','A value that fits remains together');
+ assert.equal(await cardPage.locator('#zoom .units-together').evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
+ await cardPage.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+ await cardPage.waitForFunction(()=>{const el=document.getElementById('zoom');return el.scrollWidth<=el.clientWidth+1;},{},{timeout:3000});
+ assert.equal(await cardPage.locator('#zoom .units-together').evaluate(el=>getComputedStyle(el).whiteSpace),'normal','The safety valve follows text-size changes');
+ await cardPage.close();
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto(site.base+'/');
