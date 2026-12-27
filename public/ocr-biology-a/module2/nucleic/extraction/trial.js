@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('dna-extraction-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');leave=window.OcrDnaExtraction.mount(host,{route:'challenge',task:p.get('task')});}window.addEventListener('hashchange',mount);mount();})();

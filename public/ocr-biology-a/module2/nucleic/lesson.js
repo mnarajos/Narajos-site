@@ -12,7 +12,8 @@ window.OcrNucleicCopy = {
       "A nucleotide is made of a <b>pentose sugar</b>, a <b>nitrogen-containing organic base</b> and a <b>phosphate group</b>.",
       "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
       "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. A phosphodiester bond is a covalent bond formed between the phosphate group of one nucleotide and the pentose of another. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA.",
-      "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA."
+      "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA.",
+      "In a <b>DNA extraction</b>, detergent disrupts cell membranes, salt can help DNA precipitate, and ethanol is added to precipitate the DNA so it can be spooled onto a glass rod. Protease can break down proteins associated with DNA. Animal cells have no cell walls, so grinding to break cell walls is unnecessary. <a href=\"/ocr-biology-a/module2/nucleic/extraction/\">Practise explaining DNA extraction · In development</a>."
     ],
     "gate": "Base pairing underpins replication, protein synthesis (topic 4) and gene expression (topic 8).",
     "st": 1,

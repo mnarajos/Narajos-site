@@ -505,7 +505,11 @@
         "public/ocr-biology-a/module2/nucleic/trial.js",
         "public/ocr-biology-a/module2/nucleic-vocabulary.js",
         "scripts/build-ocr-nucleic-vocabulary.mjs",
-        "data/ocr-biology-a/module2/source-code/alevel-index.html"
+        "data/ocr-biology-a/module2/source-code/alevel-index.html",
+        "public/ocr-biology-a/module2/nucleic/extraction/index.html",
+        "public/ocr-biology-a/module2/nucleic/extraction/pilot.js",
+        "public/ocr-biology-a/module2/nucleic/extraction/trial.js",
+        "docs/ocr-biology-a/dna-extraction-review.md"
       ]
     },
     {
@@ -1507,19 +1511,19 @@
     {
       "id": "microscopy",
       "aqa": "4dd75dca502d588b52227956a86012bae65f06888c24d01aaa62f8736b093bab",
-      "ocr": "df89a480901f5ad304e0f66aff4b49ff9648e518a5a177d729417f9548e7f2d1",
+      "ocr": "20c27ebc1b838071928ba223580118f571e0b8155865a11acbdc46f84543bcec",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "eukaryotic",
       "aqa": "d718e3e16b85875655d68b68a848e31131b91e3367d974870a0df98fb0b4f360",
-      "ocr": "d5447a46eaae4a4e4de6f289502d24af2d5133be0a12d63335704ba04a9620f9",
+      "ocr": "5c331e290d6446fce0c24647e28d62829a9747eef7e17a4d9755ba6162416dce",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     },
     {
       "id": "prokaryotic",
       "aqa": "7ea7769b0b1b6015f398c76dd417d9ffda0ad6e46a843843aeca6461741ffa7a",
-      "ocr": "bcb870f805bf5bfae181f53439e077306eb18af3f88cae2b3f50d657c2796889",
+      "ocr": "ad13c41cdb026499a7dddc3e13092f6df3bba291f3d65dcdd858e7a691b39416",
       "reason": "The hidden OCR Module 2 working banks, return routes and conditional word help extend the shared OCR shell; the AQA source is unaffected."
     }
   ]

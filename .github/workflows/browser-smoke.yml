@@ -824,6 +824,7 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test copied OCR practical and linked polymer activities
         run: |
+          node scripts/check-ocr-dna-extraction.mjs
           node scripts/check-ocr-chromatography-pilot.mjs
           node scripts/check-ocr-chromatography-simulation.mjs
           node scripts/check-ocr-chromatography-practice.mjs

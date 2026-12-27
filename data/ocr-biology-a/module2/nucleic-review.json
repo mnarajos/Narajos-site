@@ -15,7 +15,8 @@
       "A nucleotide is made of a <b>pentose sugar</b>, a <b>nitrogen-containing organic base</b> and a <b>phosphate group</b>.",
       "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
       "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. A phosphodiester bond is a covalent bond formed between the phosphate group of one nucleotide and the pentose of another. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA.",
-      "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA."
+      "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring. Thymine is found in DNA and uracil in RNA.",
+      "In a <b>DNA extraction</b>, detergent disrupts cell membranes, salt can help DNA precipitate, and ethanol is added to precipitate the DNA so it can be spooled onto a glass rod. Protease can break down proteins associated with DNA. Animal cells have no cell walls, so grinding to break cell walls is unnecessary. <a href=\"/ocr-biology-a/module2/nucleic/extraction/\">Practise explaining DNA extraction · In development</a>."
     ],
     "gate": "Base pairing underpins replication, protein synthesis (topic 4) and gene expression (topic 8).",
     "st": 1,
@@ -527,6 +528,62 @@
       "why": "Adenine and guanine are purines; cytosine, thymine and uracil are pyrimidines.",
       "hintPrompt": "Recall which bases have the double-ring structure.",
       "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is detergent used when extracting DNA from animal cells?",
+      "opts": [
+        "To disrupt cell membranes",
+        "To make new DNA nucleotides",
+        "To join DNA strands by peptide bonds",
+        "To increase the number of cell walls"
+      ],
+      "a": 0,
+      "why": "Detergent disrupts membranes, helping release cell contents.",
+      "hintPrompt": "Think about which component each step acts on."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is the role of ethanol in this DNA extraction?",
+      "opts": [
+        "It precipitates DNA from solution",
+        "It produces DNA by transcription",
+        "It forms peptide bonds between bases",
+        "It changes DNA into RNA"
+      ],
+      "a": 0,
+      "why": "Ethanol is used to precipitate DNA, which can then be spooled onto a glass rod.",
+      "hintPrompt": "Think about which component each step acts on."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why might protease be added during DNA purification?",
+      "opts": [
+        "To break down proteins associated with DNA",
+        "To make DNA from amino acids",
+        "To break the DNA into amino acids",
+        "To make a phospholipid bilayer"
+      ],
+      "a": 0,
+      "why": "Protease breaks down proteins, including proteins associated with DNA.",
+      "hintPrompt": "Think about which component each step acts on."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is grinding to break cell walls unnecessary when extracting DNA from animal cells?",
+      "opts": [
+        "Animal cells do not have cell walls",
+        "Animal cells do not have membranes",
+        "Animal cells contain no DNA",
+        "Animal cells have no proteins"
+      ],
+      "a": 0,
+      "why": "Animal cells do not have cell walls. Detergent can disrupt their cell membranes.",
+      "hintPrompt": "Think about which component each step acts on."
     }
   ],
   "photos": {
@@ -774,7 +831,7 @@
   ],
   "remaining": [
     "Review all original teaching, figures, questions, Challenge, two generator positions, word help and photo credit individually.",
-    "Add checked purine/pyrimidine teaching and the required DNA purification practical; locate and copy any linked AQA source activities first.",
+    "Review the new purine/pyrimidine and DNA extraction material and practical individually against OCR evidence and learner needs.",
     "Verify all generator input combinations, OCR scientific scope, source attribution, accessibility and separate course progress."
   ],
   "questionEvidence": [
@@ -882,6 +939,26 @@
       "position": 21,
       "status": "scope-review-in-progress",
       "evidence": "OCR H420 v4.1 2.1.3(a) explicitly requires identification of purines and pyrimidines."
+    },
+    {
+      "position": 22,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420/03 June 2025 Q4(c) mark scheme and H420 v4.1 2.1.3(d); individual wording review remains open."
+    },
+    {
+      "position": 23,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420/03 June 2025 Q4(c) mark scheme and H420 v4.1 2.1.3(d); individual wording review remains open."
+    },
+    {
+      "position": 24,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420/03 June 2025 Q4(c) mark scheme and H420 v4.1 2.1.3(d); individual wording review remains open."
+    },
+    {
+      "position": 25,
+      "status": "scope-review-in-progress",
+      "evidence": "OCR H420/03 June 2025 Q4(c) mark scheme and H420 v4.1 2.1.3(d); individual wording review remains open."
     }
   ],
   "changes": [
@@ -889,6 +966,7 @@
     "Applied the owner’s chosen phosphodiester-bond wording to the original teaching and bond-identification feedback.",
     "Added initial purine and pyrimidine teaching and original practice required by OCR; full structure and practical review remain open.",
     "Clarified the peptide-bond match using the owner’s chosen condensation-reaction wording.",
-    "Added fourth answer choices to the copied bond comparison."
+    "Added fourth answer choices to the copied bond comparison.",
+    "Added DNA extraction and purification teaching and practice, informed by OCR H420/03 June 2025 Q4(c); AQA source search found no overlapping dedicated extraction activity."
   ]
 }
