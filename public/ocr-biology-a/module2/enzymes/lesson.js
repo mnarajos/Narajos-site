@@ -10,7 +10,7 @@ window.OcrEnzymesCopy = {
     "key": [
       "An enzyme increases the rate of its catalysed reaction by lowering the <b>activation energy</b> needed.",
       "An enzyme's tertiary structure determines the shape and chemical environment of its <b>active site</b>. A suitably <b>complementary</b> substrate can bind there, forming an <b>enzyme–substrate complex</b>.",
-      "<b>Induced-fit model</b>: the active site changes shape slightly as the substrate binds, putting strain on bonds in the substrate and lowering the activation energy.",
+      "<b>Induced-fit model</b>: the active site changes shape slightly as the substrate binds. This can strain bonds in the substrate, helping to lower the activation energy.",
       "Enzymes show <b>specificity</b>: the active site's shape and chemical environment help determine which substrates bind and react. Some enzymes act on more than one related substrate. Models of enzyme action changed (lock and key → induced fit) as new evidence was found.",
       "In an enzyme-controlled reaction, substrate binding forms an <b>enzyme–substrate complex</b>. After the reaction an <b>enzyme–product complex</b> forms; products leave and the enzyme can catalyse another reaction.",
       "<b>Catalase</b> catalyses an intracellular reaction inside cells. <b>Amylase</b> catalyses an extracellular reaction outside cells, for example in the digestive system.",
