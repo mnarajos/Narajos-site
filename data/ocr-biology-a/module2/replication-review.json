@@ -12,7 +12,8 @@
       "<b>DNA helicase</b> unwinds the double helix and breaks the hydrogen bonds between complementary bases in the polynucleotide strands.",
       "Free DNA nucleotides are attracted to exposed bases on the template strands, where they pair by complementary base pairing.",
       "<b>DNA polymerase</b> catalyses the condensation reaction that joins adjacent nucleotides.",
-      "Meselson and Stahl used ¹⁵N (heavy) and ¹⁴N (light) nitrogen to show that replication is semi-conservative."
+      "Meselson and Stahl used ¹⁵N (heavy) and ¹⁴N (light) nitrogen to show that replication is semi-conservative.",
+      "DNA replication usually preserves genetic information accurately, but random, spontaneous mutations can occur, including when replication errors are not corrected."
     ],
     "gate": "Evaluating Meselson and Stahl’s work is a model for ‘how science works’ questions.",
     "st": 3,
@@ -307,6 +308,20 @@
         "Each new molecule has one original strand and one new strand (semi-conservative)"
       ],
       "why": "Say what each enzyme does to which bond."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which statement describes DNA replication and spontaneous mutations?",
+      "opts": [
+        "Replication is usually accurate, but uncorrected errors can cause random mutations",
+        "Every replication event changes the DNA sequence",
+        "Mutations occur only when an organism needs them",
+        "DNA replication never makes errors"
+      ],
+      "a": 0,
+      "why": "Replication normally copies DNA accurately, but uncorrected errors can lead to random, spontaneous mutations.",
+      "hintPrompt": "Consider the difference between a usually accurate process and one that never makes an error."
     }
   ],
   "photos": {},
@@ -390,6 +405,11 @@
       "position": 16,
       "status": "scope-review-in-progress",
       "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.3(e) applies. Individual scientific review remains open."
+    },
+    {
+      "position": 17,
+      "status": "scope-review-in-progress",
+      "evidence": "Original OCR-specific practice; H420 v4.1 2.1.3(e) includes replication accuracy and random, spontaneous mutations."
     }
   ]
 }
