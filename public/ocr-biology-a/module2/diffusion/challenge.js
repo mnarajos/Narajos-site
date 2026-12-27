@@ -11,7 +11,7 @@ window.OcrCellChallenge = {
       "choices": [
         [
           "right",
-          "Oxygen diffuses through the bilayer; glucose needs carrier proteins"
+          "Oxygen diffuses through the bilayer; glucose crosses readily using carrier proteins"
         ],
         [
           "both",
@@ -30,8 +30,8 @@ window.OcrCellChallenge = {
       "hints": [
         "Oxygen is small and non-polar; glucose is larger and polar."
       ],
-      "correct": "Small, non-polar O₂ crosses the bilayer by simple diffusion; glucose needs carrier proteins (facilitated diffusion).",
-      "retry": "Glucose is too large and polar to cross the bilayer itself.",
+      "correct": "Small, non-polar O₂ crosses the bilayer by simple diffusion; glucose crosses readily using carrier proteins (facilitated diffusion).",
+      "retry": "Glucose is large and polar, so it crosses the bilayer very slowly without a transport protein.",
       "model": "Oxygen: simple diffusion; glucose: facilitated diffusion.",
       "next": "di-passive"
     },
@@ -44,7 +44,7 @@ window.OcrCellChallenge = {
       "choices": [
         [
           "passive",
-          "It is passive: it does not use ATP"
+          "It is passive: it does not directly use ATP"
         ],
         [
           "store",
@@ -63,7 +63,7 @@ window.OcrCellChallenge = {
       "hints": [
         "Does facilitated diffusion need energy from ATP?"
       ],
-      "correct": "Facilitated diffusion is passive: molecules move down their concentration gradient without ATP.",
+      "correct": "Facilitated diffusion is passive: molecules move down their concentration gradient without directly using ATP.",
       "retry": "Both simple and facilitated diffusion are passive.",
       "model": "It is passive.",
       "next": "di-read"
@@ -107,7 +107,7 @@ window.OcrCellChallenge = {
       "choices": [
         [
           "charged",
-          "Ions are charged, so they cannot pass through the hydrophobic core of the bilayer"
+          "Ions are charged, so they do not cross the hydrophobic core readily"
         ],
         [
           "big",
@@ -126,9 +126,9 @@ window.OcrCellChallenge = {
       "hints": [
         "What is the middle of the bilayer like?"
       ],
-      "correct": "Charged ions are repelled by the hydrophobic fatty acid tails, so they need channel proteins.",
+      "correct": "The hydrophobic fatty acid tails impede charged ions, so ions cross readily using specific channel or carrier proteins.",
       "retry": "Think about the hydrophobic tails.",
-      "model": "Ions are charged and cannot cross the hydrophobic core.",
+      "model": "Ions are charged and do not cross the hydrophobic core readily.",
       "next": "di-sa"
     },
     "di-sa": {
@@ -204,5 +204,25 @@ window.OcrCellChallenge = {
       "next": null
     }
   },
-  "first": "di-oxygen"
+  "ids": [
+    "di-oxygen",
+    "di-passive",
+    "di-read",
+    "di-level",
+    "di-cf",
+    "di-sa",
+    "di-evaluate",
+    "sa-time",
+    "sa-evaluate"
+  ],
+  "previousTask": {
+    "di-passive": "di-oxygen",
+    "di-read": "di-passive",
+    "di-level": "di-read",
+    "di-cf": "di-level",
+    "di-sa": "di-cf",
+    "di-evaluate": "di-sa",
+    "sa-time": "di-evaluate",
+    "sa-evaluate": "sa-time"
+  }
 };
