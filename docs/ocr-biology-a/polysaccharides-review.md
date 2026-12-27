@@ -23,3 +23,9 @@ A complete OCR working lesson still needs the copied Learn and Revise material,
 word help, figure and photo, any linked activities, an appropriate Challenge,
 individual science review and evidence, and mobile, accessibility and progress
 checks. It remains In development until that work is complete.
+
+A hidden working route now uses the copied teaching, figure modules, 17 Revise
+questions, the source photo question and its credit, and copied word help. It
+adds an original four-task Challenge and an original practice tip grounded in
+OCR's June 2024 mark scheme. The route remains In development: the original
+and new activities still need full individual scientific review.

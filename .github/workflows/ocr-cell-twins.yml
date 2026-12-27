@@ -27,8 +27,10 @@ jobs:
           node scripts/ocr-molecules-expansion-copy.mjs --verify
           node scripts/check-ocr-monomers-working-copy.mjs
           node scripts/check-ocr-sugars-working-copy.mjs
+          node scripts/check-ocr-polysaccharides-working-copy.mjs
           node scripts/build-ocr-monomers-vocabulary.mjs --verify
           node scripts/build-ocr-sugars-vocabulary.mjs --verify
+          node scripts/build-ocr-polysaccharides-vocabulary.mjs --verify
       - name: Verify copied co-transport independent practice
         run: |
           node scripts/ocr-cotransport-source-copy.mjs --verify
