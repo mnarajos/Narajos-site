@@ -23,8 +23,9 @@ try {
   const jobs = [320, 1280].flatMap(width => Object.entries(data).map(([key, traps]) => [width, key, traps]));
   const run = async () => { for (let job; (job = jobs.shift());) {
     const [width, key, traps] = job;
-    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
-    page.on('pageerror', e => errors.push(e.message));
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [], failedRequests = [];
+    page.on('pageerror', e => errors.push(`${key} at ${width}px: ${e.stack || e.message}`));
+    page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'failed'}`));
     await page.route(/^https:\/\/fonts\./, route => route.abort());
     await page.goto(`${base}/alevel/#catchup-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
@@ -71,7 +72,7 @@ try {
     } else assert.equal(await box.locator('.et-nav').count(), 0, `${key}: one question needs no paging`);
     await page.evaluate(() => { location.hash = '#flashcards'; });
     await page.waitForFunction(() => !document.querySelector('.exam-traps'));
-    assert.deepEqual(errors, []); await page.close();
+    assert.deepEqual(errors, [], `${key} at ${width}px; failed requests: ${failedRequests.join('; ')}`); await page.close();
   } };
   await Promise.all([run(), run(), run(), run()]);
   console.log(`Exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);
