@@ -14,7 +14,8 @@
       "A <b>monosaccharide</b> is a single sugar unit that can contribute to larger carbohydrates. Common examples are glucose, galactose, and fructose.",
       "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
       "Disaccharides: <b>maltose</b> = α-glucose + α-glucose; <b>sucrose</b> = glucose + fructose; <b>lactose</b> = glucose + galactose.",
-      "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β."
+      "Glucose has two isomers, <b>α-glucose</b> and <b>β-glucose</b>. They differ in the position of the OH group on carbon 1: below the ring in α, above the ring in β.",
+      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP."
     ],
     "gate": "The α/β difference decides whether glucose builds starch and glycogen or cellulose.",
     "st": 1,
@@ -144,7 +145,7 @@
         "galactose"
       ],
       "chem": true,
-      "why": "glucose + glucose → maltose + water. Water is eliminated, so this is a condensation reaction.",
+      "why": "Two α-glucose molecules form maltose and water in a condensation reaction; an α-1,4 glycosidic bond forms.",
       "hintPrompt": "Place the starting molecules and the product on opposite sides of the arrow. Then decide which side water belongs on when a new bond forms.",
       "nomnem": true
     },
@@ -216,7 +217,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "Glucose and galactose both have the formula C_6H_12O_6. What does this show?",
+      "q": "Glucose and galactose have different structures but both have the formula C_6H_12O_6. What does this show?",
       "opts": [
         "They are isomers: same molecular formula, different structure",
         "They are the same molecule, given different names in different organisms",
@@ -263,7 +264,7 @@
       "decoys": [
         "Same structure, different molecular formula"
       ],
-      "why": "α-glucose and β-glucose are isomers. Sucrose is non-reducing: it must be hydrolysed into glucose and fructose before Benedict’s gives a positive result.",
+      "why": "α-glucose and β-glucose are isomers. Sucrose is non-reducing: after hydrolysis and neutralisation, its monosaccharides give a positive Benedict’s test.",
       "hintPrompt": "Separate terms about atom count, structural arrangement, bond formation and test behaviour. Use the part of each definition that distinguishes it from the others.",
       "nomnem": true
     },
@@ -486,7 +487,8 @@
     "Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
     "Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
     "Glucose has two isomers: α-glucose has the OH on carbon 1 below the ring, β-glucose has it above.",
-    "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction."
+    "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
+    "Glucose is a six-carbon hexose; ribose is a five-carbon pentose."
   ],
   "sourceExamNotes": [],
   "sourceExamTraps": [],
@@ -494,10 +496,14 @@
     "Review and adapt each copied activity and its feedback against OCR evidence, including the original figures and practical links.",
     "Add teaching and assessment on ribose and pentose versus hexose; check scientific accuracy and attribution.",
     "Complete the copied polysaccharides lesson separately for OCR 2.1.2(e–g), with its linked materials.",
-    "Implement and test the full hidden Learn, Revise, Challenge and word-help routes before considering release."
+    "Implement and test the full hidden Learn, Revise, Challenge and word-help routes before considering release.",
+    "Review every source answer and feedback individually; the current fixes do not constitute completed scientific review."
   ],
   "changes": [
     "Started from the complete AQA source copy; OCR adaptations and review remain incomplete.",
-    "Specified α-glucose and the α-1,4 bond for maltose in the teaching and original short-answer practice, following OCR H420/01 June 2024 Q16(b)."
+    "Specified α-glucose and the α-1,4 bond for maltose in the teaching and original short-answer practice, following OCR H420/01 June 2024 Q16(b).",
+    "Clarified that glucose and galactose differ in structure before asking pupils to identify them as isomers, and that hydrolysed sucrose is neutralised before retesting with Benedict’s reagent.",
+    "Added α-glucose and α-1,4 linkage to feedback on maltose formation, following the OCR June 2024 mark scheme.",
+    "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding."
   ]
 }
