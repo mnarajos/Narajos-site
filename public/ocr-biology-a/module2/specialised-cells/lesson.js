@@ -28,7 +28,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "Three animal examples",
-        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that help the sperm penetrate the egg’s outer layers. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein fibres that shorten and make the cell contract, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
+        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that help the sperm penetrate the egg’s outer layers. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
       ],
       [
         "Three plant examples",
@@ -36,7 +36,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "Additional animal cells",
-        "Erythrocytes transport oxygen using haemoglobin; their biconcave shape increases surface area. Neutrophils engulf and digest pathogens. Thin squamous epithelial cells shorten the diffusion distance, while ciliated epithelial cells move mucus."
+        "Erythrocytes transport oxygen using haemoglobin; their biconcave shape increases surface area, and mature human erythrocytes lack a nucleus. Neutrophils engulf and digest pathogens by phagocytosis. Thin squamous epithelial cells shorten the diffusion distance, while ciliated epithelial cells move mucus."
       ],
       [
         "Additional plant cells",
@@ -46,7 +46,7 @@ window.OcrSpecialisedCopy = {
     "watch": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
     "take": [
       "A specialised cell has a structure that suits its function, so it does its job well.",
-      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain fibres that contract.",
+      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain contractile proteins that allow them to shorten.",
       "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
     ]
   },
@@ -95,8 +95,8 @@ window.OcrSpecialisedCopy = {
           "The mitochondria are in the middle part of the sperm cell, not in the acrosome."
         ],
         [
-          "Protein fibres that shorten to move the cell",
-          "Protein fibres that shorten are found in muscle cells."
+          "Contractile proteins for muscle contraction",
+          "Contractile proteins are found in muscle cells."
         ],
         [
           "DNA that makes the tail of the sperm cell",
@@ -126,8 +126,8 @@ window.OcrSpecialisedCopy = {
       "They release energy for the cell to contract",
       "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
       [
-        "They make the protein fibres that shorten",
-        "The protein fibres are the parts that shorten. Mitochondria release energy for this."
+        "They make the contractile proteins",
+        "Contractile proteins allow the muscle cell to shorten. Mitochondria release energy for this."
       ],
       [
         "They digest the membrane of other cells",
@@ -400,7 +400,7 @@ window.OcrSpecialisedCopy = {
       "opts": [
         "Enzymes that help the sperm penetrate the egg’s outer layers",
         "Mitochondria that release energy for swimming",
-        "Protein fibres that shorten to move the cell",
+        "Contractile proteins for muscle contraction",
         "DNA that makes the tail of the sperm cell"
       ],
       "a": 0,
@@ -408,8 +408,8 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "The mitochondria are in the middle part of the sperm cell, not in the acrosome.",
-        "Protein fibres that shorten are found in muscle cells.",
-        "The DNA is in the nucleus. The acrosome holds enzymes."
+        "Contractile proteins are found in muscle cells.",
+        "Most DNA is in the nucleus; mitochondria also contain a small amount. The acrosome holds enzymes."
       ]
     },
     {
@@ -437,7 +437,7 @@ window.OcrSpecialisedCopy = {
       "q": "A muscle cell has many mitochondria. Which explanation is best?",
       "opts": [
         "They release energy for the cell to contract",
-        "They make the protein fibres that shorten",
+        "They make the contractile proteins",
         "They digest the membrane of other cells",
         "They give the cell a long shape for impulses"
       ],
@@ -445,7 +445,7 @@ window.OcrSpecialisedCopy = {
       "why": "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
       "fb": [
         null,
-        "The protein fibres are the parts that shorten. Mitochondria release energy for this.",
+        "Contractile proteins allow the muscle cell to shorten. Mitochondria release energy for this.",
         "Acrosome enzymes help sperm penetrate the egg’s outer layers; they are not for muscle contraction.",
         "A long shape with branched endings suits a nerve cell, not mitochondria."
       ]

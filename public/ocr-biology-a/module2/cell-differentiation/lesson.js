@@ -65,7 +65,7 @@ window.OcrSpecialisedCopy = {
       ],
       [
         "A muscle cell",
-        "A muscle cell has protein fibres that shorten. It does not swim."
+        "A muscle cell contains contractile proteins that allow it to shorten. It does not swim."
       ]
     ],
     "parts": [
@@ -346,7 +346,7 @@ window.OcrSpecialisedCopy = {
         null,
         "A nerve cell is long with branched endings to carry impulses. It has no tail.",
         "A root hair cell has a long extension to take in water. It does not swim.",
-        "A muscle cell has protein fibres that shorten. It does not swim."
+        "A muscle cell contains contractile proteins that allow it to shorten. It does not swim."
       ]
     },
     {

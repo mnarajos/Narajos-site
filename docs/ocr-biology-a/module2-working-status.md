@@ -152,6 +152,10 @@ OCR work merely because an initial coverage addition exists.
   osmosis, lignin, plant meristems and tissues. The original photos, teaching
   positions and questions remain; their broader visual and teaching review is
   still open.
+- Muscle-cell wording in both copied lessons: corrected the inherited claim
+  that protein fibres themselves shorten. The teaching now says filaments
+  slide past one another, allowing the cell to shorten; related distractor
+  feedback uses contractile proteins. The pinned GCSE sources remain intact.
 - Stem-cell Learn: checked the copied potency diagrams, teaching text and
   take-home points against OCR 2.1.6(j–m), with the AQA source preserved.
   Qualified the cardiomyocyte example so it does not suggest that every
