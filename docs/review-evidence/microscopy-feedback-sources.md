@@ -24,3 +24,8 @@ The original examiner-report note data and the other individual sources are
 preserved in `alevel-exam-notes-source.txt`. The exam-trap data keep their
 original `from` fields in code; the learner panel displays the science and
 marking guidance without those fields.
+- Further retained source context: AQA June 2022 Paper 1 Q03.1 (murein and
+  peptidoglycan); June 2023 Paper 1 Q09.6 (water movement); June 2019 Paper 2
+  Q05.3 (carrier proteins and GLUT4); June 2023 Paper 1 Q08.2 (allosteric
+  binding); and June 2024 measurement uncertainty. Their relevant science
+  remains in the learner feedback without the paper references.

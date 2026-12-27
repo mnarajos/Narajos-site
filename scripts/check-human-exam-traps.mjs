@@ -24,7 +24,8 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/human-biology/#catchup/${key}`);
+    await page.route(/^https:\/\/fonts\./, route => route.abort());
+    await page.goto(`${base}/human-biology/#catchup/${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps');
     await box.waitFor({ state: 'visible' });
     assert(await box.evaluate(el => el.nextElementSibling?.classList.contains('hb-next-steps')), `${key}: just before Next steps`);

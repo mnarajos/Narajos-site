@@ -25,6 +25,7 @@ try {
     const [width, key, traps] = job;
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await page.route(/^https:\/\/fonts\./, route => route.abort());
     // Written lessons, such as c6-collision, open at the address that the GCSE topic page uses.
     // Without a route, respiration-exercise opens on Revise. The GCSE page links to its Learn route.
     const written = /^[bcp]\d+-/.test(key);
