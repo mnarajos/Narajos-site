@@ -277,8 +277,8 @@
   /* Put plain equals-sign equations on their own line too. Stop at prose
      connectors and punctuation; interactive controls retain their own layout. */
   function plainEquation(tn) {
-    if (!tn.parentNode || !/\s=\s/.test(tn.nodeValue) || rxnSkip(tn) || tn.parentNode.closest?.(".frac-eq,.frac-nb")) return;
-    var text = tn.nodeValue, toks = [], re = /\S+/g, m;
+    if (!tn.parentNode || !/=/.test(tn.nodeValue) || rxnSkip(tn) || tn.parentNode.closest?.(".frac-eq,.frac-nb")) return;
+    var text = tn.nodeValue, toks = [], re = /[^\s=]+|=/g, m;
     while ((m = re.exec(text))) toks.push({s:m[0],i:m.index,e:m.index+m[0].length});
     var eq = toks.findIndex(function(t) { return t.s === '='; });
     if (eq < 1 || eq === toks.length - 1) return;
@@ -422,7 +422,7 @@
     while ((n = walker.nextNode())) if (/[→⇌]/.test(n.nodeValue)) rxnHits.push(n);
     rxnHits.forEach(rxnOne);
     var equationHits = []; walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    while ((n = walker.nextNode())) if (/\s=\s/.test(n.nodeValue)) equationHits.push(n);
+    while ((n = walker.nextNode())) if (/=/.test(n.nodeValue)) equationHits.push(n);
     equationHits.forEach(plainEquation);
     /* Names and tooltips cannot hold a stacked fraction, so they get the plain division sign. */
     var named = root.querySelectorAll('[aria-label*="⟦"],[title*="⟦"],[alt*="⟦"],[placeholder*="⟦"]');
