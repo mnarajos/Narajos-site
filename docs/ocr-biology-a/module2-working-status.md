@@ -210,7 +210,7 @@ OCR work merely because an initial coverage addition exists.
   Challenge and practical support still need individual review.
 - Enzyme induced fit: qualified the general teaching and two questions to say
   that binding can strain substrate bonds, rather than presenting that as the
-  mechanism for every enzyme. The separate lysozyme example retains its
+  mechanism for every enzyme. The take-home message now carries the same qualification. The separate lysozyme example retains its
   specific bond-straining explanation.
 - Enzyme factors and inhibition: compared all 42 working Revise positions with
   OCR 2.1.4(d,f). Qualified the reversible-inhibition models, temperature

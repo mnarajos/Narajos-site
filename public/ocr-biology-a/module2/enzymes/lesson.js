@@ -24,7 +24,7 @@ window.OcrEnzymesCopy = {
   "takeHome": [
     "An enzyme lowers the activation energy of its reaction.",
     "The tertiary structure sets the shape and chemical environment of the active site, so a complementary substrate binds and forms an enzyme–substrate complex.",
-    "In the induced-fit model the active site changes shape slightly as the substrate binds, straining bonds in the substrate; models changed from lock and key to induced fit as new evidence was found.",
+    "In the induced-fit model the active site changes shape slightly as the substrate binds. This can strain bonds in the substrate; models changed from lock and key to induced fit as new evidence was found.",
     "The enzyme lowers the activation energy because the substrate binds to the complementary active site, forming an enzyme–substrate complex."
   ]
 };
