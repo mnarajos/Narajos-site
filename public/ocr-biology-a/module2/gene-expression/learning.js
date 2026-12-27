@@ -55,19 +55,19 @@
       model:'The code is universal.'
     },
     'learn-code-exons': {
-      route:'learn',title:'Your turn: exons and introns',intro:'<p>In eukaryotes, a gene contains <strong>exons</strong>, which code for amino acids, separated by <strong>introns</strong>, which do not. Much nuclear DNA between genes is non-coding, including multiple repeats of base sequences.</p><p>A eukaryotic gene is 4,500 base pairs long. Its exons total 900 base pairs, including a stop triplet.</p>',
+      route:'learn',title:'Your turn: exons and introns',intro:'<p>In eukaryotes, a gene can contain <strong>exons</strong> separated by <strong>introns</strong>. Introns are removed from pre-mRNA. Protein-coding sequences are in exons, but some exon bases are untranslated. Much nuclear DNA between genes is non-coding, including multiple repeats of base sequences.</p><p>A eukaryotic gene is 4,500 base pairs long. Its exons total 900 base pairs. For this simplified example, assume all these bases are in the coding region, including one stop triplet.</p>',
       prompt:'How many amino acids does this gene code for? Explain why it is not 1,500. (3 marks)',kind:'written',
-      hints:['Only the exons code for amino acids; the stop triplet does not add one.'],
-      criteria:lmarks(['Only the exons code for amino acids; introns are non-coding.','⟦900|3⟧ = 300 triplets.','The stop triplet codes for no amino acid, so 299 amino acids.']),
-      model:'Only exons code: ⟦900|3⟧ = 300 triplets. One is a stop triplet, so the polypeptide has 299 amino acids. ⟦4,500|3⟧ = 1,500 would wrongly include the introns.'
+      hints:['Use the stated coding-region length; the stop triplet does not add an amino acid.'],
+      criteria:lmarks(['Introns are removed; only the stated coding region is translated.','⟦900|3⟧ = 300 triplets.','The stop triplet codes for no amino acid, so 299 amino acids.']),
+      model:'The stated coding region contains ⟦900|3⟧ = 300 triplets. One is a stop triplet, so the polypeptide has 299 amino acids. ⟦4,500|3⟧ = 1,500 would wrongly include the introns.'
     },
     'learn-tr-splice': {
-      route:'learn',title:'Splicing pre-mRNA',intro:'<p>In eukaryotes, transcription produces <strong>pre-mRNA</strong>, a copy of the whole gene, exons and introns. The pre-mRNA is <strong>spliced</strong>: the introns are removed, leaving mRNA made of exons only. In prokaryotes there are no introns, so transcription produces mRNA directly.</p><p><strong>Worked example:</strong> a gene has exon 1 (90 bases), an intron (300 bases) and exon 2 (60 bases). Pre-mRNA is 450 bases; after splicing, mRNA is 150 bases.</p>',
-      prompt:'A gene has three exons of 120, 90 and 150 bases and two introns of 400 bases each. How long is the mRNA after splicing?',kind:'choice',
+      route:'learn',title:'Splicing pre-mRNA',intro:'<p>In eukaryotes, a gene containing introns can be transcribed to produce <strong>pre-mRNA</strong>. The pre-mRNA is <strong>spliced</strong>: introns are removed and exons joined. Bacteria generally produce mRNA directly without this splicing.</p><p><strong>Worked example:</strong> a gene has exon 1 (90 bases), an intron (300 bases) and exon 2 (60 bases). The transcribed region is 450 bases; after splicing, 150 exon bases remain. Ignore any other processing changes.</p>',
+      prompt:'A gene has three exons of 120, 90 and 150 bases and two introns of 400 bases each. How long is the RNA after splicing, ignoring any other processing changes?',kind:'choice',
       choices:[['360','360 bases'],['1160','1,160 bases'],['800','800 bases'],['120','120 bases']],answer:'360',
       hints:['Add only the exons.'],
       correct:'120 + 90 + 150 = 360 bases; the 800 bases of introns are removed.',
-      retry:'Splicing removes the introns; only exons remain.',
+      retry:'Splicing removes the introns and joins the exons.',
       model:'360 bases.'
     },
     'learn-tr-apply': {
