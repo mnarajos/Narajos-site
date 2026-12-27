@@ -233,7 +233,7 @@ window.OcrOsmosisCopy = {
         "hints": [
           "Compare the water potential of pure water with that of the cytoplasm."
         ],
-        "correct": "Water moved by osmosis from the higher water potential outside to the lower water potential inside. Animal cells have no cell wall, so they swell and burst.",
+        "correct": "Water moved by osmosis from the higher water potential outside to the lower water potential inside. Red blood cells lack a cell wall and can burst if enough water enters.",
         "retry": "Osmosis is the movement of water, not solutes, and it is passive.",
         "model": "Water entered by osmosis from higher to lower water potential; with no cell wall, the cells burst.",
         "next": "challenge-drip"
@@ -328,7 +328,7 @@ window.OcrOsmosisCopy = {
         "choices": [
           [
             "surface",
-            "To remove solution from the surface, so the mass only reflects water gained or lost by the tissue"
+            "To remove surface solution that would otherwise contribute to the measured mass"
           ],
           [
             "dry",
@@ -347,9 +347,9 @@ window.OcrOsmosisCopy = {
         "hints": [
           "What would liquid on the outside add to the mass?"
         ],
-        "correct": "Surface liquid would add mass that is not water taken up by the tissue, so blotting the same way each time makes the results valid.",
+        "correct": "Surface solution would add to the measured mass. Blotting consistently helps reduce that source of measurement error.",
         "retry": "Blotting removes liquid on the outside only.",
-        "model": "To remove surface solution so the mass reflects water gained or lost by the tissue.",
+        "model": "Remove surface solution so it contributes less to the measured mass; blot consistently across samples.",
         "next": "challenge-evaluate"
       },
       "challenge-evaluate": {

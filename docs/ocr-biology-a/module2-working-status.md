@@ -71,6 +71,7 @@ OCR work merely because an initial coverage addition exists.
   2.1.5(d), clarifying ATP-driven pumps, the stated glucose gradient and
   the distinction between villi and the whole intestinal wall. The copied
   passage Challenge, teaching and supporting activities need further review.
+- Osmosis worked examples and Challenge: reviewed all 14 copied pilot tasks, the percentage-change calculation and the simulated no-change interpolation. Qualified cell bursting and clarified that consistent blotting reduces surface-liquid error without claiming it alone makes all results valid. The original source remains intact; figures, word help and linked practical still need review.
 - Osmosis: compared the 26 working Revise positions with OCR 2.1.5(e),
   including the source percentage-change generator. The graph and practical
   questions now state the range, pressure or measurement assumptions they
