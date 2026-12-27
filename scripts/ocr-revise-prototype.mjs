@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 // The default fixture includes unchecked questions and is test-only. The
 // generated cells route opts in to reviewed material only.
-export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false}={}){
+export function buildOcrRevisePrototype({cellsReviewed=false,includeMembrane=false,includeDiffusion=false,includeActive=false,includeOsmosis=false,includeMonomers=false,includeSugars=false,includePolysaccharides=false,includeLipids=false}={}){
 const files=cellsReviewed?[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']]:[['micro','microscopy'],['euk','eukaryotic'],['prok','prokaryotic']];
 let copies={},banks={},photos={};
 for(const [id,slug] of files){let c={window:{}};vm.runInNewContext(fs.readFileSync(`public/ocr-biology-a/cells/${slug}/lesson.js`,'utf8'),c);copies[id]=c.window.OcrCellCopy.catchup;let review=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-revise-review.json`));if(cellsReviewed&&review.items.some(x=>x.status!=='science-and-scope-reviewed'))throw Error(slug+' review contains an unconfirmed question');banks[id]=review.items.map(x=>x.question);let source=JSON.parse(fs.readFileSync(`data/ocr-biology-a/cells/${slug}-source.json`));Object.assign(photos,source.photos||{});}
@@ -61,9 +61,17 @@ if(includePolysaccharides){
  if(polysaccharides.status!=='working-copy-not-for-learner-display'||polysaccharides.questionEvidence.length!==polysaccharides.questions.length)throw Error('Polysaccharide working bank requires scope records');
  Object.assign(photos,polysaccharides.photos||{});
 }
-let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{})})+');\n':'');
+let lipids=null;
+if(includeLipids){
+ if(!includePolysaccharides)throw Error('Lipids require the biological-molecules shell');
+ lipids=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/lipids-review.json'));
+ if(lipids.status!=='working-copy-not-for-learner-display'||lipids.questionEvidence.length!==lipids.questions.length)throw Error('Lipids working bank requires scope records');
+ Object.assign(photos,lipids.photos||{});
+}
+let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
 if(polysaccharides)questions = 'window.OcrPolysacConcept='+JSON.stringify(polysaccharides.concept)+';\n'+questions;
+if(lipids)questions = 'window.OcrLipidsConcept='+JSON.stringify(lipids.concept)+';\n'+questions;
 const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questions:[]})+';\n';
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
@@ -148,6 +156,14 @@ if(includePolysaccharides){
  replace('sugars:"Sugars (In development)"})','sugars:"Sugars (In development)",polysaccharides:"Polysaccharides (In development)"})');
  replace('window.ocrSlug==="monomers"||window.ocrSlug==="sugars"','window.ocrSlug==="monomers"||window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrPolysacConcept){var p=DATA.a1.byId.polysac;p.key=window.OcrPolysacConcept.key;p.gate=window.OcrPolysacConcept.gate;p.title=window.OcrPolysacConcept.title;p.spec=window.OcrPolysacConcept.spec;}');
+}
+if(includeLipids){
+ replace('src="/ocr-biology-a/module2/polysaccharides-vocabulary.js"></script>','src="/ocr-biology-a/module2/polysaccharides-vocabulary.js"></script><script src="/ocr-biology-a/module2/lipids-vocabulary.js"></script>');
+ replace('sugars:"sugars",polysaccharides:"polysac"','sugars:"sugars",polysaccharides:"polysac",lipids:"lipids"');
+ replace('window.ocrReturn=window.ocrSlug==="polysaccharides"?', 'window.ocrReturn=window.ocrSlug==="lipids"?"/ocr-biology-a/module2/lipids/":window.ocrSlug==="polysaccharides"?');
+ replace('polysaccharides:"Polysaccharides (In development)"})','polysaccharides:"Polysaccharides (In development)",lipids:"Lipids (In development)"})');
+ replace('window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"','window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"||window.ocrSlug==="lipids"');
+ replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrLipidsConcept){var l=DATA.a1.byId.lipids;l.key=window.OcrLipidsConcept.key;l.gate=window.OcrLipidsConcept.gate;l.title=window.OcrLipidsConcept.title;l.spec=window.OcrLipidsConcept.spec;}');
 }
 return {html:s,questions,photoScript};
 }

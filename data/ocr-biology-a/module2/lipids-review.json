@@ -221,15 +221,16 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain why phospholipids form a bilayer in water.” (2 marks) Which answer would score more marks?",
+      "q": "A student is asked why phospholipids form a bilayer in water. Which answer correctly explains the arrangement?",
       "cards": [
         "The phosphate heads are hydrophilic, so they face the water. The fatty acid tails are hydrophobic, so they point inwards, away from water.",
         "Each phospholipid has a head that is attracted to water and tails that are repelled by water, so the tails turn inwards and the heads face out."
       ],
       "opts": [
-        "Answer A",
-        "Answer B",
-        "They would score the same"
+        "Answer A only",
+        "Answer B only",
+        "Both answers",
+        "Neither answer"
       ],
       "fixed": true,
       "a": 2,
@@ -241,8 +242,8 @@
         "Both are the same length, so they score the same"
       ],
       "a2": 0,
-      "why": "Hydrophilic = attracted to water; hydrophobic = repelled by water. Different words, same two marks.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      "why": "Both answers explain that hydrophilic heads face water and hydrophobic tails face away from water.",
+      "hint": "Compare whether both answers correctly describe how heads and tails are arranged in water."
     },
     {
       "t": "two",
@@ -773,6 +774,7 @@
     "Copied the full AQA lipid lesson before adaptation.",
     "Used OCR H420/01 June 2024 Q15 to clarify the energy comparison as hydrogen and carbon relative to oxygen.",
     "Qualified source kink and packing examples to cis-unsaturated fatty acids rather than all unsaturated fatty acids; detailed figure review remains open.",
-    "Kept the source diagram question as identification of an unsaturated chain: its bond drawing alone does not specify cis geometry."
+    "Kept the source diagram question as identification of an unsaturated chain: its bond drawing alone does not specify cis geometry.",
+    "Reframed the copied bilayer comparison as scientific reasoning rather than claiming a specific mark total without a cited OCR mark scheme."
   ]
 }

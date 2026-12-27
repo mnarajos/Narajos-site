@@ -32,3 +32,10 @@ have lower energy values than proteins because of a low ratio of hydrogen and
 carbon atoms to oxygen atoms; the mark scheme answers C. This supports using
 the hydrogen/carbon-to-oxygen comparison in an adapted original exercise,
 while retaining the distinction between overall oxidation and bond breaking.
+
+A hidden working route now contains the complete copied lesson, including the
+original lipid-storage illustration, all 18 question positions plus the photo
+and its credit, the seven original Challenge tasks and word help. It has an
+original exam tip grounded in OCR's June 2024 question 15. Some wording has
+been adapted as recorded above; all routes remain In development pending the
+full scientific review and cholesterol coverage.
