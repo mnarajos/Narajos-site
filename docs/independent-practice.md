@@ -54,11 +54,11 @@ Each question is a `<section class="ip-q" id="q1">` inside a section card. The p
 
 ## Human Biology sample (28 December 2026)
 
-One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (`printExtras` in its `marking.js`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
 
 ## Printed sheets (owner's standard, 28 December 2026)
 
-For every Independent Practice page. The Human Biology sample does this now; the A-level pages are still to be brought into line.
+For every Independent Practice page. The shared component does this; labelling model answers by sub-question is done on the Human Biology page and is still to be done on the A-level pages.
 
 - Question text 13 pt and tables 12 pt, so a sheet still reads at two pages to a side. Headings stay close to the text size (title 16 pt, section headings 14 pt, question labels 13 pt).
 - A clear gap before each new section and question, and a smaller gap between parts.

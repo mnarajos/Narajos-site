@@ -151,3 +151,8 @@
   .ip-framed .ip-name span:first-child{flex:2;border-bottom:1px solid #000}
   .ip-framed .ip-name span:last-child{flex:1;border-bottom:1px solid #000}
 }
+/* A short equation written inside a sentence stays in the sentence. */
+.ip-q p .ip-nowrap .frac-eq{display:inline;margin:0}
+/* Diagrams in the mark scheme stay small. */
+.ip-scheme figure{max-width:9cm;margin:.6rem 0}
+.ip-scheme figure :is(img,svg){display:block;width:100%;height:auto;max-height:9cm}
