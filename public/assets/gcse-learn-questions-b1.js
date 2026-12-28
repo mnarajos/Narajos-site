@@ -103,10 +103,10 @@ export const gcseLearnQuestionsB1 = {
     ["Mitochondria that release energy for swimming", "The mitochondria are in the middle part of the sperm cell, not in the acrosome."],
     ["Protein filaments that slide to make a cell contract", "Those filaments are part of muscle cells, not the sperm acrosome."],
     ["DNA that makes the tail of the sperm cell", "The DNA is in the nucleus. The acrosome holds enzymes."]],
-   ["Why is a xylem cell strengthened with lignin?", "It carries water upwards and gives support", "Xylem cells are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
-    ["It lets sugars pass between cells through pores", "That describes a phloem cell, which has end walls with pores."],
+   ["Why is a xylem cell strengthened with lignin?", "It carries water upwards and gives support", "The cells in xylem tubes are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
+    ["It lets sugars pass between cells through pores", "That describes a cell in a phloem tube, which has end walls with pores."],
     ["It increases the surface area for taking in water", "That describes a root hair cell, which has a long extension."],
-    ["It releases energy for the movement of the cell", "Xylem cells are hollow when mature and do not release energy for movement."]]
+    ["It releases energy for the movement of the cell", "Cells in xylem tubes are hollow when mature and do not release energy for movement."]]
   ],
   apply: ["A muscle cell has many mitochondria. Which explanation is best?", "They release energy for the cell to contract", "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
    ["They build the protein filaments", "Ribosomes make proteins; mitochondria release energy for contraction."],
