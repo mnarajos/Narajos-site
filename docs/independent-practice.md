@@ -51,3 +51,7 @@ Invented data should vary as real data do. Where a page asks about overlapping s
 - `scripts/check-independent-practice.mjs`: checks every problem set's numbers and mark points, then the page in a browser.
 
 Each question is a `<section class="ip-q" id="q1">` inside a section card. The page keeps a plain review in `<details class="answer">`, so it still works without JavaScript (showing problem set A); the check keeps the antimicrobial review in step with `marking.js`.
+
+## Human Biology sample (28 December 2026)
+
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (`printExtras` in its `marking.js`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.

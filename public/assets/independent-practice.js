@@ -189,7 +189,12 @@
         return a;
       }))));
     }
-    start.appendChild(el('p', { cls: 'ip-noprint ip-print' }, [button('ip-link-btn', 'Print the questions', function () { window.print(); })]));
+    var printRow = el('p', { cls: 'ip-noprint ip-print' }, [button('ip-link-btn', 'Print the questions', function () { printAs(''); })]);
+    if (cfg.printExtras) {
+      printRow.appendChild(button('ip-link-btn', 'Print with answer lines', function () { printAs('ip-print-lines'); }));
+      printRow.appendChild(el('a', { cls: 'ip-scheme-link', href: location.pathname + (setLetter ? '?set=' + setLetter + '&' : '?') + 'view=mark-scheme', text: 'Mark scheme to read or print' }));
+    }
+    start.appendChild(printRow);
     if (!storageOk) start.appendChild(el('p', { cls: 'ip-warn', role: 'status', text: "Your progress can't be saved on this device, so it will be lost if you close this page." }));
     var h1 = hero.querySelector('h1');
     hero.insertBefore(start, h1 ? h1.nextSibling : hero.firstChild);
@@ -425,6 +430,81 @@
     ]);
   }
 
+  /* ---------- extra print layouts, for pages that ask for them ---------- */
+  function printAs(mode) {
+    var root = document.documentElement;
+    root.classList.remove('ip-print-lines');
+    if (mode) root.classList.add(mode);
+    window.print();
+  }
+  // A header on every printed sheet and a footer with page numbers, where the browser supports them.
+  function printFrame(label) {
+    var text = function (t) { return '"' + String(t).replace(/["\\]/g, '') + '"'; };
+    var box = 'font: 9pt sans-serif; color: #333;';
+    document.head.appendChild(el('style', { text: '@page { size: A4; margin: 16mm 14mm;' +
+      ' @top-left { content: ' + text('Narajos · ' + cfg.course) + '; ' + box + ' }' +
+      ' @top-right { content: ' + text(label) + '; ' + box + ' }' +
+      ' @bottom-left { content: "narajos.com"; ' + box + ' }' +
+      ' @bottom-right { content: "Page " counter(page) " of " counter(pages); ' + box + ' } }' }));
+  }
+  // Each part keeps its wording and its answer lines together on one sheet.
+  function answerLines() {
+    questions.forEach(function (q) {
+      var part = 0, block = null;
+      Array.prototype.slice.call(q.el.children).forEach(function (child) {
+        if (child === q.review) return;
+        if (child.tagName === 'H3') {
+          block = q.el.insertBefore(el('div', { cls: 'ip-part' }), child);
+          block.ipMarks = q.parts[part++].marks;
+        }
+        if (block) block.appendChild(child);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.ip-part'), function (block) {
+      var lines = el('div', { cls: 'ip-lines', 'aria-hidden': 'true' });
+      for (var i = 0; i < Math.max(3, block.ipMarks * 2); i++) lines.appendChild(el('span'));
+      block.appendChild(lines);
+    });
+  }
+  // The mark scheme on its own page (?view=mark-scheme), kept apart from the questions.
+  function markScheme() {
+    var main = document.getElementById('main');
+    var sheet = el('div', { cls: 'ip-scheme' }, [
+      el('p', { cls: 'breadcrumb ip-noprint' }, [el('a', { href: location.pathname + (setLetter ? '?set=' + setLetter : ''), text: '← Back to the questions' })]),
+      el('h1', { text: 'Mark scheme: ' + cfg.title + (setLetter ? ', problem set ' + setLetter : '') }),
+      el('p', { cls: 'ip-noprint' }, [button('ip-primary', 'Print the mark scheme', function () { window.print(); })])
+    ]);
+    questions.forEach(function (q) {
+      q.parts.forEach(function (p) {
+        var block = el('section', { cls: 'ip-scheme-part' }, [el('h2', { text: 'Q' + p.id + ' · ' + marksText(p.marks) + (p.any ? ' · ' + p.any : '') })]);
+        block.appendChild(el('ul', {}, p.points.map(function (raw) {
+          var pt = pointOf(raw), li = el('li', {}, [rich('span', pt.short)]);
+          if (pt.small) li.appendChild(rich('small', pt.small));
+          return li;
+        })));
+        sheet.appendChild(block);
+      });
+      sheet.appendChild(el('section', { cls: 'ip-scheme-part ip-scheme-model' }, [
+        el('p', {}, [el('strong', { text: 'Model answer for Q' + q.n })]),
+        el('ul', {}, q.model.map(function (line) { return rich('li', line); }))
+      ]));
+    });
+    main.textContent = '';
+    main.appendChild(sheet);
+    document.title = 'Mark scheme: ' + cfg.title + ' | Narajos';
+  }
+
   document.documentElement.classList.add('ip-ready');
+  var schemeView = cfg.printExtras && new URLSearchParams(location.search).get('view') === 'mark-scheme';
+  if (cfg.printExtras) {
+    printFrame((schemeView ? 'Mark scheme: ' : '') + cfg.title + (setLetter ? ' · set ' + setLetter : ''));
+    document.documentElement.classList.add('ip-framed');
+    window.addEventListener('afterprint', function () { document.documentElement.classList.remove('ip-print-lines'); });
+  }
+  if (schemeView) { markScheme(); return; }
   renderAll();
+  if (cfg.printExtras) {
+    answerLines();
+    document.querySelector('.ip-start').appendChild(el('p', { cls: 'ip-name', text: 'Name:' }));
+  }
 })();

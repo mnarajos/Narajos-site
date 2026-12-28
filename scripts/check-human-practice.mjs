@@ -1,0 +1,55 @@
+// Human Biology Independent Practice: recalculates every problem set, then checks
+// the page, its answer-line layout and its separate mark scheme in a browser.
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const path = '/human-biology/independent-practice/asthma-copd/';
+const dir = 'public' + path;
+const sandbox = { window: {} };
+vm.runInNewContext(await readFile(dir + 'marking.js', 'utf8'), sandbox);
+const cfg = sandbox.window.NARAJOS_IP;
+const html = await readFile(dir + 'index.html', 'utf8');
+const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
+assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), 'parts and marks match the page');
+for (const set of cfg.problemSets) {
+  const v = cfg.derive(set), n = k => Number(v[k]), sf3 = x => Number(x.toPrecision(3));
+  const readings = [1, 2, 3, 4, 5].map(i => n('pf' + i));
+  assert.equal(n('mean'), readings.reduce((a, b) => a + b, 0) / 5);
+  assert.equal(n('pct'), sf3(readings[2] / n('best') * 100));
+  assert.equal(n('line'), n('best') * 0.8);
+  assert.deepEqual(readings.map(x => x < n('line')), [false, false, true, true, false], `${set}: only Wednesday and Thursday are below 80%`);
+  assert.equal(n('dP'), sf3(n('dF') / n('dV') * 100));
+  assert.equal(n('dec'), sf3((n('eF') - n('dF')) / n('eF') * 100));
+  assert.ok(n('dP') < 60 && n('eP') >= 75, `${set}: the man's result is clearly low`);
+  assert.ok(n('t2') > n('t1'));
+  const wording = [...cfg.questions].flatMap(q => [...q.model, ...q.parts.flatMap(p => p.points.map(x => `${x.short || x} ${x.small || ''}`))]);
+  for (const line of wording) assert.doesNotMatch(line.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m), /\{\w+\}|NaN/, `${set}: ${line}`);
+  if (set === 'A') for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], v[m[1]], `page value ${m[1]}`);
+}
+
+const site = await servePublic(), browser = await chromium.launch(), errors = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  page.on('pageerror', e => errors.push(e.message));
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  const scan = async label => {
+    await page.addScriptTag({ content: axe.source });
+    const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => v.id + ' ' + v.nodes[0].target));
+    assert.deepEqual(found, [], label);
+  };
+  await page.goto(site.base + path);
+  assert.equal(await page.getByRole('button', { name: 'Print with answer lines' }).count(), 1);
+  assert.equal(await page.locator('.ip-lines').count(), shown.length, 'every part has answer lines ready');
+  assert.equal(await page.locator('.ip-lines').first().isVisible(), false, 'answer lines are for print only');
+  assert.ok(await fits(), 'page fits at 320 px'); await scan('questions');
+  await page.getByRole('link', { name: 'Mark scheme to read or print' }).click();
+  await page.locator('.ip-scheme').waitFor();
+  assert.equal(await page.locator('.ip-scheme-part:not(.ip-scheme-model)').count(), shown.length);
+  assert.ok(await fits(), 'mark scheme fits at 320 px'); await scan('mark scheme');
+  assert.deepEqual(errors, []);
+  console.log('Human Biology Independent Practice: sums, page, answer lines and mark scheme passed.');
+} finally { await browser.close(); site.server.close(); }
