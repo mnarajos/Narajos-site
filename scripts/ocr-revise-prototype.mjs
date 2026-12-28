@@ -252,7 +252,7 @@ if(includeDiffusion){
  replace('membranes:"Cell membranes"})','membranes:"Cell membranes",diffusion:"Diffusion (In development)"})');
 }
 if(includeActive){
- replace("Tap the title to hide it.</p><ol>'+p.lines.map", "Tap the title to hide it.</p><ol tabindex=\"0\" aria-label=\"Passage text\">'+p.lines.map");
+ replace("numbered lines. Scroll to read them all.</p><ol>'+p.lines.map", "numbered lines. Scroll to read them all.</p><ol tabindex=\"0\" aria-label=\"Passage text\">'+p.lines.map");
  replace('src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script>','src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script><script src="/ocr-biology-a/module2/active-vocabulary.js"></script>');
  replace('membranes:"membrane",diffusion:"diffusion"','membranes:"membrane",diffusion:"diffusion",active:"active","active-challenge":"pass2"');
  replace('window.ocrReturn=window.ocrSlug==="diffusion"?', 'window.ocrReturn=(window.ocrSlug==="active"||window.ocrSlug==="active-challenge")?"/ocr-biology-a/module2/active/":window.ocrSlug==="diffusion"?');
