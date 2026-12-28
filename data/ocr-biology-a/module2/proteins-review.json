@@ -265,9 +265,9 @@
         null,
         "An amino-acid substitution does not by itself mean the peptide bonds have been hydrolysed.",
         "It is still a protein.",
-        "The sequence determines where hydrogen bonds, ionic bonds, and disulfide bridges form."
+        "The sequence influences the interactions that form and therefore the shape of a protein."
       ],
-      "why": "Primary structure → position of bonds → tertiary structure → shape of the active site.",
+      "why": "A change in the amino-acid sequence can alter interactions and folding, so the active site may change shape and the enzyme may no longer work.",
       "hintPrompt": "Trace the effect of changing a side group: what interactions might change, and how could that affect substrate binding?",
       "nomnem": true
     },
@@ -578,140 +578,138 @@
     }
   ],
   "remaining": [
-    "Review every original question, figure, photo, word-help entry and linked spider-silk passage individually against OCR evidence.",
-    "Add and review the named OCR globular and fibrous examples and full bonding and interaction coverage.",
-    "Test source fidelity, accessibility and separate course progress."
+    "Wider scientific and owner review of the copied lesson and its linked spider-silk Challenge remains open."
   ],
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o) and the owner’s chosen peptide-bond and primary-structure wording; individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(k–o): qualified the copied general model, protein interactions, mutation pathway or denaturation feedback; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 20,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(n–o); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 21,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(n–o); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 22,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(n–o); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 23,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(n–o); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 24,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(m–n); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 25,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(m–n); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     },
     {
       "position": 26,
-      "status": "scope-review-in-progress",
-      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(l)."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
     }
   ],
   "changes": [

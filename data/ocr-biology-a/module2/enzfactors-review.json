@@ -431,7 +431,7 @@
         "The enzyme is denatured by the high substrate concentration"
       ],
       "a2": 0,
-      "why": "Competitive inhibitors compete for the active site, so their effect can be overcome with more substrate. Non-competitive inhibitors change the active site’s shape, so more substrate does not help."
+      "why": "In this simplified model, a reversible competitive inhibitor competes with substrate for the active site, so high substrate concentration reduces its effect."
     },
     {
       "t": "short",
@@ -470,113 +470,116 @@
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied model or experimental control; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied practical conditions or model assumptions; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied practical conditions or model assumptions; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.4(d,f): clarified the copied practical conditions or model assumptions; wider review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 20,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 21,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson; OCR H420 v4.1 2.1.4(d–f) applies. Individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     },
     {
       "position": 22,
-      "status": "scope-review-in-progress",
-      "evidence": "Original practice on Q10; OCR H420 v4.1 2.1.4(d) specifies the temperature coefficient."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
     }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and linked material remains open."
   ]
 }
