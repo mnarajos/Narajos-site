@@ -645,7 +645,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
 ],
 "a6-summation": [
-"Spatial summation combines neurotransmitter release from several presynaptic neurones; temporal summation combines releases in quick succession from one. Either can bring the postsynaptic membrane to threshold.",
+"Spatial summation combines neurotransmitter release from several presynaptic neurones onto one postsynaptic neurone; temporal summation combines releases in quick succession from one. Either can bring the postsynaptic membrane to threshold.",
 "Inhibitory synapses make an action potential less likely, for example by Cl⁻ entry or K⁺ exit hyperpolarising the postsynaptic membrane.",
 "A neuromuscular junction joins a motor neurone to a muscle fibre and is always excitatory.",
 "Drugs can stimulate transmission by mimicking neurotransmitter or inhibiting its breakdown, or inhibit it by blocking receptors."
