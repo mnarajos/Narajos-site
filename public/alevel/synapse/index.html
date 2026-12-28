@@ -260,11 +260,12 @@ const TIPC=2*RCUT*Math.cos(Math.PI/6)/3,CRC=15;                 /* offsets from 
 const RC=[18,-24,32,-38],RT=[-35,30,-65,45];                    /* resting turn of each piece (degrees) */
 
 /* acetylcholine keyframes: [time, x, y]; the first keyframe is added from the opened vesicle */
+const EX=[4,4,-4,-4];                                         /* a slice moves a little sideways as it leaves, away from the labels beside the cleft */
 const KF=[
  [[5.2,321,248],[6.1,298,284],[7,BIND[0][0],BIND[0][1]]],
- [[5.2,349,258],[6.1,340,286],[7,BIND[1][0],BIND[1][1]]],
- [[5.2,376,246],[6.1,382,282],[7,BIND[2][0],BIND[2][1]]],
- [[5.2,404,258],[6.1,420,288],[7,BIND[3][0],BIND[3][1]]]
+ [[5.2,347,258],[6.1,340,286],[7,BIND[1][0],BIND[1][1]]],
+ [[5.2,372,244],[6.1,382,282],[7,BIND[2][0],BIND[2][1]]],
+ [[5.2,396,258],[6.1,410,288],[7,BIND[3][0],BIND[3][1]]]
 ];
 /* step 9: each slice in turn rises out of its pocket, crosses above the receptors, drops down the gap and slides point-first into the enzyme */
 const WIN0=8.12,WIN=.21,LANE=284,GAPX=258;
@@ -404,7 +405,7 @@ function achPos(i,T){
  const t0=4.2+.05*i,D=[DOMES[d]+DOFF[j][0],DB[d]+DOFF[j][1]];
  if(T<t0)return vp;
  if(T>=TS(i))return null;
- const b=BIND[i],kf=[[t0,D[0],D[1]],[t0+.4,D[0],DB[d]+36]].concat(KF[i]);   /* straight down out of the opening first, so it does not scrape the wall */
+ const b=BIND[i],kf=[[t0,D[0],D[1]],[t0+.15,D[0]+EX[i],D[1]+.23*(DB[d]+36-D[1])],[t0+.4,D[0]+EX[i],DB[d]+36]].concat(KF[i]);   /* straight down out of the opening first, so it does not scrape the wall */
  kf.push([tl(i),b[0],b[1]],[tl(i)+.06,b[0],LANE],[ts(i),GAPX,LANE],[ts(i)+.035,GAPX,MC[1]-2],[TA(i),MC[0],MC[1]]);
  const p=seg(kf,T);
  const free=T>t0&&T<7?cl((T-t0-.3)/.4)*cl((7-T)/.6)*2.2:0;   /* no jitter until it is clear of the opening */

@@ -207,7 +207,7 @@ try {
   const diamond=(x,y)=>[[x,y-S.CAR],[x+S.CAR,y],[x,y+S.CAR],[x-S.CAR,y]];
   const push=(T,w)=>out.push([+T.toFixed(2),w]);
   const labels=()=>[...document.querySelectorAll('#ssvg text')].map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,t:t.textContent,o:+(t.getAttribute('opacity')||1)};}).filter(b=>b.o>.5);
-  const hitLabel=(pts,L)=>{for(const l of L)for(const p of pts)if(p[0]>l.x0-1&&p[0]<l.x1+1&&p[1]>l.y0-1&&p[1]<l.y1+1)return l.t;return null;};
+  const hitLabel=(pts,L,m=1)=>{for(const l of L)for(const p of pts)if(p[0]>l.x0-m&&p[0]<l.x1+m&&p[1]>l.y0-m&&p[1]<l.y1+m)return l.t;return null;};   /* m: a margin, so a different font on another computer cannot make a slice touch a label */
   const ionGap=ions=>{for(let a=0;a<ions.length;a++)for(let b=a+1;b<ions.length;b++){const dx=Math.abs(ions[a].p[0]-ions[b].p[0]),dy=Math.abs(ions[a].p[1]-ions[b].p[1]);if(dx+dy<2*S.CAR+1.5)return ions[a].n+' touches '+ions[b].n;}return null;};
   for(let T=2.0;T<=10.0001;T+=.02){
    const k=Math.min(9,Math.floor(T-1e-9));S.at(k,Math.min(1,T-k));
@@ -216,7 +216,7 @@ try {
    for(let i=0;i<4;i++){const fo=T<9.72?1:cl(1-(T-9.72)/.26);if(T>=10||fo<=0)continue;const c=S.piecePos(i,true,T),a=S.piecePos(i,false,T);if(c)objs.push({n:'choline'+i,poly:cholPoly(c.p[0],c.p[1],c.a,c.sc),kind:'piece',i});if(a)objs.push({n:'acetyl'+i,poly:acePoly(a.p[0],a.p[1],a.a,a.sc),kind:'piece',i});}
    for(const o of objs){
     if(inBody(o.poly,S.enz(T)))push(T,o.n+' overlaps the enzyme');
-    const lb=hitLabel(o.poly,L);if(lb)push(T,o.n+' covers the label '+lb);
+    const lb=hitLabel(o.poly,L,6);if(lb)push(T,o.n+' covers the label '+lb);
     if(o.kind==='ach'&&T>=S.tl(o.i)+.06&&T<=S.TA(o.i))for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
     if(o.kind==='piece'&&T<9)for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39.5&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
    }
