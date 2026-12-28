@@ -1,0 +1,130 @@
+{
+  "course": "ocr-biology-a-h420",
+  "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+  "cards": [
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "antigen",
+      "answer": "antigen",
+      "kind": "copied",
+      "sourceCard": "a2-19",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagocytosis",
+      "answer": "phagocytosis",
+      "kind": "copied",
+      "sourceCard": "a2-21",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagocyte",
+      "answer": "phagocyte",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagosome",
+      "answer": "phagosome",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "lysozyme",
+      "answer": "lysozyme",
+      "kind": "copied",
+      "sourceCard": "enzymes-16",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "opsonin",
+      "answer": "opsonin",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "immune-response",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "cytokine",
+      "answer": "cytokine",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "topic": "homeostasis",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "homeostasis",
+      "answer": "homeostasis",
+      "kind": "copied",
+      "sourceCard": "a6-20",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "topic": "homeostasis",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "negative-feedback",
+      "answer": "negative feedback",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "topic": "homeostasis",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "positive-feedback",
+      "answer": "positive feedback",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "topic": "homeostasis",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "set-point",
+      "answer": "set point",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "topic": "biomass-and-ecosystems",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "biomass",
+      "answer": "biomass",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "topic": "biomass-and-ecosystems",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "calorimetry",
+      "answer": "calorimetry",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "topic": "biomass-and-ecosystems",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "photoautotroph",
+      "answer": "photoautotroph",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "topic": "biomass-and-ecosystems",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "trophic-level",
+      "answer": "trophic level",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    }
+  ]
+}
