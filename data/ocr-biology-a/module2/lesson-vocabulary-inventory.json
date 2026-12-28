@@ -46,7 +46,8 @@
           "id": "SCI-1336",
           "definition": "Having no cells as part of its structure.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -78,7 +79,8 @@
           "id": "SCI-1106",
           "definition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -114,7 +116,8 @@
           "courses": [
             "ks3",
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -124,7 +127,7 @@
     {
       "id": "active-transport",
       "term": "Active transport",
-      "lessonMeaning": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
+      "lessonMeaning": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/active-vocabulary.js",
         "public/ocr-biology-a/module2/atp-vocabulary.js",
@@ -199,7 +202,8 @@
           "id": "SCI-1047",
           "definition": "A molecule binds at one site on a protein and changes how another site works.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -243,7 +247,8 @@
           "definition": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -339,7 +344,8 @@
           "id": "SCI-1035",
           "definition": "Three bases on tRNA that pair with a complementary mRNA codon.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -459,7 +465,8 @@
           "id": "SCI-0996",
           "definition": "A molecule used for transferring small amounts of energy to cellular processes.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -498,7 +505,8 @@
           "id": "SCI-1413",
           "definition": "An enzyme that joins ADP and inorganic phosphate to make ATP.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -665,7 +673,8 @@
           "definition": "A protein shell that encloses the genetic material of a virus.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -714,7 +723,8 @@
           "id": "SCI-1015",
           "definition": "A membrane protein that changes shape to move particular substances across a membrane.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -754,7 +764,8 @@
           "courses": [
             "gcse",
             "alevel-chemistry",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -795,7 +806,8 @@
           "courses": [
             "ks3",
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -837,7 +849,8 @@
           "id": "SCI-1099",
           "definition": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -963,7 +976,8 @@
           "definition": "A structure in plants and algae where photosynthesis takes place.",
           "courses": [
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1005,7 +1019,8 @@
           "id": "SCI-1316",
           "definition": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1053,7 +1068,8 @@
           "id": "SCI-1433",
           "definition": "Movement of one substance down its gradient that carries another substance against its gradient.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1122,7 +1138,8 @@
           "id": "SCI-1036",
           "definition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1153,7 +1170,8 @@
           "id": "SCI-1350",
           "definition": "Attraction between particles of the same substance.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1188,7 +1206,8 @@
           "id": "SCI-0997",
           "definition": "A molecule that competes with the substrate for an enzyme's active site.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1231,7 +1250,8 @@
           "id": "SCI-1115",
           "definition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1283,7 +1303,8 @@
             "ks3",
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1330,7 +1351,8 @@
           "id": "SCI-0998",
           "definition": "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1340,7 +1362,7 @@
     {
       "id": "covalent-bond",
       "term": "Covalent bond",
-      "lessonMeaning": "A strong bond formed when atoms share a pair of electrons.",
+      "lessonMeaning": "A strong bond formed when atoms share one or more pairs of electrons.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
@@ -1378,7 +1400,7 @@
     {
       "id": "crossing-over",
       "term": "Crossing over",
-      "lessonMeaning": "Exchange of corresponding pieces of DNA between two paired chromosomes during meiosis.",
+      "lessonMeaning": "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
         "public/ocr-biology-a/module2/enzyme-factors-vocabulary.js",
@@ -1394,7 +1416,8 @@
       ],
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
-        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+        "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis",
+        "https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf"
       ],
       "lessonNames": [
         "crossing-over"
@@ -1452,7 +1475,8 @@
           "id": "SCI-1128",
           "definition": "More than one codon can specify the same amino acid.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1462,7 +1486,7 @@
     {
       "id": "denature",
       "term": "Denature (protein)",
-      "lessonMeaning": "Change the folded shape of a protein so it can no longer work normally.",
+      "lessonMeaning": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
         "public/ocr-biology-a/module2/enzyme-factors-vocabulary.js",
@@ -1490,7 +1514,8 @@
           "id": "SCI-1109",
           "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1521,7 +1546,8 @@
           "courses": [
             "ks3",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1577,7 +1603,8 @@
             "ks3",
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1612,7 +1639,8 @@
           "id": "SCI-1104",
           "definition": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1684,7 +1712,8 @@
           "id": "SCI-0999",
           "definition": "A sugar formed by the condensation of two monosaccharides.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1725,7 +1754,8 @@
           "id": "SCI-1105",
           "definition": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1768,7 +1798,8 @@
           "id": "SCI-1184",
           "definition": "The molecule that stores genetic information in the order of its bases.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1800,7 +1831,8 @@
           "id": "SCI-1411",
           "definition": "An enzyme that separates the two strands of DNA so each strand can be copied.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1832,7 +1864,8 @@
           "id": "SCI-1116",
           "definition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1900,7 +1933,8 @@
           "courses": [
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1939,7 +1973,8 @@
             "ks3",
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -1974,7 +2009,8 @@
           "id": "SCI-1107",
           "definition": "The structure formed when a substrate binds to the active site of an enzyme.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2075,7 +2111,8 @@
           "id": "SCI-1176",
           "definition": "A cell with its main store of DNA enclosed inside a nucleus.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2213,7 +2250,8 @@
           "definition": "Net movement of a substance down its concentration gradient through a membrane protein.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2347,7 +2385,8 @@
           "definition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2385,7 +2424,8 @@
           "courses": [
             "ks3",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2427,7 +2467,8 @@
           "id": "SCI-0400",
           "definition": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2474,7 +2515,8 @@
           "id": "SCI-1001",
           "definition": "The bond formed by a condensation reaction between two monosaccharides.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2528,7 +2570,8 @@
           "definition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2563,7 +2606,8 @@
           "id": "SCI-1354",
           "definition": "Having one complete set of chromosomes.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2640,7 +2684,8 @@
           "definition": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2690,7 +2735,8 @@
           "id": "SCI-1002",
           "definition": "A reaction in which a molecule of water is used to break a chemical bond.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2795,7 +2841,8 @@
           "id": "SCI-1355",
           "definition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2831,7 +2878,8 @@
           "id": "SCI-1108",
           "definition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2921,7 +2969,8 @@
           "id": "SCI-1040",
           "definition": "A non-coding base sequence within a gene. Introns separate the exons.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2956,7 +3005,8 @@
             "ks3",
             "gcse",
             "alevel-chemistry",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -2987,7 +3037,8 @@
           "id": "SCI-1392",
           "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3031,7 +3082,8 @@
           "id": "SCI-1100",
           "definition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3073,7 +3125,8 @@
           "id": "SCI-1096",
           "definition": "A disaccharide made of glucose and galactose.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3107,7 +3160,8 @@
           "id": "SCI-1121",
           "definition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3196,7 +3250,8 @@
           "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3251,7 +3306,8 @@
             "ks3",
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3294,7 +3350,8 @@
           "id": "SCI-1097",
           "definition": "A disaccharide made of two α-glucose molecules.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3331,7 +3388,8 @@
           "id": "SCI-1166",
           "definition": "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3395,7 +3453,8 @@
           "id": "SCI-1308",
           "definition": "All the chemical reactions occurring in a cell or organism.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3428,7 +3487,8 @@
           "id": "SCI-1119",
           "definition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3574,7 +3634,8 @@
           "id": "SCI-1186",
           "definition": "How close two points can be while still appearing as separate points in an image.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3626,7 +3687,8 @@
           "definition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3665,7 +3727,8 @@
           "id": "SCI-1311",
           "definition": "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3701,7 +3764,8 @@
           "id": "SCI-1338",
           "definition": "The fraction of cells counted that are in mitosis.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3725,7 +3789,8 @@
           "definition": "The liquid or gas that moves and carries sample components in chromatography.",
           "courses": [
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3771,7 +3836,8 @@
           "id": "SCI-1175",
           "definition": "A small unit that can join to other units to form a larger molecule.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3816,7 +3882,8 @@
           "id": "SCI-1003",
           "definition": "A single sugar unit, such as glucose.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3843,8 +3910,8 @@
     },
     {
       "id": "neutralise",
-      "term": "Neutralise",
-      "lessonMeaning": "React an acid with a base so the mixture becomes less acidic, or react a base with an acid so it becomes less alkaline.",
+      "term": "Neutralisation",
+      "lessonMeaning": "A reaction between an acid and base that produces a salt and usually water.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
         "public/ocr-biology-a/module2/enzyme-factors-vocabulary.js",
@@ -3870,10 +3937,10 @@
         "neutralised",
         "neutralising",
         "neutralisation",
-        "neutralize"
+        "neutralize",
+        "neutralise"
       ],
-      "dictionaryCandidates": [],
-      "otherNameCandidates": [
+      "dictionaryCandidates": [
         {
           "id": "SCI-0581",
           "definition": "A reaction between an acid and base that produces a salt and usually water.",
@@ -3881,10 +3948,12 @@
             "ks3",
             "gcse",
             "alevel-chemistry",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3958,7 +4027,8 @@
           "id": "SCI-1004",
           "definition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3983,7 +4053,8 @@
           "id": "SCI-1127",
           "definition": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4104,7 +4175,8 @@
           "id": "SCI-1091",
           "definition": "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4157,7 +4229,8 @@
           "definition": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
           "courses": [
             "ks3",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4224,7 +4297,8 @@
           "definition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4344,7 +4418,8 @@
           "id": "SCI-1005",
           "definition": "A bond that forms between two amino acids in a condensation reaction.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4397,7 +4472,8 @@
           "definition": "A strong mesh of sugar chains linked by short chains of amino acids. It supports bacterial cell walls.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4482,7 +4558,8 @@
           "id": "SCI-1112",
           "definition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4526,7 +4603,8 @@
           "id": "SCI-1006",
           "definition": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4578,7 +4656,8 @@
           "id": "SCI-1023",
           "definition": "Two layers of phospholipids with water-facing heads and inward-facing tails.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4621,7 +4700,8 @@
           "id": "SCI-1118",
           "definition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4674,7 +4754,8 @@
           "definition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4722,7 +4803,8 @@
           "id": "SCI-1024",
           "definition": "The separation of a plant cell membrane from its wall after water is lost.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4748,7 +4830,8 @@
           "id": "SCI-1430",
           "definition": "Able to give rise to all the main cell types of the body.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4794,7 +4877,8 @@
           "id": "SCI-1168",
           "definition": "A molecule made from a large number of monomers joined together.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4831,7 +4915,8 @@
           "id": "SCI-1092",
           "definition": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4875,7 +4960,8 @@
           "id": "SCI-1007",
           "definition": "A large carbohydrate made of many monosaccharide units joined together.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4942,7 +5028,8 @@
           "id": "SCI-1008",
           "definition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -4997,7 +5084,8 @@
           "id": "SCI-1192",
           "definition": "A cell without a membrane-enclosed nucleus.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5030,7 +5118,8 @@
           "id": "SCI-1009",
           "definition": "The arrangement of two or more polypeptide subunits in a protein.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5160,7 +5249,8 @@
           "definition": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
           "courses": [
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5255,7 +5345,8 @@
           "id": "SCI-1088",
           "definition": "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5280,7 +5371,8 @@
           "id": "SCI-1412",
           "definition": "An enzyme that joins RNA nucleotides using a DNA strand as the template.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5309,7 +5401,8 @@
           "id": "SCI-1352",
           "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5362,7 +5455,8 @@
           "definition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5372,7 +5466,7 @@
     {
       "id": "saturated-fatty-acid",
       "term": "Saturated fatty acid",
-      "lessonMeaning": "A fatty acid with no carbon–carbon double bonds in its chain.",
+      "lessonMeaning": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
@@ -5408,7 +5502,8 @@
           "id": "SCI-1102",
           "definition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5484,7 +5579,8 @@
           "id": "SCI-1010",
           "definition": "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5518,7 +5614,8 @@
           "id": "SCI-1011",
           "definition": "DNA copying in which each daughter DNA molecule contains one parental and one newly made strand.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5604,7 +5701,8 @@
           "id": "SCI-1416",
           "definition": "A network of membranes without attached ribosomes. One of its jobs is making lipids.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5637,7 +5735,8 @@
           "id": "SCI-1309",
           "definition": "A substance dissolved in a liquid.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5670,7 +5769,8 @@
           "id": "SCI-1310",
           "definition": "A substance that dissolves another substance. Water is the main solvent in cells.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5696,7 +5796,8 @@
           "definition": "The furthest position reached by the solvent during paper chromatography.",
           "courses": [
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5730,7 +5831,8 @@
             "ks3",
             "gcse",
             "alevel-physics",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5848,7 +5950,8 @@
           "id": "SCI-1098",
           "definition": "A storage polysaccharide in plants, made of many α-glucose units.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5871,7 +5974,8 @@
           "id": "SCI-1317",
           "definition": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5932,7 +6036,8 @@
           "id": "SCI-1095",
           "definition": "A disaccharide made of glucose and fructose.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -5965,7 +6070,8 @@
           "courses": [
             "ks3",
             "gcse",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6023,7 +6129,8 @@
           "id": "SCI-1012",
           "definition": "The overall three-dimensional folding of a single polypeptide chain.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6078,7 +6185,8 @@
             "ks3",
             "gcse",
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6146,7 +6254,8 @@
           "id": "SCI-1391",
           "definition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6175,7 +6284,8 @@
           "id": "SCI-1044",
           "definition": "Making an RNA copy from the base sequence of a DNA strand.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6206,7 +6316,8 @@
           "id": "SCI-1045",
           "definition": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6249,7 +6360,8 @@
           "id": "SCI-1013",
           "definition": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6375,7 +6487,7 @@
     {
       "id": "unsaturated-fatty-acid",
       "term": "Unsaturated fatty acid",
-      "lessonMeaning": "A fatty acid with at least one carbon–carbon double bond in its chain.",
+      "lessonMeaning": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
@@ -6411,7 +6523,8 @@
           "id": "SCI-1103",
           "definition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -6503,7 +6616,8 @@
           "definition": "A measure of the tendency of water to move from one region to another; water tends to move from higher to lower water potential.",
           "courses": [
             "alevel-biology",
-            "aaq"
+            "aaq",
+            "ocr-biology-a-h420"
           ]
         }
       ],
