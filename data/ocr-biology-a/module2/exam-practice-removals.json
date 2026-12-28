@@ -64,6 +64,22 @@
       "retainedOcrCitation": "OCR H420/01 June 2024 Q16(a)",
       "reason": "The copied starch/cellulose comparison allocation has no direct OCR match in the papers checked.",
       "snapshotQuestion": "Compare and contrast the structure of starch and the structure of cellulose."
+    },
+    {
+      "source": "replication",
+      "question": "Describe how DNA is replicated.",
+      "originalFrom": "AQA report and mark scheme, June 2018, Paper 1: ‘hydrolyses hydrogen bonds’ was rejected.",
+      "retainedOcrCitation": "OCR H420/03 June 2023 Q7(b)",
+      "reason": "The specific AQA marking restriction was not confirmed by the OCR source checked.",
+      "snapshotQuestion": "Describe how DNA is replicated."
+    },
+    {
+      "source": "enzfactors2",
+      "question": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation.",
+      "originalFrom": "AQA report, June 2022, Paper 1: only 2% of students scored two or three marks. Many changed the enzyme or the pH.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q17(a)(ii)",
+      "reason": "The specific AQA marking restriction was not confirmed by the OCR source checked.",
+      "snapshotQuestion": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation."
     }
   ]
 }

@@ -57,3 +57,8 @@ The following AQA-attributed exercises are no longer offered on the OCR pages be
 - Mitotic index: AQA proportion-axis allocation; retain OCR cycle-time calculation.
 - Chromatography: solvent/origin and pencil/ink allocations; retain OCR Rf accuracy practice.
 - Polysaccharides: copied starch/cellulose comparison allocation; retain OCR polymer identification.
+
+## Further OCR replacements, 28 December
+
+- **DNA replication:** replaced the polymerase item with one-mark original practice. [OCR H420/03 June 2023 Q7(b)](https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf) credits polymerase forming phosphodiester bonds as one point; its second point concerns helicase. Removed the separately copied AQA “hydrolyses hydrogen bonds” marking restriction because this OCR question does not adjudicate that phrase.
+- **Enzyme inhibition:** replaced the AQA-attributed explanation with original practice based on [OCR H420/01 June 2025 Q17(a)(ii)](https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf). OCR credits binding away from the active site, a shape change and reduced substrate binding in its reversible inhibitor example. Removed the separately copied AQA experimental-control allocation, for which no direct OCR comparison was found in the checked papers.

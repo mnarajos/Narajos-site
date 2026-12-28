@@ -23,6 +23,8 @@ for (const [source, route] of Object.entries(routes)) {
     const replacements = {
       transcription: ['AQA report, November 2020, Paper 1: some students said that RNA polymerase forms hydrogen bonds, or bonds between bases.', 'OCR H420/02 June 2022 Q16(b)(ii)'],
       active: ['AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport.', 'OCR H420/01 November 2020 Q16(b)(i)'],
+      replication: ["AQA report, November 2020, Paper 1: students confused bases with nucleotides, and said that DNA polymerase forms hydrogen bonds.", "OCR H420/03 June 2023 Q7(b)"],
+      enzfactors2: ["AQA report, June 2023, Paper 1: ‘loss of specificity’ was not enough.", "OCR H420/01 June 2025 Q17(a)(ii)"],
     };
     const replacement = replacements[source];
     const removal = removed.find(record => record.source === source && record.originalFrom === item.from);
