@@ -1606,36 +1606,6 @@
       "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
-      "id": "module2-enzymes",
-      "aqa": "1930372ce342a817d5e616f6ba3a264d77c78ffffd38430b505952ef39208a65",
-      "ocr": "fa02554ee16321a4c29aeb61378ce78c6b3e466fc6e09bd19e68b26fa36b87f2",
-      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "module2-enzyme-factors",
-      "aqa": "e320301438b9b0ec006131944db4ce2a77c28ca79348aea19b509de0351a43d2",
-      "ocr": "827e58d1bc8625d06846c27c9715136c81d6293d0fcbc13266adebeaf2509fe5",
-      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "module2-enzyme-inhibitors",
-      "aqa": "087231260264952e7b7d37de7a0f9a9e602893573b9041922c27b305b34e0a6e",
-      "ocr": "1a7115e155339bde923c215d3282ea444b16e0dd91a251b3880480763fc4c71f",
-      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "module2-water",
-      "aqa": "1c8f859ba67e97fb970d4e21fe2d8f7bdfefd82e71206e443b180bb1395f2fb0",
-      "ocr": "ff204ffe1ed4742fa0a895f9dd040e804a6fa2b697461de77b1772f5928fc0c3",
-      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "module2-replication",
-      "aqa": "83010d2a1307f6ac5461b172b59195b301e426b23c3df10edf26524d30b4120f",
-      "ocr": "8a41e79a88141e2c8e857c97f74baa8e72a87021ed989ee3b614f9ac97745120",
-      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
       "id": "module2-gene-code",
       "aqa": "65a02cde8b4a65188650916fdfe7fda6bdade45816058b56bd8fbceaa7230495",
       "ocr": "5fe36522b395e99f85062dfbcfa561fd49d1bb42785486836aa34d4d2232d770",
@@ -1693,6 +1663,36 @@
       "id": "prokaryotic",
       "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
       "ocr": "4011bf0cf15042b6046959814fb44f199f14a8cd142a0a265a9326a2eece3e10",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "1930372ce342a817d5e616f6ba3a264d77c78ffffd38430b505952ef39208a65",
+      "ocr": "5f54bb849863cf1d9177e8a50a2a35bee47f6638466e11986e4895f439d99af2",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "e320301438b9b0ec006131944db4ce2a77c28ca79348aea19b509de0351a43d2",
+      "ocr": "38145200e829dba636e2feaa593c55635b7398a5431cd9551d2d7f36ab1da9e1",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "087231260264952e7b7d37de7a0f9a9e602893573b9041922c27b305b34e0a6e",
+      "ocr": "558844532dce02ac535956d3b548df71635f7e28fd4272a01e4bfdc3bb68595e",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "1c8f859ba67e97fb970d4e21fe2d8f7bdfefd82e71206e443b180bb1395f2fb0",
+      "ocr": "da87e0993886d886294960155163e79703c8a2436a79db2974a5ce745f131113",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "83010d2a1307f6ac5461b172b59195b301e426b23c3df10edf26524d30b4120f",
+      "ocr": "46adea594aba666b9d30818259f62e5acfb69cc8843c4268870e4778f043bcc1",
       "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     }
   ]
