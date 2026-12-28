@@ -244,6 +244,7 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}.settings.gear{p
 .bank li{background:var(--acc-soft);border-radius:8px;padding:.15rem .6rem;font-weight:600}
 .cloze{font-size:1.08rem;line-height:2.4}
 .cloze select{width:auto;min-width:8.5rem;display:inline-block;padding:.25rem .5rem;min-height:40px;margin:0 .15rem;vertical-align:baseline}
+.cloze .gap-tail{white-space:nowrap}
 .cloze .gmark{font-weight:700;font-size:.9rem;margin-right:.2rem}
 .cloze select.right{border-color:var(--good);background:var(--good-soft)}
 .cloze select.wrong{border-color:var(--bad);background:var(--bad-soft)}
@@ -3412,7 +3413,7 @@ DATA.c5={
    {"t":"short","tier":"F","q":"Describe how to compare the voltages given by different pairs of metals.","marks":["Set up each pair as electrodes in the same electrolyte","Connect a voltmeter","Keep concentration, temperature and electrode size the same","Record and compare the voltages"],"why":"Fair test."}
   ]},
 
- {id:"fuelcells",st:3,title:"Fuel cells",spec:"5.5.2.2",needs:["cells"],triple:true,key:["A <b>fuel cell</b> is supplied with a fuel (such as <b>hydrogen</b>) and <b>oxygen</b> or air. The fuel is <b>oxidised electrochemically</b>.","Hydrogen fuel cell: <b>2H₂ + O₂ → 2H₂O</b>. Only water is made.","Higher: H₂ → 2H⁺ + 2e⁻ and O₂ + 4H⁺ + 4e⁻ → 2H₂O."],gate:"A fuel cell does not burn the fuel.",
+ {id:"fuelcells",st:3,title:"Fuel cells",spec:"5.5.2.2",needs:["cells"],triple:true,key:["A <b>fuel cell</b> is supplied with a fuel (such as <b>hydrogen</b>) and <b>oxygen</b> or air. The fuel is <b>oxidised electrochemically</b>.","A hydrogen fuel cell makes only water: <b>2H₂ + O₂ → 2H₂O</b>","Higher, at the negative electrode: H₂ → 2H⁺ + 2e⁻","Higher, at the positive electrode: O₂ + 4H⁺ + 4e⁻ → 2H₂O"],gate:"A fuel cell does not burn the fuel.",
   qs:[
    {"t":"mcq","tier":"F","q":"What is supplied to a hydrogen fuel cell?","opts":["Hydrogen and oxygen","Water and carbon dioxide","Petrol and air","Electricity only"],"a":0,"fb":[null,"These are not the reactants.","This is for engines.","Fuel cells make electricity."],"why":"Fuel plus oxygen."},
    {"t":"mcq","tier":"F","q":"What is the overall equation?","opts":["2H₂ + O₂ → 2H₂O","H₂ + O₂ → H₂O₂","2H₂O → 2H₂ + O₂","C + O₂ → CO₂"],"a":0,"fb":[null,"This does not balance the cell reaction.","That is electrolysis of water.","This is burning carbon."],"why":"Hydrogen plus oxygen gives water."},
@@ -4099,7 +4100,7 @@ DATA.c10={
    {"t":"short","tier":"F","q":"Evaluate using glass or poly(ethene) for drinks bottles.","marks":["Glass is hard and can be reused","Glass is heavy and breaks","Plastic is light and tough","Plastic comes from crude oil and may not break down","A judgement with a reason"],"why":"Both, then decide."}
   ]},
 
- {id:"haber",st:4,title:"The Haber process",spec:"5.10.4.1",needs:["materials"],triple:true,key:["<b>N₂ + 3H₂ ⇌ 2NH₃</b>. Nitrogen from <b>air</b>, hydrogen often from <b>natural gas</b>.","About <b>450 °C</b>, <b>200 atmospheres</b>, <b>iron</b> catalyst. Ammonia is <b>cooled and liquefied</b>; unused gases are <b>recycled</b>.","Higher: the conditions are a <b>compromise</b> between yield, rate and cost."],gate:"The catalyst changes the rate, not the yield.",
+ {id:"haber",st:4,title:"The Haber process",spec:"5.10.4.1",needs:["materials"],triple:true,key:["Nitrogen from <b>air</b> and hydrogen, often from <b>natural gas</b>, react: <b>N₂ + 3H₂ ⇌ 2NH₃</b>","About <b>450 °C</b>, <b>200 atmospheres</b>, <b>iron</b> catalyst. Ammonia is <b>cooled and liquefied</b>; unused gases are <b>recycled</b>.","Higher: the conditions are a <b>compromise</b> between yield, rate and cost."],gate:"The catalyst changes the rate, not the yield.",
   qs:[
    {"t":"mcq","tier":"F","q":"What catalyst is used in the Haber process?","opts":["Iron","Nickel","Platinum","Copper"],"a":0,"fb":[null,"This is used with alkenes.","This is not the Haber catalyst.","This is not the Haber catalyst."],"why":"Iron."},
    {"t":"num","tier":"F","q":"About what temperature is used, in °C?","a":450,"unit":"°C","why":"About 450 °C."},
@@ -4845,7 +4846,7 @@ DATA.p5={
    {"t":"cloze","tier":"F","q":"Complete the sentences about acceleration.","text":"Acceleration = change in {velocity} ÷ time. It is measured in {m/s²}. An object that is slowing down is {decelerating}.","extra":["distance","m/s","accelerating"],"why":"Change in distance ÷ time would be speed, not acceleration."},
    {"t":"num","tier":"F","q":"Use the table. Calculate the acceleration of the car.","a":3,"unit":"m/s²","why":"a = ⟦Δv|t⟧ = ⟦12 − 0|4⟧ = 3 m/s².","fig":"vtTbl"},
    {"t":"gen","tier":"H","g":"accel","h":true},
-   {"t":"num","tier":"H","q":"A car starts from rest and accelerates at 2 m/s² over a distance of 100 m. Use v^2 − u^2 = 2 × a × s to calculate its final velocity.","a":20,"unit":"m/s","why":"v^2 − u^2 = 2 × a × s. u = 0, so v^2 = 2 × 2 × 100 = 400, so v = 20 m/s."},
+   {"t":"num","tier":"H","q":"A car starts from rest and accelerates at 2 m/s² over a distance of 100 m. Use v^2 − u^2 = 2 × a × s to calculate its final velocity.","a":20,"unit":"m/s","why":"v^2 − u^2 = 2 × a × s. It starts from rest, so v^2 = 2 × 2 × 100 = 400. v = 20 m/s."},
    {"t":"short","tier":"F","q":"A car speeds up from 5 m/s to 20 m/s in 6 s. Calculate its acceleration. Show your working and give the unit.","marks":["Change in velocity = 20 − 5 = 15 m/s","Acceleration = 15 ÷ 6","= 2.5 m/s²"],"model":["acceleration = ⟦change in velocity|time taken⟧","Change in velocity = 20 − 5 = 15 m/s","Acceleration = ⟦15|6⟧","Acceleration = 2.5 m/s²"],"why":"Use the change in velocity, not the final velocity. Many students leave out the unit."},
    {"t":"mcq","tier":"F","q":"A ball is dropped and falls freely near the surface of the Earth. What is its acceleration?","opts":["About 9.8 m/s²","About 9.8 m/s","About 0 m/s²","About 330 m/s²"],"a":0,"fb":[null,"This is a unit of speed. Acceleration is in m/s².","The ball gets faster, so its acceleration is not zero.","330 m/s is the speed of sound in air."],"why":"Any object in free fall near the Earth’s surface has an acceleration of about 9.8 m/s²."},
    {"t":"num","tier":"F","q":"A train slows down from 30 m/s to 10 m/s in 40 s. Calculate its acceleration. Include the sign.","a":-0.5,"tol":0.001,"unit":"m/s²","why":"a = ⟦Δv|t⟧. Change in velocity = 10 − 30 = −20 m/s. a = ⟦−20|40⟧ = −0.5 m/s². The minus sign shows that the train is slowing down."}
@@ -7159,7 +7160,7 @@ GEN.accel=function(h){
  if(!h)return numQ("A car speeds up from "+u+" m/s to "+v+" m/s in "+t+" s. Calculate its acceleration.",a,"m/s²","a = ⟦change in velocity|time⟧ = ⟦"+v+" − "+u+"|"+t+"⟧ = "+a+" m/s².");
  if(Math.random()<0.5){var d=pick([2,4,5]),td=pick([2,3,5]),u2=d*td+pick([0,5,10]),v2=u2-d*td;return numQ("A car slows down from "+u2+" m/s to "+v2+" m/s in "+td+" s. Calculate its deceleration.",d,"m/s²","a = ⟦change in velocity|time⟧. Change in velocity = "+v2+" − "+u2+" = −"+(d*td)+" m/s. a = ⟦−"+(d*td)+"|"+td+"⟧ = −"+d+" m/s², a deceleration of "+d+" m/s².",{abs:true});}
  var vf=pick([4,6,10,20]),a2=pick([1,2,4,5]),s=r6(vf*vf/(2*a2));
- return numQ("A car starts from rest and accelerates at "+a2+" m/s² over a distance of "+s+" m. Calculate its final velocity. Use v^2 − u^2 = 2 × a × s.",vf,"m/s","v^2 − u^2 = 2 × a × s. u = 0, so v^2 = 2 × "+a2+" × "+s+" = "+(vf*vf)+". v = "+vf+" m/s.");
+ return numQ("A car starts from rest and accelerates at "+a2+" m/s² over a distance of "+s+" m. Calculate its final velocity. Use v^2 − u^2 = 2 × a × s.",vf,"m/s","v^2 − u^2 = 2 × a × s. It starts from rest, so v^2 = 2 × "+a2+" × "+s+" = "+(vf*vf)+". v = "+vf+" m/s.");
 };
 GEN.fma=function(h){
  var m=pick([2,5,50,800,1200]),a=pick([0.5,2,3,5]),Fo=r6(m*a);
@@ -8340,10 +8341,12 @@ function showQ(){
    '<p class="hint">Drag or tap a word to fill each gap. Tap a filled gap to put its word back. Some words are not needed.</p>'+
    '<div class="bank dnd" role="group" aria-label="Word bank">'+bank.map(function(w,i){return '<button type="button" class="wchip" draggable="true" data-ci="'+i+'">'+esc(caseAt(w,false))+'</button>';}).join("")+'</div><p class="cloze">';
   L.cur.bank=bank;
+  // Punctuation that follows a gap stays on the same line as the gap.
+  var stop=/^[.,;:?!)]+/,held="";
   cp.parts.forEach(function(pt,i){
-   if(i%2===0)body+=fmt(pt).replace(/¶/g,'<br><span class="pgap"></span>');
-   else{var g=(i-1)/2;if(cp.ch[g]){body+='<select class="gap" data-g="'+g+'" aria-label="Gap '+(g+1)+' of '+cp.gaps.length+'"><option value="">…</option>'+cp.ch[g].map(function(w){return '<option value="'+esc(w)+'">'+esc(caseAt(w,gst[g]))+'</option>';}).join("")+'</select><span class="gmark" data-g="'+g+'"></span>';return;}
-    body+='<button type="button" class="dgap" data-g="'+g+'" data-ci="" aria-label="Gap '+(g+1)+' of '+cp.gaps.length+', empty">\u00a0</button><select class="gap" data-g="'+g+'" hidden tabindex="-1" aria-hidden="true"><option value=""></option>'+bank.map(function(w){return '<option value="'+esc(w)+'">'+esc(w)+'</option>';}).join("")+'</select><span class="gmark" data-g="'+g+'"></span>';}
+   if(i%2===0)body+=fmt(held?pt.slice(held.length):pt).replace(/¶/g,'<br><span class="pgap"></span>');
+   else{var g=(i-1)/2;held=((cp.parts[i+1]||"").match(stop)||[""])[0];if(held)body+='<span class="gap-tail">';var tail=held?held+"</span>":"";if(cp.ch[g]){body+='<select class="gap" data-g="'+g+'" aria-label="Gap '+(g+1)+' of '+cp.gaps.length+'"><option value="">…</option>'+cp.ch[g].map(function(w){return '<option value="'+esc(w)+'">'+esc(caseAt(w,gst[g]))+'</option>';}).join("")+'</select><span class="gmark" data-g="'+g+'"></span>'+tail;return;}
+    body+='<button type="button" class="dgap" data-g="'+g+'" data-ci="" aria-label="Gap '+(g+1)+' of '+cp.gaps.length+', empty">\u00a0</button><select class="gap" data-g="'+g+'" hidden tabindex="-1" aria-hidden="true"><option value=""></option>'+bank.map(function(w){return '<option value="'+esc(w)+'">'+esc(w)+'</option>';}).join("")+'</select><span class="gmark" data-g="'+g+'"></span>'+tail;}
   });
   body+='</p>';
  }else{body=renderExtra(q);}

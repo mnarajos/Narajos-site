@@ -111,6 +111,12 @@ try {
     await list.goto(site.base + `/science-catch-up/lesson/?generic=1&topic=${topic}&title=Motion%20graphs&code=P5&year=10&from=gcse`);
     await list.locator(`.hub-more a[href="${PAGE}"]`).first().waitFor();
   }
+  // Buttons in the exam-trap questions must not drive the car.
+  await list.goto(site.base + PAGE);
+  await list.locator('#ask summary').first().click();
+  await list.locator('#tasks button').filter({hasText: /^Check$/}).first().click();
+  await list.waitForTimeout(600);
+  assert.equal((await list.locator('#readout').innerText()).replace(/\s+/g, ' ').trim(), 'velocity 0 m/s distance 0 m');
   assert.deepEqual(errors, []);
   console.log('Motion graphs: four predictions, free drive, the read, describe, calculate and higher stages, and the questions checked at 320 to 1280 px');
 } finally { await browser.close(); site.server.close(); }

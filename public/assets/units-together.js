@@ -95,7 +95,8 @@ function joinAcrossSup(node){
 }
 function wrapText(node){
  var text=node.nodeValue;
- if(!text||text.length<3||skipped(node))return;
+ // A stacked-fraction marker is left whole for fractions.js; the finished fraction is looked at again.
+ if(!text||text.length<3||text.indexOf("\u27e6")>-1||skipped(node))return;
  joinAcrossSup(node);
  text=node.nodeValue;
  if(!text||text.length<3)return;

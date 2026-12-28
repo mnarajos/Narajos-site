@@ -353,7 +353,7 @@ document.querySelector("main").addEventListener("click",e=>{const b=e.target.clo
  else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep("#predict .shape, #predict [data-go]");}
  else if(d.change){S.pv=S.pd=null;predict();keep("#predict .shape");}
  else if(d.go){drivePrediction();}
- else if(d.act){if(S.t>=TMAX)return;if(!S.t)$("scenefig").scrollIntoView({block:"start"});S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
+ else if(/^(up|hold|brake)$/.test(d.act)){if(S.t>=TMAX)return;if(!S.t)$("scenefig").scrollIntoView({block:"start"});S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
  else if(d.run==="pause"){if(S.run)halt();else start();controls();keep('[data-run="pause"]');readout();}
  else if(d.run==="again"){mode("drive");keep('[data-run="again"]');}
  else if(d.pick){const o=item().steps[at().step].opts[+d.pick];answer(!o[1],o[1]);}
