@@ -10,6 +10,9 @@ rep('<p><a href="/alevel/#practical-2">← Return to required practical 2</a></p
 rep('<p class="spec">3.2.2 · Required practical 2</p>','<p class="spec">OCR Biology A · In development</p>');
 rep('<h1>Mitosis in root tips</h1>','<h1>Mitosis in root tips</h1><p><strong>In development.</strong> The credited AQA handbook method and drawing guidance are examples, not OCR requirements.</p>');
 rep('const SKEY="kst-rp2-v1";','const SKEY="narajos.ocr-a.biology.mitosis.root-tip.v1";');
+rep('These cells stop dividing. They get longer, then become specialised.', 'Many cells leave the dividing region, elongate and differentiate; the positions of these regions vary with the root.');
+rep('The final 1 mm holds the root cap and meristem.', 'In this simulated root, the final 1 mm includes the root cap and meristem.');
+rep('The cells must not be damaged, or the stages cannot be identified.', 'Avoid damage that obscures the chromosomes or cell boundaries.');
 rep('A stage that lasts longer contains more of the cells.', 'In a representative sample of similarly cycling cells spread through the cycle, a longer stage will usually contain more cells.');
 rep('Example: 5 of 200 cells are in metaphase, and the cell cycle takes 24 hours. ⟦5|200⟧ × 24 × 60 = 36 minutes.', 'For an estimate, assume a representative sample of similarly cycling cells spread through the cycle. If 5 of 200 cells are in metaphase and the cell cycle takes 24 hours, the estimated time is ⟦5|200⟧ × 24 × 60 = 36 minutes.');
 // Clarify model assumptions without changing the pinned AQA source.
