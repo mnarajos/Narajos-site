@@ -1,5 +1,8 @@
-// Cholinergic synapse step-through (public/alevel/synapse/): links, the ten steps, the five prediction questions,
-// what each step actually draws, saving, keyboard use, label size at phone widths, and no sideways scroll.
+// Cholinergic synapse step-through (public/alevel/synapse/): links, the two stages (Learn, then Test yourself),
+// the ten steps, the five prediction questions (Test stage only), what each step actually draws, that nothing in the
+// drawing overlaps at any moment, the step banner and the pause between steps, the question card (one button), the
+// layout (explanation inside the simulation box, drawing pinned while a question is open), saving, keyboard use,
+// label size at phone widths, and no sideways scroll.
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -10,6 +13,7 @@ const {server,base}=await servePublic();
 const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
 const browser=await chromium.launch({headless:true,executablePath});
 const PATH='/alevel/synapse/';
+const toTest=async p=>{await p.locator('#modes button[data-m="test"]').click();await p.waitForFunction(()=>window.__syn.A.mode==='test');};
 try {
  // Links: the lesson's More line, the Topic 6 Challenge page and the simulations list.
  const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
@@ -27,14 +31,45 @@ try {
  await page.goto(base+'/teaching/simulations/');
  assert.equal(await page.getByRole('link',{name:/Cholinergic synapse/}).getAttribute('href'),PATH);
 
- // The page: ten steps, with the questions answered along the way.
+ // The page: ten steps. It opens in Learn (no questions); "Test yourself" asks five questions along the way.
  await page.goto(base+PATH);
  await page.getByRole('heading',{name:/Cholinergic synapse: step by step/}).waitFor();
  await page.waitForFunction(()=>window.__syn);
- const S=await page.evaluate(()=>({n:window.__syn.STEPS.length,gates:Object.keys(window.__syn.QS).map(Number)}));
+ const S=await page.evaluate(()=>({n:window.__syn.STEPS.length,titles:window.__syn.STEPS.map(x=>x.t),gates:Object.keys(window.__syn.QS).map(Number)}));
  assert.equal(S.n,10);assert.deepEqual(S.gates,[2,3,6,7,8],'five prediction questions, each before the step that answers it');
+ const WANT=[/synaptic knob/,/depolarises the presynaptic membrane/,/diffuse into the synaptic knob/,/Calcium ions bind to the vesicles.*fuse with, the presynaptic membrane/,/released from the vesicles into the synaptic cleft/,/diffuses across the synaptic cleft/,/receptors on the postsynaptic membrane/,/Sodium ions diffuse into the postsynaptic neurone/,/hydrolysed into acetyl and choline/,/Acetyl and choline are taken back into the presynaptic neurone/];
+ // Two stages: a segmented control, Learn selected, with a line saying what each stage does.
+ assert.deepEqual(await page.locator('#modes button').allInnerTexts(),['Learn','Test yourself']);
+ assert.equal(await page.locator('#modes button[data-m="learn"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#modes button[data-m="test"]').getAttribute('aria-pressed'),'false');
+ assert.match(await page.locator('#mnote').innerText(),/Watch each step/);
+ // The explanation, the controls and the questions are inside the simulation box (split attention).
+ const inBox=await page.evaluate(()=>{const f=document.querySelector('.figcard');return ['#ssvg','#banner','#stepbox','#scap','#gate'].map(s=>f.contains(document.querySelector(s)));});
+ assert.deepEqual(inBox,[true,true,true,true,true],'drawing, banner, controls, explanation and question card are all in one box');
  assert.match(await page.locator('#scap').innerText(),/Step 1 of 10/);
- const WANT=[/synaptic knob/,/depolarises the presynaptic membrane/,/diffuse into the synaptic knob/,/fuse with, the presynaptic membrane/,/released from the vesicles into the synaptic cleft/,/diffuses across the synaptic cleft/,/receptors on the postsynaptic membrane/,/Sodium ions diffuse into the postsynaptic neurone/,/hydrolyses/,/taken back into the presynaptic neurone/];
+ assert.equal(await page.locator('#bn').innerText(),'Step 1 of 10');assert.equal(await page.locator('#bt').innerText(),'The structures');
+ assert.equal(await page.locator('#bar i').count(),10,'a ten-part progress bar');
+ assert.equal(await page.locator('#banner').getAttribute('aria-hidden'),'true','the banner repeats the caption heading, so it is hidden from screen readers');
+ // Learn: no question ever stops the student, and the explanation is shown in full.
+ for(let k=0;k<10;k++){
+  if(k>0)await page.locator('#snext').click();
+  await page.waitForFunction(k=>window.__syn.A.k===k&&window.__syn.A.p>=1,k);
+  assert.equal(await page.locator('#gate').isVisible(),false,`Learn shows no question at step ${k+1}`);
+  assert.equal(await page.locator('#snext').isDisabled(),k===9);
+  assert.match(await page.locator('#scap').innerText(),new RegExp(`Step ${k+1} of 10`));
+  assert.match(await page.locator('#scap').innerText(),WANT[k],`step ${k+1} wording`);
+  assert.equal(await page.locator('#bt').innerText(),S.titles[k]);
+  assert.equal(await page.locator('#bar i.on').count(),k,'steps already done are filled in the bar');
+  assert.equal(await page.locator('#totest').count(),k===9?1:0,'"Test yourself" is offered at the end of the last step only');
+ }
+ assert.equal(await page.locator('#checked li').count(),0,'looking through Learn lists no answers as checked');
+ // The end of Learn leads to the Test stage, which starts again at step 1 with no question showing.
+ await page.locator('#totest').click();
+ assert.equal(await page.locator('#modes button[data-m="test"]').getAttribute('aria-pressed'),'true');
+ assert.match(await page.locator('#mnote').innerText(),/Predict what happens next/);
+ assert.equal(await page.evaluate(()=>[window.__syn.A.k,window.__syn.A.mode].join(',')),'0,test');
+ assert.equal(await page.locator('#gate').isVisible(),false);
+ const VB=await page.locator('#ssvg').getAttribute('viewBox');assert.equal(VB,'0 0 620 600');
  for(let k=0;k<10;k++){
   const gated=S.gates.includes(k);
   if(k>0){
@@ -44,17 +79,36 @@ try {
     assert.equal(await page.locator('#gate').isVisible(),true,`question before step ${k+1}`);
     assert.equal(await page.locator('#snext').isDisabled(),true);
     assert.doesNotMatch(await page.locator('#scap').innerText(),WANT[k]);
-    await page.locator('#gate input').first().check();
+    // The banner says a prediction is next and does not name the step, so it does not give the answer away.
+    assert.equal(await page.locator('#bn').innerText(),`Step ${k+1} of 10`);assert.equal(await page.locator('#bt').innerText(),'Predict what happens next');
+    // One button before answering: no hint, reteach or skip buttons.
+    assert.deepEqual(await page.locator('#gate button').allInnerTexts(),['Check']);
+    assert.equal(await page.locator('#gate a').count(),0,'no link before answering');
+    // The drawing is pinned to the top of the screen and cropped to the part the question is about, so the student
+    // can read the question without losing sight of the simulation.
+    assert.equal(await page.locator('#pin').evaluate(e=>e.classList.contains('on')&&getComputedStyle(e).position==='sticky'),true,'the drawing is pinned while a question is open');
+    assert.equal(await page.locator('#ssvg').getAttribute('viewBox'),k<=3?'0 60 620 330':'0 200 620 330');
+    await page.locator('#gate input[value="0"]').check();
     await page.locator('#gcheck').click();
-    await page.locator('#gfb .fb').waitFor();
+    await page.locator('#gfb .fb.good').waitFor();
     assert.equal(await page.locator('#gate .opt.right').count(),1);
+    assert.equal(await page.locator('#gfb a').count(),0,'a correct answer shows no revise link');
+    // The tag after the option text starts on its own line, so it cannot push a word of the answer onto a new line.
+    assert.equal(await page.locator('#gate .opt.right .mark').evaluate(e=>getComputedStyle(e).display),'block');
+    assert.equal(await page.locator('#gate .opt:not(.right) .mark').first().evaluate(e=>getComputedStyle(e).display),'none','an empty tag takes no space');
+    assert.equal(await page.locator('#gcont').innerText(),'Continue','the button says only Continue');
     await page.locator('#gcont').click();
     assert.equal(await page.locator('#gate').isVisible(),false);
+    assert.equal(await page.locator('#pin').evaluate(e=>e.classList.contains('on')),false,'the drawing is released when the question is done');
+    assert.equal(await page.locator('#ssvg').getAttribute('viewBox'),'0 0 620 600','the whole drawing comes back');
    }
   }
   await page.waitForFunction(k=>window.__syn.A.k===k&&window.__syn.A.p>=1,k);
   assert.match(await page.locator('#scap').innerText(),new RegExp(`Step ${k+1} of 10`));
   assert.match(await page.locator('#scap').innerText(),WANT[k],`step ${k+1} wording`);
+  assert.equal(await page.locator('#bn').innerText(),`Step ${k+1} of 10`);
+  assert.equal(await page.locator('#bt').innerText(),S.titles[k]);
+  assert.equal(await page.locator('#bar i.on').count(),k,'steps already done are filled in the bar');
  }
  assert.equal(await page.locator('#snext').isDisabled(),true,'Next is off on the last step');
  const checked=await page.evaluate(()=>Object.keys(window.__syn.checked()));
@@ -65,42 +119,123 @@ try {
  await page.reload();await page.waitForFunction(()=>window.__syn);
  assert.match(await page.locator('#checked').innerText(),/Answers checked/);
  assert.equal(await page.locator('#checked li').count(),5);
+ assert.equal(await page.evaluate(()=>window.__syn.A.mode),'learn','the page always opens in Learn');
 
  // What each step draws (a pure function of the step and its progress).
  const geo=await page.evaluate(()=>{
   const Z=window.__syn,out={};
   const doc=h=>{const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.innerHTML=h;return d;};
-  const f=(k,p)=>{const T=k+p,r=Z.frame(k,p);return {g1:doc(r.g1),g2:doc(r.g2),lb:doc(r.lb),T};};
+  const f=(k,p)=>{const r=Z.frame(k,p);return {g1:doc(r.g1),g2:doc(r.g2),lb:doc(r.lb)};};
   const cnt=(svg,sel)=>svg.querySelectorAll(sel).length;
-  const fill=(svg,c)=>[...svg.querySelectorAll('circle')].filter(e=>e.getAttribute('fill')===c).map(e=>({x:+e.getAttribute('cx'),y:+e.getAttribute('cy')}));
-  const sq=svg=>[...svg.querySelectorAll('rect')].filter(e=>e.getAttribute('fill')==='#6c7a90');
-  // 1: resting. Closed channels, no calcium, three vesicles of acetylcholine.
-  let a=f(0,1);out.rest={ca:fill(a.g1,'#2f8a3e').length,ach:fill(a.g2,'#aa4554').length,glow:cnt(a.g1,'.glow-pre')};
-  // 3: channels open and the calcium ions are inside the knob (above the base of the terminal, below the neck).
-  a=f(2,1);out.ca={dots:fill(a.g1,'#2f8a3e'),glow:cnt(a.g1,'.glow-pre')};
-  // 4: two vesicles have fused with the membrane (open domes) and are no longer circles on the way down.
-  a=f(3,1);out.fused={domes:[...a.g1.querySelectorAll('path')].filter(p=>(p.getAttribute('d')||'').startsWith('M3')&&p.getAttribute('stroke')==='#79568a').length};
-  // 5-7: acetylcholine moves down the cleft and ends up bound to the receptors.
-  a=f(4,1);out.released=fill(a.g2,'#aa4554').map(c=>c.y);
-  a=f(6,1);out.bound=fill(a.g2,'#aa4554').filter(c=>c.y>312).map(c=>({x:Math.round(c.x),y:Math.round(c.y)}));
-  // 8: sodium ions go through the receptors and end up inside the postsynaptic neurone.
-  a=f(7,1);out.na=fill(a.g2,'#1f5fa8').map(c=>c.y);out.glowPost=cnt(a.g2,'.glow-post');
-  // 9: every acetylcholine molecule is split into one choline and one ethanoic acid.
-  a=f(8,1);out.split={ach:fill(a.g2,'#aa4554').length,cho:fill(a.g2,'#c7881b').length,eth:sq(a.g2).length};
+  const paths=(svg,c)=>[...svg.querySelectorAll('path')].filter(e=>e.getAttribute('fill')===c);
+  // an ion is a small diamond (four corners); an arrow head is a triangle in the same colour
+  const dia=(svg,c)=>paths(svg,c).filter(e=>((e.getAttribute('d')||'').match(/L/g)||[]).length===3).map(e=>{const n=(e.getAttribute('d').match(/-?[\d.]+/g)).map(Number);return {x:n[0],y:n[3],h:n[2]-n[0]};});
+  const heads=(svg,c)=>paths(svg,c).filter(e=>((e.getAttribute('d')||'').match(/L/g)||[]).length===2).length;
+  const domes=svg=>[...svg.querySelectorAll('path')].filter(p=>(p.getAttribute('d')||'').startsWith('M3')&&p.getAttribute('stroke')==='#79568a').length;
+  const T=(k,p)=>k+p;
+  // 1: resting. Closed channels, no calcium. Two slices in the static vesicle and four in the two that will fuse.
+  let a=f(0,1);out.rest={ca:dia(a.g1,'#2f8a3e').length,vesSlices:paths(a.g1,'#aa4554').length,ach:paths(a.g2,'#aa4554').length,glow:cnt(a.g1,'.glow-pre')};
+  // 3: channels open and short curly arrows (not long straight ones) lead calcium ions into the knob.
+  a=f(2,1);out.ca={dots:dia(a.g1,'#2f8a3e'),arrows:heads(a.g1,'#2f8a3e'),glow:cnt(a.g1,'.glow-pre')};
+  const arrow=[...a.g1.querySelectorAll('path')].filter(e=>e.getAttribute('stroke')==='#2f8a3e'&&e.getAttribute('fill')==='none');
+  out.caArrowLen=arrow.map(e=>Math.round(e.getTotalLength?e.getTotalLength():0));
+  // 4: the calcium ions bind around the vesicle (a ring just outside the membrane), then the vesicles fuse.
+  out.bind=[0,1].map(d=>{const c=Z.vesicleCentre(d,3.49);return [0,1,2].map(j=>{const q=Z.caAt(d,j,3.49);return q?Math.round(Math.hypot(q[0]-c[0],q[1]-c[1])*10)/10:null;});});
+  a=f(3,1);out.fused={domes:domes(a.g1),ca:dia(a.g1,'#2f8a3e').length,f:[Z.fuse(0,4),Z.fuse(1,4)]};
+  // 5-7: acetylcholine moves down the cleft and ends up bound to the receptors, point down in the pockets.
+  out.released=[0,1,2,3].map(i=>Z.achPos(i,T(4,1))[1]);
+  a=f(6,1);out.boundN=paths(a.g2,'#aa4554').length;
+  out.bound=[0,1,2,3].map(i=>{const q=Z.achPos(i,T(6,1)),ang=((Z.achAng(i,T(6,1))%360)+360)%360;return {x:Math.round(q[0]),y:Math.round(q[1]*10)/10,ang:Math.round(ang),rx:Z.RX.map(r=>Math.abs(r-q[0])).sort((x,y)=>x-y)[0]};});
+  // the receptors stand up out of the face of the postsynaptic membrane into the cleft
+  window.__syn.at(6,1);
+  out.rcpt=[...document.querySelectorAll('#d2 g[transform^="translate("]')].filter(g=>g.querySelector('path[fill="#cfe9e4"]')).map(g=>{const bb=g.getBBox();return {up:Math.round(-bb.y),w:Math.round(bb.width)};});
+  // 8: sodium ions (diamonds of their own colour) go through the receptors and end up inside the postsynaptic neurone.
+  a=f(7,1);out.na=dia(a.g2,'#1f5fa8').map(c=>c.y);out.naArrows=heads(a.g2,'#1f5fa8');out.glowPost=cnt(a.g2,'.glow-post');
+  // 9: the first slice sits in the mouth of the enzyme (active site), then every slice is cut into a small triangle
+  // (acetyl) and a larger bucket piece (choline).
+  {const t=Z.TA(0),q=Z.achPos(0,t),ang=((Z.achAng(0,t)%360)+360)%360;out.docked={dx:Math.round(Math.hypot(q[0]-Z.MC[0],q[1]-Z.MC[1])*10)/10,ang:Math.round(ang)%360,cutLater:Z.achPos(0,Z.TS(0)+.05)===null};}
+  a=f(8,1);out.split={ach:paths(a.g2,'#aa4554').length,cho:paths(a.g2,'#c7881b').length,ace:paths(a.g2,'#6c7a90').length};
+  out.activeSite=cnt(f(8,1).g2,'path[stroke="#2b6cc4"]');
+  out.piecesAtRest={cho:[0,1,2,3].map(i=>Z.piecePos(i,true,9).p[1]),ace:[0,1,2,3].map(i=>Z.piecePos(i,false,9).p[1])};
+  const lab=h=>[...f(8,1).lb.querySelectorAll('text')].map(t=>t.textContent);
+  out.labels8=lab();
   // 10: back to the start, with new vesicles and no domes.
-  a=f(9,1);out.end={vesicles:cnt(a.g1,'circle[r="15"]'),domes:[...a.g1.querySelectorAll('path')].filter(p=>(p.getAttribute('d')||'').startsWith('M3')&&p.getAttribute('stroke')==='#79568a').length,ca:fill(a.g1,'#2f8a3e').length};
+  a=f(9,1);out.end={vesicles:cnt(a.g1,'circle[r="16"]'),domes:domes(a.g1),ca:dia(a.g1,'#2f8a3e').length};
+  // The neurones are wider at the cleft than elsewhere (sampled inside the drawn outlines).
+  const ps=[...document.querySelectorAll('#ssvg > path')],pre=ps[0],post=ps[1];
+  const inside=(p,x,y)=>p.isPointInFill(new DOMPoint(x,y));
+  out.shape={preWide:inside(pre,180,150)&&inside(pre,440,150),preStalk:inside(pre,310,10)&&!inside(pre,200,10),postWide:inside(post,170,360)&&inside(post,450,360),postNeck:inside(post,310,560)&&!inside(post,200,560)&&!inside(post,420,560)};
+  out.vb=document.querySelector('#ssvg').getAttribute('viewBox');
   return out;});
- assert.equal(geo.rest.ach,6,'six acetylcholine molecules sit in the two vesicles that will fuse');
- assert.equal(geo.rest.ca,0);assert.equal(geo.rest.glow,0);
- assert.equal(geo.ca.dots.length,6);geo.ca.dots.forEach(d=>assert(d.y>120&&d.y<195,'calcium ions are inside the synaptic knob'));
+ assert.equal(geo.rest.ca,0);assert.equal(geo.rest.glow,0);assert.equal(geo.rest.vesSlices,2);assert.equal(geo.rest.ach,4,'four acetylcholine slices (two per vesicle) are in the two vesicles that will fuse');
+ assert.equal(geo.vb,'0 0 620 600');
+ assert.equal(geo.ca.dots.length,6,'three calcium ions enter at each channel');
+ geo.ca.dots.forEach(d=>{assert(d.y>120&&d.y<195,'calcium ions are inside the synaptic knob');assert(d.h<=5,'a calcium ion is a small diamond, much smaller than an acetylcholine slice');});
+ assert.equal(geo.ca.arrows,2,'one curly arrow at each channel');
+ geo.caArrowLen.forEach(l=>assert(l<=110,`the calcium arrows are short (${l} units), not long straight lines like radiation`));
  assert.equal(geo.ca.glow,1,'presynaptic membrane is shown depolarised');
- assert.equal(geo.fused.domes,2);
+ geo.bind.flat().forEach(d=>assert(d!==null&&d>=20&&d<=24,`calcium ions sit on the vesicle membrane before the vesicles move (${d})`));
+ assert.equal(geo.fused.domes,2);assert.deepEqual(geo.fused.f,[1,1],'both vesicles have fused completely by the end of step 4');
+ assert.equal(geo.fused.ca,0,'the calcium ions are not drawn once the vesicles have fused');
  assert(geo.released.every(y=>y>205),'released acetylcholine is in the cleft');
- assert.equal(geo.bound.length,4,'four acetylcholine molecules are bound to the two receptors');
- assert(geo.na.length>=6&&geo.na.every(y=>y>344),'sodium ions end up inside the postsynaptic neurone');
+ assert.equal(geo.boundN,4);
+ assert.equal(geo.bound.length,4,'four acetylcholine slices are bound, two to each receptor');
+ geo.bound.forEach(b=>{assert(b.rx<=25,'a bound slice is over one of the two pockets of a receptor');assert.equal(b.ang,270,'a bound slice sits point down in its pocket');assert(b.y>306&&b.y<327,`a bound slice sits in the pocket, below the top of the receptor (${b.y})`);});
+ assert.equal(geo.rcpt.length,2);geo.rcpt.forEach(r=>{assert(r.up>=30,`each receptor stands at least 30 units above the membrane (${r.up})`);assert(r.w>=70,'wide enough for two pockets and a pore');});
+ assert.equal(geo.na.length,6);assert(geo.na.every(y=>y>350),'sodium ions end up inside the postsynaptic neurone');assert.equal(geo.naArrows,2,'one short curly arrow through each receptor');
  assert.equal(geo.glowPost,1);
- assert.deepEqual(geo.split,{ach:0,cho:6,eth:6});
+ assert(geo.docked.dx<1,'the first slice sits in the mouth of the enzyme before it is cut');assert.equal(geo.docked.ang,0,'it enters point first');assert.equal(geo.docked.cutLater,true);
+ assert.deepEqual(geo.split,{ach:0,cho:4,ace:4},'each of the four slices gives one choline and one acetyl');
+ assert.equal(geo.activeSite,1,'the active site of the enzyme is drawn as a blue line along the mouth');
+ assert(geo.piecesAtRest.cho.every(y=>y===230)&&geo.piecesAtRest.ace.every(y=>y===256),'choline and acetyl rest in two tidy rows');
+ assert.deepEqual(geo.labels8.filter(t=>t!=='Na\u207a').sort(),['acetyl','choline'],'the products are named acetyl and choline');
  assert.equal(geo.end.domes,0);assert.equal(geo.end.ca,0);assert.equal(geo.end.vesicles,3);
+ assert.deepEqual(geo.shape,{preWide:true,preStalk:true,postWide:true,postNeck:true},'both neurones are wider at the synaptic cleft');
+
+ // Nothing overlaps at any moment: samples every 0.02 of the animation from the channels opening to the end.
+ const clash=await page.evaluate(()=>{
+  const S=window.__syn,out=[],D=Math.PI/180,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+  const WR=S.WR,RCUT=.56*WR,TIPC=2*RCUT*Math.cos(Math.PI/6)/3,CRC=15;
+  const slicePoly=(cx,cy,rot,sc)=>{const R=WR*sc,u=rot*D,ax=cx-.45*R*Math.cos(u),ay=cy-.45*R*Math.sin(u),pts=[[ax,ay]];for(let k=0;k<=6;k++){const a=u+(-30+10*k)*D;pts.push([ax+R*Math.cos(a),ay+R*Math.sin(a)]);}return pts;};
+  const xf=(pts,cx,cy,a,sc)=>pts.map(p=>{const x=(p[0]-cx)*sc,y=(p[1]-cy)*sc,c=Math.cos(a*D),s=Math.sin(a*D);return [cx+x*c-y*s,cy+x*s+y*c];});
+  const cholPoly=(cx,cy,a,sc)=>{const ax=cx-CRC,c=Math.cos(Math.PI/6),xi=ax+RCUT*c,pts=[[xi,cy-RCUT/2]];for(let k=0;k<=6;k++){const t=(-30+10*k)*D;pts.push([ax+WR*Math.cos(t),cy+WR*Math.sin(t)]);}pts.push([xi,cy+RCUT/2]);return xf(pts,cx,cy,a,sc);};
+  const acePoly=(cx,cy,a,sc)=>{const ax=cx-TIPC,x=ax+RCUT*Math.cos(Math.PI/6),h=RCUT/2;return xf([[ax,cy],[x,cy-h],[x,cy+h]],cx,cy,a,sc);};
+  const proj=(poly,ax)=>{let mn=1e9,mx=-1e9;for(const p of poly){const d=p[0]*ax[0]+p[1]*ax[1];mn=Math.min(mn,d);mx=Math.max(mx,d);}return [mn,mx];};
+  const overlap=(A,B,gap)=>{for(const P of [A,B])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];let n=[-(b[1]-a[1]),b[0]-a[0]];const l=Math.hypot(n[0],n[1]);if(!l)continue;n=[n[0]/l,n[1]/l];const pa=proj(A,n),pb=proj(B,n);if(pa[1]+gap<pb[0]||pb[1]+gap<pa[0])return false;}return true;};
+  const E=S.E,ER=S.ER;
+  const inBody=pts=>{for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];for(let k=0;k<=8;k++){const x=lerp(a[0],b[0],k/8),y=lerp(a[1],b[1],k/8),dx=x-E[0],dy=y-E[1],r=Math.hypot(dx,dy),th=Math.atan2(dy,dx)/D;if(r<ER-1.2&&Math.abs(th)>34)return true;}}return false;};
+  const diamond=(x,y)=>[[x,y-S.CAR],[x+S.CAR,y],[x,y+S.CAR],[x-S.CAR,y]];
+  const push=(T,w)=>out.push([+T.toFixed(2),w]);
+  const labels=()=>[...document.querySelectorAll('#ssvg text')].map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,t:t.textContent,o:+(t.getAttribute('opacity')||1)};}).filter(b=>b.o>.5);
+  const hitLabel=(pts,L)=>{for(const l of L)for(const p of pts)if(p[0]>l.x0-1&&p[0]<l.x1+1&&p[1]>l.y0-1&&p[1]<l.y1+1)return l.t;return null;};
+  const ionGap=ions=>{for(let a=0;a<ions.length;a++)for(let b=a+1;b<ions.length;b++){const dx=Math.abs(ions[a].p[0]-ions[b].p[0]),dy=Math.abs(ions[a].p[1]-ions[b].p[1]);if(dx+dy<2*S.CAR+1.5)return ions[a].n+' touches '+ions[b].n;}return null;};
+  for(let T=2.0;T<=10.0001;T+=.02){
+   const k=Math.min(9,Math.floor(T-1e-9));S.at(k,Math.min(1,T-k));
+   const L=labels(),objs=[],sc=lerp(.4,1,cl((T-4.2)/.3));
+   for(let i=0;i<4;i++){const q=S.achPos(i,T);if(q&&T>4.5)objs.push({n:'slice'+i,poly:slicePoly(q[0],q[1],S.achAng(i,T),sc),kind:'ach',i});}
+   for(let i=0;i<4;i++){const fo=T<9.72?1:cl(1-(T-9.72)/.26);if(T>=10||fo<=0)continue;const c=S.piecePos(i,true,T),a=S.piecePos(i,false,T);if(c)objs.push({n:'choline'+i,poly:cholPoly(c.p[0],c.p[1],c.a,c.sc),kind:'piece',i});if(a)objs.push({n:'acetyl'+i,poly:acePoly(a.p[0],a.p[1],a.a,a.sc),kind:'piece',i});}
+   for(const o of objs){
+    if(inBody(o.poly))push(T,o.n+' overlaps the enzyme');
+    const lb=hitLabel(o.poly,L);if(lb)push(T,o.n+' covers the label '+lb);
+    if(o.kind==='ach'&&T>=S.tl(o.i)+.06&&T<=S.TA(o.i))for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
+    if(o.kind==='piece'&&T<9)for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39.5&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
+   }
+   for(let a=0;a<objs.length;a++)for(let b=a+1;b<objs.length;b++){const A=objs[a],B=objs[b];if(A.kind==='piece'&&B.kind==='piece'&&A.i===B.i&&(T<S.TS(A.i)+.05||T>9.4))continue;if(overlap(A.poly,B.poly,.5))push(T,A.n+' touches '+B.n);}
+   if(T>=2.05&&T<=3.97){
+    const ions=[];for(let s=0;s<2;s++)for(let j=0;j<3;j++){const q=S.caAt(s,j,T);if(q)ions.push({n:'ca'+s+j,s,p:q});}
+    const ves=[{n:'static vesicle',c:S.V3,own:-1}];for(let d=0;d<2;d++)ves.push({n:'vesicle'+d,c:S.vesicleCentre(d,T),own:d});
+    for(const I of ions){for(const v of ves){if(v.own!==I.s&&Math.hypot(I.p[0]-v.c[0],I.p[1]-v.c[1])<S.VR+1.3+S.CAR*.7)push(T,I.n+' overlaps '+v.n);}
+     const lb=hitLabel(diamond(I.p[0],I.p[1]),L);if(lb)push(T,I.n+' covers the label '+lb);}
+    const g=ionGap(ions);if(g)push(T,g);
+   }
+   if(T>=7.2&&T<=9.4){
+    const ions=[];for(let r=0;r<2;r++)for(let j=0;j<3;j++){const q=S.naAt(r,j,T);if(q)ions.push({n:'na'+r+j,p:q});}
+    const g=ionGap(ions);if(g)push(T,g);
+    for(const I of ions){const lb=hitLabel(diamond(I.p[0],I.p[1]),L);if(lb)push(T,I.n+' covers the label '+lb);}
+   }
+  }
+  return out;});
+ assert.deepEqual([...new Set(clash.map(c=>c[1]))],[],`nothing overlaps while the model runs (first at T=${clash[0]&&clash[0][0]})`);
 
  // Back restores the exact picture of the earlier step.
  await page.evaluate(()=>window.__syn.at(5,1));
@@ -110,13 +245,22 @@ try {
  assert.equal(await page.evaluate(()=>[window.__syn.A.k,window.__syn.A.p]).then(x=>x.join(',')),'5,1');
  assert.equal(await page.locator('#d2').innerHTML(),before);
 
- // Skipping a question is allowed and is not listed as checked.
+ // Going straight to a step with the chips is allowed and is not listed as checked.
  await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForFunction(()=>window.__syn);
- await page.locator('#jump button[data-k="1"]').click();
- await page.locator('#snext').click();
- await page.locator('#gskip').click();
+ await toTest(page);
+ await page.locator('#jump button[data-k="2"]').click();
  assert.equal(await page.locator('#gate').isVisible(),false);
  assert.equal(await page.locator('#checked li').count(),0);
+ // A wrong answer shows the right one, the explanation and a link to the lesson (the only link in the card).
+ await page.locator('#jump button[data-k="1"]').click();await page.locator('#snext').click();
+ await page.locator('#gate input[value="1"]').check();await page.locator('#gcheck').click();
+ await page.locator('#gfb .fb.bad').waitFor();
+ assert.equal(await page.locator('#gcheck').isVisible(),false,'Check goes once the answer is checked');
+ const rev=page.locator('#gfb a');assert.equal(await rev.count(),1);
+ assert.equal(await rev.getAttribute('href'),'/alevel/#catchup-a6-synapse');assert.equal(await rev.getAttribute('target'),'_blank');
+ assert.match(await rev.innerText(),/opens in a new tab/);
+ assert.match(await page.locator('#gfb').innerText(),/Correct answer:/);
+ assert.equal(await page.locator('#gate .opt.wrong .mark').innerText(),'Your answer');
 
  // A failed save says so.
  await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new Error('full');};});
@@ -125,18 +269,62 @@ try {
  await page.locator('#gate input').first().check();await page.locator('#gcheck').click();
  await page.locator('#save-warning').waitFor({state:'visible'});
 
- // Keyboard only: Tab to Next step and press Enter.
+ // Keyboard only: Tab to Next step and press Enter; switch to Test yourself with the keyboard; choose an answer.
  await page.reload();await page.waitForFunction(()=>window.__syn);
  await page.locator('#snext').focus();
  await page.keyboard.press('Enter');
  assert.equal(await page.evaluate(()=>window.__syn.A.k),1);
+ await page.locator('#modes button[data-m="test"]').focus();
+ await page.keyboard.press('Enter');
+ assert.equal(await page.evaluate(()=>window.__syn.A.mode),'test');
+ await page.evaluate(()=>window.__syn.at(1,1));
+ await page.locator('#snext').focus();await page.keyboard.press('Enter');
+ await page.locator('#gate').waitFor();
+ await page.locator('#gopts input').first().focus();await page.keyboard.press('Space');
+ await page.locator('#gcheck').focus();await page.keyboard.press('Enter');
+ await page.locator('#gfb .fb').waitFor();
 
- // Accessibility scan of the page with a question open.
+ // Play with real timing. Learn: the banner shows each step, the finished step is held before the next one comes,
+ // and nothing stops the animation. Test yourself: Play stops at the first question.
+ {
+  const ctx2=await browser.newContext({viewport:{width:390,height:844}});
+  const p2=await ctx2.newPage();
+  await p2.goto(base+PATH);await p2.waitForFunction(()=>window.__syn);
+  const watch=()=>{window.__log=[];window.__t={};let last='';clearInterval(window.__iv);
+   window.__iv=setInterval(()=>{const z=window.__syn.A,key=document.querySelector('#bn').textContent+'|'+document.querySelector('#bt').textContent;
+    if(key!==last){last=key;window.__log.push(key);}
+    if(z.k===1&&z.p>=1&&!window.__t.end)window.__t.end=performance.now();
+    if(z.k===2&&z.p>.02&&!window.__t.next)window.__t.next=performance.now();
+    if(z.gate&&!window.__t.gate)window.__t.gate=performance.now();},40);};
+  await p2.evaluate(watch);
+  await p2.locator('#splay').click();
+  await p2.waitForFunction(()=>window.__t.next,null,{timeout:20000});
+  let r=await p2.evaluate(()=>({log:window.__log,hold:window.__t.next-window.__t.end,gate:window.__syn.A.gate,mode:window.__syn.A.mode}));
+  assert.deepEqual(r.log,['Step 1 of 10|The structures','Step 2 of 10|An action potential arrives','Step 3 of 10|Calcium ion channels open'],'Learn: Play shows step 2 in the banner, then goes straight on to step 3');
+  assert(r.hold>=1500,`Learn: the finished step is held for about 1.7 seconds before the next one (${Math.round(r.hold)} ms)`);
+  assert.equal(r.gate,false,'Learn: Play is not stopped by a question');
+  await p2.locator('#splay').click(); // pause
+  await toTest(p2);
+  await p2.evaluate(watch);
+  await p2.locator('#splay').click();
+  await p2.locator('#gate').waitFor({timeout:20000});
+  r=await p2.evaluate(()=>({log:window.__log,hold:window.__t.gate-window.__t.end}));
+  assert.deepEqual(r.log,['Step 1 of 10|The structures','Step 2 of 10|An action potential arrives','Step 3 of 10|Predict what happens next'],'Test: Play shows step 2 in the banner, then step 3 as a question');
+  assert(r.hold>=1500,`Test: the finished step is held for about 1.7 seconds before the question (${Math.round(r.hold)} ms)`);
+  assert.equal(await p2.locator('#splay').isDisabled(),true);
+  await ctx2.close();
+ }
+
+ // Accessibility scan: the end of Learn, then Test yourself with a question open.
+ await page.reload();await page.waitForFunction(()=>window.__syn);
+ await page.evaluate(()=>window.__syn.at(9,1));await page.locator('#totest').waitFor();
+ await page.addScriptTag({content:axe.source});
+ const scan=()=>page.evaluate(()=>axe.run(document,{runOnly:['wcag2a','wcag2aa']})).then(res=>res.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(' | ')));
+ assert.deepEqual(await scan(),[],'Learn');
+ await toTest(page);
  await page.evaluate(()=>window.__syn.at(1,1));await page.locator('#snext').click();
  await page.locator('#gate').waitFor();
- await page.addScriptTag({content:axe.source});
- const res=await page.evaluate(()=>axe.run(document,{runOnly:['wcag2a','wcag2aa']}));
- assert.deepEqual(res.violations.map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(' | ')),[]);
+ assert.deepEqual(await scan(),[],'Test with a question open');
  assert.deepEqual(errors,[]);
  await page.close();
 
@@ -145,17 +333,30 @@ try {
   const p=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'});
   await p.goto(base+PATH);await p.waitForFunction(()=>window.__syn);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,`no sideways scroll at ${width}px`);
-  assert.equal(await p.locator('.figcard button, #ssvg button').count(),0,'a diagram has no enlarge button');
+  assert.equal(await p.locator('#ssvg button').count(),0,'the drawing itself holds no button');
+  assert.deepEqual(await p.locator('.figcard button').evaluateAll(bs=>bs.map(b=>(b.textContent+' '+(b.getAttribute('aria-label')||'')).trim()).filter(t=>/enlarge|zoom|expand|full ?screen/i.test(t))),[],'a diagram has no enlarge button');
   const m=await p.evaluate(()=>{
    const svg=document.querySelector('#ssvg'),k=svg.getBoundingClientRect().width/620,bad=[],small=[];
    for(const [a,b] of [[0,1],[1,.5],[2,1],[3,1],[4,1],[5,.5],[6,1],[7,1],[8,.5],[8,1],[9,.5]]){
     window.__syn.at(a,b);
     svg.querySelectorAll('text').forEach(t=>{const bb=t.getBBox(),px=parseFloat(getComputedStyle(t).fontSize)*k;
      if(px<14)small.push(t.textContent+' '+px.toFixed(1));
-     if(bb.x<0||bb.x+bb.width>620||bb.y<0||bb.y+bb.height>580)bad.push(t.textContent);});}
+     if(bb.x<0||bb.x+bb.width>620||bb.y<0||bb.y+bb.height>600)bad.push(t.textContent);});}
    return {small:[...new Set(small)],bad:[...new Set(bad)],px:+(29*k).toFixed(1)};});
   if(width>=360) {assert.deepEqual(m.small,[],`labels are at least 14 px at ${width}px (${m.px}px)`);}
   assert.deepEqual(m.bad,[],`all labels are inside the drawing at ${width}px`);
+  // Test yourself, question open: the drawing stays in view above the question and the page does not scroll sideways.
+  await toTest(p);
+  await p.evaluate(()=>window.__syn.at(1,1));await p.locator('#snext').click();await p.locator('#gate').waitFor();
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,`no sideways scroll with a question open at ${width}px`);
+  await p.evaluate(()=>{document.querySelector('#gate').scrollIntoView({block:'center'});window.scrollBy(0,200);});
+  const lay=await p.evaluate(()=>{const pin=document.querySelector('#pin').getBoundingClientRect(),opt=document.querySelector('#gopts .opt').getBoundingClientRect();return {pinTop:Math.round(pin.top),pinBottom:Math.round(pin.bottom),H:innerHeight,optTop:Math.round(opt.top)};});
+  assert(Math.abs(lay.pinTop)<=1,`the drawing stays at the top of the screen while the question is scrolled (${lay.pinTop}) at ${width}px`);
+  assert(lay.pinBottom<=lay.H*.45,`the pinned drawing leaves room for the question (${lay.pinBottom} of ${lay.H}) at ${width}px`);
+  // A focused option is not hidden under the pinned drawing.
+  await p.locator('#gopts input').first().focus();
+  const foc=await p.evaluate(()=>{const f=document.activeElement.closest('.opt').getBoundingClientRect(),pin=document.querySelector('#pin').getBoundingClientRect();return {top:Math.round(f.top),pinBottom:Math.round(pin.bottom)};});
+  assert(foc.top>=foc.pinBottom-1,`a focused answer is not hidden under the pinned drawing (${foc.top} v ${foc.pinBottom}) at ${width}px`);
   await p.close();
  }
  console.log('synapse simulation checks passed');
