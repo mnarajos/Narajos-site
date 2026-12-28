@@ -645,8 +645,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
 ],
 "a6-summation": [
-"Spatial summation combines neurotransmitter release from several presynaptic neurones onto one postsynaptic neurone.",
-"Temporal summation combines releases in quick succession from one presynaptic neurone; either can bring the membrane to threshold.",
+"Spatial summation combines neurotransmitter release from several presynaptic neurones; temporal summation combines releases in quick succession from one. Either can bring the postsynaptic membrane to threshold.",
 "Inhibitory synapses make an action potential less likely, for example by Cl⁻ entry or K⁺ exit hyperpolarising the postsynaptic membrane.",
 "A neuromuscular junction joins a motor neurone to a muscle fibre and is always excitatory.",
 "Drugs can stimulate transmission by mimicking neurotransmitter or inhibiting its breakdown, or inhibit it by blocking receptors."
@@ -872,7 +871,6 @@ Object.assign(window.ALevelTakeHomeData,{
 "Choose chi-squared for categorical counts, a t-test for two means, correlation for paired association and Spearman’s rank for ranked data.",
 "The null hypothesis states the model being tested, for example equal population means or zero population correlation.",
 "If P is at or below the threshold, reject it; otherwise there is insufficient evidence to reject it, not proof it is true.",
-"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant.",
-"Statistical significance does not measure biological importance or establish cause."
+"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant. Significance does not measure biological importance or establish cause."
 ]
 });
