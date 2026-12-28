@@ -1512,206 +1512,188 @@
     {
       "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
-      "ocr": "e1b645d785e6120b00c633fecb669d0ba60584fe568e280c3d22d1c58607a3bc",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
+      "ocr": "c956e50402d2279e2189bc3b009f270695cf86cc5b73845ad132550dabfa7f03",
+      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "eukaryotic",
       "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
-      "ocr": "b4840320803a98a66f7ab50bb117031afa3202351df43b50226c0c30bd76f8b0",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
+      "ocr": "f94db7d951008c09f4801d85a329ce65eab59feeab746c3bc7aa1485e0db90e8",
+      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "prokaryotic",
       "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
-      "ocr": "abe89fcfb1f0bab570b10a10190c5f4946010fe2fa3103d3232093b507524ffe",
-      "reason": "The AQA files match the synced #1594 base. OCR-only Module 2 banks and routes extend the shared OCR Revise shell; no change to the AQA cells lessons is needed."
-    },
-    {
-      "id": "microscopy",
-      "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
-      "ocr": "b9a3ea3b5271b8293148d5d38703b5156acfb97bc5d7b271fcff4b53a40a0684",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "eukaryotic",
-      "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
-      "ocr": "5af93e7f5479f1f1ff3b8456954e1c502f93dce51f93013bd0fbbb05cc971208",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "prokaryotic",
-      "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
-      "ocr": "536c1005de07fc3bbf1b4cd93d2cd88031fbba2dc716b857dae83bdd9f81ff4a",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "fc1c553d9a415a8a2530b366bfb80feeafa9db581a54baccf1dbb6c2a5b2b873",
+      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-membrane",
       "aqa": "fef6d9faed7962d5885f59957647fd01757a02528eb289bf97899c761bd6d51a",
-      "ocr": "1b088c767a00a330abf2785abb205f6439869d59e25e452d1b1f411ea5fa176d",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "23fdee4e05c4788ffc44c994ee974002e1a49ce77efaf4b61bdd4538b9faf8f3",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-diffusion",
       "aqa": "72a3b0af01958eb5680eecc50075bd8117093d105ffdcea438643e86e331e496",
-      "ocr": "1d1cd4f0df164b6d4fab848970bbb8f597873bff4cb14127f27847d7cba7452d",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "79f88308a6e5d48f9dcb5588a5437d3739d765f8c45228eb47370ac9dc08051c",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-active",
       "aqa": "aa2640b6cd6d393cee920233e06419433f6042b8c2371e1a7951495b3a763284",
-      "ocr": "bccdaae2a7331b1913aa85723e3ef875edc17a473b4beaac6f5137c6c349d3e6",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "d002bfdda377ab5b3674d69dd2a82fbb83c330aa9098968c55b1f23db6abb2f1",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-osmosis",
       "aqa": "3e2cc688fc377fbd4ccb8f9e8f43b2de03c812c0f1ed56ef986f456fa7e47bbc",
-      "ocr": "63f3490d2ee26aaf84412a45b90489c834e05a2deeb8a8f296bf927ecad56b2f",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "61f8f53a4f149f65d15635e59580b3185d6003ed3671d4b1122c89530ad1f118",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-monomers",
       "aqa": "a68f6bd4c15b1361e1f78b6799f3517247e987a9856f1105ce961f5898da9ab9",
-      "ocr": "56169807314e2616f226e4722f6f5ddb4fd5d323cd6502a4d6a77132aea08405",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "0786d5821ea1398357806b4be9ca762455c9be96882344f3ebba2fc8ffb73ae9",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-sugars",
       "aqa": "8e948fc91e50e3f7e6de8546b76b372e01f09d11bb1c78f4cc7b35a43d1c2d1f",
-      "ocr": "03fa8a7ecb11d645ec6a4995483620af4c9c92f3c1cb27f4d3d3e3d3410cee83",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "0835fa40169034fea763e65d08b2ee6f7dbabcff462527bbd80ca7a6a16301bf",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-polysaccharides",
       "aqa": "11af9ca6837ea89ac92ba295595c4a0f556804d8e46fe676a2d81808e31bb730",
-      "ocr": "a283af44abed1983dc2b0c311c8973ec55b7edc4a9e0675408eb43fa269a3f6d",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "0b27d9d8f2c6d2fe7d9674cdc898d0088d2cb5daad11d7a0ddf31fb79484bf3d",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-lipids",
       "aqa": "12e42ccac7d2939ce26f0fdd786f2d278e0f7f2737d6b754f14cc582b4770e18",
-      "ocr": "dda537902541e94d91700afa423e652f3cb6f4dca7fcd849e6914e5888bf9ef1",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "26cff633ca7e6d45ee06632b2fb6c7f1b003ba4fa84200322cdde2f116171a52",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-nucleic",
       "aqa": "a23e5a3e6d72e526d8dd46b1de4e5d32eaa0f02f9a428a9c505556981cf9a813",
-      "ocr": "38878a3764ae4b37ba512542264061f9a7d093cc7d62429c765e3f276c60f901",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "9cc72756e891263bd50be037c641aa6f9d0bbeb3940f84118f57923734946e9f",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-atp",
       "aqa": "88467e5e54c0c493c75a628bc5860f1e8e3186cb0f3b6fb29ad90ab89fb70676",
-      "ocr": "db64ee94ae52a9b3182817787a264211509781cf4d0c0126a8fa5268d068d129",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "bd81be05f2a4dedfc9dab8727ead470d3621be223adbddc3cf725db9cc443309",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-tests",
       "aqa": "d03e397614abb4a65e847367cbadd71a0154c4c7f67758dc8fc35a0e0a78c1b2",
-      "ocr": "bacd90c94f007adeb84e1a854b0ec7aef9f577a967de21be219934abd5480d1d",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "745a5887c8acac0091a04449915a3827e56934060441ddcd4704e09f535a6e10",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-mitosis",
       "aqa": "aa7a333985509c08002eceff9c13898cfd7b0893954677697848027d1c57aff4",
-      "ocr": "9586cf4a8b86b35d8d66f08e628ba4fc2d0346a33e85276cf16e45a4bca1e76e",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "e564f4d41813ee94ebbc80224356b1b238679e9495d66296ef0683541a406316",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-mitindex",
       "aqa": "bfe2b50b04af0e8509d2e7df719f0bcc1179a9e430cd1d01677e0516e9b1069f",
-      "ocr": "ad0739abf592db8cce6e171a8560a98bac0130e369b4f963ef0aaab18257a37a",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "25a8393107321075884147b181dccc52fa4af0eb9607d9ddc9ac80d8f746a3ff",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-meiosis",
       "aqa": "131c6338e7dc51a064e0ae96a5cd760430b85002c19de867ea3b6bc90f16f53b",
-      "ocr": "c20104966e48af0cb60aca0e3f7bdc2ba137850b121e5dc8d85eaa4322260af1",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "7ed8d87bb6515edf23f8af6d40e6078bfaf3388b51857d808d02cd706d6ab5ee",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-meiosis-variation",
       "aqa": "81982a9a69f54b71de8c1001766102f5b15b127cf156adccc817d02124a79418",
-      "ocr": "e016b41bf6d507d45fd202957f1fcdce9ca842a46a17e1bde848393068abade4",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "3c6e779454f0d4e2605df0d52a2968ffb385ed69789ece2ba55a40891dbe9dee",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-proteins",
       "aqa": "300a977eb4583f412fce588ccdf224694d8ba13716d4b745d07f5049465ed73f",
-      "ocr": "d3a8d3716818791e9e67702d18c50fa9117d301dd6fd352709ee89896dc857e7",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-gene-code",
-      "aqa": "65a02cde8b4a65188650916fdfe7fda6bdade45816058b56bd8fbceaa7230495",
-      "ocr": "00f50a1dfb25c3845c05dc76c623b29236e218e8f4f03301a09080ac0db751cd",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-gene-transcription",
-      "aqa": "aba249d7b08d5a2b1c12a1858b533faef59bf01bf407e8d922f6f772c80b1c6b",
-      "ocr": "112227c71ad135fbd2c152b24bab88bd16c8f22a932f2f37d835e0501372308f",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-gene-translation",
-      "aqa": "7ecd384a9edd26df87483d179b2fcc0672233973830930b2d191b71624e85856",
-      "ocr": "3c814519bcd6d6a7587225938274f007169b89ef2279e7193cba7239195271fd",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-stem-cells",
-      "aqa": "a816b83744f2381f0f6f41810c675f8038f1115728e16806c5b6de278b256ebf",
-      "ocr": "26a692aaa5bf368bf3b82b59cec8b53badc8ec0aa202059e7f1ec6ac75656d11",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-specialised-cells",
-      "aqa": "c69591dcd7509a60f7b18cb31bfe3ef50e50497e7b035492286f685dbc66e62f",
-      "ocr": "339187ccb4d911012eaf1aec2e378213f97220c62f6808682854725e49f5b10a",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-cell-differentiation",
-      "aqa": "29060a3aaa833028d569e644472f56b63a289d24f16f538ace7be3c3b9081f06",
-      "ocr": "b73d68237744370a2a063eadcba73dc593902391ae945e9e47c3adef41e5c529",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
-    },
-    {
-      "id": "module2-chromatography",
-      "aqa": "20474637cc6f734f24ed22c62032a0012968505b3a7c56584b12ea9a54a7d080",
-      "ocr": "2087eae28ef9c910462950983a8e36c5d0929628dc8269d69a119022201329a0",
-      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+      "ocr": "cd8625665ee95773cadf1d0175587ac2da4621b2d9bfdfb442aee8ebfea6c542",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-enzymes",
       "aqa": "1930372ce342a817d5e616f6ba3a264d77c78ffffd38430b505952ef39208a65",
-      "ocr": "79fd891a57488c4d14bdad63c0363a1e56daffc7967a34346354733c398d6de0",
-      "reason": "Layout only: the OCR copy uses its own lesson screen to present the same content as AQA (media restored, sections opened); no AQA wording or science change."
+      "ocr": "fa02554ee16321a4c29aeb61378ce78c6b3e466fc6e09bd19e68b26fa36b87f2",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-enzyme-factors",
       "aqa": "e320301438b9b0ec006131944db4ce2a77c28ca79348aea19b509de0351a43d2",
-      "ocr": "11f7b81e6ad28c532e71f4f76fe6905dfe49bae20fc2ab77b59a7a80becd0462",
-      "reason": "Layout only: the OCR copy uses its own lesson screen to present the same content as AQA (media restored, sections opened); no AQA wording or science change."
+      "ocr": "827e58d1bc8625d06846c27c9715136c81d6293d0fcbc13266adebeaf2509fe5",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-enzyme-inhibitors",
       "aqa": "087231260264952e7b7d37de7a0f9a9e602893573b9041922c27b305b34e0a6e",
-      "ocr": "b931f3bfd2a1985d1dd0c20d62b1c2cdfc500d1d81593ceed69d6211458a6ef5",
-      "reason": "Layout only: the OCR copy uses its own lesson screen to present the same content as AQA (media restored, sections opened); no AQA wording or science change."
+      "ocr": "1a7115e155339bde923c215d3282ea444b16e0dd91a251b3880480763fc4c71f",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-water",
       "aqa": "1c8f859ba67e97fb970d4e21fe2d8f7bdfefd82e71206e443b180bb1395f2fb0",
-      "ocr": "bf406485257a166b4674edcb4e6bfdc364abe192092d1262b5edf66a656fbfff",
-      "reason": "Layout only: the OCR copy uses its own lesson screen to present the same content as AQA (media restored, sections opened); no AQA wording or science change."
+      "ocr": "ff204ffe1ed4742fa0a895f9dd040e804a6fa2b697461de77b1772f5928fc0c3",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     },
     {
       "id": "module2-replication",
       "aqa": "83010d2a1307f6ac5461b172b59195b301e426b23c3df10edf26524d30b4120f",
-      "ocr": "2b2ad0f78f86da63e00e62682e0a0320c4da2e5f8d5bef9c3c12ae174da1750d",
-      "reason": "Layout only: the OCR copy uses its own lesson screen to present the same content as AQA (media restored, sections opened); no AQA wording or science change."
+      "ocr": "8a41e79a88141e2c8e857c97f74baa8e72a87021ed989ee3b614f9ac97745120",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "65a02cde8b4a65188650916fdfe7fda6bdade45816058b56bd8fbceaa7230495",
+      "ocr": "5fe36522b395e99f85062dfbcfa561fd49d1bb42785486836aa34d4d2232d770",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "aba249d7b08d5a2b1c12a1858b533faef59bf01bf407e8d922f6f772c80b1c6b",
+      "ocr": "c4d4f5483342e0377d8048f43691ebba46d3d4edfdaccbddec1c1c8b72cf4b1c",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7ecd384a9edd26df87483d179b2fcc0672233973830930b2d191b71624e85856",
+      "ocr": "0cae269254393c310865369f976604386fb53c488e1a6bd5fed33ae9f001e179",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "a816b83744f2381f0f6f41810c675f8038f1115728e16806c5b6de278b256ebf",
+      "ocr": "23e9d135e19b88b4d738ece6b399ed2750b0dd79573960a1364bbd3bdc9d496f",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c69591dcd7509a60f7b18cb31bfe3ef50e50497e7b035492286f685dbc66e62f",
+      "ocr": "e71503b3f6fda20308033504175d5d28db08037a442143857a4965df50a403a8",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "29060a3aaa833028d569e644472f56b63a289d24f16f538ace7be3c3b9081f06",
+      "ocr": "53cc39ab5baa6a437e9f84f563a17d8d93cc285b884b95622eb3168cc58ba469",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "20474637cc6f734f24ed22c62032a0012968505b3a7c56584b12ea9a54a7d080",
+      "ocr": "e9a4205c3cd0dcc0ce44102b1fa1431fc30773b24f5a8c2453de36debfd3819f",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     }
   ]
 }

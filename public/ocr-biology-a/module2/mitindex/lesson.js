@@ -33,7 +33,7 @@ window.OcrCellCopy = {
     "model": [
       "",
       "The tip of a root (the meristem) has many cells dividing, so you can see cells in each stage of mitosis.",
-      "Put the tip in hydrochloric acid to separate the cells. Rinse, stain (for example with toluidine blue) so chromosomes show, then press the coverslip straight down to make one layer of cells.",
+      "Put the tip in hydrochloric acid to separate the cells. Rinse, stain (for example with toluidine blue) so chromosomes show, then press the coverslip straight down to make one layer of cells. When observing a stained root-tip preparation, draw and label cells showing the stages you can identify. Use clear single lines, draw only structures visible in the observation, and record the specimen and magnification or scale.",
       "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
       "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
@@ -265,7 +265,8 @@ window.OcrCellCopy = {
       "Root tips are used because the tip (meristem) contains many dividing cells.",
       "The tip is put in hydrochloric acid to separate the cells, then stained (for example with toluidine blue) so the chromosomes can be seen. It is squashed to give a single layer of cells.",
       "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
-      "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions."
+      "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions.",
+      "When observing a stained root-tip preparation, draw and label cells showing the stages you can identify. Use clear single lines, draw only structures visible in the observation, and record the specimen and magnification or scale."
     ],
     "gate": "This links practical skills such as staining and sampling to calculating proportions and interpreting estimates.",
     "st": 4,
@@ -275,6 +276,7 @@ window.OcrCellCopy = {
   "takeHome": [
     "Root-tip investigation: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
     "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
-    "A real estimate also depends on representative sampling."
+    "A real estimate also depends on representative sampling.",
+    "Draw and label observed cells and mitotic stages with clear lines; include the specimen and magnification or scale."
   ]
 };
