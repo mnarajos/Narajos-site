@@ -138,6 +138,7 @@
         meaning.hidden = !meaning.hidden;
         word.setAttribute('aria-expanded', String(!meaning.hidden));
       });
+      if (cfg.printExtras && piece === 'Reject') word.classList.add('ip-reject');
       word.setAttribute('aria-expanded', 'false');
       word.setAttribute('aria-controls', meaning.id);
       line.appendChild(word);
@@ -179,7 +180,7 @@
       ].map(function (t) { return el('li', { text: t }); })),
       el('div', { cls: 'ip-donow' }, [
         el('p', { cls: 'ip-donow-lead' }, [el('strong', { text: 'Do now:' }), ' write the title and date in your book.']),
-        el('p', { cls: 'ip-title-line', text: title + ' · ' + state.started })
+        el('p', { cls: 'ip-title-line', text: cfg.printExtras ? title : title + ' · ' + state.started })
       ])
     ]);
     if (sets && sets.length > 1) {
@@ -479,7 +480,12 @@
         var block = el('section', { cls: 'ip-scheme-part' }, [el('h2', { text: 'Q' + p.id + ' · ' + marksText(p.marks) + (p.any ? ' · ' + p.any : '') })]);
         block.appendChild(el('ul', {}, p.points.map(function (raw) {
           var pt = pointOf(raw), li = el('li', {}, [rich('span', pt.short)]);
-          if (pt.small) li.appendChild(rich('small', pt.small));
+          if (pt.small) {
+            var rejected = /^Reject:\s*/;
+            var small = rich('small', pt.small.replace(rejected, ''));
+            if (rejected.test(pt.small)) small.insertBefore(el('b', { cls: 'ip-reject', text: 'Reject' }), small.firstChild);
+            li.appendChild(small);
+          }
           return li;
         })));
         sheet.appendChild(block);
@@ -505,6 +511,6 @@
   renderAll();
   if (cfg.printExtras) {
     answerLines();
-    document.querySelector('.ip-start').appendChild(el('p', { cls: 'ip-name', text: 'Name:' }));
+    document.querySelector('.ip-start').appendChild(el('p', { cls: 'ip-name' }, [el('span', { text: 'Name:' }), el('span', { text: 'Date:' })]));
   }
 })();

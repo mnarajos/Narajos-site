@@ -140,3 +140,14 @@
   .ip-framed .ip-part + .ip-part{margin-top:4mm}
   .ip-framed #main table{width:calc(100% - 2px)!important;margin-inline:1px}
 }
+/* "Reject" stands out, on screen and on a black-and-white printout. */
+.ip-scheme .ip-reject,.ip-small .ip-term.ip-reject{display:inline-block;background:#000!important;color:#fff!important;border:1px solid #fff;border-radius:4px;padding:0 .4em;margin-inline-end:.35em;font-weight:700;text-decoration:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* A model-answer fraction stays on the line with its sub-question label. */
+.ip-framed .ip-scheme-model li .frac-eq,.ip-framed .model-answer li .frac-eq{display:inline-block;margin:.2em 0;vertical-align:middle}
+/* Printed sheets: no "Do now" or title line, and the student writes the date. */
+@media print{
+  .ip-framed .ip-start .ip-donow{display:none}
+  .ip-framed .ip-name{display:flex!important;gap:8mm;border-bottom:0!important}
+  .ip-framed .ip-name span:first-child{flex:2;border-bottom:1px solid #000}
+  .ip-framed .ip-name span:last-child{flex:1;border-bottom:1px solid #000}
+}

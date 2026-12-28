@@ -44,10 +44,9 @@
     back: { href: '/human-biology/', label: 'Return to Human Biology' },
     questions: [
       { n: 1, model: [
-        'The muscle in the walls of the bronchioles **contracts**, and the lining **swells** and makes **more mucus**.',
-        'This makes the airway **narrower**, so there is more resistance and **less air can leave each second**.',
-        'When alveolar walls break down, the **surface area is smaller**, so **less oxygen diffuses into the blood** each minute.',
-        'So the muscles get **less oxygen for aerobic respiration**, and the person feels breathless.'
+        '**1a:** The muscle in the walls of the bronchioles **contracts**, and the lining **swells** and makes **more mucus**.',
+        '**1b:** This makes the airway **narrower**, so there is more resistance and **less air can leave each second**.',
+        '**1c:** When alveolar walls break down, the **surface area is smaller**, so **less oxygen diffuses into the blood** each minute. So the muscles get **less oxygen for aerobic respiration**, and the person feels breathless.'
       ], parts: [
         { id: '1a', marks: 2, any: 'any two', points: [
           { short: 'Muscle in the bronchiole (or airway) wall contracts', small: 'Reject: “the lungs contract”.' },
@@ -65,10 +64,10 @@
         ] }
       ] },
       { n: 2, model: [
-        '⟦{sum}|5⟧ = **{mean} L/min**',
-        '⟦{pf3}|{best}⟧ × 100% = **{pct}%**',
-        '80% of {best} = {line} L/min, so **Wednesday and Thursday** are below it.',
-        'One reading depends on **effort and technique**. Several readings show a **pattern over time**.'
+        '**2a:** ⟦{sum}|5⟧ = **{mean} L/min**',
+        '**2b:** ⟦{pf3}|{best}⟧ × 100% = **{pct}%**',
+        '**2c:** 80% of {best} = {line} L/min, so **Wednesday and Thursday** are below it.',
+        '**2d:** One reading depends on **effort and technique**. Several readings show a **pattern over time**.'
       ], parts: [
         { id: '2a', marks: 1, learn: measures, points: [{ short: '{mean} (L/min)' }] },
         { id: '2b', marks: 2, learn: measures, points: [
@@ -86,10 +85,10 @@
         ] }
       ] },
       { n: 3, model: [
-        '⟦{dF}|{dV}⟧ × 100% = **{dP}%**',
-        '⟦{eF} − {dF}|{eF}⟧ × 100% = **{dec}%**',
-        'He breathes out much less in the first second, so air leaves **slowly**. This suggests his **airways are narrowed**.',
-        'A diagnosis also uses his **symptoms and history**, and further tests such as repeating spirometry after a medicine that widens the airways.'
+        '**3a:** ⟦{dF}|{dV}⟧ × 100% = **{dP}%**',
+        '**3b:** ⟦{eF} − {dF}|{eF}⟧ × 100% = **{dec}%**',
+        '**3c:** He breathes out much less in the first second, so air leaves **slowly**. This suggests his **airways are narrowed**.',
+        '**3d:** A diagnosis also uses his **symptoms and history**, and further tests such as repeating spirometry after a medicine that widens the airways.'
       ], parts: [
         { id: '3a', marks: 1, learn: measures, points: [{ short: '{dP} (%)' }] },
         { id: '3b', marks: 2, learn: measures, points: [
@@ -108,9 +107,8 @@
         ] }
       ] },
       { n: 4, model: [
-        'Damaged cilia **cannot move mucus out** of the airways, so mucus and **pathogens stay** and can cause infection.',
-        'Supports: there were **more asthma visits** in the town with busy traffic.',
-        'Does not support: this is a **correlation**, which does not show cause. **Other factors**, such as smoking or damp homes, could differ.'
+        '**4a:** Damaged cilia **cannot move mucus out** of the airways, so mucus and **pathogens stay** and can cause infection.',
+        '**4b:** Supports: there were **more asthma visits** in the town with busy traffic. Does not support: this is a **correlation**, which does not show cause. **Other factors**, such as smoking or damp homes, could differ.'
       ], parts: [
         { id: '4a', marks: 2, points: [
           'Cilia cannot move (or remove) mucus',
