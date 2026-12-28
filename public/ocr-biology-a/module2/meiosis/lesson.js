@@ -20,9 +20,9 @@ window.OcrMeiosisCopy = {
     "qs": []
   },
   "takeHome": [
-    "Meiosis normally gives four haploid daughter cells from a diploid cell after two nuclear divisions.",
-    "In meiosis I, homologous chromosomes pair up and are separated; in meiosis II, sister chromatids are separated.",
-    "Crossing over and independent assortment generate genetic variation among the daughter cells; mitosis normally gives two genetically identical cells with the same chromosome number as the parent."
+    "Meiosis normally produces four haploid cells from a diploid cell after two nuclear divisions.",
+    "In meiosis I, homologous chromosomes separate; in meiosis II, sister chromatids separate.",
+    "Crossing over and independent assortment create genetically varied daughter cells."
   ],
   "challenge": {
     "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment can produce genetic variation. Mitosis has one nuclear division, normally producing two genetically identical daughter cells with the same chromosome number as the parent cell.</p>",

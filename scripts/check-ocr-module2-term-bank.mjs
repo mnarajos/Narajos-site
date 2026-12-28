@@ -18,7 +18,7 @@ for(const entry of bank.entries){
   assert(existing,`Missing dictionary entry ${entry.dictionaryId}`);
   assert.equal(entry.aqaDefinition,existing.definition,`${entry.dictionaryId}: AQA definition changed; re-review`);
   assert.equal(entry.term,existing.term,`${entry.dictionaryId}: term changed; re-review`);
-  const match=/^(a1|a2)-(\d+)$/.exec(entry.aqaCardId);
+  const match=/^(a[1-8])-(\d+)$/.exec(entry.aqaCardId);
   assert(match,`Invalid AQA card reference ${entry.aqaCardId}`);
   const card=cards.CARDS[match[1]][Number(match[2])-1];
   assert(card,`Missing AQA card ${entry.aqaCardId}`);
