@@ -23,12 +23,12 @@ immune-response worked example and independent practice were captured for
 reference, but are not attached to this AQA lesson.
 
 The working copy retains all original question positions and Challenge tasks,
-uses the owner's agreed antigen wording and adds two original OCR questions.
+uses the owner's agreed antigen wording and adds four original OCR questions.
 It covers neutrophils, opsonins, cytokines and blood-film observation and
 drawing for H420 4.1.1(e). The blood-film image is credited and its licence
 linked. A dedicated Revise shell keeps the Module 4 bank separate from the
 Module 2 shared engine. At 390/1280 px all eight Learn steps, seven Challenge
-activities and the Revise entry passed; all 14 Revise positions passed at
+activities and the Revise entry passed; all 16 Revise positions passed at
 phone width. The phagocytosis schematic was visually checked. Further source
 and scientific review remains open.
 
