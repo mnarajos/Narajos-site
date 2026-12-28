@@ -93,3 +93,7 @@ The following AQA-attributed exercises are no longer offered on the OCR pages be
 ## Model cells, 28 December
 
 The copied AQA heat-language allocation and its adapted companion item have been replaced with original practice on the short diffusion pathway in a small red blood cell. [OCR H420/03 June 2022 Q2(a)(ii)](https://www.ocr.org.uk/Images/677029-mark-scheme-unified-biology.pdf) credits this relationship. The previous AQA source and the recorded limits of the separate OCR energy-language comparison remain in the source snapshot and review.
+
+## Biomass, 28 December
+
+The AQA-attributed constant-mass mark allocation has been replaced on the OCR page with original practice about measuring changes in dry mass over time. [OCR H420/02 October 2021 Q17(a)(ii)](https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf) credits that measurement. It does not directly mark repeated heating to constant mass, so the earlier AQA allocation is not presented as an OCR rule. The original source snapshot remains in the repository.
