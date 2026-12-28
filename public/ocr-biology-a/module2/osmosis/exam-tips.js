@@ -24,7 +24,7 @@ window.OcrExamTraps = {
       "from": "OCR H420 v4.1 2.1.5(e) specifies a water-potential gradient and partially permeable membrane; H420/01 June 2024 Q18(d) credits water movement down a water potential gradient in a kidney context. This is original practice."
     },
     {
-      "exam": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of water, and the volume of the solution increased. Explain why.",
+      "exam": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of pure water, and the volume of the solution increased. Explain why.",
       "marks": 3,
       "pupil": "The sugar is more concentrated in the bag, so water moves in by osmosis.",
       "ask": "Which explanation uses water potential and identifies the movement most completely?",
