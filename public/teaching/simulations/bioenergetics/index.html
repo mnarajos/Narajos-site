@@ -732,18 +732,6 @@ function drawChemi(){
     ctx.beginPath();ctx.roundRect(x0+2,ty-11,w+12,22,6);ctx.fill();
     ctx.fillStyle=col;ctx.fillText(txt,x0+8,ty); }
   ctx.restore();
-  // water + the slow visible split
-  for(const w of C.waters){ if(w.gone) continue;
-    ctx.fillStyle="#7fb8e0";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.fillText("H\u2082O",w.x,w.y); }
-  if(C.split){ const t=C.split.t, sx=C.split.x, sy=C.split.y;
-    ctx.save();ctx.globalAlpha=Math.max(0,1-t*1.6);
-    ctx.fillStyle="#9ad2f5";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText("H\u2082O",sx-20,sy); ctx.fillText("H\u2082O",sx+20,sy+8); ctx.restore();
-    ctx.save();ctx.globalAlpha=Math.min(1,t*1.7);
-    for(let i=0;i<4;i++) drawProtonC(sx-32+i*22, sy-12-t*16);
-    for(let i=0;i<4;i++) electronDot(sx-20+i*15, sy+8+t*18);
-    ctx.globalAlpha=Math.min(1,t*1.4); pill(sx-72,sy+4,"O\u2082","#3d8fd6",11);
-    ctx.restore(); }
   for(const p of C.protons){ if(p.state!=="low"&&p.state!=="high") continue;
     const a=(p.state==="low"&&p.age>5)?Math.max(0,1-(p.age-5)/0.9):1;
     ctx.globalAlpha=a; drawProtonC(p.x,p.y); ctx.globalAlpha=1; }
@@ -770,6 +758,19 @@ function drawChemi(){
   ctx.fillStyle="#e6f4fb";ctx.font="700 9px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
   if(cfg.enzLab.length===1){ ctx.font="800 20px system-ui";ctx.fillText(cfg.enzLab[0],LG.enz.x,LG.enz.y-22); }
   else { ctx.fillText(cfg.enzLab[0],LG.enz.x,LG.enz.y-27);ctx.fillText(cfg.enzLab[1],LG.enz.x,LG.enz.y-12); }
+  // water + the slow visible split: drawn after the electron path and complexes so it is in front
+  for(const w of C.waters){ if(w.gone) continue;
+    ctx.fillStyle="#7fb8e0";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.save();ctx.strokeStyle="#24272d";ctx.lineWidth=5;ctx.lineJoin="round";ctx.strokeText("H\u2082O",w.x,w.y);ctx.restore();ctx.fillText("H\u2082O",w.x,w.y); }
+  if(C.split){ const t=C.split.t, sx=C.split.x, sy=C.split.y;
+    ctx.save();ctx.globalAlpha=Math.max(0,1-t*1.6);
+    ctx.fillStyle="#9ad2f5";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("H\u2082O",sx-20,sy); ctx.fillText("H\u2082O",sx+20,sy+8); ctx.restore();
+    ctx.save();ctx.globalAlpha=Math.min(1,t*1.7);
+    for(let i=0;i<4;i++) drawProtonC(sx-32+i*22, sy-12-t*16);
+    for(let i=0;i<4;i++) electronDot(sx-20+i*15, sy+8+t*18);
+    ctx.globalAlpha=Math.min(1,t*1.4); pill(sx-72,sy+4,"O\u2082","#3d8fd6",11);
+    ctx.restore(); }
   drawSynthase(LG.synth.x, C.atp?C.atp.rotor:0);
   for(const p of C.protons){ if(p.state!=="low"&&p.state!=="high") drawProtonC(p.x,p.y); }   // in front of the complexes
   // substrate bound in the enzyme (pale) -> vivid product
