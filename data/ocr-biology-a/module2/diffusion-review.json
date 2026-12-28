@@ -1070,7 +1070,7 @@
     }
   ],
   "examTrap": {
-    "exam": "In an illuminated chloroplast, protons move from a higher concentration inside the thylakoid to a lower concentration in the stroma. Describe the direction of their net movement.",
+    "exam": "In an illuminated chloroplast, protons move through ATP synthase from a higher concentration inside the thylakoid to a lower concentration in the stroma. Describe the direction of their net movement.",
     "marks": 1,
     "ask": "Which wording gives a clear direction?",
     "opts": [
