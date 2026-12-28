@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (71)
+## Files (73)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -99,3 +99,5 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-aphids-and-ants-on-stem.mp4` | 720 x 1280 | 20.4 s | dense colony of dark aphids on a stem with ants among them. Used: GCSE b2-transpiration (translocation). Added 27 December 2026. |
 | `own-caterpillar-web-on-blossom.mp4` | 720 x 1280 | 18.9 s | silk web with caterpillars on a flowering tree, probably bird cherry ermine moth, then ladybirds on the leaves. Possible use: defence, food chains. Added 27 December 2026. |
 | `own-fly-on-windowsill.mp4` | 720 x 1280 | 9.6 s | fly on a white windowsill, moving on its back. Added 27 December 2026. |
+| `own-swallowtail-on-lantana.mp4` | 720 x 1280 | 20.0 s | giant swallowtail (probable) fluttering while it feeds on white lantana-like flowers in a glasshouse. Possible use: pollination, feeding. Added 28 December 2026. |
+| `own-cinnabar-caterpillar-on-ragwort-close.mp4` | 720 x 1280 | 12.5 s | cinnabar caterpillar on ragwort, a second recording with a closer view. Possible use: warning colours, food chains (with `own-cinnabar-caterpillar-on-ragwort.mp4`). Added 28 December 2026. |
