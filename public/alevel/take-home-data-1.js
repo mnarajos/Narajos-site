@@ -525,9 +525,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
 ],
 "a6-actionpot": [
-"A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
-"Sodium channels then close and voltage-gated potassium channels open, so K⁺ diffuses out: repolarisation, with a brief hyperpolarisation before the potential returns to rest. The sodium–potassium pump maintains the gradients.",
-"Action potentials are all-or-nothing; a stronger stimulus gives more frequent action potentials, not bigger ones."
+"A stimulus causes Na⁺ entry and depolarisation; at threshold (about −55 mV), many voltage-gated sodium channels open.",
+"Na⁺ entry makes the inside positive (about +40 mV); sodium channels then close and voltage-gated potassium channels open.",
+"K⁺ leaves, repolarising and briefly hyperpolarising the membrane before it returns to rest; the sodium–potassium pump maintains ion gradients.",
+"Action potentials are all-or-nothing; a stronger stimulus increases their frequency, not their size."
 ],
 "a6-adh": [
 "The hypothalamus detects blood water potential becoming more negative and ADH, made in the hypothalamus, is released from the posterior pituitary.",
@@ -562,10 +563,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "For the unknown sample, such as artificial urine, read absorbance across to the curve and down to concentration; multiply by the dilution factor if diluted."
 ],
 "a6-glucose": [
-"Glycogenesis converts glucose to glycogen; glycogenolysis breaks glycogen down to glucose; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
-"High blood glucose triggers pancreatic β cells to release insulin. It binds target-cell receptors, increases GLUT4 carriers in muscle and fat cell membranes so glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
-"Low blood glucose triggers pancreatic α cells to release glucagon. It binds liver-cell receptors and activates glycogenolysis and gluconeogenesis; adrenaline also activates glycogenolysis.",
-"As blood glucose returns towards its usual range, the stimulus for the hormone response decreases (negative feedback)."
+"Glycogenesis makes glycogen from glucose; glycogenolysis breaks it down; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
+"High blood glucose stimulates β cells to release insulin. It binds cell receptors, increases GLUT4 in muscle and fat membranes for facilitated glucose diffusion, and stimulates glycogen synthesis in liver and muscle.",
+"Low blood glucose stimulates α cells to release glucagon, which binds liver receptors and activates glycogenolysis and gluconeogenesis; adrenaline also activates glycogenolysis.",
+"As blood glucose returns towards its usual range, the stimulus for hormone release decreases by negative feedback."
 ],
 "a6-heartrate": [
 "Cardiac muscle is myogenic: it contracts without needing nervous stimulation.",
@@ -584,14 +585,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "In exercise, more CO₂ lowers blood pH, chemoreceptors send impulses to the medulla, more impulses pass along sympathetic neurones to the SAN, and heart rate rises."
 ],
 "a6-kidney": [
-"The nephron has a glomerulus inside a Bowman's capsule, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.",
-"Ultrafiltration: the afferent arteriole is wider than the efferent arteriole, so hydrostatic pressure in the glomerulus is high and forces water, glucose, ions and urea into the Bowman's capsule; blood cells and large proteins stay in the blood.",
-"Selective reabsorption in the proximal convoluted tubule: all the glucose is reabsorbed by co-transport with sodium ions, along with many ions and much of the water by osmosis; the cells have microvilli and many mitochondria."
+"The nephron includes a glomerulus in Bowman’s capsule, proximal and distal convoluted tubules, loop of Henle and collecting duct.",
+"The afferent arteriole is wider than the efferent arteriole, giving high glomerular hydrostatic pressure that drives ultrafiltration.",
+"Water, glucose, ions and urea enter the filtrate; blood cells and large proteins remain in the blood.",
+"In the proximal tubule, all glucose is normally reabsorbed by sodium co-transport, with many ions and much water by osmosis; cells have microvilli and many mitochondria."
 ],
 "a6-loop": [
-"The ascending limb of the loop of Henle actively transports sodium and chloride ions out into the medulla and is impermeable to water, so the medulla's water potential becomes more negative, and more negative still deeper in.",
-"As filtrate passes down the collecting duct through the medulla, water leaves by osmosis and is reabsorbed into the blood.",
-"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed."
+"The ascending limb actively transports sodium and chloride ions into the medulla and is impermeable to water.",
+"The medulla’s water potential becomes more negative, especially deeper in the medulla.",
+"Water leaves filtrate by osmosis through the collecting duct and is reabsorbed into the blood.",
+"Animals in dry habitats have longer loops, making medulla water potential more negative so more water is reabsorbed."
 ],
 "a6-muscle": [
 "Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
