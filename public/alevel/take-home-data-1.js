@@ -227,8 +227,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-fish": [
 "In fish gills, water and blood flow in opposite directions (countercurrent).",
-"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length.",
-"Countercurrent flow maintains a concentration gradient along the whole gill, so more oxygen diffuses into the blood."
+"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length."
 ],
 "a3-haemo": [
 "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
