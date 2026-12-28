@@ -35,8 +35,15 @@ and scientific review remains open.
 ## Modules 5 and 6
 
 The AQA homeostasis lesson (Module 5, H420 5.1.1(c)) and biomass lesson
-(Module 6, H420 6.3.1(b)) have been pinned at `82212994` before adaptation.
-The source copies preserve their complete lesson content, question banks,
-photo questions and credits, seven Challenge tasks apiece, take-home messages,
-word help and source figure and renderer files. OCR learner copies, scientific
-review and routing are still outstanding.
+(Module 6, H420 6.3.1(b)) were pinned at `82212994` before adaptation. Their
+hidden OCR routes preserve the source teaching, all 12/13 source question
+positions including credited photos, seven Challenge tasks each, take-home
+messages, word help, figures and the biomass exam support. Each adds one
+original OCR practice question. The biomass meaning includes dead material,
+as the owner requested; homeostasis feedback and experimental claims are
+qualified. Source figures were visually checked at phone width. Learn,
+Challenge, Revise entry and all Challenge tasks passed at 390/1280 px; all
+13 homeostasis and 14 biomass question positions passed at phone width,
+including photo credits. Biomass exam support passed at 390/1280 px.
+The working routes are linked from the hidden course, marked In development;
+further scientific and source review remains open.

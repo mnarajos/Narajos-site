@@ -720,6 +720,14 @@ jobs:
           node scripts/check-ocr-membrane-vocabulary.mjs
           node scripts/check-ocr-membrane-accessibility.mjs
           node scripts/check-ocr-membrane-exam-tips.mjs
+      - name: Test OCR modules 5 and 6 working copies
+        run: |
+          node scripts/check-ocr-module5-6-browser.mjs
+          node scripts/check-ocr-module5-6-challenge.mjs
+          node scripts/check-ocr-homeostasis-revise-bank.mjs
+          node scripts/check-ocr-biomass-revise-bank.mjs
+          node scripts/check-ocr-biomass-exam-tips.mjs
+          node scripts/check-ocr-module-course-nav.mjs
       - name: Test OCR phagocytosis working copy
         run: |
           node scripts/check-ocr-phagocytosis-browser.mjs
