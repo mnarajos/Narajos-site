@@ -10,7 +10,11 @@ window.OcrFlashcards = {
         },
         {
           "id": "cells-and-membranes",
-          "label": "Cells, membranes and cell division"
+          "label": "Cells, membranes and transport"
+        },
+        {
+          "id": "genes-and-cell-division",
+          "label": "Genes and cell division"
         }
       ]
     }
@@ -385,6 +389,12 @@ window.OcrFlashcards = {
           "latent heat"
         ],
         3
+      ],
+      [
+        "Water molecules sticking to each other by hydrogen bonds",
+        "cohesion",
+        [],
+        2
       ]
     ],
     "cells-and-membranes": [
@@ -494,6 +504,56 @@ window.OcrFlashcards = {
           "cotransport"
         ],
         4
+      ]
+    ],
+    "genes-and-cell-division": [
+      [
+        "A sequence of three bases on tRNA, complementary to a codon",
+        "anticodon",
+        [],
+        2
+      ],
+      [
+        "A sequence of three bases on mRNA that codes for an amino acid",
+        "codon",
+        [],
+        2
+      ],
+      [
+        "Describes a cell that has one set of chromosomes",
+        "haploid",
+        [],
+        2
+      ],
+      [
+        "Homologous pairs lining up and separating randomly in meiosis I",
+        "independent segregation",
+        [],
+        4
+      ],
+      [
+        "A non-coding base sequence within a gene, removed from pre-mRNA",
+        "intron",
+        [],
+        3
+      ],
+      [
+        "Describes early embryo cells able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta",
+        "totipotent",
+        [],
+        4,
+        {
+          "was": [
+            "Describes early embryo cells that can divide and produce any type of body cell",
+            "totipotent"
+          ]
+        }
+      ],
+      [
+        "The process of making mRNA from a DNA template",
+        "transcription",
+        [],
+        2
       ]
     ]
   },
