@@ -417,9 +417,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Translation continues until a stop codon is reached."
 ],
 "a4-wordp1": [
-"One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
-"Use the precise word: resolution (not magnification) explains finer detail; allele frequency (not gene frequency) changes in selection; ATP hydrolysis releases energy (never 'produces' it); a mutation changes the base sequence.",
-"Say 'complementary', not 'the same shape': an active site is complementary to its substrate and an antibody is complementary to its antigen."
+"Maltase is an enzyme; maltose is a sugar.",
+"Resolution, not magnification, explains finer detail; allele frequency changes during selection.",
+"ATP hydrolysis releases energy; a mutation changes the DNA base sequence.",
+"An active site is complementary to its substrate, and an antibody to its antigen."
 ],
 "a5-anaerobic": [
 "Without oxygen, pyruvate becomes lactate (in animals and some bacteria) or ethanol and carbon dioxide (in plants and yeast).",
@@ -428,9 +429,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Pyruvate is converted to lactate (or ethanol), oxidising reduced NAD so glycolysis can continue."
 ],
 "a5-biomass": [
-"Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
-"Biomass can be measured as the mass of carbon or the dry mass of tissue per given area.",
-"The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate."
+"Plants use carbon dioxide to make organic compounds for respiration and biomass.",
+"Biomass can be measured as the mass of carbon or dry mass of tissue per given area.",
+"Calorimetry estimates the energy store in dry biomass by burning it and measuring the temperature rise of a known mass of water.",
+"Heat loss makes calorimetry an estimate."
 ],
 "a5-calvin": [
 "The light-independent reaction happens in the stroma and uses ATP and reduced NADP from the light-dependent reaction.",
@@ -608,9 +610,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The filaments slide past each other without shortening. The I band and H zone shorten and the Z lines move closer, but the A band stays the same."
 ],
 "a6-pacinian": [
-"Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
-"Pressure deforms the lamellae, which stretches the neurone's membrane and opens stretch-mediated sodium ion channels; sodium ions diffuse in, producing a generator potential.",
-"If the generator potential reaches the threshold, an action potential is produced."
+"Receptors respond to specific stimulus types; Pacinian corpuscles detect mechanical pressure.",
+"Connective-tissue layers called lamellae surround the end of a sensory neurone.",
+"Pressure deforms the lamellae and stretches the membrane; stretch-mediated sodium channels open and Na⁺ enters, producing a generator potential.",
+"An action potential is produced if the generator potential reaches threshold."
 ],
 "a6-pass6": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -793,9 +796,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
-"Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
-"Increased methylation of DNA inhibits transcription, and decreased acetylation of histones also inhibits transcription. In RNA interference, small RNA molecules bind to complementary mRNA, which is then broken down or not translated.",
-"Bacteria cannot remove introns, so cDNA made from mRNA is used to express human genes in bacteria. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
+"Identify the familiar idea: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
+"Increased DNA methylation and decreased histone acetylation inhibit transcription.",
+"In RNA interference, small RNA binds complementary mRNA, which is broken down or not translated.",
+"Bacteria cannot splice introns, so cDNA made from mRNA can be used to express human genes.",
+"If PCR doubles perfectly, copies = starting copies × 2ⁿ."
 ],
 "a8-epigen": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription, because appropriate transcription factors are also needed.",
