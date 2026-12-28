@@ -309,6 +309,15 @@
     var host=tn.parentNode.classList&&tn.parentNode.classList.contains('units-together-host')?tn.parentNode:null;
     var before=tn.previousSibling||(host&&host.previousSibling), after=tn.nextSibling||(host&&host.nextSibling);
     if ((!lead.trim() && inlineEl(before)) || (!tail.trim() && inlineEl(after))) return;
+    /* An equation wrapped on its own, as when saved feedback is put back, is also judged against the whole
+       sentence. This can only keep an equation in its sentence, never split one out. */
+    var said=lead, rest2=tail;
+    for (var w = tn.parentNode; w && /(^| )units-together(-host)?( |$)/.test(w.className); w = w.parentNode) {
+      var sib;
+      for (sib = w.previousSibling; sib && !(sib.nodeType === 1 && /(^| )(frac-eq|rxn-eq)( |$)/.test(sib.className)); sib = sib.previousSibling) said = sib.textContent + said;
+      for (sib = w.nextSibling; sib && !(sib.nodeType === 1 && /(^| )(frac-eq|rxn-eq)( |$)/.test(sib.className)); sib = sib.nextSibling) rest2 = rest2 + sib.textContent;
+    }
+    if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(said) || !/^\s*($|[.:;!?,\n])/.test(rest2)) return;
     var frag=document.createDocumentFragment();
     if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
     var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);
