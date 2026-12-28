@@ -449,10 +449,10 @@
     }
   },
   "takeHome": [
-    "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
-    "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
-    "Across many meioses, 2ⁿ gives possible maternal/paternal chromosome-origin combinations (n = number of homologous pairs), ignoring crossing over. Two parents with n pairs can give (2ⁿ)² parental-origin combinations in zygotes.",
-    "Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
+    "In meiosis I, homologous pairs align independently, giving different combinations of maternal and paternal chromosomes.",
+    "Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, creating new allele combinations.",
+    "With n homologous pairs, independent assortment gives 2ⁿ possible chromosome-origin combinations, ignoring crossing over.",
+    "Random fertilisation combines gametes; two parents with n pairs can produce (2ⁿ)² parental-origin combinations."
   ],
   "sourceExamNotes": [],
   "sourceExamTraps": [
