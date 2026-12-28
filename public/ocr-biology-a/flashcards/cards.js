@@ -1,4 +1,4 @@
-/* OCR Biology A: Module 2 flashcards. Source clues and answer rules are retained. */
+/* OCR Biology A: Module 2 flashcards. Existing clues and answer rules are retained. */
 window.OcrFlashcards = {
   "groups": [
     {
@@ -395,6 +395,23 @@ window.OcrFlashcards = {
         "cohesion",
         [],
         2
+      ],
+      [
+        "The part of starch made of branched chains of α-glucose.",
+        "amylopectin",
+        []
+      ],
+      [
+        "The part of starch made mostly of long, unbranched chains of α-glucose.",
+        "amylose",
+        []
+      ],
+      [
+        "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+        "microfibril",
+        [
+          "microfibrils"
+        ]
       ]
     ],
     "cells-and-membranes": [
@@ -504,6 +521,11 @@ window.OcrFlashcards = {
           "cotransport"
         ],
         4
+      ],
+      [
+        "The membrane that surrounds a plant cell’s vacuole.",
+        "tonoplast",
+        []
       ]
     ],
     "genes-and-cell-division": [
@@ -554,6 +576,39 @@ window.OcrFlashcards = {
         "transcription",
         [],
         2
+      ],
+      [
+        "The region of a chromosome where sister chromatids stay joined before they separate.",
+        "centromere",
+        [
+          "centromeres"
+        ]
+      ],
+      [
+        "Division of the cell’s contents to form separate daughter cells after nuclear division.",
+        "cytokinesis",
+        []
+      ],
+      [
+        "Having two complete sets of chromosomes.",
+        "diploid",
+        []
+      ],
+      [
+        "Part of the temporary network of protein tubes that helps move chromosomes during cell division.",
+        "spindle fibre",
+        [
+          "spindle fibres",
+          "spindle fiber",
+          "spindle fibers"
+        ]
+      ],
+      [
+        "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.",
+        "template strand",
+        [
+          "template strands"
+        ]
       ]
     ]
   },

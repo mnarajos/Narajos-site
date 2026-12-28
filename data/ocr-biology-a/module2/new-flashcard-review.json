@@ -1,0 +1,88 @@
+{
+  "course": "ocr-biology-a-h420",
+  "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+  "cards": [
+    {
+      "lessonId": "amylopectin",
+      "topic": "biological-molecules",
+      "clue": "The part of starch made of branched chains of α-glucose.",
+      "answer": "amylopectin",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "amylose",
+      "topic": "biological-molecules",
+      "clue": "The part of starch made mostly of long, unbranched chains of α-glucose.",
+      "answer": "amylose",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "microfibril",
+      "topic": "biological-molecules",
+      "clue": "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+      "answer": "microfibril",
+      "acceptedAlternatives": [
+        "microfibrils"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "centromere",
+      "topic": "genes-and-cell-division",
+      "clue": "The region of a chromosome where sister chromatids stay joined before they separate.",
+      "answer": "centromere",
+      "acceptedAlternatives": [
+        "centromeres"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "cytokinesis",
+      "topic": "genes-and-cell-division",
+      "clue": "Division of the cell’s contents to form separate daughter cells after nuclear division.",
+      "answer": "cytokinesis",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "diploid",
+      "topic": "genes-and-cell-division",
+      "clue": "Having two complete sets of chromosomes.",
+      "answer": "diploid",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(f,g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "spindle-fibre",
+      "topic": "genes-and-cell-division",
+      "clue": "Part of the temporary network of protein tubes that helps move chromosomes during cell division.",
+      "answer": "spindle fibre",
+      "acceptedAlternatives": [
+        "spindle fibres",
+        "spindle fiber",
+        "spindle fibers"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "template-strand",
+      "topic": "genes-and-cell-division",
+      "clue": "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.",
+      "answer": "template strand",
+      "acceptedAlternatives": [
+        "template strands"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(e,g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "tonoplast",
+      "topic": "cells-and-membranes",
+      "clue": "The membrane that surrounds a plant cell’s vacuole.",
+      "answer": "tonoplast",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    }
+  ]
+}
