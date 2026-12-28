@@ -245,8 +245,9 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-insects": [
 "Single-celled organisms exchange gases by diffusion across the cell-surface membrane, helped by a large surface area to volume ratio and a short diffusion distance.",
-"Insects have a tracheal system: air enters through spiracles, moves along tracheae into narrow tracheoles, and oxygen diffuses directly into cells. Abdominal pumping ventilates the tracheae, and during flight lactate lowers the water potential in muscle so water leaves the tracheoles by osmosis and more air reaches the cells.",
-"Insects limit water loss with a waxy cuticle, closable spiracles and hairs around the spiracles that trap moist air."
+"In insects, air enters spiracles and travels through tracheae and tracheoles; oxygen diffuses directly into cells.",
+"Abdominal pumping ventilates tracheae. During flight, lactate lowers muscle water potential, drawing water out of tracheoles by osmosis so more air enters.",
+"A waxy cuticle, closable spiracles and hairs trapping moist air reduce water loss."
 ],
 "a3-leafgas": [
 "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
@@ -276,9 +277,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a3-phloem": [
-"Phloem transports organic substances such as sucrose (translocation) from sources (such as leaves) to sinks (such as roots, fruits and growing tips).",
-"Mass flow: at the source, sucrose is actively loaded into the sieve tubes with the help of companion cells, lowering the water potential, so water enters by osmosis from the xylem and the hydrostatic pressure rises; at the sink, sucrose is removed, water leaves, and sap flows from high to low pressure.",
-"Evidence: ringing experiments (swelling above the ring) and radioactive tracers (¹⁴C appears in the phloem); these support transport in phloem but do not alone establish the pressure-driven mechanism."
+"Translocation moves organic substances such as sucrose in phloem from sources, such as leaves, to sinks, such as roots, fruits and growing tips.",
+"At the source, companion cells help actively load sucrose into sieve tubes, lowering water potential; water enters from xylem by osmosis, raising hydrostatic pressure.",
+"At the sink sucrose is removed and water leaves; sap flows from high to low hydrostatic pressure.",
+"Swelling above a ring and ¹⁴C tracers support transport in phloem but do not alone establish a pressure-driven mechanism."
 ],
 "a3-sav": [
 "For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells. Compare ratios, not total surface areas.",
@@ -291,9 +293,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "In forced expiration, the internal intercostal muscles contract, pulling the ribcage down and in."
 ],
 "a3-vessels": [
-"Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
-"Veins have thin walls, a wide lumen and valves to stop backflow at low pressure; capillaries have a one-cell-thick endothelium, are narrow and numerous, giving a large surface area and short diffusion distance.",
-"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood. Water can re-enter by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
+"Arteries have thick muscular, elastic walls and narrow lumens; stretch and recoil maintain pressure and smooth blood flow. Arteriole muscle controls blood flow to tissues.",
+"Veins have thin walls, wide lumens and valves against backflow; numerous narrow capillaries have a one-cell-thick endothelium, giving a large surface area and short diffusion distance.",
+"Capillary hydrostatic pressure forces water and small solutes out to form tissue fluid; most plasma protein stays in the blood.",
+"Water may return by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
 ],
 "a3-xylem": [
 "Xylem transports water and mineral ions; its vessels are long hollow tubes of dead cells with no end walls, strengthened by lignin.",
@@ -354,10 +357,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Random fertilisation combines gametes; two parents with n pairs can produce (2ⁿ)² parental-origin combinations."
 ],
 "a4-mutation": [
-"Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
-"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame if the number of bases changed is not a multiple of three; the amino acid sequence may change and an early stop may result.",
-"A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
-"A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
+"Gene mutations change the DNA base sequence and may arise during replication; ionising radiation and some chemicals increase the mutation rate.",
+"A substitution may not change the amino acid because the code is degenerate.",
+"An addition or deletion shifts the reading frame unless its length is a multiple of three; the amino acid sequence may change or an early stop result.",
+"A gene mutation produces a new allele, which may have no effect or be advantageous; a changed amino acid sequence can alter tertiary structure, including an enzyme’s active site."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
@@ -469,9 +472,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP, and 2 reduced NAD and 2 pyruvate."
 ],
 "a5-krebs": [
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix. In aerobic respiration, pyruvate enters the matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
-"Krebs cycle: acetylcoenzyme A reacts with a four-carbon molecule, releasing coenzyme A and making a six-carbon molecule; a series of redox reactions regenerates the four-carbon molecule.",
-"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂."
+"Glycolysis occurs in the cytoplasm; the link reaction and Krebs cycle occur in the mitochondrial matrix.",
+"Pyruvate enters the matrix by active transport and is oxidised to acetate, releasing CO₂ and producing reduced NAD; acetate joins coenzyme A to form acetylcoenzyme A.",
+"Acetylcoenzyme A combines with a four-carbon molecule to make a six-carbon molecule; redox reactions regenerate the four-carbon molecule.",
+"The cycle releases CO₂ and produces reduced coenzymes including reduced NAD and ATP by substrate-level phosphorylation."
 ],
 "a5-lightdep": [
 "The light-dependent reaction happens on the thylakoid membranes of the chloroplast; the light-independent reaction happens in the stroma.",
@@ -509,9 +513,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant."
 ],
 "a5-productivity": [
-"Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
-"Net production of consumers: N = I − (F + R), where I is the energy in ingested food, F is the energy lost in faeces and urine, and R is respiratory losses.",
-"Productivity is a rate per area or volume, such as kJ ha⁻¹ year⁻¹."
+"Gross primary production (GPP) is chemical energy captured by producers per area or volume over time.",
+"NPP = GPP − R, where R is respiratory loss; NPP is available for growth, reproduction and other trophic levels.",
+"Consumer net production N = I − (F + R): I is energy ingested, F is energy lost in faeces and urine, and R is respiratory loss.",
+"Productivity is a rate per area or volume, for example kJ ha⁻¹ year⁻¹."
 ],
 "a5-respiro": [
 "Required practical 9: investigate the effect of a named variable on the rate of respiration of a single-celled organism such as yeast.",
@@ -825,9 +830,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Mutation → allele → selection links Topic 7 to Topic 8; membranes keep gradients of protons (chloroplasts, mitochondria), sodium ions (neurones) and water potential (kidney)."
 ],
 "a8-mut8": [
-"Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
-"A coding substitution affects one triplet and may be silent because the genetic code is degenerate. An addition or deletion shifts the reading frame unless the number of bases is a multiple of three.",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made."
+"Gene mutations may arise spontaneously during replication; mutagenic agents increase their rate.",
+"Mutations include additions, deletions, substitutions, inversions, duplications and translocations of bases.",
+"A coding substitution may be silent because the code is degenerate; an addition or deletion shifts the reading frame unless its length is a multiple of three.",
+"A changed amino acid sequence can alter tertiary structure and active-site complementarity; a promoter mutation can change protein production without changing its amino acid sequence."
 ],
 "a8-pass8": [
 "Read the whole passage once, then return to the lines each question names.",
