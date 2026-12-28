@@ -859,6 +859,7 @@ jobs:
           node scripts/check-ocr-chromatography-pilot.mjs
           node scripts/check-ocr-chromatography-simulation.mjs
           node scripts/check-ocr-chromatography-practice.mjs
+          node scripts/check-ocr-glucose-calibration-teach.mjs
           node scripts/check-ocr-glucose-calibration.mjs chromium
           node scripts/check-ocr-polymer-pilot.mjs
           node scripts/check-ocr-polymer-practice.mjs

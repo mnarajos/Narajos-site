@@ -45,6 +45,9 @@ for(const tail of [
   `{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],`
 ]){assert(html.includes(tail));html=html.replace(tail,tail+'setOk:true,');}
 replace('The colour is what you are measuring.', 'The measured outcome in this method is absorbance.');
+replace('The highest standard must be above the sample, or the sample cannot be read.', 'For interpolation, the sample reading must fall within the standard range; otherwise dilute and repeat, or treat extrapolation cautiously.');
+replace('Multiply the top standard by the dilution factor. This is the highest concentration you could read.', 'Multiply the top standard by the dilution factor to find the highest original concentration covered by that standard range.');
+replace('Any solid left in it stops light.', 'Suspended particles left in it scatter light and can affect the measured absorbance.');
 const fifth=',O("0, 0.25, 0.5, 0.75, 1.0, 1.25","Too narrow: the estimate of 1.3 is beyond the top standard of 1.25.")';
 assert(html.includes(fifth));html=html.replace(fifth,'');
 html=html.replace('Several standards around Y can better define the local curve', 'A range ending at 1.25 mmol dm⁻³ would be too narrow for an estimate of 1.3. Several standards around Y can better define the local curve');
