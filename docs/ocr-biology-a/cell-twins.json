@@ -1886,6 +1886,138 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "6d21d1071687d7d7cee8cea8367d661a12b5bbda8084f766f6326be2b69533c9",
       "reason": "OCR word help aligns reviewed course definitions, including ATP and crossing-over evidence; AQA lesson wording needs no change."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "8137911647602b1ce9e12170147208dbceed00f8dc6c971741fc82ce4614dda0",
+      "ocr": "42eb0273b0f6ab07064dac29ae15158f16457c8f436d011e99c3e4ff6d3b3755",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "8954fe5ba001a8464bcd406559a22f759049105919d8246a2748ad8428feb168",
+      "ocr": "8ef80a167274dcd76022f9a1ac6d4f825076a85cef65daa8496e4f874237ff67",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "f0f3d64fda87c60afc836a30db52870a68ce21c739ff5a3aacc8f978f733e4c7",
+      "ocr": "c26d9b533059a11ef59f84c49702e6bb307d219c73875fb9a4e43657a8defba0",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "0c3180f1b9ee366133855808f603657411b9abc7f041e7e7550386fe563b4de0",
+      "ocr": "554948a75fdd9c6c13a239b18f8e77c8c410e2f4563e692489dae06d9dccff70",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "ea723f9434398a5bc2bb26e7aa888cfa8cd9441047b2918f15eb2c651e46c25c",
+      "ocr": "c587b39c3010a8fb98d68c5cb6b75783cb767682b9f3f4a25e6e3f0ee038cf8f",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "24122f21998ee6d60a9b3aa2be593c1b40985046b1ccf38bbe39c0d1cf6f2f6a",
+      "ocr": "10fff74dfc7e53fff989ec56c60734d1bdb1d1e6400fde970da1b21590093d78",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "b6e680ebfc17fe1bb602670a253096f1d6b3ad0c9e31f24c38fc890049aae618",
+      "ocr": "57b03dde7fede952d66e06ba4ea16800f6fb8699a260e32d796baff84c3c1bb8",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "aca77e914deab78e32dcab7cf40877afe557a9d524ef6e52345f1be9918d86b1",
+      "ocr": "a7d2e59099b1427f796b2c19c3c6403e0b29c6a3e558e0225c95f1d31f4f1ef1",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "5d7b841b460166eb31fad4d310e6691ca9a1084ec488af5268222f7bd5582de9",
+      "ocr": "2416aed1675fe19912271697e6217e73ba5bfa999560736478c99e941b6900b7",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "d73c1e36ee1018a6660e120a207e23f4bb51569625b5bc4b9b683aee3b864839",
+      "ocr": "453f77bfc101327b2ec1ae27c75ccadbcc2719d814c53dacca161a742ab64df9",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "af28517d34a774fbc426b7b86ab34b35c1e9baf6fda678d57fbf44eb599a7c35",
+      "ocr": "5b39f66f9cbc0b1fc9d1cd4d828216052d540d5373daf0a5bd3667969f1ce724",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "83151853c5e4e5c8ca1d6ad1cbbdba771b239b491d114b44f49ccdf6c0bcb24b",
+      "ocr": "3f8abcffebb82962ba98f47ecad92f9623448fea66a83f243f65df628849b637",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "fdfeb479a633524d242f7a3ab1ed11a8316a91ed79af6159d0f94ef483b58ebf",
+      "ocr": "849f8b1a337584aeb7e33a8f3389e9a3d4d762338f06c356d2ef733ac9fedb86",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "e33e048443f8003e4e582d97dc4f12415065d38f6311c1c8d937f49a5e9874e1",
+      "ocr": "66d38925304b488b5ababcd547a115151b1c586989e2fda96e91698912a48b44",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3869d567485cfc3b8a5c75033548aae3ca860aa961c12abd1a3f1f3421873701",
+      "ocr": "b1fdb77880a2ef128137813038fae5341092e74bb888957c8f7445a503b7e7e6",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "01d56c4f986aed9764b54c07e9e2536f0278d6c725ff3a3353b3eb413c8ec419",
+      "ocr": "ad730218499514961a6f46034262d74ea9e55a70d6079913019694c36fd71f22",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "b721d525b0e9ca599c194ec80c5ac211a7d3c850dd33e2d4666559992c390a09",
+      "ocr": "11d8e97940673fe2fae2d9b0269ef4751001866d97d239db09de979cc3584f37",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "f0df3977c22eb0800c9be481c775c5f8cc6b7e903d170b430fe6a5642ddda76b",
+      "ocr": "6da82988fd7ceee46626afa682488a2fbbcbe4f34228f37ccfd04f26713cfd29",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "4905827275f71358169cab8053ad290d5a42854bb196e9de641062cc52f4bfc4",
+      "ocr": "1dff2dd4bad8b29279a97725aabe0eb7c4ee2084ec696c06fd391a23a452dfa1",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "536ae3c3afb03cfe8db06057e97d1ab9470130ed57a96444006ad3a877b8967e",
+      "ocr": "d323a5a1a930981ff47eb2d9f1d3735cca4a31fba4b2d14e0ff94e7e23054d7e",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "d2084feda19b58fd4442935e2fbe3b0bbb20a540c08c9825a9b4466cd5edd912",
+      "ocr": "1c0c95d91b7b9ad5b97ed006b31022557217e062e7a40207a568f1373b59fb03",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "d026b451cafa86619f1ad11164b96d3cab4fc55b5227562afe210d5eec936107",
+      "ocr": "f1bfeccedc8524f07b1d3db39a0c1d880f18a04350805a518a01589265f35a78",
+      "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
     }
   ]
 }
