@@ -10,7 +10,9 @@ import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushW
 import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
+import { gcseLearnFigures } from "./gcse-learn-figures.js";
 export const gcseLearnPhotos = {
+  "b5-bodytemp": [{after: 1, animation: "own-thermal-imaging-camera"}, ...[].concat(gcseLearnFigures["b5-bodytemp"])],
   "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
   "p1-insulators": [
     {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
