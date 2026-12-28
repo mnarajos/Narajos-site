@@ -41,7 +41,12 @@
     list.append(element);
   };
   const extra = nav.nextElementSibling && nav.nextElementSibling.matches('p') ? nav.nextElementSibling : null;
-  if (extra) [...extra.querySelectorAll('a')].forEach((link, i) => add(link, i ? 'practical' : 'simulation'));
+  /* The icon follows what the link is. A link back to the parent lesson sits with the other back link. */
+  const kindOf = text => /simulation/i.test(text) ? 'simulation' : /practice|questions/i.test(text) ? 'practice' : /investigation|practical/i.test(text) ? 'practical' : /passage|exam/i.test(text) ? 'exam' : 'learn';
+  if (extra) [...extra.querySelectorAll('a')].forEach(link => {
+    if (link.textContent.trim().startsWith('\u2190')) { quiet(link); main.querySelector('.ocr-back').replaceChildren(link); }
+    else add(link, kindOf(link.textContent));
+  });
   nav.querySelectorAll('[data-route="questions"]').forEach(button => add(button, 'practice'));
   nav.querySelectorAll('[data-exam-traps]').forEach(button => add(button, 'exam'));
   if (extra) extra.remove();
