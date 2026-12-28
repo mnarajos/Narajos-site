@@ -199,7 +199,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
 "A plant cell in pure water stops gaining water when its wall pressure raises its water potential to 0 kPa; concentration alone cannot explain this, but water potential can.",
-"Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
+"Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins.",
+"In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
 "Mammals have a closed, double circulation: blood passes through the heart twice per circuit, via the pulmonary circuit to the lungs and systemic circuit to the body. The pulmonary artery carries blood to the lungs; the pulmonary vein returns it.",
@@ -249,7 +250,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-leafgas": [
 "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
 "Guard cells open and close the stomata, controlling gas exchange and water loss.",
-"Xerophyte adaptations reduce water loss: a thick waxy cuticle, sunken stomata in pits, hairs, rolled leaves and fewer stomata. Pits, hairs and rolled leaves trap moist air, which reduces the water potential gradient so less water evaporates."
+"Xerophytes can reduce water loss with thick waxy cuticles, fewer or sunken stomata, hairs and rolled leaves.",
+"Pits, hairs and rolled leaves trap moist air, reducing the water potential gradient and evaporation."
 ],
 "a3-lungdata": [
 "Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
@@ -298,10 +300,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration."
 ],
 "a4-aseptic": [
-"Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
-"Paper discs soaked in antimicrobials are placed on a bacterial lawn; a control disc has the solvent but no antimicrobial. The clear zone of inhibition shows no growth; for a circular zone, area = πr².",
-"Plates are taped (not fully sealed) and incubated at about 25 °C to reduce the growth of human pathogens.",
-"Compare each zone with the control. A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion also affect its size."
+"Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
+"Put antimicrobial-soaked paper discs on a bacterial lawn; compare clear zones of no growth with a solvent-only control.",
+"Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
+"A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
@@ -533,7 +535,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-ctx6": [
 "Find the familiar idea underneath: action potentials, synaptic transmission, receptors, muscle contraction or homeostasis.",
 "If a drug acts on one step of synaptic transmission, follow every step after it: calcium ions, vesicles, neurotransmitter, receptors, sodium ions, depolarisation. No sodium ions entering means no depolarisation, so no action potential.",
-"Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light; a longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
+"Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light.",
+"A longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
 "Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
@@ -573,7 +576,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Positive feedback amplifies a change, for example as sodium channels open during an action potential."
 ],
 "a6-hrcontrol": [
-"Heart rate is controlled by a centre in the medulla oblongata of the brain; chemoreceptors in the aorta and carotid arteries detect changes in blood pH (caused by carbon dioxide) and pressure receptors in the same arteries detect changes in blood pressure.",
+"A centre in the medulla oblongata controls heart rate. Chemoreceptors in the aorta and carotid arteries detect changes in blood pH; pressure receptors there detect changes in blood pressure.",
 "Impulses along sympathetic neurones to the SAN increase heart rate; impulses along parasympathetic neurones to the SAN decrease it.",
 "In exercise, more CO₂ lowers blood pH, chemoreceptors send impulses to the medulla, more impulses pass along sympathetic neurones to the SAN, and heart rate rises."
 ],
@@ -650,7 +653,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused. Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
-"A taxis is a directional movement of a whole organism towards (positive) or away from (negative) a stimulus; a kinesis is a non-directional response where the rate of movement or turning changes with the stimulus intensity (woodlice move faster and turn less in dry conditions, so spend more time in damp places).",
+"Taxis is an organism’s directional movement towards (positive) or away from (negative) a stimulus. Kinesis is non-directional: movement or turning rate changes with stimulus intensity.",
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
@@ -808,10 +811,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Sequencing methods are continuously updated and have become automated."
 ],
 "a8-invivo": [
-"Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
-"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
-"Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
+"Cut the plasmid and DNA fragment with the same restriction endonuclease; DNA ligase joins their complementary sticky ends.",
+"Transfer the vector into host cells (transformation) to amplify the fragment; only a few cells take up the plasmid.",
+"Marker genes identify cells with a vector; an insert-specific check may be needed because a vector can close without the gene.",
+"Genes can be transferred between organisms because the genetic code is nearly universal, but expression needs suitable regulatory signals. Bacteria cannot splice out introns and lack a Golgi apparatus, so may not make a functional human protein."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
