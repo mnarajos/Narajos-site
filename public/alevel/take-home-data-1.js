@@ -187,9 +187,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
 ],
 "a3-absorption": [
-"Sodium ions are actively transported out of ileum epithelial cells. Sodium then moves back down its gradient by co-transport, carrying glucose, galactose or amino acids against their gradients.",
-"Monoglycerides and fatty acids travel in micelles with bile salts and, being lipid-soluble, diffuse across the membrane. Inside they form triglycerides (ER), combine with proteins to form chylomicrons (Golgi), then leave by exocytosis into the lacteals.",
-"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins."
+"Sodium is actively transported out of ileum cells; its return by co-transport carries glucose, galactose or amino acids against their gradients.",
+"Fatty acids and monoglycerides travel in micelles with bile salts; being lipid-soluble, they diffuse across the membrane.",
+"In cells they form triglycerides in the ER and chylomicrons with proteins in the Golgi; these leave by exocytosis into lacteals.",
+"Villi and microvilli provide a large surface area; ileum cells have many mitochondria and carrier proteins."
 ],
 "a3-bohr": [
 "At the same oxygen partial pressure, higher carbon dioxide lowers haemoglobin’s affinity for oxygen: the curve shifts right, so more oxygen is unloaded in respiring tissues.",
@@ -295,9 +296,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood. Water can re-enter by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
 ],
 "a3-xylem": [
-"Xylem transports water and mineral ions; its vessels are long hollow tubes of dead cells with no end walls, strengthened by lignin.",
-"Cohesion-tension: water evaporates from mesophyll cells and diffuses out through the stomata (transpiration), lowering the mesophyll water potential, so water moves into the mesophyll from the xylem. This creates tension that pulls water up; hydrogen bonds hold water molecules together (cohesion) and water sticks to the vessel walls (adhesion).",
-"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration."
+"Xylem transports water and mineral ions through dead, hollow, lignified vessels with no end walls.",
+"Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
+"Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
+"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake."
 ],
 "a4-aseptic": [
 "Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
@@ -374,9 +376,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
-"mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
-"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds. Its anticodon pairs with a complementary mRNA codon, and its other end binds a specific amino acid. RNA contains ribose and uracil instead of deoxyribose and thymine."
+"The genome includes genes and other DNA; the proteome is the range of proteins a cell can produce, depending on cell type and conditions.",
+"mRNA is a single linear strand whose three-base codons carry the code from nucleus to ribosomes in eukaryotes.",
+"Clover-leaf-shaped tRNA is held by hydrogen bonds; its anticodon pairs with an mRNA codon and its other end binds a specific amino acid.",
+"RNA contains ribose and uracil instead of deoxyribose and thymine."
 ],
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
@@ -518,9 +521,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "In a respirometer, soda lime absorbs carbon dioxide, so oxygen uptake draws the marker towards the organisms; displaced volume = πr²l. Keep temperature stable and use a matched control with no live organisms."
 ],
 "a5-substrates": [
-"Lipids and proteins can also be respiratory substrates, entering respiration at different stages.",
-"Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
-"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
+"Lipids are hydrolysed to glycerol and fatty acids; fatty acids form two-carbon fragments and acetylcoenzyme A.",
+"Fatty-acid breakdown releases many reduced coenzymes, so lipids release more energy per gram than carbohydrates.",
+"Amino acids are deaminated; their carbon skeletons enter respiration.",
+"Both photosynthesis and respiration make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -611,9 +615,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a6-reflex": [
-"A simple reflex is a rapid, automatic (involuntary) response to a stimulus that protects the body from harm.",
-"The pathway is stimulus → receptor → sensory neurone → relay neurone (in the central nervous system) → motor neurone → effector → response.",
-"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed."
+"A reflex is a rapid, automatic response that protects the body from harm.",
+"The pathway is stimulus → receptor → sensory neurone → relay neurone in the CNS → motor neurone → effector → response.",
+"Reflexes involve few synapses and need no conscious decision.",
+"Synaptic transmission is slower than conduction along an axon because neurotransmitter must be released and diffuse across the cleft."
 ],
 "a6-resting": [
 "A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
@@ -637,9 +642,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "ATP binding detaches myosin from actin; ATP hydrolase hydrolyses the ATP and the energy released recocks the head."
 ],
 "a6-speed": [
-"Conduction is faster with myelination (saltatory conduction: local current spreads beneath the myelin and action potentials are regenerated at the nodes of Ranvier), a larger axon diameter and a higher temperature (up to the point where proteins denature).",
-"The refractory period is a short time after an action potential when the sodium channels cannot be opened.",
-"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
+"Myelin speeds conduction: local current travels beneath it and action potentials regenerate at nodes of Ranvier.",
+"A larger axon diameter and higher temperature also increase conduction speed, until proteins denature.",
+"During the refractory period after an action potential, sodium channels cannot be opened.",
+"This separates action potentials, makes them travel in one direction and limits their frequency."
 ],
 "a6-summation": [
 "Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
@@ -648,9 +654,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Drugs can stimulate synaptic transmission (mimic the neurotransmitter, or inhibit the enzyme that breaks it down) or inhibit it (block receptors)."
 ],
 "a6-synapse": [
-"At a cholinergic synapse, an action potential at the presynaptic knob opens calcium ion channels and Ca²⁺ diffuses in; vesicles of acetylcholine fuse with the presynaptic membrane and release it into the cleft by exocytosis.",
-"Acetylcholine diffuses across the cleft and binds to receptors on the postsynaptic membrane, sodium channels open, Na⁺ diffuses in and the membrane depolarises.",
-"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused. Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
+"An action potential opens presynaptic calcium channels; Ca²⁺ enters and vesicles release acetylcholine into the cleft by exocytosis.",
+"Acetylcholine diffuses across the cleft and binds postsynaptic receptors, opening sodium channels; Na⁺ enters and the membrane depolarises.",
+"Acetylcholinesterase hydrolyses acetylcholine; choline returns to the presynaptic knob for reuse.",
+"Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
 "Taxis is an organism’s directional movement towards (positive) or away from (negative) a stimulus. Kinesis is non-directional: movement or turning rate changes with stimulus intensity.",
