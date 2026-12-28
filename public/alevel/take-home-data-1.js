@@ -289,10 +289,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Sucrose is actively loaded at the source, so water enters the sieve tube by osmosis, raising the hydrostatic pressure."
 ],
 "a3-sav": [
-"As an organism gets larger, its surface area to volume ratio falls, so diffusion alone cannot supply all its cells and the diffusion distance to central cells is too long.",
+"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells. Compare ratios, not total surface areas.",
 "Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
-"Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
-"Compare surface area to volume ratios, not total surface areas."
+"Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
 ],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
@@ -397,8 +396,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
 "The mean is the average; the standard deviation measures the spread of values around the mean.",
-"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance.",
-"Random sampling (for example using a random number generator) avoids selection bias, and a larger sample reduces the effect of chance."
+"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance."
 ],
 "a4-selection": [
 "Directional selection favours one extreme, so the mean shifts (example: antibiotic resistance in bacteria).",
@@ -450,9 +448,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a5-chemios": [
 "ATP is made by electron transfer along an electron transfer chain and chemiosmosis.",
-"As electrons pass along the chain they lose energy, which proton pumps use to move H⁺ across a membrane, building a proton gradient; protons then diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
-"In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space.",
-"H⁺ moves down its electrochemical gradient through ATP synthase, providing the energy to make ATP from ADP and Pi."
+"As electrons pass along the chain they lose energy, which proton pumps use to move H⁺ across a membrane, building an electrochemical gradient; protons then diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
+"In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space."
 ],
 "a5-chromat": [
 "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
@@ -480,8 +477,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-fertil": [
 "Harvesting crops and removing livestock takes nitrogen- and phosphorus-containing compounds out of the ecosystem; fertilisers replace them. Manure and compost release ions by decomposition; artificial fertilisers supply soluble nitrate and phosphate.",
 "Leaching is soluble ions washed out of the soil by rain into rivers and lakes.",
-"Eutrophication: extra nitrate and phosphate cause an algal bloom that blocks light, so plants below die; saprobionts decompose them, using up oxygen, so fish and other aerobic organisms die.",
-"Saprobionts respire as they decompose the dead plants, so the oxygen concentration falls."
+"Eutrophication: extra nitrate and phosphate cause an algal bloom that blocks light, so plants below die; saprobionts respire as they decompose them, using up oxygen, so fish and other aerobic organisms die."
 ],
 "a5-glycolysis": [
 "Glycolysis is the first stage of both aerobic and anaerobic respiration and happens in the cytoplasm.",
@@ -538,8 +534,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-productivity": [
 "Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
 "Net production of consumers: N = I − (F + R), where I is the energy in ingested food, F is the energy lost in faeces and urine, and R is respiratory losses.",
-"Productivity is a rate per area or volume, such as kJ ha⁻¹ year⁻¹.",
-"NPP = GPP − R."
+"Productivity is a rate per area or volume, such as kJ ha⁻¹ year⁻¹."
 ],
 "a5-respiro": [
 "Required practical 9: investigate the effect of a named variable on the rate of respiration of a single-celled organism such as yeast.",
