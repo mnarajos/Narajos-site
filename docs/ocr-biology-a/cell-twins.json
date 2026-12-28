@@ -2168,6 +2168,18 @@
       "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
       "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
       "reason": "The shared OCR revision shell includes the reviewed Module 2 banks in addition to the trial cells; the AQA source does not need that OCR-only routing."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
+      "ocr": "12e3a15ea32765874791cc675b84451263781a219ea8e1ab37f6a398deb3c07e",
+      "reason": "The OCR copies now mount their existing glossary; the separate AQA source does not require this interface change."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
+      "ocr": "4738e1072f2140ef87c015b641d1743f29a23db8d34418fdd28cbf155af27876",
+      "reason": "The OCR copies now mount their existing glossary; the separate AQA source does not require this interface change."
     }
   ]
 }
