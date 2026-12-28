@@ -691,9 +691,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
-"Each gamete gets one allele of each gene; for genes on different chromosomes the four gamete types are equally likely, so a cross between two double heterozygotes gives 16 equally likely boxes.",
-"Each gene has two alleles, so a dihybrid genotype has four letters.",
-"A cross between two double heterozygotes gives a 9 : 3 : 3 : 1 phenotype ratio."
+"Each gamete gets one allele of each gene; a dihybrid genotype has four letters.",
+"AaBb makes four equally likely gamete types when the genes are on different chromosomes.",
+"Random fertilisation of two such parents gives 16 equally likely combinations.",
+"With complete dominance, no gene interaction and equal survival, AaBb × AaBb gives an expected 9 : 3 : 3 : 1 phenotype ratio."
 ],
 "a7-ecosys": [
 "A population is one species in a habitat; a community is all the populations living there; the ecosystem includes the non-living surroundings as well.",
