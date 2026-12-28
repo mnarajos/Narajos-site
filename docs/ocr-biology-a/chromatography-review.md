@@ -24,3 +24,5 @@ review, and the simulation has had an initial wording, journey and model check.
 Further simulation and wider teaching review remain open; the lesson remains
 In development. Paper and thin-layer setups are distinguished in Learn and
 Take home, with an additional OCR-specific practice question.
+
+The OCR H420/01 June 2025 Q16(b)(ii)–(v) mark scheme credits drying and re-spotting at the origin, marking the solvent front promptly, finding the centre of a spot, and comparing with known pigments under the same conditions. The copied lesson and practice retain drying between spots, marking the front and the same-conditions comparison. They treat an Rf match as evidence for a possible identity, rather than proof. This is a check against those particular marking points, not a claim that every answer is an official OCR response.
