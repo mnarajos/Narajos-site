@@ -52,6 +52,14 @@
     modules.forEach(module => { module.hidden = module !== open; });
     if (moved) { window.scrollTo(0, 0); (open || home).querySelector('h1').focus({preventScroll: true}); }
   };
+  /* Settings sits top right, as on AQA, in place of the footer link. */
+  const settings = document.querySelector('.site-overlay-settings');
+  if (settings) {
+    const summary = settings.querySelector('summary');
+    summary.setAttribute('aria-label', 'Settings');
+    summary.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+    header.append(settings);
+  }
   window.addEventListener('hashchange', () => show(true));
   show(false);
 })();
