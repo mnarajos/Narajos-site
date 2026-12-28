@@ -5451,8 +5451,7 @@
       "definition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
-        "ocr-biology-a-h420"
+        "alevel-biology"
       ],
       "note": "",
       "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74011-W-MS-NOV20.PDF",
@@ -25807,12 +25806,26 @@
       "id": "SCI-1778",
       "term": "active transport",
       "sense": "OCR A-level Biology",
-      "definition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
+      "definition": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"
       ],
-      "note": "",
+      "note": "Carrier proteins move substances; ATP hydrolysis supplies energy.",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1779",
+      "term": "ester bond",
+      "sense": "OCR A-level Biology",
+      "definition": "A bond formed between an acid group and an alcohol group, releasing water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "In lipids, an ester bond can join a fatty acid to glycerol.",
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []

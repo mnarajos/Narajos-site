@@ -7,8 +7,8 @@
       "dictionaryId": "SCI-1101",
       "term": "ester bond",
       "aqaDefinition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
-      "ocrDefinition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
-      "definitionBasis": "existing approved dictionary entry",
+      "ocrDefinition": "A bond formed between an acid group and an alcohol group, releasing water.",
+      "definitionBasis": "existing OCR lesson wording",
       "aqaCardId": "a1-11",
       "clue": "The bond that forms between glycerol and a fatty acid",
       "answer": "ester bond",
@@ -20,8 +20,8 @@
         "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "notes": "Specification names ester bonds between glycerol and fatty acids."
       },
-      "difference": "No wording difference identified in the cited context.",
-      "requiresDistinctEntry": false
+      "difference": "AQA defines the lipid example; OCR lesson defines the wider bond between acid and alcohol groups.",
+      "requiresDistinctEntry": true
     },
     {
       "dictionaryId": "SCI-1008",
@@ -176,8 +176,8 @@
       "dictionaryId": "SCI-0017",
       "term": "active transport",
       "aqaDefinition": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
-      "ocrDefinition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
-      "definitionBasis": "existing OCR active-transport lesson",
+      "ocrDefinition": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
+      "definitionBasis": "existing OCR lesson wording",
       "aqaCardId": "a2-17",
       "clue": "Movement against a concentration gradient, using carrier proteins and ATP",
       "answer": "active transport",
@@ -197,7 +197,7 @@
           "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
         ]
       },
-      "difference": "AQA dictionary names energy from respiration; OCR specifies ATP as the immediate source. No AQA definition is changed.",
+      "difference": "AQA names energy from respiration; OCR lesson specifies ATP hydrolysis and includes an electrical gradient.",
       "requiresDistinctEntry": true
     },
     {
