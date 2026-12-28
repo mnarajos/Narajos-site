@@ -363,6 +363,19 @@ window.OcrOsmosisCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so an anomalous result could not be identified.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
         "model": "Assuming mass change mainly reflects water movement, the zero-change estimate is consistent with the potato tissue and solution having similar initial water potentials. The estimate of 0.34 mol dm⁻³ assumes a straight line between the two tested concentrations. Closely spaced concentrations and replicate cylinders would help assess the uncertainty. These simulated results do not establish exact equality or a value for other potatoes.",
+        "next": "challenge-animal-investigation"
+      },
+      "challenge-animal-investigation": {
+        "route": "challenge",
+        "title": "Plan an animal-cell investigation",
+        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning activity, not a practical endorsement or an instruction to collect blood. Any real practical must use the centre’s approved materials and procedure.</p>",
+        "prompt": "Plan how to investigate how solution water potential affects the proportion of intact red blood cells. Explain how you would make the comparison fair and improve confidence in the result.",
+        "kind": "written",
+        "hints": [
+          "Identify the variable changed and the measurement, then consider controlled conditions and repeats."
+        ],
+        "criteria": "<p>Compare solutions with different known water potentials. Use the same initial cell suspension and equal volumes, time and temperature. Count intact cells in the same volume using a consistent method and compare each with a matched control in a solution that keeps the cells intact. Repeat each condition and compare means and variation. Explain how net osmosis can change cell volume and, if enough water enters, cause cells to burst.</p>",
+        "model": "Mix equal volumes of the same prepared cell suspension with equal volumes of solutions of different known water potentials. Keep temperature and exposure time the same. Count intact cells in the same volume using a consistent method, and compare each count with a matched control in a solution that keeps the cells intact. Repeat each condition and compare the means and variation. Water can enter cells in a solution with a higher water potential; if enough enters, cells can burst. The results would show the effect for this preparation and these conditions.",
         "next": null
       }
     },
@@ -377,7 +390,8 @@ window.OcrOsmosisCopy = {
       "challenge-curve": "challenge-percent",
       "challenge-explain": "challenge-curve",
       "challenge-blot": "challenge-explain",
-      "challenge-evaluate": "challenge-blot"
+      "challenge-evaluate": "challenge-blot",
+      "challenge-animal-investigation": "challenge-evaluate"
     },
     "routeInfo": {
       "learn": {
