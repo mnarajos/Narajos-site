@@ -569,11 +569,10 @@
     }
   },
   "takeHome": [
-    "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may be too slow to supply inner cells.",
-    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Root hair cells provide a large surface area, alveoli have thin walls, and ventilation and blood flow help maintain concentration gradients at alveoli and gills.",
-    "Small mammals can lose heat quickly relative to body mass in cool conditions, increasing the metabolic heat needed to maintain body temperature.",
-    "Compare surface area to volume ratios, not total surface areas.",
-    "Model-cell investigations can compare how long a colour change takes to reach the centre of agar cubes; control conditions and repeat measurements. Agar is a limited model of a living cell."
+    "For similar shapes, as size increases, surface area to volume ratio falls; compare ratios, not total surface areas. Diffusion may then be too slow for inner cells.",
+    "Exchange surfaces have a large area and short diffusion distance; ventilation and blood flow maintain concentration gradients. Mass transport can move substances around larger organisms.",
+    "In cool conditions, small mammals can lose heat quickly relative to body mass, increasing the metabolic heat needed.",
+    "In agar model cells, compare colour-change time to the centre, controlling conditions and repeating; agar is not a living cell."
   ],
   "sourceExamTraps": [
     {
