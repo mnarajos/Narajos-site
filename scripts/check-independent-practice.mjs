@@ -540,3 +540,4 @@ try {
 
 // The Human Biology practice page shares this component.
 await import('./check-human-practice.mjs');
+await import('./check-teacher-assessment.mjs');

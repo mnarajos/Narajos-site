@@ -68,6 +68,10 @@ For every Independent Practice page. The shared component does this; labelling m
 - Each model-answer line is labelled with its sub-question (1a, 1b and so on).
 - Black-and-white safe, with a small header and footer, and nothing cut off.
 
-## Teachers' assessment set (requested 28 December 2026, not built)
+## Teachers' assessment set (requested 28 December 2026)
 
-A further problem set for teachers only, without an open mark scheme, which a teacher unlocks with a password they request. The site and this repository are public, so a password check in the page is not enough: a mark scheme must not be committed in readable form. The method is still to be decided by the owner.
+A further problem set for teachers only, without an open mark scheme, which a teacher unlocks with a password they request. The site and this repository are public, so a password check in the page is not enough: a mark scheme must not be committed in readable form.
+
+### Teachers' assessment set: the method (owner's choice, 28 December 2026)
+
+Locked on the site. `.../<page>/teachers/` has its own new questions (not only new numbers) and `mark-scheme.locked.json`, which is encrypted with a password teachers request from support@narajos.com. `scripts/lock-mark-scheme.mjs` locks and unlocks it. Never commit the readable mark scheme or the password, and never put either in a pull request. The questions themselves are open to anyone. One shared password can be passed on, so change it from time to time. The first one is on the asthma and COPD sample.
