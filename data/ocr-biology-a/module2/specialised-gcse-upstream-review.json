@@ -1,6 +1,6 @@
 {
   "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
-  "reviewedMain": "b6bf4dcc1cd80e60553d7a4b0328beeb63d8355e",
+  "reviewedMain": "6eff67b437815a94be28e466fda6de4ed5457dca",
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
@@ -20,8 +20,8 @@
       "reason": "B1 xylem/phloem feedback now names cells in tubes. The OCR working questions already name xylem vessel elements and phloem sieve-tube elements."
     },
     "public/assets/gcse-learn-photos.js": {
-      "sha256": "3b69bb38a719d0bc7c484017462a2b71abb396485957d352d7321686124ab211",
-      "reason": "Changes concern other GCSE topics and photo routing; the copied B1 root-hair and stem photos are retained."
+      "sha256": "28ba10b6e5e6f72d67d104fc8c9523876223c59bf56c0f90c2dbdc0da93198e7",
+      "reason": "Upstream changes add photos for plant responses, cloning, pests and other GCSE topics; the copied B1 specialised-cell and differentiation photo references are unchanged."
     },
     "public/assets/gcse-learn-figures.js": {
       "sha256": "88eeb00ab8daf709b4231e327dc43cda4e843519db58e1af2725f28c8fe501d2",
