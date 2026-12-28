@@ -357,15 +357,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "Bonds recur: hydrogen (DNA, tRNA, water), peptide (translation, digestion), ester (lipids) and glycosidic (carbohydrates)."
 ],
 "a4-meiosis": [
-"Meiosis normally gives four haploid daughter cells from a diploid cell after two nuclear divisions.",
-"In meiosis I, homologous chromosomes pair up and are separated; in meiosis II, sister chromatids are separated.",
-"Crossing over and independent assortment generate genetic variation among the daughter cells; mitosis normally gives two genetically identical cells with the same chromosome number as the parent."
+"Meiosis normally produces four haploid cells from a diploid cell after two nuclear divisions.",
+"In meiosis I, homologous chromosomes separate; in meiosis II, sister chromatids separate.",
+"Crossing over and independent assortment create genetically varied daughter cells."
 ],
 "a4-meiosisvar": [
-"Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
-"Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
-"Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
-"Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
+"In meiosis I, homologous pairs align independently, giving different combinations of maternal and paternal chromosomes.",
+"Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, creating new allele combinations.",
+"With n homologous pairs, independent assortment gives 2ⁿ possible chromosome-origin combinations, ignoring crossing over.",
+"Random fertilisation combines gametes; two parents with n pairs can produce (2ⁿ)² parental-origin combinations."
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
@@ -897,10 +897,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
-"Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
-"Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders.",
-"An ethical issue needs its reason: collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells avoid this."
+"Totipotent cells form any cell type, including extraembryonic tissues; pluripotent cells form almost any body cell type.",
+"Multipotent and unipotent cells form fewer cell types; stem cells can self-renew and differentiate.",
+"Induced pluripotent stem cells can be made from adult somatic cells using protein transcription factors.",
+"Collecting embryonic stem cells destroys embryos, which some regard as potential life; treatments may also cause tumours or rejection."
 ],
 "a8-transfac": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
