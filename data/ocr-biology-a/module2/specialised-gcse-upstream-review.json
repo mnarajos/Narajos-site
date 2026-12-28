@@ -1,0 +1,31 @@
+{
+  "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
+  "reviewedMain": "b6bf4dcc1cd80e60553d7a4b0328beeb63d8355e",
+  "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
+  "files": {
+    "public/gcse/index.html": {
+      "sha256": "cd20719a3e3d9982f37e1b73ce602f800972d0463b93f180139a58effaf306cf",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged."
+    },
+    "public/gcse/photo-questions.js": {
+      "sha256": "ce24abe986684365bdb7a04086a4230715f31862072605893069915938b2889e",
+      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed."
+    },
+    "public/assets/gcse-learn-text-b1.js": {
+      "sha256": "df4220de5057717bc8aeb30891d0a080839ca5fa5c5d1c26ad91d1d8248594b9",
+      "reason": "B1 wording now says cells in xylem and phloem tubes. The OCR lesson already distinguishes xylem vessel elements and phloem sieve-tube elements."
+    },
+    "public/assets/gcse-learn-questions-b1.js": {
+      "sha256": "386dd7678502b5479647a38f88610bfefab885dab22d3cf48bc52d9b6d260022",
+      "reason": "B1 xylem/phloem feedback now names cells in tubes. The OCR working questions already name xylem vessel elements and phloem sieve-tube elements."
+    },
+    "public/assets/gcse-learn-photos.js": {
+      "sha256": "3b69bb38a719d0bc7c484017462a2b71abb396485957d352d7321686124ab211",
+      "reason": "Changes concern other GCSE topics and photo routing; the copied B1 root-hair and stem photos are retained."
+    },
+    "public/assets/gcse-learn-figures.js": {
+      "sha256": "88eeb00ab8daf709b4231e327dc43cda4e843519db58e1af2725f28c8fe501d2",
+      "reason": "Changes add and alter ionic-lattice chemistry figures; the copied B1 specialised-cell and differentiation figures are unchanged."
+    }
+  }
+}
