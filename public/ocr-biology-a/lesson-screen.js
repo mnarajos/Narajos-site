@@ -70,9 +70,7 @@
   const page = location.pathname.replace(/index\.html$/, '');
   const ANIMATIONS = {
     '/ocr-biology-a/module2/enzymes/': [['enzyme-binding', 'Induced fit at the active site']],
-    '/ocr-biology-a/module2/diffusion/': [['membrane-simple-diffusion'], ['membrane-channel-protein']],
-    '/ocr-biology-a/module2/osmosis/': [['osmosis-utube-ks5'], ['osmosis-red-blood-cells-ks5'], ['osmosis-plant-cells-ks5']],
-    '/ocr-biology-a/module5/homeostasis/': [['own-thermal-imaging-camera']],
+    '/ocr-biology-a/module2/diffusion/': [['membrane-simple-diffusion', 'Two routes down a concentration gradient'], ['membrane-channel-protein', 'Two routes down a concentration gradient']],
   }[page] || [];
   const VIDEOS = {
     'active': [['zn9ypKnhQZA', 'Co-transport']],
@@ -131,13 +129,24 @@
     const rest = main.cloneNode(true);
     rest.querySelector('#catchup')?.closest('details')?.remove();
     const seen = plain(rest);
-    const untaught = [...review.querySelectorAll('#catchup p, #catchup ul, #catchup ol')]
+    const untaught = [...review.querySelectorAll('#catchup p, #catchup ul, #catchup ol, #catchup table')]
       .filter(e => !e.closest('figure') && !e.parentElement.closest('ul, ol') && plain(e).length > 25 && !seen.includes(plain(e)));
+    /* Review-box diagrams that no Learn step shows (found by stepping through each lesson). */
+    const names = {
+      '/ocr-biology-a/cells/microscopy/': ['Resolution and magnification', 'Calculate magnification', 'Inside a cell by TEM', 'Light and electron microscopy', 'TEM and SEM', 'Calibrating an eyepiece graticule'],
+      '/ocr-biology-a/cells/eukaryotic/': ['A chloroplast in plant and algal cells', 'Other roles in the endomembrane system'],
+      '/ocr-biology-a/cells/prokaryotic/': ['Bacterial envelope and peptidoglycan', 'A model of HIV', 'HIV genetic material enters a helper T cell'],
+      '/ocr-biology-a/module2/membranes/': ['Testing beetroot membrane permeability'],
+      '/ocr-biology-a/module2/active/': ['Glucose absorption by an ileum cell'],
+      '/ocr-biology-a/module2/mitindex/': ['A stained root tip squash'],
+    }[page] || [];
+    const figures = [...review.querySelectorAll('#catchup figure')]
+      .filter(e => !e.parentElement.closest('figure') && names.some(name => plain(e).startsWith(name)));
     ideas = document.createElement('section');
     ideas.className = 'ocr-open ocr-guidance';
-    if (!untaught.length) return;
+    if (!untaught.length && !figures.length) return;
     ideas.innerHTML = '<h2>Key ideas</h2>';
-    ideas.append(...untaught.map(e => e.cloneNode(true)));
+    ideas.append(...untaught.map(e => e.cloneNode(true)), ...figures);
     review.before(ideas);
   };
 
@@ -151,12 +160,15 @@
     if (!onLearn() || !plain(lesson)) return;
     keepUntaught();
     if (ideas) ideas.hidden = false;
-    ANIMATIONS.forEach(([name, before]) => {
+    /* Practice and pilot tasks carry their own animations. */
+    (lesson.querySelector('.osm-task form') ? [] : ANIMATIONS).forEach(([name, before]) => {
       if (lesson.querySelector('lesson-animation[resource="' + name + '"]')) return;
       const animation = document.createElement('lesson-animation');
       animation.setAttribute('resource', name);
       const figure = before && [...lesson.querySelectorAll('figure')].find(e => plain(e).includes(before));
       if (figure) figure.before(animation);
+      /* A named figure belongs to one step, so the animation stays with it. */
+      else if (before) return;
       else (lesson.querySelector('.al-teaching, .osm-explanation') || lesson.lastElementChild)?.before(animation);
     });
   };
