@@ -376,14 +376,36 @@ const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
 const CW=940, CH=560; let DPR=1, VS=1, OX=0, OY=0;
 function size(){
   const w=cv.parentElement.clientWidth; DPR=window.devicePixelRatio||1;
-  const h=Math.round(w*CH/CW);
+  // Phones: DNA replication is drawn turned a quarter turn, so the strands run down
+  // the screen and the whole molecule fits without sideways scrolling.
+  PORT = S.sub==="replication" && w<560;
+  const LW = PORT?PW:CW, LH = PORT?PH:CH;
+  const h=Math.round(w*LH/LW);
   cv.style.height=h+"px"; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
-  VS=w/CW; OX=0; OY=0;
+  VS=w/LW; OX=0; OY=0;
+  RP.dx = PORT?40:52;
+}
+let PORT=false;
+const PW=456, PH=712;                       // portrait drawing size
+const PTOP=522, PSHIFT=-152;                // (x,y) is drawn at (PTOP-y, x+PSHIFT)
+/* Draw upright at a point of the drawing, whichever way the canvas is turned. */
+function up(x,y,fn){ ctx.save(); ctx.translate(x,y); if(PORT) ctx.rotate(-Math.PI/2); fn(); ctx.restore(); }
+/* Draw in screen terms (portrait only): for captions that must read across. */
+function screenLines(sx,sy,text,col,fs,maxW){
+  ctx.save(); ctx.setTransform(DPR*VS,0,0,DPR*VS,0,0);
+  ctx.font="800 "+fs+"px system-ui"; ctx.fillStyle=col; ctx.textAlign="center"; ctx.textBaseline="middle";
+  const lines=[]; let line="";
+  for(const word of text.split(" ")){ const t=line?line+" "+word:word;
+    if(line&&ctx.measureText(t).width>maxW){ lines.push(line); line=word; } else line=t; }
+  lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,sx,sy+i*fs*1.25));
+  ctx.restore();
 }
 window.addEventListener("resize",size);
 function enter(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,cv.width,cv.height);
   const g=ctx.createLinearGradient(0,0,0,CH*VS); g.addColorStop(0,"#14252f"); g.addColorStop(1,"#0d1a24");
-  ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(VS,VS); }
+  ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(VS,VS);
+  if(PORT){ ctx.translate(PTOP,PSHIFT); ctx.rotate(Math.PI/2); } }
 if(!CanvasRenderingContext2D.prototype.roundRect){
   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
     if(w<2*r)r=w/2; if(h<2*r)r=h/2; this.beginPath();
@@ -416,9 +438,9 @@ function drawBase(x,y,h,letter,dir,alpha,rna,stalkTo){
   ctx.fillStyle=(rna?RBASE[letter]:BASE[letter])||"#7a8a96";
   ctx.strokeStyle="rgba(6,16,24,.55)"; ctx.lineWidth=1.2;
   ctx.beginPath(); ctx.roundRect(x-w/2,top,w,h,5); ctx.fill(); ctx.stroke();
-  ctx.fillStyle="#0b1620"; ctx.font="800 13px system-ui";
+  ctx.fillStyle="#0b1620"; ctx.font="800 "+(PORT?16:13)+"px system-ui";
   ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText(letter,x,top+h/2);
+  up(x,top+h/2,()=>ctx.fillText(letter,0,0));
   ctx.restore();
 }
 function drawHBonds(x,y0,y1,n,alpha){
@@ -445,12 +467,20 @@ function drawFreeNuc(x,y,letter,sc,alpha,rna){
   ctx.fillStyle=(rna?RBASE[letter]:BASE[letter])||"#7a8a96";
   ctx.beginPath(); ctx.roundRect(x+3*sc,y-9*sc,20*sc,18*sc,4*sc); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#0b1620"; ctx.font="800 "+(11*sc)+"px system-ui";
-  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(letter,x+13*sc,y);
+  ctx.textAlign="center"; ctx.textBaseline="middle"; up(x+13*sc,y,()=>ctx.fillText(letter,0,0));
   ctx.restore();
 }
 function enzyme(x,y,w,h,col,label,fs){
   // always fully opaque, whatever alpha the caller happened to leave set
   ctx.save(); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.strokeStyle="#dbe7ef"; ctx.lineWidth=1.6;
+  if(PORT){ up(x,y,()=>{ const words=label.replace(/[\u2190\u2192]/g,"").trim().split(" ");
+      // turned a quarter turn, so a rightward arrow points down and a leftward one up
+      if(/\u2192/.test(label)) words[words.length-1]+=" \u2193";
+      if(/\u2190/.test(label)) words[words.length-1]+=" \u2191";
+      ctx.beginPath(); ctx.roundRect(-48,-22,96,44,11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle="#0b1620"; ctx.font="800 13px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      words.forEach((word,i)=>ctx.fillText(word,0,(i-(words.length-1)/2)*15)); });
+    ctx.restore(); return; }
   ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,11); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#0b1620"; ctx.font="800 "+(fs||11)+"px system-ui";
   ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(label,x,y); ctx.restore();
@@ -601,11 +631,12 @@ function drawOkazakiGaps(made,LS){
 function drawOkazakiExtras(open,made,st,LS){
   ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
-  ctx.beginPath(); ctx.roundRect(620,48,296,40,9); ctx.fill(); ctx.stroke();
+  if(!PORT){ ctx.beginPath(); ctx.roundRect(620,48,296,40,9); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle="#e6c6f5"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText("BEYOND THE AQA SPECIFICATION",768,62);
+  if(!PORT) ctx.fillText("BEYOND THE AQA SPECIFICATION",768,62);
   ctx.font="600 9.5px system-ui"; ctx.fillStyle="#cbb0dd";
-  ctx.fillText("leading / lagging strands are not examinable on 7402",768,78);
+  if(!PORT) ctx.fillText("leading / lagging strands are not examinable on 7402",768,78);
+  else screenLines(PW/2,PH-9,"Beyond the AQA specification","#e6c6f5",15,PW-24);
   ctx.restore();
   if(made<=0.5) return;
   const sealedFrags=sealedFragsOf(LS);
@@ -613,14 +644,15 @@ function drawOkazakiExtras(open,made,st,LS){
   for(let j=1;j<=LS.frag;j++){ if(j<=sealedFrags) continue;
     const x=(RP.X(j*FRAG-1)+RP.X(j*FRAG))/2;
     enzyme(x,RP.yNewBotBB-42,74,24,"#3fae8f","DNA ligase",9.5); }
-  if(st<=3) label(470,532,"DNA polymerase works right \u2192 left on the lagging strand, then detaches and jumps back towards the fork","#e6c6f5",11.5);
+  if(st<=3&&!PORT) label(470,532,"DNA polymerase works right \u2192 left on the lagging strand, then detaches and jumps back towards the fork","#e6c6f5",11.5);
 }
 /* antiparallel ends, top to bottom on the left: 3′ 5′ 3′ 5′ (reversed on the right) */
+const bbEnd=()=>RP.bbX-5;
 function drawPrimes(ys, rights){
   const P=["3′","5′","3′","5′"];
   for(let i=0;i<4;i++){ if(ys[i]==null) continue;
-    label(190,ys[i],P[i],"#c3d4e0",11,"right");
-    if(rights[i]!=null) label(rights[i]+20,ys[i],P[i]==="3′"?"5′":"3′","#c3d4e0",11,"left"); }
+    up(PORT?bbEnd(0):190,ys[i],()=>label(0,0,P[i],"#c3d4e0",PORT?14:11,PORT?"center":"right"));
+    if(rights[i]!=null) up(rights[i]+(PORT?16:20),ys[i],()=>label(0,0,P[i]==="3′"?"5′":"3′","#c3d4e0",PORT?14:11,PORT?"center":"left")); }
 }
 function drawRP(){
   const R=rp(), st=R.step, f=Math.min(1,R.t/RSTEPS[st].d), t=rpElapsed();
@@ -634,17 +666,19 @@ function drawRP(){
   const wind = finished ? Math.max(0,(split-0.42)/0.58) : 0;   // winds only once the bases have gone
   const tw = st===0 ? 1 : (st===1 ? 1-ez(Math.min(1,f/0.42)) : 0);  // helicase unwinds first
   const intact = tw>0.02 || open<0.01;
-  title("DNA replication","Nucleus \u00b7 semi-conservative");
+  if(!PORT) title("DNA replication","Nucleus \u00b7 semi-conservative");
+  const END = PORT?738:905;              // right-hand end of the molecule
 
   // free nucleotides drifting about, in both pools
   const poolAl = finished ? Math.max(0,1-split*2.6) : 1;   // clear away as the helices reform
   if(poolAl>0.02){
-    const pools=[[276,RP.poolTop[0],632,RP.poolTop[1]],[300,RP.poolBot[0],836,RP.poolBot[1]]];
+    const pools=[[276,RP.poolTop[0],PORT?600:632,RP.poolTop[1]],[300,RP.poolBot[0],PORT?700:836,RP.poolBot[1]]];
     const letters="ATCGTAGC";
-    for(let k=0;k<5;k++){ const p=wander(k,t,pools[0],5); drawFreeNuc(p[0],p[1],letters[k],0.74,0.85*poolAl); }
-    for(let k=0;k<5;k++){ const p=wander(k,t,pools[1],5); drawFreeNuc(p[0],p[1],letters[7-k],0.74,0.85*poolAl); }
+    for(let k=0;k<5;k++){ const p=wander(k,t,pools[0],5); drawFreeNuc(p[0],p[1],letters[k],PORT?0.95:0.74,0.85*poolAl); }
+    for(let k=0;k<5;k++){ const p=wander(k,t,pools[1],5); drawFreeNuc(p[0],p[1],letters[7-k],PORT?0.95:0.74,0.85*poolAl); }
     ctx.save(); ctx.globalAlpha=poolAl;
-    label(126,92,"free DNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
+    if(PORT) screenLines(PW/2,PH-96,"loose shapes: free DNA nucleotides","#9fb4c4",15,PW-24);
+    else label(126,92,"free DNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
 
   // ---- a nucleotide arriving for each new base as the fork advances ----
   if(st===3){ const nx=Math.floor(made);
@@ -657,13 +691,13 @@ function drawRP(){
         drawFreeNuc(L(RP.X(nx)-54,RP.X(nx)-16,u), by2, comp(RP.bot[nx]), 0.82, bv); } } }
   // ---- parent backbones: intact on the right, opened on the left ----
   if(finished){                                    // two complete molecules, moving apart and rewinding
-    duplexPair(RP.bbX,905,RP.yTopBB-shift,RP.yNewTopBB-shift,OLD,NEW,wind);
-    duplexPair(RP.bbX,905,RP.yNewBotBB+shift,RP.yBotBB+shift,NEW,OLD,wind);
+    duplexPair(RP.bbX,END,RP.yTopBB-shift,RP.yNewTopBB-shift,OLD,NEW,wind);
+    duplexPair(RP.bbX,END,RP.yNewBotBB+shift,RP.yBotBB+shift,NEW,OLD,wind);
   } else if(intact){                                // still one molecule: a helix that unwinds
-    duplexPair(RP.bbX,905,RP.yDupTop,RP.yDupBot,OLD,OLD,tw);
+    duplexPair(RP.bbX,END,RP.yDupTop,RP.yDupBot,OLD,OLD,tw);
   } else {
-    drawBackbone([[RP.bbX,RP.yTopBB],[forkX-22,RP.yTopBB],[forkX,RP.yDupTop],[905,RP.yDupTop]],OLD);
-    drawBackbone([[RP.bbX,RP.yBotBB],[forkX-22,RP.yBotBB],[forkX,RP.yDupBot],[905,RP.yDupBot]],OLD);
+    drawBackbone([[RP.bbX,RP.yTopBB],[forkX-22,RP.yTopBB],[forkX,RP.yDupTop],[END,RP.yDupTop]],OLD);
+    drawBackbone([[RP.bbX,RP.yBotBB],[forkX-22,RP.yBotBB],[forkX,RP.yDupBot],[END,RP.yDupBot]],OLD);
   }
   // ---- new backbones, only where nucleotides have been joined ----
   const jN=Math.floor(Math.min(joined,RP.n));         // whole nucleotides only
@@ -724,19 +758,18 @@ function drawRP(){
       const yy=L(RP.yNewTopBase[0]-4,RP.yNewTopBase[0]-4,u)+bk*56;
       drawFreeNuc(L(x-168,x-16,u)+bk*136, yy, wrong, 0.9, a);
       if(a>0.02){ ctx.save(); ctx.globalAlpha=a;
-        label(250,220,"not complementary","#ff9d95",11);
-        label(250,233,"\u2014 it bounces off","#ff9d95",11); ctx.restore(); }
+        if(PORT) screenLines(PW/2,PH-66,"not complementary \u2014 it bounces off","#ff9d95",16,PW-24);
+        else { label(250,220,"not complementary","#ff9d95",11);
+        label(250,233,"\u2014 it bounces off","#ff9d95",11); } ctx.restore(); }
       if(f>0.22&&f<0.25) R.curls.push({x:x,y:RP.yNewTopBase[0]-6,age:0.4}); }
     else if(f<0.66){ const u=seg(f,0.40,0.99);                    // arrives, THEN binds at f = 0.66
       const cy1=L(RP.poolTop[1],RP.yNewTopBase[0]-4,u);
       drawFreeNuc(L(x-30,x-16,u), cy1, need, 0.9, Math.max(0,Math.min(1,(cy1-RP.yTopBase[1]-4)/12)));
-      if(f>0.58){ label(250,220,"complementary \u2014 hydrogen bonds form","#9fe8bd",11);
-        label(250,233,"but not yet joined to each other","#9fe8bd",11); } }
+      if(f>0.58){ complementaryNote(); } }
     else if(f<0.92){ const x2=RP.X(1), u=seg(f,0.68,0.99);        // and again for the next base
       const cy2=L(RP.poolTop[1],RP.yNewTopBase[0]-4,u);
       drawFreeNuc(L(x2-30,x2-16,u), cy2, comp(RP.top[1]), 0.9, Math.max(0,Math.min(1,(cy2-RP.yTopBase[1]-4)/12)));
-      label(250,220,"complementary \u2014 hydrogen bonds form","#9fe8bd",11);
-      label(250,233,"but not yet joined to each other","#9fe8bd",11); } }
+      complementaryNote(); } }
 
   if(useOka) drawOkazakiGaps(made,LS);      // under the enzymes
   // ---- enzymes ----
@@ -744,7 +777,8 @@ function drawRP(){
     enzyme(forkX+4,my,90,36,"#3fae8f","");
     ctx.save();ctx.fillStyle="#0b1620";ctx.font="800 10.5px system-ui";
     ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText("DNA",forkX+4,my-8); ctx.fillText("helicase",forkX+4,my+7); ctx.restore(); }
+    if(PORT) ctx.font="800 14px system-ui";
+    up(forkX+4,my,()=>{ ctx.fillText("DNA",0,-8); ctx.fillText("helicase",0,8); }); ctx.restore(); }
   if(st===3){ const px=RP.X(Math.max(0,jN-1))+18;           // sits on the base it has just joined
     enzyme(px,RP.yNewTopBB+2,104,30,"#c07ad8","DNA polymerase \u2192",10);
     if(!S.okazaki) enzyme(px,RP.yNewBotBB-2,96,30,"#c07ad8","DNA polymerase",10);
@@ -756,7 +790,8 @@ function drawRP(){
         ctx.save(); ctx.strokeStyle="#c07ad8"; ctx.lineWidth=2; ctx.setLineDash([5,5]);
         ctx.beginPath(); ctx.moveTo(RP.X(LS.start),RP.yNewBotBB-46); ctx.lineTo(RP.X(nxtEnd),RP.yNewBotBB-46);
         ctx.stroke(); ctx.setLineDash([]); ctx.restore();
-        label((RP.X(LS.start)+RP.X(nxtEnd))/2,RP.yNewBotBB-60,"detaches, jumps back","#e6c6f5",10);
+        if(PORT) screenLines(PW/2,PH-66,"DNA polymerase detaches and jumps back","#e6c6f5",15,PW-24);
+        else label((RP.X(LS.start)+RP.X(nxtEnd))/2,RP.yNewBotBB-60,"detaches, jumps back","#e6c6f5",10);
       } else {
         const lx=RP.X(LS.end)-Math.min(LS.s,FRAG-1)*RP.dx;
         enzyme(lx,RP.yNewBotBB-2,104,30,"#c07ad8","\u2190 DNA polymerase",10);
@@ -771,24 +806,33 @@ function drawRP(){
   if(S.okazaki) drawOkazakiExtras(open,made,st,LS);
   // ---- labels ----
   const lblX = S.okazaki?168:200;
-  label(lblX,finished?RP.yTopBB-shift:RP.yTopBB,"original strand",OLD,11,"right");
-  label(lblX,finished?RP.yBotBB+shift:RP.yBotBB,"original strand",OLD,11,"right");
-  if(joined>0.5){ label(lblX,finished?RP.yNewTopBB-shift:RP.yNewTopBB,S.okazaki?"leading strand":"new strand",NEW,11,"right");
-    label(lblX,finished?RP.yNewBotBB+shift:RP.yNewBotBB,S.okazaki?"lagging strand":"new strand",NEW,11,"right"); }
+  const name=(y,txt,col)=>{ if(!PORT){ label(lblX,y,txt,col,11,"right"); return; }
+    const words=txt.split(" ");
+    up(179,Math.min(y,488),()=>words.forEach((word,i)=>label(0,(i-(words.length-1)/2)*15,word,col,14))); };
+  name(finished?RP.yTopBB-shift:RP.yTopBB,"original strand",OLD);
+  name(finished?RP.yBotBB+shift:RP.yBotBB,"original strand",OLD);
+  if(joined>0.5){ name(finished?RP.yNewTopBB-shift:RP.yNewTopBB,S.okazaki?"leading strand":"new strand",NEW);
+    name(finished?RP.yNewBotBB+shift:RP.yNewBotBB,S.okazaki?"lagging strand":"new strand",NEW); }
   if(S.okazaki){ const nx = joined>0.5 ? RP.X(Math.min(joined,RP.n)-1)+14 : null;
     drawPrimes(
       finished ? [RP.yTopBB-shift,RP.yNewTopBB-shift,RP.yNewBotBB+shift,RP.yBotBB+shift]
                : [RP.yTopBB, joined>0.5?RP.yNewTopBB:null, joined>0.5?RP.yNewBotBB:null, RP.yBotBB],
-      finished ? [905,905,905,905] : [905,null,null,905]); }   // growing ends get no 3\u2032 label
-  if(st===4&&f>0.5) label(470,532,"the two molecules separate \u2014 one has become two","#ffd98a",12.5);
-  if(st>=5) label(470,532,"each molecule has ONE original strand and ONE new strand \u2014 semi-conservative","#ffd98a",12.5);
+      finished ? [END,END,END,END] : [END,null,null,END]); }   // growing ends get no 3\u2032 label
+  const caption=txt=>{ if(PORT) screenLines(PW/2,PH-52,txt,"#ffd98a",16,PW-24); else label(470,532,txt,"#ffd98a",12.5); };
+  if(st===4&&f>0.5) caption("the two molecules separate \u2014 one has become two");
+  if(st>=5) caption("each molecule has ONE original strand and ONE new strand \u2014 semi-conservative");
 
   for(const c of R.curls) curl(c.x,c.y,c.age);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("base pairs opened "+Math.floor(open)+"    nucleotides added "+(2*Math.floor(made))+
+  if(!PORT) ctx.fillText("base pairs opened "+Math.floor(open)+"    nucleotides added "+(2*Math.floor(made))+
     "    joined into a strand "+(2*Math.floor(joined))+"    molecules completed "+Math.round(R.cum.bp/RP.n), 76, 550);
   ctx.restore();
+}
+function complementaryNote(){
+  const a="complementary \u2014 hydrogen bonds form", b="but not yet joined to each other";
+  if(PORT) screenLines(PW/2,PH-66,a+", "+b,"#9fe8bd",16,PW-24);
+  else { label(250,220,a,"#9fe8bd",11); label(250,233,b,"#9fe8bd",11); }
 }
 
 /* =======================================================================

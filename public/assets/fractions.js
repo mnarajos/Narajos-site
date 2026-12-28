@@ -298,6 +298,11 @@
     if (left === eq || right === eq) return;
     var start=toks[left].i, end=toks[right].e, core=text.slice(start,end).replace(/[.,;:!?]+$/, '');
     if (!core.trim() || core.indexOf('=') < 0) return;
+    /* Only lift out an equation that stands as its own clause. One inside a sentence stays there, or the sentence breaks in two. */
+    var lead=text.slice(0,start), tail=text.slice(start+core.length);
+    var inlineEl=function(n){return n && n.nodeType===1 && n.nodeName!=='BR' && /^inline/.test(getComputedStyle(n).display) && !/(^| )(frac-eq|rxn-eq)( |$)/.test(n.className);};
+    if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(lead) || !/^\s*($|[.:;!?,\n])/.test(tail)) return;
+    if ((!lead.trim() && inlineEl(tn.previousSibling)) || (!tail.trim() && inlineEl(tn.nextSibling))) return;
     var frag=document.createDocumentFragment();
     if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
     var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);
