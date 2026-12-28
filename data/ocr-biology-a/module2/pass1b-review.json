@@ -92,7 +92,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "Line 1: a spidroin has 3500 amino acids, and 30% of them are glycine. How many glycine molecules does it contain?",
+      "q": "Line 1: a spidroin has 3500 amino acid residues, and 30% of them are glycine. How many glycine residues does it contain?",
       "a": 1050,
       "unit": "",
       "why": "⟦30|100⟧ × 3500 = 1050.",
@@ -101,7 +101,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A spidroin has 2800 amino acids, and 35% of them are alanine. How many alanine molecules does it contain?",
+      "q": "A spidroin has 2800 amino acid residues, and 35% of them are alanine. How many alanine residues does it contain?",
       "a": 980,
       "unit": "",
       "why": "⟦35|100⟧ × 2800 = 980.",
@@ -202,61 +202,61 @@
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "Original unfamiliar context; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
     }
   ],
   "remaining": [
-    "Review every copied passage question and the given context individually against OCR and scientific evidence."
+    "Wider scientific and owner review of this unfamiliar context remains open."
   ]
 }
