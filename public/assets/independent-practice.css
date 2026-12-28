@@ -156,3 +156,14 @@
 /* Diagrams in the mark scheme stay small. */
 .ip-scheme figure{max-width:9cm;margin:.6rem 0}
 .ip-scheme figure :is(img,svg){display:block;width:100%;height:auto;max-height:9cm}
+/* Teachers' assessment: the locked mark scheme prints only from its own button. */
+.ip-scheme h3{font-size:1rem;margin:1rem 0 .3rem}
+.ip-scheme[hidden]{display:none!important}
+#ta-password{font:inherit;min-height:44px;padding:.4rem .6rem;border:1px solid #6b7f8c;border-radius:8px;max-width:100%}
+@media print{
+  .ip-framed #ta-scheme{display:none}
+  .ip-framed.ta-print-scheme #main>.practice-card,.ip-framed.ta-print-scheme .ip-start{display:none}
+  .ip-framed.ta-print-scheme #ta-scheme{display:block}
+}
+.ta-model .frac-eq{display:inline-block;margin:0;vertical-align:middle}
+#ta-scheme .ip-scheme-part{margin-bottom:1.2rem}
