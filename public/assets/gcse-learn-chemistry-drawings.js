@@ -227,7 +227,7 @@ export function rateGraph() {
       [["steep", 92, 163, -62], ["shallow", 170, 92, -13], ["flat", 266, 84, 0]].map(([word, x, y, turn]) =>
         `<text transform="translate(${x} ${y}) rotate(${turn})" fill="#737b83" font-size="17" font-style="italic" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive">${word}</text>`).join("") +
       turned(16, 132, "volume of gas in cm³") + lab(176, 258, "time in s", "middle", 16), 320, 266),
-    "The line is flat when one of the reactants has been used up.");
+    "The initial rate is the rate at the start, when the line is steepest. The line is flat when one of the reactants has been used up.");
 }
 
 export function surfaceAreaCubes() {
