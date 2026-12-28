@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { catalystProfile, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, successfulCollision, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
+import { catalystProfile, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
@@ -999,7 +999,7 @@ export const gcseLearnPhotos = {
 const rateDrawings = {
   "c6-rate": [{after: 2, build: rateGraph}],
   "c6-factors": [{after: 1, build: surfaceAreaCubes}],
-  "c6-collision": [{after: 0, build: successfulCollision}, {after: 2, build: concentrationCollisions}],
+  "c6-collision": [{after: 0, animation: "collision-energy"}, {after: 2, build: concentrationCollisions}],
   "c6-catalysts": [{after: 1, build: catalystProfile}],
   "c6-reversible": [{after: 2, build: equilibriumRates}],
   "c6-lechat": [{after: 3, build: pressureEquilibrium}]

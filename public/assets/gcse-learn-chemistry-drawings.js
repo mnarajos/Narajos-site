@@ -239,19 +239,6 @@ export function surfaceAreaCubes() {
     "The volume is the same, but the area is doubled. Particles can collide with more of the solid each second.");
 }
 
-export function successfulCollision() {
-  const ball = (x, y, fill) => dot(x, y, 14, fill, "#333");
-  const panel = (y, speed, result) => ball(46, y, BLUE) + arrow(64, y, 64 + speed, y) + ball(154, y, ORANGE) + arrow(136, y, 136 - speed, y) + result;
-  return picture("Not every collision causes a reaction",
-    diagram("Two collisions. In the first, two slow particles hit each other and bounce apart, so there is no reaction. In the second, two fast particles hit each other with at least the activation energy and join together, so there is a reaction.",
-      lab(100, 24, "too little energy") +
-      panel(52, 18, arrow(184, 52, 214, 52, GREY) + ball(248, 52, BLUE) + ball(286, 52, ORANGE)) + lab(266, 92, "bounce apart") +
-      path("M20 110H300", "#c5ced6", 1) +
-      lab(100, 138, "enough energy") +
-      panel(166, 32, arrow(184, 166, 214, 166, GREY) + ball(254, 166, BLUE) + ball(280, 166, ORANGE)) + lab(266, 206, "react"), 320, 216),
-    "A successful collision has at least the activation energy. Longer arrows show faster particles.");
-}
-
 export function concentrationCollisions() {
   const flask = (x, spots, others) => `<rect x="${x}" y="34" width="132" height="132" rx="8" fill="#eef6fc" stroke="${EDGE}" stroke-width="2"/>` +
     spots.map(([a, b]) => dot(x + a, b, 10, BLUE, "#333")).join("") + others.map(([a, b]) => dot(x + a, b, 10, ORANGE, "#333")).join("");
