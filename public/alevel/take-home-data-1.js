@@ -368,9 +368,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
-"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
-"Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
+"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises in the next generation and over time.",
+"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure."
 ],
 "a4-pass4": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -489,8 +488,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-lightdep": [
 "The light-dependent reaction happens on the thylakoid membranes of the chloroplast; the light-independent reaction happens in the stroma.",
 "Light is absorbed by chlorophyll, causing photoionisation: electrons are excited and lost from the chlorophyll, and some of their energy is conserved in ATP and reduced NADP.",
-"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll.",
-"Photoionisation of chlorophyll releases excited electrons, and their energy makes ATP and reduced NADP."
+"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll."
 ],
 "a5-limiting": [
 "The rate of photosynthesis is limited by whichever factor is in shortest supply: light intensity, carbon dioxide concentration or temperature.",
@@ -521,8 +519,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-phosphorus": [
 "Phosphate ions are in rocks; weathering and erosion release them into soil and water. Plants absorb phosphate to make ATP, phospholipids and nucleic acids, and animals get it by eating plants.",
 "Saprobionts release phosphate from dead organisms and waste; some phosphate forms sediments that become rock over long periods. The cycle has no major gaseous phase.",
-"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant.",
-"Mycorrhizal hyphae increase the surface area for absorption of water and phosphate ions."
+"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant."
 ],
 "a5-productivity": [
 "Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
@@ -538,8 +535,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-substrates": [
 "Lipids and proteins can also be respiratory substrates, entering respiration at different stages.",
 "Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
-"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
-"Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
+"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -589,8 +585,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-heartrate": [
 "Cardiac muscle is myogenic: it contracts without needing nervous stimulation.",
 "The sinoatrial node (SAN) in the wall of the right atrium sends a wave of electrical activity across the atria, so they contract; non-conducting tissue stops the wave passing straight to the ventricles.",
-"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards.",
-"The AVN delays the electrical activity so the atria finish contracting before the ventricles start."
+"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards."
 ],
 "a6-homeo": [
 "Homeostasis keeps internal conditions within restricted limits using control systems.",
@@ -612,8 +607,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-loop": [
 "The ascending limb of the loop of Henle actively transports sodium and chloride ions out into the medulla and is impermeable to water, so the medulla's water potential becomes more negative, and more negative still deeper in.",
 "As filtrate passes down the collecting duct through the medulla, water leaves by osmosis and is reabsorbed into the blood.",
-"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed.",
-"Sodium ions are actively transported out of the ascending limb, lowering the water potential of the medulla."
+"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed."
 ],
 "a6-muscle": [
 "Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
@@ -638,20 +632,17 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-reflex": [
 "A simple reflex is a rapid, automatic (involuntary) response to a stimulus that protects the body from harm.",
 "The pathway is stimulus → receptor → sensory neurone → relay neurone (in the central nervous system) → motor neurone → effector → response.",
-"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed.",
-"A reflex arc has three neurones, sensory, relay and motor."
+"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed."
 ],
 "a6-resting": [
 "A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
 "At rest the inside of the axon is negative compared with the outside: the resting potential is about −70 mV and the membrane is polarised.",
-"The sodium–potassium pump actively transports 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in.",
-"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in."
+"The sodium–potassium pump uses ATP to actively transport 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
-"Adrenaline and glucagon cannot enter cells, so they act using the second messenger model.",
+"Adrenaline and glucagon act as first messengers: they cannot enter cells and use a second messenger.",
 "The hormone binds to a specific receptor on the cell-surface membrane of a liver cell, activating the enzyme adenylate cyclase, which converts ATP into cyclic AMP (cAMP), the second messenger.",
-"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis.",
-"The hormone is the first messenger; cAMP is the second messenger inside the cell."
+"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis."
 ],
 "a6-sliding": [
 "An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
@@ -869,8 +860,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-probes": [
 "A DNA probe is a short single-stranded length of DNA, labelled with a radioactive or fluorescent marker, that binds to a target sequence by complementary base pairing (DNA hybridisation).",
 "Probes allow genetic screening for inherited conditions, drug responses or health risks.",
-"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype.",
-"The probe's base sequence is complementary to the target sequence, so it binds to it and the label shows where."
+"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype."
 ],
 "a8-rnai": [
 "Translation of the mRNA from target genes can be inhibited by RNA interference (RNAi), in eukaryotes and some prokaryotes.",
