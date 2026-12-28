@@ -888,7 +888,7 @@
   },
   "takeHome": [
     "Diffusion is the net movement of particles from higher to lower concentration.",
-    "Small non-polar and lipid-soluble molecules can cross the bilayer. Ions and many larger polar molecules cross using proteins. Water can cross the bilayer and also moves through aquaporin channels.",
+    "Small non-polar molecules cross the bilayer; ions and many polar molecules need channel or carrier proteins.",
     "Simple and facilitated diffusion are passive and do not directly use ATP."
   ],
   "sourceExamTraps": [
