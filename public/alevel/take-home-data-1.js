@@ -310,7 +310,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Cohesion between water molecules means a continuous column is pulled up the xylem under tension."
 ],
 "a4-aseptic": [
-"Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen, flame bottle necks, sterilise loops and lift the lid slightly.",
+"Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
 "Put antimicrobial discs on a bacterial lawn; use a solvent-only control and compare zones of inhibition.",
 "Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
 "A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
