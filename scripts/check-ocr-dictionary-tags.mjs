@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const review = read('data/ocr-biology-a/module2/dictionary-flashcard-review.json');
@@ -14,7 +15,7 @@ assert.deepEqual(new Set(tagged.map(entry => entry.id)), new Set(tags.entries));
 assert(Array.isArray(tags.lessonOnlyReviewed));
 assert(Array.isArray(tags.lessonOnlyNew));
 assert(Array.isArray(tags.lessonOnlyAlternateReviewed));
-assert.equal(tags.entries.length, review.entries.length + tags.lessonOnlyReviewed.length + tags.lessonOnlyNew.length + tags.lessonOnlyAlternateReviewed.length);
+assert.equal(tags.entries.length, review.entries.length + tags.lessonOnlyReviewed.length + tags.lessonOnlyNew.length + tags.lessonOnlyAlternateReviewed.length + (tags.laterLessonMatches || []).length);
 const covered = new Set();
 for (const item of review.entries) {
   const candidates = tagged.filter(entry => entry.term === item.term && entry.definition === item.ocrDefinition);
@@ -66,6 +67,20 @@ for (const item of tags.alreadyTaggedLessonMatches || []) {
   assert(entry && lesson, `${item.id}: existing course meaning and lesson required`);
   assert(lesson.otherNameCandidates.some(candidate => candidate.id === item.id), `${item.id}: matching lesson name`);
   assert.equal(entry.definition, lesson.lessonMeaning, `${item.id}: lesson and dictionary wording`);
+}
+for (const item of tags.laterLessonMatches || []) {
+  assert(!covered.has(item.id), `${item.id}: repeated review meaning`);
+  covered.add(item.id);
+  let entries;
+  const window = {ocrSlug: item.lessonFile.split('/')[3], NarajosVocabularyEngine: {create(config) { entries = config.entries; return {append() {}}; }}};
+  vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
+  const lesson = entries.find(term => term.id === item.lessonId);
+  const entry = tagged.find(candidate => candidate.id === item.id);
+  assert(lesson && entry, `${item.id}: existing dictionary entry and OCR lesson term required`);
+  assert.equal(entry.term.toLowerCase(), lesson.term.toLowerCase(), `${item.id}: same term`);
+  assert.equal(entry.definition, lesson.meaning, `${item.id}: same course definition`);
+  if (item.new) assert.deepEqual(entry.courses, [course], `${item.id}: new entry is OCR-only`);
+  assert.match(item.evidence, /^OCR H420 specification [456]\./);
 }
 assert.deepEqual(covered, new Set(tags.entries), 'every OCR tag has a reviewed source');
 console.log(`OCR dictionary: ${tagged.length} reviewed course meanings, including separate OCR active transport and ester bond entries, checked.`);
