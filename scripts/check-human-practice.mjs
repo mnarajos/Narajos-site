@@ -7,16 +7,8 @@ import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
-const path = '/human-biology/independent-practice/asthma-copd/';
-const dir = 'public' + path;
-const sandbox = { window: {} };
-vm.runInNewContext(await readFile(dir + 'marking.js', 'utf8'), sandbox);
-const cfg = sandbox.window.NARAJOS_IP;
-const html = await readFile(dir + 'index.html', 'utf8');
-const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
-assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), 'parts and marks match the page');
-for (const set of cfg.problemSets) {
-  const v = cfg.derive(set), n = k => Number(v[k]), sf3 = x => Number(x.toPrecision(3));
+const pages = {
+  'asthma-copd': (set, v, n, sf3, html) => {
   const readings = [1, 2, 3, 4, 5].map(i => n('pf' + i));
   assert.equal(n('mean'), readings.reduce((a, b) => a + b, 0) / 5);
   assert.equal(n('pct'), sf3(readings[2] / n('best') * 100));
@@ -26,6 +18,28 @@ for (const set of cfg.problemSets) {
   assert.equal(n('dec'), sf3((n('eF') - n('dF')) / n('eF') * 100));
   assert.ok(n('dP') < 60 && n('eP') >= 75, `${set}: the man's result is clearly low`);
   assert.ok(n('t2') > n('t1'));
+  },
+  'fertility-pregnancy': (set, v, n, sf3) => {
+    assert.equal(n('day'), n('cyc') - 7);
+    assert.ok(n('prog') < 30, `${set}: the result is below the ovulation level`);
+    assert.equal(n('fall'), n('hb0') - n('hb1'));
+    assert.equal(n('dec'), sf3(n('fall') / n('hb0') * 100));
+    assert.ok(n('hb0') >= 110 && n('hb1') < 105, `${set}: haemoglobin has become low`);
+  }
+};
+
+for (const [name, sums] of Object.entries(pages)) {
+const path = `/human-biology/independent-practice/${name}/`;
+const dir = 'public' + path;
+const sandbox = { window: {} };
+vm.runInNewContext(await readFile(dir + 'marking.js', 'utf8'), sandbox);
+const cfg = sandbox.window.NARAJOS_IP;
+const html = await readFile(dir + 'index.html', 'utf8');
+const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
+assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), 'parts and marks match the page');
+for (const set of cfg.problemSets) {
+  const v = cfg.derive(set), n = k => Number(v[k]), sf3 = x => Number(x.toPrecision(3));
+  sums(set, v, n, sf3, html);
   const wording = [...cfg.questions].flatMap(q => [...q.model, ...q.parts.flatMap(p => p.points.map(x => `${x.short || x} ${x.small || ''}`))]);
   for (const line of wording) assert.doesNotMatch(line.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m), /\{\w+\}|NaN/, `${set}: ${line}`);
   if (set === 'A') for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], v[m[1]], `page value ${m[1]}`);
@@ -53,3 +67,4 @@ try {
   assert.deepEqual(errors, []);
   console.log('Human Biology Independent Practice: sums, page, answer lines and mark scheme passed.');
 } finally { await browser.close(); site.server.close(); }
+}
