@@ -685,7 +685,8 @@
   "takeHome": [
     "A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
     "In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
-    "Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+    "Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential.",
+    "Hydrolysis uses water to break ester bonds in triglycerides; cholesterol helps regulate animal membrane fluidity and stability."
   ],
   "sourceExamNotes": [],
   "sourceExamTraps": [
@@ -713,120 +714,118 @@
     }
   ],
   "remaining": [
-    "Individually review all teaching, figures, questions, original Challenge, word help and photo attribution against OCR and scientific evidence.",
-    "Check complete cholesterol coverage, ester hydrolysis and linked activities.",
-    "Build and test hidden Learn, Revise and Challenge routes, accessibility and separate progress."
+    "Complete wider review of the linked membrane context and owner review; keep the lesson In development."
   ],
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 20,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 21,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     },
     {
       "position": 22,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(i–j) and 2.1.5. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
     }
   ],
   "changes": [

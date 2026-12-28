@@ -41,3 +41,14 @@ now introduces cholesterol's effects on membrane stability and fluidity. The
 seven Challenge tasks, core lipid diagrams, photo and word help have had an
 initial review; all routes remain In development while linked activities and
 the wider membrane coverage are checked.
+
+A further question-by-question pass checked all 22 working positions, including
+answer guidance, against OCR H420 2.1.2(h–j,q). The seven Challenge tasks and
+calculations were checked again; the C–H discussion distinguishes oxidation
+from breaking one bond, and kink examples specify cis bonds. The source figure,
+food-test photo and credit, word help and OCR-based exam support were checked.
+The source lesson hub does not list a separate lipid-specific attached
+activity. Hydrolysis and cholesterol are now included in Take home. All 22
+Revise positions passed at phone width, all seven Challenge tasks passed at
+390/1280 px, and Learn and Revise routes passed at both widths. The linked
+membrane context and owner review remain open; this lesson stays In development.

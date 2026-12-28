@@ -823,6 +823,7 @@ jobs:
           node scripts/check-ocr-nucleic-revise-session.mjs
           node scripts/check-ocr-nucleic-accessibility.mjs
           node scripts/check-ocr-lipids-browser.mjs
+          node scripts/check-ocr-lipids-challenge.mjs
           node scripts/check-ocr-lipids-revise-bank.mjs
           node scripts/check-ocr-lipids-revise-session.mjs
           node scripts/check-ocr-lipids-accessibility.mjs
@@ -896,6 +897,7 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test OCR mitosis working copy
         run: |
+          node scripts/check-ocr-root-tip-teach.mjs
           node scripts/check-ocr-root-tip-variants.mjs
           node scripts/check-ocr-root-tip-rounding.mjs
           node scripts/check-ocr-root-tip-distance.mjs
