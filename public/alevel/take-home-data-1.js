@@ -311,7 +311,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-aseptic": [
 "Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
-"Put antimicrobial discs on a bacterial lawn; compare clear zones of no growth with a solvent-only control.",
+"Put antimicrobial-soaked paper discs on a bacterial lawn; compare clear zones of no growth with a solvent-only control.",
 "Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
 "A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
 ],
