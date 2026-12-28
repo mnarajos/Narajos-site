@@ -153,7 +153,7 @@ try {
   a=f(7,1);out.na=dia(a.g2,'#1f5fa8').map(c=>c.y);out.naArrows=heads(a.g2,'#1f5fa8');out.glowPost=cnt(a.g2,'.glow-post');
   // 9: the first slice sits in the mouth of the enzyme (active site), then every slice is cut into a small triangle
   // (acetyl) and a larger bucket piece (choline).
-  {const t=Z.TA(0),q=Z.achPos(0,t),ang=((Z.achAng(0,t)%360)+360)%360;out.docked={dx:Math.round(Math.hypot(q[0]-Z.MC[0],q[1]-Z.MC[1])*10)/10,ang:Math.round(ang)%360,cutLater:Z.achPos(0,Z.TS(0)+.05)===null};}
+  {const t=Z.TA(0),q=Z.achPos(0,t),P=Z.enz(t),Q=Z.mouthPt(P,Z.MC[0]-Z.E[0]),ang=(((Z.achAng(0,t)-P.a)%360)+360)%360;out.docked={dx:Math.round(Math.hypot(q[0]-Q[0],q[1]-Q[1])*10)/10,ang:Math.round(ang)%360,cutLater:Z.achPos(0,Z.TS(0)+.05)===null};}
   a=f(8,1);out.split={ach:paths(a.g2,'#aa4554').length,cho:paths(a.g2,'#c7881b').length,ace:paths(a.g2,'#6c7a90').length};
   out.activeSite=cnt(f(8,1).g2,'path[stroke="#2b6cc4"]');
   out.piecesAtRest={cho:[0,1,2,3].map(i=>Z.piecePos(i,true,9).p[1]),ace:[0,1,2,3].map(i=>Z.piecePos(i,false,9).p[1])};
@@ -184,7 +184,7 @@ try {
  assert.equal(geo.rcpt.length,2);geo.rcpt.forEach(r=>{assert(r.up>=30,`each receptor stands at least 30 units above the membrane (${r.up})`);assert(r.w>=70,'wide enough for two pockets and a pore');});
  assert.equal(geo.na.length,6);assert(geo.na.every(y=>y>350),'sodium ions end up inside the postsynaptic neurone');assert.equal(geo.naArrows,2,'one short curly arrow through each receptor');
  assert.equal(geo.glowPost,1);
- assert(geo.docked.dx<1,'the first slice sits in the mouth of the enzyme before it is cut');assert.equal(geo.docked.ang,0,'it enters point first');assert.equal(geo.docked.cutLater,true);
+ assert(geo.docked.dx<1,'the first slice sits in the mouth of the drifting enzyme before it is cut');assert.equal(geo.docked.ang,0,'it enters point first');assert.equal(geo.docked.cutLater,true);
  assert.deepEqual(geo.split,{ach:0,cho:4,ace:4},'each of the four slices gives one choline and one acetyl');
  assert.equal(geo.activeSite,1,'the active site of the enzyme is drawn as a blue line along the mouth');
  assert(geo.piecesAtRest.cho.every(y=>y===230)&&geo.piecesAtRest.ace.every(y=>y===256),'choline and acetyl rest in two tidy rows');
@@ -203,7 +203,7 @@ try {
   const proj=(poly,ax)=>{let mn=1e9,mx=-1e9;for(const p of poly){const d=p[0]*ax[0]+p[1]*ax[1];mn=Math.min(mn,d);mx=Math.max(mx,d);}return [mn,mx];};
   const overlap=(A,B,gap)=>{for(const P of [A,B])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];let n=[-(b[1]-a[1]),b[0]-a[0]];const l=Math.hypot(n[0],n[1]);if(!l)continue;n=[n[0]/l,n[1]/l];const pa=proj(A,n),pb=proj(B,n);if(pa[1]+gap<pb[0]||pb[1]+gap<pa[0])return false;}return true;};
   const E=S.E,ER=S.ER;
-  const inBody=pts=>{for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];for(let k=0;k<=8;k++){const x=lerp(a[0],b[0],k/8),y=lerp(a[1],b[1],k/8),dx=x-E[0],dy=y-E[1],r=Math.hypot(dx,dy),th=Math.atan2(dy,dx)/D;if(r<ER-1.2&&Math.abs(th)>34)return true;}}return false;};
+  const inBody=(pts,P)=>{for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];for(let k=0;k<=8;k++){const x=lerp(a[0],b[0],k/8),y=lerp(a[1],b[1],k/8),dx=x-P.x,dy=y-P.y,r=Math.hypot(dx,dy),th=((Math.atan2(dy,dx)/D-P.a+180)%360+360)%360-180;if(r<ER-1.2&&Math.abs(th)>34)return true;}}return false;};
   const diamond=(x,y)=>[[x,y-S.CAR],[x+S.CAR,y],[x,y+S.CAR],[x-S.CAR,y]];
   const push=(T,w)=>out.push([+T.toFixed(2),w]);
   const labels=()=>[...document.querySelectorAll('#ssvg text')].map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,t:t.textContent,o:+(t.getAttribute('opacity')||1)};}).filter(b=>b.o>.5);
@@ -215,7 +215,7 @@ try {
    for(let i=0;i<4;i++){const q=S.achPos(i,T);if(q&&T>4.5)objs.push({n:'slice'+i,poly:slicePoly(q[0],q[1],S.achAng(i,T),sc),kind:'ach',i});}
    for(let i=0;i<4;i++){const fo=T<9.72?1:cl(1-(T-9.72)/.26);if(T>=10||fo<=0)continue;const c=S.piecePos(i,true,T),a=S.piecePos(i,false,T);if(c)objs.push({n:'choline'+i,poly:cholPoly(c.p[0],c.p[1],c.a,c.sc),kind:'piece',i});if(a)objs.push({n:'acetyl'+i,poly:acePoly(a.p[0],a.p[1],a.a,a.sc),kind:'piece',i});}
    for(const o of objs){
-    if(inBody(o.poly))push(T,o.n+' overlaps the enzyme');
+    if(inBody(o.poly,S.enz(T)))push(T,o.n+' overlaps the enzyme');
     const lb=hitLabel(o.poly,L);if(lb)push(T,o.n+' covers the label '+lb);
     if(o.kind==='ach'&&T>=S.tl(o.i)+.06&&T<=S.TA(o.i))for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
     if(o.kind==='piece'&&T<9)for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39.5&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
@@ -236,6 +236,34 @@ try {
   }
   return out;});
  assert.deepEqual([...new Set(clash.map(c=>c[1]))],[],`nothing overlaps while the model runs (first at T=${clash[0]&&clash[0][0]})`);
+
+ // The enzyme drifts about and rocks a little at random, in every step; it never touches the membrane or a receptor,
+ // it is drawn where the model says it is, and its label line always ends just inside its body.
+ const wander=await page.evaluate(()=>{
+  const S=window.__syn,D=Math.PI/180,out={xs:[],ys:[],as:[],clear:[1e9,1e9],speed:0,leader:[],drawn:0,n:0};
+  const real=T=>{const k=Math.min(9,Math.floor(T-1e-9)),p=T-k;let s=0;for(let j=0;j<k;j++)s+=S.STEPS[j].dur;return (s+p*S.STEPS[k].dur)/1000;};
+  let prev=null;
+  for(let T=.001;T<=10.0001;T+=.01){
+   const k=Math.min(9,Math.floor(T-1e-9));S.at(k,Math.min(1,T-k));
+   const P=S.enz(T);out.n++;out.xs.push(P.x);out.ys.push(P.y);out.as.push(P.a);
+   out.clear[0]=Math.min(out.clear[0],338.3-(P.y+S.ER+1.5));
+   out.clear[1]=Math.min(out.clear[1],(S.RX[0]-39.5-1.2)-(P.x+S.ER+1.5));
+   if(prev){out.speed=Math.max(out.speed,Math.hypot(P.x-prev.x,P.y-prev.y)/(real(T)-prev.t));}
+   prev={t:real(T),x:P.x,y:P.y};
+   const g=[...document.querySelectorAll('#d2 g[transform^="translate("]')].find(g=>g.querySelector('path[stroke="#2b6cc4"]'));
+   const m=g&&/translate\(([-\d.]+) ([-\d.]+)\) rotate\(([-\d.]+)\)/.exec(g.getAttribute('transform'));
+   if(m&&Math.hypot(+m[1]-P.x,+m[2]-P.y)<.1&&Math.abs(+m[3]-P.a)<.1)out.drawn++;
+   const ld=document.querySelector('#dl path[stroke="#14232b"]'),e=ld&&/L([-\d.]+) ([-\d.]+)/.exec(ld.getAttribute('d'));
+   if(e){const dx=+e[1]-P.x,dy=+e[2]-P.y,th=((Math.atan2(dy,dx)/D-P.a+180)%360+360)%360-180;out.leader.push(Math.hypot(dx,dy)<S.ER-3&&Math.abs(th)>45?1:0);}else out.leader.push(0);
+  }
+  return out;});
+ const rng=a=>Math.max(...a)-Math.min(...a),turns=a=>{let n=0,pd=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1];if(d&&pd&&Math.sign(d)!==Math.sign(pd))n++;if(d)pd=d;}return n;};
+ assert(rng(wander.xs)>=12&&rng(wander.ys)>=8&&rng(wander.as)>=8,`the enzyme drifts and rocks (x ${rng(wander.xs).toFixed(1)}, y ${rng(wander.ys).toFixed(1)}, turn ${rng(wander.as).toFixed(1)})`);
+ assert(turns(wander.xs)>=6&&turns(wander.ys)>=6&&turns(wander.as)>=6,'it changes direction again and again, so it does not run along a line');
+ assert(wander.speed>1&&wander.speed<18,`it drifts slowly, not in a jitter (${wander.speed.toFixed(1)} units a second)`);
+ assert(wander.clear[0]>=0,`the enzyme never touches the postsynaptic membrane (${wander.clear[0].toFixed(1)})`);assert(wander.clear[1]>=0,`the enzyme never touches a receptor (${wander.clear[1].toFixed(1)})`);
+ assert.equal(wander.drawn,wander.n,'the enzyme is drawn where the model puts it, at every moment');
+ assert(wander.leader.every(v=>v===1),'the label line always ends just inside the body of the enzyme, not in its mouth');
 
  // Back restores the exact picture of the earlier step.
  await page.evaluate(()=>window.__syn.at(5,1));
