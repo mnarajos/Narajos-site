@@ -137,7 +137,12 @@
       if (i % 2 === 0) {
         // The black Reject box needs no colon after it.
         var last = line.lastChild;
-        line.appendChild(rich('span', last && last.classList && last.classList.contains('ip-reject') ? piece.replace(/^:\s*/, '') : piece));
+        // Its colon stays for screen readers and copied text, out of sight.
+        if (last && last.classList && last.classList.contains('ip-reject') && piece.charAt(0) === ':') {
+          line.appendChild(el('span', { cls: 'ip-sr', text: ':' }));
+          piece = piece.slice(1);
+        }
+        line.appendChild(rich('span', piece));
         return;
       }
       var meaning = el('p', { cls: 'ip-term-def', id: line.id + '-' + i, hidden: '' }, [el('strong', { text: piece + ': ' }), TERMS[piece]]);
