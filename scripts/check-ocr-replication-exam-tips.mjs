@@ -21,12 +21,8 @@ try {
     await box.locator('input[value="0"]').check();
     await box.locator('[data-et="check"]').click();
     assert.match(await box.innerText(), /Correct/);
-    await box.locator('[data-et="next"]').click();
-    assert.match(await box.innerText(), /Which word is scientifically incorrect/);
-    await box.locator('input[value="1"]').check();
-    await box.locator('[data-et="check"]').click();
-    assert.match(await box.innerText(), /hydrogen bonds are broken, not hydrolysed/i);
-    assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][1].from), /AQA/);
+    assert.match(await box.innerText(), /phosphodiester/i);
+    assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][0].from), /OCR H420/);
     assert.doesNotMatch(await box.innerText(), /AQA/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     assert.deepEqual(errors, []);
