@@ -26633,6 +26633,20 @@
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1834",
+      "term": "crossing over",
+      "sense": "OCR A-level Biology",
+      "definition": "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf",
+      "aliases": [],
+      "links": []
     }
   ]
 }

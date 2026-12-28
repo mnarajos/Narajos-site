@@ -172,7 +172,8 @@
     "SCI-1832",
     "SCI-1833",
     "SCI-1336",
-    "SCI-1335"
+    "SCI-1335",
+    "SCI-1834"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -490,6 +491,11 @@
       "id": "SCI-1833",
       "lessonId": "ribosome",
       "source": "OCR H420 specification 2.1.1(g,i); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1834",
+      "lessonId": "crossing-over",
+      "source": "OCR H420 specification 2.1.6(f,g); H420/02 November 2020 Q19(b)(i) identifies alleles swapped between non-sister chromatids in a levels-based answer"
     }
   ],
   "lessonOnlyAlternateReviewed": [
