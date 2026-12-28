@@ -17,3 +17,12 @@ cyanobacteria and fish as examples of organisms in aquatic habitats. The 23
 Revise positions, copied diagrams, thermal Challenge and word help have had an
 initial review. Further review and checks remain before this can be marked
 complete; it stays In development for the owner.
+
+A further individual pass checked all 24 working questions and their answers
+against H420 2.1.2(a,p). The sodium co-transport explanation now names the
+ATP-driven gradient rather than referring to an AQA topic number, and the
+iron example uses conditional wording. The three thermal Challenge tasks,
+including the written evaluation, have been exercised at 390/1280 px; all
+24 Revise positions passed at phone width. The copied source, word help and
+figures remain intact. The lesson stays In development for wider and owner
+review.
