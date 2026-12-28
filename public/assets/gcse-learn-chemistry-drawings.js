@@ -420,14 +420,16 @@ export function ionicTransfer() {
 export function weakForces() {
   const water = (x, y) => dot(x - 13, y + 10, 9, "#fff", "#333") + dot(x + 13, y + 10, 9, "#fff", "#333") + dot(x, y, 15, RED, "#333");
   const liquid = [[50, 56], [106, 66], [58, 112], [112, 122]];
-  const gas = [[222, 40], [286, 72], [214, 116], [276, 146]];
+  // [x, y, turn]: uneven places and different orientations in the gas.
+  const gas = [[232, 36, 145], [290, 88, -70], [206, 98, 55], [268, 150, 200]];
   return picture("Boiling water",
-    diagram("Left, water molecules close together in liquid water, with dashed lines showing weak forces between molecules. Right, after boiling, the molecules are far apart. Each molecule is still whole because the covalent bonds have not broken.",
+    diagram("Left, water molecules close together in liquid water, with dashed lines showing weak forces between molecules. Right, after boiling, the molecules are far apart, turned in different directions, with faint dashed lines showing that the forces between them are now much weaker. Each molecule is still whole because the covalent bonds have not broken.",
       lab(80, 20, "liquid") + lab(248, 20, "gas") +
       path("M50 56L106 66L112 122L58 112Z", ORANGE, 2.4, "none", 'stroke-dasharray="5 5"') +
-      [...liquid, ...gas].map(([x, y]) => water(x, y)).join("") + arrow(146, 92, 184, 92) +
+      path("M232 36L290 88L268 150L206 98Z", ORANGE, 2, "none", 'stroke-dasharray="5 5" opacity=".3"') +
+      liquid.map(([x, y]) => water(x, y)).join("") + gas.map(([x, y, turn]) => `<g transform="rotate(${turn} ${x} ${y})">${water(x, y)}</g>`).join("") + arrow(146, 92, 184, 92) +
       lab(80, 170, "weak forces", "middle", 16).replace(`fill="${K}"`, `fill="${ORANGE}"`) +
-      lab(248, 184, "molecules still whole", "middle", 15), 320, 196),
+      lab(248, 190, "molecules still whole", "middle", 15), 320, 196),
     "Boiling overcomes the weak forces between molecules. The strong covalent bonds do not break.");
 }
 
