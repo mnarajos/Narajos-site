@@ -2150,6 +2150,24 @@
       "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
       "ocr": "f1bfeccedc8524f07b1d3db39a0c1d880f18a04350805a518a01589265f35a78",
       "reason": "OCR word help aligns its reviewed course definitions and mark-scheme evidence; the existing AQA lesson wording is unchanged."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "dea3391e8a7d6f2b65569f18588224cbf243cbfebaf475b2ce6b148452273c83",
+      "reason": "The shared OCR revision shell includes the reviewed Module 2 banks in addition to the trial cells; the AQA source does not need that OCR-only routing."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
+      "ocr": "79f52b9a7d3d2561d8b00708ced8793762537ed9deca5eb51536bf9621bc2ecf",
+      "reason": "The shared OCR revision shell includes the reviewed Module 2 banks in addition to the trial cells; the AQA source does not need that OCR-only routing."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
+      "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
+      "reason": "The shared OCR revision shell includes the reviewed Module 2 banks in addition to the trial cells; the AQA source does not need that OCR-only routing."
     }
   ]
 }
