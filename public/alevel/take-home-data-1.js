@@ -219,9 +219,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Evaluate evidence by sample size, how representative the sample is, whether other variables were controlled and whether studies agree."
 ],
 "a3-digestion": [
-"Digestion is the hydrolysis of large biological molecules into smaller ones that can be absorbed across cell membranes.",
-"Carbohydrates: amylase hydrolyses starch to maltose, then membrane-bound disaccharidases (maltase, sucrase, lactase) make monosaccharides. Lipids: bile salts emulsify lipids into droplets, increasing surface area for lipase, and lipase hydrolyses ester bonds to monoglycerides and fatty acids.",
-"Proteins: endopeptidases hydrolyse peptide bonds inside a polypeptide, exopeptidases hydrolyse bonds at the ends, and membrane-bound dipeptidases hydrolyse dipeptides into amino acids."
+"Digestion hydrolyses large biological molecules into smaller ones that can be absorbed across cell membranes.",
+"Amylase hydrolyses starch to maltose; membrane-bound maltase, sucrase and lactase make monosaccharides.",
+"Bile salts emulsify lipids into droplets, increasing surface area for lipase, which hydrolyses ester bonds to monoglycerides and fatty acids.",
+"Endopeptidases hydrolyse internal peptide bonds, exopeptidases act at the ends, and membrane-bound dipeptidases make amino acids."
 ],
 "a3-dissect": [
 "Required practical 5: dissect a gas exchange or mass transport system, or an organ within one (for example lungs, trachea, heart or fish gills).",
@@ -261,8 +262,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "When interpreting risk-factor data, describe the pattern first; a correlation is not the same as a causal relationship."
 ],
 "a3-lungs": [
-"Air passes down the trachea, into two bronchi, then narrower bronchioles, and finally millions of alveoli.",
-"Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood. Each is one cell thick, giving a short diffusion distance; millions of alveoli give a large surface area.",
+"Air passes through the trachea, bronchi and bronchioles to millions of alveoli.",
+"Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood.",
+"Each layer is one cell thick, giving a short diffusion distance; millions of alveoli provide a large surface area.",
 "Ventilation and blood flow maintain a steep concentration gradient."
 ],
 "a3-pass3": [
@@ -286,9 +288,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
 ],
 "a3-ventilation": [
-"Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
-"Expiration at rest is mainly passive: the muscles relax and the lungs recoil, so thorax volume decreases, pressure rises above atmospheric and air moves out.",
-"In forced expiration, the internal intercostal muscles contract, pulling the ribcage down and in."
+"During inspiration, external intercostal muscles contract, the ribcage moves up and out, and the diaphragm contracts and flattens.",
+"Thorax volume increases, pressure falls below atmospheric pressure and air moves in.",
+"At rest, expiration is mainly passive: muscles relax, lungs recoil, thorax volume falls and pressure rises above atmospheric pressure, moving air out.",
+"In forced expiration, internal intercostal muscles contract, pulling the ribcage down and in."
 ],
 "a3-vessels": [
 "Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
@@ -433,8 +436,9 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a5-chemios": [
 "ATP is made by electron transfer along an electron transfer chain and chemiosmosis.",
-"As electrons pass along the chain they lose energy, which proton pumps use to move H⁺ across a membrane, building an electrochemical gradient; protons then diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
-"In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space."
+"Electrons lose energy along the chain; proton pumps use it to move H⁺ across a membrane, building an electrochemical gradient.",
+"Protons diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
+"Protons are pumped into the thylakoid space in chloroplasts and the intermembrane space in mitochondria."
 ],
 "a5-chromat": [
 "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
@@ -489,9 +493,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."
 ],
 "a5-oxphos": [
-"Oxidative phosphorylation makes most of the ATP in aerobic respiration, on the inner mitochondrial membrane (folded into cristae).",
-"Reduced coenzymes deliver electrons to the electron transfer chain; the energy released pumps protons into the intermembrane space, and protons diffuse back into the matrix through ATP synthase, making ATP (chemiosmosis).",
-"Oxygen is the final electron acceptor: it combines with electrons and protons to form water. Without oxygen the chain stops, so little ATP is made by oxidative phosphorylation."
+"Oxidative phosphorylation makes most ATP in aerobic respiration on the inner mitochondrial membrane, which is folded into cristae.",
+"Reduced coenzymes deliver electrons to the chain; released energy pumps protons into the intermembrane space.",
+"Protons diffuse back into the matrix through ATP synthase, making ATP by chemiosmosis.",
+"Oxygen is the final electron acceptor and combines with electrons and protons to form water; without it the chain stops and little ATP is made by oxidative phosphorylation."
 ],
 "a5-pass5": [
 "Read the whole passage once, then return to the lines each question names.",
