@@ -290,8 +290,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells.",
 "Larger organisms may have flattened shapes, mass transport systems and specialised exchange surfaces such as gills, lungs or villi.",
 "Efficient exchange surfaces have a large surface area, short diffusion distance and maintained steep concentration gradient.",
-"Small mammals lose heat quickly because their surface area to volume ratio is high, so need a high metabolic rate.",
-"Compare surface area to volume ratios, not total surface areas."
+"Small mammals lose heat quickly because their surface area to volume ratio is high, so need a high metabolic rate."
 ],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
@@ -449,8 +448,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a5-chromat": [
 "Required practical 7: compare leaf pigments by chromatography, for example in shade-tolerant and shade-intolerant plants.",
-"Grind leaves with solvent, such as propanone, and spot the extract repeatedly on a pencil origin line, drying between spots.",
-"Stand the paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
+"Grind leaves with solvent, such as propanone, and spot repeatedly on a pencil origin, drying between spots.",
+"Stand paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
 "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
 "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
 ],
@@ -556,8 +555,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light; a longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
-"In type I diabetes, the immune system destroys pancreatic β cells, so the body cannot produce insulin.",
-"Insulin injections, matched to diet and exercise, help control type I diabetes.",
+"In type I diabetes, the immune system destroys pancreatic β cells; insulin injections matched to diet and exercise help control it.",
 "In type II diabetes, cells respond less effectively to insulin; the pancreas may not release enough to compensate.",
 "Type II diabetes is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
 "Evaluate health advisers’ and food industry positions on type II diabetes, including sugar taxes, food labelling and reformulation."
@@ -637,8 +635,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed."
 ],
 "a6-resting": [
-"A motor neurone has a cell body, dendrites and a long axon; Schwann cells form its myelin sheath.",
-"Gaps in the myelin sheath are called nodes of Ranvier.",
+"A motor neurone has a cell body, dendrites and a long axon; Schwann cells form its myelin sheath, with gaps called nodes of Ranvier.",
 "At rest the membrane is polarised: the inside is negative relative to outside, at about −70 mV.",
 "The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in.",
 "The membrane is more permeable to K⁺, which diffuses out; Na⁺ cannot easily diffuse back in."
