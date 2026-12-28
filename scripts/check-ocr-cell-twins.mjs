@@ -7,7 +7,7 @@ if (!base) { console.error('Pass the pull request base commit as the first argum
 const manifestPath = 'docs/ocr-biology-a/cell-twins.json';
 const read = (path, rev) => {
   if (!rev) return existsSync(path) ? readFileSync(path, 'utf8') : null;
-  try { return execFileSync('git', ['show', `${rev}:${path}`], {encoding:'utf8', stdio:['ignore','pipe','ignore']}); }
+  try { return execFileSync('git', ['show', `${rev}:${path}`], {encoding:'utf8', stdio:['ignore','pipe','ignore'], maxBuffer: 64e6}); }
   catch { return null; }
 };
 const parse = (text, label) => { try { return JSON.parse(text); } catch { throw new Error(`Invalid ${label} manifest`); } };
@@ -17,7 +17,7 @@ const original = originalText ? parse(originalText, 'base') : {pairs:[],exceptio
 const hash = value => createHash('sha256').update(value).digest('hex');
 function sourceFile(path, rev) {
   if (!rev) { if (!existsSync(path)) throw new Error(`Missing ${path}`); return readFileSync(path).toString('base64'); }
-  try { return execFileSync('git',['show',`${rev}:${path}`],{stdio:['ignore','pipe','ignore']}).toString('base64'); }
+  try { return execFileSync('git',['show',`${rev}:${path}`],{stdio:['ignore','pipe','ignore'], maxBuffer: 64e6}).toString('base64'); }
   catch { throw new Error(`Missing ${path} in ${rev}`); }
 }
 function fragment(path, start, end, rev) {
