@@ -131,13 +131,24 @@
     const rest = main.cloneNode(true);
     rest.querySelector('#catchup')?.closest('details')?.remove();
     const seen = plain(rest);
-    const untaught = [...review.querySelectorAll('#catchup p, #catchup ul, #catchup ol')]
+    const untaught = [...review.querySelectorAll('#catchup p, #catchup ul, #catchup ol, #catchup table')]
       .filter(e => !e.closest('figure') && !e.parentElement.closest('ul, ol') && plain(e).length > 25 && !seen.includes(plain(e)));
+    /* Review-box diagrams that no Learn step shows (found by stepping through each lesson). */
+    const names = {
+      '/ocr-biology-a/cells/microscopy/': ['Resolution and magnification', 'Calculate magnification', 'Inside a cell by TEM', 'Light and electron microscopy', 'TEM and SEM', 'Calibrating an eyepiece graticule'],
+      '/ocr-biology-a/cells/eukaryotic/': ['A chloroplast in plant and algal cells', 'Other roles in the endomembrane system'],
+      '/ocr-biology-a/cells/prokaryotic/': ['Bacterial envelope and peptidoglycan', 'A model of HIV', 'HIV genetic material enters a helper T cell'],
+      '/ocr-biology-a/module2/membranes/': ['Testing beetroot membrane permeability'],
+      '/ocr-biology-a/module2/active/': ['Glucose absorption by an ileum cell'],
+      '/ocr-biology-a/module2/mitindex/': ['A stained root tip squash'],
+    }[page] || [];
+    const figures = [...review.querySelectorAll('#catchup figure')]
+      .filter(e => !e.parentElement.closest('figure') && names.some(name => plain(e).startsWith(name)));
     ideas = document.createElement('section');
     ideas.className = 'ocr-open ocr-guidance';
-    if (!untaught.length) return;
+    if (!untaught.length && !figures.length) return;
     ideas.innerHTML = '<h2>Key ideas</h2>';
-    ideas.append(...untaught.map(e => e.cloneNode(true)));
+    ideas.append(...untaught.map(e => e.cloneNode(true)), ...figures);
     review.before(ideas);
   };
 

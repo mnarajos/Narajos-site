@@ -1510,24 +1510,6 @@
   ],
   "exceptions": [
     {
-      "id": "microscopy",
-      "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
-      "ocr": "c956e50402d2279e2189bc3b009f270695cf86cc5b73845ad132550dabfa7f03",
-      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "eukaryotic",
-      "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
-      "ocr": "f94db7d951008c09f4801d85a329ce65eab59feeab746c3bc7aa1485e0db90e8",
-      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
-      "id": "prokaryotic",
-      "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
-      "ocr": "fc1c553d9a415a8a2530b366bfb80feeafa9db581a54baccf1dbb6c2a5b2b873",
-      "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed. Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
-    },
-    {
       "id": "module2-membrane",
       "aqa": "fef6d9faed7962d5885f59957647fd01757a02528eb289bf97899c761bd6d51a",
       "ocr": "23fdee4e05c4788ffc44c994ee974002e1a49ce77efaf4b61bdd4538b9faf8f3",
@@ -1693,6 +1675,24 @@
       "id": "module2-chromatography",
       "aqa": "20474637cc6f734f24ed22c62032a0012968505b3a7c56584b12ea9a54a7d080",
       "ocr": "e9a4205c3cd0dcc0ce44102b1fa1431fc30773b24f5a8c2453de36debfd3819f",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
+      "ocr": "ac9e929c4c8de4fe2f52535c077c1938a8faa193d3807bf87cb31b0274eab836",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f5680e7296ddd0ed50895d7c717ec34e464a57903713b7d25bf664fc4634ed06",
+      "ocr": "e91ae84b10949444cd49b75136880199c2a617f89e47d4989afcbbb0a827f4ce",
+      "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
+      "ocr": "4011bf0cf15042b6046959814fb44f199f14a8cd142a0a265a9326a2eece3e10",
       "reason": "Layout only: the OCR copy uses its own lesson screen with the AQA lesson videos and open sections; no AQA change needed."
     }
   ]
