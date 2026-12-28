@@ -19038,7 +19038,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -19052,7 +19053,8 @@
       "definition": "Having no cells as part of its structure.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -26413,6 +26415,216 @@
       "term": "turgor pressure",
       "sense": "OCR A-level Biology",
       "definition": "Pressure exerted when the water-filled contents of a cell push against its wall.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1819",
+      "term": "artefact",
+      "sense": "OCR A-level Biology",
+      "definition": "A feature created by how a sample was prepared or observed, rather than by the original sample itself.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1820",
+      "term": "betalain",
+      "sense": "OCR A-level Biology",
+      "definition": "A pigment that gives some plants their red, violet or yellow colours.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1821",
+      "term": "binary fission",
+      "sense": "OCR A-level Biology",
+      "definition": "Division of one cell into two after its DNA is copied.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1822",
+      "term": "chitin",
+      "sense": "OCR A-level Biology",
+      "definition": "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1823",
+      "term": "competitive inhibition",
+      "sense": "OCR A-level Biology",
+      "definition": "An inhibitor reduces enzyme activity by competing with the substrate for the same active site.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1824",
+      "term": "nitrogenous base",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1825",
+      "term": "non-competitive inhibition",
+      "sense": "OCR A-level Biology",
+      "definition": "An inhibitor reduces enzyme activity by binding away from the active site. In this model, adding more substrate cannot overcome the effect.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1826",
+      "term": "non-reducing sugar",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar that gives a negative Benedict’s test under the usual test conditions.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1827",
+      "term": "spindle fibre",
+      "sense": "OCR A-level Biology",
+      "definition": "Part of the temporary network of protein tubes that helps move chromosomes during cell division.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1828",
+      "term": "template strand",
+      "sense": "OCR A-level Biology",
+      "definition": "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1829",
+      "term": "tonoplast",
+      "sense": "OCR A-level Biology",
+      "definition": "The membrane that surrounds a plant cell’s vacuole.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1830",
+      "term": "triplet (DNA)",
+      "sense": "OCR A-level Biology",
+      "definition": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1831",
+      "term": "unipotent",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to produce one type of specialised cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1832",
+      "term": "reducing sugar",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar that gives electrons to another substance in a reaction.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1833",
+      "term": "ribosome",
+      "sense": "OCR A-level Biology",
+      "definition": "A small structure that uses the instructions in messenger RNA to join amino acids into a polypeptide.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

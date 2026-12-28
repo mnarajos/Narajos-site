@@ -155,7 +155,24 @@
     "SCI-1815",
     "SCI-1816",
     "SCI-1817",
-    "SCI-1818"
+    "SCI-1818",
+    "SCI-1819",
+    "SCI-1820",
+    "SCI-1821",
+    "SCI-1822",
+    "SCI-1823",
+    "SCI-1824",
+    "SCI-1825",
+    "SCI-1826",
+    "SCI-1827",
+    "SCI-1828",
+    "SCI-1829",
+    "SCI-1830",
+    "SCI-1831",
+    "SCI-1832",
+    "SCI-1833",
+    "SCI-1336",
+    "SCI-1335"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -199,203 +216,280 @@
     "SCI-1317",
     "SCI-0891",
     "SCI-0917",
-    "SCI-0970"
+    "SCI-0970",
+    "SCI-1336",
+    "SCI-1335"
   ],
   "lessonOnlyNew": [
     {
       "id": "SCI-1780",
       "lessonId": "amylopectin",
-      "source": "OCR H420 specification 2.1.2(f)"
+      "source": "OCR H420 specification 2.1.2(f); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1781",
       "lessonId": "amylose",
-      "source": "OCR H420 specification 2.1.2(f)"
+      "source": "OCR H420 specification 2.1.2(f); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1782",
       "lessonId": "antiparallel",
-      "source": "OCR H420 specification 2.1.3(d)"
+      "source": "OCR H420 specification 2.1.3(d); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1783",
       "lessonId": "centromere",
-      "source": "OCR H420 specification 2.1.6(c)"
+      "source": "OCR H420 specification 2.1.6(c); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1784",
       "lessonId": "cytokinesis",
-      "source": "OCR H420 specification 2.1.6(a)"
+      "source": "OCR H420 specification 2.1.6(a); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1785",
       "lessonId": "hydrophilic",
-      "source": "OCR H420 specification 2.1.2(j)"
+      "source": "OCR H420 specification 2.1.2(j); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1786",
       "lessonId": "hydrophobic",
-      "source": "OCR H420 specification 2.1.2(j)"
+      "source": "OCR H420 specification 2.1.2(j); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1787",
       "lessonId": "interphase",
-      "source": "OCR H420 specification 2.1.6(a)"
+      "source": "OCR H420 specification 2.1.6(a); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1788",
       "lessonId": "pentose",
-      "source": "OCR H420 specification 2.1.2(d)"
+      "source": "OCR H420 specification 2.1.2(d); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1789",
       "lessonId": "stage-micrometer",
-      "source": "OCR H420 specification 2.1.1(b)"
+      "source": "OCR H420 specification 2.1.1(b); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1790",
       "lessonId": "chromatogram",
-      "source": "OCR H420 specification 2.1.2(s)"
+      "source": "OCR H420 specification 2.1.2(s); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1791",
       "lessonId": "co-transporter",
-      "source": "OCR H420 specification 2.1.5(d); OCR H420/03 June 2025 Q1(c) credits co-transport in phloem loading"
+      "source": "OCR H420 specification 2.1.5(d); OCR H420/03 June 2025 Q1(c) credits co-transport in phloem loading; existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1792",
       "lessonId": "fatty-acid",
-      "source": "OCR H420 specification 2.1.2(h)"
+      "source": "OCR H420 specification 2.1.2(h); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1793",
       "lessonId": "hexose",
-      "source": "OCR H420 specification 2.1.2(d)"
+      "source": "OCR H420 specification 2.1.2(d); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1794",
       "lessonId": "inorganic-phosphate",
-      "source": "OCR H420 specification 2.1.3(c)"
+      "source": "OCR H420 specification 2.1.3(c); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1795",
       "lessonId": "lipid",
-      "source": "OCR H420 specification 2.1.2(h,j)"
+      "source": "OCR H420 specification 2.1.2(h,j); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1796",
       "lessonId": "microfibril",
-      "source": "OCR H420 specification 2.1.2(f)"
+      "source": "OCR H420 specification 2.1.2(f); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1797",
       "lessonId": "micrograph",
-      "source": "OCR H420 specification 2.1.1(a)"
+      "source": "OCR H420 specification 2.1.1(a); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1798",
       "lessonId": "origin-line",
-      "source": "OCR H420 specification 2.1.2(s)"
+      "source": "OCR H420 specification 2.1.2(s); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1799",
       "lessonId": "permeability",
-      "source": "OCR H420 specification 2.1.5(b,c)"
+      "source": "OCR H420 specification 2.1.5(b,c); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1800",
       "lessonId": "precipitate",
-      "source": "OCR H420 specification 2.1.2(q)"
+      "source": "OCR H420 specification 2.1.2(q); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1801",
       "lessonId": "reagent",
-      "source": "OCR H420 specification 2.1.2(q)"
+      "source": "OCR H420 specification 2.1.2(q); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1802",
       "lessonId": "scale-bar",
-      "source": "OCR H420 specification 2.1.1(e)"
+      "source": "OCR H420 specification 2.1.1(e); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1803",
       "lessonId": "sister-chromatid",
-      "source": "OCR H420 specification 2.1.6(c)"
+      "source": "OCR H420 specification 2.1.6(c); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1804",
       "lessonId": "beta-pleated-sheet",
-      "source": "OCR H420 specification 2.1.2(m)"
+      "source": "OCR H420 specification 2.1.2(m); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1805",
       "lessonId": "diploid",
-      "source": "OCR H420 specification 2.1.6(f,g)"
+      "source": "OCR H420 specification 2.1.6(f,g); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1806",
       "lessonId": "emulsion",
-      "source": "OCR H420 specification 2.1.2(q)"
+      "source": "OCR H420 specification 2.1.2(q); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1807",
       "lessonId": "exchange-surface",
-      "source": "OCR H420 specification 3.1.1(a)"
+      "source": "OCR H420 specification 3.1.1(a); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1808",
       "lessonId": "eyepiece-graticule",
-      "source": "OCR H420 specification 2.1.1(b)"
+      "source": "OCR H420 specification 2.1.1(b); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1809",
       "lessonId": "flagellum",
-      "source": "OCR H420 specification 2.1.1(g,k)"
+      "source": "OCR H420 specification 2.1.1(g,k); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1810",
       "lessonId": "meristem",
-      "source": "OCR H420 specification 2.1.6(l)"
+      "source": "OCR H420 specification 2.1.6(l); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1811",
       "lessonId": "multipotent",
-      "source": "OCR H420 specification 2.1.6(j,m)"
+      "source": "OCR H420 specification 2.1.6(j,m); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1812",
       "lessonId": "nucleolus",
-      "source": "OCR H420 specification 2.1.1(g)"
+      "source": "OCR H420 specification 2.1.1(g); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1813",
       "lessonId": "partially-permeable",
-      "source": "OCR H420 specification 2.1.5(e)"
+      "source": "OCR H420 specification 2.1.5(e); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1814",
       "lessonId": "r-group",
-      "source": "OCR H420 specification 2.1.2(k)"
+      "source": "OCR H420 specification 2.1.2(k); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1815",
       "lessonId": "stem-cell",
-      "source": "OCR H420 specification 2.1.6(j)"
+      "source": "OCR H420 specification 2.1.6(j); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1816",
       "lessonId": "vesicle",
-      "source": "OCR H420 specification 2.1.1(g,i)"
+      "source": "OCR H420 specification 2.1.1(g,i); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1817",
       "lessonId": "turgid",
-      "source": "OCR H420 specification 2.1.5(e)"
+      "source": "OCR H420 specification 2.1.5(e); existing OCR lesson supplies definition"
     },
     {
       "id": "SCI-1818",
       "lessonId": "turgor-pressure",
-      "source": "OCR H420 specification 2.1.5(e)"
+      "source": "OCR H420 specification 2.1.5(e); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1819",
+      "lessonId": "artefact",
+      "source": "OCR H420 specification 2.1.1(b); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1820",
+      "lessonId": "betalain",
+      "source": "OCR H420 specification 2.1.5(c); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1821",
+      "lessonId": "binary-fission",
+      "source": "OCR H420 specification 2.1.1(k); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1822",
+      "lessonId": "chitin",
+      "source": "OCR H420 specification 4.2.2; existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1823",
+      "lessonId": "competitive-inhibition",
+      "source": "OCR H420 specification 2.1.4(f); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1824",
+      "lessonId": "nitrogenous-base",
+      "source": "OCR H420 specification 2.1.3(a); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1825",
+      "lessonId": "non-competitive-inhibition",
+      "source": "OCR H420 specification 2.1.4(f); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1826",
+      "lessonId": "non-reducing-sugar",
+      "source": "OCR H420 specification 2.1.2(q); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1827",
+      "lessonId": "spindle-fibre",
+      "source": "OCR H420 specification 2.1.6(c); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1828",
+      "lessonId": "template-strand",
+      "source": "OCR H420 specification 2.1.3(e,g); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1829",
+      "lessonId": "tonoplast",
+      "source": "OCR H420 specification 2.1.1(g); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1830",
+      "lessonId": "triplet",
+      "source": "OCR H420 specification 2.1.3(f); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1831",
+      "lessonId": "unipotent",
+      "source": "OCR H420 specification 2.1.6(j,m); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1832",
+      "lessonId": "reducing-sugar",
+      "source": "OCR H420 specification 2.1.2(q); existing OCR lesson supplies definition"
+    },
+    {
+      "id": "SCI-1833",
+      "lessonId": "ribosome",
+      "source": "OCR H420 specification 2.1.1(g,i); existing OCR lesson supplies definition"
     }
   ],
   "lessonOnlyAlternateReviewed": [
