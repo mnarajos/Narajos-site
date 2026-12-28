@@ -13,6 +13,7 @@ for(const cfg of configs){
  const addFigures=['catchup-response-figures.js','catchup-farming-figures.js','catchup-enzyme-denaturation.js','catchup-homeostasis-purpose.js','catchup-practicals-figures.js','catchup-metabolism-practicals.js','catchup-regulation-figures.js','catchup-response-recap-figures.js'].map(name=>`<script src="/alevel/${name}"></script>`).join('');
  html=replace(html,'<script src="/alevel/catchup-figures.js"></script>','<script src="/alevel/catchup-figures.js"></script>'+addFigures);
  if(!source.examTraps.length){html=replace(html,'<button type="button" class="btn" data-exam-traps>Exam traps · In development</button>','');html=replace(html,'<script src="exam-tips.js"></script><script src="/assets/exam-traps.js"></script>','');}
+ for(const [file,end,tag] of [['lesson-screen.css','</head>','<link rel="stylesheet" href="/ocr-biology-a/lesson-screen.css">'],['lesson-screen.js','</body>','<script src="/ocr-biology-a/lesson-screen.js"></script>']])if(!html.includes(file))html=replace(html,end,tag+end);
  out['index.html']=html;
  let trial=readFileSync('public/ocr-biology-a/module2/monomers/trial.js','utf8').replaceAll('OcrMonomersCopy','OcrLessonCopy').replaceAll('monomers',cfg.slug).replaceAll('monopoly',cfg.id).replaceAll("'a1'",`'${cfg.topic}'`).replaceAll('#lesson-a1-'+cfg.id,`#lesson-${cfg.topic}-${cfg.id}`).replaceAll('module2.'+cfg.slug,`${cfg.module}.${cfg.slug}`);
  trial=replace(trial,'/ocr-biology-a/cells/revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id,path+'revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id);
