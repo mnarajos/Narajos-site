@@ -192,9 +192,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Villi and microvilli provide a large surface area; ileum cells have many mitochondria and carrier proteins."
 ],
 "a3-bohr": [
-"At the same oxygen partial pressure, higher carbon dioxide lowers haemoglobin’s affinity for oxygen: the curve shifts right, so more oxygen is unloaded in respiring tissues.",
-"Carbon dioxide forms an acid in the blood, lowering the pH and changing the shape of haemoglobin.",
-"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate."
+"At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
+"This Bohr effect increases oxygen unloading in respiring tissues.",
+"Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
+"A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
@@ -203,9 +204,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulation: blood passes through the heart twice per circuit, via the pulmonary circuit to the lungs and systemic circuit to the body. The pulmonary artery carries blood to the lungs; the pulmonary vein returns it.",
-"Returning blood to the heart after the lungs lets it be pumped to the body at high pressure.",
-"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction."
+"Mammals have a closed, double circulation: blood passes through the heart twice, in pulmonary and systemic circuits.",
+"The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; returning blood is pumped to the body at high pressure.",
+"Know the vena cava and aorta (body), pulmonary artery and vein (lungs), and renal artery and vein (kidneys).",
+"Coronary arteries supply heart muscle; a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
 "Identify the familiar idea: surface area to volume ratio, diffusion gradient, haemoglobin affinity or water potential.",
@@ -280,9 +282,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Evidence: ringing experiments (swelling above the ring) and radioactive tracers (¹⁴C appears in the phloem); these support transport in phloem but do not alone establish the pressure-driven mechanism."
 ],
 "a3-sav": [
-"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells. Compare ratios, not total surface areas.",
-"Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
-"Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
+"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells.",
+"Larger organisms may have flattened shapes, mass transport systems and specialised exchange surfaces such as gills, lungs or villi.",
+"Efficient exchange surfaces have a large surface area, short diffusion distance and maintained steep concentration gradient.",
+"Small mammals lose heat quickly because their surface area to volume ratio is high, so need a high metabolic rate."
 ],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
@@ -328,10 +331,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fewer differences in DNA or amino acid sequences indicate closer relationships."
 ],
 "a4-dnachrom": [
-"Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
+"Bacterial chromosomes are circular, outside a nucleus and not packaged around histones; their DNA is a double helix without introns, and bacteria may have plasmids.",
+"Eukaryotic nuclear DNA is long and linear, and associates with histones to form chromosomes.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
-"A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
+"A gene is a DNA base sequence coding for a polypeptide’s amino acid sequence or functional RNA, such as rRNA or tRNA; its fixed position is a locus."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -441,10 +444,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space."
 ],
 "a5-chromat": [
-"Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
-"Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
-"Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
+"Required practical 7: compare leaf pigments by chromatography, for example in shade-tolerant and shade-intolerant plants.",
+"Grind leaves with solvent such as propanone; spot repeatedly on a pencil origin, drying between spots.",
+"Stand paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin using the spot centre; compare with reference pigments run under the same conditions."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
@@ -453,9 +456,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
-"Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
-"DCPIP is an artificial electron acceptor: oxidised it is blue, reduced it is colourless.",
-"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation."
+"Required practical 8: investigate a named factor’s effect on dehydrogenase activity in chloroplast extracts.",
+"Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
+"DCPIP is an artificial electron acceptor: oxidised DCPIP is blue; reduced DCPIP is colourless.",
+"Falling colorimeter absorbance shows loss of blue dye and provides evidence of light-dependent electron transfer, not carbon fixation."
 ],
 "a5-farming": [
 "Some farming practices increase energy transfer to humans by simplifying food webs, for example controlling pests and weeds, which reduces transfers to other food chains and reduces competition.",
@@ -546,9 +550,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "A longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
-"Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
-"Type II diabetes: body cells respond less effectively to insulin and the pancreas may not release enough insulin to compensate; it is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
-"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation."
+"In type I diabetes, the immune system destroys pancreatic β cells, stopping insulin production; control uses insulin injections matched to diet and exercise.",
+"In type II diabetes, cells respond less effectively to insulin; the pancreas may not release enough to compensate.",
+"Type II diabetes is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
+"Evaluate health advisers’ and food industry positions on type II diabetes, including sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
 "The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
@@ -626,9 +631,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Synaptic transmission is slower than conduction along an axon because neurotransmitter must be released and diffuse across the cleft."
 ],
 "a6-resting": [
-"A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
-"At rest the inside of the axon is negative compared with the outside: the resting potential is about −70 mV and the membrane is polarised.",
-"The sodium–potassium pump uses ATP to actively transport 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in."
+"A motor neurone has a cell body, dendrites and a long axon; Schwann cells form its myelin sheath, with gaps called nodes of Ranvier.",
+"At rest the membrane is polarised: the inside is negative relative to outside, at about −70 mV.",
+"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in.",
+"The membrane is more permeable to K⁺, which diffuses out; Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
 "Adrenaline and glucagon act as first messengers: they cannot enter cells and use a second messenger.",
