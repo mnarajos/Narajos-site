@@ -594,9 +594,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed."
 ],
 "a6-muscle": [
-"Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
-"Thin filaments are actin and thick filaments are myosin; the A band is the length of the myosin, the I band has actin only and the H zone has myosin only.",
-"The filaments slide past each other without shortening. The I band and H zone shorten and the Z lines move closer, but the A band stays the same."
+"Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes.",
+"Muscle fibres contain myofibrils made of repeating sarcomeres.",
+"Thin actin and thick myosin filaments overlap: the A band is myosin’s length, the I band has actin only, and the H zone has myosin only.",
+"The filaments slide without shortening; the I band and H zone shorten, Z lines move closer, and the A band stays the same."
 ],
 "a6-pacinian": [
 "Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
@@ -624,9 +625,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The sodium–potassium pump uses ATP to actively transport 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
-"Adrenaline and glucagon act as first messengers: they cannot enter cells and use a second messenger.",
-"The hormone binds to a specific receptor on the cell-surface membrane of a liver cell, activating the enzyme adenylate cyclase, which converts ATP into cyclic AMP (cAMP), the second messenger.",
-"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis."
+"Adrenaline and glucagon are first messengers: they cannot enter cells and use a second messenger.",
+"The hormone binds a specific receptor on a liver-cell surface membrane, activating adenylate cyclase.",
+"Adenylate cyclase converts ATP into cyclic AMP (cAMP), the second messenger.",
+"cAMP activates protein kinase and an enzyme cascade that causes glycogenolysis."
 ],
 "a6-sliding": [
 "An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
@@ -661,9 +663,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
 "a6-tropisms": [
-"A tropism is a growth response towards or away from a directional stimulus. In flowering plants, growth factors move from growing regions and regulate these responses.",
-"Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
-"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism)."
+"A tropism is growth towards or away from a directional stimulus; growth factors move from growing regions to regulate the response.",
+"Indoleacetic acid (IAA) is a growth factor.",
+"In shoots, light causes IAA to move to the shaded side, promoting elongation so the shoot bends towards light: positive phototropism.",
+"In roots, gravity causes IAA to collect on the lower side and inhibit elongation; the upper side grows more, bending the root downwards: positive gravitropism."
 ],
 "a7-chisq": [
 "The chi-squared test tells you whether the difference between observed and expected counts is significant or small enough to be due to chance.",
@@ -777,9 +780,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
-"Tumour suppressor genes help control cell division. A mutation or increased methylation can reduce their activity, removing a control on division.",
-"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division."
+"Benign tumours remain localised; malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division; mutation or increased methylation can reduce their activity.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity.",
+"Increased oestrogen is linked to some breast cancers because it can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
 "Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
@@ -793,8 +797,9 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-fingerprint": [
 "Variable number tandem repeats (VNTRs) vary between individuals; comparing several loci gives stronger evidence than one.",
-"In genetic fingerprinting, DNA is cut into fragments, which are separated by length using gel electrophoresis: DNA is negatively charged, so it moves towards the positive electrode, and smaller fragments move further.",
-"A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding."
+"DNA is cut into fragments and separated by length using gel electrophoresis.",
+"Negatively charged DNA moves towards the positive electrode; smaller fragments move further.",
+"A probe or stain reveals bands for comparison with other patterns or a size marker. Uses include forensics, paternity, diagnosis and breeding."
 ],
 "a8-endtx": [
 "Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
