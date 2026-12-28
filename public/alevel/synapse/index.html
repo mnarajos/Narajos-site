@@ -224,15 +224,15 @@ const POSTP="M178 340H442C455 340 464 349 464 362C464 440 380 440 380 500V620H24
 const PREGLOW=["M294 -6V38C294 64 192 60 174 116C164 148 160 176 170 190C178 202 190 204 206 204Q258 211 310 211","M326 -6V38C326 64 428 60 446 116C456 148 460 176 450 190C442 202 430 204 414 204Q362 211 310 211"];
 const POSTGLOW=["M310 340H178C165 340 156 349 156 362C156 440 240 440 240 500V620","M310 340H442C455 340 464 349 464 362C464 440 380 440 380 500V620"];
 const baseY=x=>{const t=cl((x-206)/208);return 204+28*t*(1-t);};
-const DOMES=[328,388];
+const DOMES=[320,396];
 const DB=DOMES.map(baseY);
-const VSTART=[[326,130],[378,126]];
-const V3=[240,112];
-const VR=16,VEND=17.5;                   /* vesicle radius; the fused vesicle centre sits this far above the base */
+const VSTART=[[316,128],[392,124]];
+const V3=[232,100];
+const VR=27,VEND=VR+1.5,DW=VR+3,DH=VEND+VR-4;   /* vesicle radius; the fused vesicle centre sits this far above the base; half width and height of the opened vesicle */
 const WR=21,RCUT=.56*WR;                 /* acetylcholine slice radius; radius where it is cut into two */
-const COFF=[[-6,-3.5],[6,3.5]];          /* the two slices inside a vesicle */
-const DOFF=[[-9,-9],[9,-13]];           /* ... and inside the opened vesicle, measured from the base */
-const A0=[-100,-35];                     /* slice direction (point to crust) in a vesicle */
+const COFF=[[-9,0],[9,0]];                /* the two slices inside a vesicle, whole and at full size, side by side with a clear gap */
+const DOFF=COFF.map(q=>[q[0],q[1]-VEND]);   /* ... and inside the opened vesicle, measured from the base: they stay where they are */
+const A0=[120,50];                       /* slice direction (point to crust) in a vesicle: both point down, 70 degrees apart */
 const RX=[314,404],FY=340,HT=306;        /* receptor centres, postsynaptic face, receptor head top */
 const RHW=39.5,PKX=24,PKH=13,PKD=21;     /* receptor half width, pocket spacing, half width, depth */
 const BIND=[RX[0]-PKX,RX[0]+PKX,RX[1]-PKX,RX[1]+PKX].map(x=>[x,HT+PKD-.8-.45*WR]);
@@ -251,8 +251,8 @@ const mouthPt=(P,off)=>{const u=P.a*Math.PI/180;return [P.x+off*Math.cos(u),P.y+
 const CAR=4.8;                           /* ion diamonds: half diagonal */
 const ARC=[[128,168],[164.5,152],[201,168]];                      /* calcium curly arrow through the left channel (the right one mirrors it) */
 const CA_P=[164.5,159.75];
-const CA_STG=[[[222,150],[232,176],[218,192]],[[398,150],[388,176],[402,192]]];   /* where the calcium ions wait in the knob */
-const CA_SITE=[[[-19,-11],[-22,0],[-19,11]],[[19,-11],[22,0],[19,11]]];   /* where they bind to a vesicle */
+const CA_STG=[[[222,150],[232,176],[218,192]],[[408,154],[396,178],[410,194]]];   /* where the calcium ions wait in the knob */
+const CSR=VR+6,CA_SITE=[-1,1].map(sd=>[-30,0,30].map(a=>[sd*CSR*Math.cos(a*Math.PI/180),CSR*Math.sin(a*Math.PI/180)]));   /* where they bind to a vesicle: a ring just outside it, on the side of the channel */
 const NAARC=[[-8,292],[3,332],[-3,376]];                        /* sodium curly arrow through a receptor (x relative to the receptor) */
 const NA_END=[[[294,420],[316,436],[338,420]],[[384,422],[406,438],[428,422]]];
 const REST_X=[436,398,360,322],CROW=230,AROW=256;               /* where the cut pieces wait, one column for each slice */
@@ -261,10 +261,10 @@ const RC=[18,-24,32,-38],RT=[-35,30,-65,45];                    /* resting turn 
 
 /* acetylcholine keyframes: [time, x, y]; the first keyframe is added from the opened vesicle */
 const KF=[
- [[5.2,312,246],[6.1,298,284],[7,BIND[0][0],BIND[0][1]]],
- [[5.2,346,248],[6.1,340,286],[7,BIND[1][0],BIND[1][1]]],
- [[5.2,368,240],[6.1,382,282],[7,BIND[2][0],BIND[2][1]]],
- [[5.2,404,252],[6.1,420,288],[7,BIND[3][0],BIND[3][1]]]
+ [[5.2,321,248],[6.1,298,284],[7,BIND[0][0],BIND[0][1]]],
+ [[5.2,349,258],[6.1,340,286],[7,BIND[1][0],BIND[1][1]]],
+ [[5.2,376,246],[6.1,382,282],[7,BIND[2][0],BIND[2][1]]],
+ [[5.2,404,258],[6.1,420,288],[7,BIND[3][0],BIND[3][1]]]
 ];
 /* step 9: each slice in turn rises out of its pocket, crosses above the receptors, drops down the gap and slides point-first into the enzyme */
 const WIN0=8.12,WIN=.21,LANE=284,GAPX=258;
@@ -404,10 +404,10 @@ function achPos(i,T){
  const t0=4.2+.05*i,D=[DOMES[d]+DOFF[j][0],DB[d]+DOFF[j][1]];
  if(T<t0)return vp;
  if(T>=TS(i))return null;
- const b=BIND[i],kf=[[t0,D[0],D[1]]].concat(KF[i]);
+ const b=BIND[i],kf=[[t0,D[0],D[1]],[t0+.4,D[0],DB[d]+36]].concat(KF[i]);   /* straight down out of the opening first, so it does not scrape the wall */
  kf.push([tl(i),b[0],b[1]],[tl(i)+.06,b[0],LANE],[ts(i),GAPX,LANE],[ts(i)+.035,GAPX,MC[1]-2],[TA(i),MC[0],MC[1]]);
  const p=seg(kf,T);
- const free=T>t0&&T<7?cl((T-t0)/.4)*cl((7-T)/.6)*2.2:0;
+ const free=T>t0&&T<7?cl((T-t0-.3)/.4)*cl((7-T)/.6)*2.2:0;   /* no jitter until it is clear of the opening */
  const w=ez(cl((T-ts(i))/(TA(i)-ts(i)))),Q=mouthPt(enzPose(T),MC[0]-E[0]);   /* from the top of the gap the slice follows the mouth of the drifting enzyme */
  return [p[0]+w*(Q[0]-MC[0])+free*Math.sin(T*11+i*1.7),p[1]+w*(Q[1]-MC[1])+free*Math.cos(T*9+i*2.1)];
 }
@@ -415,12 +415,12 @@ function achPos(i,T){
 function achAng(i,T){
  const j=i&1,t0=4.2+.05*i,dir=i%2?-1:1,a0=A0[j],fr=t=>a0+dir*85*(t-t0);
  const hold=-90+360*Math.round((fr(6.2)+90)/360);
- return segA([[t0,a0],[6.2,fr(6.2)],[7,hold,1],[tl(i)+.06,hold],[ts(i),hold+90,1]],T)+enzPose(T).a*ez(cl((T-ts(i))/(TA(i)-ts(i))));
+ return segA([[t0,a0],[t0+.45,a0],[6.2,fr(6.2)],[7,hold,1],[tl(i)+.06,hold],[ts(i),hold+90,1]],T)+enzPose(T).a*ez(cl((T-ts(i))/(TA(i)-ts(i))));
 }
 /* the two pieces: where each is and how far it has turned or shrunk; null before the cut */
 function piecePos(i,ch,T){
  if(T<TS(i))return null;
- const d=i<2?1:0,slot=1-(i&1),v=VSTART[d],F=[v[0]+COFF[slot][0]+(ch?2.5:-3),v[1]+COFF[slot][1]];
+ const d=i<2?1:0,slot=1-(i&1),v=VSTART[d],ux=Math.cos(A0[slot]*D2R),uy=Math.sin(A0[slot]*D2R),pc=(ch?CRC:TIPC)-.45*WR,F=[v[0]+COFF[slot][0]+pc*ux,v[1]+COFF[slot][1]+pc*uy];   /* each piece goes to where it sits in the slice that is put together again in the new vesicle */
  const u=cl((T-TS(i)-(ch?0:.018))/XDUR(i));
  const rest=[REST_X[i],ch?CROW:AROW];
  if(T<9){
@@ -428,7 +428,7 @@ function piecePos(i,ch,T){
   return {p:poly(pts,u),a:(ch?RC[i]:RT[i])*u+P.a*(1-u),sc:1};
  }
  const s=cl((T-9-.05*(3-i)-(ch?0:.02))/.6),e=ez(s);
- return {p:[lerp(rest[0],F[0],e),lerp(rest[1],F[1],e)],a:(ch?RC[i]:RT[i])*(1-e),sc:lerp(1,.4,e)};
+ return {p:[lerp(rest[0],F[0],e),lerp(rest[1],F[1],e)],a:lerp(ch?RC[i]:RT[i],A0[slot],e),sc:1};
 }
 
 function receptor(x,ro){
@@ -447,13 +447,13 @@ function frame(k,p){
  if(pre){const rv=ez(cl(T-1)),op=T<3?1:cl(1-(T-3)/.6);
   g1+=`<g opacity="${n1(op*100)/100}" class="glow-pre">`+PREGLOW.map(d=>`<path d="${d}" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join("")+`</g>`;}
  /* original vesicles and fused domes */
- const mkV=(cx,cy,o)=>`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${VR}" fill="#fff" stroke="#79568a" stroke-width="2.6"${opa(o)}/>`+COFF.map((q,j)=>slice(cx+q[0],cy+q[1],A0[j],.4,o)).join("");
+ const mkV=(cx,cy,o)=>`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${VR}" fill="#fff" stroke="#79568a" stroke-width="2.6"${opa(o)}/>`+COFF.map((q,j)=>slice(cx+q[0],cy+q[1],A0[j],1,o)).join("");
  g1+=mkV(V3[0],V3[1],1);
  DOMES.forEach((x,d)=>{
   const c=vesicleCentre(d,T),f=fuse(d,T),fade=1-cl((T-9)/.4),nv=cl((T-9.7)/.3);
   if(f<1&&T<9.7)g1+=`<circle cx="${n1(c[0])}" cy="${n1(c[1])}" r="${VR}" fill="#fff" stroke="#79568a" stroke-width="2.6" opacity="${n1((1-f)*100)/100}"/>`;
   if(f>0&&fade>0){const b=DB[d],o=n1(f*fade*100)/100;
-   g1+=`<path d="M${n1(x-19)} ${n1(b)}Q${n1(x-19)} ${n1(b-27)} ${x} ${n1(b-27)}Q${n1(x+19)} ${n1(b-27)} ${n1(x+19)} ${n1(b)}" fill="#fff" stroke="#79568a" stroke-width="2.6" opacity="${o}"/><path d="M${n1(x-18)} ${n1(b-1)}Q${x} ${n1(b+2)} ${n1(x+18)} ${n1(b-1)}" fill="none" stroke="#fff" stroke-width="5.4" opacity="${o}"/>`;}
+   g1+=`<path d="M${n1(x-DW)} ${n1(b)}Q${n1(x-DW)} ${n1(b-DH)} ${x} ${n1(b-DH)}Q${n1(x+DW)} ${n1(b-DH)} ${n1(x+DW)} ${n1(b)}" fill="#fff" stroke="#79568a" stroke-width="2.6" opacity="${o}"/><path d="M${n1(x-DW+1)} ${n1(b-1)}Q${x} ${n1(b+2)} ${n1(x+DW-1)} ${n1(b-1)}" fill="none" stroke="#fff" stroke-width="5.4" opacity="${o}"/>`;}
   if(nv>0)g1+=mkV(VSTART[d][0],VSTART[d][1],nv);
  });
  /* calcium channels, curly arrows and ions */
@@ -479,7 +479,7 @@ function frame(k,p){
  g2+=`<g transform="translate(${n1(EP.x)} ${n1(EP.y)}) rotate(${n1(EP.a)})"><path d="M0 0L${n1(mx)} ${n1(-my)}A${ER} ${ER} 0 1 0 ${n1(mx)} ${n1(my)}Z" fill="${act?"#c3cde2":"#d9dfe8"}" stroke="#56657a" stroke-width="3" stroke-linejoin="round"/>`+
   `<path d="M${n1(mx)} ${n1(-my)}L0 0L${n1(mx)} ${n1(my)}" fill="none" stroke="${C.act}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  /* acetylcholine */
- const sc=lerp(.4,1,ez(cl((T-4.45)/.75)));
+ const sc=1;                                /* a slice is the same size in the vesicle, in the cleft and in the enzyme */
  for(let i=0;i<4;i++){const q=achPos(i,T);if(q)g2+=slice(q[0],q[1],achAng(i,T),sc);}
  /* hydrolysis products and their return */
  for(let i=0;i<4;i++){
@@ -506,7 +506,7 @@ const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" 
  `<path d="${BULBP}" fill="#ebe3f4" stroke="#79568a" stroke-width="3.4" stroke-linejoin="round"/><g id="d1"></g>`+
  `<path d="${POSTP}" fill="#dcedf4" stroke="#3a789b" stroke-width="3.4" stroke-linejoin="round"/><g id="d2"></g>`+
  `<text x="332" y="38" fill="#4d3566">presynaptic neurone</text><text x="8" y="112" fill="${C.ink}">calcium ion</text><text x="8" y="144" fill="${C.ink}">channel</text><path d="M118 142L157 153" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
- `<text x="264" y="100" fill="${C.ink}">vesicle</text><text x="16" y="276" fill="${C.ink}">synaptic</text><text x="16" y="308" fill="${C.ink}">cleft</text>`+
+ `<text x="276" y="88" fill="${C.ink}">vesicle</text><text x="16" y="276" fill="${C.ink}">synaptic</text><text x="16" y="308" fill="${C.ink}">cleft</text>`+
  `<text x="294" y="238" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><text x="452" y="316" fill="${C.ink}">receptor</text><text x="404" y="540" fill="#1f5a75">postsynaptic</text><text x="404" y="572" fill="#1f5a75">neurone</text><g id="dl"></g>`;
 
 /* ---------- questions (Test yourself) ---------- */
@@ -657,7 +657,7 @@ function build(){
  renderList();draw();say();showGate();ui();
  requestAnimationFrame(tick);
 }
-window.__syn={A,STEPS,QS,runDone,frame,enz:enzPose,mouthPt,WBX,WBY,WROT,achPos,achAng,piecePos,caAt,naAt,vesicleCentre,fuse,DB,DOMES,RX,M,MC,E,ER,BIND,WR,TA,TS,ts,tl,CAR,V3,VSTART,VR,CA_P,jump:k=>jump(k),setMode,at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
+window.__syn={A,STEPS,QS,runDone,frame,COFF,A0,enz:enzPose,mouthPt,WBX,WBY,WROT,achPos,achAng,piecePos,caAt,naAt,vesicleCentre,fuse,DB,DOMES,RX,M,MC,E,ER,BIND,WR,TA,TS,ts,tl,CAR,V3,VSTART,VR,CA_P,jump:k=>jump(k),setMode,at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 </script>
