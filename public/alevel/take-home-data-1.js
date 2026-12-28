@@ -696,8 +696,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-ctx7": [
 "Identify the familiar idea: a genetic cross, Hardy–Weinberg, selection, speciation, competition or succession.",
 "For two alleles in Hardy–Weinberg equilibrium, genotype frequencies are p², 2pq and q²; use a phenotype frequency as q² only if it identifies aa individuals.",
-"Linked genes tend to be inherited together; crossing over between them can produce recombinant gametes.",
-"Reduced gene flow lets populations diverge in allele frequencies; reproductive isolation can eventually produce separate species.",
+"Linked genes tend to be inherited together, but crossing over can produce recombinants. Reduced gene flow lets populations diverge, and reproductive isolation can eventually form species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
@@ -799,8 +798,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Identify the familiar idea: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
 "Increased DNA methylation and decreased histone acetylation inhibit transcription.",
 "In RNA interference, small RNA binds complementary mRNA, which is broken down or not translated.",
-"Bacteria cannot splice introns, so cDNA made from mRNA can be used to express human genes.",
-"If PCR doubles perfectly, copies = starting copies × 2ⁿ."
+"Bacteria cannot splice introns, so cDNA from mRNA can be used to express human genes. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
 ],
 "a8-epigen": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription, because appropriate transcription factors are also needed.",
