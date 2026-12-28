@@ -187,7 +187,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
 ],
 "a3-absorption": [
-"Sodium is actively transported out of ileum cells; its return by co-transport carries glucose, galactose or amino acids against their gradients.",
+"Sodium is actively transported out of ileum cells; returning down its gradient, it co-transports glucose, galactose or amino acids against theirs.",
 "Fatty acids and monoglycerides travel in micelles with bile salts; being lipid-soluble, they diffuse across the membrane.",
 "In cells they form triglycerides in the ER and chylomicrons with proteins in the Golgi; these leave by exocytosis into lacteals.",
 "Villi and microvilli provide a large surface area; ileum cells have many mitochondria and carrier proteins."
@@ -378,7 +378,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-rnas": [
 "The genome includes genes and other DNA; the proteome is the range of proteins a cell can produce, depending on cell type and conditions.",
 "mRNA is a single linear strand whose three-base codons carry the code from nucleus to ribosomes in eukaryotes.",
-"Clover-leaf-shaped tRNA is held by hydrogen bonds; its anticodon pairs with an mRNA codon and its other end binds a specific amino acid.",
+"Clover-leaf-shaped tRNA is held by hydrogen bonds; its anticodon pairs with a complementary mRNA codon and its other end binds a specific amino acid.",
 "RNA contains ribose and uracil instead of deoxyribose and thymine."
 ],
 "a4-sampling": [
