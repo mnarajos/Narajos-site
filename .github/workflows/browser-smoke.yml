@@ -801,6 +801,7 @@ jobs:
           node scripts/check-ocr-tests-revise-session.mjs
           node scripts/check-ocr-tests-accessibility.mjs
           node scripts/check-ocr-atp-browser.mjs
+          node scripts/check-ocr-atp-challenge.mjs
           node scripts/check-ocr-atp-revise-bank.mjs
           node scripts/check-ocr-atp-revise-session.mjs
           node scripts/check-ocr-atp-accessibility.mjs

@@ -639,105 +639,103 @@
     }
   ],
   "remaining": [
-    "Review every original question, Challenge task, diagram, word-help entry and linked activity for OCR scope and scientific accuracy.",
-    "Check all claims about ATP hydrolysis, resynthesis and phosphorylation against OCR evidence and distinguish the net reaction from bond breaking alone.",
-    "Build and test the full hidden Learn, Revise and Challenge routes, including attribution, accessibility and separate progress."
+    "Complete wider review of connected energy-transfer lessons and owner review; keep the lesson In development."
   ],
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c) covers ATP and ADP structure; applications are retained source practice pending individual review. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison; further review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c), 5.2.1–5.2.2 and AQA 7402 3.1.6: clarified copied ATP examples or the DNA-strand comparison. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c); individual wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c); individual wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.3(c); individual wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.3(c); individual wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.3(c) and the relevant energy-transfer context; the AQA source is retained."
     }
   ],
   "changes": [

@@ -23,3 +23,12 @@ question positions, seven original Challenge tasks and word help. An original
 ATP/ADP structure practice tip cites OCR's specification. The copied teaching, figures, Challenge, 19 current Revise positions, word help
 and exam support have had an initial review. Route checks passed on phone and desktop. Automated accessibility checks
 passed at phone width, where every Revise position was also exercised. All routes remain In development for the wider course review.
+
+A further individual pass checked all 19 working question positions and their
+answers against OCR H420 2.1.3(c) and the relevant energy-transfer context.
+The seven Challenge tasks and calculations were checked, including the stated
+constant-pool and supplement-example assumptions. All seven Challenge tasks
+passed at 390/1280 px with separate OCR progress. Earlier phone/desktop route,
+question-bank, figure, word-help and source checks remain recorded in the
+Module 2 working status. The connected energy-transfer lessons and owner
+review remain open; this lesson stays In development.
