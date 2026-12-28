@@ -365,7 +365,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-mutation": [
 "Gene mutations change the DNA base sequence and may arise during replication; ionising radiation and some chemicals increase the mutation rate.",
 "A substitution may not change the amino acid because the code is degenerate.",
-"An addition or deletion shifts the reading frame unless its length is a multiple of three; the amino acid sequence may change or an early stop result.",
+"A coding-sequence addition or deletion shifts the reading frame unless its length is a multiple of three; the amino acid sequence may change or an early stop result.",
 "A gene mutation produces a new allele, which may have no effect or be advantageous; a changed amino acid sequence can alter tertiary structure, including an enzyme’s active site."
 ],
 "a4-natsel": [
@@ -859,7 +859,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-mut8": [
 "Gene mutations may arise spontaneously during replication; mutagenic agents increase their rate.",
 "Mutations include additions, deletions, substitutions, inversions, duplications and translocations of bases.",
-"A coding substitution may be silent because the code is degenerate; an addition or deletion shifts the reading frame unless its length is a multiple of three.",
+"A coding substitution may be silent because the code is degenerate; a coding addition or deletion shifts the reading frame unless its length is a multiple of three.",
 "A changed amino acid sequence can alter tertiary structure and active-site complementarity; a promoter mutation can change protein production without changing its amino acid sequence."
 ],
 "a8-pass8": [
