@@ -121,9 +121,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Marker activities show enrichment, but enrichment does not mean a fraction is pure."
 ],
 "a2-hiv": [
-"HIV infects helper T cells; without them the immune system cannot respond properly, leading to AIDS.",
+"HIV destroys helper T cells, so fewer B cells and cytotoxic T cells are stimulated. Untreated infection can lead to AIDS.",
 "Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
-"HIV infects and destroys helper T cells, so too few B cells and cytotoxic T cells are stimulated.",
 "An ethical issue needs its reason: mice are often killed to collect the B cells that make monoclonal antibodies, so animals suffer for a human benefit."
 ],
 "a2-humoral": [
@@ -218,9 +217,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-cvd": [
 "Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, lack of exercise, obesity, a diet high in salt or saturated fat, and genetic factors.",
-"A correlation shows two variables change together; it does not show one causes the other.",
-"Evaluate evidence by sample size, how representative the sample is, whether other variables were controlled and whether studies agree.",
-"A correlation does not prove causation, because other factors may be involved."
+"A correlation shows two variables change together; it does not prove causation because other factors may be involved.",
+"Evaluate evidence by sample size, how representative the sample is, whether other variables were controlled and whether studies agree."
 ],
 "a3-digestion": [
 "Digestion is the hydrolysis of large biological molecules into smaller ones that can be absorbed across cell membranes.",
@@ -504,8 +502,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-limiting": [
 "The rate of photosynthesis is limited by whichever factor is in shortest supply: light intensity, carbon dioxide concentration or temperature.",
 "On a graph, while the line rises the factor on the x-axis is limiting; where it levels off, another factor is limiting.",
-"Growers in glasshouses add light, and burn fuel to raise carbon dioxide and temperature, but only if the extra yield is worth the cost.",
-"At the plateau, increasing that factor no longer raises the rate because another factor is limiting."
+"Growers in glasshouses add light, and burn fuel to raise carbon dioxide and temperature, but only if the extra yield is worth the cost."
 ],
 "a5-nitrogen": [
 "Microorganisms recycle nutrients in ecosystems. Ammonification: saprobionts decompose dead organisms and waste, releasing ammonium ions.",
@@ -584,8 +581,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-fibres": [
 "Phosphocreatine stored in muscle gives its phosphate to ADP to regenerate ATP without needing oxygen, for short bursts of activity.",
 "Slow twitch fibres contract slowly and suit endurance: many mitochondria, lots of myoglobin, a rich blood supply and aerobic respiration.",
-"Fast twitch fibres contract quickly and powerfully for short periods: more phosphocreatine and glycogen, anaerobic respiration, and they fatigue quickly.",
-"Phosphocreatine regenerates ATP by transferring a phosphate to ADP, so it works without oxygen."
+"Fast twitch fibres contract quickly and powerfully for short periods: more phosphocreatine and glycogen, anaerobic respiration, and they fatigue quickly."
 ],
 "a6-glucal": [
 "Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
@@ -675,8 +671,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-sliding2": [
 "An action potential makes the sarcoplasmic reticulum release calcium ions; calcium causes tropomyosin to move, exposing myosin-binding sites on actin.",
 "A myosin head with ADP and Pi binds actin, pivots to pull actin towards the sarcomere centre, and releases Pi and ADP.",
-"ATP binding detaches myosin from actin; ATP hydrolase hydrolyses the ATP and the energy released recocks the head.",
-"ATP binding detaches the head, and ATP hydrolysis provides the energy to recock it."
+"ATP binding detaches myosin from actin; ATP hydrolase hydrolyses the ATP and the energy released recocks the head."
 ],
 "a6-speed": [
 "Conduction is faster with myelination (saltatory conduction: local current spreads beneath the myelin and action potentials are regenerated at the nodes of Ranvier), a larger axon diameter and a higher temperature (up to the point where proteins denature).",
