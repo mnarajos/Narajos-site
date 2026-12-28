@@ -60,7 +60,20 @@
   more.className = 'ocr-more';
   more.innerHTML = '<span class="ocr-more-label">More:</span>';
   more.append(list);
+  /* As on AQA: exam traps and the follow-on lesson come after the teaching, and the
+     enzyme-rate investigation belongs to the enzyme activity lessons, not this one. */
+  const after = document.createElement('div');
+  after.className = 'ocr-more ocr-after';
+  after.innerHTML = '<span class="ocr-more-label">Next:</span><span class="ocr-more-list"></span>';
+  if (location.pathname.includes('/module2/enzymes/')) list.querySelector('a[href="practical/"]')?.remove();
+  /* OCR A papers set no comprehension passage, so that AQA activity is not offered here. */
+  list.querySelectorAll('a[href*="-passage"]').forEach(link => link.remove());
+  after.lastChild.append(...list.querySelectorAll('a[href^="polymer/"]'), ...list.querySelectorAll('[data-exam-traps]'));
+  if (after.lastChild.children.length) main.append(after);
+  /* The lesson teaches the idea; a separate "Why it matters" paragraph only adds reading. */
+  main.querySelectorAll('p').forEach(p => { if (p.textContent.trim().startsWith('Why it matters:')) p.hidden = true; });
   if (list.children.length) nav.after(more);
+  if (status && status.textContent.trim() === 'In development') status.textContent = 'Lesson in development';
   heading.after(...[status].filter(Boolean));
   const notes = main.querySelector('#take-home')?.closest('details');
   if (notes) (list.children.length ? more : nav).after(notes);
@@ -153,6 +166,7 @@
 
   const tidy = () => {
     if (takeHome) takeHome.hidden = !onLearn();
+    after.hidden = !onLearn();
     /* AQA lessons show exam guidance open, on Learn only. */
     [...main.querySelectorAll('details')].filter(d => d.querySelector(':scope > summary')?.textContent.trim() === 'Exam reminder')
       .forEach(d => open(d, 'Exam guidance').classList.add('ocr-guidance'));
