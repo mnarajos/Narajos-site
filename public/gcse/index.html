@@ -494,6 +494,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/gcse-course-choice.js"></script>
 <link rel="stylesheet" href="/assets/course-front.css">
 <script src="/assets/course-front.js"></script>
+<script src="/assets/share-address.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
@@ -7901,14 +7902,14 @@ function fcRemind(){return window.KeystoneFlashReminder&&typeof KGFC!=="undefine
 function showHome(focus){
  L=null;FRONT=true;
  var front=window.NarajosCourseFront;
- var h=fcRemind()+'<div class="cf-front">'+front.heading("What are we revising today?")+
+ var h='<div class="cf-front">'+front.heading("What are we revising today?")+
   '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name),code=sci.topics[0][0].charAt(0);
   h+='<a class="hsci '+code+'" href="#subject-'+sci.name.toLowerCase()+'">'+front.drawing(code)+'<span class="cf-choice-text"><strong>'+name+'</strong><span>'+sci.topics.length+' topics'+(isTriple()?' · GCSE '+name:'')+'</span></span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
  // Flashcards has its own card, set apart from the three subjects; the other shortcuts share one row.
- h+='</nav>'+front.label("Quick practice",true)+front.flashcards("#flashcards")+
+ h+='</nav>'+front.label("Quick practice",true)+front.flashcards("#flashcards",{count:typeof KGFC!=="undefined"&&KGFC.dueCount?KGFC.dueCount():0,href:"#flashreview"})+
   front.label("Or go straight to")+'<nav class="cf-row" style="--cf-columns:2" aria-label="Study resources"><a href="#practicals">Practicals</a><a href="#papers">By paper</a></nav>'+
   '<exam-countdown data-course="gcse" data-layout="panel"'+(isTriple()?' data-triple-exams':'')+' hidden></exam-countdown>'+
   (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
