@@ -305,7 +305,7 @@ export function stateChanges(sublimation = true) {
       ${arc(268, 178, 198, 13, COLD)}${arc(142, 52, 198, 13, COLD)}
       ${word(226, 244, "Condensing")}${word(94, 244, "Freezing")}
       </g>`, 320, 254 - top),
-    "Orange arrows show heating. Blue arrows show cooling. A liquid can also evaporate at a temperature below its boiling point.");
+    "Orange arrows show heating. Blue arrows show cooling. " + (top ? "Boiling happens at the boiling point, with bubbles of gas forming all through the liquid. Evaporation happens only at the surface, and can happen below the boiling point." : "A liquid can also evaporate at a temperature below its boiling point."));
 }
 
 // Heating ice until it is warm water: kinetic energy rises on the slopes, potential energy on the flat part.
