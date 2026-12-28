@@ -63,6 +63,15 @@ for (const [typed, answer] of [
 ]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
 }
+for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-core-coverage')) {
+  for (const alternative of item.acceptedAlternatives) {
+    assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
+    for (const other of all) {
+      if (other[1] === item.answer) continue;
+      assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
+    }
+  }
+}
 for (const typed of all) {
   assert.equal(matcher.match(typed[1], [typed[1], ...(typed[2] || [])]), 'exact', `${typed[1]}: own answer`);
   for (const target of all) {
