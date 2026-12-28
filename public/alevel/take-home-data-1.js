@@ -111,9 +111,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Simple and facilitated diffusion are passive and do not directly use ATP."
 ],
 "a2-euk": [
-"Each organelle has a job, so link structure to function.",
-"Follow proteins from ribosome to rough ER to Golgi to secretion.",
-"Name the organelle, then state its function; for protein secretion, trace the route ribosome → rough ER → Golgi → vesicle."
+"Link each organelle’s structure to its function.",
+"For protein secretion, follow ribosome → rough ER → Golgi → vesicle → secretion."
 ],
 "a2-fract": [
 "Cell fractionation: homogenise the tissue in cold, isotonic, buffered solution, filter, then spin in a centrifuge at increasing speeds.",
