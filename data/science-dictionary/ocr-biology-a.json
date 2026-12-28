@@ -140,7 +140,22 @@
     "SCI-1800",
     "SCI-1801",
     "SCI-1802",
-    "SCI-1803"
+    "SCI-1803",
+    "SCI-1804",
+    "SCI-1805",
+    "SCI-1806",
+    "SCI-1807",
+    "SCI-1808",
+    "SCI-1809",
+    "SCI-1810",
+    "SCI-1811",
+    "SCI-1812",
+    "SCI-1813",
+    "SCI-1814",
+    "SCI-1815",
+    "SCI-1816",
+    "SCI-1817",
+    "SCI-1818"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -306,6 +321,81 @@
       "id": "SCI-1803",
       "lessonId": "sister-chromatid",
       "source": "OCR H420 specification 2.1.6(c)"
+    },
+    {
+      "id": "SCI-1804",
+      "lessonId": "beta-pleated-sheet",
+      "source": "OCR H420 specification 2.1.2(m)"
+    },
+    {
+      "id": "SCI-1805",
+      "lessonId": "diploid",
+      "source": "OCR H420 specification 2.1.6(f,g)"
+    },
+    {
+      "id": "SCI-1806",
+      "lessonId": "emulsion",
+      "source": "OCR H420 specification 2.1.2(q)"
+    },
+    {
+      "id": "SCI-1807",
+      "lessonId": "exchange-surface",
+      "source": "OCR H420 specification 3.1.1(a)"
+    },
+    {
+      "id": "SCI-1808",
+      "lessonId": "eyepiece-graticule",
+      "source": "OCR H420 specification 2.1.1(b)"
+    },
+    {
+      "id": "SCI-1809",
+      "lessonId": "flagellum",
+      "source": "OCR H420 specification 2.1.1(g,k)"
+    },
+    {
+      "id": "SCI-1810",
+      "lessonId": "meristem",
+      "source": "OCR H420 specification 2.1.6(l)"
+    },
+    {
+      "id": "SCI-1811",
+      "lessonId": "multipotent",
+      "source": "OCR H420 specification 2.1.6(j,m)"
+    },
+    {
+      "id": "SCI-1812",
+      "lessonId": "nucleolus",
+      "source": "OCR H420 specification 2.1.1(g)"
+    },
+    {
+      "id": "SCI-1813",
+      "lessonId": "partially-permeable",
+      "source": "OCR H420 specification 2.1.5(e)"
+    },
+    {
+      "id": "SCI-1814",
+      "lessonId": "r-group",
+      "source": "OCR H420 specification 2.1.2(k)"
+    },
+    {
+      "id": "SCI-1815",
+      "lessonId": "stem-cell",
+      "source": "OCR H420 specification 2.1.6(j)"
+    },
+    {
+      "id": "SCI-1816",
+      "lessonId": "vesicle",
+      "source": "OCR H420 specification 2.1.1(g,i)"
+    },
+    {
+      "id": "SCI-1817",
+      "lessonId": "turgid",
+      "source": "OCR H420 specification 2.1.5(e)"
+    },
+    {
+      "id": "SCI-1818",
+      "lessonId": "turgor-pressure",
+      "source": "OCR H420 specification 2.1.5(e)"
     }
   ],
   "lessonOnlyAlternateReviewed": [

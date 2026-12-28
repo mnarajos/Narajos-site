@@ -26211,6 +26211,216 @@
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1804",
+      "term": "β-pleated sheet",
+      "sense": "OCR A-level Biology",
+      "definition": "A folded arrangement of parts of a protein chain, held in place by hydrogen bonds.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1805",
+      "term": "diploid",
+      "sense": "OCR A-level Biology",
+      "definition": "Having two complete sets of chromosomes.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1806",
+      "term": "emulsion",
+      "sense": "OCR A-level Biology",
+      "definition": "A mixture containing tiny droplets of one liquid spread through another liquid.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1807",
+      "term": "exchange surface",
+      "sense": "OCR A-level Biology",
+      "definition": "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1808",
+      "term": "eyepiece graticule",
+      "sense": "OCR A-level Biology",
+      "definition": "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1809",
+      "term": "flagellum",
+      "sense": "OCR A-level Biology",
+      "definition": "A long structure extending from a cell’s surface that can move the cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1810",
+      "term": "meristem",
+      "sense": "OCR A-level Biology",
+      "definition": "Plant tissue containing cells that divide to allow growth.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1811",
+      "term": "multipotent",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to produce several related types of specialised cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1812",
+      "term": "nucleolus",
+      "sense": "OCR A-level Biology",
+      "definition": "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1813",
+      "term": "partially permeable",
+      "sense": "OCR A-level Biology",
+      "definition": "A boundary that lets some substances pass through more easily than others.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "A cell membrane is partially permeable because it allows some substances, such as water, to pass through easily.",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1814",
+      "term": "r group (amino acid)",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of an amino acid that varies between different amino acids.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1815",
+      "term": "stem cell",
+      "sense": "OCR A-level Biology",
+      "definition": "A cell that can make more cells like itself and produce cells that develop into specialised types.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1816",
+      "term": "vesicle",
+      "sense": "OCR A-level Biology",
+      "definition": "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1817",
+      "term": "turgid",
+      "sense": "OCR A-level Biology",
+      "definition": "Firm because water inside a cell pushes out against its wall.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1818",
+      "term": "turgor pressure",
+      "sense": "OCR A-level Biology",
+      "definition": "Pressure exerted when the water-filled contents of a cell push against its wall.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
     }
   ]
 }
