@@ -37,7 +37,7 @@ window.OcrCellCopy = {
       "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome, and its hydrolytic enzymes break the pathogen down.",
       "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response.",
       "Neutrophils are phagocytes. Opsonins coat pathogens and make them easier for phagocytes to recognise and engulf. Cytokines are signalling molecules; some attract or activate phagocytes.",
-      "To prepare a blood film, place a small sample near one end of a slide and spread it using a second slide held at an angle. Allow the film to air-dry. A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. When drawing an observed cell, use clear single lines, preserve its proportions and do not shade. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
+      "To prepare a blood film, place a small sample near one end of a slide and spread it using a second slide held at an angle. Allow the film to air-dry. A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. A drawing can label the nucleus, cytoplasm and cell surface membrane at the visible boundary. When drawing an observed cell, use clear single lines, preserve its proportions and do not shade. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
     ],
     "checks": [
       {
