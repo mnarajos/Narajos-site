@@ -39,6 +39,7 @@ for(const e of entries){e.catchup='/ocr-biology-a/module4/phagocytosis/';e.sourc
 for(const e of [{id:'opsonin',term:'Opsonin',meaning:'A molecule that coats a pathogen and helps a phagocyte recognise and engulf it.',variants:['opsonins']},{id:'cytokine',term:'Cytokine',meaning:'A signalling molecule released by a cell; some cytokines attract or activate phagocytes.',variants:['cytokines']}])entries.push({...e,topics:[2],prerequisites:[],status:'core',support:'selective',sources:['https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf'],catchup:'/ocr-biology-a/module4/phagocytosis/'});
 out['vocabulary.js']='// OCR working word help based on the pinned source.\n(function(){"use strict";if(window.ocrSlug&&window.ocrSlug!=="phagocytosis")return;const entries='+JSON.stringify(entries)+';const vocabulary=window.NarajosVocabularyEngine.create({entries,preferenceKey:"narajos.ocr-a.biology.cells.vocabulary.v1",dictionaryCards:false,catchupHref:href=>href});window.NarajosVocabulary={append:vocabulary.append};window.ALevelVocabulary=vocabulary;})();\n';
 let revise=readFileSync('public/ocr-biology-a/cells/revise/index.html','utf8');
+revise=revise.replaceAll('https://narajos.com/ocr-biology-a/cells/revise/','https://narajos.com/ocr-biology-a/module4/phagocytosis/revise/');
 revise=replace(revise,'"model-cell":"sav"','"model-cell":"sav",phagocytosis:"phago"');
 revise=replace(revise,'window.ocrReturn=window.ocrSlug==="model-cell"?','window.ocrReturn=window.ocrSlug==="phagocytosis"?"/ocr-biology-a/module4/phagocytosis/":window.ocrSlug==="model-cell"?');
 revise=replace(revise,'"model-cell":"Surface area to volume (In development)"','"model-cell":"Surface area to volume (In development)",phagocytosis:"Antigens and phagocytosis (In development)"');
@@ -47,11 +48,7 @@ revise=replace(revise,'src="/ocr-biology-a/cells/revise/questions.js"','src="/oc
 revise=replace(revise,'src="/ocr-biology-a/module2/model-cell-vocabulary.js"></script>','src="/ocr-biology-a/module2/model-cell-vocabulary.js"></script><script src="/ocr-biology-a/module4/phagocytosis/vocabulary.js"></script>');
 revise=replace(revise,'window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a2"&&window.OcrPrototypeConcepts?.phago){DATA.a2.byId.phago.needs=[];DATA.a2.byId.phago.learnRoutes=true;}');
 out['revise/index.html']=revise;
-let bank=readFileSync('public/ocr-biology-a/cells/revise/questions.js','utf8');
-const marker='window.ALevelAddQuestions("a2",',start=bank.indexOf(marker),end=bank.indexOf(' );\n',start);
-assert(start>=0&&end>start,'Missing original a2 bank');
-bank=bank.slice(0,start)+'window.OcrPrototypeConcepts.phago='+JSON.stringify(draft.concept)+';\n'+marker+'Object.assign('+JSON.stringify({phago:draft.questions})+','+bank.slice(start+marker.length,end)+')'+bank.slice(end);
-out['revise/questions.js']=bank;
-const c={window:{}};vm.runInNewContext(readFileSync('public/ocr-biology-a/cells/revise/photos.js','utf8'),c);Object.assign(c.window.ALEVEL_PHOTO_QUESTIONS.photos,source.photos);out['revise/photos.js']='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify(c.window.ALEVEL_PHOTO_QUESTIONS)+';\n';
+out['revise/questions.js']='window.OcrPrototypeConcepts='+JSON.stringify({phago:draft.concept})+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify({phago:draft.questions})+');\n';
+out['revise/photos.js']='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos:source.photos,questions:[]})+';\n';
 for(const [name,content] of Object.entries(out)){const path=root+name;if(verify)assert.equal(readFileSync(path,'utf8'),content,`${path} is stale`);else{mkdirSync(path.slice(0,path.lastIndexOf('/')),{recursive:true});writeFileSync(path,content)}}
 console.log(`OCR phagocytosis working route ${verify?'verified':'built'}; further review remains open.`);

@@ -26,6 +26,7 @@ for(const cfg of configs){
  const traps=structuredClone(source.examTraps);if(traps.length){const e=traps[0];e.ask='Which addition makes the drying method more reliable?';e.fb[3]='This does not show whether further mass is being lost during drying.';e.hint='How could repeated heating and weighing show whether the measured mass has stopped changing?';e.why='Repeated heating and weighing to constant measured mass suggests little further mass is being lost within the balance’s resolution.';}
  out['exam-tips.js']='/* Adapted copied source practice. */\nwindow.OcrExamTrapKey='+JSON.stringify(cfg.module+'-'+cfg.slug)+';window.OcrExamTraps={['+JSON.stringify(cfg.module+'-'+cfg.slug)+']:'+JSON.stringify(traps)+'};\n';
  let revise=readFileSync('public/ocr-biology-a/cells/revise/index.html','utf8');
+ revise=revise.replaceAll('https://narajos.com/ocr-biology-a/cells/revise/','https://narajos.com'+path+'revise/');
  revise=replace(revise,'"model-cell":"sav"','"model-cell":"sav",'+JSON.stringify(cfg.slug)+':'+JSON.stringify(cfg.id));
  revise=replace(revise,'window.ocrReturn=window.ocrSlug==="model-cell"?',`window.ocrReturn=window.ocrSlug===${JSON.stringify(cfg.slug)}?${JSON.stringify(path)}:window.ocrSlug==="model-cell"?`);
  revise=replace(revise,'window.ocrTopic=window.ocrSlug==="model-cell"?',`window.ocrTopic=window.ocrSlug===${JSON.stringify(cfg.slug)}?${JSON.stringify(cfg.topic)}:window.ocrSlug==="model-cell"?`);
@@ -36,11 +37,8 @@ for(const cfg of configs){
  if(cfg.topic==='a6')revise=replace(revise,'data-for="a1 a2 a3 a4 a5 a8" src="'+path+'revise/questions.js"','data-for="a1 a2 a3 a4 a5 a6 a8" src="'+path+'revise/questions.js"');
  revise=replace(revise,'window.ALevelAddQuestions=function(t,sets){',`window.ALevelAddQuestions=function(t,sets){\n if(t===${JSON.stringify(cfg.topic)}&&window.OcrExtraConcept){var x=DATA[t].byId[${JSON.stringify(cfg.id)}],v=window.OcrExtraConcept;x.key=v.key;x.gate=v.gate;x.title=v.title;x.spec=v.spec;x.needs=[];x.learnRoutes=true;}`);
  out['revise/index.html']=revise;
- let bank=readFileSync('public/ocr-biology-a/cells/revise/questions.js','utf8');bank='window.OcrExtraConcept='+JSON.stringify(j.concept)+';\n'+bank;
- if(cfg.topic==='a5')bank=replace(bank,'window.ALevelAddQuestions("a5",{','window.ALevelAddQuestions("a5",{"biomass":'+JSON.stringify(j.questions)+',');
- else bank+='window.ALevelAddQuestions("a6",'+JSON.stringify({homeo:j.questions})+');\n';
- out['revise/questions.js']=bank;
- const context={window:{}};vm.runInNewContext(readFileSync('public/ocr-biology-a/cells/revise/photos.js','utf8'),context);Object.assign(context.window.ALEVEL_PHOTO_QUESTIONS.photos,source.photos);out['revise/photos.js']='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify(context.window.ALEVEL_PHOTO_QUESTIONS)+';\n';
+ out['revise/questions.js']='window.OcrPrototypeConcepts={};\nwindow.OcrExtraConcept='+JSON.stringify(j.concept)+';\nwindow.ALevelAddQuestions('+JSON.stringify(cfg.topic)+','+JSON.stringify({[cfg.id]:j.questions})+');\n';
+ out['revise/photos.js']='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos:source.photos,questions:[]})+';\n';
  for(const [name,content] of Object.entries(out)){const file=root+name;if(verify)assert.equal(readFileSync(file,'utf8'),content,`${file} is stale`);else{mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});writeFileSync(file,content)}}
  console.log(`${cfg.slug}: hidden copied OCR working route ${verify?'verified':'built'}; further review remains open.`);
 }

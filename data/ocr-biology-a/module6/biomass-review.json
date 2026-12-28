@@ -79,7 +79,8 @@
       "opts": [
         "To check that drying is complete to the balance’s resolution",
         "To burn the sample completely before weighing it",
-        "To kill any bacteria"
+        "To kill any bacteria",
+        "To make the sample photosynthesise faster"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -102,8 +103,7 @@
         "Mass of carbon per given area",
         "Dry mass of tissue per given area",
         "Number of organisms",
-        "Fresh mass, including water",
-        "Height of the plants"
+        "Fresh mass, including water"
       ],
       "a": [
         0,
@@ -149,6 +149,7 @@
         "B is valid but A is not",
         "Both describe a valid source of error"
       ],
+      "setOk": true,
       "fixed": true,
       "a": 2,
       "q2": "What is the best reason?",

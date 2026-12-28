@@ -109,7 +109,8 @@
       "opts": [
         "Enzymes need a narrow pH range",
         "pH affects the colour of the blood",
-        "Low pH increases body temperature"
+        "Low pH increases body temperature",
+        "Blood pH has no effect on reactions"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -130,7 +131,8 @@
       "opts": [
         "It gives more control",
         "It uses less energy overall",
-        "It is faster to switch off"
+        "It is faster to switch off",
+        "It removes the need for receptors"
       ],
       "a": 0,
       "q2": "Which is the best reason?",
@@ -182,6 +184,7 @@
         "Answer B",
         "Both are equally complete"
       ],
+      "setOk": true,
       "fixed": true,
       "a": 0,
       "q2": "What is the best reason?",

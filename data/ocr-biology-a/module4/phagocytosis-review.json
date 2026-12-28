@@ -80,6 +80,10 @@
           [
             "Chlorophyll",
             "Chlorophyll is in chloroplasts."
+          ],
+          [
+            "They are the site of aerobic respiration",
+            "Mitochondria carry out aerobic respiration."
           ]
         ],
         "answer": 0,
@@ -104,6 +108,10 @@
           [
             "A white blood cell",
             "Antigens are molecules, not cells."
+          ],
+          [
+            "A membrane-bound organelle that digests material",
+            "That describes a lysosome."
           ]
         ],
         "answer": 0,
@@ -128,6 +136,10 @@
           [
             "It is a pathogen",
             "It is not a pathogen, but its antigens are foreign."
+          ],
+          [
+            "It contains no proteins at all",
+            "Donor cells contain proteins, including surface proteins."
           ]
         ],
         "answer": 0,
@@ -152,6 +164,10 @@
           [
             "Memory cells die after one year",
             "The issue is the changed antigen."
+          ],
+          [
+            "The virus loses all genetic material",
+            "Antigen changes do not require loss of all viral genetic material."
           ]
         ],
         "answer": 0,
@@ -176,6 +192,10 @@
           [
             "An antibody",
             "Antibodies are not organelles."
+          ],
+          [
+            "A mitochondrion",
+            "Mitochondria carry out aerobic respiration."
           ]
         ],
         "answer": 0,
@@ -200,6 +220,10 @@
           [
             "Destroys all of them",
             "Some are presented to T cells."
+          ],
+          [
+            "Makes a new pathogen",
+            "An antigen-presenting cell displays fragments; it does not make a pathogen."
           ]
         ],
         "answer": 0,
@@ -273,7 +297,8 @@
         "options": [
           "A lysosome fuses with the phagosome",
           "The phagocyte recognises the pathogen",
-          "The phagocyte presents antigens"
+          "The phagocyte presents antigens",
+          "The phagocyte immediately produces antibodies"
         ],
         "answer": 0,
         "hints": [
@@ -287,7 +312,8 @@
         "options": [
           "Cells from another person",
           "The person's own healthy cells",
-          "Water molecules"
+          "Water molecules",
+          "Oxygen molecules"
         ],
         "answer": 0,
         "hints": [
@@ -369,12 +395,11 @@
     {
       "t": "multi",
       "tier": "F",
-      "q": "Which four are examples of targets to which the immune system can normally respond?",
+      "q": "Which three are examples of targets to which the immune system can normally respond?",
       "hintPrompt": "Consider cells and soluble molecules separately. What could allow the immune system to recognise each as a target?",
-      "n": 4,
+      "n": 3,
       "opts": [
         "Pathogens",
-        "Cells from other organisms of the same species",
         "Abnormal body cells",
         "Toxins",
         "The organism’s own healthy cells"
@@ -382,8 +407,7 @@
       "a": [
         0,
         1,
-        2,
-        3
+        2
       ],
       "why": "The immune system can respond to pathogens, cells from other individuals, abnormal cells and toxins. It normally tolerates healthy self cells, although autoimmunity can target them."
     },
@@ -434,6 +458,7 @@
         "Answer B gives more of the key steps",
         "Both describe the same key steps"
       ],
+      "setOk": true,
       "fixed": true,
       "a": 2,
       "q2": "What is the best reason?",
@@ -456,7 +481,8 @@
       "opts": [
         "Antigen variability",
         "The vaccine is broken down by lysozymes",
-        "Memory cells only last for about one month after vaccination"
+        "Memory cells only last for about one month after vaccination",
+        "The vaccine changes the person’s DNA"
       ],
       "a": 0,
       "q2": "Which is the best reason?",

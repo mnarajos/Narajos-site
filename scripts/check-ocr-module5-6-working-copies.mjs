@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
-for(const {module,id,changed} of [{module:'module5',id:'homeo',changed:[0,2,7,8,9,10,11]},{module:'module6',id:'biomass',changed:[0,4,7,9,10,12]}]){
+for(const {module,id,changed} of [{module:'module5',id:'homeo',changed:[0,2,4,5,7,8,9,10,11]},{module:'module6',id:'biomass',changed:[0,3,4,7,9,10,12]}]){
  const source=read(`data/ocr-biology-a/${module}/${id}-source.json`),draft=read(`data/ocr-biology-a/${module}/${id}-review.json`),original=[...source.revise,...source.photoQuestions];
  assert.equal(draft.status,'working-copy-not-for-learner-display');assert.equal(draft.sourceCommit,source.sourceCommit);
  assert.equal(draft.questions.length,original.length+1);assert.equal(draft.questionEvidence.length,draft.questions.length);

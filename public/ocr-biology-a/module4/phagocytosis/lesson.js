@@ -56,6 +56,10 @@ window.OcrCellCopy = {
           [
             "Chlorophyll",
             "Chlorophyll is in chloroplasts."
+          ],
+          [
+            "They are the site of aerobic respiration",
+            "Mitochondria carry out aerobic respiration."
           ]
         ],
         "answer": 0,
@@ -80,6 +84,10 @@ window.OcrCellCopy = {
           [
             "A white blood cell",
             "Antigens are molecules, not cells."
+          ],
+          [
+            "A membrane-bound organelle that digests material",
+            "That describes a lysosome."
           ]
         ],
         "answer": 0,
@@ -104,6 +112,10 @@ window.OcrCellCopy = {
           [
             "It is a pathogen",
             "It is not a pathogen, but its antigens are foreign."
+          ],
+          [
+            "It contains no proteins at all",
+            "Donor cells contain proteins, including surface proteins."
           ]
         ],
         "answer": 0,
@@ -128,6 +140,10 @@ window.OcrCellCopy = {
           [
             "Memory cells die after one year",
             "The issue is the changed antigen."
+          ],
+          [
+            "The virus loses all genetic material",
+            "Antigen changes do not require loss of all viral genetic material."
           ]
         ],
         "answer": 0,
@@ -152,6 +168,10 @@ window.OcrCellCopy = {
           [
             "An antibody",
             "Antibodies are not organelles."
+          ],
+          [
+            "A mitochondrion",
+            "Mitochondria carry out aerobic respiration."
           ]
         ],
         "answer": 0,
@@ -176,6 +196,10 @@ window.OcrCellCopy = {
           [
             "Destroys all of them",
             "Some are presented to T cells."
+          ],
+          [
+            "Makes a new pathogen",
+            "An antigen-presenting cell displays fragments; it does not make a pathogen."
           ]
         ],
         "answer": 0,
@@ -249,7 +273,8 @@ window.OcrCellCopy = {
         "options": [
           "A lysosome fuses with the phagosome",
           "The phagocyte recognises the pathogen",
-          "The phagocyte presents antigens"
+          "The phagocyte presents antigens",
+          "The phagocyte immediately produces antibodies"
         ],
         "answer": 0,
         "hints": [
@@ -263,7 +288,8 @@ window.OcrCellCopy = {
         "options": [
           "Cells from another person",
           "The person's own healthy cells",
-          "Water molecules"
+          "Water molecules",
+          "Oxygen molecules"
         ],
         "answer": 0,
         "hints": [
