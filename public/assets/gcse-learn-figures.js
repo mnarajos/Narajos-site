@@ -296,9 +296,10 @@ export function stateChanges(sublimation = true) {
       ${word(160, 26, "Sublimating")}`;
   return picture("The names of the changes of state",
     diagram(`Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, ${top ? "" : "and a long arrow from solid to gas is sublimating. "}Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.`, `
+      <g transform="translate(0 ${-top})">
       ${mini(4, solid)}${mini(129, liquid)}${mini(254, gas)}
       ${word(35, 190, "Solid")}${word(160, 190, "Liquid")}${word(285, 190, "Gas")}
-<g transform="translate(0 ${-top})">${top ? "" : over}
+      ${top ? "" : over}
       ${arc(52, 142, 108, -13, HOT)}${arc(178, 268, 108, -13, HOT)}
       ${word(96, 78, "Melting")}${word(222, 78, "Boiling")}
       ${arc(268, 178, 198, 13, COLD)}${arc(142, 52, 198, 13, COLD)}
