@@ -627,18 +627,29 @@ function curvedArrow(c,pts,col,width,dash){
   c.lineTo(a[0]-Math.cos(ang+0.5)*hs,a[1]-Math.sin(ang+0.5)*hs);c.closePath();c.fill();
   c.restore();
 }
-function drawHeartBase(m){
+/* The backdrop and great vessels never move: paint them once per canvas size and copy. */
+let heartStill=null;
+function paintHeartStill(){
   hExit();
   const g=hx.createLinearGradient(0,0,0,HH);g.addColorStop(0,"#12283a");g.addColorStop(1,"#0b1a26");
   hx.fillStyle=g;hx.fillRect(0,0,HW,HH);
   hEnter();
-  const cA=contraction("atria",S.phi), cV=contraction("ventricle", S.scene==="elec"?S.ventPhi:S.phi);
-
   // --- great vessels (behind chambers) ---
   drawVes(VES.vc,30,20);      // vena cava -> RA (vein: wide lumen)
   drawVes(VES.pv,30,20);      // pulmonary vein -> LA (vein)
   drawVes(VES.aorta,34,12);   // aorta <- LV (artery: narrow lumen, widest)
   drawVes(VES.pa,27,9);       // pulmonary artery <- RV (artery, narrower)
+}
+function drawHeartBase(m){
+  const key=heart.width+"x"+heart.height;
+  if(!heartStill||heartStill.key!==key){
+    paintHeartStill();
+    const c=document.createElement("canvas");c.width=heart.width;c.height=heart.height;
+    c.getContext("2d").drawImage(heart,0,0);
+    heartStill={key,c};
+  } else { hx.setTransform(1,0,0,1,0,0);hx.drawImage(heartStill.c,0,0); }
+  hEnter();
+  const cA=contraction("atria",S.phi), cV=contraction("ventricle", S.scene==="elec"?S.ventPhi:S.phi);
 
   // chambers
   const chamber=(g,kind,squeeze,oxy)=>{
@@ -734,20 +745,33 @@ function traceLine(c,values,series,pxX,pyY){
   }
   c.stroke();c.restore();
 }
+let graphStill=null;
 function drawGraphMech(){
-  const w=graph.getBoundingClientRect().width,h=graph.getBoundingClientRect().height;
+  const box=graph.getBoundingClientRect(),w=box.width,h=box.height;
   if(w<20||h<20)return;
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
 
   if(S.pvloop && S.level>=3){ drawPVloop(w,h); return; }
 
+  const key=[graph.width,graph.height,w,h,S.focus,S.level,S.showMarkers,EDV,ESV,CARDIAC_TRACES.map(series=>[!!S[series.show],series.values()])];
+  const sig=JSON.stringify(key);
+  if(!graphStill||graphStill.sig!==sig){
+    const layout=paintGraphStill(w,h);
+    const c=document.createElement("canvas");c.width=graph.width;c.height=graph.height;
+    c.getContext("2d").drawImage(graph,0,0);
+    graphStill={sig,c,layout};
+  } else { gx.save();gx.setTransform(1,0,0,1,0,0);gx.drawImage(graphStill.c,0,0);gx.restore(); }
+  const {L,R,T,vBot,pxX,pyP,pyV}=graphStill.layout;
+  S.gmap={L,R,w};                             // so click-to-scrub matches the axes
+  drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
+}
+function paintGraphStill(w,h){
   const L=44,R=NarajosGraphSeries.labelMargin(gx,CARDIAC_TRACES.map(series=>series.label)),T=14,Bpv=0.60;              // pressure area on top 60%
   const pTop=T,pBot=T+(h-T-26)*Bpv, vTop=pBot+16,vBot=h-26;
   const pMax=130, vMax=140;
   const pxX=phi=>L+phi*(w-L-R);
   const pyP=v=>pBot-(v/pMax)*(pBot-pTop);
   const pyV=v=>vBot-(v/vMax)*(vBot-vTop);
-  S.gmap={L,R,w};                             // so click-to-scrub matches the axes
 
   // phase bands — the three A-level phases (focused phase highlighted, rest dimmed)
   const bandcol=["#fbf0e2","#fbecef","#eef7f2"];
@@ -810,6 +834,9 @@ function drawGraphMech(){
     gx.fillText("IVR",pxX((CROSS.slClose+CROSS.avOpen)/2),pyP(55));
   }
 
+  return {L,R,T,vBot,pxX,pyP,pyV};
+}
+function drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV){
   // moving time cursor
   const cx=pxX(S.phi);
   gx.strokeStyle="#111e2b";gx.lineWidth=1.4;
@@ -1125,7 +1152,7 @@ function elecCoach(){const p=((S.phi%1)+1)%1,q=qOnset();
 function elecPhaseNameShort(){return elecPhaseName();}
 
 /* ---------- loop ---------- */
-let last=performance.now();
+let last=performance.now(), lastPanels=0;
 function frame(now){
   const dt=Math.min(0.1,(now-last)/1000); last=now;   // a stall must not leap the heart forward
   if(S.running){
@@ -1151,7 +1178,8 @@ function frame(now){
     const d=0.004, dVol=Math.abs(interp(K_VOL,S.phi+d)-interp(K_VOL,S.phi-d))/(2*d);
     updateWhoosh(Math.min(1,dVol/260));
   } else updateWhoosh(0);
-  updatePanels();
+  // ten readout updates a second is plenty while playing, and saves laying the page out every frame
+  if(!S.running || now-lastPanels>=100 || now<lastPanels){ lastPanels=now; updatePanels(); }
   requestAnimationFrame(frame);
 }
 function detectSounds(){
