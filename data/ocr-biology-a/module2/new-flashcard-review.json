@@ -250,6 +250,136 @@
         "cotransporter protein"
       ],
       "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hydrophilic",
+      "topic": "biological-molecules",
+      "clue": "Able to interact readily with water.",
+      "answer": "hydrophilic",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hydrophobic",
+      "topic": "biological-molecules",
+      "clue": "Having little tendency to interact with or mix with water.",
+      "answer": "hydrophobic",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "fatty-acid",
+      "topic": "biological-molecules",
+      "clue": "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+      "answer": "fatty acid",
+      "acceptedAlternatives": [
+        "fatty acids"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(h); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "partially-permeable",
+      "topic": "cells-and-membranes",
+      "clue": "A boundary that lets some substances pass through more easily than others.",
+      "answer": "partially permeable membrane",
+      "acceptedAlternatives": [
+        "partially permeable",
+        "selectively permeable membrane",
+        "semipermeable membrane"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "r-group",
+      "topic": "biological-molecules",
+      "clue": "The part of an amino acid that varies between different amino acids.",
+      "answer": "R group",
+      "acceptedAlternatives": [
+        "R-group",
+        "side chain"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "disaccharide",
+      "topic": "biological-molecules",
+      "clue": "A sugar formed by the condensation of two monosaccharides.",
+      "answer": "disaccharide",
+      "acceptedAlternatives": [
+        "disaccharides"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "gamete",
+      "topic": "genes-and-cell-division",
+      "clue": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+      "answer": "gamete",
+      "acceptedAlternatives": [
+        "gametes",
+        "sex cell"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "homologous-chromosomes",
+      "topic": "genes-and-cell-division",
+      "clue": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+      "answer": "homologous chromosomes",
+      "acceptedAlternatives": [
+        "homologous chromosome pair",
+        "homologous chromosome pairs"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "cell-cycle",
+      "topic": "genes-and-cell-division",
+      "clue": "The sequence in which a cell grows, copies its DNA and divides.",
+      "answer": "cell cycle",
+      "acceptedAlternatives": [
+        "the cell cycle"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "organelle",
+      "topic": "cells-and-membranes",
+      "clue": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
+      "answer": "organelle",
+      "acceptedAlternatives": [
+        "organelles",
+        "cell organelle"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "differentiation",
+      "topic": "genes-and-cell-division",
+      "clue": "The process by which an unspecialised cell develops specialised structures and functions.",
+      "answer": "cell differentiation",
+      "acceptedAlternatives": [
+        "differentiation",
+        "cell specialisation",
+        "cell specialization"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "diffusion",
+      "topic": "cells-and-membranes",
+      "clue": "The net movement of particles from higher to lower concentration due to their random motion.",
+      "answer": "diffusion",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chromatography",
+      "topic": "biological-molecules",
+      "clue": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+      "answer": "chromatography",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
     }
   ]
 }

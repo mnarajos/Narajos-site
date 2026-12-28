@@ -441,6 +441,43 @@ window.OcrFlashcards = {
           "starting line",
           "baseline"
         ]
+      ],
+      [
+        "Able to interact readily with water.",
+        "hydrophilic",
+        []
+      ],
+      [
+        "Having little tendency to interact with or mix with water.",
+        "hydrophobic",
+        []
+      ],
+      [
+        "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+        "fatty acid",
+        [
+          "fatty acids"
+        ]
+      ],
+      [
+        "The part of an amino acid that varies between different amino acids.",
+        "R group",
+        [
+          "R-group",
+          "side chain"
+        ]
+      ],
+      [
+        "A sugar formed by the condensation of two monosaccharides.",
+        "disaccharide",
+        [
+          "disaccharides"
+        ]
+      ],
+      [
+        "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+        "chromatography",
+        []
       ]
     ],
     "cells-and-membranes": [
@@ -625,6 +662,28 @@ window.OcrFlashcards = {
           "co-transporter protein",
           "cotransporter protein"
         ]
+      ],
+      [
+        "A boundary that lets some substances pass through more easily than others.",
+        "partially permeable membrane",
+        [
+          "partially permeable",
+          "selectively permeable membrane",
+          "semipermeable membrane"
+        ]
+      ],
+      [
+        "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
+        "organelle",
+        [
+          "organelles",
+          "cell organelle"
+        ]
+      ],
+      [
+        "The net movement of particles from higher to lower concentration due to their random motion.",
+        "diffusion",
+        []
       ]
     ],
     "genes-and-cell-division": [
@@ -725,6 +784,38 @@ window.OcrFlashcards = {
         "Able to produce several related types of specialised cell.",
         "multipotent",
         []
+      ],
+      [
+        "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+        "gamete",
+        [
+          "gametes",
+          "sex cell"
+        ]
+      ],
+      [
+        "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+        "homologous chromosomes",
+        [
+          "homologous chromosome pair",
+          "homologous chromosome pairs"
+        ]
+      ],
+      [
+        "The sequence in which a cell grows, copies its DNA and divides.",
+        "cell cycle",
+        [
+          "the cell cycle"
+        ]
+      ],
+      [
+        "The process by which an unspecialised cell develops specialised structures and functions.",
+        "cell differentiation",
+        [
+          "differentiation",
+          "cell specialisation",
+          "cell specialization"
+        ]
       ]
     ]
   },
@@ -1434,8 +1525,19 @@ window.OcrFlashcards = {
         "monosaccharide",
         "disaccharide",
         "polysaccharide"
+      ],
+      [
+        "hydrophilic",
+        "hydrophobic"
+      ],
+      [
+        "hexose",
+        "pentose"
       ]
     ],
-    "hintAuto": []
+    "hintAuto": [
+      "hydrophilic",
+      "hydrophobic"
+    ]
   }
 };

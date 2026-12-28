@@ -27,4 +27,9 @@ for (const item of added.cards) {
   assert.match(item.evidence, /^OCR H420 specification [23]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }
+vm.runInNewContext(readFileSync('public/assets/flashcard-match.js', 'utf8'), ocr);
+const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.rules);
+for (const [typed, answer] of [['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose']]) {
+  assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
+}
 console.log(`OCR flashcards: ${copied.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);
