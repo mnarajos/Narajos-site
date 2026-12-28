@@ -246,7 +246,7 @@
         "150%"
       ],
       "a": 0,
-      "why": "Efficiency = 30 ÷ 200 × 100 = 15%.",
+      "why": "Efficiency = 30 ÷ 200 × 100% = 15%.",
       "hintPrompt": "Divide biomass transferred by biomass intake, then multiply by 100."
     }
   ],

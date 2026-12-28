@@ -18,7 +18,7 @@ try{
    const q=family.checks[i];await page.locator(`.al-step-check input[value="${q.answer}"]`).check();
    await page.locator('.al-step-check button[type="submit"]').click();
    visuals+=await page.locator('.al-model-visual svg').count();photos+=await page.locator('.al-model-visual img').count();
-   if(i===family.model.length-1){const blood=page.locator('.al-model-visual img[src$="blood-film-neutrophil.webp"]');assert.equal(await blood.count(),1);assert(await blood.evaluate(e=>e.complete&&e.naturalWidth>0));assert.match(await page.locator('.al-model-visual').innerText(),/Echinaceapallida|CC BY-SA/);}
+   if(i===family.model.length-1){const blood=page.locator('.al-model-visual img[src$="blood-film-neutrophil.webp"]');assert.equal(await blood.count(),1);await blood.scrollIntoViewIfNeeded();await blood.evaluate(e=>e.decode());assert(await blood.evaluate(e=>e.complete&&e.naturalWidth>0));assert.match(await page.locator('.al-model-visual').innerText(),/Echinaceapallida|CC BY-SA/);}
    if(i+1<family.model.length)await page.getByRole('button',{name:'Next step',exact:true}).click();
   }
   assert(visuals>0,'Copied immunity figures should render');
