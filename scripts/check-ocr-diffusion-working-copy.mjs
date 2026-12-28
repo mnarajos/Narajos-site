@@ -28,5 +28,6 @@ assert.deepEqual(copy.family,review.family);assert.deepEqual(copy.catchup.key,re
 assert.deepEqual(JSON.parse(JSON.stringify(page.window.OcrCellChallenge.tasks)),review.challenge.tasks);
 assert.equal(page.window.OcrCellChallenge.first,'di-oxygen','Challenge must open at its first task');
 assert.deepEqual(JSON.parse(JSON.stringify(page.window.OcrExamTraps['module2-diffusion'][0])),review.examTrap);
+assert.match(review.examTrap.exam,/higher concentration inside the thylakoid to a lower concentration in the stroma/);
 const html=readFileSync('public/ocr-biology-a/module2/diffusion/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
 console.log('Diffusion working copy retains every source question, Learn step, Challenge and source exam trap; still awaiting review.');

@@ -8,7 +8,7 @@ rep('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','href="
 rep('AQA A-level&nbsp;Biology</span></a>','OCR Biology A</span></a>');
 rep('<p><a href="/alevel/#practical-2">← Return to required practical 2</a></p>','<p><a href="/ocr-biology-a/module2/mitosis/">← Return to mitosis</a></p>');
 rep('<p class="spec">3.2.2 · Required practical 2</p>','<p class="spec">OCR Biology A · In development</p>');
-rep('<h1>Mitosis in root tips</h1>','<h1>Mitosis in root tips</h1><p><strong>In development.</strong> The credited AQA handbook method and drawing guidance are examples, not OCR requirements.</p>');
+rep('<h1>Mitosis in root tips</h1>','<h1>Mitosis in root tips</h1><p><strong>In development.</strong></p><p><small>Source: AQA handbook. The method and drawing guidance are examples, not OCR requirements.</small></p>');
 rep('const SKEY="kst-rp2-v1";','const SKEY="narajos.ocr-a.biology.mitosis.root-tip.v1";');
 rep('These cells stop dividing. They get longer, then become specialised.', 'Many cells leave the dividing region, elongate and differentiate; the positions of these regions vary with the root.');
 rep('The final 1 mm holds the root cap and meristem.', 'In this simulated root, the final 1 mm includes the root cap and meristem.');
