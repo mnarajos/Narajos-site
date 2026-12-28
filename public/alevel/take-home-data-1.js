@@ -555,7 +555,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light; a longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
-"In type I diabetes, the immune system destroys pancreatic β cells; insulin injections matched to diet and exercise help control it.",
+"In type I diabetes, the immune system destroys pancreatic β cells, stopping insulin production; control uses insulin injections matched to diet and exercise.",
 "In type II diabetes, cells respond less effectively to insulin; the pancreas may not release enough to compensate.",
 "Type II diabetes is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
 "Evaluate health advisers’ and food industry positions on type II diabetes, including sugar taxes, food labelling and reformulation."
