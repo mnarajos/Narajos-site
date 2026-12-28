@@ -21,9 +21,8 @@ The [dictionary-meaning table](tables/dictionary-terms.csv) and [card-clue table
 ### Working OCR lesson sweep: 2.1.1 cell structure
 
 This is a point-by-point working map against OCR H420 v4.1 §2.1.1. Links
-are to the hidden OCR copies, which remain **In development**. The sweep is
-not complete for the rest of Module 2, nor is it evidence of completion of
-an assessed practical.
+are to the hidden OCR copies, which remain **In development**. The following sections also map the remaining Module 2 outcomes. This working
+sweep is not evidence of completion of an assessed practical.
 
 | Outcome and named content | Hidden lesson and evidence | Remaining qualification |
 |---|---|---|
