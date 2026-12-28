@@ -11,7 +11,8 @@ const tagged = entries.filter(entry => entry.courses.includes(course));
 assert.equal(tags.course, course);
 assert.equal(new Set(tags.entries).size, tags.entries.length);
 assert.deepEqual(new Set(tagged.map(entry => entry.id)), new Set(tags.entries));
-assert.equal(tags.entries.length, review.entries.length);
+assert(Array.isArray(tags.lessonOnlyReviewed));
+assert.equal(tags.entries.length, review.entries.length + tags.lessonOnlyReviewed.length);
 for (const item of review.entries) {
   const candidates = tagged.filter(entry => entry.term === item.term && entry.definition === item.ocrDefinition);
   assert.equal(candidates.length, 1, `${item.term}: one reviewed OCR meaning`);
@@ -24,5 +25,13 @@ for (const item of review.entries) {
   } else {
     assert.equal(candidates[0].id, item.dictionaryId, `${item.term}: reuse the approved shared meaning`);
   }
+}
+for (const id of tags.lessonOnlyReviewed) {
+  assert(tags.entries.includes(id), `${id}: missing OCR course flag`);
+  const entry = tagged.find(item => item.id === id);
+  const lesson = lessonTerms.find(term => term.dictionaryCandidates.length === 1 && term.dictionaryCandidates[0].id === id);
+  assert(lesson, `${id}: reviewed lesson meaning is missing`);
+  assert.equal(entry.definition, lesson.lessonMeaning, `${id}: lesson and dictionary wording`);
+  assert(lesson.lessonSources.some(url => url.includes('ocr.org.uk/Images/687834')), `${id}: OCR specification reference`);
 }
 console.log(`OCR dictionary: ${tagged.length} reviewed course meanings, including separate OCR active transport and ester bond entries, checked.`);
