@@ -97,8 +97,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-cellmed": [
 "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
-"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells.",
-"The helper T cell with a receptor complementary to the presented antigen divides by mitosis to form a clone."
+"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells."
 ],
 "a2-ctx2": [
 "Find the familiar idea underneath: membrane transport, organelle function, cell recognition or the immune response; if one step is blocked, follow the chain of what stops next.",
@@ -172,8 +171,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-phago": [
 "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
-"The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen."
+"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down."
 ],
 "a2-prok": [
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
@@ -733,8 +731,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-interact": [
 "Competition and predation change survival and reproduction, so they change population sizes.",
-"Predator numbers rise and fall after prey numbers.",
-"When prey numbers rise there is more food, so the predator population increases a little later; when predators increase, prey numbers fall."
+"As prey numbers rise, food increases and predator numbers rise later; predators then reduce prey numbers and predator numbers fall later."
 ],
 "a7-linkage": [
 "Linked genes are on the same chromosome, so their alleles are usually inherited together.",
