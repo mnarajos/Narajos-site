@@ -20,3 +20,6 @@ body.ocr-screen > header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:cente
 .ocr-screen .ocr-more-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:var(--acc);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
 .ocr-more-icon{width:28px;height:28px;flex:none;color:var(--ink);--icon-paper:var(--card)}
 .ocr-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* Sections the AQA lesson shows open. */
+.ocr-screen section.ocr-open > h2{font-size:1.15rem;margin:1.1rem 0 .4rem}
+.ocr-screen [hidden]{display:none!important}
