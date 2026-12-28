@@ -1,10 +1,10 @@
 window.ALevelTakeHomeData=window.ALevelTakeHomeData||{};
 Object.assign(window.ALevelTakeHomeData,{
 "a1-atp": [
-"ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups.",
-"ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
-"ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
-"ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
+"Energy is transferred or released, not created; ATP hydrolysis can be coupled to energy-requiring processes.",
+"ATP contains adenine, ribose and three phosphate groups; ADP has two phosphate groups.",
+"Phosphorylation transfers a phosphate group to another compound, often making it more reactive.",
+"ATP is regenerated from ADP and phosphate by condensation, including via ATP synthase."
 ],
 "a1-ctx1": [
 "In an unfamiliar context, look for the familiar Topic 1 idea underneath: bonds, structure and function, enzyme–substrate fit or a food test.",
@@ -12,16 +12,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "Changing one amino acid can change where hydrogen bonds, ionic bonds and disulfide bridges form between R groups, so the tertiary structure and active site can change."
 ],
 "a1-enzfactors": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"At high substrate concentration, active sites can become saturated, limiting the reaction rate.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Competitive inhibitors bind active sites; non-competitive inhibitors bind elsewhere and change the active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzfactors2": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"Competitive inhibitors bind active sites; increasing substrate concentration reduces their effect.",
+"Non-competitive inhibitors bind elsewhere and change the active site; more substrate does not overcome their effect.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzymes": [
 "Enzymes lower activation energy and are not used up in the reactions they catalyse.",
@@ -29,20 +29,21 @@ Object.assign(window.ALevelTakeHomeData,{
 "In induced fit, binding changes the shape of the active site."
 ],
 "a1-lipids": [
-"A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
-"In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
-"Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+"Triglycerides contain glycerol and three fatty acids joined by ester bonds through condensation.",
+"Saturated fatty acids have no carbon–carbon double bonds. Unsaturated fatty acids have at least one.",
+"Phospholipids have hydrophilic heads and hydrophobic tails that form bilayers in water.",
+"Triglycerides are insoluble, so they do not affect water potential; their oxidation releases energy for ATP synthesis."
 ],
 "a1-monopoly": [
-"A monomer is a small unit that can join to others; a polymer is many monomers linked together. The key monomers are monosaccharides, amino acids and nucleotides.",
-"Condensation joins molecules by a covalent bond and releases water; hydrolysis uses water to break that bond.",
-"Hydrolysis uses a molecule of water to break a covalent bond; the water supplies the H and OH to the two products."
+"Monomers join to form polymers; examples include monosaccharides, amino acids and nucleotides.",
+"Condensation joins molecules with a covalent bond and releases water.",
+"Hydrolysis uses water to break a covalent bond."
 ],
 "a1-nucleic": [
-"DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
-"DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and the bases A, C, G and U.",
-"Nucleotides join by phosphodiester bonds. DNA is usually two antiparallel strands in a double helix, with complementary bases paired by hydrogen bonds (A–T, C–G); RNA is typically single-stranded and shorter.",
-"Complementary base pairs are held by hydrogen bonds, A with T and C with G."
+"Glycosidic bonds join sugars; ester bonds join glycerol and fatty acids; peptide bonds join amino acids.",
+"Phosphodiester bonds join nucleotides; hydrogen bonds pair complementary DNA bases (A–T, C–G).",
+"Nucleotides contain a pentose, phosphate and base; DNA has deoxyribose and A, C, G, T, while RNA has ribose and A, C, G, U.",
+"DNA is usually a double helix of two antiparallel strands; RNA is usually single-stranded."
 ],
 "a1-pass1": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -55,44 +56,44 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a1-polysac": [
-"Starch and glycogen are made of α-glucose units and store energy: they are insoluble, so they do not affect water potential, they are compact and they are easily hydrolysed to glucose.",
-"Glycogen is more highly branched than starch, so there are more ends for enzymes to hydrolyse and glucose is released rapidly.",
-"Cellulose is made of β-glucose, with alternate molecules inverted to give long straight chains; hydrogen bonds between parallel chains form microfibrils that strengthen plant cell walls.",
-"Glycogen has more branches, so enzymes act at more ends and release glucose faster."
+"Starch and glycogen are compact α-glucose energy stores; they are insoluble and do not affect cell water potential.",
+"Glycogen is highly branched, providing many ends for rapid hydrolysis and glucose release.",
+"Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into microfibrils that strengthen cell walls."
 ],
 "a1-proteins": [
-"Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
-"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
-"The amino-acid sequence influences folding; a change can alter the protein's tertiary structure and function."
+"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds. Changes can alter a protein’s structure and function.",
+"Secondary structure includes α-helices and β-pleated sheets held by hydrogen bonds.",
+"Tertiary folding is stabilised by hydrogen and ionic bonds and disulfide bridges.",
+"Quaternary structure involves more than one polypeptide."
 ],
 "a1-replication": [
-"Semi-conservative replication gives genetic continuity: each new DNA molecule has one original strand and one new strand.",
-"DNA helicase unwinds the double helix and breaks hydrogen bonds between bases; free nucleotides pair with the exposed bases by complementary base pairing, and DNA polymerase joins adjacent nucleotides by condensation.",
-"Meselson and Stahl used heavy (¹⁵N) and light (¹⁴N) nitrogen to show replication is semi-conservative.",
-"Each daughter molecule contains one original template strand and one newly synthesised strand."
+"Each new DNA molecule contains one original strand and one new strand: replication is semi-conservative.",
+"DNA helicase unwinds the double helix and breaks hydrogen bonds between complementary bases.",
+"Free nucleotides pair with exposed bases; DNA polymerase joins nucleotides by condensation.",
+"Meselson and Stahl’s isotope experiment supported semi-conservative replication."
 ],
 "a1-sugars": [
-"Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
-"Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
-"Glucose has two isomers: α-glucose has the OH on carbon 1 below the ring, β-glucose has it above.",
-"A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction."
+"Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
+"Maltose contains two α-glucose units; sucrose contains glucose and fructose; lactose contains glucose and galactose.",
+"α- and β-glucose differ in the position of the OH group on carbon 1.",
+"Hydrolysis uses water to break glycosidic bonds."
 ],
 "a1-tests": [
-"Reducing sugars: heat with Benedict's reagent; a brick-red precipitate is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
-"Starch: iodine solution turns from orange to blue-black. Lipids: the emulsion test gives a white emulsion. Proteins: the biuret test turns purple.",
-"A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
-"For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
+"Heat with Benedict’s reagent: a coloured precipitate from green to brick-red indicates reducing sugar.",
+"If negative, hydrolyse a fresh sample with dilute acid, neutralise, then repeat Benedict’s test for non-reducing sugar.",
+"Iodine turns blue-black with starch; biuret turns purple with protein; the emulsion test produces a white emulsion with lipids.",
+"Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
 ],
 "a1-water": [
-"Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
-"Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
-"Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
-"Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+"Water is a solvent and a metabolite in condensation and hydrolysis reactions.",
+"High specific heat capacity limits temperature change; high latent heat of vaporisation enables cooling with little water loss.",
+"Cohesion from hydrogen bonds supports water columns in plants and produces surface tension.",
+"H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport glucose and amino acids; phosphate is in DNA and ATP."
 ],
 "a2-active": [
-"Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
-"In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
-"Active transport uses ATP and a carrier protein to move a substance against its concentration gradient."
+"Active transport moves substances against a concentration gradient using carrier proteins and ATP.",
+"The sodium–potassium pump uses ATP directly to maintain the sodium gradient.",
+"Sodium moves down its gradient in co-transport, driving glucose against its concentration gradient."
 ],
 "a2-cellmed": [
 "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
@@ -146,10 +147,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
-"Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
-"Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
-"Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-"Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+"DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
+"Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
+"Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+"Mitosis enables growth, tissue repair and asexual reproduction."
 ],
 "a2-osmchain": [
 "Name water as the substance that moves, and describe osmosis using water potential: net movement is from higher to lower water potential across a partially permeable membrane. Never write 'water concentration'.",
@@ -158,9 +159,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
-"Water moves by osmosis from a higher (less negative) water potential to a lower (more negative) one across a partially permeable membrane.",
-"Water molecules move both ways, but more move from the higher to the lower water potential; solute particles are too big to pass.",
-"Net movement of water is from the solution with the less negative water potential to the one with the more negative water potential."
+"Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+"Osmosis describes the net movement of water; water molecules move both ways."
 ],
 "a2-pass2": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -332,8 +332,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
 "In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
-"Within a gene, exons code for amino acids and are separated by non-coding introns.",
-"The code is degenerate, so a change of one base may still give the same amino acid."
+"Within a gene, exons code for amino acids and are separated by non-coding introns."
 ],
 "a4-ctx4": [
 "Find the familiar idea underneath: transcription and translation, mutation, meiosis, natural selection or classification.",
@@ -417,14 +416,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
 ],
 "a4-transcription": [
-"In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
-"RNA polymerase joins the RNA nucleotides by phosphodiester bonds.",
-"In prokaryotes, transcription gives mRNA directly; in eukaryotes it gives pre-mRNA, which is spliced to remove introns, leaving exons joined as mRNA.",
-"Pre-mRNA is spliced to remove the introns, forming mRNA, before translation."
+"One DNA strand acts as the template; complementary RNA nucleotides pair with its bases.",
+"RNA polymerase joins RNA nucleotides by phosphodiester bonds.",
+"Each base is part of a nucleotide; a DNA template triplet is transcribed into a complementary RNA triplet. An mRNA codon contains three bases.",
+"In eukaryotes, splicing removes introns from pre-mRNA and joins the exons."
 ],
 "a4-translation": [
-"Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
-"A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
+"Translation occurs at ribosomes; mRNA codons pair with complementary tRNA anticodons.",
+"Each tRNA carries a specific amino acid; ATP is used to attach it.",
+"Peptide bonds join amino acids; the ribosome moves along the mRNA.",
 "Translation continues until a stop codon is reached."
 ],
 "a4-wordp1": [

@@ -32,7 +32,7 @@
     ],
     "model": [
       "",
-      "Simple diffusion is the net movement of molecules from a higher to a lower concentration, straight through the bilayer. Small non-polar molecules, such as O₂ and CO₂, can cross this way. Particles continue moving randomly in both directions.",
+      "Simple diffusion is the net movement of molecules from a higher to a lower concentration, straight through the bilayer. Small non-polar molecules, such as O₂ and CO₂, and lipid-soluble molecules can cross this way. Particles continue moving randomly in both directions.",
       "Channel proteins form water-filled pores. Charged ions can pass through specific channels; different channels allow different substances through.",
       "Larger polar molecules, such as glucose, bind to a specific carrier protein. The carrier changes shape and releases the molecule on the other side.",
       "Simple and facilitated diffusion are passive: they do not directly use ATP. Net movement is down a concentration gradient; particles still move in both directions.",
