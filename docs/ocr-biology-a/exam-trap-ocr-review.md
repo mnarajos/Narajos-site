@@ -51,3 +51,45 @@ checked for the relevant contexts.
 
 - **Transcription:** replaced the AQA-derived item with original practice for joining RNA nucleotides and making phosphodiester bonds. [OCR H420/02 June 2022 Q16(b)(ii)](https://www.ocr.org.uk/Images/677028-mark-scheme-biological-diversity.pdf) credits these two points and says to ignore “bases”.
 - **Active transport:** replaced the AQA-attributed ion item with original one-mark practice. [OCR H420/01 November 2020 Q16(b)(i)](https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf) credits carrier proteins and does not allow channel proteins in its active-transport saturation context. The question does not claim the whole original AQA mark allocation is OCR’s.
+
+## Unsupported copied mark allocations removed, 28 December
+
+The following AQA-attributed exercises are no longer offered on the OCR pages because the OCR sources checked do not directly establish their particular marking points. Their original source snapshots are kept, and an OCR-mark-scheme-informed practice item remains on each lesson. The individual questions and sources are recorded in `data/ocr-biology-a/module2/exam-practice-removals.json`.
+
+- Membranes: peptide/cholesterol; retain OCR phospholipid oxidation practice.
+- Lipids: triglyceride/phospholipid comparison; retain OCR energy comparison.
+- Diffusion: copied facilitated-diffusion allocation; retain OCR gradient-direction practice.
+- Mitosis: copied prophase/anaphase allocation; retain OCR prophase practice.
+- Mitotic index: AQA proportion-axis allocation; retain OCR cycle-time calculation.
+- Chromatography: solvent/origin and pencil/ink allocations; retain OCR Rf accuracy practice.
+- Polysaccharides: copied starch/cellulose comparison allocation; retain OCR polymer identification.
+
+## Further OCR replacements, 28 December
+
+- **DNA replication:** replaced the polymerase item with one-mark original practice. [OCR H420/03 June 2023 Q7(b)](https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf) credits polymerase forming phosphodiester bonds as one point; its second point concerns helicase. Removed the separately copied AQA “hydrolyses hydrogen bonds” marking restriction because this OCR question does not adjudicate that phrase.
+- **Enzyme inhibition:** replaced the AQA-attributed explanation with original practice based on [OCR H420/01 June 2025 Q17(a)(ii)](https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf). OCR credits binding away from the active site, a shape change and reduced substrate binding in its reversible inhibitor example. Removed the separately copied AQA experimental-control allocation, for which no direct OCR comparison was found in the checked papers.
+
+## Water, stem cells and genetic code, 28 December
+
+- **Water:** replaced the AQA-attributed item with original cohesion practice. [OCR H420/01 June 2022 Q17](https://www.ocr.org.uk/Images/677027-mark-scheme-biological-processes.pdf) lists cohesion and a transpiration stream as indicative points in a levels-based answer; it does not establish the original AQA rejection.
+- **Stem cells:** replaced the AQA-specific bone-marrow marking allocation with original practice on differentiation. [OCR H420/03 June 2024 Q5(f)(i)](https://www.ocr.org.uk/Images/726819-mark-scheme-unified-biology.pdf) credits stem cells differentiating into specialised cells.
+- **Genetic code:** replaced the AQA definition-marking restriction with original practice about a substitution retaining the same amino acid. [OCR H420/02 June 2022 Q16(b)(iv)](https://www.ocr.org.uk/Images/677028-mark-scheme-biological-diversity.pdf) includes degeneracy and an unchanged amino acid as indicative points; the original one-mark exercise is not represented as OCR’s levels-based allocation.
+
+## ATP, protein structure and meiosis, 28 December
+
+- **ATP:** replaced the specification-only comparison and AQA structure question with original practice on adenine versus adenosine, supported by [OCR H420/01 November 2020 Q16(a)(i)](https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf). The AQA structure allocation has no direct comparison in this OCR question.
+- **Proteins:** replaced the peptide and AQA protein-structure items with original quaternary-structure practice supported by [OCR H420/01 June 2019 Q20(a)(iii)](https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf). The peptide definition remains in the lesson; its earlier practice item was supported by specification rather than a directly matching OCR mark scheme.
+- **Meiosis:** replaced the specification-only question with original practice based on [OCR H420/02 June 2024 Q21(b)(ii)](https://www.ocr.org.uk/Images/726818-mark-scheme-biological-diversity.pdf) and removed the AQA-specific homologous-pair allocation.
+- **Meiosis variation:** both original practice items now cite [OCR H420/02 November 2020 Q19(b)(i)](https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf): crossing over and independent assortment are indicative points in a levels-based question, not separately allocated one-mark OCR questions.
+
+## Nucleic acids, osmosis, tests and enzymes, 28 December
+
+- **Nucleic acids:** original practice now asks for the bond and reaction credited in [OCR H420/02 October 2021 Q16(a)(ii)](https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf). Removed the AQA DNA/tRNA comparison allocation.
+- **Osmosis:** retained a one-mark original bag context to practise a water-potential gradient, which [OCR H420/01 June 2024 Q18(d)](https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf) uses in a different kidney context. Removed the duplicate AQA bag allocation; OCR’s question is a six-mark levels-based question.
+- **Biochemical tests:** replaced the AQA non-reducing-sugar allocation and unmatched AQA positive-result exercise with original practice based on [OCR H420/03 October 2021 Q4(a)](https://www.ocr.org.uk/Images/667268-mark-scheme-unified-biology.pdf). Neutralisation is also included as described in OCR’s Practical Skills Handbook, without claiming a separate mark for it.
+- **Translation:** original tRNA anticodon practice is informed by [OCR H420/03 June 2025 Q4(a)](https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf); the previous AQA-specific translation allocation is not presented as an OCR rule.
+- **Enzymes:** original practice on active-site complementarity is informed by [OCR H420/01 June 2025 Q17(a)(iii)](https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf); the unsupported AQA substrate-bond allocation was removed.
+
+## Model cells, 28 December
+
+The copied AQA heat-language allocation and its adapted companion item have been replaced with original practice on the short diffusion pathway in a small red blood cell. [OCR H420/03 June 2022 Q2(a)(ii)](https://www.ocr.org.uk/Images/677029-mark-scheme-unified-biology.pdf) credits this relationship. The previous AQA source and the recorded limits of the separate OCR energy-language comparison remain in the source snapshot and review.
