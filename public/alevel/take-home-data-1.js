@@ -632,10 +632,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis."
 ],
 "a6-sliding": [
-"An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
-"Myosin heads (holding ADP and Pi) bind to actin, forming actinomyosin cross-bridges, then pivot (the power stroke), pulling actin towards the centre of the sarcomere and releasing Pi and then ADP.",
-"ATP binds to the myosin head and detaches it from actin; Ca²⁺-activated ATP hydrolase hydrolyses ATP to ADP and Pi, and the energy released recocks the head.",
-"When stimulation stops, Ca²⁺ is actively transported back into the sarcoplasmic reticulum and tropomyosin blocks the binding sites again."
+"An action potential releases Ca²⁺ from the sarcoplasmic reticulum; tropomyosin moves, exposing myosin-binding sites on actin.",
+"Myosin heads carrying ADP and Pi bind actin, then pivot to pull it towards the sarcomere centre, releasing Pi then ADP.",
+"ATP binds myosin, detaching it; Ca²⁺-activated ATP hydrolase hydrolyses ATP and releases energy to recock the head.",
+"When stimulation stops, Ca²⁺ is actively returned to the sarcoplasmic reticulum and tropomyosin blocks binding sites."
 ],
 "a6-sliding2": [
 "An action potential makes the sarcoplasmic reticulum release calcium ions; calcium causes tropomyosin to move, exposing myosin-binding sites on actin.",
@@ -648,10 +648,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
 ],
 "a6-summation": [
-"Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
-"Inhibitory synapses make an action potential less likely, for example Cl⁻ entering or K⁺ leaving hyperpolarises the postsynaptic membrane, moving it further from threshold.",
-"A neuromuscular junction is a synapse between a motor neurone and a muscle fibre and is always excitatory.",
-"Drugs can stimulate synaptic transmission (mimic the neurotransmitter, or inhibit the enzyme that breaks it down) or inhibit it (block receptors)."
+"Spatial summation combines neurotransmitter release from several presynaptic neurones onto one postsynaptic neurone.",
+"Temporal summation combines releases in quick succession from one presynaptic neurone; either can bring the membrane to threshold.",
+"Inhibitory synapses make an action potential less likely, for example by Cl⁻ entry or K⁺ exit hyperpolarising the postsynaptic membrane.",
+"A neuromuscular junction joins a motor neurone to a muscle fibre and is always excitatory.",
+"Drugs can stimulate transmission by mimicking neurotransmitter or inhibiting its breakdown, or inhibit it by blocking receptors."
 ],
 "a6-synapse": [
 "At a cholinergic synapse, an action potential at the presynaptic knob opens calcium ion channels and Ca²⁺ diffuses in; vesicles of acetylcholine fuse with the presynaptic membrane and release it into the cleft by exocytosis.",
@@ -849,9 +850,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype."
 ],
 "a8-rnai": [
-"Translation of the mRNA from target genes can be inhibited by RNA interference (RNAi), in eukaryotes and some prokaryotes.",
-"Small interfering RNA (siRNA) is a short double-stranded RNA; one strand joins a protein complex and, being complementary to part of the target mRNA, binds to it by complementary base pairing.",
-"The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
+"RNA interference (RNAi) can inhibit translation of target mRNA in eukaryotes and some prokaryotes.",
+"Short double-stranded siRNA contributes one strand to a protein complex; it binds complementary target mRNA by base pairing.",
+"The mRNA is cut up and cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
 "Totipotent cells form any cell type, including extraembryonic tissues; pluripotent cells form almost any body cell type.",
@@ -871,8 +872,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Use the right coenzyme: reduced NADP in photosynthesis, reduced NAD in respiration. Energy is transferred or lost as heat, never used up or produced."
 ],
 "p3s-stats": [
-"Choose the test: chi-squared for counts in categories, Student's t-test to compare two means, a correlation test for association between paired variables, and Spearman's rank for ranked data.",
-"The null hypothesis states the model being tested, for example equal population means or zero population correlation. If P is at or below the threshold, reject it; if P is above, there is insufficient evidence to reject it, which does not show it is true.",
+"Choose chi-squared for categorical counts, a t-test for two means, correlation for paired association and Spearman’s rank for ranked data.",
+"The null hypothesis states the model being tested, for example equal population means or zero population correlation.",
+"If P is at or below the threshold, reject it; otherwise there is insufficient evidence to reject it, not proof it is true.",
 "For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant.",
 "Statistical significance does not measure biological importance or establish cause."
 ]
