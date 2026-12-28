@@ -21,6 +21,8 @@ html=replace(html,'</nav><div id="lesson">','</nav><p><a href="https://www.youtu
 html=replace(html,'src="../vocabulary.js"','src="vocabulary.js"');
 html=replace(html,'src="../trial-config.js"','src="trial-config.js"');
 html=replace(html,'src="../trial.js"','src="trial.js"');
+// The phagocytosis copy has no OCR-evidenced exam-tips file.
+html=replace(html,'<script src="exam-tips.js"></script>','');
 html=replace(html,'<script src="/alevel/catchup-cell-reuse-figures.js"></script>','<script src="/alevel/catchup-cell-reuse-figures.js"></script><script src="/alevel/catchup-immunity-figures.js"></script><script src="/alevel/catchup-context-reuse.js"></script>');
 html=replace(html,'<script src="lesson.js"></script>','<script src="blood-figure.js"></script><script src="lesson.js"></script>');
 out['blood-figure.js']="window.OcrPhagoBloodFigure={render:function(t,id){if(id!==\"blood\")return \"\";return '<figure class=\"osm-figure\"><img src=\"/assets/catchup-photos/blood-film-neutrophil.webp\" width=\"300\" height=\"300\" alt=\"Stained blood film with a lobed purple nucleus in the central neutrophil and paler red blood cells around it.\"><figcaption>Neutrophil in a stained blood film. <a href=\"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg\">Echinaceapallida</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; cropped, resized and converted to WebP.</figcaption></figure>';}};\n";
