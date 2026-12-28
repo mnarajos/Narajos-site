@@ -904,3 +904,9 @@ html:has(.al-revision, .al-completed-review[open]) {
 
 /* Preserve separate equation lines in the worked teaching text. */
 .al-teaching .al-step p, .al-teaching.al-key > p { white-space: pre-line; }
+
+.al-model-essays { margin-block-start: 1.6rem; }
+.al-model-essays details { margin-block: .5rem; border: 1px solid currentColor; border-radius: 10px; padding: .2rem .8rem; }
+.al-model-essays summary { cursor: pointer; font-weight: 700; padding-block: .6rem; }
+.al-model-essays h3 { font-size: .95rem; margin-block: .8rem .25rem; }
+.al-model-essays p { line-height: 1.55; }
