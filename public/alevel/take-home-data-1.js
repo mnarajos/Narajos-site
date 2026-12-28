@@ -185,7 +185,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-vaccines": [
 "Vaccine antigens stimulate a primary response and memory cells, giving a faster response on later infection.",
-"Active immunity produces antibodies and memory cells; passive immunity gives antibodies and quick, temporary protection without memory cells.",
+"Active immunity produces antibodies and memory cells for long-lasting protection; passive immunity gives antibodies and quick, temporary protection without memory cells.",
 "Herd immunity reduces transmission and indirectly protects susceptible people, although some spread can still occur.",
 "Consider animal suffering in testing and loss of choice from compulsory vaccination alongside its herd-immunity benefit."
 ],
