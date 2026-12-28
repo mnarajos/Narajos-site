@@ -14,7 +14,8 @@ window.OcrSugarsCopy = {
       "D-glucose can form two cyclic isomers, <b>α-glucose</b> and <b>β-glucose</b>. In the standard orientation, the OH group on carbon 1 is below the ring in α and above it in β.",
       "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
       "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring.",
-      "Hydrolysis uses water to break a glycosidic bond. For example, lactose is hydrolysed into glucose and galactose."
+      "Hydrolysis uses water to break a glycosidic bond. For example, lactose is hydrolysed into glucose and galactose.",
+      "Glucose is soluble in water, so it can be transported in aqueous solutions such as blood plasma. Cells use glucose as a respiratory substrate to transfer energy for ATP synthesis. Dissolved glucose contributes to the water potential of a solution."
     ],
     "gate": "Starch and glycogen contain α-glucose; cellulose contains β-glucose.",
     "st": 1,
@@ -26,7 +27,8 @@ window.OcrSugarsCopy = {
     "D-glucose can form α- and β-glucose. In the standard orientation, the OH on carbon 1 is below the ring in α and above it in β.",
     "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
     "Glucose is a six-carbon hexose; ribose is a five-carbon pentose.",
-    "Hydrolysis uses water to break glycosidic bonds in carbohydrates."
+    "Hydrolysis uses water to break glycosidic bonds in carbohydrates.",
+    "Glucose dissolves in water and can be transported in solution; cells can use it as a respiratory substrate. Dissolved glucose affects water potential."
   ],
   "challenge": {
     "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. In the standard orientation, α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above it in β.</p>",

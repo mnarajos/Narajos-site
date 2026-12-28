@@ -39,7 +39,34 @@ an assessed practical.
 | (j) Cytoskeleton: mechanical strength, intracellular transport and cell movement | Eukaryotic cells: cytoskeleton teaching and vesicle-transport question | — |
 | (k) Similarities and differences in prokaryotic and eukaryotic structure | [Prokaryotic cells](/ocr-biology-a/cells/prokaryotic/) and eukaryotic cells: bacterial DNA, ribosomes, membranes, walls and organelles, with comparison practice | Real microscope work remains a separate PAG1 activity. |
 
-Continue the same item-by-item mapping for 2.1.2–2.1.6; earlier broad
+### Working OCR lesson sweep: 2.1.2 biological molecules
+
+This map uses H420 v4.1 §2.1.2. All linked lessons are hidden working copies;
+the examples and virtual tasks do not establish practical endorsement.
+
+| Outcome | Hidden OCR lesson and named content | Remaining qualification |
+|---|---|---|
+| (a) Water: hydrogen bonding, solvent, transport, cooling and habitat; prokaryote and eukaryote examples | [Water and ions](/ocr-biology-a/module2/water/): polarity, hydrogen bonds, heat capacity, evaporation, cyanobacteria and fish. | — |
+| (b) Monomers, polymers, condensation and hydrolysis | [Monomers](/ocr-biology-a/module2/monomers/), with specific examples in sugars, lipids and proteins. | — |
+| (c) Elements in carbohydrates, lipids, proteins and nucleic acids | Monomers: C, H, O; protein N and possible S; nucleic-acid N and P. | — |
+| (d) Ring glucose and α/β difference; ribose, hexose versus pentose | [Sugars](/ocr-biology-a/module2/sugars/): α/β orientation, five/six carbon comparison and ribose structure. | — |
+| (e) Formation and breakdown of disaccharides and polysaccharides; sucrose, lactose and maltose | Sugars: named disaccharides, glycosidic bonds and hydrolysis; [polysaccharides](/ocr-biology-a/module2/polysaccharides/): polymer examples. | — |
+| (f) Starch including amylose and amylopectin, glycogen and cellulose structures | Polysaccharides: named molecules, glucose isomers, branching, bonds and microfibrils. | — |
+| (g) Structure, properties and functions of glucose, starch, glycogen and cellulose | Sugars: glucose solubility, transport and respiratory use; polysaccharides: storage and cell-wall function. | Glucose teaching added during this sweep. |
+| (h) Triglycerides and phospholipids, saturated and unsaturated fatty acids | [Lipids](/ocr-biology-a/module2/lipids/): component structures and C=C distinction. | — |
+| (i) Triglyceride synthesis and breakdown by ester bonds | Lipids: condensation and hydrolysis. | — |
+| (j) Triglyceride, phospholipid and cholesterol properties and functions, including hydrophobic/hydrophilic regions and energy content | Lipids: storage, bilayers and cholesterol; [membranes](/ocr-biology-a/module2/membranes/) develops membrane context. | The specification expects application in prokaryote and eukaryote contexts, not a claim that cholesterol occurs in every membrane. |
+| (k) General amino-acid structure | [Proteins](/ocr-biology-a/module2/proteins/): common structure and R groups. | — |
+| (l) Peptide-bond formation and breakdown | Proteins: condensation and hydrolysis. | — |
+| (m) Primary, secondary, tertiary and quaternary structures; hydrogen, ionic and disulfide bonds and hydrophobic/hydrophilic interactions | Proteins: all named levels and interactions. | — |
+| (n) Globular proteins, including conjugated haemoglobin with prosthetic group, named enzyme and insulin | Proteins: haemoglobin/haem, amylase and insulin. | — |
+| (o) Fibrous proteins collagen, keratin and elastin: properties and functions | Proteins: named examples and functions. | OCR does not require structural detail for these three. |
+| (p) Key inorganic ions and their symbols | Water and ions: Ca²⁺, Na⁺, K⁺, H⁺, NH₄⁺, NO₃⁻, HCO₃⁻, Cl⁻, PO₄³⁻ and OH⁻, with roles. | — |
+| (q) Biuret, Benedict’s reducing/non-reducing sugars, iodine and emulsion tests | [Biochemical tests](/ocr-biology-a/module2/tests/): named tests, interpretation and controls. | Real practical work needs to be arranged and assessed separately. |
+| (r) Quantitative solution concentration, including colorimetry | Biochemical tests: dilution, colorimeter and calibration; linked glucose-calibration activity. | Modelled readings are not experimental data or PAG sign-off. |
+| (s)(i–ii) Paper and thin-layer chromatography; Rf; practical investigation and application to proteins, carbohydrates, vitamins and nucleic acids | [Chromatography](/ocr-biology-a/module2/chromatography/): paper/TLC principles, Rf, pigment practical and other named contexts. | Real investigation remains separate; the worked example uses pigments. |
+
+Continue the same item-by-item mapping for 2.1.3–2.1.6; earlier broad
 crosswalk rows below are planning notes, not completed lesson-level checks.
 
 `Substantial` means a named lesson covers the main shared principle; it does not certify every OCR bullet or examination demand. `Partial` means the site is useful but a listed OCR requirement needs additional material. `Gap` means no dedicated A-level lesson was identified in the 168 course concepts inspected; an isolated mention, question or a resource in a different course may still exist. Lesson IDs link to the existing AQA route. The OCR subsection and letter references point to [H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf); brackets are not proof of a lesson's complete coverage.
