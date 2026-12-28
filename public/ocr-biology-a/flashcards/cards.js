@@ -482,6 +482,86 @@ window.OcrFlashcards = {
       [
         "Makes ATP from ADP and Pi",
         "ATP synthase"
+      ],
+      [
+        "Side by side and running in opposite directions.",
+        "antiparallel",
+        []
+      ],
+      [
+        "A substance that increases the rate of a reaction without being used up.",
+        "catalyst",
+        [
+          "catalysts"
+        ]
+      ],
+      [
+        "A mixture containing tiny droplets of one liquid spread through another liquid.",
+        "emulsion",
+        [
+          "emulsions"
+        ]
+      ],
+      [
+        "A biological catalyst that speeds up a reaction without being used up.",
+        "enzyme",
+        [
+          "enzymes"
+        ]
+      ],
+      [
+        "The substance an enzyme binds and acts on in a reaction.",
+        "substrate",
+        [
+          "substrates",
+          "enzyme substrate"
+        ]
+      ],
+      [
+        "A charged particle formed when an atom or group of atoms gains or loses electrons.",
+        "ion",
+        [
+          "ions"
+        ]
+      ],
+      [
+        "All the chemical reactions occurring in a cell or organism.",
+        "metabolism",
+        []
+      ],
+      [
+        "The liquid or gas that moves and carries sample components in chromatography.",
+        "mobile phase",
+        []
+      ],
+      [
+        "A solid that forms in a solution during a reaction.",
+        "precipitate",
+        [
+          "precipitates"
+        ]
+      ],
+      [
+        "A substance added to make a chemical reaction happen or to test for another substance.",
+        "reagent",
+        [
+          "reagents"
+        ]
+      ],
+      [
+        "The furthest position reached by the solvent during paper chromatography.",
+        "solvent front",
+        []
+      ],
+      [
+        "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+        "specific heat capacity",
+        []
+      ],
+      [
+        "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
+        "stationary phase",
+        []
       ]
     ],
     "cells-and-membranes": [
@@ -719,6 +799,78 @@ window.OcrFlashcards = {
       [
         "Where are lipids made in a eukaryotic cell?",
         "smooth endoplasmic reticulum"
+      ],
+      [
+        "A feature created by how a sample was prepared or observed, rather than by the original sample itself.",
+        "artefact",
+        [
+          "artifact",
+          "artefacts",
+          "artifacts"
+        ]
+      ],
+      [
+        "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.",
+        "chitin",
+        []
+      ],
+      [
+        "A structure in plants and algae where photosynthesis takes place.",
+        "chloroplast",
+        [
+          "chloroplasts"
+        ]
+      ],
+      [
+        "A difference in concentration between two places.",
+        "concentration gradient",
+        [
+          "concentration gradients"
+        ]
+      ],
+      [
+        "A cell with its main store of DNA enclosed inside a nucleus.",
+        "eukaryotic cell",
+        [
+          "eukaryote",
+          "eukaryotes",
+          "eukaryotic cells"
+        ]
+      ],
+      [
+        "A cell without a membrane-enclosed nucleus.",
+        "prokaryotic cell",
+        [
+          "prokaryote",
+          "prokaryotes",
+          "prokaryotic cells"
+        ]
+      ],
+      [
+        "A line on an image that shows how long that distance is in the real object.",
+        "scale bar",
+        [
+          "scale bars"
+        ]
+      ],
+      [
+        "A substance dissolved in a liquid.",
+        "solute",
+        [
+          "solutes"
+        ]
+      ],
+      [
+        "A group of similar cells working together to perform a function.",
+        "tissue",
+        [
+          "tissues"
+        ]
+      ],
+      [
+        "The separation of a plant cell membrane from its wall after water is lost.",
+        "plasmolysis",
+        []
       ]
     ],
     "genes-and-cell-division": [
@@ -882,6 +1034,58 @@ window.OcrFlashcards = {
       [
         "Joins RNA nucleotides in transcription",
         "RNA polymerase"
+      ],
+      [
+        "Each base belongs to just one codon when a sequence is read in a given reading frame.",
+        "non-overlapping genetic code",
+        [
+          "non-overlapping",
+          "non overlapping",
+          "non-overlapping code"
+        ]
+      ],
+      [
+        "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.",
+        "RNA",
+        [
+          "ribonucleic acid"
+        ]
+      ],
+      [
+        "Removing introns from an RNA copy and joining the remaining sections together.",
+        "RNA splicing",
+        [
+          "splicing"
+        ]
+      ],
+      [
+        "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.",
+        "sister chromatid",
+        [
+          "sister chromatids"
+        ]
+      ],
+      [
+        "A cell that can make more cells like itself and produce cells that develop into specialised types.",
+        "stem cell",
+        [
+          "stem cells"
+        ]
+      ],
+      [
+        "The process of making a polypeptide from mRNA at a ribosome",
+        "translation",
+        [],
+        2
+      ],
+      [
+        "Stem cells made from adult body cells using transcription factors",
+        "induced pluripotent stem cells",
+        [
+          "iPS cells",
+          "iPS"
+        ],
+        5
       ]
     ]
   },
