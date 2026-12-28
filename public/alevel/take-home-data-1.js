@@ -197,7 +197,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
 "This Bohr effect increases oxygen unloading in respiring tissues.",
 "Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
-"A left shift suits a foetus or animal in low oxygen; a right shift suits a small, active animal with a high metabolic rate."
+"A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
@@ -448,7 +448,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space."
 ],
 "a5-chromat": [
-"Required practical 7: use chromatography to investigate pigments isolated from leaves of different plants.",
+"Required practical 7: compare leaf pigments by chromatography, for example in shade-tolerant and shade-intolerant plants.",
 "Grind leaves with solvent, such as propanone, and spot the extract repeatedly on a pencil origin line, drying between spots.",
 "Stand the paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
 "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
