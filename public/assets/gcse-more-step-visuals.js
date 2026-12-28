@@ -1263,7 +1263,7 @@ function concentrationBars() {
     'The worked example gives sample A a concentration of 24 grams per cubic decimetre and sample B a concentration of 20 grams per cubic decimetre. Two bars on the same scale show that A contains more solute in each cubic decimetre of solution.',
     text(160,25,'Mass per 1 dm³',ink,15)+'<rect x="55" y="50" width="70" height="120" fill="#d9eaf4" stroke="'+blue+'" stroke-width="2"/><rect x="195" y="70" width="70" height="100" fill="#d9eee4" stroke="'+teal+'" stroke-width="2"/>'+
     text(90,117,'24 g',blue,16)+text(230,127,'20 g',teal,16)+text(90,201,'Sample A',ink,15)+text(230,201,'Sample B',ink,15),
-    'Compare equal volumes. A is ⟦6|0.250⟧ = 24 g/dm³; B is ⟦10|0.500⟧ = 20 g/dm³. Bar heights use the same scale.',220);
+    'Compare equal volumes. Sample A: ⟦6|0.250⟧ = 24 g/dm³. Sample B: ⟦10|0.500⟧ = 20 g/dm³. Bar heights use the same scale.',220);
 }
 export function gridCurrentComparison() {
   return fig('Current at the same transmitted power',

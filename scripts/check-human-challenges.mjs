@@ -312,7 +312,7 @@ assert(knowledgeQuestions.filter(q=>q.figure).length>=6,"Each NEA-unit knowledge
 assert(db.questions.filter(q=>["single","diagram","best"].includes(q.type)&&!q.classification).every(q=>q.options.length===4),"Four-option rule not met");
 load("assets/course-front.js");
 load("human-biology/app.js");
-assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Human Biology · Cambridge OCR AAQ"));
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Cambridge OCR AAQ"));
 for(const unit of db.units)assert(main.innerHTML.includes('href="#challenge/'+unit.id+'"'),"Missing overview link for "+unit.id);
 assert(!main.innerHTML.includes("Continue learning"),"An empty browser should not show a resume panel");
 

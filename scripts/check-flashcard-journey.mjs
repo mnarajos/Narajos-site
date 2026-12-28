@@ -68,11 +68,11 @@ try {
       await more.click(); await card(page); assert.deepEqual((await saved(page, course.active)).original.filter(id => firstSet.includes(id)), [], course.name + ": a second set has none of the first set's cards");
       await page.evaluate(key => localStorage.removeItem(key), course.active);
     } else assert.match(await page.locator(".kr-entry").innerText(), /You are all caught up\. Tick another topic to learn more/, course.name);
-    // The next day the bar on the course home leads straight into the review.
+    // The next day the Flashcards card on the course home leads straight into the review.
     await page.evaluate(([engine, DAY]) => { const key = "narajos-keystone-review-v1-" + engine, all = JSON.parse(localStorage.getItem(key)); for (const r of Object.values(all.cards)) { r.due -= 1.1 * DAY; r.last -= 1.1 * DAY; } localStorage.setItem(key, JSON.stringify(all)); }, [course.engine, DAY]);
-    await openFresh(page, base + course.root); const bar = page.locator(".kr-remind"); await bar.waitFor();
-    assert.equal((await bar.locator("strong").innerText()).trim(), size + " flashcards to review today", course.name);
-    await bar.locator("a").click(); await answer(page, "right"); await card(page);
+    await openFresh(page, base + course.root); const bar = page.locator(".cf-flash").filter({ hasText: "to review today" }); await bar.waitFor();
+    assert.equal((await bar.locator("small").innerText()).trim(), size + " flashcards to review today", course.name);
+    await bar.click(); await answer(page, "right"); await card(page);
     // Leaving keeps the rest of the set.
     await page.locator(".crumb a").first().click(); await page.getByRole("link", { name: "Resume your review (" + (size - 1) + " left)" }).click(); await card(page);
     assert.deepEqual(page.errors, [], course.name); await page.context().close();

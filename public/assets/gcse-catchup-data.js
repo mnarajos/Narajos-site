@@ -931,7 +931,7 @@ modelLayout("decay-half-life", {
   worked: {title: "Find a half-life from two readings", lines: [
     "A source falls from 80 Bq to 20 Bq in 6 hours.",
     "80 → 40 → 20 is two halvings, so two half-lives have passed.",
-    "The half-life is ⟦6 hours|2⟧ = 3 hours."]}});
+    "Divide the time by the number of half-lives: ⟦6|2⟧ = 3. The half-life is 3 hours."]}});
 modelLayout("reaction-profiles", {
   together: "On a reaction profile, compare the energy of the products with the energy of the reactants. Products lower than reactants means energy is transferred to the surroundings (exothermic). Products higher than reactants means energy is transferred in from the surroundings (endothermic). Activation energy is read from the reactants to the peak.",
   worked: {title: "Classify a reaction from its profile", lines: [
@@ -961,7 +961,7 @@ modelLayout("reaction-rate", {
   worked: {title: "Compare two trials", lines: [
     "Trial A makes 9 cm³ of gas in 3 s. Trial B makes 9 cm³ of gas in 5 s.",
     "Both make the same total volume, so the amount of reactant used up is the same.",
-    "Mean rate = ⟦volume of gas|time⟧. Mean rate for A = ⟦9|3⟧ = 3 cm³/s. Mean rate for B = ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
+    "For the mean rate, use: rate = ⟦volume of gas|time⟧. Trial A: ⟦9|3⟧ = 3 cm³/s. Trial B: ⟦9|5⟧ = 1.8 cm³/s. Trial A is faster."]}});
 modelLayout("crude-oil", {
   together: "Fractional distillation separates crude oil into fractions by boiling point, which is a physical change: the molecules stay the same. Cracking is a chemical change: long-chain hydrocarbons are broken into shorter alkanes and alkenes. Alkenes turn bromine water from orange to colourless.",
   worked: {title: "Crack a long hydrocarbon", lines: [
@@ -991,7 +991,7 @@ modelLayout("forces-motion", {
   worked: {title: "Resultant force and acceleration", lines: [
     "A cyclist and bike of total mass 80 kg move right. The driving force is 60 N right and the resistive force is 60 N left. The resultant is 0 N, so the velocity is constant.",
     "The cyclist stops pedalling and the resultant becomes 20 N left.",
-    "F = m a, so a = ⟦F|m⟧ = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
+    "To find the acceleration, rearrange F = m a: acceleration = ⟦F|m⟧ = ⟦20|80⟧ = 0.25 m/s². The acceleration is to the left, opposite to the motion, so the cyclist slows down."]}});
 modelLayout("wave-motion", {
   together: "A wave transfers energy without transferring matter: the particles oscillate about fixed positions while the wave travels. Wave speed = frequency × wavelength. In a transverse wave the oscillation is perpendicular to the direction of travel. In a longitudinal wave it is parallel.",
   worked: {title: "Calculate a wave speed", lines: [
@@ -1035,11 +1035,11 @@ modelLayout("radiation-types", {
     "The mass number falls by 4 to 234. The atomic number falls by 2 to 90.",
     "The new nucleus is thorium-234, written ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He."]}});
 modelLayout("circuit-resistance", {
-  together: "Resistance = ⟦potential difference|current⟧. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Electrical power = potential difference × current, and energy transferred = power × time.",
+  together: "Resistance = ⟦potential difference|current⟧. If the same rise in potential difference gives a smaller rise in current, the resistance has increased. Two equations help here. Electrical power = potential difference × current. Energy transferred = power × time.",
   worked: {title: "Use the filament lamp graph", lines: [
-    "On the graph, the filament lamp carries 2 A at 1 V. V = I R, so R = ⟦V|I⟧ = ⟦1|2⟧ = 0.5 Ω.",
+    "On the graph, the filament lamp carries 2 A at 1 V. Rearrange V = I R to give: R = ⟦V|I⟧ = ⟦1|2⟧ = 0.5 Ω.",
     "At 4 V the current is 4.2 A, so the resistance is ⟦4|4.2⟧ ≈ 0.95 Ω. The filament has warmed, so its resistance has increased.",
-    "At 4 V, P = V I = 4 × 4.2 = 16.8 W. In 5 s, E = P t = 16.8 × 5 = 84 J."]}});
+    "Power at 4 V is 4 × 4.2, which gives 16.8 W. In 5 s the energy transferred is 16.8 × 5, which gives 84 J."]}});
 modelLayout("electromagnetic-spectrum", {
   together: "From long to short wavelength the bands are radio, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. Shorter wavelength means higher frequency. All electromagnetic waves are transverse and travel at the same speed in a vacuum. Ultraviolet, X-rays and gamma rays are ionising, so exposure is limited.",
   worked: {title: "Compare two bands", lines: [

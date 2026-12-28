@@ -60,7 +60,10 @@ try {
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     assert.equal(await feedback.locator('[data-learning-feedback=correct]').count(), 1, `${id}: correct feedback`);
     if (id === 'balanced-moments') await feedback.locator('.frac-eq').first().waitFor();
+    // Units formatting also runs after feedback is drawn; check the settled sentence.
+    await page.waitForTimeout(500);
     const correctFeedback = await feedback.innerText();
+    if (id === 'balanced-moments') assert.match(correctFeedback, /Moment = force × distance\. 12 × 1/, `${id}: the sentence keeps its layout after formatting`);
     await card.getByRole('button', {name: 'Reteach', exact: true}).press('Enter');
     await page.getByRole('button', {name: 'Return to question', exact: true}).first().press('Enter');
     assert(await right.isChecked(), `${id}: correct selection preserved`);
