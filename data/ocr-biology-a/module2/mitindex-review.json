@@ -752,7 +752,7 @@
         "prompt": "Calculate the mitotic index for the clearly classified cells. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.25,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Which described cells are in mitosis, and which clearly classified cells belong in the denominator?"
         ],
@@ -768,7 +768,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.15,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Divide the number of cells in mitosis by the total number of cells counted."
         ],
@@ -784,7 +784,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.2,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Use all 70 clearly classified cells as the denominator."
         ],
@@ -960,113 +960,113 @@
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 20,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 21,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and OCR H420/02 June 2024 Q21(c); individual review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     },
     {
       "position": 22,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.6(d) and PAG1: qualified the copied root-tip sampling, staining or inference; wider practical review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
     }
   ],
   "changes": [
