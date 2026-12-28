@@ -325,9 +325,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Within a gene, exons code for amino acids and are separated by non-coding introns."
 ],
 "a4-ctx4": [
-"Find the familiar idea underneath: transcription and translation, mutation, meiosis, natural selection or classification.",
-"A single-base deletion shifts the reading frame, regrouping later bases into triplets, so the amino acid sequence may change; a substitution changes at most one amino acid.",
-"Natural selection acts on variation that already exists: individuals with an advantageous allele survive and reproduce more, so its frequency rises. Fewer differences in DNA or amino acid sequences show closer relationships."
+"Identify the familiar idea: transcription and translation, mutation, meiosis, natural selection or classification.",
+"A single-base deletion shifts the reading frame and may change the amino acid sequence; a substitution changes at most one amino acid.",
+"Natural selection acts on existing variation: advantageous alleles can increase as their carriers survive and reproduce more.",
+"Fewer differences in DNA or amino acid sequences indicate closer relationships."
 ],
 "a4-dnachrom": [
 "Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
@@ -416,9 +417,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Translation continues until a stop codon is reached."
 ],
 "a4-wordp1": [
-"One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
-"Use the precise word: resolution (not magnification) explains finer detail; allele frequency (not gene frequency) changes in selection; ATP hydrolysis releases energy (never 'produces' it); a mutation changes the base sequence.",
-"Say 'complementary', not 'the same shape': an active site is complementary to its substrate and an antibody is complementary to its antigen."
+"Maltase is an enzyme; maltose is a sugar.",
+"Resolution, not magnification, explains finer detail; allele frequency changes during selection.",
+"ATP hydrolysis releases energy; a mutation changes the DNA base sequence.",
+"An active site is complementary to its substrate, and an antibody to its antigen."
 ],
 "a5-anaerobic": [
 "Without oxygen, pyruvate becomes lactate (in animals and some bacteria) or ethanol and carbon dioxide (in plants and yeast).",
@@ -426,9 +428,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Anaerobic respiration gives much less ATP per glucose than aerobic respiration (2 compared with about 30–32)."
 ],
 "a5-biomass": [
-"Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
-"Biomass can be measured as the mass of carbon or the dry mass of tissue per given area.",
-"The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate."
+"Plants use carbon dioxide to make organic compounds for respiration and biomass.",
+"Biomass can be measured as the mass of carbon or dry mass of tissue per given area.",
+"Calorimetry estimates the energy store in dry biomass by burning it and measuring the temperature rise of a known mass of water.",
+"Heat loss makes calorimetry an estimate."
 ],
 "a5-calvin": [
 "The light-independent reaction happens in the stroma and uses ATP and reduced NADP from the light-dependent reaction.",
@@ -604,9 +607,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The filaments slide past each other without shortening. The I band and H zone shorten and the Z lines move closer, but the A band stays the same."
 ],
 "a6-pacinian": [
-"Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
-"Pressure deforms the lamellae, which stretches the neurone's membrane and opens stretch-mediated sodium ion channels; sodium ions diffuse in, producing a generator potential.",
-"If the generator potential reaches the threshold, an action potential is produced."
+"Receptors respond to specific stimulus types; Pacinian corpuscles detect mechanical pressure.",
+"Connective-tissue layers called lamellae surround the end of a sensory neurone.",
+"Pressure deforms the lamellae and stretches the membrane; stretch-mediated sodium channels open and Na⁺ enters, producing a generator potential.",
+"An action potential is produced if the generator potential reaches threshold."
 ],
 "a6-pass6": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -689,9 +693,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
-"Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
-"At a two-allele locus in Hardy–Weinberg equilibrium, the expected genotype frequencies are p², 2pq and q²; use the phenotype frequency as q² only if it identifies the aa individuals.",
-"Linked genes tend to be inherited together, and crossing over between them can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually produce separate species.",
+"Identify the familiar idea: a genetic cross, Hardy–Weinberg, selection, speciation, competition or succession.",
+"For two alleles in Hardy–Weinberg equilibrium, genotype frequencies are p², 2pq and q²; use a phenotype frequency as q² only if it identifies aa individuals.",
+"Linked genes tend to be inherited together, but crossing over can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually form species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
@@ -760,9 +764,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a7-pedigree": [
-"Use the phenotypes in a family tree to work out genotypes: square = male, circle = female, shaded = affected.",
-"Two unaffected parents with an affected child show the condition is recessive, and both parents must carry the recessive allele.",
-"If both parents are unaffected and a child is affected, the allele is recessive; to show it is autosomal rather than sex-linked, look for an affected daughter with an unaffected father."
+"In a family tree, a square means male, a circle means female, and shading means affected.",
+"Two unaffected parents with an affected child indicate a recessive allele; both parents must carry it.",
+"If both parents are unaffected, an affected daughter supports autosomal rather than sex-linked inheritance."
 ],
 "a7-sexlink": [
 "Genes on the X chromosome are sex-linked.",
@@ -790,9 +794,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
-"Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
-"Increased methylation of DNA inhibits transcription, and decreased acetylation of histones also inhibits transcription. In RNA interference, small RNA molecules bind to complementary mRNA, which is then broken down or not translated.",
-"Bacteria cannot remove introns, so cDNA made from mRNA is used to express human genes in bacteria. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
+"Identify the familiar idea: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
+"Increased DNA methylation and decreased histone acetylation inhibit transcription.",
+"In RNA interference, small RNA binds complementary mRNA, which is broken down or not translated.",
+"Bacteria cannot splice introns, so cDNA from mRNA can be used to express human genes. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
 ],
 "a8-epigen": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription, because appropriate transcription factors are also needed.",
@@ -865,8 +870,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-transfac": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
-"Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
-"A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
+"Transcription factors bind specific DNA base sequences and stimulate or inhibit transcription of a gene.",
+"Oestrogen enters the cell and binds to a receptor; the receptor acts as a transcription factor that activates genes."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",
