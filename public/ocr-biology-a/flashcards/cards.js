@@ -1803,6 +1803,14 @@ window.OcrFlashcards = {
       [
         "hexose",
         "pentose"
+      ],
+      [
+        "DNA polymerase",
+        "RNA polymerase"
+      ],
+      [
+        "co-transport",
+        "co-transporter"
       ]
     ],
     "hintAuto": [
