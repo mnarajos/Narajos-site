@@ -26,7 +26,7 @@ try{
     assert.equal(url.searchParams.get('tier'),'higher',key+': generic Learn retains explicit tier');
     await page.goto(url.href);
     const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor({timeout:10000});
-    const links=more.locator('a[target="_blank"]');
+    const links=more.locator('a[target="_blank"][href*="youtube"]'); // videos only: a simulation link also opens a new tab
     const expected=audit.gcseAddedMappings[key];
     assert.deepEqual(await links.evaluateAll(as=>as.map(a=>({id:new URL(a.href).searchParams.get('v'),start:new URL(a.href).searchParams.get('t')}))),expected.map(v=>({id:v.id,start:v.start?v.start+'s':null})),key);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),key+': reflow');
