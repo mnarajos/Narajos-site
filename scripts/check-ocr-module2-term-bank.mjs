@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-// These are review records, not yet an OCR course filter or a published deck.
+// These records cover reviewed Module 2 terms, not the whole OCR course.
 const bank=JSON.parse(readFileSync('data/ocr-biology-a/module2/dictionary-flashcard-review.json','utf8'));
 const dictionary=JSON.parse(readFileSync('public/dictionary/data.json','utf8')).entries;
 const cards={};
@@ -29,4 +29,4 @@ for(const entry of bank.entries){
   assert(entry.evidence.citation && entry.evidence.notes,`${entry.dictionaryId}: missing evidence context`);
   assert.match(entry.evidence.url,/^https:\/\/www\.ocr\.org\.uk\/Images\//,`${entry.dictionaryId}: expected an OCR source`);
 }
-console.log(`OCR Module 2 evidence review: ${bank.entries.length} definitions and unchanged source-card clues checked; course integration is still pending.`);
+console.log(`OCR Module 2 evidence review: ${bank.entries.length} definitions and unchanged source-card clues checked; the full course still needs review.`);
