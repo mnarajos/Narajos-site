@@ -71,6 +71,7 @@
   const ANIMATIONS = {
     '/ocr-biology-a/module2/enzymes/': [['enzyme-binding', 'Induced fit at the active site']],
     '/ocr-biology-a/module2/diffusion/': [['membrane-simple-diffusion', 'Two routes down a concentration gradient'], ['membrane-channel-protein', 'Two routes down a concentration gradient']],
+    '/ocr-biology-a/module5/homeostasis/': [['own-thermal-imaging-camera', 'When an enzyme']],
   }[page] || [];
   const VIDEOS = {
     'active': [['zn9ypKnhQZA', 'Co-transport']],
