@@ -132,7 +132,12 @@
     var line = el('p', { cls: cls, id: 'ip-line-' + (++lineCount) }), meanings = [];
     text.split(/\b(Accept|Reject|Ignore)\b/).forEach(function (piece, i) {
       if (!piece) return;
-      if (i % 2 === 0) { line.appendChild(rich('span', piece)); return; }
+      if (i % 2 === 0) {
+        // The black Reject box needs no colon after it.
+        var last = line.lastChild;
+        line.appendChild(rich('span', last && last.classList && last.classList.contains('ip-reject') ? piece.replace(/^:\s*/, '') : piece));
+        return;
+      }
       var meaning = el('p', { cls: 'ip-term-def', id: line.id + '-' + i, hidden: '' }, [el('strong', { text: piece + ': ' }), TERMS[piece]]);
       var word = button('ip-term', piece, function () {
         meaning.hidden = !meaning.hidden;
