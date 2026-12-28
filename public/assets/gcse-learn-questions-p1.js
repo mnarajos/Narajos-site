@@ -245,7 +245,7 @@ export const gcseLearnQuestionsP1 = {
     ["It becomes half as large", "The mass halves, but the volume halves too."],
     ["It becomes twice as large", "The volume halves, but the mass halves too."],
     ["It depends on the length of each piece", "Density is a property of the material, not of the size of the piece."]],
-   ["Aluminium has a density of 2.7 g/cm³. What is the mass of 20 cm³ of aluminium?", "54 g", "mass = density × volume = 2.7 × 20 = 54 g.",
+   ["A roll of kitchen foil holds 20 cm³ of aluminium. The density of aluminium is 2.7 g/cm³. What is the mass of the aluminium?", "54 g", "mass = density × volume = 2.7 × 20 = 54 g.",
     ["7.4 g", "You divided the volume by the density. Multiply them."],
     ["0.135 g", "You divided the density by the volume. Multiply them."],
     ["22.7 g", "You added the two numbers. Multiply them."]],

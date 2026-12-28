@@ -691,27 +691,23 @@ export function ionAttraction() {
       `, 340, 220),
     "Every ion attracts all of the oppositely charged ions around it. The dashed lines show forces, not electrons. The lattice continues in all directions.");
 }
+// An ion drawn as a shaded ball with its symbol and charge on it, so no key is needed. "id" keeps gradient names unique.
+const ionBall = (x, y, positive, text, id, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}${positive ? "p" : "n"})" stroke="${positive ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="600" text-anchor="middle" fill="#000">${text}</text>`;
+const ionShades = id => `<defs>${[["p", "#c4daf1"], ["n", "#cbe4bd"]].map(([k, edge]) => `<radialGradient id="${id}${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${edge}"/></radialGradient>`).join("")}</defs>`;
 export function ionLattice() {
-  const ion = (c, r) => { const x = 46 + c * 48, y = 34 + r * 48, pos = (c + r) % 2 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 14 : 20}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; };
   return picture("Part of a giant ionic lattice",
-    diagram("A grid of ions in four rows of four. Small ions marked plus alternate with larger ions marked minus, so that every ion is next to ions of the opposite charge.", `
-      ${[0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => ion(c, r))).join("")}
-      <circle cx="244" cy="62" r="14" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(264, 69, "Na⁺", "start")}
-      <circle cx="244" cy="118" r="20" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(270, 125, "Cl⁻", "start")}
+    diagram("A grid of sodium ions and chloride ions in four rows of four, so that every ion is next to ions of the opposite charge.", `
+      ${ionShades("lat")}${[0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => ionBall(70 + c * 60, 30 + r * 52, (c + r) % 2 === 0, (c + r) % 2 === 0 ? "Na⁺" : "Cl⁻", "lat"))).join("")}
       `, 320, 216),
     "This shows one layer. In the real lattice, there are also ions above and below, so the forces act in all directions.");
 }
 
-// Ions to count: 4 calcium and 8 fluoride, so the simplest ratio is 1 : 2.
+// Ions to count, drawn as a block seen at an angle. Back balls are drawn first and are a little smaller.
 export function ionCountModel() {
-  const ion = (c, r) => { const x = 62 + c * 52, y = 32 + r * 46, pos = (c + r) % 3 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 15 : 19}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; };
+  const balls = [1, 0].flatMap(k => [0, 1].flatMap(row => [0, 1, 2].map(col => { const positive = (col + row + k) % 2 === 0; return ionBall(52 + col * 84 + k * 48, 125 + col * 10 - k * 30 - row * 68, positive, positive ? "Na⁺" : "F⁻", "count", k ? 20 : 22); }))).join("");
   return picture("Ions to count",
-    diagram("Twelve ions in four rows of three. Four are small ions marked plus, which are calcium ions. Eight are larger ions marked minus, which are fluoride ions.", `
-      ${[0, 1, 2, 3].flatMap(r => [0, 1, 2].map(c => ion(c, r))).join("")}
-      <circle cx="236" cy="60" r="15" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(258, 67, "Ca²⁺", "start")}
-      <circle cx="236" cy="116" r="19" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(262, 123, "F⁻", "start")}
-      `, 320, 198),
-    "The model shows how many ions of each kind there are. It does not show their exact places in the lattice.");
+    diagram("A block of twelve ions seen at an angle. Sodium ions and fluoride ions alternate in every direction.", `${ionShades("count")}<path d="M52 57L220 77L268 47L100 27Z" fill="#eef3f7" stroke="#8a949e" stroke-width="1.5"/><path d="M52 125L220 145L220 77L52 57Z" fill="#dde5ec" stroke="#8a949e" stroke-width="1.5"/><path d="M220 145L268 115L268 47L220 77Z" fill="#c3ced9" stroke="#8a949e" stroke-width="1.5"/>${balls}`, 320, 172),
+    "The block is seen at an angle. It has two layers, one behind the other.");
 }
 
 // A small ball and stick model: one cube of sodium chloride, with sodium and chloride ions at alternate corners.
@@ -719,14 +715,12 @@ export function ionBallStick() {
   const at = (i, j, k) => [66 + i * 104 + k * 56, 172 - j * 104 - k * 40];
   const corners = [1, 0].flatMap(k => [0, 1].flatMap(j => [0, 1].map(i => [i, j, k])));
   const sticks = corners.flatMap(([i, j, k]) => [[1, j, k, i], [i, 1, k, j], [i, j, 1, k]].filter(e => e[3] === 0).map(([a, b, c]) => { const [x1, y1] = at(i, j, k), [x2, y2] = at(a, b, c); return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#59636f" stroke-width="3"/>`; })).join("");
-  const balls = corners.map(([i, j, k]) => { const [x, y] = at(i, j, k), pos = (i + j + k) % 2 === 0; return `<circle cx="${x}" cy="${y}" r="${pos ? 13 : 18}" fill="${pos ? "#dce8f5" : "#e3f1dc"}" stroke="${pos ? "#2f5f96" : "#3f6b2a"}" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="19" font-weight="600" text-anchor="middle" fill="#000">${pos ? "+" : "−"}</text>`; }).join("");
+  const balls = corners.map(([i, j, k]) => { const [x, y] = at(i, j, k), positive = (i + j + k) % 2 === 0; return ionBall(x, y, positive, positive ? "Na⁺" : "Cl⁻", "stick"); }).join("");
   return picture("A ball and stick model of sodium chloride",
-    diagram("A cube of eight ions joined by sticks. Small ions marked plus and larger ions marked minus sit at alternate corners.", `
-      ${sticks}${balls}
-      <circle cx="266" cy="70" r="13" fill="#dce8f5" stroke="#2f5f96" stroke-width="2"/>${large(286, 77, "Na⁺", "start")}
-      <circle cx="266" cy="124" r="18" fill="#e3f1dc" stroke="#3f6b2a" stroke-width="2"/>${large(290, 131, "Cl⁻", "start")}
-      `, 340, 204),
-    "This shows eight ions. The real lattice goes on in all directions. Not to scale.");
+    diagram("A cube of eight ions joined by sticks. Sodium ions and chloride ions sit at alternate corners.", `
+      <g transform="translate(36 0)">${ionShades("stick")}${sticks}${balls}</g>
+      `, 320, 204),
+    "The sticks are not covalent bonds. No electrons are shared. Each ion attracts the oppositely charged ions around it, in all directions.");
 }
 
 // 2Mg + O2 -> 2MgO, with the atoms drawn so that they can be counted.
