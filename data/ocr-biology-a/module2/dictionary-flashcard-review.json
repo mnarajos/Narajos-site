@@ -1236,6 +1236,150 @@
       },
       "difference": "No wording difference identified in the cited context.",
       "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1035",
+      "term": "anticodon",
+      "aqaDefinition": "Three bases on tRNA that pair with a complementary mRNA codon.",
+      "ocrDefinition": "Three bases on tRNA that pair with a complementary mRNA codon.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-8",
+      "clue": "A sequence of three bases on tRNA, complementary to a codon",
+      "answer": "anticodon",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/03 June 2025 Q4(a)",
+        "url": "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "notes": "OCR identifies anticodons on tRNA; the existing OCR lesson definition explains complementary pairing."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1036",
+      "term": "codon",
+      "aqaDefinition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
+      "ocrDefinition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-7",
+      "clue": "A sequence of three bases on mRNA that codes for an amino acid",
+      "answer": "codon",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR specifies the triplet genetic code; the existing OCR lesson also identifies stop codons."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1350",
+      "term": "cohesion",
+      "aqaDefinition": "Attraction between particles of the same substance.",
+      "ocrDefinition": "Attraction between particles of the same substance.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a3-21",
+      "clue": "Water molecules sticking to each other by hydrogen bonds",
+      "answer": "cohesion",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a), 3.1.3",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers hydrogen bonding and cohesion in water; the lesson definition is the approved dictionary wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1354",
+      "term": "haploid",
+      "aqaDefinition": "Having one complete set of chromosomes.",
+      "ocrDefinition": "Having one complete set of chromosomes.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-15",
+      "clue": "Describes a cell that has one set of chromosomes",
+      "answer": "haploid",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires haploid cells in meiosis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1355",
+      "term": "independent segregation",
+      "aqaDefinition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "ocrDefinition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-17",
+      "clue": "Homologous pairs lining up and separating randomly in meiosis I",
+      "answer": "independent segregation",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(f–g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires independent assortment and the stages of meiosis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1040",
+      "term": "intron",
+      "aqaDefinition": "A non-coding base sequence within a gene. Introns separate the exons.",
+      "ocrDefinition": "A non-coding base sequence within a gene. Introns separate the exons.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-6",
+      "clue": "A non-coding base sequence within a gene, removed from pre-mRNA",
+      "answer": "intron",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/03 June 2025 Q4(b); specification 6.1.1(b)",
+        "url": "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "notes": "OCR credits removal of introns from RNA; the lesson definition identifies their non-coding sequence."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1391",
+      "term": "totipotent",
+      "aqaDefinition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
+      "ocrDefinition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a8-2",
+      "clue": "Describes early embryo cells able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta",
+      "answer": "totipotent",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/02 June 2025 Q17(c)(i)",
+        "url": "https://www.ocr.org.uk/Images/752492-mark-scheme-biological-diversity.pdf",
+        "notes": "OCR credits totipotency and ability to differentiate into any cell type; the definition retains extra-embryonic tissues."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1044",
+      "term": "transcription",
+      "aqaDefinition": "Making an RNA copy from the base sequence of a DNA strand.",
+      "ocrDefinition": "Making an RNA copy from the base sequence of a DNA strand.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-11",
+      "clue": "The process of making mRNA from a DNA template",
+      "answer": "transcription",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names transcription and its role in polypeptide synthesis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
     }
   ]
 }
