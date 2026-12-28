@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (493 numbers)
+## Files (503 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -522,3 +522,13 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-491.webp` | 960 x 1280 | Dragonfly on a rusty chain, probably a female or young darter. The chain below it is cropped for GCSE c10-corrosion, KS3 chemical reactions and a flashcard. Added 27 December 2026. |
 | `own-492.webp` | 720 x 1280 | Pale ladybird with many spots on a dead flower head. Added 27 December 2026. |
 | `own-493.webp` | 720 x 1280 | Harlequin ladybird with many spots on a buddleia leaf. Added 27 December 2026. |
+| `own-494.webp` | 960 x 1280 | Peacock butterfly with wings open on a white window frame. Possible use: eyespots, insect structure. Added 28 December 2026. |
+| `own-495.webp` | 960 x 1280 | Red admiral butterfly with wings open on paving. Possible use: classification, variation between species. Added 28 December 2026. |
+| `own-496.webp` | 960 x 1280 | Peacock butterfly and a green thick-legged flower beetle on a hogweed flower head. Used: cropped as panel A of the GCSE b7-communities composite. Added 28 December 2026. |
+| `own-497.webp` | 1280 x 1280 | Brown and orange butterfly, probably a meadow brown, on a corn marigold among daisy-like flowers, with a corncockle in front. Used: panel B of the b7-communities composite. Added 28 December 2026. |
+| `own-498.webp` | 960 x 1280 | Skipper butterfly (small or Essex, not told apart) on a corncockle flower. Used: panel C of the b7-communities composite. Added 28 December 2026. |
+| `own-499.webp` | 1280 x 1280 | Peacock butterfly on lilac flower spikes, probably anise hyssop. Possible use: pollination, eyespots. Added 28 December 2026. |
+| `own-500.webp` | 960 x 1280 | Owl butterfly (probably a Caligo species) with wings open, feeding on an orange slice; a second butterfly on the stem. Possible use: with the underside (no. 032), two views of one kind of butterfly. Added 28 December 2026. |
+| `own-501.webp` | 1280 x 960 | Two black and white swallowtails joined while mating, probably citrus swallowtails. Used: GCSE b6-repro (sexual reproduction). Added 28 December 2026. |
+| `own-502.webp` | 1280 x 1280 | Giant swallowtail, wings open, against mesh and white framing. Species probable. Possible use: symmetry, insect structure. Added 28 December 2026. |
+| `own-503.webp` | 960 x 1280 | Butterfly with black, cream and pale blue-white patches, probably a clipper (Parthenos sylvia), with worn wing edges. Possible use: classification, variation. Added 28 December 2026. |

@@ -815,3 +815,7 @@ Dr Narajos' own material, bank nos. 446, 452, 456 and 459: `fossil-fish-on-slab`
 ## Ladybirds, aphid clip and rusty chain: added 27 December 2026
 
 The owner's own photographs and video, credited as such. The harlequin composite, the rusty chain (replacing a Commons photograph in GCSE, KS3 and a flashcard), a cardinal beetle flashcard and the aphid clip. Clip muted and metadata removed.
+
+## Butterflies: added 28 December 2026
+
+The owner's own photographs, credited as such: a three-panel composite of butterflies on flowers (b7-communities), a mating pair of swallowtails (b6-repro) and an owl butterfly eyespot (b7-adapt). Two clips banked, muted and metadata removed.
