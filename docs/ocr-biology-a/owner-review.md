@@ -15,7 +15,7 @@ The first complete working lesson linked in each later module is:
 | 5 | Principles of homeostasis | `/ocr-biology-a/module5/homeostasis/` |
 | 6 | Biomass and its energy | `/ocr-biology-a/module6/biomass/` |
 
-Module 3 intentionally reuses the same model-cell copy linked from Module 2. Its OCR examples connect root hair cells, alveoli and gills to exchange-surface features. Module 4 retains its original question positions and adds OCR-specific practice on phagocytes and blood-film work. These are first lessons, not complete modules. Routes are labelled In development, remain hidden from the public course navigation and carry `noindex`.
+Module 3 intentionally reuses the same model-cell copy linked from Module 2. Its OCR examples connect root hair cells, alveoli and gills to exchange-surface features. Module 4 retains its original question positions and adds OCR-specific practice on phagocytes and blood-film work. These are first lessons, not complete modules. Most lesson routes are labelled In development and carry `noindex`. The three initial cell lessons and their course-index entries still need visible In development labels; that work is being coordinated on #1642. The course is not merged into the live site.
 
 The current review includes individual question-bank checks, source/generator checks, browser journeys at phone and desktop widths, and separate OCR/AQA saved progress checks. The four later-module lessons have Learn, Revise and Challenge routes, and source and accessibility checks. Detailed evidence and the limits of each check are recorded in the pull requests and review notes.
 

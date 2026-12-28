@@ -11,7 +11,8 @@ window.OcrLessonCopy = {
       "The chemical energy store in dry biomass can be estimated using <b>calorimetry</b>: the sample is burned and the temperature rise of a known mass of water is measured.",
       "To find dry mass, heat the sample without burning it, then reweigh until the mass stays <b>constant</b>.",
       "<b>Biomass</b> is the mass of living and/or dead biological material in a specified group or area.",
-      "The efficiency of biomass transfer between trophic levels can be calculated using:<br><b>Efficiency = biomass transferred ÷ biomass intake × 100</b><br>Use the same units for both biomass values."
+      "The efficiency of biomass transfer between trophic levels can be calculated using:<br><b>Efficiency = biomass transferred ÷ biomass intake × 100</b><br>Use the same units for both biomass values.",
+      "Human activities can alter biomass transfer. For example, keeping farm animals warm in cold conditions can reduce the energy they use to maintain body temperature, potentially increasing the proportion of food converted to animal biomass. Heating has costs and environmental effects; animal welfare must also be considered."
     ],
     "gate": "Dry mass reduces variation caused by water content and helps compare the energy stored in biological material.",
     "st": 1,
@@ -24,7 +25,8 @@ window.OcrLessonCopy = {
     "The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate.",
     "For biomass transfer between trophic levels, use:",
     "Efficiency = biomass transferred ÷ biomass intake × 100",
-    "Use the same units for both biomass values."
+    "Use the same units for both biomass values.",
+    "Humans can alter biomass transfer; for example, keeping farm animals warm can reduce energy needed for thermoregulation. Consider heating costs, environmental effects and welfare."
   ],
   "challenge": {
     "teaching": "<p>Plants make organic compounds from carbon dioxide; some sugars are respired and some are used to make biological molecules that form biomass. Biomass can be measured as mass of carbon or dry mass of tissue per area. The chemical energy in dry biomass can be estimated by calorimetry: burn a sample and measure the temperature rise of a known mass of water. The specific heat capacity of water is 4.2 J g⁻¹ °C⁻¹. Energy transferred (J) = mass of water (g) × 4.2 J g⁻¹ °C⁻¹ × temperature rise (°C).</p>",

@@ -16,7 +16,8 @@
       "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
       "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
       "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes.",
-      "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety."
+      "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety.",
+      "Neurological research examples include <b>Parkinson’s disease</b>, in which dopamine-producing nerve cells are lost, and <b>Alzheimer’s disease</b>, which damages nerve cells involved in memory and other functions. Stem cells can help researchers study these conditions and investigate possible treatments; this does not mean a stem-cell cure has been established."
     ],
     "gate": "Most nucleated body cells share the same genome; specialisation depends on which genes are expressed.",
     "st": 1,
@@ -321,6 +322,34 @@
       "a": 0,
       "why": "Plant meristems provide cells that can differentiate into tissues such as xylem and phloem.",
       "hint": "Look for the transport tissues of a plant."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is associated with Parkinson’s disease?",
+      "opts": [
+        "loss of dopamine-producing nerve cells",
+        "loss of red blood cells",
+        "conversion of nerve cells into starch",
+        "replacement of all neurons by bacterial cells"
+      ],
+      "a": 0,
+      "why": "Parkinson’s disease is associated with loss of dopamine-producing nerve cells. Stem-cell research is investigating these conditions; it should not be described as an established cure.",
+      "hintPrompt": "Consider the type of cell involved in the nervous system."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is associated with Alzheimer’s disease?",
+      "opts": [
+        "damage to nerve cells involved in memory and other functions",
+        "damage only to root hair cells",
+        "conversion of nerve cells into starch",
+        "replacement of all neurons by bacterial cells"
+      ],
+      "a": 0,
+      "why": "Alzheimer’s disease is associated with damage to nerve cells involved in memory and other functions. Stem-cell research is investigating these conditions; it should not be described as an established cure.",
+      "hintPrompt": "Consider the type of cell involved in the nervous system."
     }
   ],
   "photos": {
@@ -417,6 +446,16 @@
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
       "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example."
     }
   ]
 }
