@@ -176,7 +176,22 @@
     "SCI-1834",
     "SCI-1835",
     "SCI-1109",
-    "SCI-0581"
+    "SCI-0581",
+    "SCI-1155",
+    "SCI-1467",
+    "SCI-1548",
+    "SCI-1414",
+    "SCI-1170",
+    "SCI-0574",
+    "SCI-1052",
+    "SCI-0095",
+    "SCI-0933",
+    "SCI-1836",
+    "SCI-1837",
+    "SCI-1838",
+    "SCI-1839",
+    "SCI-1840",
+    "SCI-1841"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -542,6 +557,104 @@
     {
       "id": "SCI-1103",
       "lessonId": "unsaturated-fatty-acid"
+    }
+  ],
+  "laterLessonMatches": [
+    {
+      "id": "SCI-1155",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "antigen",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "id": "SCI-1467",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagocytosis",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "id": "SCI-1548",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagocyte",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "id": "SCI-1414",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "lysozyme",
+      "evidence": "OCR H420 specification 4.1.1(e)"
+    },
+    {
+      "id": "SCI-1170",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "homeostasis",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "id": "SCI-0574",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "negative-feedback",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "id": "SCI-1052",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "positive-feedback",
+      "evidence": "OCR H420 specification 5.1.1(c)"
+    },
+    {
+      "id": "SCI-0095",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "biomass",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "id": "SCI-0933",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "trophic-level",
+      "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "id": "SCI-1836",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "phagosome",
+      "evidence": "OCR H420 specification 4.1.1(e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1837",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "opsonin",
+      "evidence": "OCR H420 specification 4.1.1(e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1838",
+      "lessonFile": "public/ocr-biology-a/module4/phagocytosis/vocabulary.js",
+      "lessonId": "cytokine",
+      "evidence": "OCR H420 specification 4.1.1(e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1839",
+      "lessonFile": "public/ocr-biology-a/module5/homeostasis/vocabulary.js",
+      "lessonId": "set-point",
+      "evidence": "OCR H420 specification 5.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1840",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "calorimetry",
+      "evidence": "OCR H420 specification 6.3.1(b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1841",
+      "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
+      "lessonId": "photoautotroph",
+      "evidence": "OCR H420 specification 6.3.1(b)",
+      "new": true
     }
   ]
 }
