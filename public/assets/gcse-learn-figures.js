@@ -277,7 +277,13 @@ export function statesDensity() {
 }
 
 // The names of the changes of state. Heating runs along the top, cooling along the bottom.
-export function stateChanges() {
+// The chemistry lesson leaves out sublimating, so the top arrow is dropped and the drawing moves up.
+export function chemistryStateChanges() {
+  return stateChanges(false);
+}
+
+export function stateChanges(sublimation = true) {
+  const top = sublimation === false ? 50 : 0;
   const HOT = "#b4540a", COLD = "#2f6db0";
   const word = (x, y, value) => lab(x, y, value).replace('font-size="17"', 'font-size="19"');
   const mini = (x, balls) => `<rect x="${x}" y="112" width="62" height="56" rx="4" fill="${BOXFILL}" stroke="${BOXEDGE}" stroke-width="2"/>${balls.map(([a, b]) => ball([x + a, 112 + b])).join("")}`;
@@ -285,17 +291,19 @@ export function stateChanges() {
   const solid = [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => [11 + c * 13, 9 + r * 12.8]));
   const liquid = [[9, 47], [22, 48], [35, 46], [48, 48], [14, 35], [28, 34], [41, 35], [53, 34], [9, 22], [22, 21], [36, 22], [50, 21], [29, 9]];
   const gas = [[12, 12], [46, 10], [30, 30], [52, 44], [11, 46]];
+  const over = `
+      <path d="M22 108V44Q22 34 34 34H286Q298 34 298 44V96" fill="none" stroke="${HOT}" stroke-width="2.6"/><path d="M298 108L291 94H305Z" fill="${HOT}"/>
+      ${word(160, 26, "Sublimating")}`;
   return picture("The names of the changes of state",
-    diagram("Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, and a long arrow from solid to gas is sublimating. Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.", `
+    diagram(`Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, ${top ? "" : "and a long arrow from solid to gas is sublimating. "}Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.`, `
       ${mini(4, solid)}${mini(129, liquid)}${mini(254, gas)}
       ${word(35, 190, "Solid")}${word(160, 190, "Liquid")}${word(285, 190, "Gas")}
-      <path d="M22 108V44Q22 34 34 34H286Q298 34 298 44V96" fill="none" stroke="${HOT}" stroke-width="2.6"/><path d="M298 108L291 94H305Z" fill="${HOT}"/>
-      ${word(160, 26, "Sublimating")}
+<g transform="translate(0 ${-top})">${top ? "" : over}
       ${arc(52, 142, 108, -13, HOT)}${arc(178, 268, 108, -13, HOT)}
       ${word(96, 78, "Melting")}${word(222, 78, "Boiling")}
       ${arc(268, 178, 198, 13, COLD)}${arc(142, 52, 198, 13, COLD)}
       ${word(226, 244, "Condensing")}${word(94, 244, "Freezing")}
-      `, 320, 254),
+      </g>`, 320, 254 - top),
     "Orange arrows show heating. Blue arrows show cooling. A liquid can also evaporate at a temperature below its boiling point.");
 }
 

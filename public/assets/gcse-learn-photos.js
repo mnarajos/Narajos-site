@@ -1003,7 +1003,7 @@ export const gcseLearnPhotos = {
 const rateDrawings = {
   "c2-bonds": [{after: 3, build: threeBonds}],
   "c2-ionic": [{after: 0, build: ionicTransfer}],
-  "c2-states": [{after: 0, build: stateChanges}],
+  "c2-states": [{after: 0, build: chemistryStateChanges}],
   "c2-covalent2": [{after: 1, build: weakForces}],
   "c7-cracking": [{after: 1, build: crackingMolecules}],
   "c3-gasvol": [{after: 0, build: gasVolumes}],
