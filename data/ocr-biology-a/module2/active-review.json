@@ -1029,11 +1029,10 @@
     ]
   },
   "takeHome": [
-    "Facilitated diffusion is passive. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins have different roles.",
-    "Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
-    "In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
-    "Active transport uses ATP and a carrier protein to move a substance against its concentration gradient.",
-    "Endocytosis brings materials into a cell in vesicles; exocytosis releases vesicle contents outside the cell. Both use ATP as an immediate source of energy."
+    "Facilitated diffusion is passive; active transport uses carriers and ATP to move substances against a concentration gradient.",
+    "The sodium–potassium pump uses ATP directly to maintain the sodium gradient.",
+    "Sodium moves down its gradient in co-transport, driving glucose against its concentration gradient.",
+    "Endocytosis and exocytosis move substances in vesicles and use ATP."
   ],
   "sourceExamTraps": [
     {

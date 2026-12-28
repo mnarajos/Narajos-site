@@ -20,8 +20,9 @@ window.OcrGeneCopy = {
     "qs": []
   },
   "takeHome": [
-    "Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
-    "A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP is used to attach each amino acid to its tRNA.",
+    "Translation occurs at ribosomes; mRNA codons pair with complementary tRNA anticodons.",
+    "Each tRNA carries a specific amino acid; ATP is used to attach it.",
+    "Peptide bonds join amino acids; the ribosome moves along the mRNA.",
     "Translation continues until a stop codon is reached."
   ]
 };

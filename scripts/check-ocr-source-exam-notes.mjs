@@ -20,7 +20,7 @@ for (const [source, route, global, content] of lessons) {
   const context = { window: {} };
   vm.runInNewContext(readFileSync(`public/ocr-biology-a/module2/${route}`, 'utf8'), context);
   const notes = context.window[global]?.takeHome;
-  assert(Array.isArray(notes) && notes.some(note => content.test(note)), `${source}: exam-note teaching is visible in take-home messages`);
+  assert(Array.isArray(notes) && content.test(notes.join(' ')), `${source}: exam-note teaching is visible across the take-home messages`);
 }
 const enzymeReview = JSON.parse(readFileSync('data/ocr-biology-a/module2/enzymes-review.json', 'utf8'));
 assert(enzymeReview.questions.some(q => /denatured, not killed/i.test(q.why || '')), 'The enzymes question feedback retains the denaturation distinction');

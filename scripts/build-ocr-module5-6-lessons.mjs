@@ -24,8 +24,17 @@ for(const cfg of configs){
  out['trial.js']=trial;
  const entries=structuredClone(j.vocabulary);for(const e of entries){e.catchup=path;e.sources=['https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf',...(e.sources||[]).filter(url=>url.startsWith('https://openstax.org/'))]}
  out['vocabulary.js']='// OCR working word help based on the pinned AQA source.\n(function(){"use strict";if(window.ocrSlug&&window.ocrSlug!=='+JSON.stringify(cfg.slug)+')return;const entries='+JSON.stringify(entries)+';const vocabulary=window.NarajosVocabularyEngine.create({entries,preferenceKey:"narajos.ocr-a.biology.cells.vocabulary.v1",dictionaryCards:false,catchupHref:href=>href});window.NarajosVocabulary={append:vocabulary.append};window.ALevelVocabulary=vocabulary;})();\n';
- const traps=structuredClone(source.examTraps);if(traps.length){const e=traps[0];e.ask='Which addition makes the drying method more reliable?';e.fb[3]='This does not show whether further mass is being lost during drying.';e.hint='How could repeated heating and weighing show whether the measured mass has stopped changing?';e.why='Repeated heating and weighing to constant measured mass suggests little further mass is being lost within the balance’s resolution.';}
- out['exam-tips.js']='/* Adapted copied source practice. */\nwindow.OcrExamTrapKey='+JSON.stringify(cfg.module+'-'+cfg.slug)+';window.OcrExamTraps={['+JSON.stringify(cfg.module+'-'+cfg.slug)+']:'+JSON.stringify(traps)+'};\n';
+ const traps=cfg.id==='biomass'?[{
+  exam:'How can a student estimate a change in plant biomass over time?',marks:1,
+  ask:'Choose the most suitable measurement.',
+  opts:['Measure the wet mass once','Measure dry mass at different times','Count only the leaves once','Measure the volume of water in the soil'],a:1,
+  fb:['One wet-mass measurement does not show how biomass changes over time.',null,'One leaf count does not measure biomass over time.','Soil water volume is not plant biomass.'],
+  hint:'Which measurement removes variation in water content, and when must it be taken?',
+  why:'Measuring dry mass at different times allows the change in biomass to be estimated.',
+  write:'Measure the dry mass of plant samples at different times.',
+  from:'Original practice informed by OCR H420/02 October 2021 Q17(a)(ii), which credits measuring changes in dry mass over time. https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf'
+ }]:[];
+ out['exam-tips.js']='/* Original OCR-evidenced practice, where available. */\nwindow.OcrExamTrapKey='+JSON.stringify(cfg.module+'-'+cfg.slug)+';window.OcrExamTraps={['+JSON.stringify(cfg.module+'-'+cfg.slug)+']:'+JSON.stringify(traps)+'};\n';
  let revise=readFileSync('public/ocr-biology-a/cells/revise/index.html','utf8');
  revise=revise.replaceAll('https://narajos.com/ocr-biology-a/cells/revise/','https://narajos.com'+path+'revise/');
  revise=replace(revise,'"model-cell":"sav"','"model-cell":"sav",'+JSON.stringify(cfg.slug)+':'+JSON.stringify(cfg.id));

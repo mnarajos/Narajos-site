@@ -24,10 +24,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "The initial rate is the gradient of a tangent drawn at time 0."
 ],
 "a1-enzymes": [
-"An enzyme lowers the activation energy of its reaction.",
-"The tertiary structure sets the shape and chemical environment of the active site, so a complementary substrate binds and forms an enzyme–substrate complex.",
-"In the induced-fit model the active site changes shape slightly as the substrate binds, straining bonds in the substrate; models changed from lock and key to induced fit as new evidence was found.",
-"The enzyme lowers the activation energy because the substrate binds to the complementary active site, forming an enzyme–substrate complex."
+"Enzymes lower activation energy and are not used up in the reactions they catalyse.",
+"Substrates bind to complementary active sites, forming enzyme–substrate complexes.",
+"In induced fit, binding changes the shape of the active site."
 ],
 "a1-lipids": [
 "A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
@@ -106,9 +105,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Viruses enter cells when attachment proteins bind to complementary receptor proteins on the cell; water moves by osmosis from a less negative to a more negative water potential."
 ],
 "a2-diffusion": [
-"Diffusion is the net movement of molecules down a concentration gradient and does not use ATP.",
+"Diffusion is the net movement of particles from higher to lower concentration.",
 "Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
-"Sodium ions and glucose cannot pass through the hydrophobic tails, so they need a protein channel or carrier."
+"Simple and facilitated diffusion are passive and do not directly use ATP."
 ],
 "a2-euk": [
 "Each organelle has a job, so link structure to function.",
@@ -606,9 +605,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The AVN delays the electrical activity so the atria finish contracting before the ventricles start."
 ],
 "a6-homeo": [
-"Homeostasis uses physiological control systems to keep the internal environment within restricted limits; core temperature and blood pH must be stable because they affect enzymes, and blood glucose must be stable to supply respiration and keep a stable water potential.",
-"Negative feedback: the body responds to return the condition to its set point; having separate mechanisms for changes in each direction gives a greater degree of control.",
-"Positive feedback amplifies a change, for example the opening of more sodium channels during an action potential."
+"Homeostasis keeps internal conditions within restricted limits using control systems.",
+"Receptors detect changes; effectors produce responses.",
+"Negative feedback moves a changed condition back towards its set point.",
+"Positive feedback amplifies a change, for example as sodium channels open during an action potential."
 ],
 "a6-hrcontrol": [
 "Heart rate is controlled by a centre in the medulla oblongata of the brain; chemoreceptors in the aorta and carotid arteries detect changes in blood pH (caused by carbon dioxide) and pressure receptors in the same arteries detect changes in blood pressure.",
