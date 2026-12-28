@@ -368,7 +368,7 @@ window.OcrOsmosisCopy = {
       "challenge-animal-investigation": {
         "route": "challenge",
         "title": "Plan an animal-cell investigation",
-        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning activity, not a practical endorsement or an instruction to collect blood. Any real practical must use the centre’s approved materials and procedure.</p>",
+        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning exercise.</p>",
         "prompt": "Plan how to investigate how solution water potential affects the proportion of intact red blood cells. Explain how you would make the comparison fair and improve confidence in the result.",
         "kind": "written",
         "hints": [
