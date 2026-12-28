@@ -110,7 +110,7 @@ var notes={
   },
   "f172": {
     "a1": {
-      "title": "Genetics foundations",
+      "title": "Genes and chromosomes",
       "lines": [
         "DNA carries genetic information. A gene is a DNA sequence that can contribute to a functional product.",
         "Alleles are versions of a gene. Typical human body cells have paired homologous chromosomes.",
@@ -327,6 +327,10 @@ function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed
 const focusedLessons={
  "f170/3.3.3.pregnancy":{area:"a3",section:"3.3.3",title:"How can later pregnancy affect different people?",practice:"3.3.3",lines:["Compare biological changes with individual circumstances."]},
  "f171/5.2.method": {area:"a5",section:"5.2",title:"Choosing a feasible research method",practice:"a5",lines:["Match the evidence collected to the question and the resources available."]},
+ "f172/a1.meiosis":{area:"a1",section:"a1",title:"Meiosis and variation",practice:"a1",lines:["Follow one pair of chromosomes through meiosis."]},
+ "f172/a1.mitosis":{area:"a1",section:"a1",title:"Comparing mitosis and meiosis",practice:"a1",lines:["Compare what the daughter cells receive."]},
+ "f172/a1.dna":{area:"a1",section:"a1",title:"DNA and making proteins",practice:"a1",lines:["Copying DNA, making proteins and protecting chromosome ends."]},
+ "f172/a1.expression":{area:"a1",section:"a1",title:"Gene expression",practice:"a1",lines:["Why cells with the same genes can differ."]},
  "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
@@ -788,7 +792,7 @@ function areaRows(unit,a,compact=false){
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
  const close=()=>{if(open){out+='</ul>';open=false;}};
  items.forEach(item=>{
-  let label=item.num,title=item.title,sub=item.sub,head="";
+  let label=item.num,title=unit==="f172"&&item.id==="a1"?"Genes and chromosomes":item.title,sub=item.sub,head="";
   if(hasSpec){
    const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
    const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
@@ -1187,7 +1191,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   render('<div class="k-wrap k-catchup-concept" data-unit="'+esc(unit)+'">'+breadcrumb+'<h1>'+esc(topic)+'</h1>'+routes+holding+'</div>');
   return;
  }
- if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
+ if(scope!==id&&!focus&&unit!=="f170"&&!/^lesson-/.test(scope||""))label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
  var related=relatedLinks(unit,id,origin,practice,label,resume);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
  var learningContext=unit.toUpperCase()+" · Learn";
