@@ -30,14 +30,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "The enzyme lowers the activation energy because the substrate binds to the complementary active site, forming an enzyme–substrate complex."
 ],
 "a1-lipids": [
-"A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
-"In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
-"Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+"Triglycerides contain glycerol and three fatty acids joined by ester bonds through condensation.",
+"Saturated fatty acids have no carbon–carbon double bonds. Unsaturated fatty acids have at least one.",
+"Phospholipids have hydrophilic heads and hydrophobic tails that form bilayers in water.",
+"Triglycerides are insoluble, so they do not affect water potential; their oxidation releases energy for ATP synthesis."
 ],
 "a1-monopoly": [
-"A monomer is a small unit that can join to others; a polymer is many monomers linked together. The key monomers are monosaccharides, amino acids and nucleotides.",
-"Condensation joins molecules by a covalent bond and releases water; hydrolysis uses water to break that bond.",
-"Hydrolysis uses a molecule of water to break a covalent bond; the water supplies the H and OH to the two products."
+"Monomers join to form polymers; examples include monosaccharides, amino acids and nucleotides.",
+"Condensation joins molecules with a covalent bond and releases water.",
+"Hydrolysis uses water to break a covalent bond."
 ],
 "a1-nucleic": [
 "DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
@@ -56,10 +57,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a1-polysac": [
-"Starch and glycogen are made of α-glucose units and store energy: they are insoluble, so they do not affect water potential, they are compact and they are easily hydrolysed to glucose.",
-"Glycogen is more highly branched than starch, so there are more ends for enzymes to hydrolyse and glucose is released rapidly.",
-"Cellulose is made of β-glucose, with alternate molecules inverted to give long straight chains; hydrogen bonds between parallel chains form microfibrils that strengthen plant cell walls.",
-"Glycogen has more branches, so enzymes act at more ends and release glucose faster."
+"Starch and glycogen are compact α-glucose energy stores; they are insoluble and do not affect cell water potential.",
+"Glycogen is highly branched, providing many ends for rapid hydrolysis and glucose release.",
+"Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into microfibrils that strengthen cell walls."
 ],
 "a1-proteins": [
 "Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
@@ -73,10 +73,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Each daughter molecule contains one original template strand and one newly synthesised strand."
 ],
 "a1-sugars": [
-"Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
-"Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
-"Glucose has two isomers: α-glucose has the OH on carbon 1 below the ring, β-glucose has it above.",
-"A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction."
+"Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
+"Maltose contains two α-glucose units; sucrose contains glucose and fructose; lactose contains glucose and galactose.",
+"α- and β-glucose differ in the position of the OH group on carbon 1.",
+"Hydrolysis uses water to break glycosidic bonds."
 ],
 "a1-tests": [
 "Reducing sugars: heat with Benedict's reagent; a brick-red precipitate is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
