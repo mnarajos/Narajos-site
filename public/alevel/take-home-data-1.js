@@ -531,9 +531,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Action potentials are all-or-nothing; a stronger stimulus increases their frequency, not their size."
 ],
 "a6-adh": [
-"The hypothalamus detects blood water potential becoming more negative and ADH, made in the hypothalamus, is released from the posterior pituitary.",
-"ADH binds to receptors on cells of the distal convoluted tubule and collecting duct, making their membranes more permeable to water, so more water is reabsorbed by osmosis and a small volume of concentrated urine is produced.",
-"When blood water potential becomes less negative, less ADH is released (negative feedback). The loop of Henle helps establish the gradient in the medulla; ADH changes duct permeability."
+"The hypothalamus detects more negative blood water potential; ADH made there is released from the posterior pituitary.",
+"ADH binds receptors on distal convoluted tubule and collecting duct cells, making their membranes more permeable to water.",
+"More water is reabsorbed by osmosis, producing a small volume of concentrated urine; less ADH is released as water potential becomes less negative (negative feedback).",
+"The loop of Henle helps establish the medullary gradient; ADH changes duct permeability."
 ],
 "a6-ctx6": [
 "Find the familiar idea underneath: action potentials, synaptic transmission, receptors, muscle contraction or homeostasis.",
