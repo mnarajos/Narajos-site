@@ -1,0 +1,27 @@
+/* OCR A course front, matched to the AQA A-level front. */
+body.ocr-front>header{display:flex;align-items:center;padding:.55rem 1rem;border-top:3px solid #c46a2b;border-bottom:1px solid var(--line)}
+.ocr-front #site-home{display:none}
+.ocr-front .ocr-brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;line-height:1.15}
+.ocr-front .ocr-brand>span{display:flex;flex-direction:column}
+.ocr-front .ocr-eyebrow{font-size:.72rem;letter-spacing:.04em;color:var(--muted)}
+.ocr-front .ocr-brand .logo{width:2.3em;height:1.45em;flex:none}
+.ocr-front .ocr-greet{margin:1rem 0 0;font-weight:700;color:#8a4a12}
+.ocr-front h1{font-size:1.6rem;line-height:1.2;margin:.15rem 0 .8rem}
+.ocr-squiggle{display:block;width:150px;height:10px;margin-top:.3rem;fill:none;stroke:#e8782c;stroke-width:3;stroke-linecap:round}
+.ocr-front .ocr-note{color:var(--muted);margin:0 0 1rem}
+.ocr-front .course-module{margin:.5rem 0 2rem}
+.ocr-front .course-module[hidden],.ocr-home[hidden]{display:none}
+.ocr-front .ocr-back a{display:inline-flex;align-items:center;min-height:44px}
+.ocr-cards{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.6rem}
+.ocr-card{display:flex;gap:.8rem;align-items:center;min-height:56px;padding:.7rem 1rem;border:1px solid var(--line);border-left:4px solid var(--m);border-radius:12px;background:color-mix(in srgb,var(--m) 9%,var(--card));color:var(--ink);text-decoration:none;font-weight:700}
+.ocr-card .ocr-code,.ocr-front h1 .ocr-code{color:var(--m);white-space:nowrap}
+.ocr-front h1 .ocr-code{display:block;font-size:1rem}
+.ocr-card small{display:block;font-weight:400;color:var(--muted)}
+.ocr-front .course-topic{background:none;border:0;padding:0;margin:1.4rem 0}
+.ocr-front .course-topic h3{font-size:1.05rem;margin:0 0 .5rem}
+.ocr-front .lesson-list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.ocr-front .lesson-list li{margin:0}
+.ocr-front .lesson-list a{display:flex;align-items:center;min-height:52px;padding:.6rem 1rem;border:1px solid var(--line);border-left:4px solid var(--m);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.ocr-front .ocr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ocr-front a:focus-visible{outline:3px solid #a34b1c;outline-offset:3px}
+.ocr-m1{--m:#0f6b66}.ocr-m2{--m:#2b5ca8}.ocr-m3{--m:#a8324a}.ocr-m4{--m:#6a4aa8}.ocr-m5{--m:#2e7d32}.ocr-m6{--m:#a04a14}
