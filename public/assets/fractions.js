@@ -302,7 +302,11 @@
     var lead=text.slice(0,start), tail=text.slice(start+core.length);
     var inlineEl=function(n){return n && n.nodeType===1 && n.nodeName!=='BR' && /^inline/.test(getComputedStyle(n).display) && !/(^| )(frac-eq|rxn-eq)( |$)/.test(n.className);};
     if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(lead) || !/^\s*($|[.:;!?,\n])/.test(tail)) return;
-    if ((!lead.trim() && inlineEl(tn.previousSibling)) || (!tail.trim() && inlineEl(tn.nextSibling))) return;
+    /* units-together.js may have moved this text into its own wrapper, so look past the wrapper for the neighbours.
+       Without this, a sentence that was kept whole is broken up a moment after it appears. */
+    var host=tn.parentNode.classList&&tn.parentNode.classList.contains('units-together-host')?tn.parentNode:null;
+    var before=tn.previousSibling||(host&&host.previousSibling), after=tn.nextSibling||(host&&host.nextSibling);
+    if ((!lead.trim() && inlineEl(before)) || (!tail.trim() && inlineEl(after))) return;
     var frag=document.createDocumentFragment();
     if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
     var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);
