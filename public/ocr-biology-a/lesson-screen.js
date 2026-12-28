@@ -71,21 +71,31 @@
   const ANIMATIONS = {
     '/ocr-biology-a/module2/enzymes/': [['enzyme-binding', 'Induced fit at the active site']],
     '/ocr-biology-a/module2/diffusion/': [['membrane-simple-diffusion'], ['membrane-channel-protein']],
-    '/ocr-biology-a/module2/osmosis/': [['osmosis-utube-ks5']],
+    '/ocr-biology-a/module2/osmosis/': [['osmosis-utube-ks5'], ['osmosis-red-blood-cells-ks5'], ['osmosis-plant-cells-ks5']],
+    '/ocr-biology-a/module5/homeostasis/': [['own-thermal-imaging-camera']],
   }[page] || [];
-  const VIDEO = { '/ocr-biology-a/module2/active/': ['zn9ypKnhQZA', 'Co-transport'] }[page];
-  if (VIDEO) {
+  const VIDEOS = {
+    'active': [['zn9ypKnhQZA', 'Co-transport']],
+    'enzyme-factors': [['53lF5xi-eWk', 'Factors affecting enzyme activity']],
+    'enzyme-inhibitors': [['53lF5xi-eWk', 'Enzyme concentration and inhibitors']],
+    'meiosis': [['EoA82wF_dhQ', 'Meiosis']],
+    'meiosis-variation': [['EoA82wF_dhQ', 'Meiosis and genetic variation']],
+    'mitindex': [['nKRT0zWEEGw', 'Root-tip squash and mitotic index']],
+    'gene-transcription': [['7ghUcw1c9ws', 'Transcription and RNA processing']],
+    'gene-translation': [['7ghUcw1c9ws', 'Protein synthesis'], ['gG7uCskUOrA', 'Follow a tRNA through the ribosome (1:48 to 2:20)', '&t=108s']],
+  }[page.replace('/ocr-biology-a/module2/', '').replace(/\/$/, '')] || [];
+  VIDEOS.forEach(([id, name, start]) => {
     const link = document.createElement('a');
-    link.href = 'https://www.youtube.com/watch?v=' + VIDEO[0];
+    link.href = 'https://www.youtube.com/watch?v=' + id + (start || '');
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'ocr-more-link';
-    link.textContent = VIDEO[1];
+    link.textContent = name;
     link.insertAdjacentHTML('afterbegin', svg('video', 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">Video: </span>');
     link.insertAdjacentHTML('beforeend', '<span class="ocr-sr"> (opens YouTube in a new tab)</span>');
     list.append(link);
     if (!more.isConnected) nav.after(more);
-  }
+  });
   if (ANIMATIONS.length) {
     if (!customElements.get('lesson-animation') && !document.querySelector('script[src="/assets/lesson-animation.js"]')) {
       document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/assets/lesson-animation.css">');
