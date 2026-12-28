@@ -8658,3 +8658,15 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`f170-sensor-lag.svg`** (`lp-f170-sensor-lag-graph`). One job: compare two readings at the same time. The sensor line follows the blood line about 10 minutes later. The lines differ in colour and in dash pattern.
 - **`f171-two-children-weight.svg`** (`lp-f171-same-weight-now`). One job: see that two children reach the same weight in different ways. Child B gains almost nothing from 9 to 15 months.
+
+## 28 December 2026: moles and concentration drawings (GCSE Chemistry Learn)
+
+Six drawings in `gcse-learn-chemistry-drawings.js`, one job each.
+- `c3-gasvol`: one mole of H₂, O₂ and CO₂ has the same volume (24 dm³) with different masses.
+- `c3-molar`: full worked method from cm³ to mass for a solution.
+- `c3-moles`: conversion chart, mass, moles, particles.
+- `c3-eqmoles`: mass to mass through the mole ratio (2Mg + O₂ → 2MgO).
+- `c3-limiting`: particles before and after; magnesium limiting, oxygen in excess.
+- `c3-conc`: same volume, twice the solute, twice the concentration. Particles are not to scale.
+
+Shown to Dr Narajos as screenshots and approved on 28 December.
