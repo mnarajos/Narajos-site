@@ -1916,6 +1916,18 @@
       "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
       "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
       "reason": "The OCR shared Revise shell no longer offers the AQA comprehension passage; AQA retains its own passage."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "d8c1151843be95f43c3b479f7df45a2251dd0911bb8453808010a24d07a0f43a",
+      "ocr": "51279ba6aa9be2b33fe300f874752afa84518240c411d30f8a36483d30bdd90c",
+      "reason": "The OCR summary removes repeated wording while retaining its key facts and equations; the separate AQA summary is reviewed in its own pull request."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "343ecf0eced8cdc6acb798134d701e582244c6d728724963b4234b522bde0f71",
+      "ocr": "9ab305925ae012f09132d1ad54f02bc3fc55ed1f681b1812b37a14ed78c81873",
+      "reason": "The OCR summary removes repeated wording while retaining its key facts and equations; the separate AQA summary is reviewed in its own pull request."
     }
   ]
 }
