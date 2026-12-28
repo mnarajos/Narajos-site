@@ -535,10 +535,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "When blood water potential becomes less negative, less ADH is released (negative feedback). The loop of Henle helps establish the gradient in the medulla; ADH changes duct permeability."
 ],
 "a6-ctx6": [
-"Find the familiar idea underneath: action potentials, synaptic transmission, receptors, muscle contraction or homeostasis.",
-"If a drug acts on one step of synaptic transmission, follow every step after it: calcium ions, vesicles, neurotransmitter, receptors, sodium ions, depolarisation. No sodium ions entering means no depolarisation, so no action potential.",
-"Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light.",
-"A longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
+"Identify the familiar idea: action potentials, synapses, receptors, muscle contraction or homeostasis.",
+"For a drug acting at a synapse, follow calcium ions, vesicles, neurotransmitter, receptors, sodium ions and depolarisation; no Na⁺ entry means no depolarisation or action potential.",
+"Several rods connect to one neurone, so their generator potentials summate and rods are sensitive in dim light.",
+"A longer loop of Henle makes medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
 "Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
@@ -809,15 +809,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
 ],
 "a8-genome": [
-"Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
-"The genome contains coding and non-coding DNA. Liver and muscle cells usually share a genome but express different genes; the cell’s conditions also affect which proteins are present.",
-"Sequencing methods are continuously updated and have become automated."
+"Sequencing projects have read many organisms’ genomes; compact-genome coding regions can help predict protein sequences.",
+"Predicted proteins can be investigated as potential vaccine antigens.",
+"The genome contains coding and non-coding DNA. Liver and muscle cells usually share a genome but express different genes; conditions also affect proteins present.",
+"Sequencing methods are continually updated and have become automated."
 ],
 "a8-invivo": [
 "Cut the plasmid and DNA fragment with the same restriction endonuclease; DNA ligase joins their complementary sticky ends.",
 "Transfer the vector into host cells (transformation) to amplify the fragment; only a few cells take up the plasmid.",
 "Marker genes identify cells with a vector; an insert-specific check may be needed because a vector can close without the gene.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but expression needs suitable regulatory signals. Bacteria cannot splice out introns and lack a Golgi apparatus, so may not make a functional human protein."
+"The nearly universal genetic code allows gene transfer, but expression needs suitable regulatory signals. Bacteria cannot splice introns and lack a Golgi, so may not make a functional human protein."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
