@@ -325,6 +325,66 @@ window.OcrFlashcards = {
         "solvent",
         [],
         1
+      ],
+      [
+        "The small, repeating units that join together to make a polymer",
+        "monomer",
+        [],
+        1
+      ],
+      [
+        "A large molecule made of many monomers joined together",
+        "polymer",
+        [],
+        1
+      ],
+      [
+        "The type of reaction that breaks a chemical bond between two molecules, using a molecule of water",
+        "hydrolysis",
+        [
+          "hydrolysis reaction"
+        ],
+        2
+      ],
+      [
+        "The level of protein structure that is the overall three-dimensional folding of a single polypeptide",
+        "tertiary structure",
+        [
+          "tertiary"
+        ],
+        3
+      ],
+      [
+        "The energy needed to start a reaction, which an enzyme lowers",
+        "activation energy",
+        [],
+        2
+      ],
+      [
+        "The reagent that changes from blue to purple when protein is present",
+        "biuret reagent",
+        [
+          "biuret",
+          "biuret solution",
+          "biuret test"
+        ],
+        2
+      ],
+      [
+        "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis",
+        "metabolite",
+        [
+          "metabolites"
+        ],
+        3
+      ],
+      [
+        "The large amount of energy needed to change water from a liquid to a gas, which makes evaporation cool a surface",
+        "latent heat of vaporisation",
+        [
+          "latent heat"
+        ],
+        3
       ]
     ],
     "cells-and-membranes": [
@@ -426,6 +486,14 @@ window.OcrFlashcards = {
           "fluid mosaic model"
         ],
         3
+      ],
+      [
+        "Movement of one substance down its gradient that carries another substance against its gradient",
+        "co-transport",
+        [
+          "cotransport"
+        ],
+        4
       ]
     ]
   },
