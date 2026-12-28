@@ -59,10 +59,12 @@ try {
     await right.check();
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     assert.equal(await feedback.locator('[data-learning-feedback=correct]').count(), 1, `${id}: correct feedback`);
+    if (id === 'balanced-moments') await feedback.locator('.frac-eq').first().waitFor();
     const correctFeedback = await feedback.innerText();
     await card.getByRole('button', {name: 'Reteach', exact: true}).press('Enter');
     await page.getByRole('button', {name: 'Return to question', exact: true}).first().press('Enter');
     assert(await right.isChecked(), `${id}: correct selection preserved`);
+    if (id === 'balanced-moments') await feedback.locator('.frac-eq').first().waitFor();
     assert.equal(await feedback.innerText(), correctFeedback, `${id}: correct feedback preserved`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${id}: phone page fits`);
     await page.goto(url + '&route=revise&task=2');
