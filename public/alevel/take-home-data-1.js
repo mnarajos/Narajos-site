@@ -240,9 +240,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-haemo": [
 "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
-"It loads oxygen where the partial pressure is high (lungs) and unloads it where the partial pressure is low (respiring tissues).",
-"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding).",
-"Affinity is how readily haemoglobin binds oxygen."
+"Affinity is how readily haemoglobin binds oxygen. It loads oxygen where the partial pressure is high (lungs) and unloads it where it is low (respiring tissues).",
+"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding)."
 ],
 "a3-heart": [
 "Valve position depends on the pressure difference across the valve.",
@@ -268,9 +267,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-lungs": [
 "Air passes down the trachea, into two bronchi, then narrower bronchioles, and finally millions of alveoli.",
-"The alveolar epithelium and the capillary endothelium are each one cell thick, giving a short diffusion distance; millions of alveoli give a very large surface area.",
-"Ventilation and blood flow maintain a steep concentration gradient.",
-"Oxygen diffuses from the alveolar air across the alveolar epithelium and the capillary endothelium into the blood."
+"Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood. Each is one cell thick, giving a short diffusion distance; millions of alveoli give a large surface area.",
+"Ventilation and blood flow maintain a steep concentration gradient."
 ],
 "a3-pass3": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -321,8 +319,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
 "d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
-"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
-"Two communities can have the same species richness but a different index of diversity."
+"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming."
 ],
 "a4-chromut": [
 "Chromosome number mutations can arise spontaneously by non-disjunction in meiosis.",
@@ -391,8 +388,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-rnas": [
 "The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
-"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
-"The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
+"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds. Its anticodon pairs with a complementary mRNA codon, and its other end binds a specific amino acid. RNA contains ribose and uracil instead of deoxyribose and thymine."
 ],
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
@@ -469,8 +465,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-dcpip": [
 "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
 "DCPIP is an artificial electron acceptor: oxidised it is blue, reduced it is colourless.",
-"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation.",
-"DCPIP is reduced by electrons from the light-dependent reaction, so it changes from blue to colourless."
+"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation."
 ],
 "a5-farming": [
 "Some farming practices increase energy transfer to humans by simplifying food webs, for example controlling pests and weeds, which reduces transfers to other food chains and reduces competition.",
@@ -490,10 +485,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Net gain of 2 ATP per glucose (2 used, 4 made), plus 2 reduced NAD and 2 pyruvate."
 ],
 "a5-krebs": [
-"In aerobic respiration, pyruvate enters the mitochondrial matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
+"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix. In aerobic respiration, pyruvate enters the matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
 "Krebs cycle: acetylcoenzyme A reacts with a four-carbon molecule, releasing coenzyme A and making a six-carbon molecule; a series of redox reactions regenerates the four-carbon molecule.",
-"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix."
+"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂."
 ],
 "a5-lightdep": [
 "The light-dependent reaction happens on the thylakoid membranes of the chloroplast; the light-independent reaction happens in the stroma.",
@@ -510,14 +504,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-nitrogen": [
 "Microorganisms recycle nutrients in ecosystems. Ammonification: saprobionts decompose dead organisms and waste, releasing ammonium ions.",
 "Nitrification: nitrifying bacteria oxidise ammonium ions to nitrites and then nitrates, which needs oxygen. Nitrogen fixation: nitrogen-fixing bacteria (free-living or in root nodules) convert nitrogen gas to ammonia/ammonium.",
-"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas.",
-"Nitrification needs oxygen, so it is reduced in waterlogged soil, where denitrification happens instead."
+"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."
 ],
 "a5-oxphos": [
 "Oxidative phosphorylation makes most of the ATP in aerobic respiration, on the inner mitochondrial membrane (folded into cristae).",
 "Reduced coenzymes deliver electrons to the electron transfer chain; the energy released pumps protons into the intermembrane space, and protons diffuse back into the matrix through ATP synthase, making ATP (chemiosmosis).",
-"Oxygen is the final electron acceptor: it combines with electrons and protons to form water.",
-"Without oxygen as the final electron acceptor, the chain stops, so little ATP is made by oxidative phosphorylation."
+"Oxygen is the final electron acceptor: it combines with electrons and protons to form water. Without oxygen the chain stops, so little ATP is made by oxidative phosphorylation."
 ],
 "a5-pass5": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -630,8 +622,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-muscle": [
 "Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
 "Thin filaments are actin and thick filaments are myosin; the A band is the length of the myosin, the I band has actin only and the H zone has myosin only.",
-"When a sarcomere contracts, the I band and H zone get shorter and the Z lines move closer, but the A band stays the same.",
-"The filaments slide past each other and do not shorten, so the A band stays the same length."
+"The filaments slide past each other without shortening. The I band and H zone shorten and the Z lines move closer, but the A band stays the same."
 ],
 "a6-pacinian": [
 "Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
@@ -681,8 +672,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-speed": [
 "Conduction is faster with myelination (saltatory conduction: local current spreads beneath the myelin and action potentials are regenerated at the nodes of Ranvier), a larger axon diameter and a higher temperature (up to the point where proteins denature).",
 "The refractory period is a short time after an action potential when the sodium channels cannot be opened.",
-"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses.",
-"Action potentials jump between nodes of Ranvier, so conduction is faster in myelinated axons."
+"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
 ],
 "a6-summation": [
 "Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
@@ -693,8 +683,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-synapse": [
 "At a cholinergic synapse, an action potential at the presynaptic knob opens calcium ion channels and Ca²⁺ diffuses in; vesicles of acetylcholine fuse with the presynaptic membrane and release it into the cleft by exocytosis.",
 "Acetylcholine diffuses across the cleft and binds to receptors on the postsynaptic membrane, sodium channels open, Na⁺ diffuses in and the membrane depolarises.",
-"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused.",
-"Transmission is one-way because the vesicles are presynaptic and the receptors are only on the postsynaptic membrane."
+"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused. Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
 "A taxis is a directional movement of a whole organism towards (positive) or away from (negative) a stimulus; a kinesis is a non-directional response where the rate of movement or turning changes with the stimulus intensity (woodlice move faster and turn less in dry conditions, so spend more time in damp places).",
@@ -702,10 +691,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
 "a6-tropisms": [
-"Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
+"A tropism is a growth response towards or away from a directional stimulus. In flowering plants, growth factors move from growing regions and regulate these responses.",
 "Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
-"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).",
-"A tropism is a growth response towards (positive) or away from (negative) a directional stimulus."
+"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism)."
 ],
 "a7-chisq": [
 "The chi-squared test tells you whether the difference between observed and expected counts is significant or small enough to be due to chance.",
