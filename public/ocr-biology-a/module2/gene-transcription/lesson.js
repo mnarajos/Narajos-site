@@ -18,10 +18,9 @@ window.OcrGeneCopy = {
     "qs": []
   },
   "takeHome": [
-    "A base is part of a nucleotide. A DNA template triplet can be transcribed into a complementary RNA triplet; an mRNA codon is a sequence of three bases.",
-    "In eukaryotes, transcription of nuclear genes happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
-    "RNA polymerase joins the RNA nucleotides by phosphodiester bonds.",
-    "In most prokaryotes, protein-coding mRNA does not need eukaryotic pre-mRNA splicing. In eukaryotes, introns present in pre-mRNA are removed by splicing.",
-    "Where pre-mRNA contains introns, splicing removes them and joins exons before translation."
+    "One DNA strand acts as the template; complementary RNA nucleotides pair with its bases.",
+    "RNA polymerase joins RNA nucleotides by phosphodiester bonds.",
+    "Each base is part of a nucleotide; a DNA template triplet is transcribed into a complementary RNA triplet. An mRNA codon contains three bases.",
+    "In eukaryotes, splicing removes introns from pre-mRNA and joins the exons."
   ]
 };

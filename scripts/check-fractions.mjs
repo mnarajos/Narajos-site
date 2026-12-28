@@ -47,6 +47,17 @@ try {
       d.innerHTML = '<p id="a">Percentage change in mass = (final mass − initial mass) ÷ initial mass × 100</p><p id="b">Hint: 9.0 ÷ 1.5.</p><p id="c" data-no-frac>keep 6 ÷ 3 and 1/4 = 0.25</p><p id="eqlong">Simple dilution: C₁V₁ = C₂V₂. Volume of stock = ⟦final volume|dilution factor⟧; the rest is water.</p><p id="eqshort">So x = ⟦1|2⟧ here.</p><p id="eqkeep">Clue: Initial rate = the gradient of the tangent: ⟦change in volume|change in time⟧.</p><p id="e">Chance = 1/4 and m/s stays</p><p id="reaction">Example: 2H2 + O2 → 2H2O. The water forms.</p><p id="plain-eq">Then image size = actual size × magnification. Convert the units first.</p><p id="tight-eq">Use x=2. Continue.</p><p id="ratio-eq">Ratio = 54 : 27 = 2 : 1.</p><p id="mid-eq">Force: the weight of the hanging masses (W = m × g)</p><p id="mid-eq2">When the rate = zero the reaction has stopped.</p>';
       document.body.prepend(d);
     });
+    /* What is left after an equation line joins it or loses its stray stop; a new sentence stays where it is. */
+    await page.evaluate(() => {
+      const d = document.createElement('div'); d.id = 'tails';
+      d.innerHTML = '<p id="t1">Compare them: 1.4 ÷ 0.3 = 4.7 times faster.</p><p id="t2"><b>Change = 6 ÷ 2</b>. Then compare.</p><p id="t3">Work it out: 6 ÷ 3 = 2. A new sentence stays.</p>';
+      document.body.prepend(d);
+    });
+    await page.waitForSelector('#t3 .frac-eq');
+    await page.waitForFunction(() => /times faster/.test(document.querySelector('#t1 .frac-eq')?.textContent || ''));
+    assert.equal((await page.locator('#t2').textContent()).includes('. Then'), false, 'no line starts with a full stop');
+    assert.equal(/sentence/.test(await page.locator('#t3 .frac-eq').textContent()), false, 'a new sentence is not pulled into the equation');
+    await page.evaluate(() => document.getElementById('tails').remove());
     await page.waitForSelector('#a .frac');
     await page.waitForSelector('#eqlong .frac');
     assert.equal(await page.locator('#eqlong .frac-eq').count(), 2, 'both equations sit on their own lines');
