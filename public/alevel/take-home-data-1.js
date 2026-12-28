@@ -194,9 +194,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins."
 ],
 "a3-bohr": [
-"At the same oxygen partial pressure, higher carbon dioxide lowers haemoglobin’s affinity for oxygen: the curve shifts right, so more oxygen is unloaded in respiring tissues.",
-"Carbon dioxide forms an acid in the blood, lowering the pH and changing the shape of haemoglobin.",
-"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate."
+"At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
+"This Bohr effect increases oxygen unloading in respiring tissues.",
+"Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
+"A left shift suits a foetus or animal in low oxygen; a right shift suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
@@ -447,8 +448,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space."
 ],
 "a5-chromat": [
-"Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
-"Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
+"Required practical 7: use chromatography to investigate pigments isolated from leaves of different plants.",
+"Grind leaves with solvent, such as propanone, and spot the extract repeatedly on a pencil origin line, drying between spots.",
+"Stand the paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
 "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
 "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
 ],
@@ -459,9 +461,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
-"Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
-"DCPIP is an artificial electron acceptor: oxidised it is blue, reduced it is colourless.",
-"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation."
+"Required practical 8: investigate a named factor’s effect on dehydrogenase activity in chloroplast extracts.",
+"Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
+"DCPIP is an artificial electron acceptor: oxidised DCPIP is blue; reduced DCPIP is colourless.",
+"Falling colorimeter absorbance shows loss of blue dye and provides evidence of light-dependent electron transfer, not carbon fixation."
 ],
 "a5-farming": [
 "Some farming practices increase energy transfer to humans by simplifying food webs, for example controlling pests and weeds, which reduces transfers to other food chains and reduces competition.",
@@ -553,9 +556,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light; a longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
-"Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
-"Type II diabetes: body cells respond less effectively to insulin and the pancreas may not release enough insulin to compensate; it is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
-"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation."
+"In type I diabetes, the immune system destroys pancreatic β cells, so the body cannot produce insulin.",
+"Insulin injections, matched to diet and exercise, help control type I diabetes.",
+"In type II diabetes, cells respond less effectively to insulin; the pancreas may not release enough to compensate.",
+"Type II diabetes is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
+"Evaluate health advisers’ and food industry positions on type II diabetes, including sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
 "The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
