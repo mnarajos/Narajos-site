@@ -18,6 +18,30 @@ The [dictionary-meaning table](tables/dictionary-terms.csv) and [card-clue table
 
 ## How to read the map
 
+### Working OCR lesson sweep: 2.1.1 cell structure
+
+This is a point-by-point working map against OCR H420 v4.1 §2.1.1. Links
+are to the hidden OCR copies, which remain **In development**. The sweep is
+not complete for the rest of Module 2, nor is it evidence of completion of
+an assessed practical.
+
+| Outcome and named content | Hidden lesson and evidence | Remaining qualification |
+|---|---|---|
+| (a) Microscopy of eukaryotic cells; light, TEM and SEM images | [Microscopy](/ocr-biology-a/cells/microscopy/): microscope comparison and blood-cell SEM; [eukaryotic cells](/ocr-biology-a/cells/eukaryotic/): pancreatic TEM and onion-cell light-microscope context | Review further image variety; image interpretation is not a substitute for using a microscope. |
+| (b) Slide preparation and light microscopy; eyepiece graticule and stage micrometer | Microscopy: preparation, calibration and worked graticule example; Challenge calibration tasks | Virtual practice does not establish an actual PAG1 practical. |
+| (c) Staining, including differential staining of components or cell types | Microscopy: contrast and different stains highlighting different components or cell types | A real staining activity and its particular stains must be established by the teaching centre. |
+| (d) Drawing and annotating observed whole cells or tissue sections | Microscopy: observing, drawing with clear lines, labels and scale | The site explains drawing conventions; a learner must still make drawings from actual observations. |
+| (e) Image size ÷ actual size and rearrangement | Microscopy: Learn, worked examples and Challenge, including units and scale bars | — |
+| (f) Magnification versus resolution for light, TEM and SEM | Microscopy: definitions and microscope comparison; no exact numerical resolution is required by OCR | — |
+| (g) Eukaryotic components and functions: nucleus, nucleolus, nuclear envelope, rough and smooth ER, Golgi, ribosomes, mitochondria, lysosomes, chloroplasts, plasma membrane, centrioles, cell wall, flagella and cilia | Eukaryotic cells: Learn explains each named component and its role; cell-surface membrane is also developed in [membranes](/ocr-biology-a/module2/membranes/) | — |
+| (h) Interpreting TEM and SEM images of eukaryotic components | Microscopy: SEM blood-cell interpretation and TEM example; eukaryotic cells: labelled pancreatic TEM and Challenge interpretation | Further image variety remains useful. |
+| (i) Organelles involved in protein production and secretion | Eukaryotic cells: ribosomes, rough ER, Golgi and secretory vesicles; exam support follows a protein to the cell surface | — |
+| (j) Cytoskeleton: mechanical strength, intracellular transport and cell movement | Eukaryotic cells: cytoskeleton teaching and vesicle-transport question | — |
+| (k) Similarities and differences in prokaryotic and eukaryotic structure | [Prokaryotic cells](/ocr-biology-a/cells/prokaryotic/) and eukaryotic cells: bacterial DNA, ribosomes, membranes, walls and organelles, with comparison practice | Real microscope work remains a separate PAG1 activity. |
+
+Continue the same item-by-item mapping for 2.1.2–2.1.6; earlier broad
+crosswalk rows below are planning notes, not completed lesson-level checks.
+
 `Substantial` means a named lesson covers the main shared principle; it does not certify every OCR bullet or examination demand. `Partial` means the site is useful but a listed OCR requirement needs additional material. `Gap` means no dedicated A-level lesson was identified in the 168 course concepts inspected; an isolated mention, question or a resource in a different course may still exist. Lesson IDs link to the existing AQA route. The OCR subsection and letter references point to [H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf); brackets are not proof of a lesson's complete coverage.
 
 | OCR A module and requirement | Existing AQA A-level resource | Assessment for OCR planning |
