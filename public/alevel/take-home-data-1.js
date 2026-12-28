@@ -204,9 +204,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulation: blood passes through the heart twice per circuit, via the pulmonary circuit to the lungs and systemic circuit to the body. The pulmonary artery carries blood to the lungs; the pulmonary vein returns it.",
-"Returning blood to the heart after the lungs lets it be pumped to the body at high pressure.",
-"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction."
+"Mammals have a closed, double circulation: blood passes through the heart twice per circuit.",
+"The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; the systemic circuit serves the body.",
+"Returning blood to the heart after the lungs allows it to be pumped to the body at high pressure.",
+"Know the vena cava and aorta (body), pulmonary artery and vein (lungs), and renal artery and vein (kidneys).",
+"Coronary arteries supply heart muscle; a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
 "Find the familiar idea underneath: surface area to volume ratio, diffusion gradients, haemoglobin's affinity for oxygen or water potential.",
@@ -284,9 +286,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Sucrose is actively loaded at the source, so water enters the sieve tube by osmosis, raising the hydrostatic pressure."
 ],
 "a3-sav": [
-"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells. Compare ratios, not total surface areas.",
-"Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
-"Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
+"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells.",
+"Larger organisms may have flattened shapes, mass transport systems and specialised exchange surfaces such as gills, lungs or villi.",
+"Efficient exchange surfaces have a large surface area, short diffusion distance and maintained steep concentration gradient.",
+"Small mammals lose heat quickly because their surface area to volume ratio is high, so need a high metabolic rate.",
+"Compare surface area to volume ratios, not total surface areas."
 ],
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
@@ -331,10 +335,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Natural selection acts on variation that already exists: individuals with an advantageous allele survive and reproduce more, so its frequency rises. Fewer differences in DNA or amino acid sequences show closer relationships."
 ],
 "a4-dnachrom": [
-"Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
+"Bacterial chromosomes are circular, outside a nucleus and not packaged around histones.",
+"Eukaryotic nuclear DNA is long and linear, and associates with histones to form chromosomes.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
-"A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
+"A gene is a DNA base sequence coding for a polypeptide’s amino acid sequence or functional RNA, such as rRNA or tRNA.",
+"A gene occupies a fixed position called a locus. Prokaryotic DNA is a double helix with no introns; bacteria may have plasmids."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -627,9 +632,11 @@ Object.assign(window.ALevelTakeHomeData,{
 "Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed."
 ],
 "a6-resting": [
-"A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
-"At rest the inside of the axon is negative compared with the outside: the resting potential is about −70 mV and the membrane is polarised.",
-"The sodium–potassium pump uses ATP to actively transport 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in."
+"A motor neurone has a cell body, dendrites and a long axon; Schwann cells form its myelin sheath.",
+"Gaps in the myelin sheath are called nodes of Ranvier.",
+"At rest the membrane is polarised: the inside is negative relative to outside, at about −70 mV.",
+"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in.",
+"The membrane is more permeable to K⁺, which diffuses out; Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
 "Adrenaline and glucagon act as first messengers: they cannot enter cells and use a second messenger.",
