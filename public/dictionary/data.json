@@ -14845,7 +14845,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -15534,7 +15535,8 @@
       "definition": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -19289,7 +19291,8 @@
       "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -19882,7 +19885,8 @@
       "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",

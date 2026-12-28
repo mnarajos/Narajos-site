@@ -122,7 +122,11 @@
     "SCI-1786",
     "SCI-1787",
     "SCI-1788",
-    "SCI-1789"
+    "SCI-1789",
+    "SCI-0886",
+    "SCI-1392",
+    "SCI-1352",
+    "SCI-1045"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -218,6 +222,28 @@
       "id": "SCI-1789",
       "lessonId": "stage-micrometer",
       "source": "OCR H420 specification 2.1.1(b)"
+    }
+  ],
+  "lessonOnlyAlternateReviewed": [
+    {
+      "id": "SCI-0886",
+      "lessonId": "enzyme-substrate",
+      "source": "OCR H420 specification 2.1.4(c)"
+    },
+    {
+      "id": "SCI-1392",
+      "lessonId": "ips-cell",
+      "source": "OCR H420 specification 2.1.6(j,m) on stem-cell features and uses; existing OCR lesson for induced cells"
+    },
+    {
+      "id": "SCI-1352",
+      "lessonId": "rna-splicing",
+      "source": "OCR H420 specification 6.1.1(b)"
+    },
+    {
+      "id": "SCI-1045",
+      "lessonId": "translation",
+      "source": "OCR H420 specification 2.1.3(g)"
     }
   ]
 }
