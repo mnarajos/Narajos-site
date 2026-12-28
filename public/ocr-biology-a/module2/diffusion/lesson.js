@@ -311,8 +311,8 @@ window.OcrCellCopy = {
     "misconception": "Saying facilitated diffusion uses ATP, or that it can move substances against a gradient."
   },
   "takeHome": [
-    "Diffusion is the net movement of particles down a concentration gradient and does not directly use ATP.",
+    "Diffusion is the net movement of particles from higher to lower concentration.",
     "Small non-polar and lipid-soluble molecules can cross the bilayer. Ions and many larger polar molecules cross using proteins. Water can cross the bilayer and also moves through aquaporin channels.",
-    "Sodium ions and glucose do not cross the hydrophobic core readily; they can cross using specific transport proteins."
+    "Simple and facilitated diffusion are passive and do not directly use ATP."
   ]
 };

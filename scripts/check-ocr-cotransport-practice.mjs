@@ -369,7 +369,11 @@ try {
     const startText = await page.locator('.ip-start').innerText();
     assert.match(startText, /You need:/);
     assert.match(startText, /Do now: write the title and date/);
-    assert.match(await page.locator('.ip-title-line').innerText(), new RegExp(`^${cfg.title}${set ? ', problem set ' + set : ''} · \\d\\d/\\d\\d/\\d\\d$`));
+    if (cfg.printExtras !== false) {
+      assert.equal(await page.locator('.ip-title-line').innerText(), `${cfg.title}${set ? ', problem set ' + set : ''}`, 'students write the date themselves');
+    } else {
+      assert.match(await page.locator('.ip-title-line').innerText(), new RegExp(`^${cfg.title}${set ? ', problem set ' + set : ''} · \\d\\d/\\d\\d/\\d\\d$`));
+    }
     assert.equal(await page.locator('.ip-legacy:visible').count(), 0, 'no-JavaScript instructions hidden');
     assert.equal(await page.locator('details.answer').count(), 0, 'no-JavaScript reviews replaced');
     for (const cell of await page.locator('[data-ip-v]').all()) assert.equal(await cell.textContent(), values[await cell.getAttribute('data-ip-v')], 'the page shows the chosen set');

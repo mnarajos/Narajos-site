@@ -1,0 +1,341 @@
+{
+  "status": "working-review-not-for-learner-display",
+  "scope": "OCR Biology A H420 Module 2; initial evidence-reviewed batch, not the whole course",
+  "integration": "Draft evidence and AQA-card references only. The OCR course engine and independent progress identifiers are pending coordination on issue 1244.",
+  "entries": [
+    {
+      "dictionaryId": "SCI-1101",
+      "term": "ester bond",
+      "aqaDefinition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
+      "ocrDefinition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-11",
+      "clue": "The bond that forms between glycerol and a fatty acid",
+      "answer": "ester bond",
+      "acceptedAlternatives": [
+        "ester"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.2(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification names ester bonds between glycerol and fatty acids."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1008",
+      "term": "primary structure",
+      "aqaDefinition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
+      "ocrDefinition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-14",
+      "clue": "The level of protein structure that is the sequence of amino acids in a polypeptide",
+      "answer": "primary structure",
+      "acceptedAlternatives": [
+        "primary"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification identifies primary structure as amino-acid sequence; the existing definition retains peptide bonds."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0016",
+      "term": "active site",
+      "aqaDefinition": "The region of an enzyme that binds its substrate during a reaction.",
+      "ocrDefinition": "The region of an enzyme that binds its substrate during a reaction.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-16",
+      "clue": "The region of an enzyme that the substrate binds to",
+      "answer": "active site",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(ii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits substrate binding at the active site in its enzyme example.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0997",
+      "term": "competitive inhibitor",
+      "aqaDefinition": "A molecule that competes with the substrate for an enzyme's active site.",
+      "ocrDefinition": "A molecule that competes with the substrate for an enzyme's active site.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-18",
+      "clue": "Type of inhibitor that has a similar shape to the substrate and binds to the active site",
+      "answer": "competitive inhibitor",
+      "acceptedAlternatives": [
+        "competitive"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(iii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "The question distinguishes competitive inhibition using active-site complementarity and shape.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1112",
+      "term": "phosphodiester bond",
+      "aqaDefinition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
+      "ocrDefinition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-19",
+      "clue": "The bond that joins the nucleotides in a polynucleotide",
+      "answer": "phosphodiester bond",
+      "acceptedAlternatives": [
+        "phosphodiester"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(a–b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification requires polynucleotide formation and phosphodiester bonds; the existing definition retains the owner’s condensation wording. OCR H420/02 October 2021 Q16(a)(ii) identifies both phosphodiester bond and condensation.",
+        "relatedMarkSchemes": [
+          "https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf"
+        ],
+        "relatedQuestionPapers": [
+          "https://www.ocr.org.uk/Images/667263-question-paper-biological-diversity.pdf"
+        ]
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1004",
+      "term": "non-competitive inhibitor",
+      "aqaDefinition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
+      "ocrDefinition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-41",
+      "clue": "Type of inhibitor that binds to an enzyme at a site other than the active site",
+      "answer": "non-competitive inhibitor",
+      "acceptedAlternatives": [
+        "noncompetitive inhibitor",
+        "non-competitive",
+        "noncompetitive"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(ii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits inhibitor binding away from the active site with reduced substrate binding.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1115",
+      "term": "complementary base pairing",
+      "aqaDefinition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
+      "ocrDefinition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-45",
+      "clue": "The specific pairing of adenine with thymine and cytosine with guanine in DNA, held together by hydrogen bonds",
+      "answer": "complementary base pairing",
+      "acceptedAlternatives": [
+        "complementary base pairs",
+        "complementary base pair",
+        "base pairing"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(d)(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification names A–T and C–G complementary pairing via hydrogen bonds in DNA."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0519",
+      "term": "magnification",
+      "aqaDefinition": "How many times larger an image is than the object itself.",
+      "ocrDefinition": "How many times larger an image is than the object itself.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-8",
+      "clue": "How many times larger an image is than the real object",
+      "answer": "magnification",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420 2.1.1(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification provides magnification as image size divided by real-object size."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0017",
+      "term": "active transport",
+      "aqaDefinition": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
+      "ocrDefinition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
+      "definitionBasis": "existing OCR active-transport lesson",
+      "aqaCardId": "a2-17",
+      "clue": "Movement against a concentration gradient, using carrier proteins and ATP",
+      "answer": "active transport",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420 2.1.5(d)(i); H420/03 June 2025 Q1(c); H420/02 June 2017 Q20(b)(ii)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names ATP as the immediate energy source. The 2025 and 2017 schemes distinguish the pump/carrier and the particular co-transport context. H420/01 November 2020 Q16(b)(i–ii) credits carriers and ATP for active transport and rejects channels for that point.",
+        "relatedMarkSchemes": [
+          "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+          "https://www.ocr.org.uk/Images/472456-mark-scheme-biological-diversity.pdf",
+          "https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf"
+        ],
+        "relatedQuestionPapers": [
+          "https://www.ocr.org.uk/Images/752366-question-paper-unified-biology.pdf",
+          "https://www.ocr.org.uk/Images/471875-question-paper-biological-diversity.pdf",
+          "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
+        ]
+      },
+      "difference": "AQA dictionary names energy from respiration; OCR specifies ATP as the immediate source. No AQA definition is changed.",
+      "requiresDistinctEntry": true
+    },
+    {
+      "dictionaryId": "SCI-0992",
+      "term": "facilitated diffusion",
+      "aqaDefinition": "Net movement of a substance down its concentration gradient through a membrane protein.",
+      "ocrDefinition": "Net movement of a substance down its concentration gradient through a membrane protein.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-15",
+      "clue": "Diffusion through channel or carrier proteins, with no ATP used",
+      "answer": "facilitated diffusion",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 November 2020 Q16(b)(i–ii)",
+        "url": "https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits channels or carriers for facilitated diffusion and credits that it does not require ATP in this question.",
+        "questionPaper": "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0622",
+      "term": "osmosis",
+      "aqaDefinition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
+      "ocrDefinition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-16",
+      "clue": "The net movement of water from a higher to a lower water potential across a partially permeable membrane",
+      "answer": "osmosis",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/02 June 2019 Q16(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/621412-mark-scheme-biological-diversity.pdf",
+        "notes": "OCR credits net movement of water through a partially or selectively permeable membrane down a water-potential gradient; it ignores water concentration.",
+        "questionPaper": "https://www.ocr.org.uk/Images/621236-question-paper-biological-diversity.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1001",
+      "term": "glycosidic bond",
+      "aqaDefinition": "The bond formed by a condensation reaction between two monosaccharides.",
+      "ocrDefinition": "The bond formed by a condensation reaction between two monosaccharides.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-5",
+      "clue": "The bond that forms between two monosaccharides",
+      "answer": "glycosidic bond",
+      "acceptedAlternatives": [
+        "glycosidic"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2024 Q16(a–b)",
+        "url": "https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/726690-question-paper-biological-processes.pdf",
+        "notes": "OCR identifies glycosidic bonds in carbohydrates and credits the bond in the given sugar structure."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1116",
+      "term": "DNA polymerase",
+      "aqaDefinition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
+      "ocrDefinition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-23",
+      "clue": "The enzyme that joins adjacent nucleotides together during DNA replication",
+      "answer": "DNA polymerase",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/03 June 2023 Q7(b)",
+        "url": "https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/703904-question-paper-unified-biology.pdf",
+        "notes": "OCR credits DNA polymerase joining nucleotides through phosphodiester bonds."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1118",
+      "term": "phosphorylation",
+      "aqaDefinition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
+      "ocrDefinition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-25",
+      "clue": "Adding a phosphate group to another compound, often making it more reactive",
+      "answer": "phosphorylation",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf",
+        "notes": "OCR credits phosphorylation in this context and rejects calling the ATP-consuming step substrate-level phosphorylation."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1009",
+      "term": "quaternary structure",
+      "aqaDefinition": "The arrangement of two or more polypeptide subunits in a protein.",
+      "ocrDefinition": "The arrangement of two or more polypeptide subunits in a protein.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-38",
+      "clue": "The level of protein structure in which two or more polypeptides are arranged together",
+      "answer": "quaternary structure",
+      "acceptedAlternatives": [
+        "quaternary"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2019 Q20(a)(iii)",
+        "url": "https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/621235-question-paper-biological-processes.pdf",
+        "notes": "In comparing haemoglobin with rubredoxin, OCR credits quaternary structure or more than one polypeptide chain."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1113",
+      "term": "deoxyribose",
+      "aqaDefinition": "The pentose sugar in a DNA nucleotide.",
+      "ocrDefinition": "The pentose sugar in a DNA nucleotide.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-20",
+      "clue": "The pentose sugar in a DNA nucleotide",
+      "answer": "deoxyribose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/02 October 2021 Q16(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/667263-question-paper-biological-diversity.pdf",
+        "notes": "OCR identifies deoxyribose in a DNA nucleotide; 2.1.3(a) also requires the DNA/RNA pentose distinction."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    }
+  ]
+}
