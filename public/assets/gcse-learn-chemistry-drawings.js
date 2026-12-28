@@ -434,19 +434,24 @@ export function weakForces() {
 }
 
 export function crackingMolecules() {
-  const chain = (x, y, n, double = false) => {
-    let out = "";
+  const letter = (x, y, value) => lab(x, y + 5.5, value, "middle", 16);
+  const stick = (x1, y1, x2, y2) => path(`M${x1} ${y1}L${x2} ${y2}`, BOND, 1.8);
+  // A straight-chain alkane with every bond drawn, centred on x = 160.
+  const alkane = (n, y) => {
+    const x0 = 160 - (n - 1) * 14;
+    let out = letter(x0 - 28, y, "H") + stick(x0 - 21, y, x0 - 8, y) + letter(x0 + n * 28, y, "H") + stick(x0 + (n - 1) * 28 + 8, y, x0 + n * 28 - 7, y);
     for (let i = 0; i < n; i++) {
-      const cx = x + i * 28;
-      if (i < n - 1) out += double ? path(`M${cx} ${y - 3.5}h28M${cx} ${y + 3.5}h28`, BOND, 2.4) : path(`M${cx} ${y}h28`, BOND, 2.4);
+      const x = x0 + i * 28;
+      out += letter(x, y, "C") + letter(x, y - 28, "H") + letter(x, y + 28, "H") + stick(x, y - 19, x, y - 9) + stick(x, y + 9, x, y + 19);
+      if (i < n - 1) out += stick(x + 8, y, x + 20, y);
     }
-    for (let i = 0; i < n; i++) out += dot(x + i * 28, y, 10, "#4b545d", "#222");
     return out;
   };
-  return picture("Cracking a long chain",
-    diagram("A long alkane, C10H22, is cracked using heat and a catalyst into a shorter alkane, C8H18, and an alkene, C2H4, which has a double bond. Only the carbon atoms are drawn.",
-      lab(160, 20, "C₁₀H₂₂") + chain(34, 46, 10) + arrow(160, 68, 160, 114) + lab(172, 96, "heat, catalyst", "start", 16) +
-      chain(18, 138, 8) + chain(256, 138, 2, true) +
-      lab(116, 170, "C₈H₁₈") + lab(270, 170, "C₂H₄") + lab(116, 192, "alkane", "middle", 16) + lab(270, 192, "alkene", "middle", 16), 320, 202),
-    "Only the carbon atoms are shown.");
+  const ethene = y => letter(146, y, "C") + letter(174, y, "C") + stick(154, y - 3, 166, y - 3) + stick(154, y + 3, 166, y + 3) +
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => letter(160 + a * 34, y + b * 22, "H") + stick(160 + a * 21, y + b * 8, 160 + a * 28, y + b * 16)).join("");
+  return picture("Cracking decane",
+    diagram("Structural formulae. Decane, C10H22, a chain of ten carbon atoms with single bonds, is cracked using heat and a catalyst into octane, C8H18, a chain of eight carbon atoms, and ethene, C2H4, which has a double bond between its two carbon atoms.",
+      lab(160, 18, "decane, C₁₀H₂₂") + alkane(10, 66) + arrow(160, 108, 160, 150) + lab(172, 134, "heat, catalyst", "start", 16) +
+      lab(160, 176, "octane, C₈H₁₈") + alkane(8, 224) + lab(160, 282, "+", "middle", 22) + lab(160, 308, "ethene, C₂H₄") + ethene(350), 320, 386),
+    "Octane is an alkane. Ethene is an alkene, with a C=C double bond.");
 }
