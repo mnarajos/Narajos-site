@@ -269,7 +269,7 @@ export function catalystProfile() {
       path("M92 130C130 130 132 92 170 92C208 92 208 190 246 190", ORANGE, 3.6, "none", 'stroke-dasharray="7 5"') +
       path("M92 130H190", "#8a949e", 1.4, "none", 'stroke-dasharray="3 4"') +
       arrow(156, 130, 156, 43, BLUE) + arrow(182, 130, 182, 95, ORANGE) +
-      lab(206, 46, "without catalyst", "start", 15) + `<text x="150" y="152" fill="#8a3f06" font-size="15" text-anchor="middle" font-weight="600">with catalyst</text>` +
+      lab(206, 46, "without catalyst", "start", 15) + `<text x="166" y="180" fill="#8a3f06" font-size="15" text-anchor="middle" font-weight="600">with catalyst</text>` +
       lab(78, 152, "reactants", "middle", 15) + lab(278, 180, "products", "middle", 15) +
       turned(20, 120, "energy") + lab(174, 248, "progress of reaction", "middle", 16), 320, 256),
     "Each arrow is an activation energy. The catalyst gives a different pathway with a smaller one. The reactants and products do not change.");
