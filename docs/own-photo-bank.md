@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (515 numbers)
+## Files (531 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -544,3 +544,19 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-513.webp` | 960 x 1280 | Cress seedlings on a clinostat in a lab; background blurred. Used (cropped): GCSE b5-plants. Added 28 December 2026. |
 | `own-514.webp` | 960 x 1280 | Succulent cuttings rooting in test tubes of water in a rack. Used (cropped): GCSE b6-cloning. Added 28 December 2026. |
 | `own-515.webp` | 960 x 1280 | Jade plant stem with mealybugs, a wider and softer view than no. 505. Added 28 December 2026. |
+| `own-516.webp` | 960 x 1280 | Two fallow deer bucks with antlers in velvet, standing in bracken. Possible use: behaviour, food chains. Added 28 December 2026. |
+| `own-517.webp` | 960 x 1280 | Solitary bee (species not identified) on cherry blossom. Used (cropped): GCSE b7-biodiv. Added 28 December 2026. |
+| `own-518.webp` | 960 x 1280 | Spider in a gap between white surfaces, close up (species not identified). Possible use: classification (arachnids have eight legs). Added 28 December 2026. |
+| `own-519.webp` | 1280 x 960 | Mould on a twig in a closed jar: white threads, black spore cases and blue-green patches (species not identified). Used: GCSE b7-decay. Added 28 December 2026. |
+| `own-520.webp` | 1280 x 960 | The same mouldy twigs with moss, closer on the threads. Possible use: fungal hyphae. Added 28 December 2026. |
+| `own-521.webp` | 960 x 1280 | Woodlouse with yellow spots on bark, held in a hand (probably a Porcellio species). Possible use: classification, decomposers. Added 28 December 2026. |
+| `own-522.webp` | 1280 x 960 | Mite on a smooth surface, magnified (species not identified). Possible use: size and magnification. Added 28 December 2026. |
+| `own-523.webp` | 1280 x 960 | The same mite, a second view. Added 28 December 2026. |
+| `own-524.webp` | 960 x 1280 | Pale woodlouse with brown patches under a stereo microscope; the gut shows as a dark line. Possible use: digestive system, microscopy. Added 28 December 2026. |
+| `own-525.webp` | 960 x 1280 | Grey woodlouse under a stereo microscope showing body segments and antennae. Possible use: classification. Added 28 December 2026. |
+| `own-526.webp` | 960 x 1280 | Head and front segments of an orange woodlouse under a stereo microscope. Possible use: magnification. Added 28 December 2026. |
+| `own-527.webp` | 960 x 1280 | Two large black millipedes with reddish legs in a hand (probably an African species). Used (cropped): GCSE b7-cycles. Added 28 December 2026. |
+| `own-528.webp` | 960 x 1280 | The same millipedes, antennae visible. Added 28 December 2026. |
+| `own-529.webp` | 1280 x 960 | Bull grazing below a dry stone wall and rocky hill. Used: GCSE b7-chains. Added 28 December 2026. |
+| `own-530.webp` | 1280 x 960 | Harvestman with very long legs on brick (an arachnid, not a spider). Possible use: classification, camouflage. Added 28 December 2026. |
+| `own-531.webp` | 960 x 1280 | False widow spider (probably Steatoda nobilis) on a grey mat. Possible use: classification, invasive species. Added 28 December 2026. |
