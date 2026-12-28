@@ -239,6 +239,15 @@ const BIND=[RX[0]-PKX,RX[0]+PKX,RX[1]-PKX,RX[1]+PKX].map(x=>[x,HT+PKD-.8-.45*WR]
 const E=[218,310],ER=24.5;               /* enzyme centre and radius (the mouth opens to the right) */
 const M=[E[0]+2,E[1]];                   /* where the point of the docked slice sits */
 const MC=[M[0]+.45*WR,M[1]];             /* centre of the docked slice */
+/* the enzyme drifts about in the cleft and rocks a little: a smooth, random-looking wander that depends only on the elapsed real time, so it looks the same in every step */
+const WBX=[-17,4],WBY=[-13,1],WROT=8;       /* how far it can drift (x, y) and rock (degrees) without touching anything */
+const wv=(t,a,b,c,ph)=>.55*Math.sin(a*t+ph)+.3*Math.sin(b*t+1.7*ph+1)+.15*Math.sin(c*t+2.3*ph+2);
+function realT(T){const k=Math.min(STEPS.length-1,Math.floor(T)),p=T-k;let s=0;for(let j=0;j<k;j++)s+=STEPS[j].dur;return (s+p*STEPS[k].dur)/1000;}
+function enzPose(T){
+ const t=realT(T),h=(v,r)=>lerp(r[0],r[1],(v+1)/2);
+ return {x:E[0]+h(wv(t,.83,1.57,2.71,.4),WBX),y:E[1]+h(wv(t,1.11,1.93,3.13,2.1),WBY),a:WROT*wv(t,.97,2.03,3.37,4.2)};
+}
+const mouthPt=(P,off)=>{const u=P.a*Math.PI/180;return [P.x+off*Math.cos(u),P.y+off*Math.sin(u)];};   /* a point on the line through the mouth, off from the centre */
 const CAR=4.8;                           /* ion diamonds: half diagonal */
 const ARC=[[128,168],[164.5,152],[201,168]];                      /* calcium curly arrow through the left channel (the right one mirrors it) */
 const CA_P=[164.5,159.75];
@@ -399,13 +408,14 @@ function achPos(i,T){
  kf.push([tl(i),b[0],b[1]],[tl(i)+.06,b[0],LANE],[ts(i),GAPX,LANE],[ts(i)+.035,GAPX,MC[1]-2],[TA(i),MC[0],MC[1]]);
  const p=seg(kf,T);
  const free=T>t0&&T<7?cl((T-t0)/.4)*cl((7-T)/.6)*2.2:0;
- return [p[0]+free*Math.sin(T*11+i*1.7),p[1]+free*Math.cos(T*9+i*2.1)];
+ const w=ez(cl((T-ts(i))/(TA(i)-ts(i)))),Q=mouthPt(enzPose(T),MC[0]-E[0]);   /* from the top of the gap the slice follows the mouth of the drifting enzyme */
+ return [p[0]+w*(Q[0]-MC[0])+free*Math.sin(T*11+i*1.7),p[1]+w*(Q[1]-MC[1])+free*Math.cos(T*9+i*2.1)];
 }
 /* direction of the slice (point to crust): tumbles while free, settles point-down in a pocket, then turns to enter the enzyme point-first */
 function achAng(i,T){
  const j=i&1,t0=4.2+.05*i,dir=i%2?-1:1,a0=A0[j],fr=t=>a0+dir*85*(t-t0);
  const hold=-90+360*Math.round((fr(6.2)+90)/360);
- return segA([[t0,a0],[6.2,fr(6.2)],[7,hold,1],[tl(i)+.06,hold],[ts(i),hold+90,1]],T);
+ return segA([[t0,a0],[6.2,fr(6.2)],[7,hold,1],[tl(i)+.06,hold],[ts(i),hold+90,1]],T)+enzPose(T).a*ez(cl((T-ts(i))/(TA(i)-ts(i))));
 }
 /* the two pieces: where each is and how far it has turned or shrunk; null before the cut */
 function piecePos(i,ch,T){
@@ -414,8 +424,8 @@ function piecePos(i,ch,T){
  const u=cl((T-TS(i)-(ch?0:.018))/XDUR(i));
  const rest=[REST_X[i],ch?CROW:AROW];
  if(T<9){
-  const pts=[[M[0]+(ch?CRC:TIPC),M[1]],[GAPX,M[1]],[GAPX,263],[300,263],rest];
-  return {p:poly(pts,u),a:(ch?RC[i]:RT[i])*u,sc:1};
+  const P=enzPose(T),S0=mouthPt(P,M[0]-E[0]+(ch?CRC:TIPC)),pts=[S0,[GAPX,S0[1]],[GAPX,263],[300,263],rest];
+  return {p:poly(pts,u),a:(ch?RC[i]:RT[i])*u+P.a*(1-u),sc:1};
  }
  const s=cl((T-9-.05*(3-i)-(ch?0:.02))/.6),e=ez(s);
  return {p:[lerp(rest[0],F[0],e),lerp(rest[1],F[1],e)],a:(ch?RC[i]:RT[i])*(1-e),sc:lerp(1,.4,e)};
@@ -465,9 +475,9 @@ function frame(k,p){
  if(naFade>0)RX.forEach((x,r)=>{for(let j=0;j<3;j++){const q=naAt(r,j,T);if(q)g2+=diamond(q[0],q[1],C.na,C.naS,naFade);}});
  /* enzyme: a disc with a wedge-shaped mouth and a blue active site along the mouth */
  let act=false;for(let i=0;i<4;i++)if(T>TA(i)-.02&&T<TS(i)+.04)act=true;
- const mx=E[0]+ER*Math.cos(33*D2R),my=ER*Math.sin(33*D2R);
- g2+=`<path d="M${E[0]} ${E[1]}L${n1(mx)} ${n1(E[1]-my)}A${ER} ${ER} 0 1 0 ${n1(mx)} ${n1(E[1]+my)}Z" fill="${act?"#c3cde2":"#d9dfe8"}" stroke="#56657a" stroke-width="3" stroke-linejoin="round"/>`+
-  `<path d="M${n1(mx)} ${n1(E[1]-my)}L${E[0]} ${E[1]}L${n1(mx)} ${n1(E[1]+my)}" fill="none" stroke="${C.act}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const EP=enzPose(T),mx=ER*Math.cos(33*D2R),my=ER*Math.sin(33*D2R);
+ g2+=`<g transform="translate(${n1(EP.x)} ${n1(EP.y)}) rotate(${n1(EP.a)})"><path d="M0 0L${n1(mx)} ${n1(-my)}A${ER} ${ER} 0 1 0 ${n1(mx)} ${n1(my)}Z" fill="${act?"#c3cde2":"#d9dfe8"}" stroke="#56657a" stroke-width="3" stroke-linejoin="round"/>`+
+  `<path d="M${n1(mx)} ${n1(-my)}L0 0L${n1(mx)} ${n1(my)}" fill="none" stroke="${C.act}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  /* acetylcholine */
  const sc=lerp(.4,1,ez(cl((T-4.45)/.75)));
  for(let i=0;i<4;i++){const q=achPos(i,T);if(q)g2+=slice(q[0],q[1],achAng(i,T),sc);}
@@ -486,6 +496,7 @@ function frame(k,p){
  lb+=L(432,264,"acetylcholine",achO);
  const prO=T>=8.8&&T<9.25?1:0;
  lb+=L(462,240,"choline",prO)+L(462,266,"acetyl",prO);
+ lb+=`<path d="M215 249L${n1(EP.x-1)} ${n1(EP.y-18)}" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`;
  lb+=L(360,474,"Na\u207a",T>=7.25&&T<9.3?1:0,"middle",C.na);
  return {g1,g2,lb,T};
 }
@@ -496,7 +507,7 @@ const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" 
  `<path d="${POSTP}" fill="#dcedf4" stroke="#3a789b" stroke-width="3.4" stroke-linejoin="round"/><g id="d2"></g>`+
  `<text x="332" y="38" fill="#4d3566">presynaptic neurone</text><text x="8" y="112" fill="${C.ink}">calcium ion</text><text x="8" y="144" fill="${C.ink}">channel</text><path d="M118 142L157 153" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
  `<text x="264" y="100" fill="${C.ink}">vesicle</text><text x="16" y="276" fill="${C.ink}">synaptic</text><text x="16" y="308" fill="${C.ink}">cleft</text>`+
- `<text x="294" y="238" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><path d="M215 249L217 292" stroke="${C.ink}" stroke-width="1.4" fill="none"/><text x="452" y="316" fill="${C.ink}">receptor</text><text x="404" y="540" fill="#1f5a75">postsynaptic</text><text x="404" y="572" fill="#1f5a75">neurone</text><g id="dl"></g>`;
+ `<text x="294" y="238" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><text x="452" y="316" fill="${C.ink}">receptor</text><text x="404" y="540" fill="#1f5a75">postsynaptic</text><text x="404" y="572" fill="#1f5a75">neurone</text><g id="dl"></g>`;
 
 /* ---------- questions (Test yourself) ---------- */
 let gateSel=-1,gateChecked=false;
@@ -646,7 +657,7 @@ function build(){
  renderList();draw();say();showGate();ui();
  requestAnimationFrame(tick);
 }
-window.__syn={A,STEPS,QS,runDone,frame,achPos,achAng,piecePos,caAt,naAt,vesicleCentre,fuse,DB,DOMES,RX,M,MC,E,ER,BIND,WR,TA,TS,ts,tl,CAR,V3,VSTART,VR,CA_P,jump:k=>jump(k),setMode,at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
+window.__syn={A,STEPS,QS,runDone,frame,enz:enzPose,mouthPt,WBX,WBY,WROT,achPos,achAng,piecePos,caAt,naAt,vesicleCentre,fuse,DB,DOMES,RX,M,MC,E,ER,BIND,WR,TA,TS,ts,tl,CAR,V3,VSTART,VR,CA_P,jump:k=>jump(k),setMode,at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 </script>
