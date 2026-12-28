@@ -218,9 +218,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-digestion": [
 "Digestion is the hydrolysis of large biological molecules into smaller ones that can be absorbed across cell membranes.",
-"Carbohydrates: amylase hydrolyses starch to maltose, then membrane-bound disaccharidases (maltase, sucrase, lactase) make monosaccharides. Lipids: bile salts emulsify lipids into droplets, and lipase hydrolyses ester bonds to monoglycerides and fatty acids.",
-"Proteins: endopeptidases hydrolyse peptide bonds inside a polypeptide, exopeptidases hydrolyse bonds at the ends, and membrane-bound dipeptidases hydrolyse dipeptides into amino acids.",
-"Bile salts emulsify lipids into small droplets, increasing the surface area for lipase."
+"Carbohydrates: amylase hydrolyses starch to maltose, then membrane-bound disaccharidases (maltase, sucrase, lactase) make monosaccharides. Lipids: bile salts emulsify lipids into droplets, increasing surface area for lipase, and lipase hydrolyses ester bonds to monoglycerides and fatty acids.",
+"Proteins: endopeptidases hydrolyse peptide bonds inside a polypeptide, exopeptidases hydrolyse bonds at the ends, and membrane-bound dipeptidases hydrolyse dipeptides into amino acids."
 ],
 "a3-dissect": [
 "Required practical 5: dissect a gas exchange or mass transport system, or an organ within one (for example lungs, trachea, heart or fish gills).",
@@ -245,8 +244,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-insects": [
 "Single-celled organisms exchange gases by diffusion across the cell-surface membrane, helped by a large surface area to volume ratio and a short diffusion distance.",
 "Insects have a tracheal system: air enters through spiracles, moves along tracheae into narrow tracheoles, and oxygen diffuses directly into cells. Abdominal pumping ventilates the tracheae, and during flight lactate lowers the water potential in muscle so water leaves the tracheoles by osmosis and more air reaches the cells.",
-"Insects limit water loss with a waxy cuticle, closable spiracles and hairs around the spiracles that trap moist air.",
-"Oxygen enters through the spiracles and diffuses along the tracheae and tracheoles directly to the respiring cells."
+"Insects limit water loss with a waxy cuticle, closable spiracles and hairs around the spiracles that trap moist air."
 ],
 "a3-leafgas": [
 "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
@@ -277,8 +275,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-phloem": [
 "Phloem transports organic substances such as sucrose (translocation) from sources (such as leaves) to sinks (such as roots, fruits and growing tips).",
 "Mass flow: at the source, sucrose is actively loaded into the sieve tubes with the help of companion cells, lowering the water potential, so water enters by osmosis from the xylem and the hydrostatic pressure rises; at the sink, sucrose is removed, water leaves, and sap flows from high to low pressure.",
-"Evidence: ringing experiments (swelling above the ring) and radioactive tracers (¹⁴C appears in the phloem); these support transport in phloem but do not alone establish the pressure-driven mechanism.",
-"Sucrose is actively loaded at the source, so water enters the sieve tube by osmosis, raising the hydrostatic pressure."
+"Evidence: ringing experiments (swelling above the ring) and radioactive tracers (¹⁴C appears in the phloem); these support transport in phloem but do not alone establish the pressure-driven mechanism."
 ],
 "a3-sav": [
 "For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells. Compare ratios, not total surface areas.",
@@ -288,8 +285,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-ventilation": [
 "Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
 "Expiration at rest is mainly passive: the muscles relax and the lungs recoil, so thorax volume decreases, pressure rises above atmospheric and air moves out.",
-"In forced expiration, the internal intercostal muscles contract, pulling the ribcage down and in.",
-"The volume of the thorax increases, so the pressure in the lungs falls below atmospheric pressure and air moves in."
+"In forced expiration, the internal intercostal muscles contract, pulling the ribcage down and in."
 ],
 "a3-vessels": [
 "Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
@@ -420,8 +416,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-anaerobic": [
 "Without oxygen, pyruvate becomes lactate (in animals and some bacteria) or ethanol and carbon dioxide (in plants and yeast).",
 "These reactions regenerate NAD by oxidising reduced NAD, so glycolysis can continue and produce a small amount of ATP.",
-"Anaerobic respiration gives much less ATP per glucose than aerobic respiration (2 compared with about 30–32).",
-"Pyruvate is converted to lactate (or ethanol), oxidising reduced NAD so glycolysis can continue."
+"Anaerobic respiration gives much less ATP per glucose than aerobic respiration (2 compared with about 30–32)."
 ],
 "a5-biomass": [
 "Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
@@ -468,8 +463,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-glycolysis": [
 "Glycolysis is the first stage of both aerobic and anaerobic respiration and happens in the cytoplasm.",
 "Glucose is phosphorylated using ATP, split into triose phosphate, then oxidised to pyruvate, giving reduced NAD and ATP.",
-"For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP, and 2 reduced NAD.",
-"Net gain of 2 ATP per glucose (2 used, 4 made), plus 2 reduced NAD and 2 pyruvate."
+"For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP, and 2 reduced NAD and 2 pyruvate."
 ],
 "a5-krebs": [
 "Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix. In aerobic respiration, pyruvate enters the matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
@@ -529,14 +523,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
 "Sodium channels then close and voltage-gated potassium channels open, so K⁺ diffuses out: repolarisation, with a brief hyperpolarisation before the potential returns to rest. The sodium–potassium pump maintains the gradients.",
-"Action potentials are all-or-nothing; a stronger stimulus gives more frequent action potentials, not bigger ones.",
-"At threshold, voltage-gated sodium channels open, Na⁺ enters and the membrane depolarises."
+"Action potentials are all-or-nothing; a stronger stimulus gives more frequent action potentials, not bigger ones."
 ],
 "a6-adh": [
 "The hypothalamus detects blood water potential becoming more negative and ADH, made in the hypothalamus, is released from the posterior pituitary.",
 "ADH binds to receptors on cells of the distal convoluted tubule and collecting duct, making their membranes more permeable to water, so more water is reabsorbed by osmosis and a small volume of concentrated urine is produced.",
-"When blood water potential becomes less negative, less ADH is released (negative feedback). The loop of Henle helps establish the gradient in the medulla; ADH changes duct permeability.",
-"More ADH makes the collecting duct more permeable to water, so more water is reabsorbed by osmosis and urine is more concentrated."
+"When blood water potential becomes less negative, less ADH is released (negative feedback). The loop of Henle helps establish the gradient in the medulla; ADH changes duct permeability."
 ],
 "a6-ctx6": [
 "Find the familiar idea underneath: action potentials, synaptic transmission, receptors, muscle contraction or homeostasis.",
@@ -588,8 +580,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-kidney": [
 "The nephron has a glomerulus inside a Bowman's capsule, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.",
 "Ultrafiltration: the afferent arteriole is wider than the efferent arteriole, so hydrostatic pressure in the glomerulus is high and forces water, glucose, ions and urea into the Bowman's capsule; blood cells and large proteins stay in the blood.",
-"Selective reabsorption in the proximal convoluted tubule: all the glucose is reabsorbed by co-transport with sodium ions, along with many ions and much of the water by osmosis; the cells have microvilli and many mitochondria.",
-"The afferent arteriole is wider than the efferent arteriole, so the hydrostatic pressure in the glomerulus is high."
+"Selective reabsorption in the proximal convoluted tubule: all the glucose is reabsorbed by co-transport with sodium ions, along with many ions and much of the water by osmosis; the cells have microvilli and many mitochondria."
 ],
 "a6-loop": [
 "The ascending limb of the loop of Henle actively transports sodium and chloride ions out into the medulla and is impermeable to water, so the medulla's water potential becomes more negative, and more negative still deeper in.",
@@ -797,8 +788,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-fingerprint": [
 "Variable number tandem repeats (VNTRs) vary between individuals; comparing several loci gives stronger evidence than one.",
 "In genetic fingerprinting, DNA is cut into fragments, which are separated by length using gel electrophoresis: DNA is negatively charged, so it moves towards the positive electrode, and smaller fragments move further.",
-"A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
-"DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
+"A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding."
 ],
 "a8-endtx": [
 "Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
