@@ -51,3 +51,23 @@ Invented data should vary as real data do. Where a page asks about overlapping s
 - `scripts/check-independent-practice.mjs`: checks every problem set's numbers and mark points, then the page in a browser.
 
 Each question is a `<section class="ip-q" id="q1">` inside a section card. The page keeps a plain review in `<details class="answer">`, so it still works without JavaScript (showing problem set A); the check keeps the antimicrobial review in step with `marking.js`.
+
+## Human Biology sample (28 December 2026)
+
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (`printExtras` in its `marking.js`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
+
+## Printed sheets (owner's standard, 28 December 2026)
+
+For every Independent Practice page. The Human Biology sample does this now; the A-level pages are still to be brought into line.
+
+- Question text 13 pt and tables 12 pt, so a sheet still reads at two pages to a side. Headings stay close to the text size (title 16 pt, section headings 14 pt, question labels 13 pt).
+- A clear gap before each new section and question, and a smaller gap between parts.
+- Offer the questions both with and without answer lines.
+- No "Do now" or prefilled title and date. Print blank "Name:" and "Date:" lines; the student writes the date.
+- The mark scheme prints separately. "Reject" is white on black.
+- Each model-answer line is labelled with its sub-question (1a, 1b and so on).
+- Black-and-white safe, with a small header and footer, and nothing cut off.
+
+## Teachers' assessment set (requested 28 December 2026, not built)
+
+A further problem set for teachers only, without an open mark scheme, which a teacher unlocks with a password they request. The site and this repository are public, so a password check in the page is not enough: a mark scheme must not be committed in readable form. The method is still to be decided by the owner.

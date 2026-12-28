@@ -537,3 +537,6 @@ try {
   await browser?.close();
   server.close();
 }
+
+// The Human Biology practice page shares this component.
+await import('./check-human-practice.mjs');
