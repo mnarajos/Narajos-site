@@ -20,7 +20,6 @@ window.OcrGeneCopy = {
   "takeHome": [
     "Most triplets specify an amino acid; some specify stop signals. The code is nearly universal, non-overlapping within a reading frame and degenerate.",
     "Much nuclear DNA does not code for polypeptides. Some non-protein-coding sequences encode functional RNA; repeated non-coding sequences can occur between genes.",
-    "In many protein-coding genes, exons remain in mature mRNA and introns are removed by splicing; exons can include untranslated regions.",
-    "The code is degenerate, so a change of one base may still give the same amino acid."
+    "In many protein-coding genes, exons remain in mature mRNA and introns are removed by splicing; exons can include untranslated regions."
   ]
 };

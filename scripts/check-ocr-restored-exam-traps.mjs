@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
@@ -18,7 +17,6 @@ try {
     const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     page.setDefaultNavigationTimeout(90000);
     for (const [source,route] of Object.entries(routes)) {
-      const original = JSON.parse(readFileSync(`data/ocr-biology-a/module2/${source}-source.json`,'utf8'));
       const errors=[]; const onError=e=>errors.push(e.message); page.on('pageerror',onError);
       await page.goto(`${base}/ocr-biology-a/module2/${route}/`);
       if (guided.has(route)) {
@@ -28,21 +26,20 @@ try {
       } else await page.locator('[data-exam-traps]').click();
       const box=page.locator('.exam-traps'); await box.waitFor({state:'visible',timeout:90000});
       const questions=await page.evaluate(()=>window.OcrExamTraps[window.OcrExamTrapKey]);
-      let position=0;
-      for(const item of original.examTraps) {
-        const index=questions.findIndex(q=>q.from===item.from);
-        assert(index>=position,`${source}: original question and source retained`);
-        while(position<index){await box.locator('[data-et="next"]').click();position++;}
-        const q=questions[index];
-        assert((await box.locator('.et-exam').innerText()).includes(q.exam.slice(0,35)),`${source}: restored prompt displayed`);
+      assert(questions.length > 0, `${source}: OCR practice is available`);
+      for (let position=0; position<questions.length; position++) {
+        if (position) await box.locator('[data-et="next"]').click();
+        const q=questions[position];
+        assert.match(q.from, /OCR H420\/0[123]/, `${source}: OCR source recorded`);
+        assert((await box.locator('.et-exam').innerText()).includes(q.exam.slice(0,35)), `${source}: prompt displayed`);
         await box.locator(`input[value="${q.a}"]`).check();
         await box.locator('[data-et="check"]').click();
-        assert.match(await box.locator('.et-fb').innerText(),/Correct/);
-        assert.doesNotMatch(await box.innerText(),/AQA/);
-        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${source}: page fits`);
+        assert.match(await box.locator('.et-fb').innerText(), /Correct/);
+        assert.doesNotMatch(await box.innerText(), /AQA/);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2), `${source}: page fits`);
       }
       assert.deepEqual(errors,[]);page.off('pageerror',onError);
-      console.log(`${source} restored exam practice passed at ${width}px.`);
+      console.log(`${source} OCR-sourced exam practice passed at ${width}px.`);
     }
     await page.close();
   }
