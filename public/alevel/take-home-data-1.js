@@ -67,10 +67,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "The amino-acid sequence influences folding; a change can alter the protein's tertiary structure and function."
 ],
 "a1-replication": [
-"Semi-conservative replication gives genetic continuity: each new DNA molecule has one original strand and one new strand.",
-"DNA helicase unwinds the double helix and breaks hydrogen bonds between bases; free nucleotides pair with the exposed bases by complementary base pairing, and DNA polymerase joins adjacent nucleotides by condensation.",
-"Meselson and Stahl used heavy (¹⁵N) and light (¹⁴N) nitrogen to show replication is semi-conservative.",
-"Each daughter molecule contains one original template strand and one newly synthesised strand."
+"Each new DNA molecule contains one original strand and one new strand: replication is semi-conservative.",
+"DNA helicase unwinds the double helix and breaks hydrogen bonds between complementary bases.",
+"Free nucleotides pair with exposed bases; DNA polymerase joins nucleotides by condensation.",
+"Meselson and Stahl’s isotope experiment supported semi-conservative replication."
 ],
 "a1-sugars": [
 "Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
@@ -332,8 +332,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
 "In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
-"Within a gene, exons code for amino acids and are separated by non-coding introns.",
-"The code is degenerate, so a change of one base may still give the same amino acid."
+"Within a gene, exons code for amino acids and are separated by non-coding introns."
 ],
 "a4-ctx4": [
 "Find the familiar idea underneath: transcription and translation, mutation, meiosis, natural selection or classification.",
@@ -417,14 +416,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
 ],
 "a4-transcription": [
-"In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
-"RNA polymerase joins the RNA nucleotides by phosphodiester bonds.",
-"In prokaryotes, transcription gives mRNA directly; in eukaryotes it gives pre-mRNA, which is spliced to remove introns, leaving exons joined as mRNA.",
-"Pre-mRNA is spliced to remove the introns, forming mRNA, before translation."
+"One DNA strand acts as the template; complementary RNA nucleotides pair with its bases.",
+"RNA polymerase joins RNA nucleotides by phosphodiester bonds.",
+"Each base is part of a nucleotide; a DNA template triplet is transcribed into a complementary RNA triplet. An mRNA codon contains three bases.",
+"In eukaryotes, splicing removes introns from pre-mRNA and joins the exons."
 ],
 "a4-translation": [
-"Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
-"A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
+"Translation occurs at ribosomes; mRNA codons pair with complementary tRNA anticodons.",
+"Each tRNA carries a specific amino acid; ATP is used to attach it.",
+"Peptide bonds join amino acids; the ribosome moves along the mRNA.",
 "Translation continues until a stop codon is reached."
 ],
 "a4-wordp1": [
