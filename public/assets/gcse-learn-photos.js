@@ -847,6 +847,8 @@ export const gcseLearnPhotos = {
   "b6-repro": [
     {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
     note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 0, id: "swallowtails-mating", title: "Butterflies mating",
+    note: "These two swallowtail butterflies are mating. The male passes sperm to the female. When a sperm fuses with an egg, the offspring gets genes from both parents."},
     {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
     note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
     {after: 1, id: "garlic-bulb-with-shoots", title: "A sprouting garlic bulb",
@@ -868,7 +870,9 @@ export const gcseLearnPhotos = {
     {after: 1, id: "pink-salt-lake-melbourne", title: "A pink lake that is very salty",
       note: "This salt lake is in Melbourne, Australia. Few organisms can survive in water this salty. One that can is a single-celled alga, and its red pigment helps to turn the water pink. The alga is an extremophile."},
     {after: 2, id: "cacti-and-succulents-on-windowsill", title: "Plants adapted to dry places",
-    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."}
+    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."},
+    {after: 2, id: "owl-butterfly-eyespot", title: "A spot that looks like an eye",
+    note: "This owl butterfly has a large spot on its wing that looks like an eye. This may make a predator hesitate, giving the butterfly a better chance to survive and breed. It is a structural adaptation."}
   ],
   "p1-kegpe": [
     {after: 0, animation: "own-zip-wire-ride"},
@@ -894,7 +898,9 @@ export const gcseLearnPhotos = {
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
-    {after: 2, animation: "own-bumblebee-on-blossom"}
+    {after: 2, animation: "own-bumblebee-on-blossom"},
+    {after: 2, id: "butterflies-feeding-on-flowers", title: "Butterflies visiting flowers",
+    note: "A, B and C are butterflies feeding on different flowers. The butterfly gets food from the flower. As it moves from flower to flower, it can carry pollen with it. This is interdependence."}
   ],
   "c2-metallic": [
     {after: 0, build: metalStructure},
