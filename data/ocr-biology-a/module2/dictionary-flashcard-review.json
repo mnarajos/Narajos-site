@@ -1060,6 +1060,182 @@
       },
       "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
       "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1175",
+      "term": "monomer",
+      "aqaDefinition": "A small unit that can join to other units to form a larger molecule.",
+      "ocrDefinition": "A small unit that can join to other units to form a larger molecule.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-1",
+      "clue": "The small, repeating units that join together to make a polymer",
+      "answer": "monomer",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names monomers and polymers; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1168",
+      "term": "polymer",
+      "aqaDefinition": "A molecule made from a large number of monomers joined together.",
+      "ocrDefinition": "A molecule made from a large number of monomers joined together.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-2",
+      "clue": "A large molecule made of many monomers joined together",
+      "answer": "polymer",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names monomers and polymers; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1002",
+      "term": "hydrolysis",
+      "aqaDefinition": "A reaction in which a molecule of water is used to break a chemical bond.",
+      "ocrDefinition": "A reaction in which a molecule of water is used to break a chemical bond.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-4",
+      "clue": "The type of reaction that breaks a chemical bond between two molecules, using a molecule of water",
+      "answer": "hydrolysis",
+      "acceptedAlternatives": [
+        "hydrolysis reaction"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires hydrolysis in biological molecules; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1012",
+      "term": "tertiary structure",
+      "aqaDefinition": "The overall three-dimensional folding of a single polypeptide chain.",
+      "ocrDefinition": "The overall three-dimensional folding of a single polypeptide chain.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-37",
+      "clue": "The level of protein structure that is the overall three-dimensional folding of a single polypeptide",
+      "answer": "tertiary structure",
+      "acceptedAlternatives": [
+        "tertiary"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(m)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names tertiary protein structure; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1106",
+      "term": "activation energy",
+      "aqaDefinition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+      "ocrDefinition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-39",
+      "clue": "The energy needed to start a reaction, which an enzyme lowers",
+      "answer": "activation energy",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.4(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires lowering of activation energy; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1111",
+      "term": "biuret reagent",
+      "aqaDefinition": "The reagent that changes from blue to purple when protein is present.",
+      "ocrDefinition": "The reagent that changes from blue to purple when protein is present.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-43",
+      "clue": "The reagent that changes from blue to purple when protein is present",
+      "answer": "biuret reagent",
+      "acceptedAlternatives": [
+        "biuret",
+        "biuret solution",
+        "biuret test"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(q)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names the biuret test; the colour change is the existing approved definition."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1119",
+      "term": "metabolite",
+      "aqaDefinition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
+      "ocrDefinition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-46",
+      "clue": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis",
+      "answer": "metabolite",
+      "acceptedAlternatives": [
+        "metabolites"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a–b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers water and condensation and hydrolysis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1121",
+      "term": "latent heat of vaporisation",
+      "aqaDefinition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "ocrDefinition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-49",
+      "clue": "The large amount of energy needed to change water from a liquid to a gas, which makes evaporation cool a surface",
+      "answer": "latent heat of vaporisation",
+      "acceptedAlternatives": [
+        "latent heat"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers water as a coolant; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1433",
+      "term": "co-transport",
+      "aqaDefinition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "ocrDefinition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a2-18",
+      "clue": "Movement of one substance down its gradient that carries another substance against its gradient",
+      "answer": "co-transport",
+      "acceptedAlternatives": [
+        "cotransport"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.5(d)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers transport across membranes; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
     }
   ]
 }
