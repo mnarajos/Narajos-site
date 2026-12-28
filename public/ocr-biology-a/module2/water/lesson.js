@@ -28,7 +28,7 @@ window.OcrWaterCopy = {
     "Water is a solvent and a metabolite in condensation and hydrolysis reactions.",
     "High specific heat capacity limits temperature change; high latent heat of vaporisation enables cooling with little water loss.",
     "Cohesion from hydrogen bonds supports water columns in plants and produces surface tension.",
-    "H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport; phosphate is in DNA and ATP.",
+    "H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport glucose and amino acids; phosphate is in DNA and ATP.",
     "Ice is less dense than liquid water and floats, insulating the water beneath."
   ]
 };
