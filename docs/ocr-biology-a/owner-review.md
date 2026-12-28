@@ -2,6 +2,8 @@
 
 This is a map of the hidden working copies for the owner to inspect. Open the preview of the stacked draft #1634 and visit `/ocr-biology-a/`. The preview includes #1594 and #1605; the homepage has separate AQA and OCR A Biology choices for review, with OCR marked In development; none of these OCR pull requests is to be merged yet.
 
+Module 1 links to the complete copied osmosis lesson as an example for practising investigation planning and data interpretation; it does not represent the whole practical-skills module or replace real practical work.
+
 Module 2 starts with the microscopy, eukaryotic-cell and prokaryotic-cell trial, then the copied and adapted lessons from biological molecules through cell division and differentiation. The course page links each available lesson. Each copy retains the overlapping AQA lesson's Learn, Revise, Challenge and associated material, with its OCR adaptations recorded in `module2-working-status.md` and the relevant source/review files.
 
 The first complete working lesson linked in each later module is:
