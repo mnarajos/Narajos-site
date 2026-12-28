@@ -136,6 +136,14 @@
       "retainedOcrCitation": "OCR H420/03 October 2021 Q4(a)",
       "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
       "snapshotQuestion": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result."
+    },
+    {
+      "source": "model-cell-aqa",
+      "question": "In the same cool environment, a mouse and a horse maintain their body temperatures. Assume similar insulation and skin-to-air temperature differences. The mouse has a higher metabolic rate per gram. Explain why.",
+      "originalFrom": "AQA report and mark scheme, June 2019, Paper 1: ‘heat is produced’ was rejected.",
+      "retainedOcrCitation": "OCR H420/03 June 2022 Q2(a)(ii)",
+      "reason": "The copied AQA heat-language marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A mouse has a higher metabolic rate per gram than a horse. Explain why."
     }
   ]
 }

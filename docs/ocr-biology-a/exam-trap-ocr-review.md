@@ -83,3 +83,7 @@ The following AQA-attributed exercises are no longer offered on the OCR pages be
 - **Biochemical tests:** replaced the AQA non-reducing-sugar allocation and unmatched AQA positive-result exercise with original practice based on [OCR H420/03 October 2021 Q4(a)](https://www.ocr.org.uk/Images/667268-mark-scheme-unified-biology.pdf). Neutralisation is also included as described in OCR’s Practical Skills Handbook, without claiming a separate mark for it.
 - **Translation:** original tRNA anticodon practice is informed by [OCR H420/03 June 2025 Q4(a)](https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf); the previous AQA-specific translation allocation is not presented as an OCR rule.
 - **Enzymes:** original practice on active-site complementarity is informed by [OCR H420/01 June 2025 Q17(a)(iii)](https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf); the unsupported AQA substrate-bond allocation was removed.
+
+## Model cells, 28 December
+
+The copied AQA heat-language allocation and its adapted companion item have been replaced with original practice on the short diffusion pathway in a small red blood cell. [OCR H420/03 June 2022 Q2(a)(ii)](https://www.ocr.org.uk/Images/677029-mark-scheme-unified-biology.pdf) credits this relationship. The previous AQA source and the recorded limits of the separate OCR energy-language comparison remain in the source snapshot and review.
