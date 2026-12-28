@@ -22,13 +22,10 @@ window.OcrSugarsCopy = {
     "qs": []
   },
   "takeHome": [
-    "Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
-    "Maltose contains two α-glucose units joined by an α-1,4 glycosidic bond; sucrose contains glucose and fructose, and lactose contains glucose and galactose.",
-    "D-glucose can form α- and β-glucose. In the standard orientation, the OH on carbon 1 is below the ring in α and above it in β.",
-    "A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction.",
-    "Glucose is a six-carbon hexose; ribose is a five-carbon pentose.",
-    "Hydrolysis uses water to break glycosidic bonds in carbohydrates.",
-    "Glucose dissolves in water and can be transported in solution; cells can use it as a respiratory substrate. Dissolved glucose affects water potential."
+    "Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
+    "Maltose contains two α-glucose units; sucrose contains glucose and fructose; lactose contains glucose and galactose.",
+    "α- and β-glucose differ in the position of the OH group on carbon 1.",
+    "Hydrolysis uses water to break glycosidic bonds."
   ],
   "challenge": {
     "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. In the standard orientation, α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above it in β.</p>",
