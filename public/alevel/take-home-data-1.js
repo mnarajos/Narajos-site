@@ -61,9 +61,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into microfibrils that strengthen cell walls."
 ],
 "a1-proteins": [
-"Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
-"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
-"The amino-acid sequence influences folding; a change can alter the protein's tertiary structure and function."
+"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds. Changes can alter a protein’s structure and function.",
+"Secondary structure includes α-helices and β-pleated sheets held by hydrogen bonds.",
+"Tertiary folding is stabilised by hydrogen and ionic bonds and disulfide bridges.",
+"Quaternary structure involves more than one polypeptide."
 ],
 "a1-replication": [
 "Each new DNA molecule contains one original strand and one new strand: replication is semi-conservative.",
@@ -84,10 +85,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
 ],
 "a1-water": [
-"Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
-"Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
-"Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
-"Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+"Water is a solvent and a metabolite in condensation and hydrolysis reactions.",
+"High specific heat capacity limits temperature change; high latent heat of vaporisation enables cooling with little water loss.",
+"Cohesion from hydrogen bonds supports water columns in plants and produces surface tension.",
+"H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport glucose and amino acids; phosphate is in DNA and ATP."
 ],
 "a2-active": [
 "Active transport moves substances against a concentration gradient using carrier proteins and ATP.",
