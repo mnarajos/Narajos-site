@@ -519,6 +519,20 @@
       "why": "This response does not meet the stated requirement. Describe the direction as higher to lower water potential. A full definition of osmosis also specifies a partially permeable membrane.",
       "nomnem": true,
       "hintPrompt": "Identify exactly what the stated requirement asks for. Then check the student’s sentence against it, rather than judging only whether the wording sounds familiar."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A student must transfer 2 mL of solution with finer resolution than a measuring cylinder marked in 1 mL divisions. Which equipment is suitable?",
+      "opts": [
+        "A graduated pipette with 0.1 mL divisions",
+        "A measuring cylinder marked in 1 mL divisions",
+        "A thermometer marked in 1 °C divisions",
+        "A balance that reads to 0.01 g"
+      ],
+      "a": 0,
+      "why": "A graduated pipette with 0.1 mL divisions has finer volume resolution than the stated cylinder. Name the type of pipette when specifying the equipment.",
+      "hintPrompt": "Choose an instrument that transfers liquid and compare the sizes of its volume divisions."
     }
   ],
   "pilot": {
@@ -1162,6 +1176,11 @@
       "sourceIndex": 26,
       "status": "scope-checked-scientific-review-in-progress",
       "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "position": 27,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original practice informed by OCR H420/03 June 2025 Q5(a), which credits a specified graduated, volumetric or micropipette rather than an unqualified pipette."
     }
   ],
   "pilotTaskEvidence": [
