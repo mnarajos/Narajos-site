@@ -12,9 +12,9 @@
   const cysts = fig('f171-kidney-cysts', 350,
     'A schematic kidney with no cysts shown is compared with an enlarged kidney containing several fluid-filled cysts. Cysts can displace or damage functioning kidney tissue.',
     'Compare the fictional kidney outlines and locate the cysts. Enlarging cysts may displace or damage functioning tissue; sizes and number are illustrative.');
-  const filtration = fig('f171-kidney-volume-filtration', 330,
-    'A conceptual comparison shows similar urine volumes at two visits alongside blood-test evidence of reduced filtration at the second visit. Urine volume alone does not measure waste clearance.',
-    'Compare the similar urine amounts with the separate filtration finding. Continued urine production does not by itself establish effective waste clearance. This is an illustrative example.');
+  const filtration = fig('f171-kidney-volume-filtration',192,
+  'A flow chart for damaged kidneys: less blood is filtered each day, so urea builds up in the blood, which a blood test shows.',
+  'Follow the chain from less filtering to more urea in the blood.');
   const node = fig('f171-lymph-node-airway', 380,
     'Schematic views compare an airway beside an ordinary-sized lymph node with an enlarged node pressing on the outside of the airway. Enlarged nodes have several possible causes, and pressure on an airway can contribute to cough.',
     'Compare the airway openings and locate the enlarged node outside the airway. Local pressure can contribute to cough; enlargement alone does not identify its cause.');

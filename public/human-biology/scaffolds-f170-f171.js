@@ -224,7 +224,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-semen-parts":{"frame": ["Sperm move along the …", "The … and the … add …"], "hints": ["Start with the tube that joins the epididymis.", "Name the two kinds of gland."]},
  "lp-f170-nucleolus-rough-link":{"frame": ["The nucleolus assembles …", "They leave the nucleus through …", "On the rough ER, they …"], "hints": ["What does the nucleolus make?", "How does it leave the nucleus, and where does it go?"]},
  "lp-f170-stairs-breathing":{"frame": ["Her muscle cells …", "Her blood contains more …", "Receptors detect this, and the medulla …"], "hints": ["Start with her muscles.", "Which gas increases in the blood? What detects it?"]},
- "lp-f171-snake-bite":{"frame": ["The antibodies bind to …", "This stops the toxin from …"], "hints": ["Use the word ‘bind’.", "What must a toxin do before it can harm a cell?"]},
+ "lp-f171-snake-bite":{"frame": ["(a) The antibodies bind to …", "This stops the toxin from …", "(b) Each antibody can only …", "The venom has …, so …"], "hints": ["Use the word ‘bind’.", "Can one binding site fit toxins with different shapes?"]},
  "lp-f171-low-but-steady":{"frame": ["At each visit, Sam is …, so …", "A low percentile …"], "hints": ["Compare his three percentiles.", "Are all small children ill?"]},
  "lp-f171-pkd-daily":{"frame": ["She may …, because …", "Her family may …, because …"], "hints": ["Think about the time that the treatment takes.", "How does she get to the hospital?"]},
  "lp-f171-exercise-and-medicine":{"frame": ["The classes help her to …", "Exercise does not …", "The medicine …"], "hints": ["What do the classes improve?", "Does exercise remove the disease?"]},
