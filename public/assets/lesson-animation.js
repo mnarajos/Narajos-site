@@ -160,8 +160,8 @@
     "collision-energy": {
       width: 640, height: 650,
       title: "Not every collision causes a reaction",
-      caption: "Particles with too little energy bounce apart. Particles with at least the activation energy vibrate and move fast, collide and react, and a new bond joins them.",
-      description: "Two collisions, one above the other. In the top one, two slow particles meet and bounce apart. In the bottom one, two fast, vibrating particles meet, there is a flash, and they stay together joined by a bond."
+      caption: "Particles with too little energy bounce apart. Particles with at least the activation energy move faster, collide and react, and a new bond joins them.",
+      description: "Two collisions, one above the other. In the top one, two slow particles meet and bounce apart. In the bottom one, two faster particles meet, there is a flash, and they stay together joined by a bond."
     },
     "diffusion-gas": {
       width: 800, height: 450,

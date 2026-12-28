@@ -2,14 +2,15 @@
 """Render public/assets/animations/collision-energy.mp4 and its poster.
 
 Two collisions in one loop: slow particles with too little energy bounce apart;
-fast, vibrating particles (drawn with motion blur) react and are joined by a bond.
-Needs cairocffi, numpy and ffmpeg.
+faster particles react and are joined by a bond.
+Motion blur comes from each particle's speed. Needs cairocffi, numpy and ffmpeg.
 """
 import math, os, subprocess, tempfile
 import cairocffi as cairo
 import numpy as np
 
-W, H, FPS, FRAMES, SUB = 640, 650, 24, 132, 9
+W, H, FPS, FRAMES, SUB = 640, 650, 24, 132, 21
+SHUTTER = 2.0  # frames of movement blurred into one, so faster particles blur more
 R = 34
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "assets", "animations")
 BLUE, ORANGE, INK = (0.184, 0.427, 0.690), (0.706, 0.329, 0.039), (0, 0, 0)
@@ -39,10 +40,9 @@ def mix(a, b, t):
 
 
 def shake(t, phase):
-    # Fast, uneven vibration. Whole numbers of cycles keep the loop seamless.
+    # A slight tremble; the speed of approach is the main message.
     a = 2 * math.pi * t
-    return (12 * math.sin(a * 41 + phase) + 6 * math.sin(a * 67 + 2 * phase),
-            12 * math.sin(a * 53 + 3 * phase) + 6 * math.sin(a * 29 + phase))
+    return 2.5 * math.sin(a * 41 + phase), 2.5 * math.sin(a * 29 + 3 * phase)
 
 
 def scene(ctx, t):
@@ -54,18 +54,18 @@ def scene(ctx, t):
         t_move = t
     touch = R + 1
     # Too little energy: slow approach, gentle bounce.
-    hit = 0.42
+    hit = 0.46
     if t_move < hit:
         d = mix(200, touch, t_move / hit)
     else:
-        d = mix(touch, 150, (t_move - hit) / 0.34)
+        d = mix(touch, 150, (t_move - hit) / 0.36)
     y = 140
     ball(ctx, 320 - d, y, BLUE, fade); ball(ctx, 320 + d, y, ORANGE, fade)
     # Enough energy: fast approach while vibrating, then a bonded product.
-    hit, y = 0.26, 506
+    hit, y = 0.15, 506
     bx, by = shake(t, 0.4); ox, oy = shake(t, 2.3)
     if t_move < hit:
-        d = mix(230, touch, (t_move / hit) ** 1.6)
+        d = mix(270, touch, t_move / hit)
         ball(ctx, 320 - d + bx, y + by, BLUE, fade); ball(ctx, 320 + d + ox, y + oy, ORANGE, fade)
     else:
         half = mix(touch, 56, (t_move - hit) / 0.05)
@@ -89,7 +89,7 @@ def frame(i):
         surface = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
         ctx = cairo.Context(surface)
         ctx.set_source_rgb(1, 1, 1); ctx.paint()
-        scene(ctx, (i + 0.85 * k / SUB) / FRAMES)
+        scene(ctx, max(0.0, i + SHUTTER * (k / (SUB - 1) - 0.5)) / FRAMES)
         surface.flush()
         total += np.frombuffer(surface.get_data(), np.uint8).reshape(H, W, 4)
     pixels = bytearray((total / SUB + 0.5).astype(np.uint8).tobytes())
@@ -101,10 +101,10 @@ def frame(i):
     ctx.new_path(); ctx.move_to(40, 320); ctx.line_to(600, 320)
     ctx.set_source_rgb(0.77, 0.81, 0.84); ctx.set_line_width(2); ctx.stroke()
     end = max(0.0, 1 - (t - 0.92) / 0.03) if t > 0.92 else 1.0
-    if t > 0.48:
-        text(ctx, 320, 222, "bounce apart", min(1.0, (t - 0.48) / 0.05) * end)
-    if t > 0.32:
-        text(ctx, 320, 596, "react", min(1.0, (t - 0.32) / 0.05) * end)
+    if t > 0.52:
+        text(ctx, 320, 222, "bounce apart", min(1.0, (t - 0.52) / 0.05) * end)
+    if t > 0.21:
+        text(ctx, 320, 596, "react", min(1.0, (t - 0.21) / 0.05) * end)
     return out
 
 
