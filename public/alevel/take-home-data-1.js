@@ -97,8 +97,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-cellmed": [
 "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
-"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells.",
-"The helper T cell with a receptor complementary to the presented antigen divides by mitosis to form a clone."
+"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells."
 ],
 "a2-ctx2": [
 "Find the familiar idea underneath: membrane transport, organelle function, cell recognition or the immune response; if one step is blocked, follow the chain of what stops next.",
@@ -173,8 +172,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-phago": [
 "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
-"The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen."
+"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down."
 ],
 "a2-prok": [
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
@@ -232,8 +230,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-fish": [
 "In fish gills, water and blood flow in opposite directions (countercurrent).",
-"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length.",
-"Countercurrent flow maintains a concentration gradient along the whole gill, so more oxygen diffuses into the blood."
+"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length."
 ],
 "a3-haemo": [
 "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
@@ -639,10 +636,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis."
 ],
 "a6-sliding": [
-"An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
-"Myosin heads (holding ADP and Pi) bind to actin, forming actinomyosin cross-bridges, then pivot (the power stroke), pulling actin towards the centre of the sarcomere and releasing Pi and then ADP.",
-"ATP binds to the myosin head and detaches it from actin; Ca²⁺-activated ATP hydrolase hydrolyses ATP to ADP and Pi, and the energy released recocks the head.",
-"When stimulation stops, Ca²⁺ is actively transported back into the sarcoplasmic reticulum and tropomyosin blocks the binding sites again."
+"An action potential releases Ca²⁺ from the sarcoplasmic reticulum; tropomyosin moves, exposing myosin-binding sites on actin.",
+"Myosin heads carrying ADP and Pi bind actin, then pivot to pull it towards the sarcomere centre, releasing Pi then ADP.",
+"ATP binds myosin, detaching it; Ca²⁺-activated ATP hydrolase hydrolyses ATP and releases energy to recock the head.",
+"When stimulation stops, Ca²⁺ is actively returned to the sarcoplasmic reticulum and tropomyosin blocks binding sites."
 ],
 "a6-sliding2": [
 "An action potential makes the sarcoplasmic reticulum release calcium ions; calcium causes tropomyosin to move, exposing myosin-binding sites on actin.",
@@ -656,10 +653,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "This separates action potentials, makes them travel in one direction and limits their frequency."
 ],
 "a6-summation": [
-"Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
-"Inhibitory synapses make an action potential less likely, for example Cl⁻ entering or K⁺ leaving hyperpolarises the postsynaptic membrane, moving it further from threshold.",
-"A neuromuscular junction is a synapse between a motor neurone and a muscle fibre and is always excitatory.",
-"Drugs can stimulate synaptic transmission (mimic the neurotransmitter, or inhibit the enzyme that breaks it down) or inhibit it (block receptors)."
+"Spatial summation combines neurotransmitter release from several presynaptic neurones onto one postsynaptic neurone; temporal summation combines releases in quick succession from one. Either can bring the postsynaptic membrane to threshold.",
+"Inhibitory synapses make an action potential less likely, for example by Cl⁻ entry or K⁺ exit hyperpolarising the postsynaptic membrane.",
+"A neuromuscular junction joins a motor neurone to a muscle fibre and is always excitatory.",
+"Drugs can stimulate transmission by mimicking neurotransmitter or inhibiting its breakdown, or inhibit it by blocking receptors."
 ],
 "a6-synapse": [
 "An action potential opens presynaptic calcium channels; Ca²⁺ enters and vesicles release acetylcholine into the cleft by exocytosis.",
@@ -699,9 +696,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
-"Each gamete gets one allele of each gene; for genes on different chromosomes the four gamete types are equally likely, so a cross between two double heterozygotes gives 16 equally likely boxes.",
-"Each gene has two alleles, so a dihybrid genotype has four letters.",
-"A cross between two double heterozygotes gives a 9 : 3 : 3 : 1 phenotype ratio."
+"Each gamete gets one allele of each gene; a dihybrid genotype has four letters.",
+"AaBb makes four equally likely gamete types when the genes are on different chromosomes.",
+"Random fertilisation of two such parents gives 16 equally likely combinations.",
+"With complete dominance, no gene interaction and equal survival, AaBb × AaBb gives an expected 9 : 3 : 3 : 1 phenotype ratio."
 ],
 "a7-ecosys": [
 "A population is one species in a habitat; a community is all the populations living there; the ecosystem includes the non-living surroundings as well.",
@@ -740,8 +738,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-interact": [
 "Competition and predation change survival and reproduction, so they change population sizes.",
-"Predator numbers rise and fall after prey numbers.",
-"When prey numbers rise there is more food, so the predator population increases a little later; when predators increase, prey numbers fall."
+"As prey numbers rise, food increases and predator numbers rise later; predators then reduce prey numbers and predator numbers fall later."
 ],
 "a7-linkage": [
 "Linked genes are on the same chromosome, so their alleles are usually inherited together.",
@@ -858,9 +855,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype."
 ],
 "a8-rnai": [
-"Translation of the mRNA from target genes can be inhibited by RNA interference (RNAi), in eukaryotes and some prokaryotes.",
-"Small interfering RNA (siRNA) is a short double-stranded RNA; one strand joins a protein complex and, being complementary to part of the target mRNA, binds to it by complementary base pairing.",
-"The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
+"RNA interference (RNAi) can inhibit translation of target mRNA in eukaryotes and some prokaryotes.",
+"Short double-stranded siRNA contributes one strand to a protein complex; it binds complementary target mRNA by base pairing.",
+"The mRNA is cut up and cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
 "Totipotent cells form any cell type, including extraembryonic tissues; pluripotent cells form almost any body cell type.",
@@ -880,9 +877,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Use the right coenzyme: reduced NADP in photosynthesis, reduced NAD in respiration. Energy is transferred or lost as heat, never used up or produced."
 ],
 "p3s-stats": [
-"Choose the test: chi-squared for counts in categories, Student's t-test to compare two means, a correlation test for association between paired variables, and Spearman's rank for ranked data.",
-"The null hypothesis states the model being tested, for example equal population means or zero population correlation. If P is at or below the threshold, reject it; if P is above, there is insufficient evidence to reject it, which does not show it is true.",
-"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant.",
-"Statistical significance does not measure biological importance or establish cause."
+"Choose chi-squared for categorical counts, a t-test for two means, correlation for paired association and Spearman’s rank for ranked data.",
+"The null hypothesis states the model being tested, for example equal population means or zero population correlation.",
+"If P is at or below the threshold, reject it; otherwise there is insufficient evidence to reject it, not proof it is true.",
+"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant. Significance does not measure biological importance or establish cause."
 ]
 });
