@@ -1005,10 +1005,8 @@
     "targetedTeaching": "<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>"
   },
   "takeHome": [
-    "Osmosis describes the net movement of water, not the movement of dissolved ions or tissue fluid.",
-    "Water moves by osmosis from a higher water potential to a lower water potential across a partially permeable membrane.",
-    "Water molecules move both ways, but initially more move from the higher to the lower water potential across the partially permeable membrane.",
-    "The net movement of water is from the solution with the higher water potential to the one with the lower water potential."
+    "Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+    "Osmosis describes the net movement of water; water molecules move both ways."
   ],
   "sourceExamTraps": [
     {
