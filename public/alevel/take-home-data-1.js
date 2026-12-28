@@ -155,7 +155,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a2-osmchain": [
 "Osmosis is net water movement from higher to lower water potential across a partially permeable membrane.",
 "Use water potential, not water concentration; explain the cause, comparison, movement and effect on the cell.",
-"At equal water potentials there is no net movement; outside water potential determines whether plant cells become plasmolysed or turgid.",
+"At equal water potentials there is no net movement of water.",
+"Plant cells become plasmolysed if outside water potential is lower, and turgid if it is higher.",
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
