@@ -112,7 +112,17 @@
     "SCI-1317",
     "SCI-0891",
     "SCI-0917",
-    "SCI-0970"
+    "SCI-0970",
+    "SCI-1780",
+    "SCI-1781",
+    "SCI-1782",
+    "SCI-1783",
+    "SCI-1784",
+    "SCI-1785",
+    "SCI-1786",
+    "SCI-1787",
+    "SCI-1788",
+    "SCI-1789"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -157,5 +167,57 @@
     "SCI-0891",
     "SCI-0917",
     "SCI-0970"
+  ],
+  "lessonOnlyNew": [
+    {
+      "id": "SCI-1780",
+      "lessonId": "amylopectin",
+      "source": "OCR H420 specification 2.1.2(f)"
+    },
+    {
+      "id": "SCI-1781",
+      "lessonId": "amylose",
+      "source": "OCR H420 specification 2.1.2(f)"
+    },
+    {
+      "id": "SCI-1782",
+      "lessonId": "antiparallel",
+      "source": "OCR H420 specification 2.1.3(d)"
+    },
+    {
+      "id": "SCI-1783",
+      "lessonId": "centromere",
+      "source": "OCR H420 specification 2.1.6(c)"
+    },
+    {
+      "id": "SCI-1784",
+      "lessonId": "cytokinesis",
+      "source": "OCR H420 specification 2.1.6(a)"
+    },
+    {
+      "id": "SCI-1785",
+      "lessonId": "hydrophilic",
+      "source": "OCR H420 specification 2.1.2(j)"
+    },
+    {
+      "id": "SCI-1786",
+      "lessonId": "hydrophobic",
+      "source": "OCR H420 specification 2.1.2(j)"
+    },
+    {
+      "id": "SCI-1787",
+      "lessonId": "interphase",
+      "source": "OCR H420 specification 2.1.6(a)"
+    },
+    {
+      "id": "SCI-1788",
+      "lessonId": "pentose",
+      "source": "OCR H420 specification 2.1.2(d)"
+    },
+    {
+      "id": "SCI-1789",
+      "lessonId": "stage-micrometer",
+      "source": "OCR H420 specification 2.1.1(b)"
+    }
   ]
 }

@@ -25871,6 +25871,146 @@
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1780",
+      "term": "amylopectin",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of starch made of branched chains of α-glucose.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1781",
+      "term": "amylose",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of starch made mostly of long, unbranched chains of α-glucose.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1782",
+      "term": "antiparallel",
+      "sense": "OCR A-level Biology",
+      "definition": "Side by side and running in opposite directions.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1783",
+      "term": "centromere",
+      "sense": "OCR A-level Biology",
+      "definition": "The region of a chromosome where sister chromatids stay joined before they separate.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1784",
+      "term": "cytokinesis",
+      "sense": "OCR A-level Biology",
+      "definition": "Division of the cell’s contents to form separate daughter cells after nuclear division.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1785",
+      "term": "hydrophilic",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to interact readily with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1786",
+      "term": "hydrophobic",
+      "sense": "OCR A-level Biology",
+      "definition": "Having little tendency to interact with or mix with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1787",
+      "term": "interphase",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of the cell cycle before mitosis. The cell grows and copies its DNA during this time.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1788",
+      "term": "pentose",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar with five carbon atoms.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1789",
+      "term": "stage micrometer",
+      "sense": "OCR A-level Biology",
+      "definition": "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
     }
   ]
 }
