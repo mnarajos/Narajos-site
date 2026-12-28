@@ -294,3 +294,84 @@ export function pressureEquilibrium() {
       lab(160, 200, "high pressure →"), 320, 210),
     "Raise the pressure and more ammonia forms, because that side has fewer gas molecules.");
 }
+
+// Moles and concentration (Combined and Triple).
+const soft = (x, y, w, h, fill = "#eef6fc") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${EDGE}" stroke-width="2"/>`;
+
+export function gasVolumes() {
+  const balloon = (x, gas, mass, fill) => `<ellipse cx="${x}" cy="88" rx="44" ry="54" fill="${fill}" stroke="${EDGE}" stroke-width="2"/>` +
+    path(`M${x - 6} 141l6 9l6-9z`, EDGE, 1.6, EDGE) + path(`M${x} 150q-8 14 0 28`, EDGE, 1.4) +
+    lab(x, 93, gas, "middle", 20) + lab(x, 202, "1 mol") + lab(x, 224, mass);
+  return picture("One mole of any gas has the same volume",
+    diagram("Three balloons of the same size. They hold one mole of hydrogen, with a mass of 2 grams, one mole of oxygen, with a mass of 32 grams, and one mole of carbon dioxide, with a mass of 44 grams. Each has a volume of 24 cubic decimetres at room temperature and pressure.",
+      balloon(56, "H₂", "2 g", "#eef6fc") + balloon(160, "O₂", "32 g", "#f7d9d5") + balloon(264, "CO₂", "44 g", "#e2e5e8") +
+      lab(160, 22, "each is 24 dm³"), 320, 234),
+    "Room temperature and pressure. The masses are different, but the volumes are the same.");
+}
+
+export function solutionMoles() {
+  return picture("Moles in a solution",
+    diagram("A 250 cubic centimetre flask of sodium hydroxide solution with a concentration of 1 mole per cubic decimetre. Below it, the volume in cubic decimetres is 0.25, the number of moles is 0.25 and the mass of sodium hydroxide is 10 grams.",
+      path("M146 14h28v70c34 10 54 34 54 62c0 36-30 56-68 56s-68-20-68-56c0-28 20-52 54-62z", EDGE, 2.4, "#fff") +
+      path("M96 134h128c3 6 4 8 4 12c0 36-30 56-68 56s-68-20-68-56c0-4 1-6 4-12z", "none", 0, "#cfe3f4") +
+      path("M145 44h30", K, 2) +
+      lab(160, 160, "NaOH") + lab(160, 182, "1 mol/dm³", "middle", 16) + lab(236, 49, "250 cm³") +
+      ["volume = 250 ÷ 1000 = 0.25 dm³", "moles = concentration × volume", "moles = 1 × 0.25 = 0.25 mol", "mass = moles × Mᵣ", "mass = 0.25 × 40 = 10 g"]
+        .map((line, n) => lab(160, 232 + n * 28, line, "middle", 17)).join(""), 320, 356),
+    "Change cm³ to dm³ first. The Mᵣ of NaOH is 40.");
+}
+
+export function moleRoutes() {
+  const card = (y, value) => soft(70, y, 180, 40) + lab(160, y + 26, value);
+  return picture("Mass, moles and particles",
+    diagram("Three boxes in a column: mass in grams, number of moles, and number of particles. From mass to moles, divide by the relative formula mass. From moles to mass, multiply by it. From moles to particles, multiply by 6.02 times ten to the power 23. From particles to moles, divide by it.",
+      card(6, "mass in g") + card(116, "moles") + card(226, "particles") +
+      arrow(130, 52, 130, 110) + arrow(190, 110, 190, 52, ORANGE) +
+      arrow(130, 162, 130, 220) + arrow(190, 220, 190, 162, ORANGE) +
+      lab(118, 86, "÷ Mᵣ", "end") + lab(202, 86, "× Mᵣ", "start") +
+      lab(118, 196, "× 6.02 × 10²³", "end", 15) + lab(202, 196, "÷ 6.02 × 10²³", "start", 15), 320, 272),
+    "Go through moles to get from a mass to a number of particles.");
+}
+
+export function massByRatio() {
+  const card = (x, y, value, fill) => soft(x, y, 108, 40, fill) + lab(x + 54, y + 26, value);
+  return picture("From one mass to another",
+    diagram("For the equation 2 Mg plus O2 makes 2 MgO: 12 grams of magnesium is 0.5 moles. The ratio of magnesium to magnesium oxide is 2 to 2, so 0.5 moles of magnesium oxide forms. That is 20 grams.",
+      lab(160, 20, "2Mg + O₂ → 2MgO") +
+      lab(66, 52, "magnesium") + lab(254, 52, "magnesium oxide", "middle", 16) +
+      card(12, 64, "12 g") + card(12, 156, "0.5 mol") + card(200, 156, "0.5 mol", "#fdf0e4") + card(200, 64, "20 g", "#fdf0e4") +
+      arrow(66, 108, 66, 152) + arrow(124, 176, 196, 176) + arrow(254, 152, 254, 108) +
+      lab(74, 135, "÷ 24", "start") + lab(246, 135, "× 40", "end") + lab(160, 166, "ratio", "middle", 16) + lab(160, 196, "2 : 2", "middle", 16), 320, 208),
+    "Mass to moles, use the ratio, then moles back to mass.");
+}
+
+export function limitingParticles() {
+  const mg = (x, y) => dot(x, y, 11, "#aab4bd", "#333");
+  const o = (x, y) => dot(x, y, 9, RED, "#333");
+  const o2 = (x, y) => o(x - 8, y) + o(x + 8, y);
+  const mgo = (x, y) => mg(x - 8, y) + o(x + 10, y);
+  return picture("The limiting reactant runs out first",
+    diagram("Before the reaction there are 4 magnesium atoms and 4 oxygen molecules. After the reaction there are 4 units of magnesium oxide and 2 oxygen molecules left over. All the magnesium has been used up.",
+      lab(72, 20, "before") + lab(248, 20, "after") + soft(10, 30, 124, 164) + soft(186, 30, 124, 164) +
+      [0, 1, 2, 3].map(n => mg(42, 58 + n * 36) + o2(98, 58 + n * 36)).join("") +
+      [0, 1, 2, 3].map(n => mgo(218, 58 + n * 36)).join("") + o2(276, 76) + o2(276, 148) +
+      arrow(140, 112, 180, 112) +
+      mg(30, 220) + lab(48, 225, "Mg", "start") + o2(122, 220) + lab(144, 225, "O₂", "start") +
+      lab(248, 225, "O₂ left over", "middle", 16), 320, 236),
+    "In 2Mg + O₂ → 2MgO, magnesium is the limiting reactant and oxygen is in excess.");
+}
+
+export function concentrationBeakers() {
+  const beaker = (x, spots) => path(`M${x} 40v140q0 10 10 10h100q10 0 10-10v-140`, EDGE, 2.4, "none") +
+    `<rect x="${x + 2}" y="78" width="116" height="108" fill="#cfe3f4" opacity=".6"/>` +
+    spots.map(([a, b]) => dot(x + a, b, 8, ORANGE, "#333")).join("");
+  const few = [[28, 100], [88, 112], [52, 144], [24, 170], [96, 168]];
+  const more = [...few, [58, 96], [96, 90], [20, 130], [76, 140], [62, 172]];
+  return picture("Same volume, more solute",
+    diagram("Two beakers holding 500 cubic centimetres of solution. The first has 25 grams of sugar dissolved in it and its concentration is 50 grams per cubic decimetre. The second has 50 grams of sugar and its concentration is 100 grams per cubic decimetre.",
+      beaker(18, few) + beaker(182, more) +
+      lab(78, 24, "25 g sugar") + lab(242, 24, "50 g sugar") +
+      lab(78, 212, "500 cm³") + lab(242, 212, "500 cm³") +
+      lab(78, 238, "50 g/dm³") + lab(242, 238, "100 g/dm³"), 320, 248),
+    "Twice the mass of solute in the same volume gives twice the concentration.");
+}
