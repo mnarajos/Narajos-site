@@ -696,7 +696,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a7-ctx7": [
 "Identify the familiar idea: a genetic cross, Hardy–Weinberg, selection, speciation, competition or succession.",
 "For two alleles in Hardy–Weinberg equilibrium, genotype frequencies are p², 2pq and q²; use a phenotype frequency as q² only if it identifies aa individuals.",
-"Linked genes tend to be inherited together, but crossing over can produce recombinants. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually form species.",
+"Linked genes tend to be inherited together, but crossing over can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually form species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
