@@ -205,3 +205,92 @@ export function phosphateRock() {
       lab(160, 22, "Phosphate rock is insoluble, so plants") + lab(160, 44, "cannot use it. Adding acid fixes this.") + drawn, 320, top),
     "NPK fertilisers need phosphorus in a soluble form that plant roots can take in.");
 }
+
+// Rates and equilibrium (Combined and Triple). Labels sit beside their objects, with no label lines.
+const WHITE = "#fff", RED = "#c0453a", GREY = "#66717c";
+const poly = (points, colour, width = 3.4, more = "") => path("M" + points.map(p => p.join(" ")).join("L"), colour, width, "none", more);
+const turned = (x, y, value) => `<text transform="translate(${x} ${y}) rotate(-90)" fill="${K}" font-size="16" text-anchor="middle" font-weight="600">${value}</text>`;
+
+export function rateGraph() {
+  // Dashed lines split the graph into the three stages, each named above its part.
+  const X = t => 56 + t * 2.4, Y = v => 216 - v * 2.5;
+  const stage = (x, first, second) => lab(x, 20, first, "middle", 15) + lab(x, 38, second, "middle", 15);
+  return picture("A steeper line means a faster rate",
+    diagram("A graph of the volume of gas produced in cubic centimetres against time in seconds, split into three stages by dashed lines. In the first stage the curve is steep: the initial rate is the fastest. In the second the curve becomes shallow: the reaction is slowing down. In the third it is flat at 60 cubic centimetres: the reaction has ended.",
+      path(`M${X(30)} 8V216M${X(75)} 8V216`, "#8a949e", 1.6, "none", 'stroke-dasharray="6 5"') +
+      path("M56 48V216H300", K, 2) +
+      [0, 20, 40, 60].map(v => path(`M51 ${Y(v)}H56`, K, 1.5) + lab(46, Y(v) + 5, v, "end", 15)).join("") +
+      [0, 20, 40, 60, 80, 100].map(t => path(`M${X(t)} 216v5`, K, 1.5) + lab(X(t), 237, t, "middle", 15)).join("") +
+      path(`M${X(0)} ${Y(0)}C${X(10)} ${Y(30)} ${X(22)} ${Y(46)} ${X(40)} ${Y(54)}C${X(55)} ${Y(59.5)} ${X(65)} ${Y(60)} ${X(80)} ${Y(60)}H${X(100)}`, BLUE, 3.6) +
+      stage(92, "initial rate", "fastest") + stage(182, "slowing", "down") + stage(270, "reaction", "ended") +
+      // Faint "pencil" words that follow the line.
+      [["steep", 92, 163, -62], ["shallow", 170, 92, -13], ["flat", 266, 84, 0]].map(([word, x, y, turn]) =>
+        `<text transform="translate(${x} ${y}) rotate(${turn})" fill="#737b83" font-size="17" font-style="italic" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive">${word}</text>`).join("") +
+      turned(16, 132, "volume of gas produced in cm³") + lab(176, 258, "time in s", "middle", 16), 320, 266),
+    "The initial rate is the rate at the start, when the line is steepest. The line is flat when one of the reactants has been used up.");
+}
+
+export function surfaceAreaCubes() {
+  const cube = (x, y, s, d) => path(`M${x} ${y}h${s}v${s}h${-s}z`, EDGE, 1.6, "#cfe0ee") + path(`M${x} ${y}l${d} ${-d}h${s}l${-d} ${d}z`, EDGE, 1.6, "#e6f0f8") + path(`M${x + s} ${y}l${d} ${-d}v${s}l${-d} ${d}z`, EDGE, 1.6, "#a9c4dc");
+  const small = [0, 1].flatMap(row => [0, 1, 2, 3].map(col => cube(172 + col * 36, 50 + row * 42, 24, 9))).join("");
+  return picture("Smaller pieces have a larger surface area",
+    diagram("On the left is one cube with sides of 2 centimetres. Its surface area is 24 square centimetres. On the right the same solid is cut into 8 cubes with sides of 1 centimetre. Their total surface area is 48 square centimetres.",
+      lab(70, 22, "1 lump") + lab(240, 22, "8 small pieces") +
+      cube(36, 62, 56, 20) + small + arrow(120, 92, 158, 92) +
+      lab(70, 150, "side 2 cm") + lab(242, 150, "side 1 cm") +
+      lab(70, 180, "area 24 cm²") + lab(242, 180, "area 48 cm²"), 330, 192),
+    "The volume is the same, but the area is doubled. Particles can collide with more of the solid each second.");
+}
+
+export function concentrationCollisions() {
+  const flask = (x, spots, others) => `<rect x="${x}" y="34" width="132" height="132" rx="8" fill="#eef6fc" stroke="${EDGE}" stroke-width="2"/>` +
+    spots.map(([a, b]) => dot(x + a, b, 10, BLUE, "#333")).join("") + others.map(([a, b]) => dot(x + a, b, 10, ORANGE, "#333")).join("");
+  const same = [[30, 62], [98, 80], [54, 122], [104, 144]];
+  return picture("More particles in the same volume",
+    diagram("Two boxes of the same size. The low concentration box has 4 particles of one reactant and 4 of the other. The high concentration box has 4 of one reactant and 12 of the other, so the particles are closer together.",
+      lab(78, 22, "low concentration", "middle", 16) + lab(242, 22, "high concentration", "middle", 16) +
+      flask(12, same, [[78, 52], [24, 100], [106, 112], [28, 148]]) +
+      flask(176, same, [[78, 52], [24, 100], [106, 112], [28, 148], [54, 52], [112, 52], [60, 90], [22, 126], [86, 106], [78, 146], [112, 66], [52, 152]]), 320, 178),
+    "With more particles in the same volume, they collide more often, so the rate is higher.");
+}
+
+export function catalystProfile() {
+  return picture("A catalyst lowers the activation energy",
+    diagram("A reaction profile with energy on the vertical axis and progress of reaction on the horizontal axis. Two curves start at the same reactants and end at the same, lower, products. The curve without a catalyst has a high peak. The dashed curve with a catalyst has a lower peak. Arrows from the reactant level to each peak show the two activation energies.",
+      path("M36 14V226H312", K, 2) +
+      path("M46 130H92C130 130 130 40 170 40C210 40 208 190 246 190H306", BLUE, 3.6) +
+      path("M92 130C130 130 132 92 170 92C208 92 208 190 246 190", ORANGE, 3.6, "none", 'stroke-dasharray="7 5"') +
+      path("M92 130H190", "#8a949e", 1.4, "none", 'stroke-dasharray="3 4"') +
+      arrow(156, 130, 156, 43, BLUE) + arrow(182, 130, 182, 95, ORANGE) +
+      lab(206, 46, "without catalyst", "start", 15) + `<text x="166" y="180" fill="#8a3f06" font-size="15" text-anchor="middle" font-weight="600">with catalyst</text>` +
+      lab(78, 152, "reactants", "middle", 15) + lab(278, 180, "products", "middle", 15) +
+      turned(20, 120, "energy") + lab(174, 248, "progress of reaction", "middle", 16), 320, 256),
+    "Each arrow is an activation energy. The catalyst gives a different pathway with a smaller one. The reactants and products do not change.");
+}
+
+export function equilibriumRates() {
+  return picture("Equilibrium: the two rates become equal",
+    diagram("A graph of rate against time. The rate of the forward reaction starts high and falls. The rate of the reverse reaction starts at zero and rises. The two lines meet and then stay level. From that time the system is at equilibrium.",
+      path("M46 24V196H306", K, 2) +
+      path("M46 44C90 108 136 122 206 122H300", BLUE, 3.6) + path("M46 196C90 134 136 122 206 122", ORANGE, 3.6) +
+      path("M206 122V196", GREY, 1.5, "none", 'stroke-dasharray="5 4"') +
+      lab(90, 52, "forward reaction", "start") + lab(84, 188, "reverse reaction", "start", 16) + lab(258, 110, "equal rates") +
+      lab(260, 172, "equilibrium", "middle", 16) +
+      turned(24, 110, "rate") + lab(176, 220, "time", "middle", 16), 320, 228),
+    "At equilibrium both reactions are still happening, at the same rate, so the amounts stay the same.");
+}
+
+export function pressureEquilibrium() {
+  const n2 = (x, y) => dot(x - 7, y, 8, BLUE, "#333") + dot(x + 7, y, 8, BLUE, "#333");
+  const h2 = (x, y) => dot(x - 5, y, 6, WHITE, "#333") + dot(x + 5, y, 6, WHITE, "#333");
+  const nh3 = (x, y) => dot(x, y - 10, 6, WHITE, "#333") + dot(x - 10, y + 6, 6, WHITE, "#333") + dot(x + 10, y + 6, 6, WHITE, "#333") + dot(x, y, 8, BLUE, "#333");
+  const boxed = x => `<rect x="${x}" y="30" width="116" height="116" rx="8" fill="#eef6fc" stroke="${EDGE}" stroke-width="2"/>`;
+  return picture("High pressure favours the side with fewer molecules",
+    diagram("The equation N2 plus 3 H2 is reversible with 2 NH3. The left box holds 4 gas molecules: 1 nitrogen and 3 hydrogen. The right box holds 2 gas molecules of ammonia. An arrow shows that high pressure moves the equilibrium to the right.",
+      lab(70, 20, "4 molecules") + lab(250, 20, "2 molecules") + boxed(12) + boxed(192) +
+      n2(48, 62) + h2(98, 70) + h2(46, 116) + h2(94, 118) + nh3(230, 70) + nh3(270, 112) +
+      arrow(134, 74, 186, 74) + arrow(186, 100, 134, 100, GREY) +
+      lab(70, 170, "N₂ + 3H₂") + lab(160, 170, "⇌", "middle", 22) + lab(250, 170, "2NH₃") +
+      lab(160, 200, "high pressure →"), 320, 210),
+    "Raise the pressure and more ammonia forms, because that side has fewer gas molecules.");
+}

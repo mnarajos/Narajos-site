@@ -1,5 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
+import { catalystProfile, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
@@ -995,6 +996,14 @@ export const gcseLearnPhotos = {
 };
 
 // Forces and waves drawings. Each goes before any photograph that follows the same part.
+const rateDrawings = {
+  "c6-rate": [{after: 2, build: rateGraph}],
+  "c6-factors": [{after: 1, build: surfaceAreaCubes}],
+  "c6-collision": [{after: 0, animation: "collision-energy"}, {after: 2, build: concentrationCollisions}],
+  "c6-catalysts": [{after: 1, build: catalystProfile}],
+  "c6-reversible": [{after: 2, build: equilibriumRates}],
+  "c6-lechat": [{after: 3, build: pressureEquilibrium}]
+};
 const physicsDrawings = {
   "p5-freebody": [{after: 0, build: carFreeBody}, {after: 2, build: resolveForce}],
   "p5-terminal": [{after: 1, build: fallingForces}, {after: 3, build: skydiverGraph}],
@@ -1026,4 +1035,5 @@ const physicsDrawings = {
   "p6-uses": [{after: 0, build: emUses}],
   "p6-waverp": [{after: 0, build: rippleTank}, {after: 2, build: stringWaves}]
 };
+for (const [lesson, drawings] of Object.entries(rateDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];
 for (const [lesson, drawings] of Object.entries(physicsDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];
