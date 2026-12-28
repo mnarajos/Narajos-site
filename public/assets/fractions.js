@@ -413,6 +413,41 @@
     });
     return out;
   }
+  /* What is left after an equation line can be a stray full stop, or a few words that finish the line
+     ("times faster.", ": 1", "or 25%."). On a line of their own they read as a broken sentence, so the stop is
+     dropped and the short ending joins the equation. A new sentence, or a longer one, is left where it is. */
+  function tidyTail(box) {
+    var at = box, bold = false; /* bold: the equation sits inside <b> or similar, so nothing is moved into it */
+    while (!at.nextSibling && at.parentNode) {
+      var up = at.parentNode, fmt = /^(B|STRONG|EM|I)$/.test(up.nodeName);
+      if (!fmt && !up.classList.contains("units-together-host")) break;
+      bold = bold || fmt; at = up;
+    }
+    var run = [], text = "", n = at.nextSibling, ends = true;
+    while (n) {
+      if (n.nodeType === 1 && !(n.classList.contains("units-together") || n.classList.contains("units-together-host"))) { ends = /^(BR|P|DIV|UL|OL|LI|TABLE)$/.test(n.nodeName); break; }
+      if (n.nodeType === 3 && n.nodeValue.indexOf("\n") > -1 && /^(pre|break-spaces)/.test(getComputedStyle(n.parentNode).whiteSpace)) { ends = /^[ \t.,;]*\n/.test(n.nodeValue); break; }
+      run.push(n); text += n.textContent; n = n.nextSibling;
+    }
+    if (!run.length) return;
+    var first = run[0];
+    while (first.nodeType === 1 && first.firstChild) first = first.firstChild;
+    var stop = first.nodeType === 3 && first.nodeValue.match(/^\s*(?:[.,;]|:(?!\s*\d))(?=\s|$)\s*/); /* ": 1" is a ratio and stays */
+    if (stop) { first.nodeValue = first.nodeValue.slice(stop[0].length); text = text.slice(stop[0].length); }
+    var tail = text.trim();
+    if (bold || !ends || !tail || tail.length > 24 || tail.split(/\s+/).length > 4 || /[=→⇌]|[.!?]\s/.test(tail) || !/^([a-z(%°Ω]|:\s*\d)/.test(tail) || /^(and|or|so|then|but)\.?$/.test(tail)) return;
+    var last = run[run.length - 1];
+    while (last.nodeType === 1 && last.lastChild) last = last.lastChild;
+    if (last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/[.,;]\s*$/, ""); /* equation lines carry no closing stop */
+    box.appendChild(document.createTextNode(" "));
+    run.forEach(function (node) { box.appendChild(node); });
+  }
+  function tidy(root) {
+    var el = root.nodeType === 1 ? root : root.parentNode;
+    if (!el || !el.querySelectorAll) return;
+    if (el.classList.contains("units-together-host")) el = el.parentNode;
+    Array.prototype.forEach.call(el.querySelectorAll(".frac-eq"), tidyTail);
+  }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
@@ -472,11 +507,12 @@
   }
   function start() {
     ensureStyle();
-    scan(document.body);
+    scan(document.body); tidy(document.body);
     new MutationObserver(function (records) {
       records.forEach(function (r) {
         if (r.type === 'characterData') scan(r.target);
         r.addedNodes.forEach(scan);
+        if (r.target.isConnected) tidy(r.target);
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
