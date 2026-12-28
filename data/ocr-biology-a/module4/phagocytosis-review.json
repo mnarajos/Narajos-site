@@ -606,6 +606,20 @@
       "a": 0,
       "why": "A second slide held at an angle spreads the sample into a thin film; the film can then be allowed to air-dry.",
       "hintPrompt": "Think about how a second slide could spread a small sample across the first."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which label line is suitable for a biological drawing of a blood cell?",
+      "opts": [
+        "A straight ruled line that touches the structure, without an arrowhead",
+        "A freehand arrow that stops short of the structure",
+        "A line that crosses another label line",
+        "A shaded line that ends in the middle of the cell"
+      ],
+      "a": 0,
+      "why": "Use straight ruled label lines that touch the structures. Do not use arrowheads or cross the lines.",
+      "hintPrompt": "Consider whether the line clearly identifies the structure and follows drawing conventions."
     }
   ],
   "photos": {
@@ -891,6 +905,11 @@
       "position": 15,
       "status": "original-ocr-practice",
       "evidence": "OCR H420/02 June 2024 Q17(a) credits a sample near one end, spread with a second slide at an angle, and air-drying."
+    },
+    {
+      "position": 16,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420/02 June 2024 Q17(b)(ii) credits ruled label lines touching features and does not credit arrowheads or crossed lines."
     }
   ],
   "remaining": [
