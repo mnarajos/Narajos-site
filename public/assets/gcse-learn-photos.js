@@ -126,7 +126,9 @@ export const gcseLearnPhotos = {
   ],
   "b7-decay": [
     {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
-      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."}
+      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."},
+    {after: 0, id: "pin-mould-on-twig", title: "Mould on a twig",
+      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."}
   ],
   "b5-water": [
     {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
@@ -939,17 +941,24 @@ export const gcseLearnPhotos = {
   "b7-cycles": [
     {after: 0, build: carbonCycle},
     {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
-    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."}
+    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."},
+    {after: 1, id: "millipedes-held-in-hand", title: "Millipedes",
+      note: "Millipedes feed on dead leaves and rotting wood. They break it into small pieces, which gives microorganisms a larger surface area to work on."}
   ],
   "b7-chains": [{after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
     {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",
-    note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."}],
+    note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."},
+    {after: 0, id: "bull-grazing-on-hillside", title: "A consumer eating a producer",
+      note: "A bull eats grass on a hillside. The grass is the producer and the bull is a primary consumer: grass → cattle."}
+  ],
   "b7-biodiv": [
     {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
       note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
     {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
-      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
+      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."},
+    {after: 0, id: "solitary-bee-on-cherry-blossom", title: "A bee on blossom",
+      note: "A bee visits cherry blossom. The bee gets food from the flower, and it can carry pollen to other flowers. The two species depend on each other."}
   ],
   "b7-maintain": [
     {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
