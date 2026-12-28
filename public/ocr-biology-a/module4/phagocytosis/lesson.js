@@ -37,7 +37,7 @@ window.OcrCellCopy = {
       "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome, and its hydrolytic enzymes break the pathogen down.",
       "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response.",
       "Neutrophils are phagocytes. Opsonins coat pathogens and make them easier for phagocytes to recognise and engulf. Cytokines are signalling molecules; some attract or activate phagocytes.",
-      "A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. When drawing an observed cell, use clear single lines, preserve its proportions, label visible structures and do not shade."
+      "A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. When drawing an observed cell, use clear single lines, preserve its proportions and do not shade. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
     ],
     "checks": [
       {
@@ -331,7 +331,7 @@ window.OcrCellCopy = {
       "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen.",
       "<b>Neutrophils</b> are phagocytes. Some phagocytes, including macrophages, can present antigen fragments to helper T cells.",
       "<b>Opsonins</b> coat pathogens and make them easier for phagocytes to recognise and engulf. <b>Cytokines</b> are signalling molecules; some help attract or activate phagocytes.",
-      "A stained blood film can be examined to identify cells such as neutrophils. Record visible structures in a clear, proportionate biological drawing with labels."
+      "A stained blood film can be examined to identify cells such as neutrophils. Make a clear, proportionate biological drawing with straight ruled label lines that touch the visible structures."
     ],
     "gate": "‘Complementary shape’ links enzymes, receptors, and antibodies: the same idea, in a new context.",
     "st": 2,
@@ -343,6 +343,6 @@ window.OcrCellCopy = {
     "A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
     "The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen.",
     "Neutrophils are phagocytes. Opsonins coat pathogens and help phagocytes recognise and engulf them; some cytokines attract or activate phagocytes.",
-    "In a stained blood film, identify observable cells and draw visible structures using clear single lines, proportions and labels."
+    "In a stained blood film, draw visible structures using clear single lines and proportions. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
   ]
 };
