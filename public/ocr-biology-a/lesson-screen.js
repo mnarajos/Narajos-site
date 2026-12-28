@@ -137,6 +137,19 @@
   const plain = element => element.textContent.replace(/\s+/g, ' ').trim();
 
   /* Anything in the old review box that the lesson does not already say stays on the page, shown open. */
+  /* Review-box points the guided steps already teach in other words, matched by how they open.
+     Judged by hand: a reworded point shows again until it is checked. */
+  const REPEATS = {
+    '/ocr-biology-a/cells/eukaryotic/': ['Every later topic', 'The nucleus contains chromosomes', 'Mitochondria are the site', 'Ribosomes make proteins', 'The Golgi apparatus modifies', 'Plants and algae have', 'In complex multicellular'],
+    '/ocr-biology-a/cells/microscopy/': ['Use consistent units', 'Magnification =', 'Resolution is the minimum', 'Electron microscopes use a beam', 'A transmission electron microscope passes', 'An eyepiece graticule is calibrated'],
+    '/ocr-biology-a/cells/prokaryotic/': ['Bacteria have no membrane-bound', 'Some bacteria also have', 'Viruses are acellular'],
+    '/ocr-biology-a/module2/active/': ['Co-transport is an example', 'Active transport moves substances', 'Co-transport: a carrier', 'Absorption of glucose in the ileum', 'Endocytosis brings material'],
+    '/ocr-biology-a/module2/diffusion/': ['Facilitated diffusion uses membrane', 'Simple diffusion:', 'Facilitated diffusion uses channel', 'Both are passive', 'With other conditions unchanged'],
+    '/ocr-biology-a/module2/membranes/': ['Membrane structure helps', 'The basic structure of all', 'It is fluid because', 'Membranes can contain', 'Investigate how a named', 'Membranes act as partially'],
+    '/ocr-biology-a/module2/mitindex/': ['This links practical skills', 'Prepare a stained squash', 'Root tips are used', 'The tip is put in', 'For a representative sample', 'When observing a stained'],
+  }[page] || [];
+  const repeated = element => REPEATS.some(start => plain(element).startsWith(start));
+
   let ideas = null;
   const keepUntaught = () => {
     if (!review || ideas) return;
@@ -144,7 +157,13 @@
     rest.querySelector('#catchup')?.closest('details')?.remove();
     const seen = plain(rest);
     const untaught = [...review.querySelectorAll('#catchup p, #catchup ul, #catchup ol, #catchup table')]
-      .filter(e => !e.closest('figure') && !e.parentElement.closest('ul, ol') && plain(e).length > 25 && !seen.includes(plain(e)));
+      .filter(e => !e.closest('figure') && !e.parentElement.closest('ul, ol') && plain(e).length > 25 && !seen.includes(plain(e)))
+      .map(e => {
+        const copy = e.cloneNode(true);
+        copy.querySelectorAll('li').forEach(item => { if (repeated(item)) item.remove(); });
+        return copy;
+      })
+      .filter(e => !repeated(e) && (!e.matches('ul, ol') || e.children.length));
     /* Review-box diagrams that no Learn step shows (found by stepping through each lesson). */
     const names = {
       '/ocr-biology-a/cells/microscopy/': ['Resolution and magnification', 'Calculate magnification', 'Inside a cell by TEM', 'Light and electron microscopy', 'TEM and SEM', 'Calibrating an eyepiece graticule'],
@@ -160,7 +179,7 @@
     ideas.className = 'ocr-open ocr-guidance';
     if (!untaught.length && !figures.length) return;
     ideas.innerHTML = '<h2>Key ideas</h2>';
-    ideas.append(...untaught.map(e => e.cloneNode(true)), ...figures);
+    ideas.append(...untaught, ...figures);
     review.before(ideas);
   };
 
