@@ -3,14 +3,16 @@
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
-import { agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { ionBallStick, ionCountModel, agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
 import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
 import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
+import { gcseLearnFigures } from "./gcse-learn-figures.js";
 export const gcseLearnPhotos = {
+  "b5-bodytemp": [{after: 1, animation: "own-thermal-imaging-camera"}, ...[].concat(gcseLearnFigures["b5-bodytemp"])],
   "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
   "p1-insulators": [
     {after: 0, id: "insulated-can-and-stop-clock", title: "Testing wool as an insulator",
@@ -70,7 +72,11 @@ export const gcseLearnPhotos = {
   ],
   "b5-plants": [
     {after: 0, id: "succulent-leaning-to-window", title: "Growing towards the light",
-      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."}
+      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."},
+    {after: 1, id: "stem-bent-upwards", title: "A stem that turned upwards",
+      note: "This stem leans over to one side, but the end has turned and grown upwards. Shoots grow against gravity and towards light."},
+    {after: 2, id: "clinostat-with-cress-seedlings", title: "A clinostat",
+      note: "A clinostat is used to investigate tropisms. It turns the seedlings slowly, so gravity or light from one side acts on all sides in turn. The shoots then do not bend in one direction. It is compared with seedlings that are not turned."}
   ],
   "b6-darwin": [
     {after: 0, id: "darwin-portrait-barraud", title: "Charles Darwin",
@@ -97,8 +103,8 @@ export const gcseLearnPhotos = {
       note: "Tiny new plants are growing along the edge of this leaf. Only one parent is involved, so this is asexual reproduction."}
   ],
   "b6-cloning": [
-    {after: 0, id: "plant-cuttings-in-water", title: "Cuttings standing in water",
-      note: "Pieces cut from plants are standing in water, where they can grow roots before they are planted."}
+    {after: 0, id: "cuttings-rooting-in-test-tubes", title: "Cuttings growing roots",
+      note: "Cuttings from succulent plants are standing in water. Fine new roots have grown from the cut ends of some of them. Each new plant is a clone of its parent."}
   ],
   "b3-mabuses": [
     {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
@@ -106,7 +112,9 @@ export const gcseLearnPhotos = {
   ],
   "b3-plantdetect": [
     {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
-      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."}
+      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."},
+    {after: 0, id: "mealybugs-on-jade-stem", title: "Pests on a stem",
+      note: "The white, cotton-like clumps on this jade plant are mealybugs. They are small insects that feed on sap. Seeing pests is one sign that a plant is unhealthy."}
   ],
   "b3-plantdefence": [
     {after: 1, id: "gorse-spines-close", title: "Gorse spines",
@@ -118,7 +126,9 @@ export const gcseLearnPhotos = {
   ],
   "b7-decay": [
     {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
-      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."}
+      note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."},
+    {after: 0, id: "pin-mould-on-twig", title: "Mould on a twig",
+      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."}
   ],
   "b5-water": [
     {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
@@ -286,6 +296,8 @@ export const gcseLearnPhotos = {
   ],
   "c2-ioniccmp": [
     {after: 0, build: ionLattice},
+    {after: 5, build: ionCountModel},
+    {after: 6, build: ionBallStick},
     {after: 1, id: "salt-crystals-cubes", title: "Crystals of sodium chloride",
       note: "Each crystal is close to a cube, with flat faces. The ions inside are in a regular pattern, which gives the crystal its shape."}
   ],
@@ -597,6 +609,8 @@ export const gcseLearnPhotos = {
       note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."}
   ],
   "b4-photo": [
+    {after: 1, id: "oxalis-leaves-spread-out", title: "Leaves that absorb light",
+      note: "This plant is a type of Oxalis. It has many thin, flat leaves on long stalks. The leaves spread out, so together they have a large surface area for absorbing light."},
     {after: 1, id: "chloroplasts-in-leaf-cells", title: "Chloroplasts inside a leaf",
       note: "Each large, rounded shape is a cell. The small dots inside it are chloroplasts. This image shows them in red, but chloroplasts are green."},
     {after: 2, build: photosynthesisInOut}
@@ -651,10 +665,10 @@ export const gcseLearnPhotos = {
   "p2-power": {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
     note: "A current heats the metal strips until they glow. Energy is transferred from the mains to the thermal store of the strips, and then to the bread."},
   "p3-density": [
-    {after: 2, build: statesDensity},
-    {after: 3, id: "density-equipment-and-objects", title: "Equipment for measuring density",
+    {after: 3, build: statesDensity},
+    {after: 4, id: "density-equipment-and-objects", title: "Equipment for measuring density",
     note: "The box holds small cubes. They are regular solids, so you can measure them with the ruler. The stones and the shell are irregular, so you find their volume with water. At the back are three measuring cylinders and a displacement can."},
-    {after: 4, id: "density-by-displacement-steps", title: "Finding the density of a rubber stopper",
+    {after: 5, id: "density-by-displacement-steps", title: "Finding the density of a rubber stopper",
     note: "A: the can is filled with water up to the spout. B: the stopper is lowered in, and the tub collects the water that is pushed out. C: the water is poured into a measuring cylinder and its volume is read. D: the mass of the stopper is measured with a balance."}
   ],
   "p3-states": [
@@ -847,6 +861,8 @@ export const gcseLearnPhotos = {
   "b6-repro": [
     {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
     note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 0, id: "swallowtails-mating", title: "Butterflies mating",
+    note: "These two swallowtail butterflies are mating. The male passes sperm to the female. When a sperm fuses with an egg, the offspring gets genes from both parents."},
     {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
     note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
     {after: 1, id: "garlic-bulb-with-shoots", title: "A sprouting garlic bulb",
@@ -868,7 +884,9 @@ export const gcseLearnPhotos = {
     {after: 1, id: "pink-salt-lake-melbourne", title: "A pink lake that is very salty",
       note: "This salt lake is in Melbourne, Australia. Few organisms can survive in water this salty. One that can is a single-celled alga, and its red pigment helps to turn the water pink. The alga is an extremophile."},
     {after: 2, id: "cacti-and-succulents-on-windowsill", title: "Plants adapted to dry places",
-    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."}
+    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."},
+    {after: 2, id: "owl-butterfly-eyespot", title: "A spot that looks like an eye",
+    note: "This owl butterfly has a large spot on its wing that looks like an eye. This may make a predator hesitate, giving the butterfly a better chance to survive and breed. It is a structural adaptation."}
   ],
   "p1-kegpe": [
     {after: 0, animation: "own-zip-wire-ride"},
@@ -894,7 +912,9 @@ export const gcseLearnPhotos = {
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
-    {after: 2, animation: "own-bumblebee-on-blossom"}
+    {after: 2, animation: "own-bumblebee-on-blossom"},
+    {after: 2, id: "butterflies-feeding-on-flowers", title: "Butterflies visiting flowers",
+    note: "A, B and C are butterflies feeding on different flowers. The butterfly gets food from the flower. As it moves from flower to flower, it can carry pollen with it. This is interdependence."}
   ],
   "c2-metallic": [
     {after: 0, build: metalStructure},
@@ -921,17 +941,24 @@ export const gcseLearnPhotos = {
   "b7-cycles": [
     {after: 0, build: carbonCycle},
     {after: 1, id: "bracket-fungus-on-tree-base", title: "Fungi on a tree trunk",
-    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."}
+    note: "Brown fungi grow in tiers up the base of a tree trunk, with moss around its roots. Many fungi break down dead organisms, which returns carbon dioxide and mineral ions to the environment."},
+    {after: 1, id: "millipedes-held-in-hand", title: "Millipedes",
+      note: "Millipedes feed on dead leaves and rotting wood. They break it into small pieces, which gives microorganisms a larger surface area to work on."}
   ],
   "b7-chains": [{after: 0, id: "sea-lettuce-in-rocky-gully", title: "A producer on the shore",
     note: "Sea lettuce, a green seaweed, lines a gully between wet rocks. It is an alga, so it makes glucose by photosynthesis."},
     {after: 1, id: "ladybird-among-aphids", title: "A predator and its prey",
-    note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."}],
+    note: "A seven-spot ladybird on a stem covered in aphids, photographed in Spain. Ladybirds are predators, and aphids are their prey."},
+    {after: 0, id: "bull-grazing-on-hillside", title: "A consumer eating a producer",
+      note: "A bull eats grass on a hillside. The grass is the producer and the bull is a primary consumer: grass → cattle."}
+  ],
   "b7-biodiv": [
     {after: 0, id: "meadow-beside-new-houses", title: "A meadow beside new houses",
       note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
     {after: 1, id: "landfill-compactor-on-waste", title: "A landfill site",
-      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."}
+      note: "Waste is dumped and buried at a landfill site. This machine pushes the waste and squashes it down."},
+    {after: 0, id: "solitary-bee-on-cherry-blossom", title: "A bee on blossom",
+      note: "A bee visits cherry blossom. The bee gets food from the flower, and it can carry pollen to other flowers. The two species depend on each other."}
   ],
   "b7-maintain": [
     {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",

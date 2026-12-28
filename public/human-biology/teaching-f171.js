@@ -137,24 +137,23 @@
         "Impaired lymph drainage can leave excess fluid in the tissue. The supplied imaging is needed to connect that effect to the enlarged nodes.")
     },
     "f171/1.2.1.pkd": {
-      goal: "Explain how cysts can change kidney function and interpret urine volume alongside other evidence.",
+      goal: "Explain how cysts can change kidney function and what a blood test shows.",
       activate: ["What does a kidney do besides making urine?", "It removes wastes and helps regulate the amount of water and dissolved ions in the blood."],
       explain: [
         "Autosomal dominant polycystic kidney disease is an inherited disorder. Fluid-filled cysts can enlarge the kidneys and disrupt functioning tissue over time. This can reduce the kidneys’ capacity to remove wastes and regulate water and ions.",
-        "Some people experience pain in the side or back. Blood in the urine and raised blood pressure can be signs. Kidney function can decline even while the person continues to pass urine.",
+        "Some people experience pain in the side or back. Blood in the urine and raised blood pressure can be signs. A blood test can show urea building up in the blood as the kidneys filter less well.",
         "Symptoms vary. Pain or repeated hospital appointments can affect everyday activities. If kidney failure develops, treatment can affect work, household routines and healthcare use."
       ],
-      table: {caption: "Identify what each observation measures", head: ["Fictional finding", "What it establishes"], rows: [
-        ["Imaging shows both kidneys are enlarged with multiple cysts", "Structural change"],
-        ["Urine continues to be produced", "Some fluid still leaves the body via the kidneys"],
-        ["Repeat blood tests indicate falling filtration", "Loss of functional clearance despite continued urine production"]
+      table: {caption: "What each finding tells you", head: ["Fictional finding", "What it tells you"], rows: [
+        ["A scan shows enlarged kidneys with many cysts", "The structure has changed"],
+        ["A blood test shows urea in the blood is rising", "The kidneys are filtering less well"]
       ]},
-      focusCells: [["0:0"],["1:0","2:0"]],
-      modelTitle: "Separate urine production from filtration",
-      nodes: ["Link cysts to function", "Interpret two measures"],
+      focusCells: [["0:0"],["1:0"]],
+      modelTitle: "From cysts to a blood test result",
+      nodes: ["Link cysts to function", "Read the blood test"],
       model: [
         "Follow the effect of the structural change. Enlarging cysts can displace and damage functioning kidney tissue, leaving less capacity to regulate the blood and remove waste.",
-        "In a fictional example, the urine volume stays similar but blood tests indicate reduced clearance. The volume measures the amount of fluid passed. It does not measure how effectively wastes were removed from the blood."
+        "When less blood is filtered each day, urea builds up in the blood. A blood test shows this rise. A scan shows the cysts, but it does not show how well the kidneys are filtering."
       ],
       guided: choice("An image shows large cysts and less remaining functioning kidney tissue. Which effect is plausible?",
         0, [["The kidneys may remove wastes from blood less effectively.", ""], ["The remaining tissue must compensate fully.", "The image alone cannot establish how well the remaining tissue works."], ["Normal urine colour confirms normal filtration.", "Appearance does not measure filtration."]],

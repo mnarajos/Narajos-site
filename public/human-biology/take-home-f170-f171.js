@@ -212,7 +212,7 @@
   "f171/1.2.1.pkd": [
     "Polycystic kidney disease is inherited: fluid-filled cysts grow in the kidneys.",
     "Cysts reduce the kidneys' ability to remove wastes and regulate water and ions.",
-    "Kidney function can decline even while a person still passes urine."
+    "A rising level of urea in the blood shows the kidneys are filtering less well."
   ],
   "f171/4.1": [
     "Diagnosis starts with a medical history, then examination: inspection (looking), palpation (feeling), percussion (tapping) and auscultation (listening, for example with a stethoscope).",

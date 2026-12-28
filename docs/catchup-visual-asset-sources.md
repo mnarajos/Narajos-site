@@ -815,3 +815,23 @@ Dr Narajos' own material, bank nos. 446, 452, 456 and 459: `fossil-fish-on-slab`
 ## Ladybirds, aphid clip and rusty chain: added 27 December 2026
 
 The owner's own photographs and video, credited as such. The harlequin composite, the rusty chain (replacing a Commons photograph in GCSE, KS3 and a flashcard), a cardinal beetle flashcard and the aphid clip. Clip muted and metadata removed.
+
+## Butterflies: added 28 December 2026
+
+The owner's own photographs, credited as such: a three-panel composite of butterflies on flowers (b7-communities), a mating pair of swallowtails (b6-repro) and an owl butterfly eyespot (b7-adapt). Two clips banked, muted and metadata removed.
+
+## Readability edits: 28 December 2026
+
+Three of the author's own photographs were hard to read at phone width. Digits, words and values are unchanged.
+
+- `ear-thermometer-screen`: the shadow across the screen was lifted and contrast raised inside the screen only, then the picture was cropped closer (880 × 880).
+- `yogurt-pot-nutrition-label`: cropped to the nutrition table and enlarged (1100 × 920); alt text updated.
+- `antibiotic-capsules-dispensing-label`: cropped to the two pharmacy labels (950 × 830). Existing blurring is kept.
+
+## Plants: added 28 December 2026
+
+The author's own photographs, resized with metadata removed. `oxalis-leaves-spread-out` (b4-photo), `mealybugs-on-jade-stem` (b3-plantdetect), `stem-bent-upwards` and `clinostat-with-cress-seedlings` (b5-plants; laboratory background blurred on the latter) and `cuttings-rooting-in-test-tubes` (b6-cloning, in place of `plant-cuttings-in-water`, which is kept). Twelve originals are banked as own-504 to own-515.
+
+## Animals and decay: added 28 December 2026
+
+The author's own photographs, resized with metadata removed: `pin-mould-on-twig` (b7-decay), `millipedes-held-in-hand` (b7-cycles), `solitary-bee-on-cherry-blossom` (b7-biodiv) and `bull-grazing-on-hillside` (b7-chains). Sixteen originals are banked as own-516 to own-531, with four silent clips in the video bank.

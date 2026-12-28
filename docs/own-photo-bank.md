@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (493 numbers)
+## Files (548 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -522,3 +522,58 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-491.webp` | 960 x 1280 | Dragonfly on a rusty chain, probably a female or young darter. The chain below it is cropped for GCSE c10-corrosion, KS3 chemical reactions and a flashcard. Added 27 December 2026. |
 | `own-492.webp` | 720 x 1280 | Pale ladybird with many spots on a dead flower head. Added 27 December 2026. |
 | `own-493.webp` | 720 x 1280 | Harlequin ladybird with many spots on a buddleia leaf. Added 27 December 2026. |
+| `own-494.webp` | 960 x 1280 | Peacock butterfly with wings open on a white window frame. Possible use: eyespots, insect structure. Added 28 December 2026. |
+| `own-495.webp` | 960 x 1280 | Red admiral butterfly with wings open on paving. Possible use: classification, variation between species. Added 28 December 2026. |
+| `own-496.webp` | 960 x 1280 | Peacock butterfly and a green thick-legged flower beetle on a hogweed flower head. Used: cropped as panel A of the GCSE b7-communities composite. Added 28 December 2026. |
+| `own-497.webp` | 1280 x 1280 | Brown and orange butterfly, probably a meadow brown, on a corn marigold among daisy-like flowers, with a corncockle in front. Used: panel B of the b7-communities composite. Added 28 December 2026. |
+| `own-498.webp` | 960 x 1280 | Skipper butterfly (small or Essex, not told apart) on a corncockle flower. Used: panel C of the b7-communities composite. Added 28 December 2026. |
+| `own-499.webp` | 1280 x 1280 | Peacock butterfly on lilac flower spikes, probably anise hyssop. Possible use: pollination, eyespots. Added 28 December 2026. |
+| `own-500.webp` | 960 x 1280 | Owl butterfly (probably a Caligo species) with wings open, feeding on an orange slice; a second butterfly on the stem. Possible use: with the underside (no. 032), two views of one kind of butterfly. Added 28 December 2026. |
+| `own-501.webp` | 1280 x 960 | Two black and white swallowtails joined while mating, probably citrus swallowtails. Used: GCSE b6-repro (sexual reproduction). Added 28 December 2026. |
+| `own-502.webp` | 1280 x 1280 | Giant swallowtail, wings open, against mesh and white framing. Species probable. Possible use: symmetry, insect structure. Added 28 December 2026. |
+| `own-503.webp` | 960 x 1280 | Butterfly with black, cream and pale blue-white patches, probably a clipper (Parthenos sylvia), with worn wing edges. Possible use: classification, variation. Added 28 December 2026. |
+| `own-504.webp` | 960 x 1280 | Clump of Oxalis (sorrel, not clover: the leaflets are heart-shaped) on dark soil, from above; species not identified. Used: GCSE b4-photo. Added 28 December 2026. |
+| `own-505.webp` | 960 x 1280 | Jade plant stem with white mealybugs, close up. Used (cropped): GCSE b3-plantdetect. Added 28 December 2026. |
+| `own-506.webp` | 960 x 1280 | Jade plant of the finger-leaved 'Gollum' form in a pot among other houseplants on a windowsill; view through the window blurred. Possible use: cuttings, succulent adaptations. Added 28 December 2026. |
+| `own-507.webp` | 960 x 1280 | Jade vine (Strongylodon macrobotrys) flower cluster in a glasshouse. Possible use: bat pollination (KS3 or GCSE reproduction, interdependence). Added 28 December 2026. |
+| `own-508.webp` | 960 x 1280 | Jade vine flower cluster with the leaves and glasshouse roof, wider view. Possible use: as above. Added 28 December 2026. |
+| `own-509.webp` | 960 x 1280 | Jade vine flowers, close up, from below. The best of the set for flower detail. Possible use: as above. Added 28 December 2026. |
+| `own-510.webp` | 960 x 1280 | Jade vine: a long hanging cluster of unopened buds. Possible use: with no. 509, buds and open flowers. Added 28 December 2026. |
+| `own-511.webp` | 960 x 1280 | Gollum jade leaves and stem with pale silvery patches on some leaves (cause not identified), soft toys behind. Possible use: succulent leaves that store water. Added 28 December 2026. |
+| `own-512.webp` | 960 x 1280 | Succulent (possibly a Sedum) with a stem that turns upwards, in a small pot, beside a cactus. Used: GCSE b5-plants (gravitropism). Added 28 December 2026. |
+| `own-513.webp` | 960 x 1280 | Cress seedlings on a clinostat in a lab; background blurred. Used (cropped): GCSE b5-plants. Added 28 December 2026. |
+| `own-514.webp` | 960 x 1280 | Succulent cuttings rooting in test tubes of water in a rack. Used (cropped): GCSE b6-cloning. Added 28 December 2026. |
+| `own-515.webp` | 960 x 1280 | Jade plant stem with mealybugs, a wider and softer view than no. 505. Added 28 December 2026. |
+| `own-516.webp` | 960 x 1280 | Two fallow deer bucks with antlers in velvet, standing in bracken. Possible use: behaviour, food chains. Added 28 December 2026. |
+| `own-517.webp` | 960 x 1280 | Solitary bee (species not identified) on cherry blossom. Used (cropped): GCSE b7-biodiv. Added 28 December 2026. |
+| `own-518.webp` | 960 x 1280 | Spider in a gap between white surfaces, close up (species not identified). Possible use: classification (arachnids have eight legs). Added 28 December 2026. |
+| `own-519.webp` | 1280 x 960 | Mould on a twig in a closed jar: white threads, black spore cases and blue-green patches (species not identified). Used: GCSE b7-decay. Added 28 December 2026. |
+| `own-520.webp` | 1280 x 960 | The same mouldy twigs with moss, closer on the threads. Possible use: fungal hyphae. Added 28 December 2026. |
+| `own-521.webp` | 960 x 1280 | Woodlouse with yellow spots on bark, held in a hand (probably a Porcellio species). Possible use: classification, decomposers. Added 28 December 2026. |
+| `own-522.webp` | 1280 x 960 | Mite on a smooth surface, magnified (species not identified). Possible use: size and magnification. Added 28 December 2026. |
+| `own-523.webp` | 1280 x 960 | The same mite, a second view. Added 28 December 2026. |
+| `own-524.webp` | 960 x 1280 | Pale woodlouse with brown patches under a stereo microscope; the gut shows as a dark line. Possible use: digestive system, microscopy. Added 28 December 2026. |
+| `own-525.webp` | 960 x 1280 | Grey woodlouse under a stereo microscope showing body segments and antennae. Possible use: classification. Added 28 December 2026. |
+| `own-526.webp` | 960 x 1280 | Head and front segments of an orange woodlouse under a stereo microscope. Possible use: magnification. Added 28 December 2026. |
+| `own-527.webp` | 960 x 1280 | Two large black millipedes with reddish legs in a hand (probably an African species). Used (cropped): GCSE b7-cycles. Added 28 December 2026. |
+| `own-528.webp` | 960 x 1280 | The same millipedes, antennae visible. Added 28 December 2026. |
+| `own-529.webp` | 1280 x 960 | Bull grazing below a dry stone wall and rocky hill. Used: GCSE b7-chains. Added 28 December 2026. |
+| `own-530.webp` | 1280 x 960 | Harvestman with very long legs on brick (an arachnid, not a spider). Possible use: classification, camouflage. Added 28 December 2026. |
+| `own-531.webp` | 960 x 1280 | False widow spider (probably Steatoda nobilis) on a grey mat. Possible use: classification, invasive species. Added 28 December 2026. |
+| `own-532.webp` | 1280 x 1280 | Sea urchins with orange-brown spines heaped in a green dish on a table. Possible use: classification (echinoderms), food from the sea. One of the owner's candidates for the OCR A colour scheme. Place not recorded. Added 28 December 2026. |
+| `own-533.webp` | 1280 x 1280 | Sea star with dark knobs on pale sand in shallow water (probably a chocolate chip sea star). Possible use: classification, adaptations. Colour-scheme candidate. Place not recorded. Added 28 December 2026. |
+| `own-534.webp` | 1280 x 1280 | Mangroves with arching prop roots at the edge of the sea, hills beyond. Possible use: adaptations to salty, waterlogged ground; habitats and coastal protection. Place not recorded. Added 28 December 2026. |
+| `own-535.webp` | 960 x 1280 | Coconut-type palms seen from below against a blue and lilac sky (colours look enhanced). Possible use: plant forms. Colour-scheme candidate. Place not recorded. Added 28 December 2026. |
+| `own-536.webp` | 960 x 1280 | Snorkeller standing chest-deep holding a mask and snorkel, silhouetted against rippled water. Shown with permission. Possible use: light reflecting from a rough surface. Place not recorded. Added 28 December 2026. |
+| `own-537.webp` | 1280 x 960 | Sunset from a hilltop over a bay with islands, heavy cloud and a streak of lens flare. Possible use: light, clouds and weather. Coron, Palawan, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-538.webp` | 1900 x 598 | Panorama of a coastal town, bay and steep grey hills from a rooftop; the rooftop seating and people were cropped off. Possible use: land use and human impact, limestone landscape. Coron, Palawan, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-539.webp` | 1280 x 960 | Sunset over a bay with boats and waterside buildings. Possible use: light and colour (scattering). Coron, Palawan, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-540.webp` | 1280 x 960 | The same bay after sunset, orange band on the horizon and lit windows. Possible use: with the previous photo, how sky colour changes. Coron, Palawan, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-541.webp` | 960 x 1280 | Tarsier clinging to a bamboo stem, eyes open. Possible use: adaptations (large eyes for night hunting, gripping digits), classification of primates. Bohol, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-542.webp` | 960 x 1280 | Tarsier curled up asleep among bamboo leaves. Possible use: camouflage, behaviour (active at night). Bohol, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-543.webp` | 1920 x 639 | Panorama of the sea from a balcony, bushes and two young trees in front (colours look enhanced). Possible use: coastal habitats. Place not recorded. Added 28 December 2026. |
+| `own-544.webp` | 960 x 1280 | Two large black ants on a log with bark peeled away (species not identified). Possible use: social insects, decomposers' habitat. Place not recorded. Added 28 December 2026. |
+| `own-545.webp` | 960 x 1280 | A large black ant on a tree trunk. Possible use: insect body plan. Place not recorded. Added 28 December 2026. |
+| `own-546.webp` | 1280 x 960 | Many rounded grass-covered hills with forest and fields between them. Possible use: rocks and landscapes, weathering. Chocolate Hills, Bohol, Philippines (confirmed by Dr Narajos, 28 December 2026). Added 28 December 2026. |
+| `own-547.webp` | 1280 x 960 | Sea turtle swimming over a reef, seen from above; soft focus. Possible use: conservation, reptiles breathing air. Place not recorded. Added 28 December 2026. |
+| `own-548.webp` | 960 x 1280 | Monkey (probably a macaque) sitting in the fork of a large tree. Possible use: adaptations for climbing, classification. Place not recorded. Added 28 December 2026. |

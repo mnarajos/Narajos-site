@@ -60,7 +60,7 @@ try {
   const check = await open(390);
   const bad = await check.evaluate(() => {
     const at = (pts, t) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]]; if (t >= a[0] && t <= b[0]) return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } };
-    return window.__motion.STAGES.read.filter(it => at(it.graph.pts, +/at (\d+) s/.exec(it.title)[1]) !== it.steps[1].ans).map(it => it.title);
+    return window.__motion.STAGES.read.filter(it => at(it.graph.pts, +/at (\d+)\s+s/.exec(it.title)[1]) !== it.steps[1].ans).map(it => it.title);
   });
   assert.deepEqual(bad, []); await check.context().close();
   // The questions.

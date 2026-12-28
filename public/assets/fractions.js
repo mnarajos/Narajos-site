@@ -127,7 +127,7 @@
 
 
   /* "/" used as division: 1/4, 7/16, m/V, E/t, 1/time. Units (m/s, g/dm³, N/kg) and alternatives (a/an) are left alone. */
-  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t".split(" "));
+  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t Ω".split(" "));
   var NOT_MATHS = new Set(["a/an", "A/An", "and/or", "w/o", "b/c"]);
   var SLASH = /(?<![\w/.²³⁻])(\d+(?:[ ,]\d{3})*|[A-Za-zρΔ]{1,2})\/(\d+(?:[ ,]\d{3})*|[A-Za-z]{1,2}|time)(?![\w/²³⁻(]|\.\d)/g;
   var MATHS = /[=×+−÷]|P\(|probab|ratio|fraction|chance/i;
@@ -224,6 +224,8 @@
     while (box.nextSibling) frag.removeChild(box.nextSibling);
     box.appendChild(document.createTextNode(" ")); box.appendChild(next);
     var after = node.nextSibling; /* the block ends the line, so drop the line break that followed the value */
+    /* The full stop can be left in the next piece of text, where it would start a line on its own. */
+    if (after && after.nodeType === 3 && /^[.,;:!?](\s|$)/.test(after.nodeValue)) after.nodeValue = after.nodeValue.replace(/^[.,;:!?]\s*/, "");
     if (after && after.nodeType === 3 && /^[ \t]*\n/.test(after.nodeValue) && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace)) after.nodeValue = after.nodeValue.replace(/^[ \t]*\n/, "");
   }
   /* Reaction equations sit on their own line and wrap only before "+" or the arrow. */
@@ -302,7 +304,20 @@
     var lead=text.slice(0,start), tail=text.slice(start+core.length);
     var inlineEl=function(n){return n && n.nodeType===1 && n.nodeName!=='BR' && /^inline/.test(getComputedStyle(n).display) && !/(^| )(frac-eq|rxn-eq)( |$)/.test(n.className);};
     if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(lead) || !/^\s*($|[.:;!?,\n])/.test(tail)) return;
-    if ((!lead.trim() && inlineEl(tn.previousSibling)) || (!tail.trim() && inlineEl(tn.nextSibling))) return;
+    /* units-together.js may have moved this text into its own wrapper, so look past the wrapper for the neighbours.
+       Without this, a sentence that was kept whole is broken up a moment after it appears. */
+    var host=tn.parentNode.classList&&tn.parentNode.classList.contains('units-together-host')?tn.parentNode:null;
+    var before=tn.previousSibling||(host&&host.previousSibling), after=tn.nextSibling||(host&&host.nextSibling);
+    if ((!lead.trim() && inlineEl(before)) || (!tail.trim() && inlineEl(after))) return;
+    /* An equation wrapped on its own, as when saved feedback is put back, is also judged against the whole
+       sentence. This can only keep an equation in its sentence, never split one out. */
+    var said=lead, rest2=tail;
+    for (var w = tn.parentNode; w && /(^| )units-together(-host)?( |$)/.test(w.className); w = w.parentNode) {
+      var sib;
+      for (sib = w.previousSibling; sib && !(sib.nodeType === 1 && /(^| )(frac-eq|rxn-eq)( |$)/.test(sib.className)); sib = sib.previousSibling) said = sib.textContent + said;
+      for (sib = w.nextSibling; sib && !(sib.nodeType === 1 && /(^| )(frac-eq|rxn-eq)( |$)/.test(sib.className)); sib = sib.nextSibling) rest2 = rest2 + sib.textContent;
+    }
+    if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(said) || !/^\s*($|[.:;!?,\n])/.test(rest2)) return;
     var frag=document.createDocumentFragment();
     if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
     var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);
@@ -407,6 +422,41 @@
     });
     return out;
   }
+  /* What is left after an equation line can be a stray full stop, or a few words that finish the line
+     ("times faster.", ": 1", "or 25%."). On a line of their own they read as a broken sentence, so the stop is
+     dropped and the short ending joins the equation. A new sentence, or a longer one, is left where it is. */
+  function tidyTail(box) {
+    var at = box, bold = false; /* bold: the equation sits inside <b> or similar, so nothing is moved into it */
+    while (!at.nextSibling && at.parentNode) {
+      var up = at.parentNode, fmt = /^(B|STRONG|EM|I)$/.test(up.nodeName);
+      if (!fmt && !up.classList.contains("units-together-host")) break;
+      bold = bold || fmt; at = up;
+    }
+    var run = [], text = "", n = at.nextSibling, ends = true;
+    while (n) {
+      if (n.nodeType === 1 && !(n.classList.contains("units-together") || n.classList.contains("units-together-host"))) { ends = /^(BR|P|DIV|UL|OL|LI|TABLE)$/.test(n.nodeName); break; }
+      if (n.nodeType === 3 && n.nodeValue.indexOf("\n") > -1 && /^(pre|break-spaces)/.test(getComputedStyle(n.parentNode).whiteSpace)) { ends = /^[ \t.,;]*\n/.test(n.nodeValue); break; }
+      run.push(n); text += n.textContent; n = n.nextSibling;
+    }
+    if (!run.length) return;
+    var first = run[0];
+    while (first.nodeType === 1 && first.firstChild) first = first.firstChild;
+    var stop = first.nodeType === 3 && first.nodeValue.match(/^\s*(?:[.,;]|:(?!\s*\d))(?=\s|$)\s*/); /* ": 1" is a ratio and stays */
+    if (stop) { first.nodeValue = first.nodeValue.slice(stop[0].length); text = text.slice(stop[0].length); }
+    var tail = text.trim();
+    if (bold || !ends || !tail || tail.length > 24 || tail.split(/\s+/).length > 4 || /[=→⇌]|[.!?]\s/.test(tail) || !/^([a-z(%°Ω]|:\s*\d)/.test(tail) || /^(and|or|so|then|but)\.?$/.test(tail)) return;
+    var last = run[run.length - 1];
+    while (last.nodeType === 1 && last.lastChild) last = last.lastChild;
+    if (last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/[.,;]\s*$/, ""); /* equation lines carry no closing stop */
+    box.appendChild(document.createTextNode(" "));
+    run.forEach(function (node) { box.appendChild(node); });
+  }
+  function tidy(root) {
+    var el = root.nodeType === 1 ? root : root.parentNode;
+    if (!el || !el.querySelectorAll) return;
+    if (el.classList.contains("units-together-host")) el = el.parentNode;
+    Array.prototype.forEach.call(el.querySelectorAll(".frac-eq"), tidyTail);
+  }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
@@ -466,11 +516,12 @@
   }
   function start() {
     ensureStyle();
-    scan(document.body);
+    scan(document.body); tidy(document.body);
     new MutationObserver(function (records) {
       records.forEach(function (r) {
         if (r.type === 'characterData') scan(r.target);
         r.addedNodes.forEach(scan);
+        if (r.target.isConnected) tidy(r.target);
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }

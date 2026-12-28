@@ -51,7 +51,7 @@ export const gcseLearnTextB7 = {
  "b7-chains": {
   idea: "In a food chain, energy and biomass pass from producers to consumers, and the populations in the chain depend on each other.",
   parts: [
-   ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers. The photo below shows sea lettuce, a green seaweed on the shore. It is a producer, because it makes glucose by photosynthesis."],
+   ["Food chains", "A food chain starts with a producer. A producer is usually a green plant or an alga, and it makes glucose by photosynthesis. Producers are eaten by primary consumers. Primary consumers are eaten by secondary consumers, and these may be eaten by tertiary consumers. The first photo below shows sea lettuce, a green seaweed on the shore. It is a producer, because it makes glucose by photosynthesis. The second photo shows a primary consumer eating a producer."],
    ["Predators and prey", "Predators hunt and eat other animals. The animals they eat are prey. In a stable community, the numbers of predators and prey rise and fall in cycles, because the number of prey affects the number of predators that can be fed. The photo below shows a ladybird, which is a predator, among aphids, which are its prey."],
    ["Starting to sample", "To find out how many organisms live in a habitat, scientists sample the habitat. A quadrat is a square frame, often 0.5 m or 1 m wide. Place it on the ground at random and count the organisms inside. Repeat many times to get a good estimate."]
   ],
@@ -81,7 +81,7 @@ export const gcseLearnTextB7 = {
   idea: "Materials such as carbon and water are recycled between living things and the environment.",
   parts: [
    ["The carbon cycle", "Plants and algae take carbon dioxide from the air in photosynthesis, and the carbon is built into glucose, starch and other compounds. Animals get carbon compounds by eating plants and other animals. Plants, animals and microorganisms release carbon dioxide back into the air in respiration. Burning fossil fuels and wood also releases carbon dioxide. The diagram below shows the cycle."],
-   ["Decay", "When organisms die, microorganisms (decomposers) break down their bodies. This releases carbon dioxide and returns mineral ions to the soil, where plants take them up again. The photo below shows fungi growing in tiers from the base of a tree trunk. Many fungi are decomposers."],
+   ["Decay", "When organisms die, microorganisms (decomposers) break down their bodies. This releases carbon dioxide and returns mineral ions to the soil, where plants take them up again. The first photo below shows fungi growing in tiers from the base of a tree trunk. Many fungi are decomposers. The second photo shows millipedes, which feed on dead material."],
    ["The water cycle", "Energy from the Sun makes water evaporate from the sea, lakes and land. The water vapour rises, cools and condenses to form clouds. Water falls as precipitation (rain, hail or snow) onto land and sea. The water cycle provides fresh water for plants and animals on land before it drains into the sea."]
   ],
   watch: "Respiration releases carbon dioxide, and photosynthesis takes it in. Plants do both.",
@@ -94,7 +94,7 @@ export const gcseLearnTextB7 = {
  "b7-biodiv": {
   idea: "Biodiversity is the variety of species on Earth or in an ecosystem. Human activities, including waste, can reduce it.",
   parts: [
-   ["Why it matters", "Species depend on each other for food, shelter and keeping the physical environment stable. A high biodiversity makes an ecosystem more stable. Its food webs are more complex, so losing one species has a less harmful effect on the others. This reduces how much any one species depends on another. A high biodiversity also keeps the resources we use, such as food and medicines. The photo below shows a meadow with many different grasses and flowers growing next to new houses. A habitat like this gives food and shelter to many species."],
+   ["Why it matters", "Species depend on each other for food, shelter and keeping the physical environment stable. A high biodiversity makes an ecosystem more stable. Its food webs are more complex, so losing one species has a less harmful effect on the others. This reduces how much any one species depends on another. A high biodiversity also keeps the resources we use, such as food and medicines. The first photo below shows a meadow with many different grasses and flowers growing next to new houses. A habitat like this gives food and shelter to many species. The second photo shows one species depending on another for food."],
    ["Waste", "The human population is growing, and people are using more resources and making more waste. If waste is not handled properly, it causes pollution. Water is polluted by sewage, fertiliser and toxic chemicals. Air is polluted by smoke and acidic gases from burning fuels. Land is polluted by landfill and toxic chemicals. The photo below shows a landfill site."],
    ["The effect", "Pollution kills plants and animals, so it can reduce biodiversity. It can also spread, for example when fertiliser or toxic chemicals are washed into rivers."]
   ],
