@@ -835,3 +835,16 @@ The author's own photographs, resized with metadata removed. `oxalis-leaves-spre
 ## Animals and decay: added 28 December 2026
 
 The author's own photographs, resized with metadata removed: `pin-mould-on-twig` (b7-decay), `millipedes-held-in-hand` (b7-cycles), `solitary-bee-on-cherry-blossom` (b7-biodiv) and `bull-grazing-on-hillside` (b7-chains). Sixteen originals are banked as own-516 to own-531, with four silent clips in the video bank.
+
+## Course colour photographs on the About page (28 December 2026)
+
+All are Dr Narajos's own, from the photo bank, cropped to 800 x 500, credited "author's own photographs" (linked to /terms/), in `public/about/index.html`. Each gives one course its colours (see `course-skin-standard.md`).
+
+| File (`own-photos/`) | Bank file | Course |
+| --- | --- | --- |
+| `colour-turtle.webp` | `own-547.webp` | AQA A-level Biology |
+| `colour-tarsier.webp` | `own-541.webp` | GCSE Biology |
+| `colour-lavender.webp` | `own-014.webp` | GCSE Chemistry |
+| `colour-sea-and-sky.webp` | `own-543.webp` | GCSE Physics |
+| `colour-sunset-bay.webp` | `own-537.webp` | Human Biology |
+| `colour-sea-urchins.webp` | `own-532.webp` | KS3 Science |
