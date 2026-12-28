@@ -158,7 +158,7 @@
       description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
     },
     "collision-energy": {
-      width: 640, height: 540,
+      width: 640, height: 650,
       title: "Not every collision causes a reaction",
       caption: "Particles with too little energy bounce apart. Particles with at least the activation energy vibrate and move fast, collide and react, and a new bond joins them.",
       description: "Two collisions, one above the other. In the top one, two slow particles meet and bounce apart. In the bottom one, two fast, vibrating particles meet, there is a flash, and they stay together joined by a bond."

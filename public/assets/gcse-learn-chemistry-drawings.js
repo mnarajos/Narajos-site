@@ -216,13 +216,16 @@ export function rateGraph() {
   const X = t => 56 + t * 2.4, Y = v => 216 - v * 2.5;
   const stage = (x, first, second) => lab(x, 20, first, "middle", 15) + lab(x, 38, second, "middle", 15);
   return picture("A steeper line means a faster rate",
-    diagram("A graph of the volume of gas in cubic centimetres against time in seconds, split into three stages by dashed lines. In the first stage the curve is steep: the reaction is fast at first. In the second the curve becomes less steep: the reaction is slowing down. In the third it is flat at 60 cubic centimetres: the reaction has ended.",
-      path(`M${X(20)} 8V216M${X(75)} 8V216`, "#8a949e", 1.6, "none", 'stroke-dasharray="6 5"') +
+    diagram("A graph of the volume of gas in cubic centimetres against time in seconds, split into three stages by dashed lines. In the first stage the curve is steep: the initial rate is the fastest. In the second the curve becomes shallow: the reaction is slowing down. In the third it is flat at 60 cubic centimetres: the reaction has ended.",
+      path(`M${X(30)} 8V216M${X(75)} 8V216`, "#8a949e", 1.6, "none", 'stroke-dasharray="6 5"') +
       path("M56 48V216H300", K, 2) +
       [0, 20, 40, 60].map(v => path(`M51 ${Y(v)}H56`, K, 1.5) + lab(46, Y(v) + 5, v, "end", 15)).join("") +
       [0, 20, 40, 60, 80, 100].map(t => path(`M${X(t)} 216v5`, K, 1.5) + lab(X(t), 237, t, "middle", 15)).join("") +
       path(`M${X(0)} ${Y(0)}C${X(10)} ${Y(30)} ${X(22)} ${Y(46)} ${X(40)} ${Y(54)}C${X(55)} ${Y(59.5)} ${X(65)} ${Y(60)} ${X(80)} ${Y(60)}H${X(100)}`, BLUE, 3.6) +
-      stage(80, "fast", "at first") + stage(170, "slowing", "down") + stage(270, "reaction", "ended") +
+      stage(92, "initial rate", "fastest") + stage(182, "slowing", "down") + stage(270, "reaction", "ended") +
+      // Faint "pencil" words that follow the line.
+      [["steep", 92, 163, -62], ["shallow", 170, 92, -13], ["flat", 266, 84, 0]].map(([word, x, y, turn]) =>
+        `<text transform="translate(${x} ${y}) rotate(${turn})" fill="#737b83" font-size="17" font-style="italic" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive">${word}</text>`).join("") +
       turned(16, 132, "volume of gas in cm³") + lab(176, 258, "time in s", "middle", 16), 320, 266),
     "The line is flat when one of the reactants has been used up.");
 }

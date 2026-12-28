@@ -9,7 +9,7 @@ import math, os, subprocess, tempfile
 import cairocffi as cairo
 import numpy as np
 
-W, H, FPS, FRAMES, SUB = 640, 540, 24, 132, 9
+W, H, FPS, FRAMES, SUB = 640, 650, 24, 132, 9
 R = 34
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "assets", "animations")
 BLUE, ORANGE, INK = (0.184, 0.427, 0.690), (0.706, 0.329, 0.039), (0, 0, 0)
@@ -62,7 +62,7 @@ def scene(ctx, t):
     y = 140
     ball(ctx, 320 - d, y, BLUE, fade); ball(ctx, 320 + d, y, ORANGE, fade)
     # Enough energy: fast approach while vibrating, then a bonded product.
-    hit, y = 0.26, 396
+    hit, y = 0.26, 506
     bx, by = shake(t, 0.4); ox, oy = shake(t, 2.3)
     if t_move < hit:
         d = mix(230, touch, (t_move / hit) ** 1.6)
@@ -97,14 +97,14 @@ def frame(i):
     ctx = cairo.Context(out)
     t = i / FRAMES
     text(ctx, 320, 52, "too little energy")
-    text(ctx, 320, 310, "enough energy")
-    ctx.new_path(); ctx.move_to(40, 250); ctx.line_to(600, 250)
+    text(ctx, 320, 420, "enough energy")
+    ctx.new_path(); ctx.move_to(40, 320); ctx.line_to(600, 320)
     ctx.set_source_rgb(0.77, 0.81, 0.84); ctx.set_line_width(2); ctx.stroke()
     end = max(0.0, 1 - (t - 0.92) / 0.03) if t > 0.92 else 1.0
     if t > 0.48:
         text(ctx, 320, 222, "bounce apart", min(1.0, (t - 0.48) / 0.05) * end)
     if t > 0.32:
-        text(ctx, 320, 486, "react", min(1.0, (t - 0.32) / 0.05) * end)
+        text(ctx, 320, 596, "react", min(1.0, (t - 0.32) / 0.05) * end)
     return out
 
 
