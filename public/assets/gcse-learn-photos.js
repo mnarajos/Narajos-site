@@ -862,6 +862,8 @@ export const gcseLearnPhotos = {
   "b6-repro": [
     {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
     note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 0, id: "passion-flower-labelled", title: "Parts of a flower",
+    note: "A passion flower. A is one of its three stigmas, B is one of its five anthers and C is the ovary."},
     {after: 0, id: "swallowtails-mating", title: "Butterflies mating",
     note: "These two swallowtail butterflies are mating. The male passes sperm to the female. When a sperm fuses with an egg, the offspring gets genes from both parents."},
     {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
@@ -964,6 +966,8 @@ export const gcseLearnPhotos = {
   "b7-maintain": [
     {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
+    {after: 0, id: "one-crop-and-many-species", title: "One crop, or many species",
+    note: "A: a field planted with one crop, lavender. B: many kinds of flowering plant and grass growing together."},
     {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
       note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
   ],
