@@ -77,6 +77,8 @@ jobs:
           node scripts/check-ocr-replication-working-copy.mjs
           node scripts/check-ocr-source-exam-notes.mjs
           node scripts/check-ocr-source-exam-traps.mjs
+          node scripts/check-ocr-module2-term-bank.mjs
+          node scripts/build-ocr-module2-vocabulary-inventory.mjs --verify
           node scripts/check-ocr-water-lesson-working-copy.mjs
           node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
           node scripts/check-ocr-enzyme-factors-working-copy.mjs
