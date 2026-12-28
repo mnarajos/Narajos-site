@@ -19,10 +19,9 @@ window.OcrChromatographyCopy = {
     "qs": []
   },
   "takeHome": [
-    "An example investigation uses chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
-    "Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-    "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
-    "Compare Rf values with reference pigments run under the same conditions to help identify a pigment.",
-    "Paper chromatography uses a sheet of paper; thin-layer chromatography uses a plate coated with a thin layer of stationary material, such as silica."
+    "Chromatography separates plant pigments. Paper chromatography uses paper; thin-layer chromatography uses a coated plate, such as silica.",
+    "Grind leaves in solvent; spot the extract on a pencil origin, drying between spots. Keep the origin above the solvent and mark the solvent front before it reaches the top.",
+    "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin; measure to the spot centre.",
+    "Compare Rf values with reference pigments run under the same conditions to help identify pigments, for example in plants from different light conditions."
   ]
 };
