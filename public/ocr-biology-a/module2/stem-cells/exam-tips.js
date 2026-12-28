@@ -1,2 +1,28 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="stem-cells";
-window.OcrExamTraps={"stem-cells": [{"exam": "A patient has a disease that causes faulty blood cells. Explain how a transplant of bone marrow stem cells can treat the disease.", "marks": 3, "pupil": "The stem cells differentiate into healthy blood cells, so there are fewer faulty blood cells.", "ask": "Which addition gains the third mark?", "opts": ["The stem cells are totipotent", "The stem cells repair the DNA in the faulty cells", "The stem cells turn faulty cells into healthy cells", "The stem cells divide, so the supply continues"], "a": 3, "fb": ["Bone marrow stem cells are multipotent, not totipotent.", "The transplanted stem cells produce healthy blood cells; they do not correct the faulty cells’ DNA.", "Stem cells form new blood cells. They do not change the faulty ones.", null], "hint": "Blood cells do not live for long. How can one transplant keep working?", "why": "Self-renewal maintains the stem-cell supply; differentiation produces new blood cells.", "write": "The stem cells divide and differentiate into healthy blood cells, so fewer faulty blood cells are produced.", "from": "AQA reports, June 2019 and November 2021, Paper 2: few students said that the stem cells divide."}]};
+window.OcrExamTraps={
+  "stem-cells": [
+    {
+      "exam": "Which ability allows a stem cell to form a specialised cell?",
+      "marks": 1,
+      "ask": "Choose the best answer.",
+      "opts": [
+        "Differentiation into a specialised cell",
+        "Producing energy without respiration",
+        "Changing other cells into stem cells",
+        "Always dividing to produce identical specialised cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Stem cells still carry out respiration.",
+        "Stem cells form specialised cells; they do not transform other cells into stem cells.",
+        "Differentiation produces specialised cells; not every division has this result."
+      ],
+      "hint": "What is the name for becoming a specialised cell?",
+      "why": "Stem cells can differentiate into specialised cells.",
+      "write": "Stem cells can differentiate into specialised cells.",
+      "from": "Original practice informed by OCR H420/03 June 2024 Q5(f)(i), which credits stem cells differentiating into specialised cells. https://www.ocr.org.uk/Images/726819-mark-scheme-unified-biology.pdf"
+    }
+  ]
+};

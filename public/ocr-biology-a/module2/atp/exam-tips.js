@@ -1,25 +1,28 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="module2-atp";
-window.OcrExamTraps={"module2-atp":[{"exam": "Which statement correctly compares ATP and ADP?", "marks": 1, "ask": "Choose the statement about their structures.", "opts": ["ATP and ADP contain adenine and ribose; ATP has one more phosphate group", "ATP contains deoxyribose and ADP contains ribose", "ATP contains uracil and ADP contains thymine", "ATP and ADP contain the same number of phosphate groups"], "a": 0, "fb": [null, "Both molecules contain ribose.", "Both ATP and ADP contain adenine.", "ATP contains three phosphate groups; ADP contains two."], "hint": "Consider the sugar, base and number of phosphate groups.", "why": "ATP and ADP contain adenine and ribose. ATP has three phosphate groups and ADP has two.", "write": "Both contain adenine and ribose; ATP has three phosphate groups and ADP has two.", "from": "OCR H420 specification v4.1 2.1.3(c) requires the structures of ATP and ADP. This is original practice."},
+window.OcrExamTraps={
+  "module2-atp": [
     {
-      "exam": "Describe the structure of a molecule of ATP.",
+      "exam": "Which nitrogen-containing base is part of an ATP molecule?",
       "marks": 1,
-      "ask": "Which answer describes the structure most accurately?",
+      "ask": "Choose the base.",
       "opts": [
-        "ADP and an inorganic phosphate",
-        "Adenine joined to three phosphate groups",
-        "Deoxyribose, adenine and three phosphate groups",
-        "Ribose, adenine and three phosphate groups"
+        "Adenine",
+        "Adenosine",
+        "Ribose",
+        "Uracil"
       ],
-      "a": 3,
+      "a": 0,
       "fb": [
-        "ADP and inorganic phosphate are products of ATP hydrolysis, not a description of ATP structure.",
-        "One part of the molecule is missing: the sugar.",
-        "Deoxyribose is the sugar in DNA.",
-        null
+        null,
+        "Adenosine contains adenine and ribose; it is not the base alone.",
+        "Ribose is the sugar.",
+        "ATP contains adenine."
       ],
-      "hint": "ATP is a nucleotide derivative. Which three types of component does a nucleotide have?",
-      "why": "Adenosine contains adenine and ribose; ATP also has three phosphate groups.",
-      "write": "A molecule of ribose, a molecule of adenine and three phosphate groups.",
-      "from": "AQA report, June 2024, Paper 1: errors included ‘ADP and Pi’, and ‘adenine’ where ‘adenosine’ was needed."
+      "hint": "Distinguish the base from the base joined to a sugar.",
+      "why": "Adenine is the nitrogen-containing base; adenosine contains adenine and ribose.",
+      "write": "Adenine.",
+      "from": "Original practice informed by OCR H420/01 November 2020 Q16(a)(i), which credits adenine and does not allow adenosine in its question. https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf"
     }
-  ]};
+  ]
+};

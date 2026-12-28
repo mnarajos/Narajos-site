@@ -18,9 +18,9 @@ window.OcrMonomersCopy = {
     "qs": []
   },
   "takeHome": [
-    "A monomer is a small unit that can join to others; a polymer is many monomers linked together. The key monomers are monosaccharides, amino acids and nucleotides.",
-    "Condensation joins molecules by a covalent bond and releases water; hydrolysis uses water to break that bond.",
-    "Hydrolysis uses a molecule of water to break a covalent bond; the water supplies the H and OH to the two products."
+    "Monomers join to form polymers; examples include monosaccharides, amino acids and nucleotides.",
+    "Condensation joins molecules with a covalent bond and releases water.",
+    "Hydrolysis uses water to break a covalent bond."
   ],
   "challenge": {
     "teaching": "<p>A monomer is a small unit that can join to others; a polymer contains many monomers. Monosaccharides, amino acids and nucleotides are monomers. A condensation reaction joins two molecules with a new covalent bond and releases water. Hydrolysis uses water to break a covalent bond.</p>",

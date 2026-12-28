@@ -1,2 +1,28 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="module2-replication";
-window.OcrExamTraps={"module2-replication": [{"exam": "Describe the role of DNA polymerase in the semi-conservative replication of DNA.", "marks": 2, "ask": "Which answer describes the role most accurately?", "opts": ["It joins adjacent nucleotides, forming phosphodiester bonds", "It joins bases, forming phosphodiester bonds between them", "It joins new nucleotides to the template strand by hydrogen bonds", "It pairs complementary bases and forms hydrogen bonds"], "a": 0, "fb": [null, "Phosphodiester bonds join nucleotides, not bases.", "Complementary bases pair across the strands; DNA polymerase catalyses phosphodiester bonds along the new strand.", "Complementary base pairing guides nucleotide selection; the enzyme catalyses phosphodiester bond formation."], "hint": "Which bonds does the enzyme form, and between which molecules? Think along the new strand, not across the double helix.", "why": "DNA polymerase catalyses phosphodiester bonds along the new strand; complementary base pairing occurs between the new and template strands.", "write": "It joins adjacent nucleotides in a condensation reaction, forming phosphodiester bonds.", "from": "AQA report, November 2020, Paper 1: students confused bases with nucleotides, and said that DNA polymerase forms hydrogen bonds."}, {"exam": "Describe how DNA is replicated.", "marks": 4, "pupil": "DNA helicase hydrolyses the hydrogen bonds between the strands. Free nucleotides pair with complementary bases. DNA polymerase joins the adjacent nucleotides, forming phosphodiester bonds.", "ask": "Which word is scientifically incorrect?", "opts": ["complementary", "hydrolyses", "adjacent", "phosphodiester"], "a": 1, "fb": ["This is correct. Free nucleotides pair by complementary base pairing.", null, "This is correct. DNA polymerase joins nucleotides that are next to each other.", "This is correct. Phosphodiester bonds join the nucleotides in a strand."], "hint": "One verb describes a reaction that uses water to break a covalent bond.", "why": "Hydrogen bonds are broken, not hydrolysed. Hydrolysis uses water to break a covalent bond.", "write": "DNA helicase breaks the hydrogen bonds between the two strands.", "from": "AQA report and mark scheme, June 2018, Paper 1: ‘hydrolyses hydrogen bonds’ was rejected."}]};
+window.OcrExamTraps={
+  "module2-replication": [
+    {
+      "exam": "What does DNA polymerase do as a new DNA strand is made?",
+      "marks": 1,
+      "ask": "Which answer describes the role most accurately?",
+      "opts": [
+        "It joins adjacent nucleotides, forming phosphodiester bonds",
+        "It joins bases, forming phosphodiester bonds between them",
+        "It joins new nucleotides to the template strand by hydrogen bonds",
+        "It pairs complementary bases and forms hydrogen bonds"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphodiester bonds join nucleotides, not bases.",
+        "Complementary bases pair across the strands; DNA polymerase catalyses phosphodiester bonds along the new strand.",
+        "Complementary base pairing guides nucleotide selection; the enzyme catalyses phosphodiester bond formation."
+      ],
+      "hint": "Which bonds does the enzyme form, and between which molecules? Think along the new strand, not across the double helix.",
+      "why": "DNA polymerase catalyses phosphodiester bonds along the new strand; complementary base pairing occurs between the new and template strands.",
+      "write": "It joins adjacent nucleotides in a condensation reaction, forming phosphodiester bonds.",
+      "from": "Original practice informed by OCR H420/03 June 2023 Q7(b): OCR credits DNA polymerase forming phosphodiester bonds between nucleotides as one point in a two-enzyme question. https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf"
+    }
+  ]
+};

@@ -24,12 +24,9 @@ window.OcrEnzymeFactorsCopy = {
     "qs": []
   },
   "takeHome": [
-    "Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-    "High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-    "A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-    "The initial rate is the gradient of a tangent drawn at time 0.",
-    "Some enzymes need non-protein cofactors. Chloride ions are a cofactor for amylase; some vitamins are sources of coenzymes.",
-    "Haem is a prosthetic group; carbonic anhydrase contains a tightly bound zinc ion needed for catalysis.",
-    "Statins and cyanide inhibit different enzymes. Trypsin is produced as inactive trypsinogen, helping protect cells before activation."
+    "Competitive inhibitors bind active sites; increasing substrate concentration reduces their effect.",
+    "Non-competitive inhibitors bind elsewhere and change the active site; more substrate does not overcome their effect.",
+    "Some enzymes need cofactors, including inorganic ions, coenzymes and prosthetic groups.",
+    "Chloride is an amylase cofactor; zinc is needed by carbonic anhydrase; statins and cyanide inhibit enzymes."
   ]
 };

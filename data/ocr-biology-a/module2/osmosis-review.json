@@ -1005,10 +1005,8 @@
     "targetedTeaching": "<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>"
   },
   "takeHome": [
-    "Osmosis describes the net movement of water, not the movement of dissolved ions or tissue fluid.",
-    "Water moves by osmosis from a higher water potential to a lower water potential across a partially permeable membrane.",
-    "Water molecules move both ways, but initially more move from the higher to the lower water potential across the partially permeable membrane.",
-    "The net movement of water is from the solution with the higher water potential to the one with the lower water potential."
+    "Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+    "Osmosis describes the net movement of water; water molecules move both ways."
   ],
   "sourceExamTraps": [
     {
@@ -1050,8 +1048,8 @@
   ],
   "examTrap": {
     "exam": "A partially permeable bag contains a sucrose solution and is placed in pure water. Initially the water potential inside the bag is lower than outside. Explain the initial movement of water.",
-    "marks": 2,
-    "ask": "Which explanation gives the direction and the membrane?",
+    "marks": 1,
+    "ask": "Which explanation gives the initial net direction?",
     "opts": [
       "Net water movement is into the bag, from higher to lower water potential, across the partially permeable membrane",
       "Net water movement is out of the bag, from lower to higher water potential",
@@ -1068,7 +1066,7 @@
     "hint": "Compare the stated water potentials, then consider what the water crosses.",
     "why": "Initially, net water movement is from higher to lower water potential across the partially permeable membrane.",
     "write": "Water initially moves into the bag by osmosis, down its water potential gradient across the partially permeable membrane.",
-    "from": "OCR H420 v4.1 2.1.5(e) specifies a water-potential gradient and partially permeable membrane; H420/01 June 2024 Q18(d) credits water movement down a water potential gradient in a kidney context. This is original practice."
+    "from": "Original practice informed by OCR H420/01 June 2024 Q18(d), which includes water moving down a water-potential gradient in a kidney context. This bag is a different context and the original single-mark allocation is not OCR’s six-mark allocation. https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf"
   },
   "questionEvidence": [
     {

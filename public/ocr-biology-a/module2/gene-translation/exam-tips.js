@@ -1,2 +1,28 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="gene-translation";
-window.OcrExamTraps={"gene-translation": [{"exam": "Describe how a polypeptide is formed by translation.", "marks": 5, "pupil": "mRNA attaches to a ribosome. tRNA anticodons bind to complementary codons on the mRNA. Peptide bonds then join the tRNA molecules to form the polypeptide.", "ask": "Which correction is needed?", "opts": ["The peptide bonds join the codons, not the tRNA molecules", "The tRNA codons bind to anticodons on the mRNA", "The peptide bonds join the amino acids, not the tRNA molecules", "The mRNA attaches to the nucleus, not to a ribosome"], "a": 2, "fb": ["Codons are part of the mRNA. They are not in the polypeptide.", "Codons are on mRNA, and anticodons are on tRNA.", null, "Translation happens at ribosomes."], "hint": "What is a polypeptide made of? What does each tRNA carry?", "why": "tRNA carries an amino acid. The amino acids are joined, and the tRNA is then released.", "write": "Peptide bonds form between the amino acids carried by tRNA molecules. ATP is used to attach amino acids to tRNA. The tRNA is then released.", "from": "AQA report, November 2020, Paper 1: students confused tRNA with amino acids, and few mentioned ATP."}]};
+window.OcrExamTraps={
+  "gene-translation": [
+    {
+      "exam": "Which type of RNA carries an anticodon?",
+      "marks": 1,
+      "ask": "Choose the RNA type.",
+      "opts": [
+        "Transfer RNA (tRNA)",
+        "Messenger RNA (mRNA)",
+        "DNA",
+        "A polypeptide"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "mRNA contains codons.",
+        "DNA is not RNA.",
+        "A polypeptide is made of amino acids, not RNA nucleotides."
+      ],
+      "hint": "Which RNA brings an amino acid to a ribosome?",
+      "why": "Transfer RNA has an anticodon that can pair with a complementary codon on mRNA.",
+      "write": "Transfer RNA (tRNA).",
+      "from": "Original practice informed by OCR H420/03 June 2025 Q4(a), which identifies anticodons on transfer RNA in a two-column table. https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf"
+    }
+  ]
+};

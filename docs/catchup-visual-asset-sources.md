@@ -831,3 +831,7 @@ Three of the author's own photographs were hard to read at phone width. Digits, 
 ## Plants: added 28 December 2026
 
 The author's own photographs, resized with metadata removed. `oxalis-leaves-spread-out` (b4-photo), `mealybugs-on-jade-stem` (b3-plantdetect), `stem-bent-upwards` and `clinostat-with-cress-seedlings` (b5-plants; laboratory background blurred on the latter) and `cuttings-rooting-in-test-tubes` (b6-cloning, in place of `plant-cuttings-in-water`, which is kept). Twelve originals are banked as own-504 to own-515.
+
+## Animals and decay: added 28 December 2026
+
+The author's own photographs, resized with metadata removed: `pin-mould-on-twig` (b7-decay), `millipedes-held-in-hand` (b7-cycles), `solitary-bee-on-cherry-blossom` (b7-biodiv) and `bull-grazing-on-hillside` (b7-chains). Sixteen originals are banked as own-516 to own-531, with four silent clips in the video bank.

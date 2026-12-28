@@ -18,11 +18,10 @@ window.OcrAtpCopy = {
     "qs": []
   },
   "takeHome": [
-    "Energy is transferred or released, not created; ATP hydrolysis transfers energy that can be coupled to cellular processes.",
-    "ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups. ADP has the same sugar and base, with two phosphate groups.",
-    "ATP hydrolysis can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to another compound, often making it more reactive.",
-    "ATP synthase resynthesises ATP by condensation of ADP and Pi during oxidative phosphorylation or photophosphorylation; other reactions also regenerate ATP.",
-    "ATP hydrolase hydrolyses ATP to ADP and Pi; ATP can transfer a phosphate group to another compound."
+    "Energy is transferred or released, not created; ATP hydrolysis can be coupled to energy-requiring processes.",
+    "ATP contains adenine, ribose and three phosphate groups; ADP has two phosphate groups.",
+    "Phosphorylation transfers a phosphate group to another compound, often making it more reactive.",
+    "ATP is regenerated from ADP and phosphate by condensation, including via ATP synthase."
   ],
   "challenge": {
     "teaching": "<p>ATP is a nucleotide derivative: ribose, adenine and three phosphate groups. ATP hydrolase hydrolyses ATP to ADP and inorganic phosphate (Pi); this can be coupled to energy-requiring reactions. ATP can transfer a phosphate group to other compounds, often making them more reactive. ATP synthase resynthesises ATP from ADP and Pi during oxidative phosphorylation and photophosphorylation; other reactions can also regenerate ATP.</p>",
