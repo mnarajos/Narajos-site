@@ -95,7 +95,7 @@
           "The testis makes sperm. The epididymis is a long coiled tube that curves along the back of the testis. Sperm mature and are stored there.",
           "The vas deferens is a tube that leaves the lower end of the epididymis. It goes up into the body, loops over the bladder and comes down behind it. You can also write ‘sperm duct’.",
           "The seminal vesicle and the prostate add fluid to the sperm. The mixture is semen. It leaves the body through the urethra."],
-          [F(hb + "f170-male-side-view.svg", 340, 332, "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Simplified side view, not to scale. The front of the body is on the left. There are two testes, but only one is shown.")]],
+          [F(hb + "f170-male-side-view.svg", 340, 340, "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Simplified side view, not to scale. The front of the body is on the left. There are two testes, but only one is shown.")]],
         ["c", "tube", "In a side view, a tube runs from the epididymis up and over the bladder. Name this tube.", "Vas deferens",
           [["Urethra", "The urethra leads out of the body through the penis."], ["Ureter", "A ureter carries urine from a kidney to the bladder."], ["Seminal vesicle", "The seminal vesicle is a gland behind the bladder. It adds fluid to the sperm."]],
           "The vas deferens, or sperm duct, carries sperm from the epididymis.", "Which tube carries sperm away from the testis?"],
@@ -145,7 +145,7 @@
         ["i", "opsonise", "Function 2: opsonisation", [
           "Antibodies can coat a whole pathogen. A macrophage has receptors that bind to antibodies, so it can hold on to a coated pathogen. It then engulfs and digests the pathogen more easily. This is opsonisation.",
           "The antibody does not kill the pathogen by itself. It marks the pathogen for the macrophage."],
-          [F(hb + "f171-antibody-opsonise.svg", 300, 206, "A bacterium is coated with antibodies. A large macrophage reaches round it from both sides.", "Opsonisation. The macrophage engulfs a pathogen that is coated with antibodies.")]],
+          [F(hb + "f171-antibody-opsonise.svg", 320, 258, "Antibodies hold the antigens on a bacterium. Receptors on a large macrophage hold the antibodies, and the macrophage reaches round the bacterium. Labels name the antibody, antigen, pathogen, receptor and macrophage.", "Opsonisation. The macrophage engulfs a pathogen that is coated with antibodies.")]],
         ["i", "complement", "Function 3: complement activation", [
           "Complement proteins are always in the blood plasma. When antibodies are bound to a pathogen, they can activate these proteins.",
           "The complement proteins join together and make a pore in the membrane of the pathogen. Water enters through the pore, and the cell bursts. This is called lysis."],
