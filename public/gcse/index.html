@@ -8313,6 +8313,7 @@ function dontKnow(){if(L.phase!=="q")return;L.dk=true;try{check();}finally{L.dk=
 function showQ(){
  if(!L.slop&&L.qc&&L.queue[L.i]!==L.qc)L.qc=null;
  var q0=L.queue[L.i],q=q0.t==="gen"?genQ(q0):q0,retry=L.first.has(q0)&&!L.rvMode,body="";
+ if(q.t==="multi"&&!q.n)q.n=q.a.length;
  L.cur={q:q,q0:q0,step:0,supportStandard:!L.slop&&q0.t!=="gen"&&Boolean(standardHint(q)),answerRevealed:!!L.answerReveals?.has(q0),hinted:!!L.answerReveals?.has(q0)};
  if(q.t==="mcq"||q.t==="multi"){
   var type=q.t==="mcq"?"radio":"checkbox";
