@@ -592,6 +592,20 @@
       "a": 0,
       "why": "Cytokines are signalling molecules. Some help attract or activate phagocytes.",
       "hintPrompt": "Consider communication between immune cells."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which method can be used to prepare a blood film on a slide?",
+      "opts": [
+        "Place a sample near one end and spread it using a second slide held at an angle",
+        "Cover the whole slide with a thick drop and heat it until dry",
+        "Grind the blood cells and place the fragments under a coverslip",
+        "Place the sample in water and wait for the cells to burst"
+      ],
+      "a": 0,
+      "why": "A second slide held at an angle spreads the sample into a thin film; the film can then be allowed to air-dry.",
+      "hintPrompt": "Think about how a second slide could spread a small sample across the first."
     }
   ],
   "photos": {
@@ -872,6 +886,11 @@
       "position": 14,
       "status": "original-ocr-practice",
       "evidence": "OCR H420 v4.1 4.1.1(e) names cytokines; H420/02 June 2024 Q19(a)(ii) credits interleukin/cytokine stimulation of phagocytosis."
+    },
+    {
+      "position": 15,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420/02 June 2024 Q17(a) credits a sample near one end, spread with a second slide at an angle, and air-drying."
     }
   ],
   "remaining": [
