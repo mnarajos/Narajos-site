@@ -326,9 +326,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Within a gene, exons code for amino acids and are separated by non-coding introns."
 ],
 "a4-ctx4": [
-"Find the familiar idea underneath: transcription and translation, mutation, meiosis, natural selection or classification.",
-"A single-base deletion shifts the reading frame, regrouping later bases into triplets, so the amino acid sequence may change; a substitution changes at most one amino acid.",
-"Natural selection acts on variation that already exists: individuals with an advantageous allele survive and reproduce more, so its frequency rises. Fewer differences in DNA or amino acid sequences show closer relationships."
+"Identify the familiar idea: transcription and translation, mutation, meiosis, natural selection or classification.",
+"A single-base deletion shifts the reading frame and may change the amino acid sequence; a substitution changes at most one amino acid.",
+"Natural selection acts on existing variation: advantageous alleles can increase as their carriers survive and reproduce more.",
+"Fewer differences in DNA or amino acid sequences indicate closer relationships."
 ],
 "a4-dnachrom": [
 "Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
@@ -690,9 +691,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
-"Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
-"At a two-allele locus in Hardy–Weinberg equilibrium, the expected genotype frequencies are p², 2pq and q²; use the phenotype frequency as q² only if it identifies the aa individuals.",
-"Linked genes tend to be inherited together, and crossing over between them can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually produce separate species.",
+"Identify the familiar idea: a genetic cross, Hardy–Weinberg, selection, speciation, competition or succession.",
+"For two alleles in Hardy–Weinberg equilibrium, genotype frequencies are p², 2pq and q²; use a phenotype frequency as q² only if it identifies aa individuals.",
+"Linked genes tend to be inherited together; crossing over between them can produce recombinant gametes.",
+"Reduced gene flow lets populations diverge in allele frequencies; reproductive isolation can eventually produce separate species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
@@ -761,9 +763,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a7-pedigree": [
-"Use the phenotypes in a family tree to work out genotypes: square = male, circle = female, shaded = affected.",
-"Two unaffected parents with an affected child show the condition is recessive, and both parents must carry the recessive allele.",
-"If both parents are unaffected and a child is affected, the allele is recessive; to show it is autosomal rather than sex-linked, look for an affected daughter with an unaffected father."
+"In a family tree, a square means male, a circle means female, and shading means affected.",
+"Two unaffected parents with an affected child indicate a recessive allele; both parents must carry it.",
+"If both parents are unaffected, an affected daughter supports autosomal rather than sex-linked inheritance."
 ],
 "a7-sexlink": [
 "Genes on the X chromosome are sex-linked.",
@@ -867,8 +869,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-transfac": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
-"Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
-"A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
+"Transcription factors bind specific DNA base sequences and stimulate or inhibit transcription of a gene.",
+"Oestrogen enters the cell and binds to a receptor; the receptor acts as a transcription factor that activates genes."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",
