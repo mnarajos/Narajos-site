@@ -189,16 +189,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
 ],
 "a3-absorption": [
-"Glucose, galactose and amino acids are absorbed by co-transport with sodium ions; sodium is actively transported out of the epithelial cells, keeping the sodium concentration inside low.",
+"Sodium ions are actively transported out of ileum epithelial cells. Sodium then moves back down its gradient by co-transport, carrying glucose, galactose or amino acids against their gradients.",
 "Monoglycerides and fatty acids travel in micelles with bile salts and, being lipid-soluble, diffuse across the membrane. Inside they form triglycerides (ER), combine with proteins to form chylomicrons (Golgi), then leave by exocytosis into the lacteals.",
-"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins.",
-"Sodium ions move down their concentration gradient into the cell and carry glucose with them against its gradient."
+"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins."
 ],
 "a3-bohr": [
-"The Bohr effect: a higher carbon dioxide concentration lowers haemoglobin's affinity for oxygen, shifting the curve to the right so more oxygen is unloaded in respiring tissues.",
+"At the same oxygen partial pressure, higher carbon dioxide lowers haemoglobin’s affinity for oxygen: the curve shifts right, so more oxygen is unloaded in respiring tissues.",
 "Carbon dioxide forms an acid in the blood, lowering the pH and changing the shape of haemoglobin.",
-"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate.",
-"At the same partial pressure of oxygen, haemoglobin is less saturated with oxygen when carbon dioxide is higher, so more oxygen is released to tissues."
+"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
@@ -206,10 +204,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulatory system: blood passes through the heart twice per circuit, to the lungs (pulmonary) and then to the body (systemic).",
+"Mammals have a closed, double circulation: blood passes through the heart twice per circuit, via the pulmonary circuit to the lungs and systemic circuit to the body. The pulmonary artery carries blood to the lungs; the pulmonary vein returns it.",
 "Returning blood to the heart after the lungs lets it be pumped to the body at high pressure.",
-"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction.",
-"The pulmonary artery carries blood away from the heart to the lungs and the pulmonary vein carries it back."
+"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
 "Find the familiar idea underneath: surface area to volume ratio, diffusion gradients, haemoglobin's affinity for oxygen or water potential.",
@@ -578,8 +575,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-eye": [
 "The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
 "Rods: many rods connect to one neurone (retinal convergence), so their generator potentials summate and reach threshold in dim light, giving high sensitivity but low visual acuity and black-and-white vision.",
-"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision.",
-"Rods summate generator potentials from several rods at one neurone, so they are sensitive in dim light, but separate cone pathways give high acuity."
+"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision."
 ],
 "a6-fibres": [
 "Phosphocreatine stored in muscle gives its phosphate to ADP to regenerate ATP without needing oxygen, for short bursts of activity.",
@@ -820,9 +816,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-cancer": [
 "Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
-"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
-"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
-"A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
+"Tumour suppressor genes help control cell division. A mutation or increased methylation can reduce their activity, removing a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
 "Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
@@ -854,9 +849,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-genome": [
 "Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
-"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
-"Sequencing methods are continuously updated and have become automated.",
-"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
+"The genome contains coding and non-coding DNA. Liver and muscle cells usually share a genome but express different genes; the cell’s conditions also affect which proteins are present.",
+"Sequencing methods are continuously updated and have become automated."
 ],
 "a8-invivo": [
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
@@ -871,9 +865,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
-"Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
-"A substitution does not cause a frame shift; an addition or deletion does."
+"A coding substitution affects one triplet and may be silent because the genetic code is degenerate. An addition or deletion shifts the reading frame unless the number of bases is a multiple of three.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made."
 ],
 "a8-pass8": [
 "Read the whole passage once, then return to the lines each question names.",
