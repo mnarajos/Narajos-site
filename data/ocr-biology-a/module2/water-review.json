@@ -201,7 +201,7 @@
         "Glucose contains only C, H and O.",
         "Hydrogen ions, not sodium ions, determine pH."
       ],
-      "why": "Sodium ions are used in the co-transport of glucose and amino acids. The details come in topic 3."
+      "why": "Sodium ions move with glucose through a co-transporter. The sodium gradient is maintained by an ATP-driven pump."
     },
     {
       "t": "short",
@@ -246,7 +246,7 @@
         "This question concerns iron’s role in haemoglobin. Osmotic water movement depends on water potential.",
         "Sodium ions are used in the co-transport of glucose."
       ],
-      "why": "Follow the chain: less iron → less haemoglobin → less oxygen to cells → less aerobic respiration → less ATP."
+      "why": "A low iron intake can reduce haemoglobin production and oxygen transport, limiting aerobic respiration and ATP supply."
     },
     {
       "t": "sort",
@@ -446,123 +446,123 @@
   "questionEvidence": [
     {
       "position": 1,
-      "status": "scope-review-in-progress",
-      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 2,
-      "status": "scope-review-in-progress",
-      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 3,
-      "status": "scope-review-in-progress",
-      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 4,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 5,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 6,
-      "status": "scope-review-in-progress",
-      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 7,
-      "status": "scope-review-in-progress",
-      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list; individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 8,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 9,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 10,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 11,
-      "status": "scope-review-in-progress",
-      "evidence": "Copied from the complete AQA lesson"
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 12,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(a,p) and 3.1.2: narrowed the copied osmotic feedback; full lesson review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a,p) and 3.1.2: narrowed the copied osmotic feedback; full lesson review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 13,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(a): qualified the copied cytoplasm example because not every metabolic reaction occurs in solution in the cytoplasm."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a): qualified the copied cytoplasm example because not every metabolic reaction occurs in solution in the cytoplasm. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 14,
-      "status": "scope-review-in-progress",
-      "evidence": "Original OCR ion-symbol practice; H420 v4.1 2.1.2(p)."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original OCR ion-symbol practice; H420 v4.1 2.1.2(p). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 15,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 16,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 17,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 18,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 19,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 20,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 21,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 22,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 23,
-      "status": "scope-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(a); individual scientific review remains open."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     },
     {
       "position": 24,
-      "status": "scope-review-in-progress",
-      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(p)."
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(p). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
     }
   ]
 }
