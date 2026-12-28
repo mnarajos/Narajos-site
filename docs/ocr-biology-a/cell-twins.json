@@ -2258,6 +2258,18 @@
       "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
       "ocr": "f1bfeccedc8524f07b1d3db39a0c1d880f18a04350805a518a01589265f35a78",
       "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
+      "ocr": "12e3a15ea32765874791cc675b84451263781a219ea8e1ab37f6a398deb3c07e",
+      "reason": "The OCR copies now mount their existing glossary; the separate AQA source does not require this interface change."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
+      "ocr": "4738e1072f2140ef87c015b641d1743f29a23db8d34418fdd28cbf155af27876",
+      "reason": "The OCR copies now mount their existing glossary; the separate AQA source does not require this interface change."
     }
   ]
 }
