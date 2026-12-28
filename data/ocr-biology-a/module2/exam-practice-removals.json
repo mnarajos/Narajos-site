@@ -80,6 +80,30 @@
       "retainedOcrCitation": "OCR H420/01 June 2025 Q17(a)(ii)",
       "reason": "The specific AQA marking restriction was not confirmed by the OCR source checked.",
       "snapshotQuestion": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation."
+    },
+    {
+      "source": "atp",
+      "question": "Describe the structure of a molecule of ATP.",
+      "originalFrom": "AQA report, June 2024, Paper 1: errors included ‘ADP and Pi’, and ‘adenine’ where ‘adenosine’ was needed.",
+      "retainedOcrCitation": "OCR H420/01 November 2020 Q16(a)(i)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe the structure of a molecule of ATP."
+    },
+    {
+      "source": "proteins",
+      "question": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure.",
+      "originalFrom": "AQA report, June 2023, Paper 1: some students thought that quaternary structure means four polypeptides.",
+      "retainedOcrCitation": "OCR H420/01 June 2019 Q20(a)(iii)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure."
+    },
+    {
+      "source": "meiosis",
+      "question": "What is meant by a homologous pair of chromosomes?",
+      "originalFrom": "AQA report and mark scheme, June 2018, Paper 1: 36.9% of students were correct. ‘Same alleles’ was rejected.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(b)(ii)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "What is meant by a homologous pair of chromosomes?"
     }
   ]
 }

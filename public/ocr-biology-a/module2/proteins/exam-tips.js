@@ -1,26 +1,28 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="module2-proteins";
-window.OcrExamTraps={"module2-proteins":[{"exam": "Which statement precisely describes a peptide bond?", "marks": 1, "ask": "Choose the description.", "opts": ["A bond that forms between two amino acids in a condensation reaction", "A bond formed between two sugars in a condensation reaction", "An interaction between two DNA bases", "A bond formed between glycerol and a fatty acid"], "a": 0, "fb": [null, "A bond between monosaccharides is glycosidic.", "Complementary DNA bases are held by hydrogen bonds.", "The bond between glycerol and a fatty acid is an ester bond."], "hint": "Identify the building blocks and the joining reaction.", "why": "A peptide bond forms between two amino acids in a condensation reaction.", "write": "A peptide bond forms between two amino acids in a condensation reaction.", "from": "The owner’s agreed wording; OCR H420 specification v4.1 2.1.2(l) requires peptide-bond formation and breakdown. This is original practice."},
+window.OcrExamTraps={
+  "module2-proteins": [
     {
-      "exam": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure.",
-      "marks": 5,
-      "pupil": "Amino acids are joined by peptide bonds, formed in condensation reactions. Hydrogen bonds hold the secondary structure. Interactions between R groups hold the tertiary structure. A quaternary structure has four polypeptides.",
-      "ask": "Which part needs correcting?",
+      "exam": "What feature of haemoglobin demonstrates quaternary protein structure?",
+      "marks": 1,
+      "ask": "Choose the best explanation.",
       "opts": [
-        "Amino acids are joined by peptide bonds",
-        "Hydrogen bonds hold the secondary structure",
-        "Interactions between R groups hold the tertiary structure",
-        "A quaternary structure has four polypeptides"
+        "It contains more than one polypeptide chain",
+        "It contains a single amino acid",
+        "It contains no peptide bonds",
+        "Its chains are made from nucleotides"
       ],
-      "a": 3,
+      "a": 0,
       "fb": [
-        "This is correct. Peptide bonds join amino acids.",
-        "This is correct. Hydrogen bonds hold the α-helix and β-pleated sheet.",
-        "This is correct. These include hydrogen bonds, ionic bonds and disulfide bridges.",
-        null
+        null,
+        "Haemoglobin contains polypeptide chains.",
+        "Polypeptides contain peptide bonds.",
+        "Polypeptides are made of amino acids."
       ],
-      "hint": "Haemoglobin has four polypeptides. Does every protein with a quaternary structure?",
-      "why": "Quaternary structure involves the association of more than one polypeptide; it does not mean exactly four.",
-      "write": "A quaternary structure contains more than one polypeptide.",
-      "from": "AQA report, June 2023, Paper 1: some students thought that quaternary structure means four polypeptides."
+      "hint": "Consider how many polypeptide chains are present.",
+      "why": "Haemoglobin has quaternary structure because it contains more than one polypeptide chain.",
+      "write": "It contains more than one polypeptide chain.",
+      "from": "Original practice informed by OCR H420/01 June 2019 Q20(a)(iii), which credits quaternary structure or more than one polypeptide chain in the haemoglobin comparison. https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf"
     }
-  ]};
+  ]
+};
