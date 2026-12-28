@@ -8670,3 +8670,13 @@ Six drawings in `gcse-learn-chemistry-drawings.js`, one job each.
 - `c3-conc`: same volume, twice the solute, twice the concentration. Particles are not to scale.
 
 Shown to Dr Narajos as screenshots and approved on 28 December.
+
+## 28 December 2026: bonding, states and cracking drawings (GCSE Chemistry Learn)
+
+- `c2-bonds`: the three strong bonds, one small picture of each.
+- `c2-ionic`: sodium gives its outer electron to chlorine; the transferred electron stays a cross.
+- `c2-covalent2`: boiling water. Forces between gas molecules are drawn faint because they are far weaker; the molecules stay whole.
+- `c7-cracking`: decane to octane and ethene as structural formulae, alkanes brown, alkene green.
+- `c2-states`: reuses the changes of state drawing without sublimating, which the chemistry course does not ask for.
+
+Shown to Dr Narajos as screenshots, changed on his feedback and approved.
