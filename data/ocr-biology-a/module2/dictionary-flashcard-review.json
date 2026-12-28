@@ -176,8 +176,8 @@
       "dictionaryId": "SCI-0017",
       "term": "active transport",
       "aqaDefinition": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
-      "ocrDefinition": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
-      "definitionBasis": "existing OCR lesson wording",
+      "ocrDefinition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
+      "definitionBasis": "existing OCR active-transport lesson and matching OCR mark schemes",
       "aqaCardId": "a2-17",
       "clue": "Movement against a concentration gradient, using carrier proteins and ATP",
       "answer": "active transport",
@@ -197,7 +197,7 @@
           "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
         ]
       },
-      "difference": "AQA names energy from respiration; OCR lesson specifies ATP hydrolysis and includes an electrical gradient.",
+      "difference": "AQA names energy from respiration; OCR names carrier proteins and ATP hydrolysis as the immediate energy source.",
       "requiresDistinctEntry": true
     },
     {

@@ -25856,12 +25856,12 @@
       "id": "SCI-1778",
       "term": "active transport",
       "sense": "OCR A-level Biology",
-      "definition": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
+      "definition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"
       ],
-      "note": "Carrier proteins move substances; ATP hydrolysis supplies energy.",
+      "note": "",
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []

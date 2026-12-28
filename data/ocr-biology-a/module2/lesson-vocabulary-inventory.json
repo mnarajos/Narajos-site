@@ -127,7 +127,7 @@
     {
       "id": "active-transport",
       "term": "Active transport",
-      "lessonMeaning": "Movement of a substance across a membrane against its concentration or charge gradient, using energy from ATP hydrolysis.",
+      "lessonMeaning": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/active-vocabulary.js",
         "public/ocr-biology-a/module2/atp-vocabulary.js",
