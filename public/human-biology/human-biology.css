@@ -692,3 +692,4 @@ body.course-human-biology{--card:var(--paper,#fff)}
 .k-action-grid{grid-auto-rows:1fr}
 
 .k-number-row{display:flex;align-items:center;gap:.5rem}.k-number-row input{min-width:0;max-width:14rem;background:var(--paper);color:var(--ink);font:inherit;padding:12px 14px;border:1px solid #a8bcb5;border-radius:11px}
+.hb-nea-about{margin-block:0 22px;padding-block:14px}.hb-nea-about summary{cursor:pointer;min-height:44px;display:list-item;padding-block:9px}.hb-nea-about h2{font-size:1.05rem}
