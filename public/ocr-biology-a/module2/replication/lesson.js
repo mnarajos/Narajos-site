@@ -20,10 +20,9 @@ window.OcrReplicationCopy = {
     "qs": []
   },
   "takeHome": [
-    "Semi-conservative replication gives genetic continuity: each new DNA molecule has one original strand and one new strand.",
-    "DNA helicase unwinds the double helix and breaks hydrogen bonds between bases; free nucleotides pair with the exposed bases by complementary base pairing, and DNA polymerase joins adjacent nucleotides by condensation.",
-    "Meselson and Stahl used heavy (¹⁵N) and light (¹⁴N) nitrogen to show replication is semi-conservative.",
-    "Each daughter molecule contains one original template strand and one newly synthesised strand.",
-    "Replication is usually accurate, but random, spontaneous mutations can occur, including from uncorrected replication errors."
+    "Each new DNA molecule contains one original strand and one new strand: replication is semi-conservative.",
+    "DNA helicase unwinds the double helix and breaks hydrogen bonds between complementary bases.",
+    "Free nucleotides pair with exposed bases; DNA polymerase joins nucleotides by condensation.",
+    "Meselson and Stahl’s isotope experiment supported semi-conservative replication."
   ]
 };

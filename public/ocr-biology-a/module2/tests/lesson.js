@@ -21,12 +21,10 @@ window.OcrTestsCopy = {
     "qs": []
   },
   "takeHome": [
-    "Reducing sugars: heat with Benedict's reagent; a coloured precipitate, from green to brick-red, is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
-    "Starch: iodine solution turns from orange to blue-black. Lipids: the emulsion test gives a white emulsion. Proteins: the biuret test turns purple.",
-    "A dilution series of glucose and a colorimeter give a calibration curve, used to estimate an unknown concentration within the validated range.",
-    "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, can give a coloured precipitate.",
-    "Reagent strips can test for particular substances; check the strip’s instructions and what it detects. Benedict’s detects reducing sugars more broadly.",
-    "Some glucose biosensors use an enzyme and a detector that produces an electrical signal; the signal is used to estimate glucose concentration."
+    "Heat with Benedict’s reagent: a coloured precipitate from green to brick-red indicates reducing sugar.",
+    "If negative, hydrolyse a fresh sample with dilute acid, neutralise, then repeat Benedict’s test for non-reducing sugar.",
+    "Iodine turns blue-black with starch; biuret turns purple with protein; the emulsion test produces a white emulsion with lipids.",
+    "Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
   ],
   "challenge": {
     "teaching": "<p>Reducing sugars: heat with Benedict’s reagent; a coloured precipitate, from green to brick-red, is a positive result. Non-reducing sugars: if Benedict’s stays blue, boil a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then repeat the Benedict’s test. Starch: iodine/potassium iodide turns blue-black. Lipids: emulsion test gives a white emulsion. Proteins: biuret turns purple. A calibration curve from known glucose concentrations estimates an unknown concentration.</p>",
