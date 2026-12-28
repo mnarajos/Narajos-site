@@ -310,10 +310,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Cohesion between water molecules means a continuous column is pulled up the xylem under tension."
 ],
 "a4-aseptic": [
-"Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
-"Paper discs soaked in antimicrobials are placed on a bacterial lawn; a control disc has the solvent but no antimicrobial. The clear zone of inhibition shows no growth; for a circular zone, area = πr².",
-"Plates are taped (not fully sealed) and incubated at about 25 °C to reduce the growth of human pathogens.",
-"Compare each zone with the control. A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion also affect its size."
+"Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen, flame bottle necks, sterilise loops and lift the lid slightly.",
+"Put antimicrobial discs on a bacterial lawn; use a solvent-only control and compare zones of inhibition.",
+"Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
+"A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
@@ -835,10 +835,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Sequencing methods are continuously updated and have become automated."
 ],
 "a8-invivo": [
-"Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
-"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
-"Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
+"Cut the plasmid and DNA fragment with the same restriction endonuclease; DNA ligase joins their complementary sticky ends.",
+"Transfer the vector into host cells (transformation) to amplify the fragment; only a few cells take up the plasmid.",
+"Marker genes identify cells with a vector; an insert-specific check may be needed because a vector can close without the gene.",
+"The genetic code is nearly universal, but expression needs suitable regulatory signals. Bacteria cannot splice out introns and lack a Golgi apparatus, so may not make a functional human protein."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
