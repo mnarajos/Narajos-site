@@ -103,7 +103,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a2-ctx2": [
 "Find the familiar idea underneath: membrane transport, organelle function, cell recognition or the immune response; if one step is blocked, follow the chain of what stops next.",
 "Co-transport of glucose depends on a sodium ion gradient, which is kept by active transport of sodium ions out of the cell.",
-"Viruses enter cells when attachment proteins bind to complementary receptor proteins on the cell; water moves by osmosis from a less negative to a more negative water potential."
+"Viruses enter cells when attachment proteins bind to complementary receptor proteins on the cell.",
+"Water moves by osmosis from a less negative to a more negative water potential."
 ],
 "a2-diffusion": [
 "Diffusion is the net movement of particles from higher to lower concentration.",
@@ -394,9 +395,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Courtship is often species-specific, so it can give evidence for classifying species."
 ],
 "a4-taxonomy": [
-"Phylogenetic classification groups species by their evolutionary history and is hierarchical, with groups nested inside larger groups and no overlap: domain, kingdom, phylum, class, order, family, genus, species.",
-"Each species has a universal two-part (binomial) name: the genus with a capital letter, then the species in lower case, such as Homo sapiens.",
-"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
+"Phylogenetic classification groups species by evolutionary history: domain, kingdom, phylum, class, order, family, genus, species. Groups are nested; groups at the same rank do not overlap.",
+"A universal binomial name has a capitalised genus and lower-case species name, for example Homo sapiens.",
+"Species with a more recent common ancestor are more closely related; the shared ancestor is often extinct."
 ],
 "a4-transcription": [
 "One DNA strand acts as the template; complementary RNA nucleotides pair with its bases.",
@@ -515,7 +516,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-respiro": [
 "Required practical 9: investigate the effect of a named variable on the rate of respiration of a single-celled organism such as yeast.",
 "Methylene blue loses its blue colour as respiring yeast reduces it; with the same dye and endpoint, compare rates using 1 ÷ time.",
-"In a respirometer, soda lime absorbs carbon dioxide, so oxygen uptake draws the marker towards the organisms; displaced volume = πr²l. Keep temperature stable and use a matched control with no live organisms."
+"In a respirometer, soda lime absorbs carbon dioxide, so oxygen uptake draws the marker towards the organisms; displaced volume = πr²l.",
+"Keep temperature stable and use a matched control with no live organisms."
 ],
 "a5-substrates": [
 "Lipids and proteins can also be respiratory substrates, entering respiration at different stages.",
@@ -554,9 +556,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fast twitch fibres contract quickly and powerfully for short periods: more phosphocreatine and glycogen, anaerobic respiration, and they fatigue quickly."
 ],
 "a6-glucal": [
-"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
-"Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving a paler solution. Let the precipitate settle and measure the liquid above it, blanking the colorimeter with distilled water.",
-"Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
+"Required practical 11: use a 10 mmol dm⁻³ glucose stock to make standards from 0 to 10 mmol dm⁻³.",
+"Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving paler liquid.",
+"Let the precipitate settle, blank the colorimeter with distilled water, and measure the liquid above it to plot a calibration curve.",
+"For the unknown sample, such as artificial urine, read absorbance across to the curve and down to concentration; multiply by the dilution factor if diluted."
 ],
 "a6-glucose": [
 "Glycogenesis converts glucose to glycogen; glycogenolysis breaks glycogen down to glucose; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
