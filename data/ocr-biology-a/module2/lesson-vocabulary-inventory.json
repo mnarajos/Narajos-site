@@ -1,7 +1,7 @@
 {
   "status": "working-inventory-not-for-learner-display",
   "scope": "OCR Biology A H420 Module 2 lesson vocabulary and cell lessons",
-  "limitation": "Exact name matches are candidates only. Meanings, course scope and OCR marking evidence must be reviewed before inclusion; no OCR course flags or learner cards are created here.",
+  "limitation": "Exact and alternative name matches are candidates only. Meanings, course scope and OCR marking evidence must be reviewed before inclusion; no OCR course flags or learner cards are created here.",
   "entries": [
     {
       "id": "acellular",
@@ -40,6 +40,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/21-key-terms"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1336",
@@ -49,6 +50,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -70,6 +72,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1106",
@@ -79,6 +82,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -100,6 +104,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "active sites"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0016",
@@ -111,6 +118,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -146,6 +154,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
       ],
+      "lessonNames": [
+        "active uptake"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0017",
@@ -158,6 +169,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -178,10 +190,23 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "allosteric",
+        "allosteric site"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1047",
           "definition": "A molecule binds at one site on a protein and changes how another site works.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1455",
+          "definition": "A site away from the active site where binding changes the enzyme’s activity.",
           "courses": [
             "alevel-biology"
           ]
@@ -209,6 +234,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "amino acids"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0995",
@@ -219,6 +247,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -250,7 +279,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -282,7 +313,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -298,6 +331,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
       ],
+      "lessonNames": [
+        "anticodons"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1035",
@@ -307,6 +343,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -337,7 +374,9 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -377,7 +416,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "artefacts",
+        "artifact",
+        "artifacts"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -406,6 +451,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
       ],
+      "lessonNames": [
+        "adenosine triphosphate"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0996",
@@ -415,6 +463,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -443,6 +492,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1413",
@@ -452,6 +502,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -474,7 +525,15 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "β-pleated sheets",
+        "beta-pleated sheet",
+        "beta-pleated sheets",
+        "beta sheet",
+        "β-sheet"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -511,7 +570,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "betalains"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -551,7 +614,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -591,6 +656,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/21-key-terms"
       ],
+      "lessonNames": [
+        "capsids"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1335",
@@ -601,6 +669,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -637,6 +706,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
       ],
+      "lessonNames": [
+        "carrier proteins"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1015",
@@ -646,6 +718,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -667,6 +740,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "catalyse",
+        "catalyses",
+        "catalysed",
+        "catalytic",
+        "catalysts"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0127",
@@ -678,6 +758,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -704,6 +785,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [
+        "cell cycles"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0134",
@@ -715,6 +799,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -746,6 +831,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1099",
@@ -755,6 +841,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -781,7 +868,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [
+        "centromeres"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -821,7 +912,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -861,6 +954,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "chloroplasts"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1191",
@@ -871,6 +967,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -883,7 +980,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "chromatograms"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -896,6 +997,9 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "paper chromatography"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1316",
@@ -905,6 +1009,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -940,6 +1045,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
       ],
+      "lessonNames": [
+        "cotransport"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1433",
@@ -949,6 +1057,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -984,7 +1093,14 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
       ],
+      "lessonNames": [
+        "co-transporters",
+        "cotransporter",
+        "co-transporter protein",
+        "co-transporter proteins"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -998,6 +1114,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
       ],
+      "lessonNames": [
+        "codons"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1036",
@@ -1007,6 +1126,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1027,6 +1147,7 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1350",
@@ -1036,6 +1157,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1056,7 +1178,20 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "competitive inhibitors",
+        "competitive inhibitor"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-0997",
+          "definition": "A molecule that competes with the substrate for an enzyme's active site.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1087,6 +1222,10 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "complementary base pairs",
+        "complementary bases"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1115",
@@ -1096,6 +1235,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1132,6 +1272,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
       ],
+      "lessonNames": [
+        "concentration gradients"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0188",
@@ -1144,6 +1287,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1177,6 +1321,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules"
       ],
+      "lessonNames": [
+        "condensation",
+        "condensation reactions"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0998",
@@ -1186,6 +1334,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1219,7 +1368,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"
       ],
+      "lessonNames": [
+        "covalent bonds"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1243,7 +1396,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [
+        "crossing-over"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1270,7 +1427,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1284,6 +1443,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
       ],
+      "lessonNames": [
+        "degenerate",
+        "degeneracy"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1128",
@@ -1293,6 +1456,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1313,7 +1477,23 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "denature",
+        "denatured",
+        "denatures",
+        "denaturing",
+        "denaturation"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1109",
+          "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1327,6 +1507,13 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "differentiate",
+        "differentiates",
+        "differentiation",
+        "cell specialisation",
+        "cell specialization"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0135",
@@ -1338,6 +1525,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1374,6 +1562,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
       ],
+      "lessonNames": [
+        "simple diffusion",
+        "diffuse",
+        "diffuses",
+        "diffused",
+        "diffusing"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0253",
@@ -1386,6 +1581,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1408,6 +1604,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "dipeptides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1104",
@@ -1417,6 +1616,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1441,7 +1641,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1474,6 +1676,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "disaccharides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0999",
@@ -1483,6 +1688,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1505,6 +1711,15 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "disulfide bridges",
+        "disulphide bridge",
+        "disulphide bridges",
+        "disulfide bond",
+        "disulfide bonds",
+        "disulphide bond",
+        "disulphide bonds"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1105",
@@ -1514,6 +1729,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1544,6 +1760,9 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "deoxyribonucleic acid"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1184",
@@ -1553,6 +1772,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1572,6 +1792,9 @@
         "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes",
         "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
       ],
+      "lessonNames": [
+        "helicase"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1411",
@@ -1581,6 +1804,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1600,6 +1824,9 @@
         "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes",
         "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
       ],
+      "lessonNames": [
+        "DNA polymerases"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1116",
@@ -1609,6 +1836,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1636,7 +1864,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "emulsions"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1658,6 +1890,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "enzymes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0323",
@@ -1669,6 +1904,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1690,7 +1926,23 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "substrate",
+        "substrates"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-0886",
+          "definition": "The substance an enzyme binds and acts on in a reaction.",
+          "courses": [
+            "ks3",
+            "gcse",
+            "alevel-biology",
+            "aaq"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1712,6 +1964,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "enzyme–substrate complexes",
+        "enzyme-substrate complex",
+        "enzyme-substrate complexes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1107",
@@ -1721,6 +1978,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1752,6 +2010,11 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "ester bonds",
+        "ester linkage",
+        "ester linkages"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1101",
@@ -1761,6 +2024,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1800,6 +2064,12 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "eukaryotic cells",
+        "eukaryote",
+        "eukaryotes",
+        "eukaryotic"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1176",
@@ -1809,6 +2079,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1823,7 +2094,11 @@
         "https://openstax.org/books/biology-2e/pages/33-3-homeostasis",
         "https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces"
       ],
+      "lessonNames": [
+        "exchange surfaces"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1838,6 +2113,9 @@
         "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
         "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
       ],
+      "lessonNames": [
+        "exons"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1037",
@@ -1847,6 +2125,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1886,7 +2165,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "eyepiece graticules"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1923,6 +2206,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-0992",
@@ -1933,6 +2217,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -1964,7 +2249,11 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "fatty acids"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2004,7 +2293,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
       ],
+      "lessonNames": [
+        "flagella"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2042,7 +2335,22 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "fluid mosaic model",
+        "fluid-mosaic",
+        "fluid mosaic"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1020",
+          "definition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
+          "courses": [
+            "alevel-biology",
+            "aaq"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2067,6 +2375,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [
+        "gametes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0383",
@@ -2078,6 +2389,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2109,6 +2421,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-0400",
@@ -2118,6 +2431,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2150,6 +2464,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "glycosidic bonds",
+        "glycosidic link",
+        "glycosidic links"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1001",
@@ -2159,6 +2478,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2198,6 +2518,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "Golgi body",
+        "Golgi complex"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1333",
@@ -2208,6 +2532,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2232,6 +2557,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1354",
@@ -2241,6 +2567,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2273,7 +2600,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "hexoses"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2298,6 +2629,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [
+        "homologous chromosome",
+        "homologous pairs",
+        "homologous pair"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1141",
@@ -2308,6 +2644,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2341,6 +2678,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules"
       ],
+      "lessonNames": [
+        "hydrolyse",
+        "hydrolyses",
+        "hydrolysed",
+        "hydrolysing",
+        "hydrolytic"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1002",
@@ -2350,6 +2694,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2381,7 +2726,9 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2413,7 +2760,9 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2437,6 +2786,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [
+        "independent assortment",
+        "random segregation"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1355",
@@ -2446,6 +2799,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2467,7 +2821,20 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "induced-fit model",
+        "induced fit model"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1108",
+          "definition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2496,7 +2863,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
       ],
+      "lessonNames": [
+        "inorganic phosphate ion",
+        "inorganic phosphate ions",
+        "Pi"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2523,7 +2896,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2538,6 +2913,9 @@
         "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
         "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
       ],
+      "lessonNames": [
+        "introns"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1040",
@@ -2547,6 +2925,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2566,6 +2945,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks"
       ],
+      "lessonNames": [
+        "ions"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0474",
@@ -2578,6 +2960,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2591,7 +2974,23 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "induced pluripotent stem cells",
+        "iPS cell",
+        "iPS cells",
+        "iPSC",
+        "iPSCs"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1392",
+          "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2623,7 +3022,19 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "isomers"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1100",
+          "definition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2656,6 +3067,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1096",
@@ -2665,6 +3077,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2685,6 +3098,10 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [
+        "latent heat of evaporation",
+        "latent heat of vaporization"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1121",
@@ -2694,6 +3111,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2725,7 +3143,11 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "lipids"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2765,6 +3187,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "lysosomes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1334",
@@ -2775,6 +3200,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2814,6 +3240,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "magnified"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0519",
@@ -2826,6 +3255,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2858,6 +3288,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1097",
@@ -2867,6 +3298,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2891,6 +3323,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
       ],
+      "lessonNames": [
+        "meiotic"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1166",
@@ -2900,6 +3335,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2925,7 +3361,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-2-stems"
       ],
+      "lessonNames": [
+        "meristems"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2946,6 +3386,10 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [
+        "metabolic reactions",
+        "metabolic reaction"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1308",
@@ -2955,6 +3399,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -2975,6 +3420,9 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [
+        "metabolites"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1119",
@@ -2984,6 +3432,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3015,7 +3464,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "microfibrils"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3055,7 +3508,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "micrographs"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3095,7 +3552,32 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "resolution",
+        "microscope resolution",
+        "resolving power"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-0791",
+          "definition": "The smallest change in a measured quantity that an instrument can distinguish.",
+          "courses": [
+            "ks3",
+            "gcse",
+            "alevel-physics",
+            "alevel-chemistry",
+            "alevel-biology"
+          ]
+        },
+        {
+          "id": "SCI-1186",
+          "definition": "How close two points can be while still appearing as separate points in an image.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3135,6 +3617,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "mitochondria"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1182",
@@ -3145,6 +3630,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3171,6 +3657,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [
+        "mitotic"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1311",
@@ -3180,6 +3669,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3205,6 +3695,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-2-stems"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1338",
@@ -3214,6 +3705,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3226,6 +3718,7 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-0551",
@@ -3236,6 +3729,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3269,6 +3763,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules"
       ],
+      "lessonNames": [
+        "monomers"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1175",
@@ -3278,6 +3775,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3310,6 +3808,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "monosaccharides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1003",
@@ -3319,6 +3820,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3332,7 +3834,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "multipotency"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3360,7 +3866,25 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "neutralised",
+        "neutralising",
+        "neutralisation",
+        "neutralize"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-0581",
+          "definition": "A reaction between an acid and base that produces a salt and usually water.",
+          "courses": [
+            "ks3",
+            "gcse",
+            "alevel-chemistry",
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3391,7 +3915,16 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "nitrogenous bases",
+        "organic base",
+        "organic bases",
+        "nitrogen-containing base",
+        "DNA base",
+        "RNA base"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3412,7 +3945,23 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
       ],
+      "lessonNames": [
+        "non-competitive inhibitor",
+        "non-competitive inhibitors",
+        "noncompetitive inhibition",
+        "noncompetitive inhibitor",
+        "noncompetitive inhibitors"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1004",
+          "definition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3426,6 +3975,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
       ],
+      "lessonNames": [
+        "non-overlapping"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1127",
@@ -3435,6 +3987,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3462,7 +4015,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "non-reducing sugars",
+        "nonreducing sugar",
+        "nonreducing sugars"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3502,7 +4061,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "nucleoli"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3533,6 +4096,9 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "nucleotides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1091",
@@ -3542,6 +4108,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3581,6 +4148,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "organelles"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0619",
@@ -3591,6 +4161,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3603,7 +4174,13 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "pencil line",
+        "baseline",
+        "start line"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3638,6 +4215,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
       ],
+      "lessonNames": [
+        "osmotic movement"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0622",
@@ -3648,6 +4228,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3685,7 +4266,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "selectively permeable",
+        "semi-permeable",
+        "semipermeable"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3718,7 +4305,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "pentoses",
+        "pentose sugar",
+        "pentose sugars"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3741,6 +4334,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "peptide bonds",
+        "peptide link",
+        "peptide links"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1005",
@@ -3750,6 +4348,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3789,6 +4388,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
       ],
+      "lessonNames": [
+        "murein"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1404",
@@ -3799,6 +4401,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3836,7 +4439,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "permeable"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3867,6 +4474,9 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "phosphodiester bonds"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1112",
@@ -3876,6 +4486,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3907,6 +4518,9 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "phospholipids"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1006",
@@ -3916,6 +4530,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3953,6 +4568,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "phospholipid bilayers",
+        "bilayer",
+        "bilayers"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1023",
@@ -3962,6 +4582,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -3990,6 +4611,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
       ],
+      "lessonNames": [
+        "phosphorylate",
+        "phosphorylates",
+        "phosphorylated"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1118",
@@ -3999,6 +4625,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4038,6 +4665,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
       ],
+      "lessonNames": [
+        "plasmids"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1190",
@@ -4048,6 +4678,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4082,6 +4713,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
       ],
+      "lessonNames": [
+        "plasmolysed",
+        "plasmolysing"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1024",
@@ -4091,6 +4726,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4104,6 +4740,9 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "pluripotency"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1430",
@@ -4113,6 +4752,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4146,6 +4786,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules"
       ],
+      "lessonNames": [
+        "polymers"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1168",
@@ -4155,6 +4798,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4177,6 +4821,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "polypeptides",
+        "polypeptide chain",
+        "polypeptide chains"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1092",
@@ -4186,6 +4835,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4217,6 +4867,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "polysaccharides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1007",
@@ -4226,6 +4879,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4253,7 +4907,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "precipitates"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4276,6 +4934,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "primary protein structure"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1008",
@@ -4285,6 +4946,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4324,6 +4986,12 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
       ],
+      "lessonNames": [
+        "prokaryotic cells",
+        "prokaryote",
+        "prokaryotes",
+        "prokaryotic"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1192",
@@ -4333,6 +5001,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4355,6 +5024,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1009",
@@ -4364,6 +5034,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4386,7 +5057,15 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [
+        "R group",
+        "R groups",
+        "R-group",
+        "R-groups",
+        "side chain"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4413,7 +5092,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "reagents"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4441,6 +5124,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [
+        "reducing sugars"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1751",
@@ -4450,6 +5136,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4462,6 +5149,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "Rf",
+        "Rf values",
+        "retention factor"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0801",
@@ -4472,6 +5164,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4511,6 +5204,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "ribosomes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1183",
@@ -4520,6 +5216,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4550,6 +5247,9 @@
         "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
         "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
       ],
+      "lessonNames": [
+        "ribonucleic acid"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1088",
@@ -4559,6 +5259,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4573,6 +5274,7 @@
         "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
         "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1412",
@@ -4582,6 +5284,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4596,7 +5299,20 @@
         "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
         "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
       ],
+      "lessonNames": [
+        "splicing",
+        "spliced"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1352",
+          "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4636,6 +5352,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "rough ER",
+        "RER"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1332",
@@ -4646,6 +5366,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4677,7 +5398,20 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "saturated fatty acids",
+        "saturated"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1102",
+          "definition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4717,7 +5451,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "scale bars"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4740,6 +5478,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1010",
@@ -4749,6 +5488,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4768,6 +5508,11 @@
         "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes",
         "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
       ],
+      "lessonNames": [
+        "semi-conservative",
+        "semiconservative replication",
+        "semiconservative"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1011",
@@ -4777,6 +5522,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4803,7 +5549,13 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [
+        "sister chromatids",
+        "chromatid",
+        "chromatids"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4843,6 +5595,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "smooth ER",
+        "SER"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1416",
@@ -4852,6 +5608,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4872,6 +5629,9 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [
+        "solutes"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1309",
@@ -4881,6 +5641,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4901,6 +5662,9 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [
+        "solvents"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1310",
@@ -4910,6 +5674,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4922,6 +5687,9 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "solvent fronts"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0843",
@@ -4932,6 +5700,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4952,6 +5721,7 @@
         "https://openstax.org/books/biology-2e/pages/2-2-water",
         "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-0848",
@@ -4964,6 +5734,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -4990,7 +5761,12 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
       ],
+      "lessonNames": [
+        "spindle fibres",
+        "spindle microtubules"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5030,7 +5806,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
       ],
+      "lessonNames": [
+        "stage micrometers"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5062,6 +5842,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1098",
@@ -5071,6 +5852,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5083,6 +5865,7 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1317",
@@ -5092,6 +5875,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5105,7 +5889,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "stem cells"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5138,6 +5926,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1095",
@@ -5147,6 +5936,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5161,6 +5951,13 @@
         "https://openstax.org/books/biology-2e/pages/33-3-homeostasis",
         "https://openstax.org/books/biology-2e/pages/39-2-gas-exchange-across-respiratory-surfaces"
       ],
+      "lessonNames": [
+        "surface area to volume ratios",
+        "surface area : volume ratio",
+        "surface-area-to-volume ratio",
+        "SA:V",
+        "SA : V"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0891",
@@ -5172,6 +5969,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5191,7 +5989,12 @@
         "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes",
         "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
       ],
+      "lessonNames": [
+        "template strands",
+        "DNA template"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5214,6 +6017,7 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/3-4-proteins"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [
         {
           "id": "SCI-1012",
@@ -5223,6 +6027,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5262,6 +6067,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "tissues"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0917",
@@ -5274,6 +6082,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5311,7 +6120,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "tonoplasts"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5325,6 +6138,9 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "totipotency"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1391",
@@ -5334,6 +6150,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5348,6 +6165,11 @@
         "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
         "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
       ],
+      "lessonNames": [
+        "transcribe",
+        "transcribed",
+        "transcribing"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1044",
@@ -5357,6 +6179,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5372,7 +6195,21 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
       ],
+      "lessonNames": [
+        "translation",
+        "translated",
+        "translating"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1045",
+          "definition": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5404,6 +6241,9 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "triglycerides"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-1013",
@@ -5413,6 +6253,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5426,7 +6267,15 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
       ],
+      "lessonNames": [
+        "triplet",
+        "triplets",
+        "base triplet",
+        "base triplets",
+        "DNA triplet"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5461,7 +6310,9 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
       ],
+      "lessonNames": [],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5496,7 +6347,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
       ],
+      "lessonNames": [
+        "turgor"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5510,7 +6365,11 @@
       "lessonSources": [
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
       ],
+      "lessonNames": [
+        "unipotency"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5542,7 +6401,20 @@
         "https://openstax.org/books/biology-2e/pages/3-3-lipids",
         "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
       ],
+      "lessonNames": [
+        "unsaturated fatty acids",
+        "unsaturated"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [
+        {
+          "id": "SCI-1103",
+          "definition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
+          "courses": [
+            "alevel-biology"
+          ]
+        }
+      ],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5582,7 +6454,11 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
       ],
+      "lessonNames": [
+        "vesicles"
+      ],
       "dictionaryCandidates": [],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5617,6 +6493,10 @@
         "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
         "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
       ],
+      "lessonNames": [
+        "water potentials",
+        "water-potential"
+      ],
       "dictionaryCandidates": [
         {
           "id": "SCI-0970",
@@ -5627,6 +6507,7 @@
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     }
   ]
