@@ -91,9 +91,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
 ],
 "a2-active": [
-"Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
-"In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
-"Active transport uses ATP and a carrier protein to move a substance against its concentration gradient."
+"Active transport moves substances against a concentration gradient using carrier proteins and ATP.",
+"The sodium–potassium pump uses ATP directly to maintain the sodium gradient.",
+"Sodium moves down its gradient in co-transport, driving glucose against its concentration gradient."
 ],
 "a2-cellmed": [
 "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
@@ -159,9 +159,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
-"Water moves by osmosis from a higher (less negative) water potential to a lower (more negative) one across a partially permeable membrane.",
-"Water molecules move both ways, but more move from the higher to the lower water potential; solute particles are too big to pass.",
-"Net movement of water is from the solution with the less negative water potential to the one with the more negative water potential."
+"Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+"Osmosis describes the net movement of water; water molecules move both ways."
 ],
 "a2-pass2": [
 "Read the whole passage once, then return to the lines each question names.",
