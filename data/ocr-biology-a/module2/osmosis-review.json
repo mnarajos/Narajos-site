@@ -533,6 +533,20 @@
       "a": 0,
       "why": "A graduated pipette with 0.1 mL divisions has finer volume resolution than the stated cylinder. Name the type of pipette when specifying the equipment.",
       "hintPrompt": "Choose an instrument that transfers liquid and compare the sizes of its volume divisions."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "All measured percentage mass changes are positive and decrease along a straight-line trend. A question asks for the zero-change concentration just beyond the measured range. Assuming the trend continues, how could it be estimated?",
+      "opts": [
+        "Extend an appropriate best-fit line to zero mass change, recognising the estimate is uncertain",
+        "Use the highest measured concentration without considering the trend",
+        "Assume the mass change becomes negative at every higher concentration",
+        "Divide the highest mass change by the lowest mass change"
+      ],
+      "a": 0,
+      "why": "Extending the line beyond the measured data is extrapolation. It can give an estimate when the stated trend is assumed to continue, but it is less certain than an estimate within the measured range.",
+      "hintPrompt": "Consider how the graph could reach zero beyond the measured data, and what assumption that requires."
     }
   ],
   "pilot": {
@@ -1181,6 +1195,11 @@
       "position": 27,
       "status": "scope-checked-scientific-review-in-progress",
       "evidence": "Original practice informed by OCR H420/03 June 2025 Q5(a), which credits a specified graduated, volumetric or micropipette rather than an unqualified pipette."
+    },
+    {
+      "position": 28,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original practice informed by OCR H420/03 June 2025 Q5(d), whose mark scheme credits extending a straight line to estimate the zero-change intercept."
     }
   ],
   "pilotTaskEvidence": [
