@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (503 numbers)
+## Files (515 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -532,3 +532,15 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-501.webp` | 1280 x 960 | Two black and white swallowtails joined while mating, probably citrus swallowtails. Used: GCSE b6-repro (sexual reproduction). Added 28 December 2026. |
 | `own-502.webp` | 1280 x 1280 | Giant swallowtail, wings open, against mesh and white framing. Species probable. Possible use: symmetry, insect structure. Added 28 December 2026. |
 | `own-503.webp` | 960 x 1280 | Butterfly with black, cream and pale blue-white patches, probably a clipper (Parthenos sylvia), with worn wing edges. Possible use: classification, variation. Added 28 December 2026. |
+| `own-504.webp` | 960 x 1280 | Clump of Oxalis (sorrel, not clover: the leaflets are heart-shaped) on dark soil, from above; species not identified. Used: GCSE b4-photo. Added 28 December 2026. |
+| `own-505.webp` | 960 x 1280 | Jade plant stem with white mealybugs, close up. Used (cropped): GCSE b3-plantdetect. Added 28 December 2026. |
+| `own-506.webp` | 960 x 1280 | Jade plant of the finger-leaved 'Gollum' form in a pot among other houseplants on a windowsill; view through the window blurred. Possible use: cuttings, succulent adaptations. Added 28 December 2026. |
+| `own-507.webp` | 960 x 1280 | Jade vine (Strongylodon macrobotrys) flower cluster in a glasshouse. Possible use: bat pollination (KS3 or GCSE reproduction, interdependence). Added 28 December 2026. |
+| `own-508.webp` | 960 x 1280 | Jade vine flower cluster with the leaves and glasshouse roof, wider view. Possible use: as above. Added 28 December 2026. |
+| `own-509.webp` | 960 x 1280 | Jade vine flowers, close up, from below. The best of the set for flower detail. Possible use: as above. Added 28 December 2026. |
+| `own-510.webp` | 960 x 1280 | Jade vine: a long hanging cluster of unopened buds. Possible use: with no. 509, buds and open flowers. Added 28 December 2026. |
+| `own-511.webp` | 960 x 1280 | Gollum jade leaves and stem with pale silvery patches on some leaves (cause not identified), soft toys behind. Possible use: succulent leaves that store water. Added 28 December 2026. |
+| `own-512.webp` | 960 x 1280 | Succulent (possibly a Sedum) with a stem that turns upwards, in a small pot, beside a cactus. Used: GCSE b5-plants (gravitropism). Added 28 December 2026. |
+| `own-513.webp` | 960 x 1280 | Cress seedlings on a clinostat in a lab; background blurred. Used (cropped): GCSE b5-plants. Added 28 December 2026. |
+| `own-514.webp` | 960 x 1280 | Succulent cuttings rooting in test tubes of water in a rack. Used (cropped): GCSE b6-cloning. Added 28 December 2026. |
+| `own-515.webp` | 960 x 1280 | Jade plant stem with mealybugs, a wider and softer view than no. 505. Added 28 December 2026. |
