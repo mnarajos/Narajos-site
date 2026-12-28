@@ -1,0 +1,20 @@
+# OCR Biology A: review map
+
+This is a map of the hidden working copies for the owner to inspect. Open the preview of the stacked draft #1634 and visit `/ocr-biology-a/`. The preview includes #1594 and #1605; none of these OCR pull requests is to be merged yet.
+
+Module 2 starts with the microscopy, eukaryotic-cell and prokaryotic-cell trial, then the copied and adapted lessons from biological molecules through cell division and differentiation. The course page links each available lesson. Each copy retains the overlapping AQA lesson's Learn, Revise, Challenge and associated material, with its OCR adaptations recorded in `module2-working-status.md` and the relevant source/review files.
+
+The first complete working lesson linked in each later module is:
+
+| Module | Lesson | Preview route |
+|---|---|---|
+| 3 | Surface area to volume and model cells | `/ocr-biology-a/module2/model-cell/` |
+| 4 | Antigens and phagocytosis | `/ocr-biology-a/module4/phagocytosis/` |
+| 5 | Principles of homeostasis | `/ocr-biology-a/module5/homeostasis/` |
+| 6 | Biomass and its energy | `/ocr-biology-a/module6/biomass/` |
+
+Module 3 intentionally reuses the same model-cell copy linked from Module 2. These are first lessons, not complete modules. Routes are labelled In development, remain hidden from the public course navigation and carry `noindex`.
+
+The current review includes individual question-bank checks, source/generator checks, browser journeys at phone and desktop widths, and separate OCR/AQA saved progress checks. The four later-module lessons have Learn, Revise and Challenge routes, and source and accessibility checks. Detailed evidence and the limits of each check are recorded in the pull requests and review notes.
+
+An animal-cell investigation planning exercise is included in osmosis. It is not a real practical: the matched-control counting plan and a suitable centre-approved practical source are awaiting independent review. A clinical publication supports the biological context but is not an OCR mark scheme or a school protocol. Wider scientific review and the owner's review remain open.
