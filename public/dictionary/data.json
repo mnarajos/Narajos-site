@@ -3883,7 +3883,8 @@
       "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Not printed in the specification, but used in AQA mark schemes.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -9674,7 +9675,8 @@
         "ks3",
         "gcse",
         "alevel-chemistry",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -26645,6 +26647,20 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1835",
+      "term": "covalent bond",
+      "sense": "OCR A-level Biology",
+      "definition": "A strong bond formed when atoms share one or more pairs of electrons.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
     }

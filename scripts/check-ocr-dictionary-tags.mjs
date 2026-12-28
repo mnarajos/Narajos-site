@@ -60,5 +60,12 @@ for (const item of tags.lessonOnlyAlternateReviewed) {
   assert(lesson.otherNameCandidates.some(candidate => candidate.id === item.id), `${item.id}: reviewed alternate name`);
   assert.equal(entry.definition, lesson.lessonMeaning, `${item.id}: lesson and dictionary wording`);
 }
+for (const item of tags.alreadyTaggedLessonMatches || []) {
+  const entry = tagged.find(candidate => candidate.id === item.id);
+  const lesson = lessonTerms.find(term => term.id === item.lessonId);
+  assert(entry && lesson, `${item.id}: existing course meaning and lesson required`);
+  assert(lesson.otherNameCandidates.some(candidate => candidate.id === item.id), `${item.id}: matching lesson name`);
+  assert.equal(entry.definition, lesson.lessonMeaning, `${item.id}: lesson and dictionary wording`);
+}
 assert.deepEqual(covered, new Set(tags.entries), 'every OCR tag has a reviewed source');
 console.log(`OCR dictionary: ${tagged.length} reviewed course meanings, including separate OCR active transport and ester bond entries, checked.`);

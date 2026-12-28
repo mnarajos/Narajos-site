@@ -1730,6 +1730,150 @@
       "aqa": "92802ddf2d43eeea8c31c4d2572bc54388ddca06e6dfb28aed116ea5d13d203a",
       "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
       "reason": "The OCR shared Revise shell no longer offers the AQA comprehension passage; AQA retains its own passage."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "e68a73dc7bcb86a88fd3cdbbe79d06df004dca81816b2c685cd920556148ffa4",
+      "ocr": "66765b6ced38f4f249e4315820d6e3dbe7235877262cfa415c6582a28ac3991e",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "7a5e3034ca35eeaaa9e1f0266ddbc91f27445b74e2fd7fe0f526b2275a72470f",
+      "ocr": "39cc18b156c19f6980c1af70766349469a3a3956218d2acace661b93f2d5c514",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "6a076c59da2dd284e675863ff039546512119b22b17f750f67c5410b1396274f",
+      "ocr": "019d397fb995910616024693f951210cb5395380fae38429b2373467515024d7",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "43a67ce1fc02ae609e09d06f80db596b685b10ab87f96daddd1178888e699b25",
+      "ocr": "4b095091c52eb3d422e895223b92e8737f4a114dcdc40b78ed20a913e65a0eaf",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "87b5a43503c7933bbfbda6247bf511a16cf5bbea54362cdf126a07736c4bd88b",
+      "ocr": "4624b7ea596bdb2dec064ecfed8c16e24a0be371b8c6a7aa04da88fb0c6e5d16",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "aa51f98897f74c3bf8e7bd02a8a9260c53224e90b4ab9300383e1b51f2de8d45",
+      "ocr": "1732d2e9bb00024ffd49122db0618c8c3044fab22e4ae022a03fdf9580188f61",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "944aeda1a5a53a4c0796a9ce277ab1512d7b40a0c4a5ee8e4a19526d9658aad3",
+      "ocr": "4707abe61f207ecaed293b3e5159b6dc1a8c725e9c111ddd6726f47337e4ec61",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "166c310623ae00c88dff52995b7421e7e582500bf01071176d129a514cb82301",
+      "ocr": "bf22d0419da844b7e4397c9fa8690f59e79702f0fe8cee336efeb5b26491cbee",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "ea0bd3ae548a8ebdf5a856de6f1a24a8a823c12646ded24774c72c55e576aaa5",
+      "ocr": "a88f7d9ea9b2f3ea190e0dae334f5f87c81337160399256b5fad809f6ae35f08",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "d100062236c8de16b5e3cb64e449387f60e92cea549e12e63331aa17a27d5920",
+      "ocr": "20d0fc4c42df98f6b2fe9a100635ac1dcf0de2f8e49ad02e49f7c5d6206bc833",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "b47740b550aec2cb39c38722798f5da466a3c2098d45778402d133cac43b5d0b",
+      "ocr": "fe5f20f93a434a97dad37496307a224700a75c09debf9cb310a570d99dba15cc",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "e2ff7cc08fc4c957338ab82f2ec64252a3d4625c87cffcf9d6bb75a47adda328",
+      "ocr": "517e994f212fdd7d91692745582923a944e684f46e603530f11cd6b6f6f7201d",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "9ecba0985c22f11b85dfcc03ef9279ce78b2b3f3eb4a7413dec7cc6932d6e54d",
+      "ocr": "4663be0ba0f43f00da257ad4864083d41bd961f28defdeccaec568e7a6b5360c",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3f1e8224b4c58dda79312f6360cdb26b71156d72475aa94bf81afbd07ef87d89",
+      "ocr": "8594c535b50b3fe5fb795b48c20e96ee9f938619c25892fcc451d32ae8d2b04d",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "514fa64c8ba2612c2df73e086092cc56735fb5bb109b49b2717531c4dcdb7472",
+      "ocr": "810504908b6f35b38446bceebfec79fe90f2a0719cd5b151914ba57521d9f126",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "f74f4f36ea451bb21e8fedaa307e6de3aa1c6f9cd84f758d5a9f54a1eadb5607",
+      "ocr": "5c6aa2a6c32d43d12e22944e798cf24b9800dda7773750eb6a2285385a5218ed",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "6dd9e54e48ac04a8c58a0f45099bb341ed083a08e6e3b3df3518e0401c20e069",
+      "ocr": "077bade7b52722a6b04995ce2ce9cd71471725f41940514657533bbe0e6ddb61",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "d7e49fed8199b91fcf2c08042dd95138114e23f41d11314cff041f55863e81be",
+      "ocr": "bae7dda31e49ee9a7ce4bfb3c34e21d9851016e8c10284531c48118b640820e8",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "fc1e299f197f3384f14ccdc02f35abc01be38f342b5b47c01fda067330e0a95f",
+      "ocr": "6b8b6db180844c1cfeeca8c17d9e5720daa67884088aac6ffe155f86f950d820",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "b9bcdd696c6f41533ddd19b595183906458f15e63f9b549280494303e6a4f0c1",
+      "ocr": "df12c9b45e6d48938027aa8b7092e795ac32602de922e897affd92fbaac19171",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "c275f102eb5e8993547fa3a1d6f4d9b7a611ee29b88bc4e2e3872cf9822dad3f",
+      "ocr": "bc542652f555c787b8be732c5b43365b8fae4e782693c549b1f4fb3ec9b65354",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
+      "ocr": "7bed12e61aee56fbd6f1fba237fd53e0b4c5493933056c876875a2fdc1377c62",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
+      "ocr": "660bb28bb4e251dad18670ffcc6ce20a558896c814e0c4743200bafc04c796da",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
+      "ocr": "491a6ca51f181b0ebc713940375d9bcdacbf15131522d3ccf3b0dbf17ab53232",
+      "reason": "OCR word help aligns reviewed course definitions and crossing-over evidence; AQA lesson wording does not need this change."
     }
   ]
 }

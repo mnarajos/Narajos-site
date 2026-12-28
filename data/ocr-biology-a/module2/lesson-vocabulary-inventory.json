@@ -1362,7 +1362,7 @@
     {
       "id": "covalent-bond",
       "term": "Covalent bond",
-      "lessonMeaning": "A strong bond formed when atoms share a pair of electrons.",
+      "lessonMeaning": "A strong bond formed when atoms share one or more pairs of electrons.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
@@ -1486,7 +1486,7 @@
     {
       "id": "denature",
       "term": "Denature (protein)",
-      "lessonMeaning": "Change the folded shape of a protein so it can no longer work normally.",
+      "lessonMeaning": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
         "public/ocr-biology-a/module2/enzyme-factors-vocabulary.js",
@@ -1514,7 +1514,8 @@
           "id": "SCI-1109",
           "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
@@ -3909,8 +3910,8 @@
     },
     {
       "id": "neutralise",
-      "term": "Neutralise",
-      "lessonMeaning": "React an acid with a base so the mixture becomes less acidic, or react a base with an acid so it becomes less alkaline.",
+      "term": "Neutralisation",
+      "lessonMeaning": "A reaction between an acid and base that produces a salt and usually water.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
         "public/ocr-biology-a/module2/enzyme-factors-vocabulary.js",
@@ -3936,10 +3937,10 @@
         "neutralised",
         "neutralising",
         "neutralisation",
-        "neutralize"
+        "neutralize",
+        "neutralise"
       ],
-      "dictionaryCandidates": [],
-      "otherNameCandidates": [
+      "dictionaryCandidates": [
         {
           "id": "SCI-0581",
           "definition": "A reaction between an acid and base that produces a salt and usually water.",
@@ -3947,10 +3948,12 @@
             "ks3",
             "gcse",
             "alevel-chemistry",
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
+      "otherNameCandidates": [],
       "reviewStatus": "unreviewed-name-match-only"
     },
     {
@@ -5463,7 +5466,7 @@
     {
       "id": "saturated-fatty-acid",
       "term": "Saturated fatty acid",
-      "lessonMeaning": "A fatty acid with no carbon–carbon double bonds in its chain.",
+      "lessonMeaning": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",
@@ -6484,7 +6487,7 @@
     {
       "id": "unsaturated-fatty-acid",
       "term": "Unsaturated fatty acid",
-      "lessonMeaning": "A fatty acid with at least one carbon–carbon double bond in its chain.",
+      "lessonMeaning": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/atp-vocabulary.js",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js",

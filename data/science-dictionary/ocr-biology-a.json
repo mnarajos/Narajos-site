@@ -173,7 +173,10 @@
     "SCI-1833",
     "SCI-1336",
     "SCI-1335",
-    "SCI-1834"
+    "SCI-1834",
+    "SCI-1835",
+    "SCI-1109",
+    "SCI-0581"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -219,7 +222,8 @@
     "SCI-0917",
     "SCI-0970",
     "SCI-1336",
-    "SCI-1335"
+    "SCI-1335",
+    "SCI-0581"
   ],
   "lessonOnlyNew": [
     {
@@ -496,6 +500,11 @@
       "id": "SCI-1834",
       "lessonId": "crossing-over",
       "source": "OCR H420 specification 2.1.6(f,g); H420/02 November 2020 Q19(b)(i) identifies alleles swapped between non-sister chromatids in a levels-based answer"
+    },
+    {
+      "id": "SCI-1835",
+      "lessonId": "covalent-bond",
+      "source": "OCR H420 specification 2.1.2(b), bonds in biological molecules; clarified that atoms may share more than one pair of electrons"
     }
   ],
   "lessonOnlyAlternateReviewed": [
@@ -518,6 +527,21 @@
       "id": "SCI-1045",
       "lessonId": "translation",
       "source": "OCR H420 specification 2.1.3(g)"
+    },
+    {
+      "id": "SCI-1109",
+      "lessonId": "denature",
+      "source": "OCR H420 specification 2.1.4(d); existing approved protein denaturation definition"
+    }
+  ],
+  "alreadyTaggedLessonMatches": [
+    {
+      "id": "SCI-1102",
+      "lessonId": "saturated-fatty-acid"
+    },
+    {
+      "id": "SCI-1103",
+      "lessonId": "unsaturated-fatty-acid"
     }
   ]
 }
