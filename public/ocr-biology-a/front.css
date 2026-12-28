@@ -30,3 +30,5 @@ body.ocr-front>header{position:relative}
 .ocr-front>header .site-overlay-settings>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);list-style:none}
 .ocr-front>header .site-overlay-settings>summary::-webkit-details-marker{display:none}
 .ocr-front>header .site-overlay-panel{inset-inline:auto .75rem;inset-block:100% auto}
+/* Dark screens need lighter module colours and greeting. */
+@media (prefers-color-scheme:dark){.ocr-front .ocr-greet{color:#f0ae72}.ocr-m1{--m:#5ccfc4}.ocr-m2{--m:#93b7f5}.ocr-m3{--m:#f29cae}.ocr-m4{--m:#c3a9f0}.ocr-m5{--m:#8ed69a}.ocr-m6{--m:#f0ae72}}
