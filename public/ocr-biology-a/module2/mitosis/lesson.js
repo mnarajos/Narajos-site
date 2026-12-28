@@ -23,12 +23,10 @@ window.OcrMitosisCopy = {
     "qs": []
   },
   "takeHome": [
-    "DNA replication occurs during interphase, which is part of the cell cycle but not mitosis. Mitosis separates sister chromatids, not homologous chromosomes.",
-    "Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
-    "Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
-    "Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-    "Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis.",
-    "Mitosis contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi."
+    "DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
+    "Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
+    "Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+    "Mitosis enables growth, tissue repair and asexual reproduction."
   ],
   "challenge": {
     "teaching": "<p>DNA replicates in interphase, so each chromosome normally has two identical sister chromatids. Prophase: chromosomes condense, the nuclear envelope breaks down and the spindle forms. Metaphase: chromosomes line up at the equator on spindle fibres. Anaphase: centromeres divide and chromatids are pulled to opposite poles. Telophase: nuclear envelopes reform. Cytokinesis divides the cytoplasm, normally giving two genetically identical cells. Prokaryotes divide by binary fission.</p>",
