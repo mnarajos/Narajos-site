@@ -112,7 +112,6 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .key li{display:flex;align-items:center;gap:.35rem}.key svg{width:16px;height:16px;flex:none}
 #gate{margin:.8rem 0;padding:.8rem .9rem;border:2px solid var(--acc);border-radius:14px;background:var(--card)}
 #gate .row{margin-top:.4rem}
-.hint{background:var(--warn-soft);border-radius:8px;padding:.5rem .7rem;margin:.6rem 0 0;font-size:.93rem}
 #checked ul{margin:.2rem 0 0;padding-left:1.2rem}
 #checked li{margin:.15rem 0}
 .limits{margin:1rem 0 0;font-size:.93rem}
@@ -124,6 +123,20 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .player .btn{white-space:nowrap}
 .player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}
 @media (max-width:480px){.player .ws{display:none}.player .pi{margin:0}.player .pi.r{margin:0}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem;min-width:44px}.player .btn.primary{min-width:5.5rem}}
+
+.opt .otext .mark{display:block;margin-top:.3rem}.opt .otext .mark:empty{display:none}
+.banner{padding:.2rem .3rem .45rem;border-radius:8px}
+.banner .bn{display:block;font-size:.85rem;font-weight:700;color:var(--muted)}
+.banner .bt{display:block;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.3;min-height:1.3em}
+@media (max-width:560px){.banner .bt{min-height:2.6em}}
+.banner .bar{display:flex;align-items:center;gap:3px;margin-top:.3rem}
+.banner .bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.banner .bar i.on{background:var(--acc)}
+.banner .bar i.cur{background:var(--acc);height:11px}
+@keyframes bflash{from{background:var(--acc-soft)}to{background:transparent}}
+.banner.flash{animation:bflash 1.4s ease-out}
+@media (prefers-reduced-motion:reduce){.banner.flash{animation:none}}
+.cap.short{min-height:0;border-left:0;padding:0;margin:0}
 
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
@@ -145,7 +158,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
   <p class="spec">Progress is saved on this device.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
   <details class="resource-links"><summary>Related teaching and questions</summary><p><a href="/alevel/#catchup-a6-synapse">Synapse teaching</a> · <a href="/alevel/#lesson-a6-synapse">Topic questions</a> · <a href="/alevel/muscle-contraction/">Muscle contraction model (neuromuscular junction)</a></p></details>
 
-  <div class="figcard"><svg id="ssvg" viewBox="0 0 620 580" role="img" aria-label="Cholinergic synapse, step 1 of 10: The structures."></svg></div>
+  <div class="figcard"><div class="banner" id="banner" aria-hidden="true"><span class="bn" id="bn"></span><span class="bt" id="bt"></span><div class="bar" id="bar"></div></div><svg id="ssvg" viewBox="0 0 620 580" role="img" aria-label="Cholinergic synapse, step 1 of 10: The structures."></svg></div>
   <div class="player" id="stepbox" role="group" aria-label="Step-by-step controls">
     <div class="row">
       <button class="btn small" id="sback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span><span class="ws">Back</span></button>
@@ -158,11 +171,11 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
   <section id="gate" aria-label="Prediction question" hidden></section>
   <nav aria-label="Go to a step"><p class="jumph" id="jumph">Go to step</p><ol id="jump" aria-labelledby="jumph"></ol></nav>
   <ul class="key" aria-label="Key to the particles">
-<li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#aa4554"/></svg>acetylcholine</li>
+<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8L13.1 1A14 14 0 0 1 13.1 15Z" fill="#aa4554" stroke="#6e2230" stroke-linejoin="round"/></svg>acetylcholine</li>
 <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#2f8a3e"/></svg>calcium ion (Ca&sup2;&#8314;)</li>
 <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#1f5fa8"/></svg>sodium ion (Na&#8314;)</li>
-<li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#c7881b"/></svg>choline</li>
-<li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="#6c7a90"/></svg>ethanoic acid</li>
+<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.8 4.1L13.1 1A14 14 0 0 1 13.1 15L7.8 11.9Z" fill="#c7881b" stroke="#7a4f08" stroke-linejoin="round"/></svg>choline</li>
+<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8L7.8 4.1V11.9Z" fill="#6c7a90" stroke="#3d4756" stroke-linejoin="round"/></svg>ethanoic acid</li>
 <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/></svg>glow: membrane depolarised</li>
 </ul>
   <div id="checked" aria-live="polite"></div>
@@ -183,36 +196,47 @@ const n1=v=>(Math.round(v*10)/10);
 const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- colours (match the Challenge figure) ---------- */
-const C={ach:"#aa4554",ca:"#2f8a3e",na:"#1f5fa8",cho:"#c7881b",choS:"#7a4f08",eth:"#6c7a90",ethS:"#3d4756",glow:"#e8a317",ink:"#14232b"};
+const C={ach:"#aa4554",achS:"#6e2230",ca:"#2f8a3e",na:"#1f5fa8",cho:"#c7881b",choS:"#7a4f08",eth:"#6c7a90",ethS:"#3d4756",glow:"#e8a317",ink:"#14232b"};
 
-/* ---------- geometry ---------- */
-const BULB="translate(310 0) scale(0.88 1) translate(-262 0)";
-const POST="translate(310 80) scale(0.88 1) translate(-262 0)";
-const baseY=x=>{const u=262+(x-310)/.88,t=(u-150)/224;return 198+24*t*(1-t);};
-const DOMES=[342,388];
+/* ---------- geometry (absolute coordinates, viewBox 0 0 620 580) ---------- */
+const BULBP="M294 -6V38C294 64 192 60 174 116C164 148 160 176 170 190C178 202 190 204 206 204Q310 218 414 204C430 204 442 202 450 190C460 176 456 148 446 116C428 60 326 64 326 38V-6Z";
+const POSTP="M178 320H442C455 320 464 329 464 342C464 420 380 420 380 480V600H240V480C240 420 156 420 156 342C156 329 165 320 178 320Z";
+const PREGLOW=["M294 -6V38C294 64 192 60 174 116C164 148 160 176 170 190C178 202 190 204 206 204Q258 211 310 211","M326 -6V38C326 64 428 60 446 116C456 148 460 176 450 190C442 202 430 204 414 204Q362 211 310 211"];
+const POSTGLOW=["M310 320H178C165 320 156 329 156 342C156 420 240 420 240 480V600","M310 320H442C455 320 464 329 464 342C464 420 380 420 380 480V600"];
+const baseY=x=>{const t=cl((x-206)/208);return 204+28*t*(1-t);};
+const DOMES=[328,388];
 const DB=DOMES.map(baseY);
-const VSTART=[[332,134],[372,122]];
-const V3=[270,146];
-const COFF=[[-5,-4],[5,-3],[0,5]];
-const DOFF=[[-8,-9],[6,-14],[5,-5]];
-const RX=[352,396];
-const M=[334,286];
-const CA_S=[112,192],CA_P=[197.6,169.75];
-const CA_E=[[[222,142],[226,186],[246,188]],[[400,140],[394,158],[412,150]]];
-const NA_END=[[[338,390],[352,404],[366,392]],[[382,394],[396,408],[410,392]]];
-const CH0=[[352,262],[366,270],[382,258],[356,248],[374,246],[392,266]];
-const AC0=[[352,298],[368,294],[384,300],[400,294],[414,300],[428,292]];
+const VSTART=[[326,130],[378,126]];
+const V3=[262,150];
+const WR=15,RCUT=.56*WR;                 /* acetylcholine slice radius; cut for the two products */
+const COFF=[[-5,-4],[5,-3],[0,5]];       /* acetylcholine positions in a vesicle */
+const DOFF=[[-8,-9],[6,-14],[5,-5]];     /* ... and in the opened vesicle */
+const A0=[-95,-5,155];                  /* slice direction (point to crust) in a vesicle: scattered, not a ring */
+const RX=[324,394];                      /* receptor centres, membrane at y=320 */
+const FY=320,HT=294;                     /* postsynaptic face, receptor head top */
+const PKX=18,PKH=9.8,PKD=15.5;           /* pocket spacing from the receptor centre, half width, depth */
+const BIND=[[RX[0]-PKX,0],[RX[0]+PKX,0],null,[RX[1]-PKX,0],[RX[1]+PKX,0],null].map(b=>b?[b[0],HT+PKD-.8-.45*WR]:null);
+const E=[250,286],ER=25;                 /* enzyme centre and radius */
+const M=[E[0]+2,E[1]];                   /* where the apex of the docked slice sits */
+const MC=[M[0]+.45*WR,M[1]];             /* centre of the docked slice */
+const CA_S=[92,180],CA_P=[164.5,159.75];
+const CA_E=[[[212,128],[216,166],[238,146]],[[420,126],[424,168],[438,146]]];
+const NA_END=[[[302,396],[324,410],[346,396]],[[372,398],[394,412],[416,398]]];
+const CH0=[[340,226],[354,231],[368,225],[382,230],[396,226],[410,231]];
+const AC0=[[340,258],[354,263],[368,257],[382,262],[396,258],[410,263]];
+const TIPC=2*RCUT*Math.cos(Math.PI/6)/3,CRC=10.6;            /* offsets from the apex to the centres of the two pieces */
 
-/* ACh keyframes: [time, x, y]. The first keyframe is each molecule's position in the opened vesicle (computed). */
+/* acetylcholine keyframes: [time, x, y]; the first keyframe is added from the opened vesicle */
 const KF=[
- [[5.1,338,244],[6,358,266],[7,342,317.2]],
- [[5.1,356,238],[6,376,262],[7,362,317.2]],
- [[5.1,366,250],[6,364,284],[7,378,298]],
- [[5.1,382,246],[6,394,276],[7,386,317.2]],
- [[5.1,398,242],[6,416,268],[7,406,317.2]],
- [[5.1,412,252],[6,406,296],[7,426,294]]
+ [[5.1,326,242],[6,300,268],[7,BIND[0][0],BIND[0][1]]],
+ [[5.1,344,234],[6,338,272],[7,BIND[1][0],BIND[1][1]]],
+ [[5.1,362,246],[6,352,262],[7,358,274]],
+ [[5.1,382,242],[6,372,268],[7,BIND[3][0],BIND[3][1]]],
+ [[5.1,400,230],[6,408,270],[7,BIND[4][0],BIND[4][1]]],
+ [[5.1,414,252],[6,436,264],[7,448,276]]
 ];
-const TD=i=>8+.07*i,TA=i=>8+.07*i+.22;
+const TD=i=>8+.05*i,TA=i=>8+.05*i+.3,TS=i=>TA(i)+.12;   /* leaves the receptor, docks in the enzyme, is cut */
+const RC=[18,-24,32,-38,10,-14],RT=[-35,30,-65,45,-20,70];   /* resting turn of each product (degrees) */
 
 /* ---------- the ten steps (AQA wording) ---------- */
 const STEPS=[
@@ -230,27 +254,27 @@ const STEPS=[
 
 /* ---------- predict questions (shown before the step that answers them) ---------- */
 const QS={
- 2:{id:"q-ca",stem:"The presynaptic membrane has just depolarised. What happens next to calcium ions?",hint:"Compare the concentration of calcium ions outside and inside the knob.",order:[2,0,3,1],opts:[
+ 2:{id:"q-ca",stem:"The presynaptic membrane has just depolarised. What happens next to calcium ions?",order:[2,0,3,1],opts:[
   ["Calcium ion channels open and calcium ions diffuse into the synaptic knob.","Depolarisation opens the calcium ion channels. There is a higher concentration of calcium ions outside the knob, so they diffuse in through the channel proteins (facilitated diffusion)."],
   ["Calcium ion channels open and calcium ions diffuse out of the synaptic knob.","Examiners see this error often. The concentration of calcium ions is lower inside the knob, so they diffuse in, not out."],
   ["Calcium ion channels stay closed until acetylcholine has been released.","Calcium ions have to enter first: they are what causes the vesicles to fuse so that acetylcholine can be released."],
   ["Calcium ions bind to receptors on the presynaptic membrane.","Calcium ions pass through channel proteins. The receptors for acetylcholine are on the postsynaptic membrane."]]},
- 3:{id:"q-ves",stem:"Calcium ions are now inside the synaptic knob. What do they cause the vesicles to do?",hint:"Acetylcholine has to end up in the cleft. What must happen to the vesicle first?",order:[1,2,3,0],opts:[
+ 3:{id:"q-ves",stem:"Calcium ions are now inside the synaptic knob. What do they cause the vesicles to do?",order:[1,2,3,0],opts:[
   ["Move to the presynaptic membrane and fuse with it.","Calcium ions cause vesicles containing acetylcholine to move to, and fuse with, the presynaptic membrane. AQA mark schemes credit \u201cfuse with\u201d."],
   ["Burst open inside the knob and release acetylcholine into the cytoplasm.","Acetylcholine is released into the synaptic cleft. That happens once the vesicle has fused with the presynaptic membrane."],
   ["Cross the synaptic cleft and fuse with the postsynaptic membrane.","Vesicles stay in the presynaptic neurone. Only the acetylcholine crosses the cleft."],
   ["Break down the acetylcholine so that it can leave the knob.","Acetylcholinesterase breaks down acetylcholine, and it does this in the synaptic cleft, not inside the knob."]]},
- 6:{id:"q-rec",stem:"Acetylcholine has diffused across the synaptic cleft. What does it bind to?",hint:"Think about which membrane has the proteins that fit acetylcholine.",order:[0,2,1,3],opts:[
+ 6:{id:"q-rec",stem:"Acetylcholine has diffused across the synaptic cleft. What does it bind to?",order:[0,2,1,3],opts:[
   ["Receptors on the postsynaptic membrane.","Acetylcholine is complementary in shape to receptors on the postsynaptic membrane. The presynaptic membrane has no receptors for it, which is one reason transmission is one-way."],
   ["The active sites of enzymes on the postsynaptic membrane.","\u201cActive site\u201d is the term for an enzyme. The protein that acetylcholine binds to on the postsynaptic membrane is a receptor."],
   ["Calcium ion channels on the presynaptic membrane.","The calcium ion channels are on the presynaptic membrane and open when it depolarises; acetylcholine does not bind to them."],
   ["Vesicles inside the postsynaptic neurone.","In this synapse the vesicles are in the presynaptic neurone. Acetylcholine binds to receptors on the outside of the postsynaptic membrane."]]},
- 7:{id:"q-na",stem:"Acetylcholine is bound to the receptors. What happens in the postsynaptic neurone?",hint:"Which ion is more concentrated outside the neurone, and which way does the charge inside change?",order:[2,3,0,1],opts:[
+ 7:{id:"q-na",stem:"Acetylcholine is bound to the receptors. What happens in the postsynaptic neurone?",order:[2,3,0,1],opts:[
   ["Sodium ion channels open, sodium ions diffuse in and the membrane depolarises.","Binding opens sodium ion channels. Sodium ions diffuse in down their concentration gradient, so the inside becomes less negative. If the threshold is reached, an action potential starts."],
   ["Sodium ion channels open, sodium ions diffuse out and the membrane depolarises.","Sodium ions are at a higher concentration outside the neurone, so they diffuse in. Diffusing out would make the inside more negative."],
   ["Potassium ion channels open, potassium ions diffuse out and the membrane depolarises.","Potassium ions leaving makes the inside more negative, not less. The depolarisation here is caused by sodium ions entering."],
   ["Chloride ion channels open, chloride ions diffuse in and the membrane hyperpolarises.","Chloride ions entering would make the inside more negative, as at an inhibitory synapse. Acetylcholine at this synapse depolarises the membrane."]]},
- 8:{id:"q-ache",stem:"Predict what would happen if the acetylcholine were not broken down.",hint:"Think about what the receptors would still be bound to, and what that does to the sodium ion channels.",order:[3,0,2,1],opts:[
+ 8:{id:"q-ache",stem:"Predict what would happen if the acetylcholine were not broken down.",order:[3,0,2,1],opts:[
   ["The receptors would stay stimulated, so sodium ions would keep entering the postsynaptic neurone.","Acetylcholinesterase removes acetylcholine from the receptors. Without it, acetylcholine stays bound for longer, so more sodium ions enter and the postsynaptic membrane is stimulated continuously."],
   ["The presynaptic neurone would stop releasing any more acetylcholine into the cleft.","The presynaptic neurone releases acetylcholine when an action potential arrives. What is in the cleft does not stop that."],
   ["Sodium ion channels would close straight away, so the postsynaptic membrane would hyperpolarise.","The sodium ion channels stay open while acetylcholine is bound to the receptors, so this would not happen."],
@@ -267,7 +291,7 @@ function save(){try{localStorage.setItem(SKEY,JSON.stringify(ST));$("#save-warni
 
 /* ---------- drawing helpers ---------- */
 const dot=(x,y,r,f,s,o)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="1"`:""}${o!=null&&o<1?` opacity="${n1(o*100)/100}"`:""}/>`;
-const sq=(x,y,s,f,st,o)=>`<rect x="${n1(x-s/2)}" y="${n1(y-s/2)}" width="${s}" height="${s}" rx="1" fill="${f}" stroke="${st}" stroke-width="1"${o!=null&&o<1?` opacity="${n1(o*100)/100}"`:""}/>`;
+const opa=o=>o!=null&&o<1?` opacity="${n1(o*100)/100}"`:"";
 function wavy(x0,y0,x1,y1,amp,wl,head){
  const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,px=-uy,py=ux,end=L-head*.8;let d="";
  for(let s=0;s<=end;s+=3){const o=amp*Math.sin(s/wl*6.2832),x=x0+ux*s+px*o,y=y0+uy*s+py*o;d+=(s?"L":"M")+n1(x)+" "+n1(y);}
@@ -275,32 +299,69 @@ function wavy(x0,y0,x1,y1,amp,wl,head){
  return {d,head:`M${n1(x1)} ${n1(y1)}L${n1(bx+px*w)} ${n1(by+py*w)}L${n1(bx-px*w)} ${n1(by-py*w)}Z`};
 }
 const arrow=(x0,y0,x1,y1,col,op,amp,wl)=>{const w=wavy(x0,y0,x1,y1,amp||2.4,wl||26,13);return `<g opacity="${n1(op*100)/100}"><path d="${w.d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${w.head}" fill="${col}"/></g>`;};
+const D2R=Math.PI/180;
+/* acetylcholine: a slice (60 degree point) with a crust. (cx,cy) is the centre of the slice, rot the direction from point to crust, sc the size. */
+function slice(cx,cy,rot,sc,o){
+ const R=WR*sc,u=rot*D2R,ax=cx-.45*R*Math.cos(u),ay=cy-.45*R*Math.sin(u),a1=u-Math.PI/6,a2=u+Math.PI/6;
+ const x1=ax+R*Math.cos(a1),y1=ay+R*Math.sin(a1),x2=ax+R*Math.cos(a2),y2=ay+R*Math.sin(a2),r=n1(R);
+ const arc=`A${r} ${r} 0 0 1 ${n1(x2)} ${n1(y2)}`;
+ return `<g${opa(o)}><path d="M${n1(ax)} ${n1(ay)}L${n1(x1)} ${n1(y1)}${arc}Z" fill="${C.ach}" stroke="${C.achS}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${n1(x1)} ${n1(y1)}${arc}" fill="none" stroke="${C.achS}" stroke-width="${n1(Math.max(1.6,3.2*sc))}" stroke-linecap="round"/></g>`;
+}
+/* the two products: the point of the slice (ethanoic acid) and the crust end (choline). Centres given, drawn pointing right. */
+const turn=(cx,cy,a)=>Math.abs(a)<.5?"":` transform="rotate(${n1(a)} ${n1(cx)} ${n1(cy)})"`;
+function tipPiece(cx,cy,o,a){
+ const ax=cx-TIPC,r=RCUT,x=ax+r*Math.cos(Math.PI/6),h=r/2;
+ return `<path d="M${n1(ax)} ${n1(cy)}L${n1(x)} ${n1(cy-h)}L${n1(x)} ${n1(cy+h)}Z" fill="${C.eth}" stroke="${C.ethS}" stroke-width="1.2" stroke-linejoin="round"${opa(o)}${turn(cx,cy,a||0)}/>`;
+}
+function crustPiece(cx,cy,o,a){
+ const ax=cx-CRC,c=Math.cos(Math.PI/6),xi=ax+RCUT*c,xo=ax+WR*c,r=n1(WR);
+ return `<g${opa(o)}${turn(cx,cy,a||0)}><path d="M${n1(xi)} ${n1(cy-RCUT/2)}L${n1(xo)} ${n1(cy-WR/2)}A${r} ${r} 0 0 1 ${n1(xo)} ${n1(cy+WR/2)}L${n1(xi)} ${n1(cy+RCUT/2)}Z" fill="${C.cho}" stroke="${C.choS}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${n1(xo)} ${n1(cy-WR/2)}A${r} ${r} 0 0 1 ${n1(xo)} ${n1(cy+WR/2)}" fill="none" stroke="${C.choS}" stroke-width="3" stroke-linecap="round"/></g>`;
+}
 function seg(kf,T){ /* piecewise position along keyframes [t,x,y] */
  if(T<=kf[0][0])return [kf[0][1],kf[0][2]];
  for(let i=1;i<kf.length;i++){if(T<=kf[i][0]){const a=kf[i-1],b=kf[i],t=(T-a[0])/(b[0]-a[0]);return [lerp(a[1],b[1],t),lerp(a[2],b[2],t)];}}
  const l=kf[kf.length-1];return [l[1],l[2]];
 }
+function segA(kf,T){ /* the same for one number; a third value of 1 eases that stretch */
+ if(T<=kf[0][0])return kf[0][1];
+ for(let i=1;i<kf.length;i++){if(T<=kf[i][0]){const a=kf[i-1],b=kf[i],t=(T-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],b[2]?ez(t):t);}}
+ return kf[kf.length-1][1];
+}
 function vesicleCentre(d,T){const q=ez(cl((T-3.05-.1*d)/.6)),s=VSTART[d],e=[DOMES[d],DB[d]-17];return [lerp(s[0],e[0],q),lerp(s[1],e[1],q)];}
 function fuse(d,T){return ez(cl((T-3.65-.1*d)/.4));}
 
-/* ACh position at time T, or null once it has been split */
+/* acetylcholine position at time T, or null once it has been split */
 function achPos(i,T){
  const d=i<3?0:1,j=i%3,f=fuse(d,T),c=vesicleCentre(d,T);
  const vp=[c[0]+lerp(COFF[j][0],DOFF[j][0],f),c[1]+lerp(COFF[j][1],DOFF[j][1]+17,f)];
  const t0=4.2+.04*i,D=[DOMES[d]+DOFF[j][0],DB[d]+DOFF[j][1]];
  if(T<t0)return vp;
- if(T>=TA(i))return null;
+ if(T>=TS(i))return null;
  const kf=[[t0,D[0],D[1]]].concat(KF[i]);
- const last=KF[i][KF[i].length-1];kf.push([TD(i),last[1],last[2]]);kf.push([TA(i),M[0],M[1]]);
- let p=seg(kf,T);
+ const last=KF[i][KF[i].length-1],hov=BIND[i]===null,lx=last[1],ly=last[2];
+ kf.push([TD(i),lx,ly]);
+ /* leave the receptor upwards, pass over the receptors and slide point-first into the enzyme */
+ kf.push([TD(i)+.1,lx,Math.min(ly,278)]);
+ kf.push([TD(i)+.22,(lx+MC[0])/2,276]);
+ kf.push([TA(i),MC[0],MC[1]]);
+ const p=seg(kf,T);
  const free=T>t0&&T<7?cl((T-t0)/.4)*cl((7-T)/.6)*2.2:0;
  return [p[0]+free*Math.sin(T*11+i*1.7),p[1]+free*Math.cos(T*9+i*2.1)];
 }
+/* direction of the slice (point to crust): tumbles while free, settles point-down in a pocket, then turns to enter the enzyme point-first */
+function achAng(i,T){
+ const j=i%3,t0=4.2+.04*i,dir=i%2?-1:1,a0=A0[j],fr=t=>a0+dir*85*(t-t0),hov=BIND[i]===null;
+ const hold=hov?fr(7):-90+360*Math.round((fr(6.2)+90)/360);
+ const dock=360*Math.round(hold/360);
+ const kf=[[t0,a0],[6.2,fr(6.2)],[7,hold,hov?0:1],[TD(i),hold],[TA(i),dock,1]];
+ return segA(kf,T);
+}
 
-function receptor(x,ro,ach){
- const pw=4*ro;
- return `<g transform="translate(${x} 322)"><path d="M-16 -6H-13.6A3.6 3.6 0 0 0 -6.4 -6H6.4A3.6 3.6 0 0 0 13.6 -6H16V22H-16Z" fill="#cfe9e4" stroke="#26786e" stroke-width="2.4" stroke-linejoin="round"/>`+
-  (ro>.04?`<rect x="${n1(-pw)}" y="-6" width="${n1(2*pw)}" height="28" fill="url(#pg)"/><path d="M${n1(-pw)} -6V22M${n1(pw)} -6V22" stroke="#26786e" stroke-width="2.4" fill="none"/>`:`<path d="M0 -4V22" stroke="#26786e" stroke-width="1.6" fill="none"/>`)+`</g>`;
+function receptor(x,ro){
+ const hw=31.5,pk=PKX,ph=PKH,top=HT-FY,pd=PKD,pw=5*ro;
+ const d=`M${-hw} 22V${top}H${n1(-pk-ph)}L${-pk} ${n1(top+pd)}L${n1(-pk+ph)} ${top}H${n1(pk-ph)}L${pk} ${n1(top+pd)}L${n1(pk+ph)} ${top}H${hw}V22Z`;
+ return `<g transform="translate(${x} ${FY})"><path d="${d}" fill="#cfe9e4" stroke="#26786e" stroke-width="2.4" stroke-linejoin="round"/>`+
+  (ro>.04?`<rect x="${n1(-pw)}" y="${top}" width="${n1(2*pw)}" height="${22-top}" fill="url(#pg)"/><path d="M${n1(-pw)} ${top}V22M${n1(pw)} ${top}V22" stroke="#26786e" stroke-width="2.4" fill="none"/>`:`<path d="M0 ${top+2}V22" stroke="#26786e" stroke-width="1.6" fill="none"/>`)+`</g>`;
 }
 
 /* ---------- draw one frame: a pure function of the step k and progress p ---------- */
@@ -310,78 +371,77 @@ function frame(k,p){
  /* presynaptic depolarisation glow */
  const pre=T>=1.02&&T<4.5;
  if(pre){const rv=ez(cl(T-1)),op=T<3?1:cl(1-(T-3)/.6);
-  const pL="M244 -6V40C244 66 140 70 132 122C128 160 136 186 150 198Q206 204 262 204",pR="M280 -6V40C280 66 384 70 392 122C396 160 388 186 374 198Q318 204 262 204";
-  g1+=`<g transform="${BULB}" opacity="${n1(op*100)/100}" class="glow-pre"><path d="${pL}" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><path d="${pR}" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;}
+  g1+=`<g opacity="${n1(op*100)/100}" class="glow-pre">`+PREGLOW.map(d=>`<path d="${d}" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join("")+`</g>`;}
  /* original vesicles and fused domes */
- const mkV=(cx,cy,o,dots)=>`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="15" fill="#fff" stroke="#79568a" stroke-width="2.6"${o<1?` opacity="${n1(o*100)/100}"`:""}/>`+(dots?COFF.map(q=>dot(cx+q[0],cy+q[1],3.6,C.ach,null,o)).join(""):"");
- g1+=mkV(V3[0],V3[1],1,true);
+ const mkV=(cx,cy,o)=>`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="15" fill="#fff" stroke="#79568a" stroke-width="2.6"${opa(o)}/>`+COFF.map((q,j)=>slice(cx+q[0],cy+q[1],A0[j],.5,o)).join("");
+ g1+=mkV(V3[0],V3[1],1);
  DOMES.forEach((x,d)=>{
   const c=vesicleCentre(d,T),f=fuse(d,T),fade=1-cl((T-9)/.4),nv=cl((T-9.7)/.3);
   if(f<1&&T<9.7)g1+=`<circle cx="${n1(c[0])}" cy="${n1(c[1])}" r="15" fill="#fff" stroke="#79568a" stroke-width="2.6" opacity="${n1((1-f)*100)/100}"/>`;
   if(f>0&&fade>0){const b=DB[d],o=n1(f*fade*100)/100;
    g1+=`<path d="M${n1(x-19)} ${n1(b)}Q${n1(x-19)} ${n1(b-27)} ${x} ${n1(b-27)}Q${n1(x+19)} ${n1(b-27)} ${n1(x+19)} ${n1(b)}" fill="#fff" stroke="#79568a" stroke-width="2.6" opacity="${o}"/><path d="M${n1(x-18)} ${n1(b-1)}Q${x} ${n1(b+2)} ${n1(x+18)} ${n1(b-1)}" fill="none" stroke="#fff" stroke-width="5.4" opacity="${o}"/>`;}
-  if(nv>0)g1+=mkV(VSTART[d][0],VSTART[d][1],nv,true);
+  if(nv>0)g1+=mkV(VSTART[d][0],VSTART[d][1],nv);
  });
  /* channels */
  const open=T<2?0:T<3?cl((T-2)*3):T<3.5?1:T<4?1-(T-3.5)*2:0;
- const ch=(x,rot)=>`<g transform="translate(${x} 169.75) rotate(${rot}) scale(1.3)"><rect x="${n1(-10+(-4.5)*open)}" y="-12" width="10" height="24" rx="2" fill="#f3d6b4" stroke="#c26a1a" stroke-width="1.54"/><rect x="${n1(0+4.5*open)}" y="-12" width="10" height="24" rx="2" fill="#f3d6b4" stroke="#c26a1a" stroke-width="1.54"/></g>`;
- g1+=ch(197.6,75.7)+ch(422.4,-75.7);
+ const ch=(x,y,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(1.3)"><rect x="${n1(-10+(-4.5)*open)}" y="-12" width="10" height="24" rx="2" fill="#f3d6b4" stroke="#c26a1a" stroke-width="1.54"/><rect x="${n1(0+4.5*open)}" y="-12" width="10" height="24" rx="2" fill="#f3d6b4" stroke="#c26a1a" stroke-width="1.54"/></g>`;
+ g1+=ch(CA_P[0],CA_P[1],94.5)+ch(620-CA_P[0],CA_P[1],-94.5);
  /* calcium arrows and ions */
- if(open>0){g1+=arrow(113.6,191.2,249.6,156.5,C.ca,open*.95,2.4,24)+arrow(506.4,191.2,370.4,156.5,C.ca,open*.95,2.4,24);}
+ if(open>0){g1+=arrow(88,181,203,149,C.ca,open*.95,2.4,24)+arrow(532,181,417,149,C.ca,open*.95,2.4,24);}
  const caFade=T<9.3?1:cl(1-(T-9.3)/.4);
  for(let j=0;j<3;j++){const s=cl((T-2.1-.12*j)/.8);if(s<=0||caFade<=0)continue;
   const ls=s<.55?[lerp(CA_S[0],CA_P[0],s/.55),lerp(CA_S[1],CA_P[1],s/.55)]:[lerp(CA_P[0],CA_E[0][j][0],ez((s-.55)/.45)),lerp(CA_P[1],CA_E[0][j][1],ez((s-.55)/.45))];
   const rs=s<.55?[620-lerp(CA_S[0],CA_P[0],s/.55),lerp(CA_S[1],CA_P[1],s/.55)]:[lerp(620-CA_P[0],CA_E[1][j][0],ez((s-.55)/.45)),lerp(CA_P[1],CA_E[1][j][1],ez((s-.55)/.45))];
-  g1+=dot(ls[0],ls[1],5.5,C.ca,"#1f5f2a",caFade)+dot(rs[0],rs[1],5.5,C.ca,"#1f5f2a",caFade);}
+  g1+=dot(ls[0],ls[1],5.2,C.ca,"#1f5f2a",caFade)+dot(rs[0],rs[1],5.2,C.ca,"#1f5f2a",caFade);}
  /* postsynaptic glow, receptors, sodium ions */
- const ro=T<7?0:T<7.35?(T-7)/.35:T<8.6?1:T<9?1-(T-8.6)/.4:0;
+ const ro=T<7?0:T<7.35?(T-7)/.35:T<8.35?1:T<8.8?1-(T-8.35)/.45:0;
  const gop=T<7?0:T<8.4?1:T<9.2?1-(T-8.4)/.8:0;
  if(gop>0&&T>=7.12){const rv=ez(cl((T-7.1)/.9));
-  g2+=`<g transform="${POST}" opacity="${n1(gop*100)/100}" class="glow-post"><path d="M262 240Q204 240 146 236C120 238 100 248 100 262V600" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 240Q320 240 378 236C404 238 424 248 424 262V600" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;}
- RX.forEach(x=>{g2+=receptor(x,ro,0);});
- if(ro>0){RX.forEach(x=>{g2+=arrow(x,298,x,370,C.na,ro*.95,2.4,26);});}
+  g2+=`<g opacity="${n1(gop*100)/100}" class="glow-post">`+POSTGLOW.map(d=>`<path d="${d}" pathLength="100" stroke-dasharray="${n1(rv*100)} 200" fill="none" stroke="${C.glow}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join("")+`</g>`;}
+ RX.forEach(x=>{g2+=receptor(x,ro);});
+ if(ro>0){RX.forEach(x=>{g2+=arrow(x,282,x,372,C.na,ro*.95,1.8,24);});}
  const naFade=T<9.3?1:cl(1-(T-9.3)/.5);
  RX.forEach((x,r)=>{for(let j=0;j<3;j++){const s=cl((T-7.25-.08*(r*3+j))/.5);if(s<=0||naFade<=0)continue;
-   const st=[x-8+8*j,298-6*(j%2)],pr=[x,330],pr2=[x,350],en=NA_END[r][j];let pos;
+   const st=[x-9+9*j,282-7*(j%2)],pr=[x,312],pr2=[x,340],en=NA_END[r][j];let pos;
    if(s<.35)pos=[lerp(st[0],pr[0],s/.35),lerp(st[1],pr[1],s/.35)];else if(s<.65)pos=[lerp(pr[0],pr2[0],(s-.35)/.3),lerp(pr[1],pr2[1],(s-.35)/.3)];else pos=[lerp(pr2[0],en[0],ez((s-.65)/.35)),lerp(pr2[1],en[1],ez((s-.65)/.35))];
-   g2+=dot(pos[0],pos[1],5.5,C.na,"#143f70",naFade);}});
- /* enzyme */
- const act=T>8.2&&T<8.95;
- g2+=`<path d="M322 286L340.9 271.2A24 24 0 1 0 340.9 300.8Z" fill="${act?"#c3cde2":"#d9dfe8"}" stroke="#56657a" stroke-width="${act?4:3}" stroke-linejoin="round"/>`;
+   g2+=dot(pos[0],pos[1],4.6,C.na,"#143f70",naFade);}});
+ /* enzyme: a disc with a wedge-shaped mouth */
+ const act=T>8.25&&T<9,mx=E[0]+ER*Math.cos(33*D2R),my=ER*Math.sin(33*D2R);
+ g2+=`<path d="M${E[0]} ${E[1]}L${n1(mx)} ${n1(E[1]-my)}A${ER} ${ER} 0 1 0 ${n1(mx)} ${n1(E[1]+my)}Z" fill="${act?"#c3cde2":"#d9dfe8"}" stroke="#56657a" stroke-width="${act?4:3}" stroke-linejoin="round"/>`;
  /* acetylcholine */
- for(let i=0;i<6;i++){const q=achPos(i,T);if(q)g2+=dot(q[0],q[1],n1(lerp(3.6,5,cl((T-4.2)/.3))),C.ach);}
+ const sc=lerp(.5,1,cl((T-4.2)/.3));
+ for(let i=0;i<6;i++){const q=achPos(i,T);if(q)g2+=slice(q[0],q[1],achAng(i,T),sc);}
  /* hydrolysis products and their return */
  for(let i=0;i<6;i++){
-  if(T<TA(i)||T>=10)continue;
-  const sp=ez(cl((T-TA(i))/.28));let c,e;
-  if(T<9){c=[lerp(M[0],CH0[i][0],sp),lerp(M[1],CH0[i][1],sp)];e=[lerp(M[0],AC0[i][0],sp),lerp(M[1],AC0[i][1],sp)];}
+  if(T<TS(i)||T>=10)continue;
+  const sp=ez(cl((T-TS(i)-.04)/.3)),ra=T<9?sp:1,c0=[M[0]+CRC,M[1]],e0=[M[0]+TIPC,M[1]];let c,e;
+  if(T<9){const wp=(P0,W,P1)=>sp<.45?[lerp(P0[0],W[0],sp/.45),lerp(P0[1],W[1],sp/.45)]:[lerp(W[0],P1[0],(sp-.45)/.55),lerp(W[1],P1[1],(sp-.45)/.55)];
+   c=wp(c0,[324,276],CH0[i]);e=wp(e0,[324,282],AC0[i]);}
   else{const s=cl((T-9-.07*i)/.55),v=VSTART[i<3?0:1],j=i%3,F=[v[0]-7+7*j,v[1]-4+4*(j%2)],F2=[v[0]-3+7*j,v[1]+6-3*(j%2)];
-   const route=(P0,Fn,dx)=>{const w1=[316+dx,226],w2=[310+dx,184];if(s<.4){const t=s/.4;return [lerp(P0[0],w1[0],t),lerp(P0[1],w1[1],t)];}if(s<.7){const t=(s-.4)/.3;return [lerp(w1[0],w2[0],t),lerp(w1[1],w2[1],t)];}const t=ez((s-.7)/.3);return [lerp(w2[0],Fn[0],t),lerp(w2[1],Fn[1],t)];};
-   c=route(CH0[i],F,-12);e=route(AC0[i],F2,4);}
+   const route=(P0,Fn,dx)=>{const w1=[316+dx,240],w2=[316+dx,188];if(s<.4){const t=s/.4;return [lerp(P0[0],w1[0],t),lerp(P0[1],w1[1],t)];}if(s<.7){const t=(s-.4)/.3;return [lerp(w1[0],w2[0],t),lerp(w1[1],w2[1],t)];}const t=ez((s-.7)/.3);return [lerp(w2[0],Fn[0],t),lerp(w2[1],Fn[1],t)];};
+   c=route(CH0[i],F,0);e=route(AC0[i],F2,14);}
   const fo=T<9.72?1:cl(1-(T-9.72)/.26);
-  g2+=dot(c[0],c[1],4.2,C.cho,C.choS,fo)+sq(e[0],e[1],7.6,C.eth,C.ethS,fo);
+  g2+=crustPiece(c[0],c[1],fo,RC[i]*ra)+tipPiece(e[0],e[1],fo,RT[i]*ra);
  }
  /* labels that depend on the step */
  const L=(x,y,t,o,anc,col)=>o>.02?`<text x="${x}" y="${y}"${anc?` text-anchor="${anc}"`:""} fill="${col||C.ink}"${o<1?` opacity="${n1(o*100)/100}"`:""}>${t}</text>`:"";
  const caO=T>2.05&&T<4.05?1:0;
- lb+=L(103.6,200,"Ca\u00b2\u207a",caO,"end",C.ca)+L(516.4,200,"Ca\u00b2\u207a",caO,null,C.ca);
- const achO=T>=4.3&&T<8.4?1:T>=8.4&&T<8.6?1-(T-8.4)/.2:0;
- lb+=L(432,242,"acetylcholine",achO);
- const prO=T>=8.6&&T<9.15?1:0;
- lb+=L(432,224,"choline",prO)+L(432,256,"ethanoic acid",prO);
- lb+=L(374,452,"Na\u207a",T>=7.25&&T<9.3?1:0,"middle",C.na);
+ lb+=L(78,188,"Ca\u00b2\u207a",caO,"end",C.ca)+L(542,188,"Ca\u00b2\u207a",caO,null,C.ca);
+ const achO=T>=4.3&&T<8.5?1:T>=8.5&&T<8.7?1-(T-8.5)/.2:0;
+ lb+=L(432,238,"acetylcholine",achO);
+ const prO=T>=8.9&&T<9.3?1:0;
+ lb+=L(426,234,"choline",prO)+L(426,266,"ethanoic acid",prO);
+ lb+=L(360,444,"Na\u207a",T>=7.25&&T<9.3?1:0,"middle",C.na);
  return {g1,g2,lb,T};
 }
 
 /* ---------- static figure ---------- */
-const BULBP="M244 -6V40C244 66 140 70 132 122C128 160 136 186 150 198Q262 210 374 198C388 186 396 160 392 122C384 70 280 66 280 40V-6Z";
-const POSTP="M100 600V262C100 248 120 238 146 236Q262 244 378 236C404 238 424 248 424 262V600Z";
-const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="22"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcedf4"/></linearGradient></defs>`+
- `<g transform="${BULB}"><path d="${BULBP}" fill="#ebe3f4" stroke="#79568a" stroke-width="3.64" stroke-linejoin="round"/></g><g id="d1"></g>`+
- `<g transform="${POST}"><path d="${POSTP}" fill="#dcedf4" stroke="#3a789b" stroke-width="3.64" stroke-linejoin="round"/></g><g id="d2"></g>`+
- `<text x="334" y="38" fill="#4d3566">presynaptic neurone</text><text x="14" y="112" fill="${C.ink}">calcium ion</text><text x="14" y="144" fill="${C.ink}">channel</text><path d="M128 138L185.6 164" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
- `<text x="270" y="108" text-anchor="middle" fill="${C.ink}">vesicle</text><text x="466" y="304" fill="${C.ink}">synaptic</text><text x="466" y="336" fill="${C.ink}">cleft</text>`+
- `<text x="290" y="296" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><text x="322" y="372" text-anchor="end" fill="${C.ink}">receptor</text><text x="310" y="546" text-anchor="middle" fill="#1f5a75">postsynaptic neurone</text><g id="dl"></g>`;
+const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" y1="-26" x2="0" y2="22"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcedf4"/></linearGradient></defs>`+
+ `<path d="${BULBP}" fill="#ebe3f4" stroke="#79568a" stroke-width="3.4" stroke-linejoin="round"/><g id="d1"></g>`+
+ `<path d="${POSTP}" fill="#dcedf4" stroke="#3a789b" stroke-width="3.4" stroke-linejoin="round"/><g id="d2"></g>`+
+ `<text x="332" y="38" fill="#4d3566">presynaptic neurone</text><text x="8" y="112" fill="${C.ink}">calcium ion</text><text x="8" y="144" fill="${C.ink}">channel</text><path d="M118 142L157 153" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
+ `<text x="262" y="108" text-anchor="middle" fill="${C.ink}">vesicle</text><text x="16" y="298" fill="${C.ink}">synaptic</text><text x="16" y="330" fill="${C.ink}">cleft</text>`+
+ `<text x="294" y="244" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><text x="284" y="356" text-anchor="end" fill="${C.ink}">receptor</text><text x="404" y="520" fill="#1f5a75">postsynaptic</text><text x="404" y="552" fill="#1f5a75">neurone</text><g id="dl"></g>`;
 
 /* ---------- questions ---------- */
 let gateSel=-1,gateChecked=false;
@@ -390,15 +450,13 @@ function showGate(){
  if(!A.gate||!q){box.hidden=true;box.innerHTML="";return;}
  if(box.dataset.q===q.id&&!box.hidden)return;
  gateSel=-1;gateChecked=false;box.dataset.q=q.id;box.hidden=false;
- box.innerHTML=`<fieldset class="q"><legend><span class="badge">Predict before step ${A.k+1}</span><br>${q.stem}</legend><div id="gopts">`+
+ box.innerHTML=`<fieldset class="q"><legend><span class="badge">Predict first</span><br>${q.stem}</legend><div id="gopts">`+
   q.order.map((oi,pos)=>`<label class="opt" data-pos="${pos}"><input type="radio" name="gq" value="${oi}"><span class="otext">${q.opts[oi][0]}<span class="mark"></span></span></label>`).join("")+
-  `</div><div class="row"><button type="button" class="btn primary" id="gcheck" disabled>Check</button><button type="button" class="btn small" id="ghint" aria-expanded="false" aria-controls="ghinttext">Hint</button><a class="btn small" id="greteach" href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Reteach (opens the Learn lesson in a new tab)</a><button type="button" class="btn small" id="gskip">Skip and watch</button></div><p class="hint" id="ghinttext" hidden><b>Hint:</b> ${q.hint}</p><div id="gfb" aria-live="polite"></div></fieldset>`;
+  `</div><div class="row" id="grow"><button type="button" class="btn primary" id="gcheck" disabled>Check</button></div><div id="gfb" aria-live="polite"></div></fieldset>`;
  box.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{gateSel=+i.value;$("#gcheck").disabled=gateChecked;}));
- $("#ghint").onclick=()=>{const h=$("#ghinttext"),o=h.hidden;h.hidden=!o;$("#ghint").setAttribute("aria-expanded",String(o));};
  $("#gcheck").onclick=checkGate;
- $("#gskip").onclick=()=>endGate(false);
  try{box.querySelector("input").focus({preventScroll:true});}catch(e){}
- try{box.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});}catch(e){}
+ try{$(".figcard").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});}catch(e){}
 }
 function checkGate(){
  if(gateSel<0||gateChecked)return;const q=QS[A.k],ok=gateSel===0;gateChecked=true;
@@ -407,8 +465,8 @@ function checkGate(){
  box.querySelectorAll(".opt").forEach(l=>{const v=+l.querySelector("input").value;l.classList.add("out");l.querySelector("input").disabled=true;
   if(v===0){l.classList.add("right");l.querySelector(".mark").textContent="Correct answer";}
   if(v===gateSel&&v!==0){l.classList.add("wrong");l.querySelector(".mark").textContent="Your answer";}});
- $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p><b>Correct answer:</b> ${q.opts[0][0]}</p><p>${q.opts[0][1]}</p>`}<p><button type="button" class="btn primary" id="gcont">Continue and watch step ${A.k+1}</button></p></div>`;
- $("#gcheck").disabled=true;$("#gskip").hidden=true;
+ $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p><b>Correct answer:</b> ${q.opts[0][0]}</p><p>${q.opts[0][1]}</p><p><a href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}<p><button type="button" class="btn primary" id="gcont">Continue and watch step ${A.k+1}</button></p></div>`;
+ $("#grow").hidden=true;
  $("#gcont").onclick=()=>endGate(true);
  renderList();ui();
  try{$("#gcont").focus({preventScroll:true});}catch(e){}
@@ -461,12 +519,20 @@ function ui(){
  $("#splay").disabled=A.gate;
  document.querySelectorAll("#jump button").forEach((b,i)=>{b.setAttribute("aria-current",i===A.k?"step":"false");b.classList.toggle("sel",i===A.k);});
 }
-let lastCap="";
+let lastCap="",lastBan="";
+function banner(){
+ const n=`Step ${A.k+1} of ${STEPS.length}`,t=A.gate?"Predict what happens next":STEPS[A.k].t,key=n+"|"+t;
+ $("#bn").textContent=n;$("#bt").textContent=t;
+ const bars=$("#bar").children;for(let i=0;i<bars.length;i++){bars[i].className=i<A.k?"on":i===A.k?"cur":"";}
+ if(lastBan&&key!==lastBan&&!RM){const b=$("#banner");b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash");}
+ lastBan=key;
+}
 function say(){
  const s=STEPS[A.k];
- const html=A.gate?`<p class="stepn">Step ${A.k+1} of ${STEPS.length}</p><h3>Predict what happens next</h3><p>Answer the question below. The step plays after you check your answer.</p>`:`<p class="stepn">Step ${A.k+1} of ${STEPS.length}</p><h3>${s.t}</h3><p>${s.c}</p><p class="tip"><b>Exam tip:</b> ${s.tip}</p>`;
+ const html=A.gate?`<h3 class="sr-only">Step ${A.k+1} of ${STEPS.length}: predict what happens next</h3>`:`<h3 class="sr-only">Step ${A.k+1} of ${STEPS.length}: ${s.t}</h3><p>${s.c}</p><p class="tip"><b>Exam tip:</b> ${s.tip}</p>`;
  $("#scap").classList.toggle("short",A.gate);
  if(html!==lastCap){lastCap=html;$("#scap").innerHTML=html;}
+ banner();
  $("#ssvg").setAttribute("aria-label",A.gate?`Cholinergic synapse, step ${A.k+1} of ${STEPS.length}: waiting for your prediction.`:`Cholinergic synapse, step ${A.k+1} of ${STEPS.length}: ${s.t}.`);
 }
 function draw(){
@@ -480,7 +546,7 @@ function tick(ts){
   A.p=Math.min(1,A.p+dt/STEPS[A.k].dur);
   if(A.p>=1){
    A.play=false;
-   if(A.all&&A.k<STEPS.length-1){A.wait=700;}
+   if(A.all&&A.k<STEPS.length-1){A.wait=1700;}
    else{say();ui();}
   }
   draw();
@@ -494,13 +560,14 @@ function tick(ts){
 /* ---------- start ---------- */
 function build(){
  $("#ssvg").innerHTML=SVGS;
+ $("#bar").innerHTML=STEPS.map(()=>"<i></i>").join("");
  $("#jump").innerHTML=STEPS.map((s,i)=>`<li><button type="button" class="chip" data-k="${i}" aria-label="Go to step ${i+1}: ${s.t}">${i+1}</button></li>`).join("");
  document.querySelectorAll("#jump button").forEach(b=>b.onclick=()=>jump(+b.dataset.k));
  $("#sback").onclick=toBack;$("#snext").onclick=toNext;$("#splay").onclick=toPlay;$("#sreset").onclick=toReset;
  renderList();draw();say();showGate();ui();
  requestAnimationFrame(tick);
 }
-window.__syn={A,STEPS,QS,runDone,frame,achPos,vesicleCentre,fuse,DB,DOMES,RX,M,CH0,AC0,jump:k=>jump(k),at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
+window.__syn={A,STEPS,QS,runDone,frame,achPos,achAng,vesicleCentre,fuse,DB,DOMES,RX,M,MC,BIND,CH0,AC0,jump:k=>jump(k),at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;draw();say();ui();},checked:()=>ST.checked};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 </script>
