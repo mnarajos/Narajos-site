@@ -12,16 +12,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "Changing one amino acid can change where hydrogen bonds, ionic bonds and disulfide bridges form between R groups, so the tertiary structure and active site can change."
 ],
 "a1-enzfactors": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"At high substrate concentration, active sites can become saturated, limiting the reaction rate.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Competitive inhibitors bind active sites; non-competitive inhibitors bind elsewhere and change the active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzfactors2": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"Competitive inhibitors bind active sites; increasing substrate concentration reduces their effect.",
+"Non-competitive inhibitors bind elsewhere and change the active site; more substrate does not overcome their effect.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzymes": [
 "Enzymes lower activation energy and are not used up in the reactions they catalyse.",
