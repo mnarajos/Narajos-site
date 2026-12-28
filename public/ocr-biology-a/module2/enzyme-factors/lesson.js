@@ -19,9 +19,9 @@ window.OcrEnzymeFactorsCopy = {
     "qs": []
   },
   "takeHome": [
-    "Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-    "High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-    "A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-    "The initial rate is the gradient of a tangent drawn at time 0."
+    "At high substrate concentration, active sites can become saturated, limiting the reaction rate.",
+    "High temperature or extreme pH can denature enzymes by disrupting bonds and changing the active site.",
+    "Competitive inhibitors bind active sites; increasing substrate concentration reduces their effect.",
+    "Non-competitive inhibitors bind elsewhere and change the active site; more substrate does not overcome their effect."
   ]
 };
