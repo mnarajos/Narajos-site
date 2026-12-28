@@ -9,7 +9,7 @@ window.OcrModelCellCopy = {
       "The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.",
       "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may not supply inner cells fast enough, and the diffusion distance to those cells is longer.",
       "Many larger organisms have <b>specialised exchange surfaces</b> (such as gills, lungs or villi) and <b>mass transport</b> systems. Some organisms have a <b>flattened shape</b> that shortens diffusion distances.",
-      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
+      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained. Root hair cells provide a large surface area; alveoli have thin walls. Ventilation and blood flow help maintain gradients at alveoli and gills.",
       "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature.",
       "In a model-cell investigation, agar cubes containing an indicator are placed in a suitable solution. The changing colour gives an estimate of how far the solution has penetrated.",
       "Measure the time for the colour change to reach the centre of cubes of different sizes. Keep solution composition and concentration, temperature, solution volume and agar composition the same, and repeat each size.",
@@ -22,7 +22,7 @@ window.OcrModelCellCopy = {
   },
   "takeHome": [
     "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may be too slow to supply inner cells.",
-    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained concentration gradient.",
+    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Root hair cells provide a large surface area, alveoli have thin walls, and ventilation and blood flow help maintain concentration gradients at alveoli and gills.",
     "Small mammals can lose heat quickly relative to body mass in cool conditions, increasing the metabolic heat needed to maintain body temperature.",
     "Compare surface area to volume ratios, not total surface areas.",
     "Model-cell investigations can compare how long a colour change takes to reach the centre of agar cubes; control conditions and repeat measurements. Agar is a limited model of a living cell."
