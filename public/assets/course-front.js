@@ -25,11 +25,14 @@
  function label(text,gap){
   return '<p class="cf-label'+(gap?' cf-gap':'')+'">'+text+'</p>';
  }
- function flashcards(href){
+ // When cards are due, the card says how many and goes straight to them, so no second bar is needed.
+ function flashcards(href,due){
+  var n=due&&due.count||0, note=n?n+(n===1?" flashcard":" flashcards")+" to review today":"Practise little and often.";
+  if(n)href=due.href;
   // The link is named "Flashcards"; the line under it is read as its description.
   return '<a class="cf-flash" href="'+href+'" aria-labelledby="cf-flash-name" aria-describedby="cf-flash-note">'+cards+
    '<span class="cf-flash-text"><strong id="cf-flash-name">Flashcards</strong>'+
-   '<small id="cf-flash-note">Practise little and often.</small></span><span class="cf-flash-arrow" aria-hidden="true">→</span></a>';
+   '<small id="cf-flash-note">'+note+'</small></span><span class="cf-flash-arrow" aria-hidden="true">→</span></a>';
  }
  function drawing(key){
   return drawings[key]?'<span class="cf-drawing" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">'+drawings[key]+'</svg></span>':"";

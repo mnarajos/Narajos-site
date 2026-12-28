@@ -155,13 +155,13 @@ export const priorityCatchup = {
       visual: grid,
       earlier: ["Resistance, current, and electrical power","circuit-resistance"],
       model: ["Compare two lines carrying 24 kW", [
-        "Use P = VI, so I = ⟦P|V⟧. Convert 24 kW to 24,000 W.",
+        "Rearrange P = VI to give: I = ⟦P|V⟧. Convert 24 kW to 24,000 W.",
         "At 2,000 V the current is 12 A. At 12,000 V the current is 2 A.",
         "For the same cable resistance, heating power is I²R. The 2 A line transfers less energy to the surroundings each second.",
         "Step-up transformers raise the transmission potential difference. Step-down transformers lower it before consumers use the supply."
       ], ["What stays the same in the comparison?","The transmitted power","The comparison fixes power so you can examine the effect of voltage on current.",
         ["The current","Dividing the same power by a larger voltage gives a smaller current."],["The voltage","The two transmission voltages are different."]]],
-      guide: ["Use I = ⟦P|V for each line⟧. Compare the results for cables with the same resistance.",
+      guide: ["For each line, use: I = ⟦P|V⟧. Compare the results for cables with the same resistance.",
         ["Two lines transmit 36 kW at 3 kV and 9 kV. Which comparison is correct?","12 A at 3 kV and 4 A at 9 kV.",
           "⟦36,000|3,000⟧ = 12 and ⟦36,000|9,000⟧ = 4.",
           ["4 A at 3 kV and 12 A at 9 kV.","Power is fixed, so current falls as potential difference rises."],
@@ -173,7 +173,7 @@ export const priorityCatchup = {
       retry: ["Two equal-resistance cables carry 4 A and 8 A. Which has greater heating power?","The 8 A cable.","Heating power increases with I² at fixed R.",
         ["The 4 A cable.","Lower current reduces heating at the same resistance."]],
       higher: ["Higher Tier","An ideal transformer has a 500 V primary carrying 12 A and a 3,000 V secondary. Find the secondary current. If each current flowed in an identical cable, compare the heating powers.",
-        "Primary power equals secondary power in this model. The secondary current is ⟦500 × 12|3,000⟧ = 2 A. At equal cable resistance, 12 A would produce ⟦12²|2²⟧ = 36 times as much heating power."]
+        "Primary power equals secondary power in this model. Secondary current: ⟦500 × 12|3,000⟧ = 2 A. At equal cable resistance, compare 12 A with 2 A: ⟦12²|2²⟧ = 36. So 12 A would produce 36 times as much heating power."]
     }),
 
   "solution-concentration": sequence(10,"C3","Concentration in g/dm³",
@@ -200,7 +200,7 @@ export const priorityCatchup = {
       retry: ["Two 0.5 dm³ samples contain 5 g and 10 g of solute. Which is more concentrated?","The sample with 10 g.",
         "At the same volume, more solute means a greater mass concentration.",["The sample with 5 g.","At equal volumes, compare solute masses directly."]],
       higher: ["Higher Tier","A student dilutes 100 cm³ of a 30 g/dm³ solution to 250 cm³ without losing solute. Find the new concentration.",
-        "12 g/dm³. Concentration = ⟦mass|volume⟧, so mass = concentration × volume = 30 × 0.100 = 3 g. The new concentration is ⟦3|0.250⟧ = 12 g/dm³."]
+        "12 g/dm³. Find the mass first: mass = concentration × volume = 30 × 0.100 = 3 g. New concentration: ⟦3|0.250⟧ = 12 g/dm³."]
     }),
 
   "current-potential-difference": sequence(10,"P2","The current–potential difference practical",
@@ -259,7 +259,7 @@ export const priorityCatchup = {
       visual: pairedMotion,
       earlier: ["Resultant forces and motion","forces-motion"],
       model: ["Read the axis, choose the change, divide by time",[
-        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Speed = ⟦distance|time⟧ = ⟦4|2⟧ = 2 m/s. On the horizontal section, distance stays fixed.",
+        "Distance–time: on the first graph the distance rises from 0 to 4 m in 2 s. Divide distance by time: ⟦4|2⟧ = 2 m/s. On the horizontal section, distance stays fixed.",
         "Velocity–time: on the second graph velocity stays at 2 m/s for the first 2 s. A zero gradient means zero acceleration, while the object is moving.",
         "On the final section, acceleration = ⟦change in velocity|time⟧ = ⟦0 − 2|2⟧ = −1 m/s²."
       ], ["What does the first graph’s horizontal section show?","The object is stationary.","The distance reading does not change.",

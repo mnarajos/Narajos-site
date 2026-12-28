@@ -1,4 +1,4 @@
-// The "flashcards to review today" bar: shown on a course's home and topic pages only when cards are due,
+// Due flashcards: the front page's Flashcards card says how many; topic pages show a bar only when cards are due,
 // leads straight into the review, can be hidden for the day, and never appears on the review screen itself.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -29,7 +29,13 @@ try {
     ids = (await page.evaluate(key => { const set = JSON.parse(localStorage.getItem(key)); return set.original || set.queue; }, course.active)).slice(0, 3);
     await page.evaluate(key => localStorage.removeItem(key), course.active);
     await page.evaluate(([engine, ids]) => { const e = KeystoneReview.open(engine); for (const id of ids) e.mark(id, false, Date.now() - 2 * 86400000); }, [course.engine, ids]);
-    for (const [where, url] of [["home", course.home], ["topic", course.topic], ["unit", course.unit]].filter(([, url]) => url)) {
+    // The front page has one Flashcards card, which says how many are due and goes straight to them.
+    await page.goto(base + course.home); await page.reload(); const card = page.locator(".cf-flash");
+    await card.filter({ hasText: "3 flashcards to review today" }).waitFor();
+    assert.equal(await card.getAttribute("href"), course.review, course.name + " home card");
+    assert.equal(await bar.count(), 0, course.name + ": no second reminder on the front page");
+    if (shots) await page.screenshot({ path: shots + "/reminder-" + course.name.toLowerCase().replace(/\W+/g, "-") + ".png" });
+    for (const [where, url] of [["topic", course.topic], ["unit", course.unit]].filter(([, url]) => url)) {
       await page.goto(base + url); await page.reload(); await bar.waitFor();
       assert.equal((await bar.locator("strong").innerText()).trim(), "3 flashcards to review today", course.name + " " + where);
       assert.equal(await bar.locator("a").getAttribute("href"), course.review, course.name + " " + where);
@@ -38,18 +44,17 @@ try {
       await page.addScriptTag({ content: axe.source });
       const results = await page.evaluate(() => window.axe.run(document.querySelector(".kr-remind"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } }));
       assert.deepEqual(results.violations.map(v => v.id), [], course.name + " " + where + ": no accessibility violations in the bar");
-      if (shots && where === "home") await page.screenshot({ path: shots + "/reminder-" + course.name.toLowerCase().replace(/\W+/g, "-") + ".png" });
     }
     // It leads straight into the review, where the bar is not shown.
     await bar.locator("a").press("Enter"); await page.locator("#kr-input, #kr-reveal").first().waitFor();
     assert.equal(await bar.count(), 0, course.name + ": no bar on the review screen");
     // "×" hides it for the rest of the day, on every page, and keeps keyboard focus on the page.
     await page.evaluate(key => localStorage.removeItem(key), course.active);
-    await page.goto(base + course.home); await page.reload(); await bar.waitFor();
+    await page.goto(base + course.topic); await page.reload(); await bar.waitFor();
     await bar.getByRole("button", { name: "Hide this reminder for today" }).press("Enter");
     assert.equal(await bar.count(), 0);
     assert.notEqual(await page.evaluate(() => document.activeElement === document.body), true, course.name + ": focus is not lost when the bar is hidden");
-    await page.goto(base + course.topic); await page.reload(); await page.locator("h1").first().waitFor();
+    await page.goto(base + (course.unit || course.topic)); await page.reload(); await page.locator("h1").first().waitFor();
     assert.equal(await bar.count(), 0, course.name + ": hidden for the day on other pages too");
     // The next day it is back.
     await page.evaluate(() => { for (const key of Object.keys(localStorage)) if (/flashcard-reminder-hidden/.test(key)) localStorage.setItem(key, "2000-1-1"); });
@@ -57,5 +62,5 @@ try {
     assert.deepEqual(errors, [], course.name);
     await context.close();
   }
-  console.log("Flashcard reminder checks passed: A-level, GCSE and Human Biology home, subject or unit, and topic pages at 390px, keyboard, hide for the day.");
+  console.log("Flashcard reminder checks passed: A-level, GCSE and Human Biology front-page card, subject or unit and topic pages at 390px, keyboard, hide for the day.");
 } finally { await browser.close(); server.close(); }

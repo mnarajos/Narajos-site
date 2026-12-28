@@ -46,7 +46,7 @@ assert(!JSON.stringify(D).match(/set assignment task|complete.*coursework|submit
 load("assets/course-front.js");
 load("human-biology/app.js");
 assert.equal(window.KeystoneHumanApp.stats().cards,cards.length,"F170 app count differs from source data");
-assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Human Biology · Cambridge OCR AAQ")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Cambridge OCR AAQ")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
 location.hash="#topics";listeners.hashchange();
 assert(main.innerHTML.includes("Explore the specification")&&main.innerHTML.includes("Basics of microbiology"));
 for(const area of D.areas){

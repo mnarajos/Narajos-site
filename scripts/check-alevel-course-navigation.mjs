@@ -67,7 +67,7 @@ try {
     await activate(page.locator('main a[href="/alevel/"]'));
     await heading(frontHeading);
     assert.match(await main.locator('.cf-greet').innerText(),/^Good (morning|afternoon|evening)$/);
-    assert.equal(await main.locator('.cf-sub').innerText(),'A-level Biology');
+    assert.equal(await main.locator('.cf-sub').count(),0,'the course name is in the top bar only');
     await capture('course');
     await checkAccessibility();
     const shortcutLinks=shortcuts.getByRole('link');

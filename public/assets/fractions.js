@@ -127,7 +127,7 @@
 
 
   /* "/" used as division: 1/4, 7/16, m/V, E/t, 1/time. Units (m/s, g/dm³, N/kg) and alternatives (a/an) are left alone. */
-  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t".split(" "));
+  var UNITS = new Set("m s kg g mol dm cm mm µm nm l L min h N J W V A kJ mmol µmol mg ml mL dL Pa Hz C K ms µs kW kPa MJ ha yr t Ω".split(" "));
   var NOT_MATHS = new Set(["a/an", "A/An", "and/or", "w/o", "b/c"]);
   var SLASH = /(?<![\w/.²³⁻])(\d+(?:[ ,]\d{3})*|[A-Za-zρΔ]{1,2})\/(\d+(?:[ ,]\d{3})*|[A-Za-z]{1,2}|time)(?![\w/²³⁻(]|\.\d)/g;
   var MATHS = /[=×+−÷]|P\(|probab|ratio|fraction|chance/i;
@@ -224,6 +224,8 @@
     while (box.nextSibling) frag.removeChild(box.nextSibling);
     box.appendChild(document.createTextNode(" ")); box.appendChild(next);
     var after = node.nextSibling; /* the block ends the line, so drop the line break that followed the value */
+    /* The full stop can be left in the next piece of text, where it would start a line on its own. */
+    if (after && after.nodeType === 3 && /^[.,;:!?](\s|$)/.test(after.nodeValue)) after.nodeValue = after.nodeValue.replace(/^[.,;:!?]\s*/, "");
     if (after && after.nodeType === 3 && /^[ \t]*\n/.test(after.nodeValue) && /^(pre|break-spaces)/.test(getComputedStyle(node.parentNode).whiteSpace)) after.nodeValue = after.nodeValue.replace(/^[ \t]*\n/, "");
   }
   /* Reaction equations sit on their own line and wrap only before "+" or the arrow. */
@@ -302,7 +304,11 @@
     var lead=text.slice(0,start), tail=text.slice(start+core.length);
     var inlineEl=function(n){return n && n.nodeType===1 && n.nodeName!=='BR' && /^inline/.test(getComputedStyle(n).display) && !/(^| )(frac-eq|rxn-eq)( |$)/.test(n.className);};
     if (!/(^|[.:;!?\n])\s*((then|so|use|and)\s+)?$/i.test(lead) || !/^\s*($|[.:;!?,\n])/.test(tail)) return;
-    if ((!lead.trim() && inlineEl(tn.previousSibling)) || (!tail.trim() && inlineEl(tn.nextSibling))) return;
+    /* units-together.js may have moved this text into its own wrapper, so look past the wrapper for the neighbours.
+       Without this, a sentence that was kept whole is broken up a moment after it appears. */
+    var host=tn.parentNode.classList&&tn.parentNode.classList.contains('units-together-host')?tn.parentNode:null;
+    var before=tn.previousSibling||(host&&host.previousSibling), after=tn.nextSibling||(host&&host.nextSibling);
+    if ((!lead.trim() && inlineEl(before)) || (!tail.trim() && inlineEl(after))) return;
     var frag=document.createDocumentFragment();
     if (start) frag.appendChild(document.createTextNode(text.slice(0,start)));
     var block=document.createElement('span');block.className='frac-eq';block.textContent=core;frag.appendChild(block);

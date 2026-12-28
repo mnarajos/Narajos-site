@@ -53,13 +53,13 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Structure matches function", "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."],
    ["Three animal examples", "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that digest proteins around the egg cell. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."],
-   ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells. The photo below shows root hairs on a young plant."]
+   ["Three plant examples", "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A cell in a xylem tube is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A cell in a phloem tube has end walls with pores, so dissolved sugars can pass between the cells. The photo below shows root hairs on a young plant."]
   ],
   watch: "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
   take: [
    "A specialised cell has a structure that suits its function, so it does its job well.",
    "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain protein filaments that slide past one another.",
-   "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
+   "Root hair cells have a large surface area for absorption. The cells in xylem tubes are hollow and strengthened with lignin. The cells in phloem tubes have pores in their end walls."
   ]
  },
  "b1-diff": {

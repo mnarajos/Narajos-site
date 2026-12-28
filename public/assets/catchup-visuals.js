@@ -440,12 +440,12 @@ function render(course,id,worked){
  if(item.check)html+='<details class="kc-visual-check"><summary>'+item.check[0]+'</summary><p>'+item.check[1]+'</p></details>';
  if(item.outside)html+='<details class="kc-visual-check"><summary>Compare with a real tissue section</summary><p>Open the ovary slides. Find a follicle and describe one feature that makes it recognisable. Return to the drawing to locate the tissue in the whole system.</p><p><a href="https://histologyguide.com/slidebox/18-female-reproductive-system.html" target="_blank" rel="noopener noreferrer">Open the virtual slides at Histology Guide (opens in a new tab)</a></p></details>';
  if(item.links&&item.links.length){
-  html+='<div class="kc-simulation-links"><p>Explore this idea in a simulation</p><div class="kc-simulation-actions">';
+  html+='<div class="kc-simulation-links"><p>Simulation</p><div class="kc-simulation-actions">';
   item.links.forEach(function(key){
    var sim=simulations[key];
    if(sim)html+='<a href="'+sim.href+'" target="_blank" rel="noopener noreferrer" class="kc-simulation-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18M5 9V5h6M5 14v5h5"/></svg>'+sim.name+'<span class="kc-visually-hidden"> (opens in a new tab)</span></a>';
   });
-  html+='</div><small>The simulation opens in a new tab, so you can return to this key idea.</small></div>';
+  html+='</div><small>Opens in a new tab.</small></div>';
  }
  if(practice)for(const topic of [practice].flat())html+='<diagram-practice topic="'+topic+'"></diagram-practice>';
  if(video)html+=videoPractice(video);
