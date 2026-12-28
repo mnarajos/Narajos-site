@@ -6,7 +6,8 @@ const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/tests-review.jso
 assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
-const photoQuestions=structuredClone(draft.questions.slice(source.revise.length));photoQuestions[0].q=source.photoQuestions[0].q;photoQuestions[0].fb=source.photoQuestions[0].fb;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
+const photoQuestions=structuredClone(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length));photoQuestions[0].q=source.photoQuestions[0].q;photoQuestions[0].fb=source.photoQuestions[0].fb;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
+assert.match(draft.questions.at(-1).q,/strip.*glucose/i);
 assert.match(draft.questions[source.revise.length].q,/instrument-based numerical estimate/);
 assert.deepEqual(draft.photos,source.photos);
 const comparable=structuredClone(draft.challenge);

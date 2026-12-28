@@ -12,7 +12,8 @@ window.OcrTestsCopy = {
       "<b>Non-reducing sugars</b> (such as sucrose): if Benedict’s stays blue, heat a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict’s reagent again.",
       "<b>Starch</b>: iodine/potassium iodide solution turns from orange to blue-black. <b>Lipids</b>: emulsion test – shake with ethanol, then add water; a white emulsion forms. <b>Proteins</b>: biuret test turns purple.",
       "A dilution series of glucose and a colorimeter give a <b>calibration curve</b>, used to estimate the concentration of an unknown sample within the validated range. The standards, blank and measurement method must match the sample method.",
-      "<b>Interpret the evidence.</b> Use working positive and negative controls. A negative result means the target was not detected under those conditions, not proof that none is present. Benedict’s detects reducing sugars rather than glucose alone; lactose and its hydrolysis products can all give positive results."
+      "<b>Interpret the evidence.</b> Use working positive and negative controls. A negative result means the target was not detected under those conditions, not proof that none is present. Benedict’s detects reducing sugars rather than glucose alone; lactose and its hydrolysis products can all give positive results.",
+      "<b>Reagent test strips</b> can detect particular substances using a colour change. Follow the instructions for the specific strip: a test designed for one substance does not necessarily detect every reducing sugar. Strips are an example alongside the biochemical tests above."
     ],
     "gate": "Biochemical tests can be combined with data and calibration curves in practical questions.",
     "st": 4,
@@ -22,7 +23,8 @@ window.OcrTestsCopy = {
     "Reducing sugars: heat with Benedict's reagent; a coloured precipitate, from green to brick-red, is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
     "Starch: iodine solution turns from orange to blue-black. Lipids: the emulsion test gives a white emulsion. Proteins: the biuret test turns purple.",
     "A dilution series of glucose and a colorimeter give a calibration curve, used to estimate an unknown concentration within the validated range.",
-    "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, can give a coloured precipitate."
+    "For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, can give a coloured precipitate.",
+    "Reagent strips can test for particular substances; check the strip’s instructions and what it detects. Benedict’s detects reducing sugars more broadly."
   ],
   "challenge": {
     "teaching": "<p>Reducing sugars: heat with Benedict’s reagent; a coloured precipitate, from green to brick-red, is a positive result. Non-reducing sugars: if Benedict’s stays blue, boil a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then repeat the Benedict’s test. Starch: iodine/potassium iodide turns blue-black. Lipids: emulsion test gives a white emulsion. Proteins: biuret turns purple. A calibration curve from known glucose concentrations estimates an unknown concentration.</p>",
