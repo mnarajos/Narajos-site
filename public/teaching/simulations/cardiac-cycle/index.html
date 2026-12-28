@@ -91,6 +91,10 @@
   .phasebar .sound.on{opacity:1}
 
   .chips{display:flex;gap:7px;flex-wrap:wrap}
+  /* phones: fixed places for the live readings, so changing numbers cannot move the controls */
+  @media(max-width:600px){ .chips{display:grid;grid-template-columns:1fr 1fr;min-height:101px;align-content:start}
+    .status{min-height:228px;align-content:flex-start}
+    .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
   .chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
   .chip b{font-family:var(--mono)}
@@ -1059,6 +1063,7 @@ function drawGraphECG(){
 }
 
 /* ---------- chips / status / coach ---------- */
+function setHTML(el,html){ if(el.__html!==html){el.__html=html;el.innerHTML=html;} }
 function updatePanels(){
   const m=model(S.phi), cp=corePhaseOf(S.phi);
   document.getElementById("phase-name").textContent = S.scene==="mech" ? mechPhaseLabel() : elecPhaseName();
@@ -1067,25 +1072,25 @@ function updatePanels(){
 
   const chips=document.getElementById("chips");
   if(S.scene==="mech"){
-    chips.innerHTML=
+    setHTML(chips,
       chipHTML(m.avOpen?"open":"shut","#ffd36b","AV valves "+(m.avOpen?"OPEN":"SHUT"))+
       chipHTML(m.slOpen?"open":"shut","#b98bff","SL valves "+(m.slOpen?"OPEN":"SHUT"))+
       chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg")+
       chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg")+
-      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg");
+      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg"));
     const co=(SV*S.hr/1000);
-    document.getElementById("status").innerHTML=
+    setHTML(document.getElementById("status"),
       stat("Ventricular volume",Math.round(m.vol),"mL")+
       stat("EDV",EDV,"mL",2)+stat("ESV",ESV,"mL",2)+
       stat("Stroke volume",SV,"mL",2)+
       stat("Cardiac output",co.toFixed(1),"L/min",2)+
-      msg(cp.short);
+      msg(cp.short));
   } else {
-    chips.innerHTML=
+    setHTML(chips,
       chipHTML(atrialDepol(S.phi)>0.3?"open":"","#ffe14d","Atria "+(atrialDepol(S.phi)>0.5?"depolarised":"resting"))+
       chipHTML(ventDepol(S.ventPhi)>0.3?"open":"","#ffcf3d","Ventricles "+(ventDepol(S.ventPhi)>0.5?"depolarised":"resting"))+
-      chipHTML("","#f0c235", S.block?"AVN blocked":"AVN conducting");
-    document.getElementById("status").innerHTML= msg(elecCoach());
+      chipHTML("","#f0c235", S.block?"AVN blocked":"AVN conducting"));
+    setHTML(document.getElementById("status"), msg(elecCoach()));
   }
   const position=Math.round(S.phi*100);
   if(cycleSlider.dataset.position!==String(position)){
@@ -1122,7 +1127,7 @@ function elecPhaseNameShort(){return elecPhaseName();}
 /* ---------- loop ---------- */
 let last=performance.now();
 function frame(now){
-  const dt=(now-last)/1000; last=now;
+  const dt=Math.min(0.1,(now-last)/1000); last=now;   // a stall must not leap the heart forward
   if(S.running){
     if(S.focus!=null && CORE[S.focus]){       // play just one phase, slowly, on a loop
       const ph=CORE[S.focus], span=Math.min(ph.b,1)-ph.a, secs=3.2;
