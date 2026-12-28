@@ -1,5 +1,9 @@
 # Static scientific diagram audit
 
+## 28 December 2026: rates and equilibrium drawings (GCSE Chemistry Learn)
+
+Six still drawings and one looping animation in six lessons (c6-rate, c6-factors, c6-collision, c6-catalysts, c6-reversible, c6-lechat): gas volume against time in three stages with the initial rate named; one 2 cm cube against eight 1 cm cubes; slow and fast collisions (animation, faster particles collide first and are then bonded); low and high concentration; reaction profile with and without a catalyst; forward and reverse rates meeting; pressure and the ammonia equilibrium. Viewed on phone-width screens and revised from the site owner's feedback. Graph data are made up and particle drawings are not to scale.
+
 ## Resume here — 20 December 2026
 
 The [release checkpoint](#release-reconciliation-after-the-inline-figure-and-rp9-label-updates) records the latest production checks and the current diagram branches. The [change and GIF list](#current-change-and-gif-candidates) groups candidates by teaching purpose. The census is incomplete. Older entries refer to the named revisions; check the newest source-specific entry before changing a diagram.
