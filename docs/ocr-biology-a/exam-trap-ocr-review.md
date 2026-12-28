@@ -1,10 +1,14 @@
 # OCR exam-support evidence review
 
-Working review for the hidden OCR lessons. Preserve copied AQA exercises and their
-attribution while checking OCR evidence; an AQA mark allocation does not prove
-an OCR mark allocation. An original practice question derived from an OCR mark
-scheme is not an actual past-paper question. Entries below record specific checks,
-not a claim that other questions have been reviewed.
+Working review for the hidden OCR lessons. An AQA mark allocation does not prove
+an OCR mark allocation, and an original practice question informed by an OCR
+mark scheme is not an actual past-paper question.
+
+The table records the initial evidence searches and the actions considered at
+that time. Its references to retaining copied AQA exercises are historical and
+have been superseded where the later sections record their removal or
+replacement. For the current retained and removed items, see the lesson files
+and `data/ocr-biology-a/module2/exam-practice-removals.json`.
 
 Additional batch: OCR's past-paper catalogue supplied all three H420 mark
 schemes from June 2022 and June 2023. Those six schemes were searched
