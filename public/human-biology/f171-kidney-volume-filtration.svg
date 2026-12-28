@@ -1,14 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="330" viewBox="0 0 280 330" role="img">
- <rect width="280" height="330" rx="12" fill="#f4f8f7"/>
- <g font-family="system-ui,sans-serif" fill="#233e4c" text-anchor="middle">
-  <text x="140" y="25" font-size="17" font-weight="700">Two different measures</text>
-  <text x="75" y="59" font-size="15">First visit</text><text x="205" y="59" font-size="15">Later visit</text>
-  <path d="M47 82h56l-5 82H52Z M177 82h56l-5 82h-46Z" fill="#fff" stroke="#537a94" stroke-width="2"/>
-  <path d="M50 121h50l-2 41H52Z M180 121h50l-2 41h-46Z" fill="#e8d39c"/>
-  <text x="140" y="194" font-size="15">Similar urine volumes</text>
-  <path d="M20 216h240" stroke="#cbdedb" stroke-width="2"/>
-  <text x="140" y="246" font-size="15">Blood-test evidence:</text>
-  <text x="140" y="271" font-size="15">filtration has fallen</text>
-  <text x="140" y="306" font-size="14">Volume ≠ waste clearance</text>
- </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="192" viewBox="0 0 280 192" role="img" aria-labelledby="title desc">
+<title id="title">What damaged kidneys do</title><desc id="desc">Damaged kidneys filter less blood each day, so urea builds up in the blood.</desc>
+<rect width="280" height="192" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif"><text x="140" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#111">damaged kidneys</text><rect x="30" y="40" width="220" height="54" rx="10" fill="#fbe4dc" stroke="#a9645a" stroke-width="2"/><text x="140" y="63" font-size="14" font-weight="700" text-anchor="middle" fill="#111">less blood is filtered</text><text x="140" y="81" font-size="13" font-weight="400" text-anchor="middle" fill="#111">each day</text><path d="M140 94L140.0 117.0" fill="none" stroke="#111" stroke-width="2" /><path d="M140 126L134.5 115.0L145.5 115.0Z" fill="#111" stroke="none" stroke-width="1" /><rect x="30" y="126" width="220" height="54" rx="10" fill="#ebe4f3" stroke="#73609a" stroke-width="2"/><text x="140" y="149" font-size="14" font-weight="700" text-anchor="middle" fill="#111">urea builds up in the blood</text><text x="140" y="167" font-size="13" font-weight="400" text-anchor="middle" fill="#111">a blood test shows this</text></g></svg>

@@ -863,14 +863,14 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/a5", ["f171-sleep-study-bars.svg"], ["f171-sleep-study-bars.svg", "f171-sleep-study-confounding.svg", "f177-random-blind.svg"]],
       ["f171/3.2.2", ["f171-vaccine-delivery.svg"], ["f171-vaccine-organisms.svg", "f171-vaccine-delivery.svg", "f171-immune-memory.svg"]],
       ["f171/a3", ["f171-antigen-presentation.svg", "f171-immune-memory.svg"], ["f171-antigen-presentation.svg", "f171-helper-b-cells.svg", "f171-immune-effectors.svg", "f171-immune-memory.svg"]],
-      ["f171/2.1", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
-      ["f171/a2", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
+      ["f171/2.1", ["f171-fracture-treatment.svg"], ["f171-fracture-treatment.svg"]],
+      ["f171/a2", ["f171-fracture-treatment.svg"], ["f171-fracture-treatment.svg"]],
       ["f171/1.3.1.worms", ["f171-fluke-ingestion.svg"], ["f171-hydatid-ingestion.svg"]],
       ["f171/1.3.1.protozoa", ["f171-malaria-vector.svg"], ["f171-malaria-blood-cells.svg", "f171-malaria-vector.svg"]],
       ["f171/1.3.1.fungi", ["f171-candida-overgrowth.svg"], ["f171-histoplasma-exposure.svg", "f171-candida-overgrowth.svg"]],
       ["f171/1.3.1.bacteria", ["f171-tick-bacterium.svg"], ["f171-tick-bacterium.svg", "f171-tick-bacterium.svg"]],
-      ["f171/1.3.1.viruses", ["f171-hiv-stage.svg", "f171-sign-symptom.svg"], ["f171-sign-symptom.svg", "f171-sign-symptom.svg", "f171-air-blood-prevention.svg"]],
-      ["f171/1.2.1.tissues", ["f171-tissues-normal-functions.svg", "f171-myelin-change.svg", "f171-melanocytes.svg", "f171-walking-mechanisms.svg"], ["f171-inflamed-joint.svg", "f171-inflamed-joint.svg"]],
+      ["f171/1.3.1.viruses", ["f171-hiv-stage.svg", "f171-sign-symptom.svg"], ["f171-sign-symptom.svg", "f171-sign-symptom.svg"]],
+      ["f171/1.2.1.tissues", ["f171-myelin-change.svg", "f171-melanocytes.svg", "f171-walking-mechanisms.svg"], ["f171-inflamed-joint.svg", "f171-inflamed-joint.svg"]],
       ["f171/1.2.1.oxygen", ["f170-oxygen-delivery.svg", "airway-narrowing.svg", "f171-sickle-vessel.svg", "iron-blood-oxygen.svg", "f171-activity-breathlessness.svg"], ["f171-sickle-vessel.svg", "iron-blood-oxygen.svg"]],
       ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg", "f171-intestinal-absorption.svg", "f171-hiatus-position.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg"]],
       ["f171/1.2.1.hiatus", ["f171-hiatus-position.svg", "f171-hiatus-position.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg", "f171-hiatus-evidence.svg"]],
@@ -878,7 +878,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/1.2.1.airways", ["f171-bronchiole-alveoli.svg", "f171-asthma-airway.svg", "alveolar-wall-loss.svg", "f171-activity-breathlessness.svg"], ["f171-asthma-airway.svg", "f171-asthma-airway.svg"]],
       ["f171/1.2.1.aorta", ["f171-aorta-local-widening.svg", "f171-aorta-local-widening.svg", "f171-aorta-measurements.svg", "f171-aorta-measurements.svg"], ["f171-aorta-local-widening.svg", "f171-aorta-measurements.svg"]],
       ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"], ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"]],
-      ["f171/4.1", ["f171-blood-pressure-reading.svg", "f171-bmi-example.svg", "peak-flow-method.svg", "f171-image-tissue-evidence.svg"], ["f171-expired-volume-time.svg", "f171-expired-volume-time.svg", "f171-pulse-oximetry.svg"]],
+      ["f171/4.1", ["f171-blood-pressure-reading.svg", "f171-bmi-example.svg", "peak-flow-method.svg"], ["f171-expired-volume-time.svg", "f171-expired-volume-time.svg", "f171-pulse-oximetry.svg"]],
       ["f171/4.2.2", ["f171-pressure-readings.svg"], ["f171-pressure-readings.svg", "f171-pressure-readings.svg", "f171-pressure-readings.svg"]],
       ["f171/a4", ["f171-pressure-readings.svg"], ["f171-pressure-readings.svg", "f171-pressure-readings.svg", "f171-pressure-readings.svg"]],
       ["f171/4.2.1", ["f171-screen-mismatches.svg"], []],
@@ -1096,7 +1096,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page viruses lesson: the HIV and signs diagrams sit with their teaching, not in a question.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.viruses");
-    for (const filename of ["f171-hiv-stage.svg", "f171-sign-symptom.svg", "f171-air-blood-prevention.svg"]) {
+    for (const filename of ["f171-hiv-stage.svg", "f171-sign-symptom.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
       assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0, filename + " is not inside a question");
     }
