@@ -6,6 +6,7 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const inventory = read('data/ocr-biology-a/module2/lesson-vocabulary-inventory.json').entries;
 const copied = read('data/ocr-biology-a/module2/dictionary-flashcard-review.json').entries;
 const added = read('data/ocr-biology-a/module2/new-flashcard-review.json');
+const later = read('data/ocr-biology-a/later-lesson-flashcard-review.json');
 const ocr = {window: {}};
 vm.runInNewContext(readFileSync('public/ocr-biology-a/flashcards/cards.js', 'utf8'), ocr);
 const cards = JSON.parse(JSON.stringify(ocr.window.OcrFlashcards.cards));
@@ -15,7 +16,7 @@ vm.runInNewContext(readFileSync('public/alevel/flashcard-data.js', 'utf8'), aqa)
 assert.equal(added.course, 'ocr-biology-a-h420');
 assert.match(added.source, /^https:\/\/www\.ocr\.org\.uk\/Images\//);
 assert(Array.isArray(added.copiedExtras));
-assert.equal(all.length, copied.length + added.copiedExtras.length + added.cards.length);
+assert.equal(all.length, copied.length + added.copiedExtras.length + added.cards.length + later.cards.length);
 for (const item of copied) {
   const [deck, number] = item.aqaCardId.split('-');
   const original = JSON.parse(JSON.stringify(aqa.CARDS[deck][Number(number) - 1]));
@@ -36,6 +37,23 @@ for (const item of added.cards) {
   assert.match(item.evidence, /^OCR H420 specification [236]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }
+for (const item of later.cards) {
+  let entries;
+  const window = {ocrSlug: item.lessonFile.split('/')[3], NarajosVocabularyEngine: {create(config) { entries = config.entries; return {append() {}}; }}};
+  vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
+  const lesson = entries.find(term => term.id === item.lessonId);
+  assert(lesson && lesson.term.toLowerCase() === item.answer, `${item.answer}: source lesson term`);
+  assert.match(item.evidence, /^OCR H420 specification [456]\./);
+  let expected;
+  if (item.kind === 'copied') {
+    const split = item.sourceCard.lastIndexOf('-');
+    expected = JSON.parse(JSON.stringify(aqa.CARDS[item.sourceCard.slice(0, split)][Number(item.sourceCard.slice(split + 1)) - 1]));
+  } else {
+    assert.equal(item.kind, 'lesson');
+    expected = [lesson.meaning, item.answer, []];
+  }
+  assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(expected)).length, 1, `${item.answer}: unchanged source`);
+}
 vm.runInNewContext(readFileSync('public/assets/flashcard-match.js', 'utf8'), ocr);
 const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.rules);
 for (const [typed, answer] of [
@@ -49,7 +67,7 @@ for (const typed of all) {
   assert.equal(matcher.match(typed[1], [typed[1], ...(typed[2] || [])]), 'exact', `${typed[1]}: own answer`);
   for (const target of all) {
     if (typed === target || String(typed[1]).toLowerCase() === String(target[1]).toLowerCase()) continue;
-    assert.notEqual(matcher.match(typed[1], [target[1], ...(target[2] || [])]), 'near', `${typed[1]} must not be accepted as a near spelling of ${target[1]}`);
+    assert.equal(matcher.match(typed[1], [target[1], ...(target[2] || [])]), '', `${typed[1]} must not be accepted as ${target[1]}`);
   }
 }
-console.log(`OCR flashcards: ${copied.length + added.copiedExtras.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);
+console.log(`OCR flashcards: ${copied.length + added.copiedExtras.length} unchanged source cards and ${added.cards.length} new Module 2 cards plus ${later.cards.length} later-lesson cards checked.`);

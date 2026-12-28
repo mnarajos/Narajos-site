@@ -1539,7 +1539,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "In food-chain questions, biomass at a trophic level may refer only to living organisms; follow how the question defines it. Biomass can be measured as the dry mass of tissue or the mass of carbon in a given area.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -9543,7 +9544,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11574,7 +11576,8 @@
       "definition": "A process where a change causes responses that amplify the original change.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15728,7 +15731,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
@@ -17137,7 +17141,8 @@
       "definition": "A molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17225,7 +17230,8 @@
       "definition": "Keeping the internal environment within restricted limits, using physiological control systems.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments",
@@ -20236,7 +20242,8 @@
       "definition": "An enzyme that breaks bonds in bacterial cell walls.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -21039,7 +21046,8 @@
       "definition": "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Digestive enzymes can then break down the particle.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -22278,7 +22286,8 @@
       "definition": "A cell that takes in particles such as bacteria and can break them down.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -26655,6 +26664,90 @@
       "term": "covalent bond",
       "sense": "OCR A-level Biology",
       "definition": "A strong bond formed when atoms share one or more pairs of electrons.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1836",
+      "term": "phagosome",
+      "sense": "OCR A-level Biology",
+      "definition": "A membrane sac that forms around a particle after a cell takes it in.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1837",
+      "term": "opsonin",
+      "sense": "OCR A-level Biology",
+      "definition": "A molecule that coats a pathogen and helps a phagocyte recognise and engulf it.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1838",
+      "term": "cytokine",
+      "sense": "OCR A-level Biology",
+      "definition": "A signalling molecule released by a cell; some cytokines attract or activate phagocytes.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1839",
+      "term": "set point",
+      "sense": "OCR A-level Biology",
+      "definition": "A value a control system tends to return a measurement towards.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1840",
+      "term": "calorimetry",
+      "sense": "OCR A-level Biology",
+      "definition": "Measuring energy transferred as heat.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1841",
+      "term": "photoautotroph",
+      "sense": "OCR A-level Biology",
+      "definition": "An organism that uses light energy to make organic molecules from carbon dioxide.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

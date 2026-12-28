@@ -1,4 +1,4 @@
-/* OCR Biology A: Module 2 flashcards. Existing clues and answer rules are retained. */
+/* OCR Biology A flashcards. Existing clues and answer rules are retained. */
 window.OcrFlashcards = {
   "groups": [
     {
@@ -15,6 +15,36 @@ window.OcrFlashcards = {
         {
           "id": "genes-and-cell-division",
           "label": "Genes and cell division"
+        }
+      ]
+    },
+    {
+      "title": "Module 4: Biodiversity, evolution and disease",
+      "topics": [
+        {
+          "id": "immune-response",
+          "label": "Antigens and phagocytosis",
+          "learn": "/ocr-biology-a/module4/phagocytosis/"
+        }
+      ]
+    },
+    {
+      "title": "Module 5: Communication, homeostasis and energy",
+      "topics": [
+        {
+          "id": "homeostasis",
+          "label": "Homeostasis",
+          "learn": "/ocr-biology-a/module5/homeostasis/"
+        }
+      ]
+    },
+    {
+      "title": "Module 6: Genetics, evolution and ecosystems",
+      "topics": [
+        {
+          "id": "biomass-and-ecosystems",
+          "label": "Biomass and ecosystems",
+          "learn": "/ocr-biology-a/module6/biomass/"
         }
       ]
     }
@@ -1086,6 +1116,89 @@ window.OcrFlashcards = {
           "iPS"
         ],
         5
+      ]
+    ],
+    "immune-response": [
+      [
+        "A molecule, often a protein on a cell surface, that triggers an immune response",
+        "antigen",
+        [],
+        1
+      ],
+      [
+        "The process in which a white blood cell engulfs and digests a pathogen",
+        "phagocytosis",
+        [],
+        2
+      ],
+      [
+        "A cell that takes in particles such as bacteria and can break them down.",
+        "phagocyte",
+        []
+      ],
+      [
+        "A membrane sac that forms around a particle after a cell takes it in.",
+        "phagosome",
+        []
+      ],
+      [
+        "Hydrolyses bacterial cell walls, found in tears",
+        "lysozyme"
+      ],
+      [
+        "A molecule that coats a pathogen and helps a phagocyte recognise and engulf it.",
+        "opsonin",
+        []
+      ],
+      [
+        "A signalling molecule released by a cell; some cytokines attract or activate phagocytes.",
+        "cytokine",
+        []
+      ]
+    ],
+    "homeostasis": [
+      [
+        "Keeping internal conditions within restricted limits",
+        "homeostasis",
+        [],
+        1
+      ],
+      [
+        "A control process in which a change triggers responses that reduce that change.",
+        "negative feedback",
+        []
+      ],
+      [
+        "A process where a change causes responses that amplify the original change.",
+        "positive feedback",
+        []
+      ],
+      [
+        "A value a control system tends to return a measurement towards.",
+        "set point",
+        []
+      ]
+    ],
+    "biomass-and-ecosystems": [
+      [
+        "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.",
+        "biomass",
+        []
+      ],
+      [
+        "Measuring energy transferred as heat.",
+        "calorimetry",
+        []
+      ],
+      [
+        "An organism that uses light energy to make organic molecules from carbon dioxide.",
+        "photoautotroph",
+        []
+      ],
+      [
+        "An organism's feeding position in a food chain or food web.",
+        "trophic level",
+        []
       ]
     ]
   },
