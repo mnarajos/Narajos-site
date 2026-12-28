@@ -1,6 +1,6 @@
 /* Hidden OCR working copy of the original Challenge. */
 window.OcrCellChallenge = {
-  "teaching": "<p>Surface molecules can help the immune system recognise pathogens, foreign cells, abnormal cells and toxins. An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well. In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its enzymes digest the pathogen.</p>",
+  "teaching": "<p>Surface molecules can help the immune system recognise pathogens, foreign cells, abnormal cells and toxins. An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well. In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its hydrolytic enzymes digest the pathogen. Lysosomes contain hydrolytic enzymes like lysozyme.</p>",
   "tasks": {
     "ph-antigen": {
       "route": "challenge",

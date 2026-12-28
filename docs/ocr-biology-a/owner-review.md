@@ -1,6 +1,6 @@
 # OCR Biology A: review map
 
-This is a map of the hidden working copies for the owner to inspect. Open the preview of the stacked draft #1634 and visit `/ocr-biology-a/`. The preview includes #1594 and #1605; none of these OCR pull requests is to be merged yet.
+This is a map of the hidden working copies for the owner to inspect. Open the preview of the stacked draft #1634 and visit `/ocr-biology-a/`. The preview includes #1594 and #1605; the homepage has separate AQA and OCR A Biology choices for review, with OCR marked In development; none of these OCR pull requests is to be merged yet.
 
 Module 2 starts with the microscopy, eukaryotic-cell and prokaryotic-cell trial, then the copied and adapted lessons from biological molecules through cell division and differentiation. The course page links each available lesson. Each copy retains the overlapping AQA lesson's Learn, Revise, Challenge and associated material, with its OCR adaptations recorded in `module2-working-status.md` and the relevant source/review files.
 
@@ -17,6 +17,6 @@ Module 3 intentionally reuses the same model-cell copy linked from Module 2. Its
 
 The current review includes individual question-bank checks, source/generator checks, browser journeys at phone and desktop widths, and separate OCR/AQA saved progress checks. The four later-module lessons have Learn, Revise and Challenge routes, and source and accessibility checks. Detailed evidence and the limits of each check are recorded in the pull requests and review notes.
 
-An animal-cell investigation planning exercise is included in osmosis. It is not a real practical: the matched-control counting plan and a suitable centre-approved practical source are awaiting independent review. A clinical publication supports the biological context but is not an OCR mark scheme or a school protocol. Wider scientific review and the owner's review remain open.
+An animal-cell investigation planning exercise is included in osmosis. It is not a real practical: Claude has reviewed the plan as scientifically sound. A suitable centre-approved practical source is still needed before treating it as a practical activity. A clinical publication supports the biological context but is not an OCR mark scheme or a school protocol. Wider scientific review and the owner's review remain open.
 
 For the Module 4 blood-film example, OCR H420/02 June 2024 Q17(a) credits placing a sample near one end of a slide, spreading it with a second slide at an angle, and allowing it to air-dry. Q17(b)(ii) credits clear continuous lines and ruled label lines touching the named features; that question does not credit arrowheads or crossed label lines. The OCR copy now teaches those points without treating the question's particular drawing size or required labels as universal rules.

@@ -730,6 +730,7 @@ jobs:
           node scripts/check-ocr-biomass-revise-bank.mjs
           node scripts/check-ocr-biomass-exam-tips.mjs
           node scripts/check-ocr-module-course-nav.mjs
+          node scripts/check-ocr-homepage.mjs
       - name: Test OCR phagocytosis working copy
         run: |
           node scripts/check-ocr-phagocytosis-browser.mjs

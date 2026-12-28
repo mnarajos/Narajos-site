@@ -34,7 +34,7 @@ window.OcrCellCopy = {
       "An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "The immune system can recognise pathogens, cells from other people (such as transplants), abnormal body cells such as cancer cells, and toxins.",
       "If a pathogen's antigens change, for example by mutation, existing memory cells may recognise it less effectively. A person can therefore catch a new strain of flu.",
-      "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome, and its hydrolytic enzymes break the pathogen down.",
+      "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome. Lysosomes contain hydrolytic enzymes like lysozyme; their hydrolytic enzymes break the pathogen down.",
       "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response.",
       "Neutrophils are phagocytes with lobed nuclei and granules containing enzymes that help digest engulfed pathogens. Opsonins coat pathogens and make them easier for phagocytes to recognise and engulf. Cytokines are signalling molecules; some attract or activate phagocytes.",
       "To prepare a blood film, place a small sample near one end of a slide and spread it using a second slide held at an angle. Allow the film to air-dry. A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. A drawing can label the nucleus, cytoplasm and cell surface membrane at the visible boundary. When drawing an observed cell, use clear single lines, preserve its proportions and do not shade. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
@@ -328,7 +328,7 @@ window.OcrCellCopy = {
       "Surface molecules, including proteins, help the immune system recognise <b>pathogens</b>, <b>cells from other organisms</b> of the same species and <b>abnormal body cells</b>. The immune system can also recognise soluble <b>toxins</b>.",
       "An <b>antigen</b> is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "<b>Antigen variability</b>: if pathogen antigens change enough, existing memory cells may recognise them less effectively.",
-      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen.",
+      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it. Lysosomes contain hydrolytic enzymes like lysozyme; these enzymes break down the pathogen.",
       "<b>Neutrophils</b> are phagocytes with lobed nuclei and granules containing enzymes that help digest engulfed pathogens. Some phagocytes, including macrophages, can present antigen fragments to helper T cells.",
       "<b>Opsonins</b> coat pathogens and make them easier for phagocytes to recognise and engulf. <b>Cytokines</b> are signalling molecules; some help attract or activate phagocytes.",
       "A stained blood film can be examined to identify cells such as neutrophils. Make a clear, proportionate biological drawing with straight ruled label lines that touch the visible structures."
@@ -340,7 +340,7 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-    "A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
+    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it, and its hydrolytic enzymes break the pathogen down. Lysosomes contain hydrolytic enzymes like lysozyme.",
     "Neutrophils are phagocytes with lobed nuclei and enzyme-containing granules. Opsonins coat pathogens and help phagocytes recognise and engulf them; some cytokines attract or activate phagocytes.",
     "A blood film can be made by spreading a sample with a second slide held at an angle and allowing it to air-dry. Draw visible structures using clear single lines and proportions. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
   ]
