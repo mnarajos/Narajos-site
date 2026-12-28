@@ -311,7 +311,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-aseptic": [
 "Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
-"Put antimicrobial discs on a bacterial lawn; use a solvent-only control and compare zones of inhibition.",
+"Put antimicrobial discs on a bacterial lawn; compare clear zones of no growth with a solvent-only control.",
 "Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
 "A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
 ],
@@ -597,7 +597,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Positive feedback amplifies a change, for example as sodium channels open during an action potential."
 ],
 "a6-hrcontrol": [
-"A centre in the medulla oblongata controls heart rate. Chemoreceptors in the aorta and carotid arteries detect blood pH; pressure receptors there detect blood pressure.",
+"A centre in the medulla oblongata controls heart rate. Chemoreceptors in the aorta and carotid arteries detect changes in blood pH; pressure receptors there detect changes in blood pressure.",
 "Impulses along sympathetic neurones to the SAN increase heart rate; impulses along parasympathetic neurones to the SAN decrease it.",
 "In exercise, more CO₂ lowers blood pH, chemoreceptors send impulses to the medulla, more impulses pass along sympathetic neurones to the SAN, and heart rate rises."
 ],
@@ -676,7 +676,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused. Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
-"Taxis is directional movement of an organism towards or away from a stimulus. Kinesis is non-directional: movement or turning rate changes with stimulus intensity.",
+"Taxis is an organism’s directional movement towards (positive) or away from (negative) a stimulus. Kinesis is non-directional: movement or turning rate changes with stimulus intensity.",
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
@@ -838,7 +838,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Cut the plasmid and DNA fragment with the same restriction endonuclease; DNA ligase joins their complementary sticky ends.",
 "Transfer the vector into host cells (transformation) to amplify the fragment; only a few cells take up the plasmid.",
 "Marker genes identify cells with a vector; an insert-specific check may be needed because a vector can close without the gene.",
-"The genetic code is nearly universal, but expression needs suitable regulatory signals. Bacteria cannot splice out introns and lack a Golgi apparatus, so may not make a functional human protein."
+"Genes can be transferred between organisms because the genetic code is nearly universal, but expression needs suitable regulatory signals. Bacteria cannot splice out introns and lack a Golgi apparatus, so may not make a functional human protein."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
