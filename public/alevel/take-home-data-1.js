@@ -155,8 +155,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a2-osmchain": [
 "Osmosis is net water movement from higher to lower water potential across a partially permeable membrane.",
 "Use water potential, not water concentration; explain the cause, comparison, movement and effect on the cell.",
-"At equal water potentials there is no net movement of water.",
-"Plant cells lose water at lower outside water potential, becoming flaccid and possibly plasmolysed; higher outside potential makes them turgid.",
+"At equal water potentials there is no net movement; lower outside potential can make plant cells flaccid or plasmolysed, while higher outside potential makes them turgid.",
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
@@ -815,8 +814,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
 ],
 "a8-fragments": [
-"Reverse transcriptase makes cDNA from mRNA; a gene machine makes DNA from a known sequence.",
-"Restriction endonucleases cut specific palindromic recognition sequences, often leaving sticky ends.",
+"Reverse transcriptase makes cDNA from mRNA; a gene machine makes DNA from a known sequence. Restriction endonucleases cut palindromic recognition sequences, often leaving sticky ends.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
 "PCR copies DNA in vitro: 95 °C separates strands, about 55 °C lets primers bind, and about 72 °C lets polymerase extend them.",
 "With ideal doubling, copies = starting copies × 2ⁿ. cDNA from mRNA has no introns, so bacteria can express it without splicing."
