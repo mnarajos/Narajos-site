@@ -17,7 +17,8 @@
       "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase.",
       "Water molecules are <b>polar</b>: the oxygen has a partial negative charge and the hydrogens have partial positive charges. A hydrogen bond can form between a partially positive hydrogen on one water molecule and the partially negative oxygen of another.",
       "Water provides a solvent for reactions and transport in prokaryotic and eukaryotic cells. Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat.",
-      "<b>Ammonium ions</b> can provide nitrogen for amino-acid synthesis in plants. <b>Hydroxide ions</b> react with hydrogen ions and contribute to the acid–base balance of solutions."
+      "<b>Ammonium ions</b> can provide nitrogen for amino-acid synthesis in plants. <b>Hydroxide ions</b> react with hydrogen ions and contribute to the acid–base balance of solutions.",
+      "Ice is less dense than liquid water, so it floats. A layer of ice on a lake can insulate the liquid water beneath, helping aquatic organisms survive cold conditions."
     ],
     "gate": "Water’s properties and inorganic ions recur throughout OCR Biology A, including transport, gas exchange and absorption.",
     "st": 1,
@@ -440,6 +441,20 @@
       "a": 0,
       "why": "Plants can use ammonium ions as a nitrogen source for amino-acid synthesis.",
       "hintPrompt": "Which element does ammonium contain that is needed to make amino acids?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can floating ice help organisms in a lake during cold weather?",
+      "opts": [
+        "It forms a layer that can insulate liquid water beneath",
+        "It makes ice denser than the water beneath",
+        "It stops all movement of water molecules",
+        "It supplies oxygen by releasing it from water molecules"
+      ],
+      "a": 0,
+      "why": "Ice is less dense than liquid water and floats. The ice layer can reduce heat loss from the water beneath, helping it remain liquid.",
+      "hintPrompt": "Think about the position of ice and its effect on heat transfer."
     }
   ],
   "photos": {},
@@ -563,6 +578,11 @@
       "position": 24,
       "status": "initial-scientific-and-ocr-scope-reviewed",
       "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(p). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 25,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original example for OCR Biology A H420 specification v4.1 2.1.2(a), water properties and aquatic habitats; background: OpenStax Biology 2e, 2.2 Water."
     }
   ]
 }

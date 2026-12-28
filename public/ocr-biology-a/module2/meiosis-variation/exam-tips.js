@@ -13,7 +13,7 @@ window.OcrExamTraps={"module2-meiosis-variation":[{"exam": "Which event creates 
       "a": 3,
       "fb": [
         "This is a change in a population. It does not happen during meiosis.",
-        "Crossing over exchanges DNA between homologous chromatids, creating new combinations of alleles.",
+        "Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, creating new combinations of alleles.",
         "Migration is not part of meiosis.",
         null
       ],

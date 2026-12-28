@@ -3,7 +3,7 @@ window.OcrExamTrapKey="module2-diffusion";
 window.OcrExamTraps = {
   "module2-diffusion": [
     {
-      "exam": "In an illuminated chloroplast, protons move from a higher concentration outside the chloroplast to a lower concentration inside. Describe the direction of their net movement.",
+      "exam": "In an illuminated chloroplast, protons move from a higher concentration inside the thylakoid to a lower concentration in the stroma. Describe the direction of their net movement.",
       "marks": 1,
       "ask": "Which wording gives a clear direction?",
       "opts": [
