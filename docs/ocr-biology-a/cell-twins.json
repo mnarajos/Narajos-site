@@ -1580,6 +1580,120 @@
       "aqa": "8e948fc91e50e3f7e6de8546b76b372e01f09d11bb1c78f4cc7b35a43d1c2d1f",
       "ocr": "03fa8a7ecb11d645ec6a4995483620af4c9c92f3c1cb27f4d3d3e3d3410cee83",
       "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "11af9ca6837ea89ac92ba295595c4a0f556804d8e46fe676a2d81808e31bb730",
+      "ocr": "a283af44abed1983dc2b0c311c8973ec55b7edc4a9e0675408eb43fa269a3f6d",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "12e42ccac7d2939ce26f0fdd786f2d278e0f7f2737d6b754f14cc582b4770e18",
+      "ocr": "dda537902541e94d91700afa423e652f3cb6f4dca7fcd849e6914e5888bf9ef1",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "a23e5a3e6d72e526d8dd46b1de4e5d32eaa0f02f9a428a9c505556981cf9a813",
+      "ocr": "38878a3764ae4b37ba512542264061f9a7d093cc7d62429c765e3f276c60f901",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "88467e5e54c0c493c75a628bc5860f1e8e3186cb0f3b6fb29ad90ab89fb70676",
+      "ocr": "db64ee94ae52a9b3182817787a264211509781cf4d0c0126a8fa5268d068d129",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "d03e397614abb4a65e847367cbadd71a0154c4c7f67758dc8fc35a0e0a78c1b2",
+      "ocr": "bacd90c94f007adeb84e1a854b0ec7aef9f577a967de21be219934abd5480d1d",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "aa7a333985509c08002eceff9c13898cfd7b0893954677697848027d1c57aff4",
+      "ocr": "9586cf4a8b86b35d8d66f08e628ba4fc2d0346a33e85276cf16e45a4bca1e76e",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "bfe2b50b04af0e8509d2e7df719f0bcc1179a9e430cd1d01677e0516e9b1069f",
+      "ocr": "ad0739abf592db8cce6e171a8560a98bac0130e369b4f963ef0aaab18257a37a",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "131c6338e7dc51a064e0ae96a5cd760430b85002c19de867ea3b6bc90f16f53b",
+      "ocr": "c20104966e48af0cb60aca0e3f7bdc2ba137850b121e5dc8d85eaa4322260af1",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "81982a9a69f54b71de8c1001766102f5b15b127cf156adccc817d02124a79418",
+      "ocr": "e016b41bf6d507d45fd202957f1fcdce9ca842a46a17e1bde848393068abade4",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "300a977eb4583f412fce588ccdf224694d8ba13716d4b745d07f5049465ed73f",
+      "ocr": "d3a8d3716818791e9e67702d18c50fa9117d301dd6fd352709ee89896dc857e7",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "1930372ce342a817d5e616f6ba3a264d77c78ffffd38430b505952ef39208a65",
+      "ocr": "ec6e4a66aed3d51f823b10cd430c2d9c5267c98d812c47d42bb5e9267dc18942",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "e320301438b9b0ec006131944db4ce2a77c28ca79348aea19b509de0351a43d2",
+      "ocr": "3c68306a2ee42bfc3ed3f852544f268698283f97d8b03ca45ed6170b9cfd90fb",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "087231260264952e7b7d37de7a0f9a9e602893573b9041922c27b305b34e0a6e",
+      "ocr": "8d4675b82b56e5b1b85e19ea92b6bdbcdf50674d0cbd5f321d3178830c2525ca",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "1c8f859ba67e97fb970d4e21fe2d8f7bdfefd82e71206e443b180bb1395f2fb0",
+      "ocr": "061cfae3cbc9af3e6d377e2e1e948f6cf6fde989515a101f8465ed7c6422b9b6",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "83010d2a1307f6ac5461b172b59195b301e426b23c3df10edf26524d30b4120f",
+      "ocr": "c83264d5569622e52be978f6f5ab38aa3d917107fde0d939dccab614862bfed6",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "65a02cde8b4a65188650916fdfe7fda6bdade45816058b56bd8fbceaa7230495",
+      "ocr": "00f50a1dfb25c3845c05dc76c623b29236e218e8f4f03301a09080ac0db751cd",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "aba249d7b08d5a2b1c12a1858b533faef59bf01bf407e8d922f6f772c80b1c6b",
+      "ocr": "112227c71ad135fbd2c152b24bab88bd16c8f22a932f2f37d835e0501372308f",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7ecd384a9edd26df87483d179b2fcc0672233973830930b2d191b71624e85856",
+      "ocr": "3c814519bcd6d6a7587225938274f007169b89ef2279e7193cba7239195271fd",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "a816b83744f2381f0f6f41810c675f8038f1115728e16806c5b6de278b256ebf",
+      "ocr": "26a692aaa5bf368bf3b82b59cec8b53badc8ec0aa202059e7f1ec6ac75656d11",
+      "reason": "OCR opening-screen layout only (header, route row and links); AQA already has this screen. No teaching wording changed."
     }
   ]
 }
