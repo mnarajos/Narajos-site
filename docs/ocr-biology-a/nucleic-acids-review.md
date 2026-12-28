@@ -1,5 +1,7 @@
 # Nucleic acids: OCR working review
 
+This is an early working log. For later checks and remaining work, see [Module 2 working status](module2-working-status.md) and the [coverage map](coverage.md). All routes remain in development.
+
 The complete AQA source copy is `data/ocr-biology-a/module2/nucleic-source.json`.
 It preserves the teaching, 19 original question positions plus a photo question,
 seven Challenge tasks, figures, question generators, exam support and word
