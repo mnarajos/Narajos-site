@@ -22,7 +22,8 @@ window.OcrLipidsCopy = {
   "takeHome": [
     "A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
     "In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
-    "Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+    "Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential.",
+    "Hydrolysis uses water to break ester bonds in triglycerides; cholesterol helps regulate animal membrane fluidity and stability."
   ],
   "challenge": {
     "teaching": "<p>A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation. A saturated fatty acid has no C=C double bonds; an unsaturated one has at least one. In a phospholipid, a phosphate-containing group replaces one fatty acid. Its hydrophilic phosphate head and hydrophobic fatty acid tails make phospholipids form a bilayer. Triglycerides have many C–H bonds, store energy and are insoluble.</p>",
