@@ -478,6 +478,10 @@ window.OcrFlashcards = {
         "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
         "chromatography",
         []
+      ],
+      [
+        "Makes ATP from ADP and Pi",
+        "ATP synthase"
       ]
     ],
     "cells-and-membranes": [
@@ -684,6 +688,37 @@ window.OcrFlashcards = {
         "The net movement of particles from higher to lower concentration due to their random motion.",
         "diffusion",
         []
+      ],
+      [
+        "The word that describes viruses, because they are not made of cells",
+        "acellular",
+        [],
+        3
+      ],
+      [
+        "The protein coat around the genetic material of a virus",
+        "capsid",
+        [],
+        3
+      ],
+      [
+        "Binds a molecule and changes shape to move it across a membrane",
+        "carrier protein"
+      ],
+      [
+        "Another name for murein",
+        "peptidoglycan"
+      ],
+      [
+        "Where does translation happen?",
+        "ribosomes",
+        [
+          "ribosome"
+        ]
+      ],
+      [
+        "Where are lipids made in a eukaryotic cell?",
+        "smooth endoplasmic reticulum"
       ]
     ],
     "genes-and-cell-division": [
@@ -816,6 +851,37 @@ window.OcrFlashcards = {
           "cell specialisation",
           "cell specialization"
         ]
+      ],
+      [
+        "Breaks hydrogen bonds between DNA strands",
+        "DNA helicase",
+        [
+          "helicase"
+        ]
+      ],
+      [
+        "Mitosis or meiosis? Produces four genetically different haploid cells",
+        "meiosis"
+      ],
+      [
+        "Mitosis or meiosis? Produces two genetically identical daughter cells",
+        "mitosis"
+      ],
+      [
+        "Totipotent or pluripotent? Can produce all the main body cell types but cannot produce all supporting tissues, such as the placenta",
+        "pluripotent",
+        [],
+        null,
+        {
+          "was": [
+            "Totipotent or pluripotent? Can divide and produce most types of body cell, but not all",
+            "pluripotent"
+          ]
+        }
+      ],
+      [
+        "Joins RNA nucleotides in transcription",
+        "RNA polymerase"
       ]
     ]
   },

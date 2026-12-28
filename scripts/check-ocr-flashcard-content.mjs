@@ -14,11 +14,20 @@ const aqa = {};
 vm.runInNewContext(readFileSync('public/alevel/flashcard-data.js', 'utf8'), aqa);
 assert.equal(added.course, 'ocr-biology-a-h420');
 assert.match(added.source, /^https:\/\/www\.ocr\.org\.uk\/Images\//);
-assert.equal(all.length, copied.length + added.cards.length);
+assert(Array.isArray(added.copiedExtras));
+assert.equal(all.length, copied.length + added.copiedExtras.length + added.cards.length);
 for (const item of copied) {
   const [deck, number] = item.aqaCardId.split('-');
   const original = JSON.parse(JSON.stringify(aqa.CARDS[deck][Number(number) - 1]));
   assert.equal(all.filter(card => JSON.stringify(card) === JSON.stringify(original)).length, 1, `${item.aqaCardId}: retain the source card and metadata`);
+}
+for (const item of added.copiedExtras) {
+  const lesson = inventory.find(term => term.id === item.lessonId);
+  assert(lesson && item.evidence.startsWith('OCR H420 specification '), `${item.lessonId}: OCR lesson and course reference`);
+  const split = item.sourceCard.lastIndexOf('-');
+  const deck = item.sourceCard.slice(0, split), number = Number(item.sourceCard.slice(split + 1));
+  const original = JSON.parse(JSON.stringify(aqa.CARDS[deck][number - 1]));
+  assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(original)).length, 1, `${item.sourceCard}: retain the source card and metadata`);
 }
 for (const item of added.cards) {
   const lesson = inventory.find(term => term.id === item.lessonId);
@@ -32,4 +41,4 @@ const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.ru
 for (const [typed, answer] of [['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose']]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
 }
-console.log(`OCR flashcards: ${copied.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);
+console.log(`OCR flashcards: ${copied.length + added.copiedExtras.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);
