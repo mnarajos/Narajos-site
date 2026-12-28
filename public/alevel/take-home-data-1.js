@@ -298,14 +298,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-vessels": [
 "Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
 "Veins have thin walls, a wide lumen and valves to stop backflow at low pressure; capillaries have a one-cell-thick endothelium, are narrow and numerous, giving a large surface area and short diffusion distance.",
-"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood; the lymphatic system returns tissue fluid to the blood.",
-"Fluid leaves the capillary because of hydrostatic pressure; water can re-enter by osmosis when the blood water potential is lower than that of the tissue fluid."
+"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood. Water can re-enter by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
 ],
 "a3-xylem": [
 "Xylem transports water and mineral ions; its vessels are long hollow tubes of dead cells with no end walls, strengthened by lignin.",
 "Cohesion-tension: water evaporates from mesophyll cells and diffuses out through the stomata (transpiration), lowering the mesophyll water potential, so water moves into the mesophyll from the xylem. This creates tension that pulls water up; hydrogen bonds hold water molecules together (cohesion) and water sticks to the vessel walls (adhesion).",
-"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration.",
-"Cohesion between water molecules means a continuous column is pulled up the xylem under tension."
+"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration."
 ],
 "a4-aseptic": [
 "Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
@@ -362,7 +360,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
-"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
+"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame if the number of bases changed is not a multiple of three; the amino acid sequence may change and an early stop may result.",
 "A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
 "A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
 ],
@@ -557,8 +555,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-diabetes": [
 "Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
 "Type II diabetes: body cells respond less effectively to insulin and the pancreas may not release enough insulin to compensate; it is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
-"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation.",
-"In type I the β cells of the pancreas do not make insulin; in type II the target cells have a reduced response to insulin."
+"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
 "The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
@@ -577,9 +574,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
 ],
 "a6-glucose": [
-"Blood glucose is affected by diet, the breakdown of glycogen and gluconeogenesis. In the liver, glycogenesis converts glucose to glycogen, glycogenolysis breaks glycogen down to glucose, and gluconeogenesis makes glucose from substances such as glycerol, lactate and some amino acids.",
-"When blood glucose rises, β cells of the pancreas release insulin, which binds to receptors on target cells, increases the number of glucose carriers (GLUT4) in muscle and fat cell membranes so more glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
-"When blood glucose falls, α cells of the pancreas release glucagon, which binds to receptors on liver cells and activates the enzymes for glycogenolysis and gluconeogenesis; adrenaline also raises blood glucose by activating glycogenolysis.",
+"Glycogenesis converts glucose to glycogen; glycogenolysis breaks glycogen down to glucose; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
+"High blood glucose triggers pancreatic β cells to release insulin. It binds target-cell receptors, increases GLUT4 carriers in muscle and fat cell membranes so glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
+"Low blood glucose triggers pancreatic α cells to release glucagon. It binds liver-cell receptors and activates glycogenolysis and gluconeogenesis; adrenaline also activates glycogenolysis.",
 "As blood glucose returns towards its usual range, the stimulus for the hormone response decreases (negative feedback)."
 ],
 "a6-heartrate": [
