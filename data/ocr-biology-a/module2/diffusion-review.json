@@ -654,7 +654,7 @@
         "soluble",
         "enzyme"
       ],
-      "why": "The hydrophobic core of the bilayer is a barrier to ions and polar molecules, so they need channel or carrier proteins.",
+      "why": "The hydrophobic core restricts ions; suitable channel proteins allow particular ions to cross. Water can cross the bilayer and also pass through aquaporin channels.",
       "hintPrompt": "Relate each lipid region’s position to its interaction with water. Then consider the route available to a charged particle.",
       "nomnem": true
     }
@@ -996,77 +996,77 @@
   "questionEvidence": [
     {
       "sourceIndex": 1,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 2,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 3,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 4,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 5,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 6,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 7,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 8,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 9,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 10,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 11,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 12,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 13,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 14,
-      "evidence": "OCR H420 v4.1 2.1.5(d)(i): diffusion and facilitated diffusion are passive membrane-transport methods. This is adapted original practice, not an official OCR mark scheme.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 15,
-      "evidence": "OCR H420 v4.1 2.1.5(d): clarified assumptions, the availability of passive routes, or direct ATP use; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
       "status": "scope-checked-scientific-review-in-progress"
     }
   ],
