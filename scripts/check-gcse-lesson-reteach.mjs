@@ -79,6 +79,14 @@ try {
     await page.locator('#gcse-learn-dialog').waitFor({state: 'detached'});
     assert(await button.evaluate(el => el === document.activeElement), name + ': focus returns to Reteach');
   }
+  // A "choose two" question stored without a pick count takes it from its answers and can be marked.
+  await page.goto(base + '/gcse/?course=triple#lesson-c1-transition', {waitUntil:'domcontentloaded'});
+  await page.locator('#qf').waitFor();
+  await page.evaluate(() => window.__k.ev('L.queue=[L.c.qs.find(q=>q.t==="multi"&&!q.n)];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()'));
+  assert.equal((await page.locator('#qf .hint').first().innerText()).trim(), 'Select 2.');
+  for (const i of [0, 1]) await page.locator('#qf input[name=a]').nth(i).check();
+  await page.locator('#act').click();
+  await page.locator('#qf .opt.right').first().waitFor();
   assert.deepEqual(errors, [], 'No page errors');
   console.log('GCSE lesson Reteach: ' + lessons.length + ' lessons open their Learn page and return to the question at 320px.');
 } finally {
