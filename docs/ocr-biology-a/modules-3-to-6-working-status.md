@@ -3,7 +3,7 @@
 These hidden working copies are for owner review. They must not be merged or
 described as a complete OCR course. Each overlapping lesson starts with the
 whole AQA lesson and its attached material before adaptation against OCR H420.
-These routes remain In development; the three initial cell lessons still need visible status labels, tracked separately on #1642.
+These routes and the three initial cell lessons are labelled In development on the integrated preview.
 
 ## Module 3: surface area to volume
 
