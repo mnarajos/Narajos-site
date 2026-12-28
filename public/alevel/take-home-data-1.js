@@ -197,7 +197,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
 "This Bohr effect increases oxygen unloading in respiring tissues.",
 "Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
-"A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal."
+"A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
