@@ -15,7 +15,8 @@
       "Root tips are used because the tip (meristem) contains many dividing cells.",
       "The tip is put in hydrochloric acid to separate the cells, then stained (for example with toluidine blue) so the chromosomes can be seen. It is squashed to give a single layer of cells.",
       "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
-      "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions."
+      "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis. This estimate depends on those assumptions.",
+      "When observing a stained root-tip preparation, draw and label cells showing the stages you can identify. Use clear single lines, draw only structures visible in the observation, and record the specimen and magnification or scale."
     ],
     "gate": "This links practical skills such as staining and sampling to calculating proportions and interpreting estimates.",
     "st": 4,
@@ -54,7 +55,7 @@
     "model": [
       "",
       "The tip of a root (the meristem) has many cells dividing, so you can see cells in each stage of mitosis.",
-      "Put the tip in hydrochloric acid to separate the cells. Rinse, stain (for example with toluidine blue) so chromosomes show, then press the coverslip straight down to make one layer of cells.",
+      "Put the tip in hydrochloric acid to separate the cells. Rinse, stain (for example with toluidine blue) so chromosomes show, then press the coverslip straight down to make one layer of cells. When observing a stained root-tip preparation, draw and label cells showing the stages you can identify. Use clear single lines, draw only structures visible in the observation, and record the specimen and magnification or scale.",
       "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
       "For a representative sample of cycling cells with similar cycle lengths and approximately uniformly distributed positions in the cycle, the fraction in mitosis can estimate the fraction of the cycle spent in mitosis.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
@@ -620,6 +621,20 @@
         "A zero count in this sample does not prove that no cell in the whole region is dividing"
       ],
       "why": "Describe the sampled cells and avoid extending a zero count to every cell in the region."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A student observes a stained root-tip squash. Which drawing best records the evidence?",
+      "opts": [
+        "A clear labelled drawing of visible cells, with a specimen title and magnification or scale",
+        "A shaded drawing with structures added from memory even when not visible",
+        "An unlabelled diagram copied from a textbook and presented as the observation",
+        "A drawing without looking at the preparation"
+      ],
+      "a": 0,
+      "why": "A biological drawing records the actual visible structures, labels them clearly and identifies the specimen and magnification or scale.",
+      "hintPrompt": "A scientific drawing records what was observed."
     }
   ],
   "photos": {},
@@ -752,7 +767,7 @@
         "prompt": "Calculate the mitotic index for the clearly classified cells. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.25,
-        "tolerance": 0.000001,
+        "tolerance": 1e-06,
         "hints": [
           "Which described cells are in mitosis, and which clearly classified cells belong in the denominator?"
         ],
@@ -768,7 +783,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.15,
-        "tolerance": 0.000001,
+        "tolerance": 1e-06,
         "hints": [
           "Divide the number of cells in mitosis by the total number of cells counted."
         ],
@@ -784,7 +799,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.2,
-        "tolerance": 0.000001,
+        "tolerance": 1e-06,
         "hints": [
           "Use all 70 clearly classified cells as the denominator."
         ],
@@ -925,7 +940,8 @@
   "takeHome": [
     "Root-tip investigation: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
     "Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
-    "A real estimate also depends on representative sampling."
+    "A real estimate also depends on representative sampling.",
+    "Draw and label observed cells and mitotic stages with clear lines; include the specimen and magnification or scale."
   ],
   "sourceExamNotes": [],
   "sourceExamTraps": [
@@ -1066,6 +1082,11 @@
       "position": 22,
       "status": "initial-scientific-and-ocr-scope-reviewed",
       "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 23,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original practice for OCR H420 v4.1 2.1.6(d): labelled diagrams of observed mitotic stages."
     }
   ],
   "changes": [
@@ -1073,6 +1094,7 @@
     "Replaced the AQA required-practical number with OCR scope; kept the sampling assumptions explicit.",
     "Added a fourth option to a copied comparison question.",
     "Added plausible fourth options to the copied family checks and practice, and made the sampling assumptions explicit in both time estimates.",
-    "Qualified copied root-tip sampling, stain visibility and zero-count inference."
+    "Qualified copied root-tip sampling, stain visibility and zero-count inference.",
+    "Added explicit guidance and original practice for labelled drawings of observed root-tip cells, for OCR H420 2.1.6(d)."
   ]
 }

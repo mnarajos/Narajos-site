@@ -66,7 +66,58 @@ the examples and virtual tasks do not establish practical endorsement.
 | (r) Quantitative solution concentration, including colorimetry | Biochemical tests: dilution, colorimeter and calibration; linked glucose-calibration activity. | Modelled readings are not experimental data or PAG sign-off. |
 | (s)(i–ii) Paper and thin-layer chromatography; Rf; practical investigation and application to proteins, carbohydrates, vitamins and nucleic acids | [Chromatography](/ocr-biology-a/module2/chromatography/): paper/TLC principles, Rf, pigment practical and other named contexts. | Real investigation remains separate; the worked example uses pigments. |
 
-Continue the same item-by-item mapping for 2.1.3–2.1.6; earlier broad
+### Working OCR lesson sweep: 2.1.3 nucleotides and nucleic acids
+
+| Outcome | Hidden OCR lesson and named content | Remaining qualification |
+|---|---|---|
+| (a) Nucleotides; DNA versus RNA bases and pentoses; purines and pyrimidines | [Nucleic acids](/ocr-biology-a/module2/nucleic/): phosphate, pentose and base; named sugars, bases and ring groups. | — |
+| (b) Polynucleotide synthesis and breakdown via phosphodiester bonds | Nucleic acids: condensation, phosphate–pentose link and hydrolysis. | — |
+| (c) ATP and ADP structures | [ATP](/ocr-biology-a/module2/atp/): ribose, adenine and two or three phosphate groups. | — |
+| (d)(i–ii) DNA structure and precipitation-based purification | Nucleic acids: complementary bases, hydrogen bonds, antiparallel strands and double helix; linked DNA extraction working activity. | The simulated activity is not evidence that a learner has completed PAG9. |
+| (e) Semi-conservative replication, helicase, DNA polymerase, accuracy and random spontaneous mutations | [DNA replication](/ocr-biology-a/module2/replication/): named enzymes, original/new strands and accuracy/mutation. | — |
+| (f) Genetic code: triplet, non-overlapping, degenerate, universal; gene sequence and primary structure | [Genetic code](/ocr-biology-a/module2/gene-code/) and [proteins](/ocr-biology-a/module2/proteins/): code properties, amino-acid sequence and primary structure. | The lesson explains near-universality rather than implying no exceptions exist. |
+| (g) Transcription and translation; RNA polymerase, mRNA, tRNA and rRNA | [Transcription](/ocr-biology-a/module2/gene-transcription/) and [translation](/ocr-biology-a/module2/gene-translation/): named molecules, their roles and polypeptide formation. | — |
+
+### Working OCR lesson sweep: 2.1.4 enzymes
+
+| Outcome | Hidden OCR lesson and named content | Remaining qualification |
+|---|---|---|
+| (a) Enzymes in metabolism at cellular and whole-organism level | [Enzymes](/ocr-biology-a/module2/enzymes/): catalysis, intracellular catalase and digestive amylase; [enzyme factors](/ocr-biology-a/module2/enzyme-factors/) applies rate and changing conditions. | The examples connect cell-level reactions and digestion; further applications can be added as contexts. |
+| (b) Intracellular catalase and extracellular amylase | Enzymes: catalase breaks down hydrogen peroxide within cells; secreted amylase acts on starch in the digestive system. | — |
+| (c) Mechanism: tertiary structure, specificity, active site, lock-and-key and induced-fit models, enzyme–substrate and enzyme–product complexes, products and activation energy | Enzymes: named mechanism steps and comparison of both models. | — |
+| (d)(i–ii) Effects of pH, temperature and enzyme/substrate concentration; Q₁₀ and practical investigations | Enzyme factors and [inhibitors](/ocr-biology-a/module2/enzyme-inhibitors/): factors, graphs and Q₁₀; linked enzyme-rate and colorimeter practice. | Simulations support planning and interpretation, not PAG4 completion. |
+| (e) Cofactors/coenzymes; chloride in amylase and vitamins as sources of coenzymes | Enzyme inhibitors: both named OCR examples; zinc and carbonic anhydrase are additional illustrations. | — |
+| (f) Competitive, non-competitive, reversible and irreversible inhibition; end-product inhibition | Enzyme inhibitors: named models, reversibility and pathway regulation; statin and cyanide examples. | — |
+
+### Working OCR lesson sweep: 2.1.5 biological membranes
+
+| Outcome | Hidden OCR lesson and named content | Remaining qualification |
+|---|---|---|
+| (a) Membranes at cell surface and within cells: partially permeable barriers, reaction sites and signalling | [Membranes](/ocr-biology-a/module2/membranes/): all three roles, including barriers within organelles. | — |
+| (b) Fluid mosaic, phospholipids, cholesterol, glycolipids, proteins and glycoproteins; receptors for hormones and drugs | Membranes: named components, their roles and receptor binding. | Cholesterol is described for animal membranes, not assumed in all membranes. |
+| (c)(i–ii) Temperature and solvents affecting membranes; practical investigations | Membranes and linked beetroot activity: temperature and ethanol, pigment release and colorimeter. | Simulated practical is not evidence of PAG5/PAG8 completion. |
+| (d)(i–ii) Diffusion, facilitated diffusion, active transport, endocytosis and exocytosis; factors affecting diffusion in model cells | [Diffusion](/ocr-biology-a/module2/diffusion/), [active transport](/ocr-biology-a/module2/active/) and [model cells](/ocr-biology-a/module2/model-cell/): passive/ATP distinctions and agar-cube investigation. | Model-cell work on the site supports planning and interpretation; real PAG8 work is separate. |
+| (e)(i–ii) Osmosis using water potential; plant and animal responses and investigation in both | [Osmosis](/ocr-biology-a/module2/osmosis/): water potential, plant-tissue investigation and red-blood-cell responses; animal-cell investigation planning. | **Open:** identify a suitable centre-approved animal-cell practical; the planning exercise does not establish that one has been completed. |
+
+### Working OCR lesson sweep: 2.1.6 cell division, diversity and organisation
+
+| Outcome | Hidden OCR lesson and named content | Remaining qualification |
+|---|---|---|
+| (a) Cell cycle: G1, S, G2, mitosis, cytokinesis and genetically identical cells | [Mitosis](/ocr-biology-a/module2/mitosis/): stages and usual result, qualifying mutation. | — |
+| (b) Checkpoint control | Mitosis: DNA damage, replication and spindle-attachment checkpoints. | — |
+| (c) Mitosis stages; nuclear envelope, chromosomes, chromatids, centromere, centrioles, spindle and cell membrane | Mitosis: stage changes, animal-cell centrioles and membrane, and plant cytokinesis. | — |
+| (d) Stained sections and squashes of plant tissue; labelled diagrams of observed stages | [Root-tip squash](/ocr-biology-a/module2/mitindex/): stained squash, recognising stages and mitotic index. | Guidance and a practice question address labelled drawings. Real stained preparation, observation and drawings must still be completed and evidenced separately. |
+| (e) Mitosis in growth, repair and asexual reproduction in plants, animals and fungi | Mitosis: named uses and organisms. | — |
+| (f) Meiosis: haploid cells and variation through independent assortment and crossing over | [Meiosis](/ocr-biology-a/module2/meiosis/) and [variation](/ocr-biology-a/module2/meiosis-variation/): haploid products and both sources of variation. | — |
+| (g) Main stages of meiosis I and II, interphase and homologous chromosomes | Meiosis: interphase and all named stages, pairing and separation. | No substage names within prophase I are required by OCR. |
+| (h) Specialised erythrocytes, neutrophils, squamous and ciliated epithelial cells, sperm, palisade, root-hair and guard cells | [Specialised cells](/ocr-biology-a/module2/specialised-cells/): all named cells and adaptations. | — |
+| (i) Cells, tissues, organs and systems; squamous and ciliated epithelia, cartilage, muscle, xylem and phloem | [Differentiation](/ocr-biology-a/module2/cell-differentiation/): organisation and all named tissue examples. | — |
+| (j) Stem cells as a renewing source of undifferentiated cells and differentiation | [Stem cells](/ocr-biology-a/module2/stem-cells/): self-renewal, differentiation and potency. | — |
+| (k) Erythrocytes and neutrophils from a common bone-marrow stem cell | Stem cells and differentiation: both cell types and common origin. | — |
+| (l) Xylem vessels and phloem sieve tubes from a common meristem stem cell | Stem cells and differentiation: both plant outcomes and common origin. | — |
+| (m) Stem cells in tissue repair, neurological conditions and developmental research | Stem cells: named research/medicine contexts, effectiveness and safety. | Specific neurological diseases are examples, not required OCR names; potential treatments are not described as established cures. |
+
+The broad
 crosswalk rows below are planning notes, not completed lesson-level checks.
 
 `Substantial` means a named lesson covers the main shared principle; it does not certify every OCR bullet or examination demand. `Partial` means the site is useful but a listed OCR requirement needs additional material. `Gap` means no dedicated A-level lesson was identified in the 168 course concepts inspected; an isolated mention, question or a resource in a different course may still exist. Lesson IDs link to the existing AQA route. The OCR subsection and letter references point to [H420 specification v4.1](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf); brackets are not proof of a lesson's complete coverage.
