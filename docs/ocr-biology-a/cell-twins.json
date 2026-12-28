@@ -2072,6 +2072,30 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "6d21d1071687d7d7cee8cea8367d661a12b5bbda8084f766f6326be2b69533c9",
       "reason": "OCR word help aligns reviewed course definitions, including ATP and crossing-over evidence; AQA lesson wording needs no change."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "9226add8c5f0374f727ff9a9a197f8ac2c2ad9b2076d29732f49ca0f89519d68",
+      "ocr": "dea3391e8a7d6f2b65569f18588224cbf243cbfebaf475b2ce6b148452273c83",
+      "reason": "AQA take-home changes concern meiosis and stem cells; this separate cell lesson needs no change."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "ac339298b221ab6ef6f8f0b66f34c9a7441aa96691b6d2b2030617777d8260b6",
+      "ocr": "79f52b9a7d3d2561d8b00708ced8793762537ed9deca5eb51536bf9621bc2ecf",
+      "reason": "AQA take-home changes concern meiosis and stem cells; this separate cell lesson needs no change."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "4ca4448c70961a1db83c39e25c7cc5c5a89e713385a7ce17c82f836eebf2246b",
+      "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
+      "reason": "AQA take-home changes concern meiosis and stem cells; this separate cell lesson needs no change."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "04c79df2d87fd9f7b4bc288e946098e73c149c21101615327f9fbc77456be1a4",
+      "ocr": "284af954d883fe9c4da71e547862c21d6fdb843e0cb906a22a99bfa761169a9b",
+      "reason": "AQA take-home changes concern meiosis and stem cells; this separate cell lesson needs no change."
     }
   ]
 }
