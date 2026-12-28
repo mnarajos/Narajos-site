@@ -37,7 +37,7 @@ try {
  await page.waitForFunction(()=>window.__syn);
  const S=await page.evaluate(()=>({n:window.__syn.STEPS.length,titles:window.__syn.STEPS.map(x=>x.t),gates:Object.keys(window.__syn.QS).map(Number)}));
  assert.equal(S.n,10);assert.deepEqual(S.gates,[2,3,6,7,8],'five prediction questions, each before the step that answers it');
- const WANT=[/synaptic knob/,/depolarises the presynaptic membrane/,/diffuse into the synaptic knob/,/Calcium ions bind to the vesicles.*fuse with, the presynaptic membrane/,/released from the vesicles into the synaptic cleft/,/diffuses across the synaptic cleft/,/receptors on the postsynaptic membrane/,/Sodium ions diffuse into the postsynaptic neurone/,/hydrolysed into acetyl and choline/,/Acetyl and choline are taken back into the presynaptic neurone/];
+ const WANT=[/synaptic knob/,/depolarises the presynaptic membrane/,/diffuse into the synaptic knob/,/Calcium ions bind to the vesicles.*fuse with, the presynaptic membrane/,/released from the vesicles into the synaptic cleft/,/diffuses across the synaptic cleft/,/receptors on the postsynaptic membrane/,/Sodium ions diffuse into the postsynaptic neurone/,/hydrolysed into acetyl and choline/,/Choline is taken back into the presynaptic neurone.*acetyl-CoA/];
  // Two stages: a segmented control, Learn selected, with a line saying what each stage does.
  assert.deepEqual(await page.locator('#modes button').allInnerTexts(),['Learn','Test yourself']);
  assert.equal(await page.locator('#modes button[data-m="learn"]').getAttribute('aria-pressed'),'true');
@@ -188,6 +188,9 @@ try {
  assert.deepEqual(geo.split,{ach:0,cho:4,ace:4},'each of the four slices gives one choline and one acetyl');
  assert.equal(geo.activeSite,1,'the active site of the enzyme is drawn as a blue line along the mouth');
  assert(geo.piecesAtRest.cho.every(y=>y===230)&&geo.piecesAtRest.ace.every(y=>y===256),'choline and acetyl rest in two tidy rows');
+ const recycling=await page.evaluate(()=>({start:window.__syn.piecePos(0,false,9).p,end:window.__syn.piecePos(0,false,9.7).p,choline:window.__syn.piecePos(0,true,9.7).p}));
+ assert.deepEqual(recycling.end,recycling.start,'acetyl does not return to the presynaptic neurone');
+ assert(recycling.choline[1]<recycling.start[1],'choline returns to the presynaptic neurone');
  assert.deepEqual(geo.labels8.filter(t=>t!=='Na\u207a').sort(),['acetyl','choline'],'the products are named acetyl and choline');
  assert.equal(geo.end.domes,0);assert.equal(geo.end.ca,0);assert.equal(geo.end.vesicles,3);
  assert.deepEqual(geo.shape,{preWide:true,preStalk:true,postWide:true,postNeck:true},'both neurones are wider at the synaptic cleft');
@@ -365,11 +368,11 @@ try {
   assert.deepEqual(await p.locator('.figcard button').evaluateAll(bs=>bs.map(b=>(b.textContent+' '+(b.getAttribute('aria-label')||'')).trim()).filter(t=>/enlarge|zoom|expand|full ?screen/i.test(t))),[],'a diagram has no enlarge button');
   const m=await p.evaluate(()=>{
    const svg=document.querySelector('#ssvg'),k=svg.getBoundingClientRect().width/620,bad=[],small=[];
-   for(const [a,b] of [[0,1],[1,.5],[2,1],[3,1],[4,1],[5,.5],[6,1],[7,1],[8,.5],[8,1],[9,.5]]){
-    window.__syn.at(a,b);
+   for(const family of ['system-ui', 'DejaVu Sans', 'Arial']) for(const [a,b] of [[0,1],[1,.5],[2,1],[3,1],[4,1],[5,.5],[6,1],[7,1],[8,.5],[8,1],[9,.5]]){
+    svg.style.fontFamily=family;window.__syn.at(a,b);
     svg.querySelectorAll('text').forEach(t=>{const bb=t.getBBox(),px=parseFloat(getComputedStyle(t).fontSize)*k;
      if(px<14)small.push(t.textContent+' '+px.toFixed(1));
-     if(bb.x<0||bb.x+bb.width>620||bb.y<0||bb.y+bb.height>600)bad.push(t.textContent);});}
+     if(bb.x<0||bb.x+bb.width>620||bb.y<0||bb.y+bb.height>600)bad.push(family+': '+t.textContent);});}
    return {small:[...new Set(small)],bad:[...new Set(bad)],px:+(29*k).toFixed(1)};});
   if(width>=360) {assert.deepEqual(m.small,[],`labels are at least 14 px at ${width}px (${m.px}px)`);}
   assert.deepEqual(m.bad,[],`all labels are inside the drawing at ${width}px`);
