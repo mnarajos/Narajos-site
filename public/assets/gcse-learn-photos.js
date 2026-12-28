@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { catalystProfile, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
+import { catalystProfile, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
@@ -1001,6 +1001,11 @@ export const gcseLearnPhotos = {
 
 // Forces and waves drawings. Each goes before any photograph that follows the same part.
 const rateDrawings = {
+  "c2-bonds": [{after: 3, build: threeBonds}],
+  "c2-ionic": [{after: 0, build: ionicTransfer}],
+  "c2-states": [{after: 0, build: stateChanges}],
+  "c2-covalent2": [{after: 1, build: weakForces}],
+  "c7-cracking": [{after: 1, build: crackingMolecules}],
   "c3-gasvol": [{after: 0, build: gasVolumes}],
   "c3-molar": [{after: 1, build: solutionMoles}],
   "c3-moles": [{after: 2, build: moleRoutes}],

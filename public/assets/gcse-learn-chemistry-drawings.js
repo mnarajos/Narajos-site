@@ -375,3 +375,76 @@ export function concentrationBeakers() {
       lab(78, 238, "50 g/dm³") + lab(242, 238, "100 g/dm³"), 320, 248),
     "Twice the mass of solute in the same volume gives twice the concentration.");
 }
+
+// Bonding, structure and cracking.
+const ion = (x, y, symbol, r = 15, fill = "#f7d9d5") => dot(x, y, r, fill, "#333") + lab(x, y + 5, symbol, "middle", 14);
+
+export function threeBonds() {
+  const plus = (x, y) => ion(x, y, "+", 17, "#f7d9d5");
+  const electron = (x, y) => dot(x, y, 4.5, BLUE);
+  return picture("Three types of strong bond",
+    diagram("Ionic bonding: a positive sodium ion and a negative chloride ion attract each other. Covalent bonding: two chlorine atoms share a pair of electrons. Metallic bonding: positive metal ions in rows, with delocalised electrons between them.",
+      lab(160, 20, "ionic") + ion(130, 56, "Na⁺", 21) + ion(178, 56, "Cl⁻", 30, "#d9ecd9") +
+      lab(160, 122, "covalent") + `<circle cx="133" cy="166" r="34" fill="none" stroke="${EDGE}" stroke-width="2"/><circle cx="187" cy="166" r="34" fill="none" stroke="${EDGE}" stroke-width="2"/>` +
+      lab(121, 172, "Cl") + lab(199, 172, "Cl") + dot(160, 159, 4.5, K) + `<path d="M156 170l8 8m0-8l-8 8" stroke="${K}" stroke-width="2.4"/>` +
+      lab(160, 236, "metallic") + [0, 1, 2, 3].map(c => plus(91 + c * 46, 268) + plus(91 + c * 46, 314)).join("") +
+      [[114, 291], [160, 291], [206, 291], [68, 268], [114, 246], [206, 337], [252, 291], [137, 337], [68, 314]].map(([x, y]) => electron(x, y)).join("") +
+      electron(96, 360) + lab(108, 365, "delocalised electron", "start", 16), 320, 376),
+    "Ionic: ions attract. Covalent: atoms share electrons. Metallic: positive ions attract delocalised electrons.");
+}
+
+export function ionicTransfer() {
+  const shells = (cx, cy, counts, mark) => counts.map((n, s) => {
+    const r = 22 + s * 14;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${EDGE}" stroke-width="1.4"/>` +
+      Array.from({length: n}, (_, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / (s === 0 ? 2 : 8);
+        const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+        return mark === "x" || (s === 2 && counts.borrowed === i) ? `<path d="M${x - 3.5} ${y - 3.5}l7 7m0-7l-7 7" stroke="${K}" stroke-width="1.8"/>` : dot(x, y, 3.8, K);
+      }).join("");
+  }).join("");
+  const nucleus = (x, y, symbol) => lab(x, y + 5, symbol, "middle", 15);
+  const brackets = (x, y, r, charge) => path(`M${x - r + 8} ${y - r}h-8v${2 * r}h8M${x + r - 8} ${y - r}h8v${2 * r}h-8`, K, 1.8) + lab(x + r + 4, y - r + 8, charge, "start", 16);
+  const cl = Object.assign([2, 8, 7], {}), cli = Object.assign([2, 8, 8], {borrowed: 6});
+  return picture("Sodium gives an electron to chlorine",
+    diagram("Before: a sodium atom with electrons 2, 8, 1 and a chlorine atom with electrons 2, 8, 7. An arrow shows the outer electron of sodium moving to chlorine. After: a sodium ion, 2, 8, with a 1 plus charge, and a chloride ion, 2, 8, 8, with a 1 minus charge.",
+      shells(78, 78, [2, 8, 1], "x") + nucleus(78, 78, "Na") + shells(236, 78, cl, "dot") + nucleus(236, 78, "Cl") +
+      path("M84 26Q140 -4 196 48", ORANGE, 2.4) + path("M196 48l-11-3m11 3l-2-11", ORANGE, 2.4) +
+      lab(78, 148, "2,8,1") + lab(236, 148, "2,8,7") + arrow(160, 164, 160, 196) +
+      shells(74, 266, [2, 8], "x") + nucleus(74, 266, "Na") + brackets(74, 266, 46, "+") +
+      shells(226, 266, cli, "dot") + nucleus(226, 266, "Cl") + brackets(226, 266, 60, "−") +
+      lab(74, 348, "2,8") + lab(226, 348, "2,8,8"), 320, 358),
+    "Both ions have a full outer shell. Opposite charges attract.");
+}
+
+export function weakForces() {
+  const water = (x, y) => dot(x - 13, y + 10, 9, "#fff", "#333") + dot(x + 13, y + 10, 9, "#fff", "#333") + dot(x, y, 15, RED, "#333");
+  const liquid = [[50, 56], [106, 66], [58, 112], [112, 122]];
+  const gas = [[222, 40], [286, 72], [214, 116], [276, 146]];
+  return picture("Boiling water",
+    diagram("Left, water molecules close together in liquid water, with dashed lines showing weak forces between molecules. Right, after boiling, the molecules are far apart. Each molecule is still whole because the covalent bonds have not broken.",
+      lab(80, 20, "liquid") + lab(248, 20, "gas") +
+      path("M50 56L106 66L112 122L58 112Z", ORANGE, 2.4, "none", 'stroke-dasharray="5 5"') +
+      [...liquid, ...gas].map(([x, y]) => water(x, y)).join("") + arrow(146, 92, 184, 92) +
+      lab(80, 170, "weak forces", "middle", 16).replace(`fill="${K}"`, `fill="${ORANGE}"`) +
+      lab(248, 184, "molecules still whole", "middle", 15), 320, 196),
+    "Boiling overcomes the weak forces between molecules. The strong covalent bonds do not break.");
+}
+
+export function crackingMolecules() {
+  const chain = (x, y, n, double = false) => {
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const cx = x + i * 28;
+      if (i < n - 1) out += double ? path(`M${cx} ${y - 3.5}h28M${cx} ${y + 3.5}h28`, BOND, 2.4) : path(`M${cx} ${y}h28`, BOND, 2.4);
+    }
+    for (let i = 0; i < n; i++) out += dot(x + i * 28, y, 10, "#4b545d", "#222");
+    return out;
+  };
+  return picture("Cracking a long chain",
+    diagram("A long alkane, C10H22, is cracked using heat and a catalyst into a shorter alkane, C8H18, and an alkene, C2H4, which has a double bond. Only the carbon atoms are drawn.",
+      lab(160, 20, "C₁₀H₂₂") + chain(34, 46, 10) + arrow(160, 68, 160, 114) + lab(172, 96, "heat, catalyst", "start", 16) +
+      chain(18, 138, 8) + chain(256, 138, 2, true) +
+      lab(116, 170, "C₈H₁₈") + lab(270, 170, "C₂H₄") + lab(116, 192, "alkane", "middle", 16) + lab(270, 192, "alkene", "middle", 16), 320, 202),
+    "Only the carbon atoms are shown.");
+}
