@@ -87,6 +87,11 @@ try {
   for (const i of [0, 1]) await page.locator('#qf input[name=a]').nth(i).check();
   await page.locator('#act').click();
   await page.locator('#qf .opt.right').first().waitFor();
+  // Show answer on a gap question writes each word into its own box.
+  await page.evaluate(() => window.__k.ev('L.queue=[L.c.qs.find(q=>q.t==="cloze")];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ();showAnswerHelp()'));
+  const filled = await page.evaluate(() => window.__k.ev('Array.from(document.querySelectorAll("#qf select.gap")).every((s,g)=>s.value===L.cur.gaps[g]&&s.disabled)'));
+  assert.equal(filled, true);
+  assert.equal(await page.locator('#qf .dgap:not(.full)').count(), 0);
   assert.deepEqual(errors, [], 'No page errors');
   console.log('GCSE lesson Reteach: ' + lessons.length + ' lessons open their Learn page and return to the question at 320px.');
 } finally {

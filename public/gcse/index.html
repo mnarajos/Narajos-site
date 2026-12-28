@@ -6323,11 +6323,22 @@ function showAnswerHelp(){
  else answer=dkAnswer(q);
  var box=$("#helpbox");box.innerHTML='<h2>Answer and explanation</h2>'+answer+(q.why?'<p>'+fmt(q.why)+'</p>':'');
  box.hidden=false;L.cur.hinted=true;L.cur.answerRevealed=true;
+ if(q.t==="cloze")fillGaps();
  window.SiteVocabulary?.setAssessment($("#qf"),{completed:true});
  if(!L.rvMode){(L.answerReveals=L.answerReveals||new Set()).add(L.cur.q0);L.run=0;}
  $("#help-answer").hidden=true;$("#act").hidden=true;
  var retry=$("#retry-current");if(retry)retry.hidden=true;
  $("#continue-help").hidden=false;box.focus({preventScroll:true});
+}
+/* Show answer on a gap question also writes each missing word into its own box. */
+function fillGaps(){
+ var f=$("#qf");
+ $$("select.gap",f).forEach(function(sel){
+  var g=+sel.dataset.g,w=L.cur.gaps[g],b=$('.dgap[data-g="'+g+'"]',f);sel.value=w;sel.classList.remove("wrong");sel.classList.add("right");
+  if(b){var t=caseAt(w,(L.cur.gstart||[])[g]);b.textContent=t;b.classList.remove("wrong","act","over");b.classList.add("full","right");b.setAttribute("aria-label","Gap "+(g+1)+" of "+L.cur.gaps.length+", answer: "+t);}
+ });
+ $$(".cloze .gmark",f).forEach(function(m){m.textContent="";});
+ $$("select.gap,.wchip,.dgap",f).forEach(function(x){x.disabled=true;});
 }
 /* Show answer on a multiple-choice question is a checked reveal: the answer and explanation appear in the feedback box,
    the reveal is recorded, and the question comes back later in the lesson. */
