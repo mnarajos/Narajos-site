@@ -11,7 +11,7 @@ window.OcrLessonCopy = {
       "The chemical energy store in dry biomass can be estimated using <b>calorimetry</b>: the sample is burned and the temperature rise of a known mass of water is measured.",
       "To find dry mass, heat the sample without burning it, then reweigh until the mass stays <b>constant</b>.",
       "<b>Biomass</b> is the mass of living and/or dead biological material in a specified group or area.",
-      "The efficiency of biomass transfer can be calculated as biomass transferred ÷ biomass intake × 100. Use the relevant trophic levels and the same units."
+      "The efficiency of biomass transfer between trophic levels can be calculated using:<br><b>Efficiency = biomass transferred ÷ biomass intake × 100</b><br>Use the same units for both biomass values."
     ],
     "gate": "Dry mass reduces variation caused by water content and helps compare the energy stored in biological material.",
     "st": 1,
@@ -22,10 +22,12 @@ window.OcrLessonCopy = {
     "Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
     "Biomass can be compared using carbon mass or dry mass of tissue per given area.",
     "The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate.",
-    "Biomass transfer efficiency = biomass transferred ÷ biomass intake × 100, using the same units."
+    "For biomass transfer between trophic levels, use:",
+    "Efficiency = biomass transferred ÷ biomass intake × 100",
+    "Use the same units for both biomass values."
   ],
   "challenge": {
-    "teaching": "<p>Plants make organic compounds from carbon dioxide; some sugars are respired and some are used to make biological molecules that form biomass. Biomass can be measured as mass of carbon or dry mass of tissue per area. The chemical energy in dry biomass can be estimated by calorimetry: burn a sample and measure the temperature rise of a known mass of water. Energy (J) = mass of water (g) × 4.2 × temperature rise (°C).</p>",
+    "teaching": "<p>Plants make organic compounds from carbon dioxide; some sugars are respired and some are used to make biological molecules that form biomass. Biomass can be measured as mass of carbon or dry mass of tissue per area. The chemical energy in dry biomass can be estimated by calorimetry: burn a sample and measure the temperature rise of a known mass of water. The specific heat capacity of water is 4.2 J g⁻¹ °C⁻¹. Energy transferred (J) = mass of water (g) × 4.2 J g⁻¹ °C⁻¹ × temperature rise (°C).</p>",
     "tasks": {
       "bm-dry": {
         "route": "challenge",
@@ -96,7 +98,7 @@ window.OcrLessonCopy = {
       "bm-calc": {
         "route": "challenge",
         "title": "Calorimetry",
-        "intro": "<p>1.0 g of dry grass is burned under 200 g of water. The temperature rises from 20.0 °C to 38.5 °C. Energy (J) = mass of water × 4.2 × temperature rise.</p>",
+        "intro": "<p>1.0 g of dry grass is burned under 200 g of water. The temperature rises from 20.0 °C to 38.5 °C. The specific heat capacity of water is 4.2 J g⁻¹ °C⁻¹. Energy transferred (J) = mass of water (g) × 4.2 J g⁻¹ °C⁻¹ × temperature rise (°C).</p>",
         "prompt": "Estimate the energy transferred to the water per gram of grass, in kJ per gram. Give your answer to one decimal place.",
         "kind": "number",
         "answer": 15.5,

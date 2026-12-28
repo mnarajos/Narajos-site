@@ -190,15 +190,15 @@ window.OcrCellCopy = {
             ""
           ],
           [
-            "Makes antibodies against them",
+            "Make antibodies against them",
             "Plasma cells make antibodies."
           ],
           [
-            "Destroys all of them",
+            "Destroy all of them",
             "Some are presented to T cells."
           ],
           [
-            "Makes a new pathogen",
+            "Make a new pathogen",
             "An antigen-presenting cell displays fragments; it does not make a pathogen."
           ]
         ],
@@ -341,7 +341,6 @@ window.OcrCellCopy = {
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
     "A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
-    "The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen.",
     "Neutrophils are phagocytes with lobed nuclei and enzyme-containing granules. Opsonins coat pathogens and help phagocytes recognise and engulf them; some cytokines attract or activate phagocytes.",
     "A blood film can be made by spreading a sample with a second slide held at an angle and allowing it to air-dry. Draw visible structures using clear single lines and proportions. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
   ]
