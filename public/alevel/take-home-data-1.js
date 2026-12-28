@@ -154,9 +154,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-osmchain": [
 "Osmosis is net water movement from higher to lower water potential across a partially permeable membrane.",
-"Use water potential, not water concentration; state the cause, comparison, movement and effect on the cell.",
-"At equal water potentials there is no net movement of water.",
-"If the outside water potential is lower than the cell’s, it becomes flaccid then plasmolysed; if higher, it becomes turgid.",
+"Use water potential, not water concentration; explain the cause, comparison, movement and effect on the cell.",
+"At equal water potentials there is no net movement; outside water potential determines whether plant cells become plasmolysed or turgid.",
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
@@ -184,12 +183,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Viruses are not cells."
 ],
 "a2-vaccines": [
-"Vaccine antigens, for example from dead or weakened pathogens, stimulate a primary response and memory cells.",
-"Memory cells make the response faster on later infection.",
-"Herd immunity reduces transmission and indirectly protects susceptible people, though some spread can still occur.",
-"Active immunity produces antibodies and long-lasting memory cells; passive immunity gives antibodies and temporary protection without memory cells.",
-"Passive antibodies can cross the placenta, enter breast milk or be given by injection.",
-"Ethical considerations include animal suffering in tests and the loss of choice with compulsory vaccination, which can give herd immunity."
+"Vaccine antigens stimulate a primary response and memory cells, giving a faster response on later infection.",
+"Active immunity produces antibodies and memory cells; passive immunity gives antibodies and quick, temporary protection without memory cells.",
+"Herd immunity reduces transmission and indirectly protects susceptible people, although some spread can still occur.",
+"Consider animal suffering in testing and loss of choice from compulsory vaccination alongside its herd-immunity benefit."
 ],
 "a3-absorption": [
 "Sodium ions are actively transported out of ileum epithelial cells. Sodium then moves back down its gradient by co-transport, carrying glucose, galactose or amino acids against their gradients.",
