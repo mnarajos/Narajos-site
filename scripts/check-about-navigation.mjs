@@ -104,7 +104,7 @@ export async function checkAboutNavigation(browser, base) {
  await page.getByRole("banner").locator("a.course-brand").click();
  await page.waitForURL(base+"/gcse/");
  await page.goto(base+"/about/");
- assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","Where the course colours come from","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
  assert.match(await page.locator("main").innerText(),/not produced or endorsed by AQA or Cambridge OCR/);
  for(const [route,code] of [["/gcse/","8464"],["/alevel/","7401.*7402"],["/human-biology/","H049.*H149"]]) {
   assert.match(await page.locator(`main a[href="${route}"]`).innerText(),new RegExp(code));
