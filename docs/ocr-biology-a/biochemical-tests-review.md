@@ -1,5 +1,7 @@
 # Biochemical tests: OCR working review
 
+This is an early working log. For later checks and remaining work, see [Module 2 working status](module2-working-status.md) and the [coverage map](coverage.md). All routes remain in development.
+
 The complete AQA source copy is `data/ocr-biology-a/module2/tests-source.json`:
 its original teaching, 18 Revise positions, photo and credit, seven Challenge
 tasks, figure, dilution generator, word help and exam support. The separate

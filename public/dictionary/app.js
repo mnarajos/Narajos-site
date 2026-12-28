@@ -47,8 +47,8 @@
   function label(c) { return [...course.options].find(o => o.value === c)?.textContent || c; }
   // Students have already chosen their course, so cards carry only a short level label (KS3, GCSE, A-level, AAQ).
   // The subject is added only when one term is offered for two courses at the same level.
-  const levels = {ks3: 'KS3', gcse: 'GCSE', 'alevel-biology': 'A-level', 'alevel-chemistry': 'A-level', 'alevel-physics': 'A-level', aaq: 'AAQ'};
-  const subjects = {'alevel-biology': 'Biology', 'alevel-chemistry': 'Chemistry', 'alevel-physics': 'Physics'};
+  const levels = {ks3: 'KS3', gcse: 'GCSE', 'alevel-biology': 'A-level', 'alevel-chemistry': 'A-level', 'alevel-physics': 'A-level', 'ocr-biology-a-h420': 'A-level', aaq: 'AAQ'};
+  const subjects = {'alevel-biology': 'Biology', 'alevel-chemistry': 'Chemistry', 'alevel-physics': 'Physics', 'ocr-biology-a-h420': 'OCR Biology'};
   function level(c, among) {
     const name = levels[c] || label(c);
     return among && among.filter(other => (levels[other] || label(other)) === name).length > 1 && subjects[c] ? `${name} ${subjects[c]}` : name;

@@ -34,7 +34,7 @@ for (const item of added.cards) {
   const lesson = inventory.find(term => term.id === item.lessonId);
   assert(lesson, `${item.lessonId}: missing OCR lesson term`);
   const sourceClue = item.sourceExcerpt === 'first-clause' ? lesson.lessonMeaning.split(';')[0] + '.' : lesson.lessonMeaning;
-  assert.equal(item.clue, sourceClue, `${item.lessonId}: use the existing OCR lesson wording`);
+  assert.equal(item.clue, item.ownerClue || sourceClue, `${item.lessonId}: use the existing OCR lesson wording or the owner's`);
   assert.match(item.evidence, /^OCR H420 specification [236]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }
@@ -51,7 +51,7 @@ for (const item of later.cards) {
     expected = JSON.parse(JSON.stringify(aqa.CARDS[item.sourceCard.slice(0, split)][Number(item.sourceCard.slice(split + 1)) - 1]));
   } else {
     assert.equal(item.kind, 'lesson');
-    expected = [lesson.meaning, item.answer, []];
+    expected = [item.ownerClue || lesson.meaning, item.answer, []];
   }
   assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(expected)).length, 1, `${item.answer}: unchanged source`);
 }

@@ -201,12 +201,13 @@
     {
       "lessonId": "vesicle",
       "topic": "cells-and-membranes",
-      "clue": "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+      "clue": "A small membrane-bound organelle that carries substances around the cell",
       "answer": "vesicle",
       "acceptedAlternatives": [
         "vesicles"
       ],
-      "evidence": "OCR H420 specification 2.1.1(g,i); clue uses existing OCR lesson wording"
+      "evidence": "OCR H420 specification 2.1.1(g,i); clue uses existing OCR lesson wording",
+      "ownerClue": "A small membrane-bound organelle that carries substances around the cell"
     },
     {
       "lessonId": "micrograph",

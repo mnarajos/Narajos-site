@@ -832,7 +832,7 @@ window.OcrFlashcards = {
         ]
       ],
       [
-        "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+        "A small membrane-bound organelle that carries substances around the cell",
         "vesicle",
         [
           "vesicles"
@@ -1279,7 +1279,7 @@ window.OcrFlashcards = {
         []
       ],
       [
-        "A signalling molecule released by a cell; some cytokines attract or activate phagocytes.",
+        "A signalling molecule released by cells to stimulate white blood cells.",
         "cytokine",
         []
       ]

@@ -59,7 +59,8 @@
       "lessonId": "cytokine",
       "answer": "cytokine",
       "kind": "lesson",
-      "evidence": "OCR H420 specification 4.1.1(e)"
+      "evidence": "OCR H420 specification 4.1.1(e)",
+      "ownerClue": "A signalling molecule released by cells to stimulate white blood cells."
     },
     {
       "topic": "homeostasis",

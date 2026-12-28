@@ -18,6 +18,8 @@ issue, and to include a specification point or mark scheme where possible.
    which one or two changes would you prioritise before students use it?
 
 Known limits for the reviewer: the available lessons and routes are not a
-complete OCR course; simulations are not practical-endorsement evidence. Some
-copied exam practice retains AQA provenance and has not yet been matched to a
-direct OCR mark scheme. OCR dictionary/flashcards are not yet available.
+complete OCR course; simulations are not practical-endorsement evidence. The
+retained exam-trap items have recorded OCR question evidence; copied lesson
+material retains its source provenance and remains in development. A separate
+combined review preview contains OCR flashcards and OCR dictionary meanings;
+the shared dictionary does not yet offer an OCR course selector.

@@ -1,5 +1,7 @@
 # Meiosis: OCR working review
 
+This is an early working log. For later checks and remaining work, see [Module 2 working status](module2-working-status.md) and the [coverage map](coverage.md). All routes remain in development.
+
 The complete overlapping AQA source lessons are preserved in
 `meiosis-source.json` and `meiosisvar-source.json`, including their 39 original
 question positions, original Challenge sets, figures, word help and source
