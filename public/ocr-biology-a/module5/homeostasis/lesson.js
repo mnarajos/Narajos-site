@@ -17,10 +17,10 @@ window.OcrLessonCopy = {
     "qs": []
   },
   "takeHome": [
-    "Homeostasis uses physiological control systems to keep the internal environment within restricted limits; core temperature and blood pH must be stable because they affect enzymes, and blood glucose must be stable to supply respiration and keep a stable water potential.",
-    "Negative feedback produces a response that moves a changed condition back towards its set point; separate mechanisms can correct changes in either direction.",
-    "Positive feedback amplifies a change: sodium entry depolarises the membrane, opening more sodium channels and allowing more sodium in during an action potential.",
-    "Receptors detect changes; effectors produce responses."
+    "Homeostasis keeps internal conditions within restricted limits using control systems.",
+    "Receptors detect changes; effectors produce responses.",
+    "Negative feedback moves a changed condition back towards its set point.",
+    "Positive feedback amplifies a change, for example as sodium channels open during an action potential."
   ],
   "challenge": {
     "teaching": "<p>Homeostasis involves control systems that keep the internal environment within restricted limits. Core temperature and blood pH must be stable because they affect enzymes; blood glucose must be stable to supply respiration and keep a stable water potential. Negative feedback reduces a change and moves a condition towards its set point; separate mechanisms for changes in each direction give more control. Positive feedback amplifies a change. During an action potential, sodium entry depolarises the membrane, opening more sodium channels and allowing more sodium in.</p>",
