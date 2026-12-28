@@ -376,7 +376,12 @@ function mountDotCross(host) {
 }
 
 function loadLesson() {
-  if (mountGenericLearn()) { mountLessonActivity(); return; }
+  if (mountGenericLearn()) {
+    // A phone's Share button sends the canonical address, so it must name this lesson.
+    const link = document.querySelector('link[rel="canonical"]');
+    link.href = link.href.split("?")[0] + location.search;
+    mountLessonActivity(); return;
+  }
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];

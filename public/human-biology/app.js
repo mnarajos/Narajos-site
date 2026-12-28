@@ -144,7 +144,7 @@ function unitLinks(units){
    kIcon(i?"flask":"brain")+'</span><span class="k-unit-copy"><small>'+unit.id.toUpperCase()+'</small><strong>'+esc(unit.title)+
    '</strong></span><span class="k-unit-chev" aria-hidden="true">›</span></a>').join("")+'</div>'+
   // Flashcards has its own card on the course home, as in A-level and GCSE; every exam date sits under it.
-  window.NarajosCourseFront.flashcards("#flashcards")+'<exam-countdown data-course="human" data-layout="panel" hidden></exam-countdown></section>'+
+  window.NarajosCourseFront.flashcards("#flashcards",{count:cardsFor("due").length,href:"#cards/due"})+'<exam-countdown data-course="human" data-layout="panel" hidden></exam-countdown></section>'+
   (nea.length?'<section aria-labelledby="hb-nea-heading"><h2 id="hb-nea-heading">NEA units <span class="hb-heading-note">Knowledge support</span></h2>'+
    '<p class="hb-section-note">Study the biology behind your NEA units. For assessed coursework, follow your school or college’s guidance.</p>'+
    '<ul class="hb-link-list hb-nea-list">'+nea.map(unit=>'<li><a href="#challenge/'+unit.id+'"><span class="hb-unit-code">'+
@@ -154,7 +154,7 @@ function showHome(section){
  const units=window.KeystoneHumanCatchup?.unitList||[
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
  var front=window.NarajosCourseFront;
- var h='<div class="k-wrap hb-overview cf-front">'+fcRemind()+front.heading("What are we revising today?","Human Biology · Cambridge OCR AAQ");
+ var h='<div class="k-wrap hb-overview cf-front">'+front.heading("What are we revising today?","Cambridge OCR AAQ");
  h+=continueLearning()+unitLinks(units);
  h+='<section class="hb-skills-home" aria-labelledby="hb-skills-heading"><h2 id="hb-skills-heading">Skills practice</h2><p class="hb-section-note">Maths, data and exam-answer skills for F170 and F171: calculations, comparing results, command words and precise wording.</p><ul class="hb-link-list"><li><a href="#skills/f170"><span class="hb-unit-code">F170</span><strong>Fundamentals skills</strong>'+kIcon("chevron")+'</a></li><li><a href="#skills/f171"><span class="hb-unit-code">F171</span><strong>Health and disease skills</strong>'+kIcon("chevron")+'</a></li></ul></section>';
  if(window.NarajosTopicFinder)h+=front.label("Looking for something?")+window.NarajosTopicFinder.markup;
