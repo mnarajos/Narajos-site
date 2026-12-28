@@ -122,13 +122,12 @@ if(includeProteins){
  for(const r of [proteins,spiderSilk])if(r.status!=='working-copy-not-for-learner-display'||r.questionEvidence.length!==r.questions.length)throw Error('Protein working banks require scope records');
  Object.assign(photos,proteins.photos||{},spiderSilk.photos||{});
 }
-let enzymes=null,lactose=null;
+let enzymes=null;
 if(includeEnzymes){
  if(!includeProteins)throw Error('Enzymes require the protein shell');
  enzymes=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/enzymes-review.json'));
- lactose=JSON.parse(fs.readFileSync('data/ocr-biology-a/module2/pass1-review.json'));
- for(const r of [enzymes,lactose])if(r.status!=='working-copy-not-for-learner-display'||r.questionEvidence.length!==r.questions.length)throw Error('Enzyme working banks require scope records');
- Object.assign(photos,enzymes.photos||{},lactose.photos||{});
+ if(enzymes.status!=='working-copy-not-for-learner-display'||enzymes.questionEvidence.length!==enzymes.questions.length)throw Error('Enzyme working bank requires scope records');
+ Object.assign(photos,enzymes.photos||{});
 }
 let enzymeFactors=null,enzymeInhibitors=null;
 if(includeEnzymeFactors){
@@ -186,7 +185,7 @@ if(includeModelCell){
  if(modelCell.status!=='working-copy-not-for-learner-display'||modelCell.questionEvidence.length!==modelCell.questions.length)throw Error('Model-cell working bank requires scope records');
  Object.assign(photos,modelCell.photos||{});
 }
-let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{}),...(enzymes?{enzymes:enzymes.questions,pass1:lactose.questions}:{}),...(enzymeFactors?{enzfactors:enzymeFactors.questions,enzfactors2:enzymeInhibitors.questions}:{}),...(water?{water:water.questions}:{}),...(replication?{replication:replication.questions}:{})})+');\n':'');
+let questions='window.OcrPrototypeConcepts='+JSON.stringify(copies)+';\nwindow.ALevelAddQuestions("a2",'+JSON.stringify(banks)+' );\n'+(monomers?'window.OcrMonomerConcept='+JSON.stringify(monomers.concept)+';\nwindow.ALevelAddQuestions("a1",'+JSON.stringify({monopoly:monomers.questions,...(sugars?{sugars:sugars.questions}:{}),...(polysaccharides?{polysac:polysaccharides.questions}:{}),...(lipids?{lipids:lipids.questions}:{}),...(nucleic?{nucleic:nucleic.questions}:{}),...(atp?{atp:atp.questions}:{}),...(tests?{tests:tests.questions}:{}),...(proteins?{proteins:proteins.questions,pass1b:spiderSilk.questions}:{}),...(enzymes?{enzymes:enzymes.questions}:{}),...(enzymeFactors?{enzfactors:enzymeFactors.questions,enzfactors2:enzymeInhibitors.questions}:{}),...(water?{water:water.questions}:{}),...(replication?{replication:replication.questions}:{})})+');\n':'');
 if(sugars)questions = 'window.OcrSugarConcept='+JSON.stringify(sugars.concept)+';\n'+questions;
 if(polysaccharides)questions = 'window.OcrPolysacConcept='+JSON.stringify(polysaccharides.concept)+';\n'+questions;
 if(lipids)questions = 'window.OcrLipidsConcept='+JSON.stringify(lipids.concept)+';\n'+questions;
@@ -196,7 +195,7 @@ if(tests)questions = 'window.OcrTestsConcept='+JSON.stringify(tests.concept)+';\
 if(meiosis)questions = 'window.OcrMeiosisConcept='+JSON.stringify(meiosis.concept)+';\n'+questions+'window.ALevelAddQuestions("a4",'+JSON.stringify({meiosis:meiosis.questions,...(meiosisVariation?{meiosisvar:meiosisVariation.questions}:{}),...(geneCode?{code:geneCode.questions,transcription:geneTranscription.questions,translation:geneTranslation.questions}:{})})+');\n';
 if(meiosisVariation)questions = 'window.OcrMeiosisVariationConcept='+JSON.stringify(meiosisVariation.concept)+';\n'+questions;
 if(proteins)questions = 'window.OcrProteinConcept='+JSON.stringify(proteins.concept)+';\nwindow.OcrSpiderSilkConcept='+JSON.stringify(spiderSilk.concept)+';\n'+questions;
-if(enzymes)questions = 'window.OcrEnzymeConcept='+JSON.stringify(enzymes.concept)+';\nwindow.OcrLactoseConcept='+JSON.stringify(lactose.concept)+';\n'+questions;
+if(enzymes)questions = 'window.OcrEnzymeConcept='+JSON.stringify(enzymes.concept)+';\n'+questions;
 if(enzymeFactors)questions = 'window.OcrEnzymeFactorsConcept='+JSON.stringify(enzymeFactors.concept)+';\nwindow.OcrEnzymeInhibitorsConcept='+JSON.stringify(enzymeInhibitors.concept)+';\n'+questions;
 if(water)questions = 'window.OcrWaterConcept='+JSON.stringify(water.concept)+';\n'+questions;
 if(replication)questions = 'window.OcrReplicationConcept='+JSON.stringify(replication.concept)+';\n'+questions;
@@ -364,18 +363,18 @@ if(includeProteins){
 }
 if(includeEnzymes){
  replace('src="/ocr-biology-a/module2/proteins-vocabulary.js"></script>','src="/ocr-biology-a/module2/proteins-vocabulary.js"></script><script src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script>');
- replace('proteins:"proteins","protein-challenge":"pass1b"','proteins:"proteins","protein-challenge":"pass1b",enzymes:"enzymes","enzyme-passage":"pass1"');
- replace('window.ocrReturn=(window.ocrSlug==="proteins"', 'window.ocrReturn=(window.ocrSlug==="enzymes"||window.ocrSlug==="enzyme-passage")?"/ocr-biology-a/module2/enzymes/":(window.ocrSlug==="proteins"');
- replace('"protein-challenge":"Protein application (In development)"})','"protein-challenge":"Protein application (In development)",enzymes:"Enzymes (In development)","enzyme-passage":"Enzyme application (In development)"})');
- replace('window.ocrSlug==="protein-challenge")?"a1":"a2"','window.ocrSlug==="protein-challenge"||window.ocrSlug==="enzymes"||window.ocrSlug==="enzyme-passage")?"a1":"a2"');
- replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeConcept){var en=DATA.a1.byId.enzymes;en.key=window.OcrEnzymeConcept.key;en.gate=window.OcrEnzymeConcept.gate;en.title=window.OcrEnzymeConcept.title;en.spec=window.OcrEnzymeConcept.spec;var la=DATA.a1.byId.pass1;la.key=window.OcrLactoseConcept.key;la.gate=window.OcrLactoseConcept.gate;la.passage=window.OcrLactoseConcept.passage;la.title=window.OcrLactoseConcept.title;la.spec=window.OcrLactoseConcept.spec;}');
+ replace('proteins:"proteins","protein-challenge":"pass1b"','proteins:"proteins","protein-challenge":"pass1b",enzymes:"enzymes"');
+ replace('window.ocrReturn=(window.ocrSlug==="proteins"', 'window.ocrReturn=window.ocrSlug==="enzymes"?"/ocr-biology-a/module2/enzymes/":(window.ocrSlug==="proteins"');
+ replace('"protein-challenge":"Protein application (In development)"})','"protein-challenge":"Protein application (In development)",enzymes:"Enzymes (In development)"})');
+ replace('window.ocrSlug==="protein-challenge")?"a1":"a2"','window.ocrSlug==="protein-challenge"||window.ocrSlug==="enzymes")?"a1":"a2"');
+ replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeConcept){var en=DATA.a1.byId.enzymes;en.key=window.OcrEnzymeConcept.key;en.gate=window.OcrEnzymeConcept.gate;en.title=window.OcrEnzymeConcept.title;en.spec=window.OcrEnzymeConcept.spec;}');
 }
 if(includeEnzymeFactors){
  replace('src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script>','src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script><script src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script>');
- replace('enzymes:"enzymes","enzyme-passage":"pass1"','enzymes:"enzymes","enzyme-passage":"pass1","enzyme-factors":"enzfactors","enzyme-inhibitors":"enzfactors2"');
- replace('window.ocrReturn=(window.ocrSlug==="enzymes"', 'window.ocrReturn=window.ocrSlug==="enzyme-factors"?"/ocr-biology-a/module2/enzyme-factors/":window.ocrSlug==="enzyme-inhibitors"?"/ocr-biology-a/module2/enzyme-inhibitors/":(window.ocrSlug==="enzymes"');
- replace('"enzyme-passage":"Enzyme application (In development)"})','"enzyme-passage":"Enzyme application (In development)","enzyme-factors":"Enzyme factors (In development)","enzyme-inhibitors":"Enzyme inhibitors (In development)"})');
- replace('window.ocrSlug==="enzyme-passage")?"a1":"a2"','window.ocrSlug==="enzyme-passage"||window.ocrSlug==="enzyme-factors"||window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"');
+ replace('enzymes:"enzymes"','enzymes:"enzymes","enzyme-factors":"enzfactors","enzyme-inhibitors":"enzfactors2"');
+ replace('window.ocrReturn=window.ocrSlug==="enzymes"', 'window.ocrReturn=window.ocrSlug==="enzyme-factors"?"/ocr-biology-a/module2/enzyme-factors/":window.ocrSlug==="enzyme-inhibitors"?"/ocr-biology-a/module2/enzyme-inhibitors/":window.ocrSlug==="enzymes"');
+ replace('enzymes:"Enzymes (In development)"})','enzymes:"Enzymes (In development)","enzyme-factors":"Enzyme factors (In development)","enzyme-inhibitors":"Enzyme inhibitors (In development)"})');
+ replace('window.ocrSlug==="enzymes")?"a1":"a2"','window.ocrSlug==="enzymes"||window.ocrSlug==="enzyme-factors"||window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeFactorsConcept){for(var pair of [["enzfactors",window.OcrEnzymeFactorsConcept],["enzfactors2",window.OcrEnzymeInhibitorsConcept]]){var ef=DATA.a1.byId[pair[0]],ec=pair[1];ef.key=ec.key;ef.gate=ec.gate;ef.title=ec.title;ef.spec=ec.spec;}}');
 }
 if(includeWater){
@@ -436,5 +435,7 @@ if(includeModelCell){
  replace('window.ocrTopic=window.ocrSlug==="chromatography"?', 'window.ocrTopic=window.ocrSlug==="model-cell"?"a3":window.ocrSlug==="chromatography"?');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a3"&&window.OcrModelCellConcept){var mc=DATA.a3.byId.sav,oc=window.OcrModelCellConcept;mc.key=oc.key;mc.gate=oc.gate;mc.title=oc.title;mc.spec=oc.spec;mc.needs=[];mc.learnRoutes=true;}');
 }
+// Old unlinked passage URLs should not reopen the copied AQA activity.
+if(includeEnzymes)replace('if(!location.hash)history.replaceState', 'if(!location.hash||requested==="enzyme-passage")history.replaceState');
 return {html:s,questions,photoScript};
 }

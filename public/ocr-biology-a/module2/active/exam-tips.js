@@ -1,6 +1,6 @@
-/* OCR Biology A: unmerged working copy; review remains in progress. */
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="module2-active";
-window.OcrExamTraps = {
+window.OcrExamTraps={
   "module2-active": [
     {
       "exam": "A proton pump maintains a gradient. Protons then move down that gradient with sucrose into a companion cell, moving sucrose against its gradient.",
@@ -25,8 +25,8 @@ window.OcrExamTraps = {
       "from": "OCR H420/03 June 2025 Q1(c) credits pumping protons and co-transport and does not credit “active transport of sucrose” for that marking point. This is original practice."
     },
     {
-      "exam": "Describe how ions are moved across a cell-surface membrane by active transport.",
-      "marks": 2,
+      "exam": "A student describes an ATP-driven ion transport process across a membrane.",
+      "marks": 1,
       "pupil": "Ions move from a lower to a higher concentration through channel proteins, using ATP.",
       "ask": "Which change is needed?",
       "opts": [
@@ -45,7 +45,7 @@ window.OcrExamTraps = {
       "hint": "Which type of protein changes shape when ATP is hydrolysed?",
       "why": "Channel proteins provide pathways for facilitated diffusion; active transport in this example uses carrier proteins to move ions against their gradient.",
       "write": "Ions are moved against the concentration gradient by carrier proteins, using ATP.",
-      "from": "AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport."
+      "from": "Original practice informed by OCR H420/01 November 2020 Q16(b)(i): in this active-transport context the mark scheme credits carrier proteins and does not allow channel proteins. https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf"
     }
   ]
 };

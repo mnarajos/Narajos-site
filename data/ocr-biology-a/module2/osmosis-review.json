@@ -927,7 +927,7 @@
       "challenge-animal-investigation": {
         "route": "challenge",
         "title": "Plan an animal-cell investigation",
-        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning exercise.</p>",
+        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning exercise. No animal-cell classroom practical is provided here.</p>",
         "prompt": "Plan how to investigate how solution water potential affects the proportion of intact red blood cells. Explain how you would make the comparison fair and improve confidence in the result.",
         "kind": "written",
         "hints": [

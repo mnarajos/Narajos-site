@@ -1,2 +1,29 @@
+/* OCR Biology A: original practice informed by the cited OCR mark scheme. */
 window.OcrExamTrapKey="gene-transcription";
-window.OcrExamTraps={"gene-transcription": [{"exam": "Describe how mRNA is formed by transcription in a prokaryotic cell.", "marks": 4, "pupil": "The hydrogen bonds between the DNA strands break. RNA nucleotides pair with complementary bases on the template strand. RNA polymerase forms hydrogen bonds between the RNA nucleotides.", "ask": "Which sentence should replace the last one?", "opts": ["RNA polymerase joins the RNA nucleotides, forming phosphodiester bonds", "RNA polymerase joins the bases, forming phosphodiester bonds", "DNA polymerase joins the RNA nucleotides, forming phosphodiester bonds", "RNA polymerase joins the RNA nucleotides, forming peptide bonds"], "a": 0, "fb": [null, "Phosphodiester bonds join nucleotides, not bases.", "DNA polymerase acts in DNA replication, not in transcription.", "Peptide bonds join amino acids."], "hint": "Which bond joins the nucleotides in one strand of RNA?", "why": "Hydrogen bonds link complementary bases. RNA polymerase catalyses formation of phosphodiester bonds along the mRNA strand.", "write": "RNA polymerase joins adjacent RNA nucleotides, forming phosphodiester bonds.", "from": "AQA report, November 2020, Paper 1: some students said that RNA polymerase forms hydrogen bonds, or bonds between bases."}]};
+window.OcrExamTraps={
+  "gene-transcription": [
+    {
+      "exam": "During transcription, how does RNA polymerase build an RNA strand?",
+      "marks": 2,
+      "pupil": "RNA polymerase joins RNA nucleotides using hydrogen bonds.",
+      "ask": "Which statement corrects the bond?",
+      "opts": [
+        "RNA polymerase joins the RNA nucleotides, forming phosphodiester bonds",
+        "RNA polymerase joins the bases, forming phosphodiester bonds",
+        "DNA polymerase joins the RNA nucleotides, forming phosphodiester bonds",
+        "RNA polymerase joins the RNA nucleotides, forming peptide bonds"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphodiester bonds join nucleotides, not bases.",
+        "DNA polymerase acts in DNA replication, not in transcription.",
+        "Peptide bonds join amino acids."
+      ],
+      "hint": "Which bond joins the nucleotides in one strand of RNA?",
+      "why": "Hydrogen bonds link complementary bases. RNA polymerase catalyses formation of phosphodiester bonds along the mRNA strand.",
+      "write": "RNA polymerase joins adjacent RNA nucleotides, forming phosphodiester bonds.",
+      "from": "Original practice informed by OCR H420/02 June 2022 Q16(b)(ii): the mark scheme credits joining RNA nucleotides and forming phosphodiester bonds. https://www.ocr.org.uk/Images/677028-mark-scheme-biological-diversity.pdf"
+    }
+  ]
+};
