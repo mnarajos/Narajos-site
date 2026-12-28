@@ -592,6 +592,83 @@ window.OcrFlashcards = {
         "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
         "stationary phase",
         []
+      ],
+      [
+        "A molecule used for transferring small amounts of energy to cellular processes.",
+        "ATP",
+        [
+          "adenosine triphosphate"
+        ]
+      ],
+      [
+        "A strong bond formed when atoms share one or more pairs of electrons.",
+        "covalent bond",
+        [
+          "covalent bonds"
+        ]
+      ],
+      [
+        "Phosphate present as a free ion. ATP hydrolysis can release it.",
+        "inorganic phosphate",
+        [
+          "inorganic phosphate ion",
+          "inorganic phosphate ions",
+          "Pi"
+        ]
+      ],
+      [
+        "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+        "lipid",
+        [
+          "lipids"
+        ]
+      ],
+      [
+        "A reaction between an acid and base that produces a salt and usually water.",
+        "neutralisation",
+        [
+          "neutralization"
+        ]
+      ],
+      [
+        "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+        "nitrogenous base",
+        [
+          "nitrogenous bases"
+        ]
+      ],
+      [
+        "A sugar that gives a negative Benedict’s test under the usual test conditions.",
+        "non-reducing sugar",
+        [
+          "nonreducing sugar",
+          "non-reducing sugars",
+          "nonreducing sugars"
+        ]
+      ],
+      [
+        "A sugar that gives electrons to another substance in a reaction.",
+        "reducing sugar",
+        [
+          "reducing sugars"
+        ]
+      ],
+      [
+        "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
+        "Rf value",
+        [
+          "Rf",
+          "retention factor"
+        ]
+      ],
+      [
+        "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+        "denaturation",
+        [
+          "denature",
+          "denatured",
+          "protein denaturation"
+        ]
       ]
     ],
     "cells-and-membranes": [
@@ -901,6 +978,35 @@ window.OcrFlashcards = {
         "The separation of a plant cell membrane from its wall after water is lost.",
         "plasmolysis",
         []
+      ],
+      [
+        "How easily a substance can pass through a barrier.",
+        "permeability",
+        []
+      ],
+      [
+        "Two layers of phospholipids with water-facing heads and inward-facing tails.",
+        "phospholipid bilayer",
+        [
+          "phospholipid bilayers"
+        ]
+      ],
+      [
+        "A measure of the tendency of water to move from one region to another.",
+        "water potential",
+        [
+          "water potentials"
+        ]
+      ],
+      [
+        "The surface area of an object divided by its volume.",
+        "surface area to volume ratio",
+        [
+          "surface-area-to-volume ratio",
+          "surface area : volume ratio",
+          "SA:V",
+          "SA : V"
+        ]
       ]
     ],
     "genes-and-cell-division": [
@@ -1116,6 +1222,28 @@ window.OcrFlashcards = {
           "iPS"
         ],
         5
+      ],
+      [
+        "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
+        "crossing over",
+        [
+          "crossing-over"
+        ]
+      ],
+      [
+        "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+        "triplet",
+        [
+          "triplets",
+          "base triplet",
+          "DNA triplet"
+        ]
+      ],
+      [
+        "Describes the genetic code, because more than one triplet can code for the same amino acid",
+        "degenerate",
+        [],
+        4
       ]
     ],
     "immune-response": [

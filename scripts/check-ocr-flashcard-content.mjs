@@ -33,7 +33,8 @@ for (const item of added.copiedExtras) {
 for (const item of added.cards) {
   const lesson = inventory.find(term => term.id === item.lessonId);
   assert(lesson, `${item.lessonId}: missing OCR lesson term`);
-  assert.equal(item.clue, lesson.lessonMeaning, `${item.lessonId}: use the existing OCR lesson wording`);
+  const sourceClue = item.sourceExcerpt === 'first-clause' ? lesson.lessonMeaning.split(';')[0] + '.' : lesson.lessonMeaning;
+  assert.equal(item.clue, sourceClue, `${item.lessonId}: use the existing OCR lesson wording`);
   assert.match(item.evidence, /^OCR H420 specification [236]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }
@@ -62,6 +63,15 @@ for (const [typed, answer] of [
   ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport']
 ]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
+}
+for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-core-coverage')) {
+  for (const alternative of item.acceptedAlternatives) {
+    assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
+    for (const other of all) {
+      if (other[1] === item.answer) continue;
+      assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
+    }
+  }
 }
 for (const typed of all) {
   assert.equal(matcher.match(typed[1], [typed[1], ...(typed[2] || [])]), 'exact', `${typed[1]}: own answer`);

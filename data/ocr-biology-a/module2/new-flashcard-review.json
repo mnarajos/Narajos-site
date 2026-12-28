@@ -653,6 +653,193 @@
       "answer": "plasmolysis",
       "acceptedAlternatives": [],
       "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "atp",
+      "topic": "biological-molecules",
+      "clue": "A molecule used for transferring small amounts of energy to cellular processes.",
+      "answer": "ATP",
+      "acceptedAlternatives": [
+        "adenosine triphosphate"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "covalent-bond",
+      "topic": "biological-molecules",
+      "clue": "A strong bond formed when atoms share one or more pairs of electrons.",
+      "answer": "covalent bond",
+      "acceptedAlternatives": [
+        "covalent bonds"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(b); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "inorganic-phosphate",
+      "topic": "biological-molecules",
+      "clue": "Phosphate present as a free ion. ATP hydrolysis can release it.",
+      "answer": "inorganic phosphate",
+      "acceptedAlternatives": [
+        "inorganic phosphate ion",
+        "inorganic phosphate ions",
+        "Pi"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "lipid",
+      "topic": "biological-molecules",
+      "clue": "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+      "answer": "lipid",
+      "acceptedAlternatives": [
+        "lipids"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(h); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "neutralise",
+      "topic": "biological-molecules",
+      "clue": "A reaction between an acid and base that produces a salt and usually water.",
+      "answer": "neutralisation",
+      "acceptedAlternatives": [
+        "neutralization"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "nitrogenous-base",
+      "topic": "biological-molecules",
+      "clue": "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+      "answer": "nitrogenous base",
+      "acceptedAlternatives": [
+        "nitrogenous bases"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(a); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "non-reducing-sugar",
+      "topic": "biological-molecules",
+      "clue": "A sugar that gives a negative Benedict’s test under the usual test conditions.",
+      "answer": "non-reducing sugar",
+      "acceptedAlternatives": [
+        "nonreducing sugar",
+        "non-reducing sugars",
+        "nonreducing sugars"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "reducing-sugar",
+      "topic": "biological-molecules",
+      "clue": "A sugar that gives electrons to another substance in a reaction.",
+      "answer": "reducing sugar",
+      "acceptedAlternatives": [
+        "reducing sugars"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "rf-value",
+      "topic": "biological-molecules",
+      "clue": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
+      "answer": "Rf value",
+      "acceptedAlternatives": [
+        "Rf",
+        "retention factor"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "permeability",
+      "topic": "cells-and-membranes",
+      "clue": "How easily a substance can pass through a barrier.",
+      "answer": "permeability",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "phospholipid-bilayer",
+      "topic": "cells-and-membranes",
+      "clue": "Two layers of phospholipids with water-facing heads and inward-facing tails.",
+      "answer": "phospholipid bilayer",
+      "acceptedAlternatives": [
+        "phospholipid bilayers"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(b); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "water-potential",
+      "topic": "cells-and-membranes",
+      "clue": "A measure of the tendency of water to move from one region to another.",
+      "answer": "water potential",
+      "acceptedAlternatives": [
+        "water potentials"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage",
+      "sourceExcerpt": "first-clause"
+    },
+    {
+      "lessonId": "surface-area-to-volume-ratio",
+      "topic": "cells-and-membranes",
+      "clue": "The surface area of an object divided by its volume.",
+      "answer": "surface area to volume ratio",
+      "acceptedAlternatives": [
+        "surface-area-to-volume ratio",
+        "surface area : volume ratio",
+        "SA:V",
+        "SA : V"
+      ],
+      "evidence": "OCR H420 specification 3.1.1(a); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "crossing-over",
+      "topic": "genes-and-cell-division",
+      "clue": "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
+      "answer": "crossing over",
+      "acceptedAlternatives": [
+        "crossing-over"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(f); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "triplet",
+      "topic": "genes-and-cell-division",
+      "clue": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+      "answer": "triplet",
+      "acceptedAlternatives": [
+        "triplets",
+        "base triplet",
+        "DNA triplet"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(f); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "denature",
+      "topic": "biological-molecules",
+      "clue": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+      "answer": "denaturation",
+      "acceptedAlternatives": [
+        "denature",
+        "denatured",
+        "protein denaturation"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(d); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
     }
   ],
   "copiedExtras": [
@@ -739,6 +926,12 @@
       "sourceCard": "a8-3",
       "topic": "genes-and-cell-division",
       "evidence": "OCR H420 specification 2.1.6(j,m); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "degenerate-genetic-code",
+      "sourceCard": "a4-5",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.3(f); existing OCR lesson covers the term"
     }
   ]
 }
