@@ -117,6 +117,19 @@ the examples and virtual tasks do not establish practical endorsement.
 | (l) Xylem vessels and phloem sieve tubes from a common meristem stem cell | Stem cells and differentiation: both plant outcomes and common origin. | — |
 | (m) Stem cells in tissue repair, neurological conditions and developmental research | Stem cells: named research/medicine contexts, effectiveness and safety. | Specific neurological diseases are examples, not required OCR names; potential treatments are not described as established cures. |
 
+### Selected lessons in Modules 3–6: specification sweep
+
+Only the four selected lesson scopes below are mapped here. Other outcomes
+and lessons in these modules remain **In development**. Practical guidance or
+simulations are not evidence of an assessed practical or endorsement.
+
+| Selected lesson and OCR point | Coverage of named details | Remaining qualification |
+|---|---|---|
+| [Model cells and exchange](/ocr-biology-a/module2/model-cell/) · 3.1.1(a–b) | SA:V, size, metabolic activity, single-celled and multicellular examples; large surface area in root hairs, thin alveoli, and ventilation/blood supply maintaining gradients in gills and alveoli. Cuboid calculations and model-cell practice are included. | Gas-exchange anatomy and ventilation in 3.1.1(c–f) are separate outcomes and remain in development. |
+| [Phagocytosis](/ocr-biology-a/module4/phagocytosis/) · 4.1.1(e)(i–ii) | Neutrophils and antigen-presenting macrophages; opsonins, cytokines, phagosomes and lysosomes; a labelled blood-film example and biological-drawing guidance. | Examining and drawing an actual blood smear is a separate centre-controlled PAG1 activity. |
+| [Homeostasis](/ocr-biology-a/module5/homeostasis/) · 5.1.1(c) | Receptors versus effectors; negative feedback versus positive feedback, with an action-potential example. | Communication systems and temperature control in 5.1.1(a–b,d) are not claimed complete by this lesson. |
+| [Biomass](/ocr-biology-a/module6/biomass/) · 6.3.1(b) | Dry mass and carbon mass, transfer efficiency as transferred biomass ÷ biomass intake × 100; an example of humans altering transfer by keeping livestock warm in cold conditions. | The wider ecosystem, recycling, succession and fieldwork outcomes of 6.3.1 are separate and remain in development. |
+
 The broad
 crosswalk rows below are planning notes, not completed lesson-level checks.
 
