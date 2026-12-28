@@ -826,6 +826,19 @@
       ],
       "evidence": "OCR H420 specification 2.1.3(f); clue uses existing OCR lesson wording",
       "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "denature",
+      "topic": "biological-molecules",
+      "clue": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+      "answer": "denaturation",
+      "acceptedAlternatives": [
+        "denature",
+        "denatured",
+        "protein denaturation"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(d); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
     }
   ],
   "copiedExtras": [

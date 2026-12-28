@@ -660,6 +660,15 @@ window.OcrFlashcards = {
           "Rf",
           "retention factor"
         ]
+      ],
+      [
+        "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+        "denaturation",
+        [
+          "denature",
+          "denatured",
+          "protein denaturation"
+        ]
       ]
     ],
     "cells-and-membranes": [
