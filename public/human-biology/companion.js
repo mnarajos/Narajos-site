@@ -452,7 +452,7 @@ const focusedLessons={
  "f170/3.1.2.water":{area:"a3",section:"3.1.2",title:"What can blood measurements tell us about water balance?",practice:"3.1.2",lines:["Compare the effects of water loss on plasma concentration and arterial pressure."]},
  "f171/1.2.1.pkd":{area:"a1",title:"Polycystic kidney disease and filtration",practice:"1.2.1",lines:[
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
-  "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
+  "As the kidneys filter less well, urea builds up in the blood."
  ]},
  "f170/3.2.1.trace":{area:"a3",section:"3.2.1",title:"How do you read a nerve impulse trace?",practice:"3.2.1",lines:["Follow the voltage at one point on an axon over time."]},
  "f174/1.1":{area:"a1",section:"1.1",title:"How do you draw glucose and an amino acid?",practice:"a1",lines:["Draw the units that form starch and proteins."]},
