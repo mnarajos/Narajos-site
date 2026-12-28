@@ -361,8 +361,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
-"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises in the next generation and over time.",
-"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure."
+"Random mutations can produce new alleles. Carriers of an advantageous allele are more likely to survive, reproduce and pass it on, increasing its frequency over generations.",
+"Mutations are random, not caused by a need to adapt or by antibiotic exposure; the antibiotic is the selection pressure."
 ],
 "a4-pass4": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -459,9 +459,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Less energy is transferred in respiration, so more energy is available for growth and the animal's biomass increases."
 ],
 "a5-fertil": [
-"Harvesting crops and removing livestock takes nitrogen- and phosphorus-containing compounds out of the ecosystem; fertilisers replace them. Manure and compost release ions by decomposition; artificial fertilisers supply soluble nitrate and phosphate.",
-"Leaching is soluble ions washed out of the soil by rain into rivers and lakes.",
-"Eutrophication: extra nitrate and phosphate cause an algal bloom that blocks light, so plants below die; saprobionts respire as they decompose them, using up oxygen, so fish and other aerobic organisms die."
+"Harvesting removes nitrogen- and phosphorus-containing compounds. Manure and compost release ions by decomposition; artificial fertilisers supply soluble nitrate and phosphate.",
+"Leaching washes soluble ions from soil into rivers and lakes.",
+"Excess nitrate and phosphate cause an algal bloom that blocks light, so submerged plants die.",
+"Saprobionts respire while decomposing dead material, using oxygen, so fish and other aerobic organisms can die."
 ],
 "a5-glycolysis": [
 "Glycolysis is the first stage of both aerobic and anaerobic respiration and happens in the cytoplasm.",
@@ -504,9 +505,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a5-phosphorus": [
-"Phosphate ions are in rocks; weathering and erosion release them into soil and water. Plants absorb phosphate to make ATP, phospholipids and nucleic acids, and animals get it by eating plants.",
-"Saprobionts release phosphate from dead organisms and waste; some phosphate forms sediments that become rock over long periods. The cycle has no major gaseous phase.",
-"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant."
+"Weathering and erosion release phosphate ions from rocks into soil and water.",
+"Plants absorb phosphate for ATP, phospholipids and nucleic acids; animals obtain it by eating plants.",
+"Saprobionts release phosphate from dead organisms and waste; sediments form rock over time. The cycle has no major gaseous phase.",
+"Mycorrhizal fungal hyphae increase root uptake of water and phosphate; the fungus receives carbohydrates from the plant."
 ],
 "a5-productivity": [
 "Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
@@ -546,9 +548,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
-"The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
-"Rods: many rods connect to one neurone (retinal convergence), so their generator potentials summate and reach threshold in dim light, giving high sensitivity but low visual acuity and black-and-white vision.",
-"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision."
+"Rods and cones in the retina differ in their pigments and connections to optic-nerve neurones.",
+"Many rods connect to one neurone; their generator potentials summate, giving high sensitivity in dim light but low acuity and black-and-white vision.",
+"Cones are concentrated at the fovea and individual cones can have separate connections, giving high visual acuity.",
+"Three cone types respond to different wavelengths, giving colour vision."
 ],
 "a6-fibres": [
 "Phosphocreatine stored in muscle gives its phosphate to ADP to regenerate ATP without needing oxygen, for short bursts of activity.",
@@ -568,9 +571,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "As blood glucose returns towards its usual range, the stimulus for the hormone response decreases (negative feedback)."
 ],
 "a6-heartrate": [
-"Cardiac muscle is myogenic: it contracts without needing nervous stimulation.",
-"The sinoatrial node (SAN) in the wall of the right atrium sends a wave of electrical activity across the atria, so they contract; non-conducting tissue stops the wave passing straight to the ventricles.",
-"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards."
+"Cardiac muscle is myogenic: it contracts without nervous stimulation.",
+"The sinoatrial node (SAN) in the right atrium sends a wave of electrical activity across the atria, causing them to contract.",
+"Non-conducting tissue prevents the wave passing straight to the ventricles; the atrioventricular node (AVN) delays it while the atria finish contracting.",
+"The wave travels down the bundle of His and Purkyne tissue, so the ventricles contract from the apex upwards."
 ],
 "a6-homeo": [
 "Homeostasis keeps internal conditions within restricted limits using control systems.",
