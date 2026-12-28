@@ -216,7 +216,7 @@ export function rateGraph() {
   const X = t => 56 + t * 2.4, Y = v => 216 - v * 2.5;
   const stage = (x, first, second) => lab(x, 20, first, "middle", 15) + lab(x, 38, second, "middle", 15);
   return picture("A steeper line means a faster rate",
-    diagram("A graph of the volume of gas in cubic centimetres against time in seconds, split into three stages by dashed lines. In the first stage the curve is steep: the initial rate is the fastest. In the second the curve becomes shallow: the reaction is slowing down. In the third it is flat at 60 cubic centimetres: the reaction has ended.",
+    diagram("A graph of the volume of gas produced in cubic centimetres against time in seconds, split into three stages by dashed lines. In the first stage the curve is steep: the initial rate is the fastest. In the second the curve becomes shallow: the reaction is slowing down. In the third it is flat at 60 cubic centimetres: the reaction has ended.",
       path(`M${X(30)} 8V216M${X(75)} 8V216`, "#8a949e", 1.6, "none", 'stroke-dasharray="6 5"') +
       path("M56 48V216H300", K, 2) +
       [0, 20, 40, 60].map(v => path(`M51 ${Y(v)}H56`, K, 1.5) + lab(46, Y(v) + 5, v, "end", 15)).join("") +
@@ -226,7 +226,7 @@ export function rateGraph() {
       // Faint "pencil" words that follow the line.
       [["steep", 92, 163, -62], ["shallow", 170, 92, -13], ["flat", 266, 84, 0]].map(([word, x, y, turn]) =>
         `<text transform="translate(${x} ${y}) rotate(${turn})" fill="#737b83" font-size="17" font-style="italic" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive">${word}</text>`).join("") +
-      turned(16, 132, "volume of gas in cm³") + lab(176, 258, "time in s", "middle", 16), 320, 266),
+      turned(16, 132, "volume of gas produced in cm³") + lab(176, 258, "time in s", "middle", 16), 320, 266),
     "The initial rate is the rate at the start, when the line is steepest. The line is flat when one of the reactants has been used up.");
 }
 
