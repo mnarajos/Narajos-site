@@ -45,3 +45,15 @@ absence from other OCR papers.
 
 - **Transcription:** replaced the AQA-derived item with original practice for joining RNA nucleotides and making phosphodiester bonds. [OCR H420/02 June 2022 Q16(b)(ii)](https://www.ocr.org.uk/Images/677028-mark-scheme-biological-diversity.pdf) credits these two points and says to ignore “bases”.
 - **Active transport:** replaced the AQA-attributed ion item with original one-mark practice. [OCR H420/01 November 2020 Q16(b)(i)](https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf) credits carrier proteins and does not allow channel proteins in its active-transport saturation context. The question does not claim the whole original AQA mark allocation is OCR’s.
+
+## Unsupported copied mark allocations removed, 28 December
+
+The following AQA-attributed exercises are no longer offered on the OCR pages because the OCR sources checked do not directly establish their particular marking points. Their original source snapshots are kept, and an OCR-mark-scheme-informed practice item remains on each lesson. The individual questions and sources are recorded in `data/ocr-biology-a/module2/exam-practice-removals.json`.
+
+- Membranes: peptide/cholesterol; retain OCR phospholipid oxidation practice.
+- Lipids: triglyceride/phospholipid comparison; retain OCR energy comparison.
+- Diffusion: copied facilitated-diffusion allocation; retain OCR gradient-direction practice.
+- Mitosis: copied prophase/anaphase allocation; retain OCR prophase practice.
+- Mitotic index: AQA proportion-axis allocation; retain OCR cycle-time calculation.
+- Chromatography: solvent/origin and pencil/ink allocations; retain OCR Rf accuracy practice.
+- Polysaccharides: copied starch/cellulose comparison allocation; retain OCR polymer identification.

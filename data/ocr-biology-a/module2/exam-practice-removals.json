@@ -1,0 +1,69 @@
+{
+  "scope": "AQA-attributed copied items removed where checked OCR evidence does not establish their marking points; original source snapshots are retained.",
+  "items": [
+    {
+      "source": "membrane",
+      "question": "A peptide kills bacteria by forming channels in their cell-surface membranes. It does not damage human cells, which have cholesterol in their membranes. Suggest why.",
+      "originalFrom": "AQA report and mark scheme, June 2022, Paper 1: answers about a ‘stronger’ membrane were not credited.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q21(c)(iii)",
+      "reason": "The peptide/cholesterol mark allocation has no direct OCR match in the papers checked.",
+      "snapshotQuestion": "A peptide kills bacteria by forming channels in their cell-surface membranes. It does not damage human cells, which have cholesterol in their membranes. Suggest why."
+    },
+    {
+      "source": "lipids",
+      "question": "Compare and contrast the structure of triglycerides and phospholipids.",
+      "originalFrom": "AQA report, June 2018, Paper 1: many students described each molecule separately.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q15",
+      "reason": "The triglyceride/phospholipid comparison has no direct OCR marking comparison in the papers checked.",
+      "snapshotQuestion": "Compare and contrast the structure of triglycerides and phospholipids."
+    },
+    {
+      "source": "diffusion",
+      "question": "Describe how ions move across a cell-surface membrane by facilitated diffusion.",
+      "originalFrom": "AQA report, June 2024, Paper 1: only about a fifth of students gained full marks for defining facilitated diffusion and active transport.",
+      "retainedOcrCitation": "OCR H420/03 June 2024 Q4(c)(i)",
+      "reason": "The copied AQA facilitated-diffusion allocation is not established by the OCR direction-of-gradient question.",
+      "snapshotQuestion": "Describe how ions move across a cell-surface membrane by facilitated diffusion."
+    },
+    {
+      "source": "mitosis",
+      "question": "Describe the behaviour of chromosomes during prophase and anaphase of mitosis.",
+      "originalFrom": "AQA report and mark scheme, June 2024, Paper 1: ‘homologous chromosomes’ moving apart was rejected.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(b)(i)",
+      "reason": "The copied anaphase allocation is not established by the OCR prophase question.",
+      "snapshotQuestion": "Describe the behaviour of chromosomes during prophase and anaphase of mitosis."
+    },
+    {
+      "source": "mitindex",
+      "question": "A student counted 40 cells in a root tip squash. Chromosomes were visible in 8 of them. A graph has the axis label ‘Mitotic index (proportion of cells in mitosis)’. What value should the student plot?",
+      "originalFrom": "AQA report, June 2024, Paper 1: some students multiplied by 100 when the axis showed a proportion.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(c)",
+      "reason": "The proportion-axis allocation is not directly established by the OCR calculation question.",
+      "snapshotQuestion": "A student counted 40 cells in a root tip squash. Chromosomes were visible in 8 of them. A graph has the axis label ‘Mitotic index (proportion of cells in mitosis)’. What value should the student plot?"
+    },
+    {
+      "source": "chromat",
+      "question": "Describe how to separate photosynthetic pigments by chromatography, after the pigments have been spotted on the origin.",
+      "originalFrom": "AQA report, June 2019, Paper 2: about 12% of students gained both marks. Water was an unsuitable solvent.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q16(b)(iii)",
+      "reason": "The copied solvent-origin and pencil/ink allocations have no direct match in the OCR Rf question.",
+      "snapshotQuestion": "Describe how to separate pigments by chromatography, after the pigments have been spotted on the origin."
+    },
+    {
+      "source": "chromat",
+      "question": "Explain why the origin is drawn in pencil and not in ink.",
+      "originalFrom": "AQA report, June 2019, Paper 2: about 20% of students gained the mark. Many did not give the consequence.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q16(b)(iii)",
+      "reason": "The copied solvent-origin and pencil/ink allocations have no direct match in the OCR Rf question.",
+      "snapshotQuestion": "Explain why the origin is drawn in pencil and not in ink."
+    },
+    {
+      "source": "polysac",
+      "question": "Compare and contrast the structure of starch and the structure of cellulose.",
+      "originalFrom": "AQA report, June 2022, Paper 1: lists of structures with no comparison earned no marks.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q16(a)",
+      "reason": "The copied starch/cellulose comparison allocation has no direct OCR match in the papers checked.",
+      "snapshotQuestion": "Compare and contrast the structure of starch and the structure of cellulose."
+    }
+  ]
+}

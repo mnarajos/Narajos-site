@@ -12,6 +12,7 @@ const routes = {
   mitosis:'mitosis', 'model-cell-aqa':'model-cell', chromat:'chromatography', meiosis:'meiosis',
   enzymes:'enzymes', lipids:'lipids', translation:'gene-translation', mitindex:'mitindex',
 };
+const removed = JSON.parse(readFileSync('data/ocr-biology-a/module2/exam-practice-removals.json', 'utf8')).items;
 let count = 0;
 for (const [source, route] of Object.entries(routes)) {
   const original = JSON.parse(readFileSync(`data/ocr-biology-a/module2/${source}-source.json`, 'utf8'));
@@ -24,12 +25,18 @@ for (const [source, route] of Object.entries(routes)) {
       active: ['AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport.', 'OCR H420/01 November 2020 Q16(b)(i)'],
     };
     const replacement = replacements[source];
+    const removal = removed.find(record => record.source === source && record.originalFrom === item.from);
     if (replacement && item.from === replacement[0]) {
       assert(current.some(candidate => candidate.from.includes(replacement[1])), `${source}: missing OCR-evidenced replacement`);
+    } else if (removal) {
+      assert.equal(removal.snapshotQuestion, item.exam, `${source}: removal is for a different source question`);
+      assert(removal.reason.length > 20 && removal.retainedOcrCitation.includes('OCR H420'), `${source}: missing reason or OCR evidence`);
+      assert(!current.some(candidate => candidate.from === item.from), `${source}: removed practice is still offered`);
+      assert(current.some(candidate => candidate.from.includes(removal.retainedOcrCitation)), `${source}: missing retained OCR-based practice`);
     } else {
       assert(current.some(candidate => candidate.from === item.from), `${source}: missing original exam-practice item`);
     }
     count++;
   }
 }
-console.log(`OCR lessons retain or explicitly replace ${count} copied exam-practice items with source metadata.`);
+console.log(`OCR source-practice items checked: ${count} retained, replaced or recorded as removed.`);
