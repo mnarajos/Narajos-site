@@ -1928,6 +1928,18 @@
       "aqa": "343ecf0eced8cdc6acb798134d701e582244c6d728724963b4234b522bde0f71",
       "ocr": "9ab305925ae012f09132d1ad54f02bc3fc55ed1f681b1812b37a14ed78c81873",
       "reason": "The OCR summary removes repeated wording while retaining its key facts and equations; the separate AQA summary is reviewed in its own pull request."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "51279ba6aa9be2b33fe300f874752afa84518240c411d30f8a36483d30bdd90c",
+      "reason": "The OCR summary removes repeated wording while retaining its key facts and equations; the separate AQA summary is reviewed in its own pull request."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
+      "ocr": "9ab305925ae012f09132d1ad54f02bc3fc55ed1f681b1812b37a14ed78c81873",
+      "reason": "The OCR summary removes repeated wording while retaining its key facts and equations; the separate AQA summary is reviewed in its own pull request."
     }
   ]
 }
