@@ -2158,7 +2158,8 @@
           "id": "SCI-1037",
           "definition": "A base sequence in a gene that codes for a sequence of amino acids.",
           "courses": [
-            "alevel-biology"
+            "alevel-biology",
+            "ocr-biology-a-h420"
           ]
         }
       ],
