@@ -1,6 +1,7 @@
 window.ocrLessonSlug='specialised-cells';
 import {muscleCell} from '/assets/gcse-learn-figures.js';
 const {concept,learnText,learnQuestions,photos}=window.OcrSpecialisedCopy,host=document.getElementById('lesson'),notes=document.getElementById('catchup'),take=document.getElementById('take-home');
+window.ALevelVocabulary.mount(document.querySelector('main'),{topic:'a8',concept:concept.id,visible:true,sectional:true});
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for(const text of learnText.take){const li=document.createElement('li');li.textContent=text;take.append(li)}
 for(const text of concept.key){const p=document.createElement('p');p.innerHTML=text;notes.append(p)}
