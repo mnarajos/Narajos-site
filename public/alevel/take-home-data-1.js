@@ -107,7 +107,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-diffusion": [
 "Diffusion is the net movement of particles from higher to lower concentration.",
-"Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
+"Small non-polar molecules cross the bilayer; ions and many polar molecules need channel or carrier proteins.",
 "Simple and facilitated diffusion are passive and do not directly use ATP."
 ],
 "a2-euk": [
