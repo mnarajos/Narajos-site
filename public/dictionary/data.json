@@ -26015,6 +26015,202 @@
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
+    },
+    {
+      "id": "SCI-1790",
+      "term": "chromatogram",
+      "sense": "OCR A-level Biology",
+      "definition": "The pattern of spots or bands produced when chromatography separates a mixture.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1791",
+      "term": "co-transporter",
+      "sense": "OCR A-level Biology",
+      "definition": "A membrane protein that links the movement of two substances across the membrane.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1792",
+      "term": "fatty acid",
+      "sense": "OCR A-level Biology",
+      "definition": "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1793",
+      "term": "hexose",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar with six carbon atoms.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1794",
+      "term": "inorganic phosphate",
+      "sense": "OCR A-level Biology",
+      "definition": "Phosphate present as a free ion. ATP hydrolysis can release it.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1795",
+      "term": "lipid",
+      "sense": "OCR A-level Biology",
+      "definition": "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1796",
+      "term": "microfibril",
+      "sense": "OCR A-level Biology",
+      "definition": "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1797",
+      "term": "micrograph",
+      "sense": "OCR A-level Biology",
+      "definition": "A picture made using a microscope.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1798",
+      "term": "origin line",
+      "sense": "OCR A-level Biology",
+      "definition": "The line where samples are first placed for chromatography.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1799",
+      "term": "permeability",
+      "sense": "OCR A-level Biology",
+      "definition": "How easily a substance can pass through a barrier.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1800",
+      "term": "precipitate",
+      "sense": "OCR A-level Biology",
+      "definition": "A solid that forms in a solution during a reaction.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1801",
+      "term": "reagent",
+      "sense": "OCR A-level Biology",
+      "definition": "A substance added to make a chemical reaction happen or to test for another substance.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1802",
+      "term": "scale bar",
+      "sense": "OCR A-level Biology",
+      "definition": "A line on an image that shows how long that distance is in the real object.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1803",
+      "term": "sister chromatid",
+      "sense": "OCR A-level Biology",
+      "definition": "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
     }
   ]
 }

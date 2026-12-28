@@ -126,7 +126,21 @@
     "SCI-0886",
     "SCI-1392",
     "SCI-1352",
-    "SCI-1045"
+    "SCI-1045",
+    "SCI-1790",
+    "SCI-1791",
+    "SCI-1792",
+    "SCI-1793",
+    "SCI-1794",
+    "SCI-1795",
+    "SCI-1796",
+    "SCI-1797",
+    "SCI-1798",
+    "SCI-1799",
+    "SCI-1800",
+    "SCI-1801",
+    "SCI-1802",
+    "SCI-1803"
   ],
   "lessonOnlyReviewed": [
     "SCI-1047",
@@ -222,6 +236,76 @@
       "id": "SCI-1789",
       "lessonId": "stage-micrometer",
       "source": "OCR H420 specification 2.1.1(b)"
+    },
+    {
+      "id": "SCI-1790",
+      "lessonId": "chromatogram",
+      "source": "OCR H420 specification 2.1.2(s)"
+    },
+    {
+      "id": "SCI-1791",
+      "lessonId": "co-transporter",
+      "source": "OCR H420 specification 2.1.5(d); OCR H420/03 June 2025 Q1(c) credits co-transport in phloem loading"
+    },
+    {
+      "id": "SCI-1792",
+      "lessonId": "fatty-acid",
+      "source": "OCR H420 specification 2.1.2(h)"
+    },
+    {
+      "id": "SCI-1793",
+      "lessonId": "hexose",
+      "source": "OCR H420 specification 2.1.2(d)"
+    },
+    {
+      "id": "SCI-1794",
+      "lessonId": "inorganic-phosphate",
+      "source": "OCR H420 specification 2.1.3(c)"
+    },
+    {
+      "id": "SCI-1795",
+      "lessonId": "lipid",
+      "source": "OCR H420 specification 2.1.2(h,j)"
+    },
+    {
+      "id": "SCI-1796",
+      "lessonId": "microfibril",
+      "source": "OCR H420 specification 2.1.2(f)"
+    },
+    {
+      "id": "SCI-1797",
+      "lessonId": "micrograph",
+      "source": "OCR H420 specification 2.1.1(a)"
+    },
+    {
+      "id": "SCI-1798",
+      "lessonId": "origin-line",
+      "source": "OCR H420 specification 2.1.2(s)"
+    },
+    {
+      "id": "SCI-1799",
+      "lessonId": "permeability",
+      "source": "OCR H420 specification 2.1.5(b,c)"
+    },
+    {
+      "id": "SCI-1800",
+      "lessonId": "precipitate",
+      "source": "OCR H420 specification 2.1.2(q)"
+    },
+    {
+      "id": "SCI-1801",
+      "lessonId": "reagent",
+      "source": "OCR H420 specification 2.1.2(q)"
+    },
+    {
+      "id": "SCI-1802",
+      "lessonId": "scale-bar",
+      "source": "OCR H420 specification 2.1.1(e)"
+    },
+    {
+      "id": "SCI-1803",
+      "lessonId": "sister-chromatid",
+      "source": "OCR H420 specification 2.1.6(c)"
     }
   ],
   "lessonOnlyAlternateReviewed": [
