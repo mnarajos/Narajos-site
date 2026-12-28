@@ -14,7 +14,7 @@ Work a learner does alone, usually at home, in one sitting of about 30 to 60 min
 
 ## Page structure
 
-1. **Start panel:** time, what you need, how it works, a Do now line with the title and date to copy, the problem set switch and a quiet print link.
+1. **Start panel:** time, what you need, how it works, a Do now line with the title to copy (no date: the learner writes it), the problem set switch and a quiet print link.
 2. **Sections and questions.** Sections are headed "Section 1: …" and questions are labelled Q1, or Q1a and Q1b where a question has parts. Each part asks for one thing. A question stays hidden until the one before has been marked, so an early slip cannot run through the whole page. A link straight to a section, such as `#kidney`, opens that section's first question. Printing shows every question. A shut section or question shows a padlock and "Unlocks after you have marked Q1." (25 December 2026).
 
 Pages do not end with "Back to the start", "Return to Topic" or "revision questions" links: the link at the top of the page and the browser's back button already do that (owner decision, 25 December 2026). Links to something else, such as a required practical, stay.
@@ -54,16 +54,16 @@ Each question is a `<section class="ip-q" id="q1">` inside a section card. The p
 
 ## Human Biology sample (28 December 2026)
 
-One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (`printExtras` in its `marking.js`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
 
 ## Printed sheets (owner's standard, 28 December 2026)
 
-For every Independent Practice page. The Human Biology sample does this now; the A-level pages are still to be brought into line.
+For every Independent Practice page. The shared component does this; labelling model answers by sub-question is done on the Human Biology page and is still to be done on the A-level pages.
 
 - Question text 13 pt and tables 12 pt, so a sheet still reads at two pages to a side. Headings stay close to the text size (title 16 pt, section headings 14 pt, question labels 13 pt).
 - A clear gap before each new section and question, and a smaller gap between parts.
 - Offer the questions both with and without answer lines.
-- No "Do now" or prefilled title and date. Print blank "Name:" and "Date:" lines; the student writes the date.
+- No prefilled date, on screen or on paper, and no "Do now" or title line on paper. Print blank "Name:" and "Date:" lines; the student writes the date.
 - The mark scheme prints separately. "Reject" is white on black.
 - Each model-answer line is labelled with its sub-question (1a, 1b and so on).
 - Black-and-white safe, with a small header and footer, and nothing cut off.
