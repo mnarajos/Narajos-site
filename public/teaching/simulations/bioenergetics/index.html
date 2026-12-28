@@ -140,6 +140,8 @@
     .toptab { padding-inline: .65rem; }
     main[data-guide="true"] .loc { display: none; }
   }
+  /* Phones: the three processes on one row. */
+  @media (max-width:560px){.toptabs{flex-wrap:nowrap}.toptab{flex:1 1 auto;padding:8px 4px;min-height:44px}.toptab .more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -159,8 +161,8 @@
     </div>
     <div class="toptabs" role="group" aria-label="Choose a process">
       <button class="toptab" data-top="photosynthesis" aria-pressed="true">🌱 Photosynthesis</button>
-      <button class="toptab" data-top="aerobic" aria-pressed="false">🔥 Aerobic respiration</button>
-      <button class="toptab" data-top="anaerobic" aria-pressed="false">💤 Anaerobic respiration</button>
+      <button class="toptab" data-top="aerobic" aria-pressed="false">🔥 Aerobic<span class="more"> respiration</span></button>
+      <button class="toptab" data-top="anaerobic" aria-pressed="false">💤 Anaerobic<span class="more"> respiration</span></button>
     </div>
   </div>
   <div class="subtabs" id="subtabs"></div>
