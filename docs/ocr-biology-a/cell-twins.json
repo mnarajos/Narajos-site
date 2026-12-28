@@ -2096,6 +2096,168 @@
       "aqa": "04c79df2d87fd9f7b4bc288e946098e73c149c21101615327f9fbc77456be1a4",
       "ocr": "284af954d883fe9c4da71e547862c21d6fdb843e0cb906a22a99bfa761169a9b",
       "reason": "AQA take-home changes concern meiosis and stem cells; this separate cell lesson needs no change."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "51279ba6aa9be2b33fe300f874752afa84518240c411d30f8a36483d30bdd90c",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
+      "ocr": "9ab305925ae012f09132d1ad54f02bc3fc55ed1f681b1812b37a14ed78c81873",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
+      "ocr": "11c81b2a4f03b718cb073530ab40d5cc44bf7e15bb4630cf044df0fabbec2a25",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "d14c89b1d1b6c2262352514865aa60b74a3de9c44ee526c16fcea324d758bfc7",
+      "ocr": "284af954d883fe9c4da71e547862c21d6fdb843e0cb906a22a99bfa761169a9b",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "5542ed3cf45415c2b9adbced5b1dda907fc4fe2a027b1caddaadd5c65ef40b86",
+      "ocr": "00926f92534dae5f2ebe93691547114f1077bed876df286900a4c98923b7af6f",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "976593ab3201d40b4eec759214259d05e0f13482e12dc89494838a05acdf0d42",
+      "ocr": "42eb0273b0f6ab07064dac29ae15158f16457c8f436d011e99c3e4ff6d3b3755",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "dde0660bfb1c85b39a0ffb099feaec086abeef34a8cd299536dafbc42eab84bc",
+      "ocr": "8ef80a167274dcd76022f9a1ac6d4f825076a85cef65daa8496e4f874237ff67",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "0b451ca2c8dc43271851cf8a080b2e9c4baec85cbb9893902f2fd86bb4473737",
+      "ocr": "c26d9b533059a11ef59f84c49702e6bb307d219c73875fb9a4e43657a8defba0",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "b5df50ee7faf484664fab8e224caf5e7b190c43ed280c26fa285fd8e8979ae2c",
+      "ocr": "554948a75fdd9c6c13a239b18f8e77c8c410e2f4563e692489dae06d9dccff70",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "b4446f97ba8bd63f7929cc55a8bdee7ba71dd618d485192d329d9b707e7f20d1",
+      "ocr": "c587b39c3010a8fb98d68c5cb6b75783cb767682b9f3f4a25e6e3f0ee038cf8f",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "a9532d9fed3421cd319caf809062aba6f1b02aca6c6257cc5b58168c3a3d02c6",
+      "ocr": "10fff74dfc7e53fff989ec56c60734d1bdb1d1e6400fde970da1b21590093d78",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "d6fc74cb8dddcba4eda87e8e5c84522e62f109c5c75e167c5fcade690f17f43f",
+      "ocr": "57b03dde7fede952d66e06ba4ea16800f6fb8699a260e32d796baff84c3c1bb8",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "9f4c854a67f0ee977feb4d47535927cc04c617c3b57e63884a4a042b60881b6a",
+      "ocr": "a7d2e59099b1427f796b2c19c3c6403e0b29c6a3e558e0225c95f1d31f4f1ef1",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "d48fb4ca6a5cfbd24ba89ec35b22c3b6f8a9f216fba31210007dd1b5451bbec4",
+      "ocr": "2416aed1675fe19912271697e6217e73ba5bfa999560736478c99e941b6900b7",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "a4a5e61d78ec78ac4fdcfb1dd4f6fca710367bf49666a7faaeabb15aaff67b6c",
+      "ocr": "453f77bfc101327b2ec1ae27c75ccadbcc2719d814c53dacca161a742ab64df9",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "9ad8abee9b7dab5b2efa09a83b4e0bc9c9117df14efe63b0511c5e36b0e650c0",
+      "ocr": "5b39f66f9cbc0b1fc9d1cd4d828216052d540d5373daf0a5bd3667969f1ce724",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "832aee2436b83ca96f16756296a8d3de2750583fea1cfce30d918f98624801a1",
+      "ocr": "3f8abcffebb82962ba98f47ecad92f9623448fea66a83f243f65df628849b637",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "7a7638cc9623f5866b988f1fbb7342abbb87134630d36a79094b5f53e26b3373",
+      "ocr": "849f8b1a337584aeb7e33a8f3389e9a3d4d762338f06c356d2ef733ac9fedb86",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "b2de6f6ce3582ebeea0c07a70112ec4ca0345953535bb38a803fb051087fbc4f",
+      "ocr": "66d38925304b488b5ababcd547a115151b1c586989e2fda96e91698912a48b44",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3235fe2766c7e402518a198916541e34ffb15f05ad1a923d1fc50a8b529afa66",
+      "ocr": "b1fdb77880a2ef128137813038fae5341092e74bb888957c8f7445a503b7e7e6",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "5a732474448d5c86d9b81e1735ac23f28b999abbcf21959d4d2e084d77208be5",
+      "ocr": "ad730218499514961a6f46034262d74ea9e55a70d6079913019694c36fd71f22",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "2ada874fa085cd52d75170d4acdb0fa84929399a598a4a3f577f3174283f2444",
+      "ocr": "11d8e97940673fe2fae2d9b0269ef4751001866d97d239db09de979cc3584f37",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
+      "ocr": "6da82988fd7ceee46626afa682488a2fbbcbe4f34228f37ccfd04f26713cfd29",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "922c23523813be44dccf51c3ea138d5e32dea486203455c097ba4f3cded1efbb",
+      "ocr": "1dff2dd4bad8b29279a97725aabe0eb7c4ee2084ec696c06fd391a23a452dfa1",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "e1e361e69a826fe10545a461e3c37cad1b83c046deb1c2664b2d9ac4e9b808d2",
+      "ocr": "d323a5a1a930981ff47eb2d9f1d3735cca4a31fba4b2d14e0ff94e7e23054d7e",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "1ade778260660bc93725ab76b239d78c8e8251dcca611e19545420f2a837788a",
+      "ocr": "1c0c95d91b7b9ad5b97ed006b31022557217e062e7a40207a568f1373b59fb03",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
+      "ocr": "f1bfeccedc8524f07b1d3db39a0c1d880f18a04350805a518a01589265f35a78",
+      "reason": "The AQA source file contains separately reviewed take-home changes; the hidden OCR lesson retains its own reviewed copy."
     }
   ]
 }
