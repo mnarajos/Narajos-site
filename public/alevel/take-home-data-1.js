@@ -573,8 +573,8 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-glucal": [
 "Required practical 11: use a 10 mmol dm⁻³ glucose stock to make standards from 0 to 10 mmol dm⁻³.",
 "Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving paler liquid.",
-"Let the precipitate settle, blank the colorimeter with distilled water, and measure the liquid above it.",
-"Read the unknown's absorbance across to the curve and down to concentration; multiply by the dilution factor if diluted."
+"Let the precipitate settle, blank the colorimeter with distilled water, and measure the liquid above it to plot a calibration curve.",
+"For the unknown sample, such as artificial urine, read absorbance across to the curve and down to concentration; multiply by the dilution factor if diluted."
 ],
 "a6-glucose": [
 "Glycogenesis converts glucose to glycogen; glycogenolysis breaks glycogen down to glucose; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
