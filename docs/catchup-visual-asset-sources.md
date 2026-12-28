@@ -827,3 +827,7 @@ Three of the author's own photographs were hard to read at phone width. Digits, 
 - `ear-thermometer-screen`: the shadow across the screen was lifted and contrast raised inside the screen only, then the picture was cropped closer (880 × 880).
 - `yogurt-pot-nutrition-label`: cropped to the nutrition table and enlarged (1100 × 920); alt text updated.
 - `antibiotic-capsules-dispensing-label`: cropped to the two pharmacy labels (950 × 830). Existing blurring is kept.
+
+## Plants: added 28 December 2026
+
+The author's own photographs, resized with metadata removed. `oxalis-leaves-spread-out` (b4-photo), `mealybugs-on-jade-stem` (b3-plantdetect), `stem-bent-upwards` and `clinostat-with-cress-seedlings` (b5-plants; laboratory background blurred on the latter) and `cuttings-rooting-in-test-tubes` (b6-cloning, in place of `plant-cuttings-in-water`, which is kept). Twelve originals are banked as own-504 to own-515.

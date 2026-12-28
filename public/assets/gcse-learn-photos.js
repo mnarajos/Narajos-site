@@ -72,7 +72,11 @@ export const gcseLearnPhotos = {
   ],
   "b5-plants": [
     {after: 0, id: "succulent-leaning-to-window", title: "Growing towards the light",
-      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."}
+      note: "This plant's stem has bent towards the window. Growth towards light is called phototropism."},
+    {after: 1, id: "stem-bent-upwards", title: "A stem that turned upwards",
+      note: "This stem leans over to one side, but the end has turned and grown upwards. Shoots grow against gravity and towards light."},
+    {after: 2, id: "clinostat-with-cress-seedlings", title: "A clinostat",
+      note: "A clinostat is used to investigate tropisms. It turns the seedlings slowly, so gravity or light from one side acts on all sides in turn. The shoots then do not bend in one direction. It is compared with seedlings that are not turned."}
   ],
   "b6-darwin": [
     {after: 0, id: "darwin-portrait-barraud", title: "Charles Darwin",
@@ -99,8 +103,8 @@ export const gcseLearnPhotos = {
       note: "Tiny new plants are growing along the edge of this leaf. Only one parent is involved, so this is asexual reproduction."}
   ],
   "b6-cloning": [
-    {after: 0, id: "plant-cuttings-in-water", title: "Cuttings standing in water",
-      note: "Pieces cut from plants are standing in water, where they can grow roots before they are planted."}
+    {after: 0, id: "cuttings-rooting-in-test-tubes", title: "Cuttings growing roots",
+      note: "Cuttings from succulent plants are standing in water. Fine new roots have grown from the cut ends of some of them. Each new plant is a clone of its parent."}
   ],
   "b3-mabuses": [
     {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
@@ -108,7 +112,9 @@ export const gcseLearnPhotos = {
   ],
   "b3-plantdetect": [
     {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
-      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."}
+      note: "Pale patches and tracks show where leaf tissue has been eaten from inside. A small larva, an insect pest, can be seen beside one patch."},
+    {after: 0, id: "mealybugs-on-jade-stem", title: "Pests on a stem",
+      note: "The white, cotton-like clumps on this jade plant are mealybugs. They are small insects that feed on sap. Seeing pests is one sign that a plant is unhealthy."}
   ],
   "b3-plantdefence": [
     {after: 1, id: "gorse-spines-close", title: "Gorse spines",
@@ -601,6 +607,8 @@ export const gcseLearnPhotos = {
       note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."}
   ],
   "b4-photo": [
+    {after: 1, id: "oxalis-leaves-spread-out", title: "Leaves that absorb light",
+      note: "This plant is a type of Oxalis. It has many thin, flat leaves on long stalks. The leaves spread out, so together they have a large surface area for absorbing light."},
     {after: 1, id: "chloroplasts-in-leaf-cells", title: "Chloroplasts inside a leaf",
       note: "Each large, rounded shape is a cell. The small dots inside it are chloroplasts. This image shows them in red, but chloroplasts are green."},
     {after: 2, build: photosynthesisInOut}
