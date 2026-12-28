@@ -80,7 +80,7 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 /* Page-specific: the apparatus, graph, results and questions */
 .sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
 .pick{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 0 .8rem}
-#modes{gap:0;max-width:44rem;grid-template-columns:repeat(5,minmax(0,1fr));margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
+#modes{gap:0;max-width:44rem;grid-template-columns:repeat(5,auto);justify-content:space-between;margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
 #modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 #modes button span{display:block;font-size:.875rem;font-weight:400}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -225,7 +225,7 @@ function picture(t,whole){const p=state(t),open=t>OPEN,part=open?Math.min(1,(t-O
   const up=len(p.drag),dn=len(W);
   if(up>2)s+=`<path d="M100 104V${104-up}" stroke="#7c3aed" stroke-width="5"/><path d="M93 ${106-up}L100 ${96-up}L107 ${106-up}Z" fill="#7c3aed"/>`;
   s+=`<path d="M100 108v${dn}" stroke="#b42318" stroke-width="5"/><path d="M93 ${106+dn}L100 ${116+dn}L107 ${106+dn}Z" fill="#b42318"/>`;
-  s+=`<text x="6" y="14" style="fill:#5b21b6">air ${Math.round(p.drag/10)*10} N ↑</text><text x="6" y="194" style="fill:#912018">weight ${W} N ↓</text></svg>`;}
+  s+=`<text x="6" y="15" style="fill:#5b21b6;font-size:12.5px;font-weight:700">air resistance</text><text x="6" y="30" style="fill:#5b21b6;font-size:12.5px;font-weight:700">${Math.round(p.drag/10)*10} N ↑</text><text x="6" y="194" style="fill:#912018;font-size:12.5px;font-weight:700">weight ${W} N ↓</text></svg>`;}
  const L=whole?44:170,R=350,T=12,B=164,tm=whole||t>OPEN?END+1:20.5,X=v=>L+(R-L)*v/(S.mode==="fall"&&!whole?20:tm),Y=v=>B-(B-T)*v/60;
  for(let v=0;v<=60;v+=10)s+=`<path d="M${L} ${Y(v)}H${R}" stroke="#e3e5e8"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
  const step=S.mode==="fall"&&!whole?5:10;
