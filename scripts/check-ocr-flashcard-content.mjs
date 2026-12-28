@@ -38,7 +38,18 @@ for (const item of added.cards) {
 }
 vm.runInNewContext(readFileSync('public/assets/flashcard-match.js', 'utf8'), ocr);
 const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.rules);
-for (const [typed, answer] of [['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose']]) {
+for (const [typed, answer] of [
+  ['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose'],
+  ['DNA polymerase', 'RNA polymerase'], ['RNA polymerase', 'DNA polymerase'],
+  ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport']
+]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
+}
+for (const typed of all) {
+  assert.equal(matcher.match(typed[1], [typed[1], ...(typed[2] || [])]), 'exact', `${typed[1]}: own answer`);
+  for (const target of all) {
+    if (typed === target || String(typed[1]).toLowerCase() === String(target[1]).toLowerCase()) continue;
+    assert.notEqual(matcher.match(typed[1], [target[1], ...(target[2] || [])]), 'near', `${typed[1]} must not be accepted as a near spelling of ${target[1]}`);
+  }
 }
 console.log(`OCR flashcards: ${copied.length + added.copiedExtras.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);
