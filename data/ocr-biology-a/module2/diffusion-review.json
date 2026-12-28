@@ -314,7 +314,7 @@
       "<b>Simple diffusion</b>: the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar or lipid-soluble molecules such as oxygen and carbon dioxide can cross this way.",
       "<b>Facilitated diffusion</b> uses <b>channel proteins</b> (water-filled pores for specific substances) or <b>carrier proteins</b> (which change shape when a specific substance binds).",
       "Both are passive: they do not directly use ATP.",
-      "The rate of movement depends on the surface area, the difference in concentration and the number of channel or carrier proteins."
+      "With other conditions unchanged, diffusion is faster with a larger surface area or a steeper concentration gradient. Facilitated diffusion also depends on the number of suitable channel or carrier proteins."
     ],
     "gate": "Facilitated diffusion uses membrane proteins but, unlike active transport, does not require ATP directly.",
     "st": 2,
