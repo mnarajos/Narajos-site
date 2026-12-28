@@ -3,7 +3,7 @@
 These hidden working copies are for owner review. They must not be merged or
 described as a complete OCR course. Each overlapping lesson starts with the
 whole AQA lesson and its attached material before adaptation against OCR H420.
-Every route remains In development.
+These routes remain In development; the three initial cell lessons still need visible status labels, tracked separately on #1642.
 
 ## Module 3: surface area to volume
 
@@ -38,12 +38,13 @@ The AQA homeostasis lesson (Module 5, H420 5.1.1(c)) and biomass lesson
 (Module 6, H420 6.3.1(b)) were pinned at `82212994` before adaptation. Their
 hidden OCR routes preserve the source teaching, all 12/13 source question
 positions including credited photos, seven Challenge tasks each, take-home
-messages, word help, figures and the biomass exam support. Each adds one
-original OCR practice question. The biomass meaning includes dead material,
+messages, word help, figures and the biomass exam support. Homeostasis adds one
+original OCR practice question; biomass adds two. The biomass meaning includes dead material,
 as the owner requested; homeostasis feedback and experimental claims are
 qualified. Source figures were visually checked at phone width. Learn,
 Challenge, Revise entry and all Challenge tasks passed at 390/1280 px; all
-13 homeostasis and 14 biomass question positions passed at phone width,
-including photo credits. Biomass exam support passed at 390/1280 px.
+13 homeostasis and the first 14 biomass question positions passed at phone
+width, including photo credits. A fifteenth biomass question was added later
+for the OCR human-impact example and checked separately. Biomass exam support passed at 390/1280 px.
 The working routes are linked from the hidden course, marked In development;
 further scientific and source review remains open.
