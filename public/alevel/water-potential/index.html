@@ -261,6 +261,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .player .icon-btn{min-width:44px;min-height:44px;padding:.55rem}.player .icon-btn svg{display:block;width:20px;height:20px;fill:currentColor}
 .secondary{margin:.5rem 0}.secondary>summary{color:var(--acc)}
 .related-links p{margin:.2rem 0 .6rem}
+/* Phones: the five stages sit on one row as numbers, with the current stage named. */
+@media (max-width:560px){.journey{flex-wrap:nowrap;counter-reset:stage}.journey li{counter-increment:stage;display:flex;align-items:center;justify-content:center;min-width:2rem;white-space:nowrap}.journey li:not([aria-current=step]){font-size:0;padding:.25rem}.journey li:not([aria-current=step])::before{content:counter(stage);font-size:.82rem}.journey li[aria-current=step]::before{content:counter(stage) ". ";white-space:pre}}
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
