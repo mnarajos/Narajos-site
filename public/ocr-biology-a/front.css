@@ -32,3 +32,4 @@ body.ocr-front>header{position:relative}
 .ocr-front>header .site-overlay-panel{inset-inline:auto .75rem;inset-block:100% auto}
 /* Dark screens need lighter module colours and greeting. */
 @media (prefers-color-scheme:dark){.ocr-front .ocr-greet{color:#f0ae72}.ocr-m1{--m:#5ccfc4}.ocr-m2{--m:#93b7f5}.ocr-m3{--m:#f29cae}.ocr-m4{--m:#c3a9f0}.ocr-m5{--m:#8ed69a}.ocr-m6{--m:#f0ae72}}
+body.ocr-front .ocr-flash { display: flex; justify-content: space-between; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 16px; background: #0b6b66; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
