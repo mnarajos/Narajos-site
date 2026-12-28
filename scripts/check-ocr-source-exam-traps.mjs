@@ -23,6 +23,8 @@ for (const [source, route] of Object.entries(routes)) {
     const replacements = {
       transcription: ['AQA report, November 2020, Paper 1: some students said that RNA polymerase forms hydrogen bonds, or bonds between bases.', 'OCR H420/02 June 2022 Q16(b)(ii)'],
       active: ['AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport.', 'OCR H420/01 November 2020 Q16(b)(i)'],
+      translation: ["AQA report, November 2020, Paper 1: students confused tRNA with amino acids, and few mentioned ATP.", "OCR H420/03 June 2025 Q4(a)"],
+      enzymes: ["AQA report, June 2018, Paper 1: only 18% of students explained the effect on bonds in the substrate.", "OCR H420/01 June 2025 Q17(a)(iii)"],
       meiosisvar: ["AQA report, June 2023, Paper 1: some students wrote about natural selection or migration, and many left out homologous pairs.", "OCR H420/02 November 2020 Q19(b)(i)"],
       water: ["AQA report and mark scheme, June 2019, Paper 1: ‘aids transpiration’ was not credited.", "OCR H420/01 June 2022 Q17, which lists cohesion and a transpiration stream among its indicative points"],
       stemcells: ["AQA reports, June 2019 and November 2021, Paper 2: few students said that the stem cells divide.", "OCR H420/03 June 2024 Q5(f)(i), which credits stem cells differentiating into specialised cells"],

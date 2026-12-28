@@ -104,6 +104,38 @@
       "retainedOcrCitation": "OCR H420/02 June 2024 Q21(b)(ii)",
       "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
       "snapshotQuestion": "What is meant by a homologous pair of chromosomes?"
+    },
+    {
+      "source": "nucleic",
+      "question": "Give two structural differences between a DNA molecule and a tRNA molecule.",
+      "originalFrom": "AQA report and mark scheme, June 2022, Paper 1: T and U were ignored, and ‘helix’ needed ‘double’.",
+      "retainedOcrCitation": "OCR H420/02 October 2021 Q16(a)(ii)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Give two structural differences between a DNA molecule and a tRNA molecule."
+    },
+    {
+      "source": "osmosis",
+      "question": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of pure water, and the volume of the solution increased. Explain why.",
+      "originalFrom": "AQA report, June 2024, Paper 1: about 12% of students gained full marks. Many wrote about concentration, not water potential.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q18(d)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of water, and the volume of the solution increased. Explain why."
+    },
+    {
+      "source": "tests",
+      "question": "A solution gives no detectable reducing sugar. Describe a test for a non-reducing sugar.",
+      "originalFrom": "AQA report and mark scheme, June 2019, Paper 1: hardly any students mentioned boiling with acid.",
+      "retainedOcrCitation": "OCR H420/03 October 2021 Q4(a)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe how you would show that a solution contains sucrose but no reducing sugar."
+    },
+    {
+      "source": "tests",
+      "question": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result.",
+      "originalFrom": "AQA report, June 2024, Paper 1: some students explained a positive result by naming sucrose.",
+      "retainedOcrCitation": "OCR H420/03 October 2021 Q4(a)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result."
     }
   ]
 }
