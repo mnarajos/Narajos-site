@@ -24,10 +24,9 @@ window.OcrStemCellCopy = {
     "qs": []
   },
   "takeHome": [
-    "Totipotent cells can divide and produce any type of cell, including those that form extraembryonic tissues; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
-    "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example, some unipotent cells can form cardiomyocytes).",
-    "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can self-renew and differentiate into almost any body cell type and could be used to treat human disorders.",
-    "An ethical issue needs its reason: collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells avoid this.",
-    "Parkinson’s and Alzheimer’s are examples of neurological conditions studied using stem cells; possible treatments require evidence of safety and effectiveness."
+    "Totipotent cells form any cell type, including extraembryonic tissues; pluripotent cells form almost any body cell type.",
+    "Multipotent and unipotent cells form fewer cell types; stem cells can self-renew and differentiate.",
+    "Induced pluripotent stem cells can be made from adult somatic cells using protein transcription factors.",
+    "Collecting embryonic stem cells destroys embryos, which some regard as potential life; treatments may also cause tumours or rejection."
   ]
 };
