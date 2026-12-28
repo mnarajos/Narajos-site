@@ -25,12 +25,10 @@ window.OcrWaterCopy = {
     "qs": []
   },
   "takeHome": [
-    "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
-    "Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
-    "Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
-    "Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP.",
-    "OCR names calcium, sodium, potassium, hydrogen, ammonium, nitrate, hydrogencarbonate, chloride, phosphate and hydroxide ions; recognise their symbols.",
-    "Ammonium can supply nitrogen for plant amino-acid synthesis; hydroxide ions react with hydrogen ions in acid–base processes.",
-    "Ice is less dense than liquid water and floats; a surface layer can insulate the water beneath, supporting an aquatic habitat in cold conditions."
+    "Water is a solvent and a metabolite in condensation and hydrolysis reactions.",
+    "High specific heat capacity limits temperature change; high latent heat of vaporisation enables cooling with little water loss.",
+    "Cohesion from hydrogen bonds supports water columns in plants and produces surface tension.",
+    "H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport; phosphate is in DNA and ATP.",
+    "Ice is less dense than liquid water and floats, insulating the water beneath."
   ]
 };
