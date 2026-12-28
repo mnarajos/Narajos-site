@@ -412,6 +412,35 @@ window.OcrFlashcards = {
         [
           "microfibrils"
         ]
+      ],
+      [
+        "A sugar with six carbon atoms.",
+        "hexose",
+        [
+          "hexose sugar"
+        ]
+      ],
+      [
+        "A sugar with five carbon atoms.",
+        "pentose",
+        [
+          "pentose sugar"
+        ]
+      ],
+      [
+        "The pattern of spots or bands produced when chromatography separates a mixture.",
+        "chromatogram",
+        [
+          "chromatograms"
+        ]
+      ],
+      [
+        "The line where samples are first placed for chromatography.",
+        "origin line",
+        [
+          "starting line",
+          "baseline"
+        ]
       ]
     ],
     "cells-and-membranes": [
@@ -526,6 +555,76 @@ window.OcrFlashcards = {
         "The membrane that surrounds a plant cell’s vacuole.",
         "tonoplast",
         []
+      ],
+      [
+        "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.",
+        "exchange surface",
+        [
+          "exchange surfaces"
+        ]
+      ],
+      [
+        "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+        "eyepiece graticule",
+        [
+          "eyepiece scale"
+        ]
+      ],
+      [
+        "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+        "stage micrometer",
+        [
+          "stage micrometre"
+        ]
+      ],
+      [
+        "A long structure extending from a cell’s surface that can move the cell.",
+        "flagellum",
+        [
+          "flagella"
+        ]
+      ],
+      [
+        "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+        "nucleolus",
+        [
+          "nucleoli"
+        ]
+      ],
+      [
+        "Firm because water inside a cell pushes out against its wall.",
+        "turgid",
+        []
+      ],
+      [
+        "Pressure exerted when the water-filled contents of a cell push against its wall.",
+        "turgor pressure",
+        [
+          "turgor"
+        ]
+      ],
+      [
+        "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+        "vesicle",
+        [
+          "vesicles"
+        ]
+      ],
+      [
+        "A picture made using a microscope.",
+        "micrograph",
+        [
+          "micrographs"
+        ]
+      ],
+      [
+        "A membrane protein that links the movement of two substances across the membrane.",
+        "co-transporter",
+        [
+          "cotransporter",
+          "co-transporter protein",
+          "cotransporter protein"
+        ]
       ]
     ],
     "genes-and-cell-division": [
@@ -609,6 +708,23 @@ window.OcrFlashcards = {
         [
           "template strands"
         ]
+      ],
+      [
+        "Plant tissue containing cells that divide to allow growth.",
+        "meristem",
+        [
+          "meristems"
+        ]
+      ],
+      [
+        "Able to produce one type of specialised cell.",
+        "unipotent",
+        []
+      ],
+      [
+        "Able to produce several related types of specialised cell.",
+        "multipotent",
+        []
       ]
     ]
   },

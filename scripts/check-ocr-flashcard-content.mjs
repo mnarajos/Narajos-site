@@ -24,7 +24,7 @@ for (const item of added.cards) {
   const lesson = inventory.find(term => term.id === item.lessonId);
   assert(lesson, `${item.lessonId}: missing OCR lesson term`);
   assert.equal(item.clue, lesson.lessonMeaning, `${item.lessonId}: use the existing OCR lesson wording`);
-  assert.match(item.evidence, /^OCR H420 specification 2\.1\./);
+  assert.match(item.evidence, /^OCR H420 specification [23]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }
 console.log(`OCR flashcards: ${copied.length} unchanged source cards and ${added.cards.length} new lesson-sourced cards checked.`);

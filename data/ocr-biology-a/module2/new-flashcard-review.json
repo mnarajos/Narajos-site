@@ -83,6 +83,173 @@
       "answer": "tonoplast",
       "acceptedAlternatives": [],
       "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "exchange-surface",
+      "topic": "cells-and-membranes",
+      "clue": "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.",
+      "answer": "exchange surface",
+      "acceptedAlternatives": [
+        "exchange surfaces"
+      ],
+      "evidence": "OCR H420 specification 3.1.1(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "eyepiece-graticule",
+      "topic": "cells-and-membranes",
+      "clue": "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+      "answer": "eyepiece graticule",
+      "acceptedAlternatives": [
+        "eyepiece scale"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "stage-micrometer",
+      "topic": "cells-and-membranes",
+      "clue": "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+      "answer": "stage micrometer",
+      "acceptedAlternatives": [
+        "stage micrometre"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "flagellum",
+      "topic": "cells-and-membranes",
+      "clue": "A long structure extending from a cell’s surface that can move the cell.",
+      "answer": "flagellum",
+      "acceptedAlternatives": [
+        "flagella"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g,k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hexose",
+      "topic": "biological-molecules",
+      "clue": "A sugar with six carbon atoms.",
+      "answer": "hexose",
+      "acceptedAlternatives": [
+        "hexose sugar"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "pentose",
+      "topic": "biological-molecules",
+      "clue": "A sugar with five carbon atoms.",
+      "answer": "pentose",
+      "acceptedAlternatives": [
+        "pentose sugar"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "meristem",
+      "topic": "genes-and-cell-division",
+      "clue": "Plant tissue containing cells that divide to allow growth.",
+      "answer": "meristem",
+      "acceptedAlternatives": [
+        "meristems"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(l); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "nucleolus",
+      "topic": "cells-and-membranes",
+      "clue": "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+      "answer": "nucleolus",
+      "acceptedAlternatives": [
+        "nucleoli"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "turgid",
+      "topic": "cells-and-membranes",
+      "clue": "Firm because water inside a cell pushes out against its wall.",
+      "answer": "turgid",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "turgor-pressure",
+      "topic": "cells-and-membranes",
+      "clue": "Pressure exerted when the water-filled contents of a cell push against its wall.",
+      "answer": "turgor pressure",
+      "acceptedAlternatives": [
+        "turgor"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "unipotent",
+      "topic": "genes-and-cell-division",
+      "clue": "Able to produce one type of specialised cell.",
+      "answer": "unipotent",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(j,m); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "multipotent",
+      "topic": "genes-and-cell-division",
+      "clue": "Able to produce several related types of specialised cell.",
+      "answer": "multipotent",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(j,m); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "vesicle",
+      "topic": "cells-and-membranes",
+      "clue": "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+      "answer": "vesicle",
+      "acceptedAlternatives": [
+        "vesicles"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g,i); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "micrograph",
+      "topic": "cells-and-membranes",
+      "clue": "A picture made using a microscope.",
+      "answer": "micrograph",
+      "acceptedAlternatives": [
+        "micrographs"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chromatogram",
+      "topic": "biological-molecules",
+      "clue": "The pattern of spots or bands produced when chromatography separates a mixture.",
+      "answer": "chromatogram",
+      "acceptedAlternatives": [
+        "chromatograms"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "origin-line",
+      "topic": "biological-molecules",
+      "clue": "The line where samples are first placed for chromatography.",
+      "answer": "origin line",
+      "acceptedAlternatives": [
+        "starting line",
+        "baseline"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "co-transporter",
+      "topic": "cells-and-membranes",
+      "clue": "A membrane protein that links the movement of two substances across the membrane.",
+      "answer": "co-transporter",
+      "acceptedAlternatives": [
+        "cotransporter",
+        "co-transporter protein",
+        "cotransporter protein"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
     }
   ]
 }
