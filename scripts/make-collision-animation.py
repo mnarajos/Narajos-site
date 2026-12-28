@@ -10,7 +10,9 @@ import cairocffi as cairo
 import numpy as np
 
 W, H, FPS, FRAMES, SUB = 640, 650, 24, 132, 21
-SHUTTER = 2.0  # frames of movement blurred into one, so faster particles blur more
+# Frames of movement blurred into one, for the top and bottom rows: a light blur on
+# the slow pair, a somewhat stronger one on the fast pair.
+SHUTTER_SLOW, SHUTTER_FAST, SPLIT = 2.5, 1.3, 320
 R = 34
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "assets", "animations")
 BLUE, ORANGE, INK = (0.184, 0.427, 0.690), (0.706, 0.329, 0.039), (0, 0, 0)
@@ -84,15 +86,20 @@ def scene(ctx, t):
 
 def frame(i):
     """Average several instants inside one frame, which gives true motion blur."""
-    total = np.zeros((H, W, 4), np.float32)
-    for k in range(SUB):
-        surface = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
-        ctx = cairo.Context(surface)
-        ctx.set_source_rgb(1, 1, 1); ctx.paint()
-        scene(ctx, max(0.0, i + SHUTTER * (k / (SUB - 1) - 0.5)) / FRAMES)
-        surface.flush()
-        total += np.frombuffer(surface.get_data(), np.uint8).reshape(H, W, 4)
-    pixels = bytearray((total / SUB + 0.5).astype(np.uint8).tobytes())
+    def blurred(shutter):
+        total = np.zeros((H, W, 4), np.float32)
+        for k in range(SUB):
+            surface = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+            ctx = cairo.Context(surface)
+            ctx.set_source_rgb(1, 1, 1); ctx.paint()
+            scene(ctx, max(0.0, i + shutter * (k / (SUB - 1) - 0.5)) / FRAMES)
+            surface.flush()
+            total += np.frombuffer(surface.get_data(), np.uint8).reshape(H, W, 4)
+        return (total / SUB + 0.5).astype(np.uint8)
+
+    image = blurred(SHUTTER_SLOW)
+    image[SPLIT:] = blurred(SHUTTER_FAST)[SPLIT:]
+    pixels = bytearray(image.tobytes())
     out = cairo.ImageSurface.create_for_data(pixels, cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(out)
     t = i / FRAMES
