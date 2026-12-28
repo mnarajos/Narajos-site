@@ -19,9 +19,9 @@ window.OcrPolysaccharidesCopy = {
     "qs": []
   },
   "takeHome": [
-    "Starch and glycogen are insoluble, compact α-glucose polymers used for energy storage.",
+    "Starch and glycogen are compact α-glucose energy stores; they are insoluble and do not affect cell water potential.",
     "Glycogen is highly branched, providing many ends for rapid hydrolysis and glucose release.",
-    "Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into strong microfibrils."
+    "Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into microfibrils that strengthen cell walls."
   ],
   "challenge": {
     "teaching": "<p>Starch and glycogen store energy; cellulose is structural. Amylose is unbranched, amylopectin and glycogen branch, and cellulose chains are linked by hydrogen bonds.</p>",

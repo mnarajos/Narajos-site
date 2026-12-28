@@ -23,7 +23,7 @@ window.OcrLipidsCopy = {
     "Triglycerides contain glycerol and three fatty acids joined by ester bonds through condensation.",
     "Saturated fatty acids have no carbon–carbon double bonds. Unsaturated fatty acids have at least one.",
     "Phospholipids have hydrophilic heads and hydrophobic tails that form bilayers in water.",
-    "Triglycerides are insoluble and their oxidation releases energy for ATP synthesis."
+    "Triglycerides are insoluble, so they do not affect water potential; their oxidation releases energy for ATP synthesis."
   ],
   "challenge": {
     "teaching": "<p>A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation. A saturated fatty acid has no C=C double bonds; an unsaturated one has at least one. In a phospholipid, a phosphate-containing group replaces one fatty acid. Its hydrophilic phosphate head and hydrophobic fatty acid tails make phospholipids form a bilayer. Triglycerides have many C–H bonds, store energy and are insoluble.</p>",
