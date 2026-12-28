@@ -12,13 +12,13 @@ try {
     await page.goto(base + '/ocr-biology-a/module2/water/');
     await page.locator('[data-exam-traps]').click();
     const box = page.locator('.exam-traps'); await box.waitFor({ state: 'visible' });
-    assert.match(await box.innerText(), /explains cohesion's role most clearly/i);
+    assert.match(await box.innerText(), /Which property of water helps maintain a continuous column/i);
     await box.locator('input[value="1"]').check(); await box.locator('[data-et="check"]').click();
     assert.match(await box.innerText(), /adhesion/i);
     await box.locator('input[value="2"]').check(); await box.locator('[data-et="check"]').click();
     assert.match(await box.innerText(), /continuous column of water/i);
-    assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][0].from), /AQA/);
-    assert.doesNotMatch(await box.innerText(), /AQA/);
+    assert.match(await page.evaluate(() => window.OcrExamTraps[window.OcrExamTrapKey][0].from), /OCR H420/);
+    assert.doesNotMatch(await box.innerText(), /OCR H420/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     assert.deepEqual(errors, []); await page.close();
     console.log(`Water exam support passed at ${width}px.`);
