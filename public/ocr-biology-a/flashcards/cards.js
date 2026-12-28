@@ -1,12 +1,1142 @@
-/* OCR Biology A flashcard wording. This file is data only; the engine is flashcards.js and /assets/flashcard-*.js.
-   How to fill it in: docs/flashcard-wording-instructions.md (same card shape as AQA A-level).
-
-   groups: [{title, topics: [{id, label, learn?}]}]. An id uses only a-z, 0-9 and hyphens and never changes.
-           learn is the lesson address offered when a student keeps missing a card.
-   cards:  topic id -> [[clue, answer, [extra accepted answers], note, {was: [first clue, first answer]}]]. The last three may be left out.
-   rules:  {alts: {ok, avoid, reject}, strict, twins, hintAuto, flip}, all optional. */
+/* OCR Biology A: Module 2 flashcards. Source clues and answer rules are retained. */
 window.OcrFlashcards = {
-  groups: [],
-  cards: {},
-  rules: {}
+  "groups": [
+    {
+      "title": "Module 2: Foundations in biology",
+      "topics": [
+        {
+          "id": "biological-molecules",
+          "label": "Biological molecules, enzymes and nucleic acids"
+        },
+        {
+          "id": "cells-and-membranes",
+          "label": "Cells, membranes and cell division"
+        }
+      ]
+    }
+  ],
+  "cards": {
+    "biological-molecules": [
+      [
+        "The bond that forms between glycerol and a fatty acid",
+        "ester bond",
+        [
+          "ester"
+        ],
+        3
+      ],
+      [
+        "The level of protein structure that is the sequence of amino acids in a polypeptide",
+        "primary structure",
+        [
+          "primary"
+        ],
+        2
+      ],
+      [
+        "The region of an enzyme that the substrate binds to",
+        "active site",
+        [],
+        1
+      ],
+      [
+        "Type of inhibitor that has a similar shape to the substrate and binds to the active site",
+        "competitive inhibitor",
+        [
+          "competitive"
+        ],
+        3
+      ],
+      [
+        "The bond that joins the nucleotides in a polynucleotide",
+        "phosphodiester bond",
+        [
+          "phosphodiester"
+        ],
+        3
+      ],
+      [
+        "Type of inhibitor that binds to an enzyme at a site other than the active site",
+        "non-competitive inhibitor",
+        [
+          "noncompetitive inhibitor",
+          "non-competitive",
+          "noncompetitive"
+        ],
+        3
+      ],
+      [
+        "The specific pairing of adenine with thymine and cytosine with guanine in DNA, held together by hydrogen bonds",
+        "complementary base pairing",
+        [
+          "complementary base pairs",
+          "complementary base pair",
+          "base pairing"
+        ],
+        2
+      ],
+      [
+        "The bond that forms between two monosaccharides",
+        "glycosidic bond",
+        [
+          "glycosidic"
+        ],
+        2
+      ],
+      [
+        "The enzyme that joins adjacent nucleotides together during DNA replication",
+        "DNA polymerase",
+        [],
+        3
+      ],
+      [
+        "Adding a phosphate group to another compound, often making it more reactive",
+        "phosphorylation",
+        [],
+        4
+      ],
+      [
+        "The level of protein structure in which two or more polypeptides are arranged together",
+        "quaternary structure",
+        [
+          "quaternary"
+        ],
+        3
+      ],
+      [
+        "The pentose sugar in a DNA nucleotide",
+        "deoxyribose",
+        [],
+        2
+      ],
+      [
+        "The type of reaction that joins two molecules, forming a chemical bond and eliminating a molecule of water",
+        "condensation",
+        [
+          "condensation reaction"
+        ],
+        2
+      ],
+      [
+        "The disaccharide made of glucose and fructose",
+        "sucrose",
+        [],
+        2
+      ],
+      [
+        "The disaccharide made of glucose and galactose",
+        "lactose",
+        [],
+        2
+      ],
+      [
+        "The disaccharide made of two α-glucose molecules",
+        "maltose",
+        [],
+        2
+      ],
+      [
+        "The highly branched polysaccharide that animals use to store glucose",
+        "glycogen",
+        [],
+        1
+      ],
+      [
+        "The polysaccharide of β-glucose that makes plant cell walls strong",
+        "cellulose",
+        [],
+        1
+      ],
+      [
+        "Describes a fatty acid that has at least one carbon–carbon double bond",
+        "unsaturated",
+        [],
+        3
+      ],
+      [
+        "The bond that forms between two amino acids in a condensation reaction",
+        "peptide bond",
+        [
+          "peptide"
+        ],
+        2,
+        {
+          "was": [
+            "The bond that forms between two amino acids",
+            "peptide bond"
+          ]
+        }
+      ],
+      [
+        "The strong bond that forms between the sulfur atoms of two R groups in a protein",
+        "disulfide bridge",
+        [
+          "disulfide bond",
+          "disulphide bridge"
+        ],
+        3
+      ],
+      [
+        "The model of enzyme action in which the active site changes shape slightly as the substrate binds",
+        "induced fit",
+        [
+          "induced-fit model",
+          "induced fit model"
+        ],
+        3
+      ],
+      [
+        "The base found in RNA in place of thymine",
+        "uracil",
+        [],
+        2
+      ],
+      [
+        "Type of DNA replication in which each new molecule has one original strand and one new strand",
+        "semi-conservative replication",
+        [
+          "semi-conservative",
+          "semiconservative"
+        ],
+        3
+      ],
+      [
+        "A single sugar unit; the monomer from which carbohydrates are made",
+        "monosaccharide",
+        [
+          "monosaccharides"
+        ],
+        1
+      ],
+      [
+        "A carbohydrate made of many monosaccharides joined by glycosidic bonds",
+        "polysaccharide",
+        [
+          "polysaccharides"
+        ],
+        2
+      ],
+      [
+        "The polysaccharide of α-glucose that plants use to store glucose",
+        "starch",
+        [],
+        1
+      ],
+      [
+        "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose",
+        "isomers",
+        [
+          "isomer"
+        ],
+        3
+      ],
+      [
+        "The lipid made when glycerol joins to three fatty acids by condensation",
+        "triglyceride",
+        [
+          "triglycerides"
+        ],
+        2
+      ],
+      [
+        "A lipid with a phosphate-containing group in place of one fatty acid",
+        "phospholipid",
+        [
+          "phospholipids"
+        ],
+        2
+      ],
+      [
+        "Describes a fatty acid with no carbon–carbon double bonds",
+        "saturated",
+        [],
+        2
+      ],
+      [
+        "The monomer from which proteins are made",
+        "amino acid",
+        [
+          "amino acids"
+        ],
+        1
+      ],
+      [
+        "A molecule made of two amino acids joined by a peptide bond",
+        "dipeptide",
+        [
+          "dipeptides"
+        ],
+        2
+      ],
+      [
+        "A chain of many amino acids joined by peptide bonds",
+        "polypeptide",
+        [
+          "polypeptides"
+        ],
+        2
+      ],
+      [
+        "The level of protein structure in which parts of a polypeptide fold into α-helices and β-pleated sheets, held by hydrogen bonds",
+        "secondary structure",
+        [
+          "secondary"
+        ],
+        3
+      ],
+      [
+        "The structure formed when a substrate binds to the active site of an enzyme",
+        "enzyme-substrate complex",
+        [
+          "enzyme-substrate complexes",
+          "enzyme substrate complex",
+          "ES complex",
+          "ESC"
+        ],
+        2
+      ],
+      [
+        "The reagent heated with a sample to test for reducing sugars, giving a green to brick-red precipitate if they are present",
+        "Benedict's reagent",
+        [
+          "Benedict's solution",
+          "Benedict's",
+          "Benedicts reagent",
+          "Benedicts solution"
+        ],
+        2,
+        {
+          "was": [
+            "The reagent heated with a sample to test for reducing sugars, giving a brick-red precipitate if they are present",
+            "Benedict's reagent"
+          ]
+        }
+      ],
+      [
+        "A monomer of DNA or RNA, made of a pentose sugar, a phosphate group and a nitrogen-containing base",
+        "nucleotide",
+        [
+          "nucleotides"
+        ],
+        2
+      ],
+      [
+        "A liquid in which other substances dissolve; water is an important one in which metabolic reactions occur",
+        "solvent",
+        [],
+        1
+      ]
+    ],
+    "cells-and-membranes": [
+      [
+        "How many times larger an image is than the real object",
+        "magnification",
+        [],
+        1
+      ],
+      [
+        "Movement against a concentration gradient, using carrier proteins and ATP",
+        "active transport",
+        [],
+        1
+      ],
+      [
+        "Diffusion through channel or carrier proteins, with no ATP used",
+        "facilitated diffusion",
+        [],
+        2
+      ],
+      [
+        "The net movement of water from a higher to a lower water potential across a partially permeable membrane",
+        "osmosis",
+        [],
+        1
+      ],
+      [
+        "The organelle that is the site of aerobic respiration",
+        "mitochondrion",
+        [
+          "mitochondria"
+        ],
+        1
+      ],
+      [
+        "The organelle with ribosomes on its surface that makes and transports proteins",
+        "rough endoplasmic reticulum",
+        [],
+        2
+      ],
+      [
+        "The organelle that modifies proteins and packages them into vesicles",
+        "Golgi apparatus",
+        [
+          "golgi",
+          "golgi body"
+        ],
+        2
+      ],
+      [
+        "The type of Golgi vesicle that contains hydrolytic enzymes",
+        "lysosome",
+        [],
+        3
+      ],
+      [
+        "A small loop of DNA found in some prokaryotic cells, separate from the main DNA",
+        "plasmid",
+        [],
+        2
+      ],
+      [
+        "The minimum distance apart two objects can be and still be seen as separate",
+        "resolution",
+        [],
+        2
+      ],
+      [
+        "The stage of the cell cycle in which DNA replicates",
+        "S phase",
+        [
+          "interphase",
+          "synthesis phase",
+          "S phase of interphase",
+          "S phase (interphase)",
+          "synthesis phase of interphase",
+          "S"
+        ],
+        2
+      ],
+      [
+        "The stage of mitosis in which sister chromatids are pulled to opposite poles",
+        "anaphase",
+        [],
+        2
+      ],
+      [
+        "The number of cells in mitosis divided by the total number of cells",
+        "mitotic index",
+        [],
+        3
+      ],
+      [
+        "The model of membrane structure in which phospholipids move and proteins are scattered through the bilayer",
+        "fluid mosaic",
+        [
+          "fluid-mosaic model",
+          "fluid mosaic model"
+        ],
+        3
+      ]
+    ]
+  },
+  "rules": {
+    "alts": {
+      "ok": [
+        [
+          "antibody",
+          [
+            "immunoglobulin",
+            "immunoglobulins",
+            "antibodies"
+          ]
+        ],
+        [
+          "ATP hydrolase",
+          [
+            "ATPase"
+          ]
+        ],
+        [
+          "ATP synthase",
+          [
+            "ATP synthetase"
+          ]
+        ],
+        [
+          "disulfide bridge",
+          [
+            "disulphide bridge",
+            "disulfide bond",
+            "disulphide bond",
+            "disulfide bridges"
+          ]
+        ],
+        [
+          "glycosidic bond",
+          [
+            "glycosidic link",
+            "glycosidic linkage"
+          ]
+        ],
+        [
+          "ester bond",
+          [
+            "ester link",
+            "ester linkage"
+          ]
+        ],
+        [
+          "peptide bond",
+          [
+            "peptide link",
+            "peptide linkage"
+          ]
+        ],
+        [
+          "phosphodiester bond",
+          [
+            "phosphodiester link",
+            "phosphodiester linkage"
+          ]
+        ],
+        [
+          "Golgi apparatus",
+          [
+            "Golgi body",
+            "Golgi complex",
+            "Golgi"
+          ]
+        ],
+        [
+          "Pacinian corpuscle",
+          [
+            "lamellated corpuscle"
+          ]
+        ],
+        [
+          "VNTRs",
+          [
+            "variable number tandem repeats",
+            "VNTR"
+          ]
+        ],
+        [
+          "adrenaline",
+          [
+            "epinephrine"
+          ]
+        ],
+        [
+          "antidiuretic hormone",
+          [
+            "ADH",
+            "vasopressin"
+          ]
+        ],
+        [
+          "atrioventricular node",
+          [
+            "AVN",
+            "AV node"
+          ]
+        ],
+        [
+          "sinoatrial node",
+          [
+            "SAN",
+            "SA node"
+          ]
+        ],
+        [
+          "chi-squared",
+          [
+            "chi squared",
+            "chi-square",
+            "chi square"
+          ]
+        ],
+        [
+          "co-transport",
+          [
+            "cotransport"
+          ]
+        ],
+        [
+          "cyclic AMP",
+          [
+            "cAMP"
+          ]
+        ],
+        [
+          "indoleacetic acid",
+          [
+            "IAA",
+            "indole-3-acetic acid"
+          ]
+        ],
+        [
+          "induced pluripotent stem cells",
+          [
+            "iPS cells",
+            "iPSCs",
+            "induced pluripotent stem cell"
+          ]
+        ],
+        [
+          "mycorrhizae",
+          [
+            "mycorrhizas",
+            "mycorrhiza",
+            "mycorrhizal fungi"
+          ]
+        ],
+        [
+          "non-disjunction",
+          [
+            "nondisjunction"
+          ]
+        ],
+        [
+          "node of Ranvier",
+          [
+            "nodes of Ranvier"
+          ]
+        ],
+        [
+          "nodes of Ranvier",
+          [
+            "node of Ranvier"
+          ]
+        ],
+        [
+          "oestrogen",
+          [
+            "estrogen"
+          ]
+        ],
+        [
+          "haemoglobin",
+          [
+            "hemoglobin"
+          ]
+        ],
+        [
+          "glycerate 3-phosphate",
+          [
+            "GP",
+            "glycerate-3-phosphate"
+          ]
+        ],
+        [
+          "ribulose bisphosphate",
+          [
+            "RuBP"
+          ]
+        ],
+        [
+          "rubisco",
+          [
+            "ribulose bisphosphate carboxylase"
+          ]
+        ],
+        [
+          "restriction endonuclease",
+          [
+            "restriction enzyme",
+            "restriction endonucleases",
+            "restriction enzymes"
+          ]
+        ],
+        [
+          "saprobionts",
+          [
+            "saprotrophs",
+            "saprophytes",
+            "saprobiont"
+          ]
+        ],
+        [
+          "semi-conservative replication",
+          [
+            "semiconservative replication"
+          ]
+        ],
+        [
+          "sex-linked",
+          [
+            "X-linked"
+          ]
+        ],
+        [
+          "siRNA",
+          [
+            "small interfering RNA"
+          ]
+        ],
+        [
+          "tissue fluid",
+          [
+            "interstitial fluid"
+          ]
+        ],
+        [
+          "tumour suppressor gene",
+          [
+            "anti-oncogene",
+            "tumor suppressor gene"
+          ]
+        ],
+        [
+          "proto-oncogene",
+          [
+            "protooncogene"
+          ]
+        ],
+        [
+          "net primary production",
+          [
+            "NPP",
+            "net primary productivity"
+          ]
+        ],
+        [
+          "gross primary production",
+          [
+            "GPP",
+            "gross primary productivity"
+          ]
+        ],
+        [
+          "Calvin cycle",
+          [
+            "light-independent reaction"
+          ]
+        ],
+        [
+          "chemiosmosis",
+          [
+            "chemiosmotic theory"
+          ]
+        ],
+        [
+          "gel electrophoresis",
+          [
+            "electrophoresis"
+          ]
+        ],
+        [
+          "frame shift",
+          [
+            "frameshift"
+          ]
+        ],
+        [
+          "fluid mosaic",
+          [
+            "fluid mosaic model"
+          ]
+        ],
+        [
+          "capsid",
+          [
+            "protein coat"
+          ]
+        ],
+        [
+          "generator potential",
+          [
+            "receptor potential"
+          ]
+        ],
+        [
+          "induced fit",
+          [
+            "induced fit model",
+            "induced-fit model"
+          ]
+        ],
+        [
+          "countercurrent flow",
+          [
+            "counter-current flow",
+            "countercurrent exchange",
+            "counter-current exchange"
+          ]
+        ],
+        [
+          "mitochondrion",
+          [
+            "mitochondria"
+          ]
+        ],
+        [
+          "ribosomes",
+          [
+            "ribosome"
+          ]
+        ],
+        [
+          "coronary arteries",
+          [
+            "coronary artery"
+          ]
+        ],
+        [
+          "methylation",
+          [
+            "DNA methylation"
+          ]
+        ],
+        [
+          "xerophyte",
+          [
+            "xerophytic plant"
+          ]
+        ],
+        [
+          "lactate",
+          [
+            "lactic acid"
+          ]
+        ],
+        [
+          "ammonium",
+          [
+            "ammonia"
+          ]
+        ],
+        [
+          "ammonium ions",
+          [
+            "ammonia",
+            "ammonium ion"
+          ]
+        ],
+        [
+          "ammonium compounds",
+          [
+            "ammonia"
+          ]
+        ],
+        [
+          "citrate",
+          [
+            "citric acid"
+          ]
+        ],
+        [
+          "pyruvate",
+          [
+            "pyruvic acid"
+          ]
+        ],
+        [
+          "acetylcoenzyme A",
+          [
+            "acetyl coenzyme A"
+          ]
+        ],
+        [
+          "murein",
+          [
+            "peptidoglycan"
+          ]
+        ],
+        [
+          "chiasma",
+          [
+            "chiasmata"
+          ]
+        ],
+        [
+          "DNA polymerase",
+          [
+            "Taq polymerase",
+            "Taq"
+          ]
+        ],
+        [
+          "fast skeletal muscle fibres",
+          [
+            "fast-twitch",
+            "fast twitch fibres"
+          ]
+        ],
+        [
+          "slow skeletal muscle fibres",
+          [
+            "slow-twitch",
+            "slow twitch fibres"
+          ]
+        ],
+        [
+          "increased methylation",
+          [
+            "hypermethylation"
+          ]
+        ]
+      ],
+      "avoid": [
+        [
+          "acetylcholine",
+          [
+            "ACh"
+          ]
+        ],
+        [
+          "rough endoplasmic reticulum",
+          [
+            "RER",
+            "rough ER"
+          ]
+        ],
+        [
+          "smooth endoplasmic reticulum",
+          [
+            "SER",
+            "smooth ER"
+          ]
+        ],
+        [
+          "microvilli",
+          [
+            "brush border"
+          ]
+        ],
+        [
+          "cardiovascular disease",
+          [
+            "CVD"
+          ]
+        ],
+        [
+          "surface area to volume ratio",
+          [
+            "SA:V",
+            "SA/V",
+            "SA to V"
+          ]
+        ],
+        [
+          "transmission electron microscope",
+          [
+            "TEM"
+          ]
+        ],
+        [
+          "scanning electron microscope",
+          [
+            "SEM"
+          ]
+        ],
+        [
+          "indoleacetic acid",
+          [
+            "auxin"
+          ]
+        ],
+        [
+          "haemoglobin",
+          [
+            "Hb"
+          ]
+        ],
+        [
+          "neuromuscular junction",
+          [
+            "NMJ"
+          ]
+        ],
+        [
+          "acetylcoenzyme A",
+          [
+            "acetyl CoA",
+            "acetyl-CoA"
+          ]
+        ],
+        [
+          "pulmonary ventilation rate",
+          [
+            "PVR"
+          ]
+        ],
+        [
+          "atrioventricular valve",
+          [
+            "AV valve"
+          ]
+        ],
+        [
+          "triose phosphate",
+          [
+            "TP"
+          ]
+        ]
+      ],
+      "reject": []
+    },
+    "strict": [
+      "glycogen",
+      "glucagon",
+      "glucose",
+      "glycolysis",
+      "glycogenesis",
+      "glycogenolysis",
+      "gluconeogenesis",
+      "meiosis",
+      "mitosis",
+      "sucrose",
+      "sucrase"
+    ],
+    "twins": [
+      [
+        "maltose",
+        "maltase"
+      ],
+      [
+        "lactose",
+        "lactase",
+        "lactate"
+      ],
+      [
+        "cellulose",
+        "cellulase"
+      ],
+      [
+        "amylose",
+        "amylase"
+      ],
+      [
+        "lysosome",
+        "lysozyme"
+      ],
+      [
+        "stroma",
+        "stoma"
+      ],
+      [
+        "chromatid",
+        "chromatin"
+      ],
+      [
+        "nucleolus",
+        "nucleus"
+      ],
+      [
+        "translation",
+        "translocation",
+        "transcription"
+      ],
+      [
+        "hydrolysis",
+        "hydrolase"
+      ],
+      [
+        "endocytosis",
+        "exocytosis"
+      ],
+      [
+        "endopeptidase",
+        "exopeptidase"
+      ],
+      [
+        "depolarisation",
+        "repolarisation",
+        "hyperpolarisation"
+      ],
+      [
+        "interspecific",
+        "intraspecific"
+      ],
+      [
+        "nitrification",
+        "denitrification"
+      ],
+      [
+        "aerobic",
+        "anaerobic"
+      ],
+      [
+        "biotic",
+        "abiotic"
+      ],
+      [
+        "actin",
+        "action"
+      ],
+      [
+        "exon",
+        "axon"
+      ],
+      [
+        "intron",
+        "exon"
+      ],
+      [
+        "codon",
+        "anticodon"
+      ],
+      [
+        "homozygous",
+        "heterozygous"
+      ],
+      [
+        "haploid",
+        "diploid"
+      ],
+      [
+        "genome",
+        "genotype"
+      ],
+      [
+        "ribose",
+        "deoxyribose",
+        "ribosome"
+      ],
+      [
+        "adenine",
+        "adenosine"
+      ],
+      [
+        "ligase",
+        "lipase"
+      ],
+      [
+        "sympathetic",
+        "parasympathetic"
+      ],
+      [
+        "plasmid",
+        "plasma"
+      ],
+      [
+        "capsid",
+        "capsule"
+      ],
+      [
+        "antigen",
+        "antibody"
+      ],
+      [
+        "glycerol",
+        "glycerate"
+      ],
+      [
+        "oxidation",
+        "oxidase"
+      ],
+      [
+        "phagocyte",
+        "phagosome"
+      ],
+      [
+        "metabolite",
+        "metabolism"
+      ],
+      [
+        "saturated",
+        "unsaturated"
+      ],
+      [
+        "dipeptide",
+        "polypeptide"
+      ],
+      [
+        "monosaccharide",
+        "disaccharide",
+        "polysaccharide"
+      ]
+    ],
+    "hintAuto": []
+  }
 };
