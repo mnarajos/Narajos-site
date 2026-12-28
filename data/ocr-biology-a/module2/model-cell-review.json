@@ -12,7 +12,7 @@
       "The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.",
       "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may not supply inner cells fast enough, and the diffusion distance to those cells is longer.",
       "Many larger organisms have <b>specialised exchange surfaces</b> (such as gills, lungs or villi) and <b>mass transport</b> systems. Some organisms have a <b>flattened shape</b> that shortens diffusion distances.",
-      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
+      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained. Root hair cells provide a large surface area; alveoli have thin walls. Ventilation and blood flow help maintain gradients at alveoli and gills.",
       "Small mammals have a relatively large surface area to volume ratio. In comparable cool conditions, this can increase heat loss per unit mass and the metabolic heat needed to maintain body temperature.",
       "In a model-cell investigation, agar cubes containing an indicator are placed in a suitable solution. The changing colour gives an estimate of how far the solution has penetrated.",
       "Measure the time for the colour change to reach the centre of cubes of different sizes. Keep solution composition and concentration, temperature, solution volume and agar composition the same, and repeat each size.",
@@ -342,6 +342,20 @@
       ],
       "hint": "What does the blood do with the oxygen? How does this affect diffusion?",
       "why": "The blood carries oxygen away from the skin. The oxygen concentration in the blood near the skin stays low, so the concentration gradient stays steep and oxygen diffuses in faster."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair correctly links an exchange surface to a feature that helps diffusion?",
+      "opts": [
+        "Alveoli: thin walls give a short diffusion distance",
+        "Root hair cells: a smaller surface area increases water uptake",
+        "Gills: stopping ventilation maintains a steep concentration gradient",
+        "Alveoli: thick walls make the diffusion distance shorter"
+      ],
+      "a": 0,
+      "why": "Alveolar walls are thin, giving a short diffusion distance. Root hair cells have a large surface area; ventilation and blood flow help maintain gradients at gills and alveoli.",
+      "hintPrompt": "Connect the feature with the distance, surface area or concentration gradient involved."
     }
   ],
   "photos": {
@@ -556,7 +570,7 @@
   },
   "takeHome": [
     "For similarly shaped organisms, surface area to volume ratio decreases as size increases. Diffusion across the outer surface may be too slow to supply inner cells.",
-    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained concentration gradient.",
+    "Many larger organisms use specialised exchange surfaces and mass transport; some have a flattened shape. Root hair cells provide a large surface area, alveoli have thin walls, and ventilation and blood flow help maintain concentration gradients at alveoli and gills.",
     "Small mammals can lose heat quickly relative to body mass in cool conditions, increasing the metabolic heat needed to maintain body temperature.",
     "Compare surface area to volume ratios, not total surface areas.",
     "Model-cell investigations can compare how long a colour change takes to reach the centre of agar cubes; control conditions and repeat measurements. Agar is a limited model of a living cell."
@@ -676,6 +690,11 @@
       "sourceIndex": 18,
       "status": "individual-question-reviewed",
       "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+    },
+    {
+      "position": 19,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420 v4.1 3.1.1(b) names root hair cells, thin alveoli and ventilation/blood supply at gills and alveoli as examples."
     }
   ],
   "challengeEvidence": [
