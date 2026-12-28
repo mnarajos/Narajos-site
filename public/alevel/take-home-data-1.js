@@ -1,10 +1,10 @@
 window.ALevelTakeHomeData=window.ALevelTakeHomeData||{};
 Object.assign(window.ALevelTakeHomeData,{
 "a1-atp": [
-"ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups.",
-"ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
-"ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
-"ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
+"Energy is transferred or released, not created; ATP hydrolysis can be coupled to energy-requiring processes.",
+"ATP contains adenine, ribose and three phosphate groups; ADP has two phosphate groups.",
+"Phosphorylation transfers a phosphate group to another compound, often making it more reactive.",
+"ATP is regenerated from ADP and phosphate by condensation, including via ATP synthase."
 ],
 "a1-ctx1": [
 "In an unfamiliar context, look for the familiar Topic 1 idea underneath: bonds, structure and function, enzyme–substrate fit or a food test.",
@@ -41,10 +41,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Hydrolysis uses water to break a covalent bond."
 ],
 "a1-nucleic": [
-"DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
-"DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and the bases A, C, G and U.",
-"Nucleotides join by phosphodiester bonds. DNA is usually two antiparallel strands in a double helix, with complementary bases paired by hydrogen bonds (A–T, C–G); RNA is typically single-stranded and shorter.",
-"Complementary base pairs are held by hydrogen bonds, A with T and C with G."
+"Glycosidic bonds join sugars; ester bonds join glycerol and fatty acids; peptide bonds join amino acids.",
+"Phosphodiester bonds join nucleotides; hydrogen bonds pair complementary DNA bases (A–T, C–G).",
+"Nucleotides contain a pentose, phosphate and base; DNA has deoxyribose and A, C, G, T, while RNA has ribose and A, C, G, U.",
+"DNA is usually a double helix of two antiparallel strands; RNA is usually single-stranded."
 ],
 "a1-pass1": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -79,10 +79,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Hydrolysis uses water to break glycosidic bonds."
 ],
 "a1-tests": [
-"Reducing sugars: heat with Benedict's reagent; a brick-red precipitate is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
-"Starch: iodine solution turns from orange to blue-black. Lipids: the emulsion test gives a white emulsion. Proteins: the biuret test turns purple.",
-"A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
-"For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
+"Heat with Benedict’s reagent: a coloured precipitate from green to brick-red indicates reducing sugar.",
+"If negative, hydrolyse a fresh sample with dilute acid, neutralise, then repeat Benedict’s test for non-reducing sugar.",
+"Iodine turns blue-black with starch; biuret turns purple with protein; the emulsion test produces a white emulsion with lipids.",
+"Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
 ],
 "a1-water": [
 "Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
@@ -147,10 +147,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
-"Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
-"Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
-"Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-"Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+"DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
+"Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
+"Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+"Mitosis enables growth, tissue repair and asexual reproduction."
 ],
 "a2-osmchain": [
 "Name water as the substance that moves, and describe osmosis using water potential: net movement is from higher to lower water potential across a partially permeable membrane. Never write 'water concentration'.",
