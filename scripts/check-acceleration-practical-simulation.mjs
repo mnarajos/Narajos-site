@@ -29,10 +29,17 @@ async function solve(page, what) {
 try {
   for (const width of [320, 390, 1280]) {
     const page = await open(width);
-    for (const mode of ['setup', 'method', 'exam']) {
+    for (const mode of ['setup', 'repeat', 'method', 'exam']) {
       await page.click(`#modes [data-mode="${mode}"]`);
       const parts = await page.evaluate(m => window.__trolley.LISTS[m].map(p => p.steps.length), mode);
       for (const [i, n] of parts.entries()) {
+        // Repeat readings: the questions wait for three releases; one reading is the anomaly.
+        if (mode === 'repeat' && i === 0) {
+          assert.equal(await page.locator('[data-pick]').count(), 0);
+          for (let r = 0; r < 3; r++) { await inView(page, '#rig, [data-go]', `release ${r + 1} at ${width}`); await page.click('[data-go]'); }
+          assert.deepEqual(await page.locator('table.res tbody tr td:last-child').allTextContents(), ['2.91', '2.97', '2.14']);
+        }
+        if (mode === 'repeat' && i === 1) assert.equal(await page.locator('.plot .pt').count(), 5);
         for (let k = 0; k < n; k++) await solve(page, `${mode} ${i + 1}.${k + 1} at ${width}`);
         await fits(page, mode + ' ' + width);
         if (i < parts.length - 1) await page.click('[data-item="1"]');
@@ -72,5 +79,5 @@ try {
   await list.goto(site.base + '/science-catch-up/lesson/?generic=1&topic=p5-accelrp&title=Acceleration%20practical&code=P5&year=10&from=gcse');
   await list.locator(`.hub-more a[href="${PAGE}"]`).first().waitFor();
   assert.deepEqual(errors, []);
-  console.log('Acceleration practical: set up, both investigations, method and exam checks checked at 320 to 1280 px');
+  console.log('Acceleration practical: set up, both investigations, repeats, method and exam checks checked at 320 to 1280 px');
 } finally { await browser.close(); site.server.close(); }

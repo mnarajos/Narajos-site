@@ -287,26 +287,26 @@ const g4=G("v",[[0,18],[3,18],[8,6],[10,6]],10,2,2,24,4,2,"Velocity is 18 m/s un
 const g5=G("d",[[0,10],[3,10],[8,50],[10,50]],10,2,2,60,10,2,"Distance is 10 m until 3 s, rises to 50 m at 8 s, then stays at 50 m.");
 
 const shade=pts=>(X,Y)=>`<polygon class="area" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
-const area2={graph:G("v",[[0,4],[6,16]],8,2,2,20,4,2,"Velocity rises in a straight line from 4 m/s at 0 s to 16 m/s at 6 s."),title:"Calculate the distance travelled in the first 6 s.",under:shade([[0,0],[0,4],[6,16],[6,0]]),over:(X,Y)=>`<path class="rise" d="M${X(0)} ${Y(4)}H${X(6)}"/>`,steps:[
- N("The shaded area is split into two shapes. What is the area of the rectangle at the bottom?",24,v=>v===96?"That uses 16 m/s for the whole time. The rectangle only goes up to 4 m/s.":"rectangle = base × height. The height is 4 m/s.","rectangle = 6 × 4 = 24 m",{unit:"m"}),
+const area2={graph:G("v",[[0,4],[6,16]],8,2,2,20,4,2,"Velocity rises in a straight line from 4 m/s at 0 s to 16 m/s at 6 s."),title:"Calculate the distance travelled in the first 6 s.",under:shade([[0,0],[0,4],[6,16],[6,0]]),over:(X,Y)=>`<path class="rise" d="M${X(0)} ${Y(4)}H${X(6)}"/>`,steps:[
+ N("The shaded area is split into two shapes. What is the area of the rectangle at the bottom?",24,v=>v===96?"That uses 16 m/s for the whole time. The rectangle only goes up to 4 m/s.":"The area of a rectangle is base × height. The height is 4 m/s.","rectangle = 6 × 4 = 24 m",{unit:"m"}),
  N("What is the area of the triangle on top?",36,v=>v===72?"Halve it: a triangle is ½ × base × height.":v===48?"The height of the triangle is from 4 to 16, not from 0.":"triangle = ½ × base × height. Find the height first.","triangle = ½ × 6 × 12 = 36 m",{unit:"m"}),
  N("What distance did the car travel?",60,()=>"Add the two areas.","distance = 24 + 36 = 60 m",{unit:"m"})]};
 const curveV=Array.from({length:25},(_,i)=>{const t=i/4;return[t,8*t*t/36];});
-const squares={graph:G("v",curveV,6,1,1,10,2,1,"Velocity rises along a curve from 0 at 0 s to 8 m/s at 6 s."),title:"Estimate the distance travelled in 6 s by counting squares.",under:shade([[0,0],...curveV,[6,0]]),steps:[
+const squares={graph:G("v",curveV,6,1,1,10,2,1,"Velocity rises along a curve from 0 at 0 s to 8 m/s at 6 s."),title:"Estimate the distance travelled in 6 s by counting squares.",under:shade([[0,0],...curveV,[6,0]]),steps:[
  N("What distance does one square stand for? (width × height)",2,v=>v===1?"A square is 1 s wide and 2 m/s tall.":"Multiply the width in seconds by the height in m/s.","one square = 1 s × 2 m/s = 2 m",{unit:"m"}),
  N("Count the shaded squares. Count a part square if it is half or more shaded. How many?",8,()=>"Count whole squares first, then the part squares that are at least half shaded.","number of squares = about 8",{lo:7,hi:9}),
  N("Estimate the distance travelled.",16,()=>"Multiply the number of squares by the distance for one square.","distance = 8 × 2 = about 16 m",{lo:14,hi:18,unit:"m"})]};
 const curveD=Array.from({length:33},(_,i)=>{const t=i/4;return[t,t*t];});
-const tangent=grad({graph:G("d",curveD,8,1,1,70,10,2,"A curved distance–time graph through 25 m at 5 s, with a tangent touching it there, from 0 m at 2.5 s to 50 m at 7.5 s."),title:"Find the speed at 5 s. The dashed line is a tangent at 5 s.",pts:[[2.5,0],[7.5,50]],q:"distance",change:"change in distance",first:"On the tangent, what is the change in distance from 2.5 s to 7.5 s?",yu:"m",what:"speed",unit:"m/s"});
+const tangent=grad({graph:G("d",curveD,8,1,1,70,10,2,"A curved distance–time graph through 25 m at 5 s, with a tangent touching it there, from 0 m at 2.5 s to 50 m at 7.5 s."),title:"Find the speed at 5 s. The dashed line is a tangent at 5 s.",pts:[[2.5,0],[7.5,50]],q:"distance",change:"change in distance",first:"On the tangent, what is the change in distance from 2.5 s to 7.5 s?",yu:"m",what:"speed",unit:"m/s"});
 tangent.over=(X,Y)=>`<path class="rise" d="M${X(2.5)} ${Y(0)}L${X(7.5)} ${Y(50)}"/><circle cx="${X(5)}" cy="${Y(25)}" r="4"/>`;
 for(const s of tangent.steps){delete s.show;delete s.done;}
 
 const STAGES={
  read:[read(g1,3,9,"m/s",2,"velocity"),read(g1,7,19,"m/s",2,"velocity"),read(g2,3,30,"m",5,"distance"),read(g2,8,70,"m",5,"distance")],
  describe:[describe("v",[2,1,3,0],["The velocity is rising.","The line is flat above zero. The velocity is not changing.","The velocity is falling.","The velocity is zero."]),describe("d",[2,1,3,0],["The line gets steeper.","The line is straight and sloping: the same distance every second.","The line gets less steep.","The distance is not changing."])],
- calc:[grad({graph:g3,title:"Calculate the acceleration between 2 s and 7 s.",pts:[[2,4],[7,20]],q:"velocity",change:"change in velocity",first:"What is the change in velocity?",yu:"m/s",what:"acceleration",unit:"m/s²"}),
-  grad({graph:g4,title:"Calculate the deceleration between 3 s and 8 s.",pts:[[3,18],[8,6]],q:"velocity",change:"change in velocity",first:"How much does the velocity fall?",yu:"m/s",what:"deceleration",unit:"m/s²",abs:1}),
-  grad({graph:g5,title:"Calculate the speed between 3 s and 8 s.",pts:[[3,10],[8,50]],q:"distance",change:"change in distance",first:"What is the change in distance?",yu:"m",what:"speed",unit:"m/s"})],
+ calc:[grad({graph:g3,title:"Calculate the acceleration between 2 s and 7 s.",pts:[[2,4],[7,20]],q:"velocity",change:"change in velocity",first:"What is the change in velocity?",yu:"m/s",what:"acceleration",unit:"m/s²"}),
+  grad({graph:g4,title:"Calculate the deceleration between 3 s and 8 s.",pts:[[3,18],[8,6]],q:"velocity",change:"change in velocity",first:"How much does the velocity fall?",yu:"m/s",what:"deceleration",unit:"m/s²",abs:1}),
+  grad({graph:g5,title:"Calculate the speed between 3 s and 8 s.",pts:[[3,10],[8,50]],q:"distance",change:"change in distance",first:"What is the change in distance?",yu:"m",what:"speed",unit:"m/s"})],
  higher:[area2,squares,tangent]};
 const INTRO={read:"Read values from the axes",describe:"Say what the line shows",calc:"Use the gradient",higher:"Area and tangents (Higher tier)"};
 const W={}; /* where the student is in each stage */
