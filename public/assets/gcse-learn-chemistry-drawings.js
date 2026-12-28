@@ -357,8 +357,8 @@ export function limitingParticles() {
       [0, 1, 2, 3].map(n => mgo(218, 58 + n * 36)).join("") + o2(276, 76) + o2(276, 148) +
       arrow(140, 112, 180, 112) +
       mg(30, 220) + lab(48, 225, "Mg", "start") + o2(122, 220) + lab(144, 225, "O₂", "start") +
-      lab(248, 225, "O₂ left over", "middle", 16), 320, 236),
-    "In 2Mg + O₂ → 2MgO, magnesium is the limiting reactant and oxygen is in excess.");
+      lab(248, 225, "O₂ left over", "middle", 16) + lab(160, 262, "2Mg + O₂ → 2MgO"), 320, 272),
+    "Magnesium is used up, so it is the limiting reactant. Oxygen is in excess.");
 }
 
 export function concentrationBeakers() {
