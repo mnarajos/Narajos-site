@@ -13,7 +13,7 @@ replace('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','hr
 replace('AQA A-level&nbsp;Biology</span></a>','OCR Biology A</span></a>');
 replace('<p class="crumb"><a href="/alevel/#practical-11">← Back to required practical 11</a></p>','<p class="crumb"><a href="/ocr-biology-a/module2/tests/">← Back to biochemical tests</a></p>');
 replace('<p class="spec">3.6.4.2 · Required practical 11</p>','<p class="spec">OCR Biology A · In development</p>');
-replace('<h1>Glucose calibration curve</h1>','<h1>Glucose calibration curve</h1><p><strong>In development.</strong></p><p><small>Source: AQA handbook. The method and readings are examples, not OCR requirements.</small></p>');
+replace('<h1>Glucose calibration curve</h1>','<h1>Glucose calibration curve</h1><p><small style="font-size:1em">Source: AQA handbook. The method and readings are examples, not OCR requirements.</small></p>');
 html=html.replaceAll('/alevel/#catchup-a6-glucal','/ocr-biology-a/module2/tests/').replaceAll('/alevel/#practical-11-practice','/ocr-biology-a/module2/tests/');
 html=html.replaceAll('href="/ocr-biology-a/module2/tests/">Worked practice</a>','href="/ocr-biology-a/module2/tests/">Biochemical tests lesson</a>');
 replace('const SKEY="kst-rp11-v3";','const SKEY="narajos.ocr-a.biology.tests.calibration.v1";');
