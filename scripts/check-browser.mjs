@@ -1251,6 +1251,8 @@ try{
  await navPage.locator('[data-k-action="next"]').click();
  await navPage.getByRole("heading",{name:"Practice complete"}).waitFor();
  await navPage.goto(base+"/human-biology/#flashcards/f171");
+ await navPage.getByText("More ways to practise",{exact:true}).click();
+ await navPage.getByRole("button",{name:/Flip it/}).click();
  await navPage.locator('a[href="#cards/f171-4.2.2"]').click();
  await navPage.getByRole("button",{name:"Reveal answer"}).click();
  await navPage.getByText("Expected answer",{exact:true}).waitFor();

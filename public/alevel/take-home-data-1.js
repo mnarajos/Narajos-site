@@ -107,7 +107,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-diffusion": [
 "Diffusion is the net movement of particles from higher to lower concentration.",
-"Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
+"Small non-polar molecules cross the bilayer; ions and many polar molecules need channel or carrier proteins.",
 "Simple and facilitated diffusion are passive and do not directly use ATP."
 ],
 "a2-euk": [
@@ -189,16 +189,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
 ],
 "a3-absorption": [
-"Glucose, galactose and amino acids are absorbed by co-transport with sodium ions; sodium is actively transported out of the epithelial cells, keeping the sodium concentration inside low.",
+"Sodium ions are actively transported out of ileum epithelial cells. Sodium then moves back down its gradient by co-transport, carrying glucose, galactose or amino acids against their gradients.",
 "Monoglycerides and fatty acids travel in micelles with bile salts and, being lipid-soluble, diffuse across the membrane. Inside they form triglycerides (ER), combine with proteins to form chylomicrons (Golgi), then leave by exocytosis into the lacteals.",
-"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins.",
-"Sodium ions move down their concentration gradient into the cell and carry glucose with them against its gradient."
+"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins."
 ],
 "a3-bohr": [
-"The Bohr effect: a higher carbon dioxide concentration lowers haemoglobin's affinity for oxygen, shifting the curve to the right so more oxygen is unloaded in respiring tissues.",
+"At the same oxygen partial pressure, higher carbon dioxide lowers haemoglobin’s affinity for oxygen: the curve shifts right, so more oxygen is unloaded in respiring tissues.",
 "Carbon dioxide forms an acid in the blood, lowering the pH and changing the shape of haemoglobin.",
-"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate.",
-"At the same partial pressure of oxygen, haemoglobin is less saturated with oxygen when carbon dioxide is higher, so more oxygen is released to tissues."
+"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
@@ -206,10 +204,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulatory system: blood passes through the heart twice per circuit, to the lungs (pulmonary) and then to the body (systemic).",
+"Mammals have a closed, double circulation: blood passes through the heart twice per circuit, via the pulmonary circuit to the lungs and systemic circuit to the body. The pulmonary artery carries blood to the lungs; the pulmonary vein returns it.",
 "Returning blood to the heart after the lungs lets it be pumped to the body at high pressure.",
-"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction.",
-"The pulmonary artery carries blood away from the heart to the lungs and the pulmonary vein carries it back."
+"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
 "Find the familiar idea underneath: surface area to volume ratio, diffusion gradients, haemoglobin's affinity for oxygen or water potential.",
@@ -240,9 +237,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-haemo": [
 "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
-"It loads oxygen where the partial pressure is high (lungs) and unloads it where the partial pressure is low (respiring tissues).",
-"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding).",
-"Affinity is how readily haemoglobin binds oxygen."
+"Affinity is how readily haemoglobin binds oxygen. It loads oxygen where the partial pressure is high (lungs) and unloads it where it is low (respiring tissues).",
+"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding)."
 ],
 "a3-heart": [
 "Valve position depends on the pressure difference across the valve.",
@@ -268,9 +264,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-lungs": [
 "Air passes down the trachea, into two bronchi, then narrower bronchioles, and finally millions of alveoli.",
-"The alveolar epithelium and the capillary endothelium are each one cell thick, giving a short diffusion distance; millions of alveoli give a very large surface area.",
-"Ventilation and blood flow maintain a steep concentration gradient.",
-"Oxygen diffuses from the alveolar air across the alveolar epithelium and the capillary endothelium into the blood."
+"Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood. Each is one cell thick, giving a short diffusion distance; millions of alveoli give a large surface area.",
+"Ventilation and blood flow maintain a steep concentration gradient."
 ],
 "a3-pass3": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -303,14 +298,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a3-vessels": [
 "Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
 "Veins have thin walls, a wide lumen and valves to stop backflow at low pressure; capillaries have a one-cell-thick endothelium, are narrow and numerous, giving a large surface area and short diffusion distance.",
-"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood; the lymphatic system returns tissue fluid to the blood.",
-"Fluid leaves the capillary because of hydrostatic pressure; water can re-enter by osmosis when the blood water potential is lower than that of the tissue fluid."
+"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood. Water can re-enter by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
 ],
 "a3-xylem": [
 "Xylem transports water and mineral ions; its vessels are long hollow tubes of dead cells with no end walls, strengthened by lignin.",
 "Cohesion-tension: water evaporates from mesophyll cells and diffuses out through the stomata (transpiration), lowering the mesophyll water potential, so water moves into the mesophyll from the xylem. This creates tension that pulls water up; hydrogen bonds hold water molecules together (cohesion) and water sticks to the vessel walls (adhesion).",
-"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration.",
-"Cohesion between water molecules means a continuous column is pulled up the xylem under tension."
+"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration."
 ],
 "a4-aseptic": [
 "Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
@@ -321,8 +314,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
 "d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
-"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
-"Two communities can have the same species richness but a different index of diversity."
+"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming."
 ],
 "a4-chromut": [
 "Chromosome number mutations can arise spontaneously by non-disjunction in meiosis.",
@@ -368,15 +360,14 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
-"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
+"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame if the number of bases changed is not a multiple of three; the amino acid sequence may change and an early stop may result.",
 "A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
 "A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
-"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
-"Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
+"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises in the next generation and over time.",
+"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure."
 ],
 "a4-pass4": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -391,8 +382,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-rnas": [
 "The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
 "mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
-"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
-"The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
+"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds. Its anticodon pairs with a complementary mRNA codon, and its other end binds a specific amino acid. RNA contains ribose and uracil instead of deoxyribose and thymine."
 ],
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
@@ -469,8 +459,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-dcpip": [
 "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
 "DCPIP is an artificial electron acceptor: oxidised it is blue, reduced it is colourless.",
-"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation.",
-"DCPIP is reduced by electrons from the light-dependent reaction, so it changes from blue to colourless."
+"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation."
 ],
 "a5-farming": [
 "Some farming practices increase energy transfer to humans by simplifying food webs, for example controlling pests and weeds, which reduces transfers to other food chains and reduces competition.",
@@ -490,16 +479,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "Net gain of 2 ATP per glucose (2 used, 4 made), plus 2 reduced NAD and 2 pyruvate."
 ],
 "a5-krebs": [
-"In aerobic respiration, pyruvate enters the mitochondrial matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
+"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix. In aerobic respiration, pyruvate enters the matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
 "Krebs cycle: acetylcoenzyme A reacts with a four-carbon molecule, releasing coenzyme A and making a six-carbon molecule; a series of redox reactions regenerates the four-carbon molecule.",
-"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix."
+"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂."
 ],
 "a5-lightdep": [
 "The light-dependent reaction happens on the thylakoid membranes of the chloroplast; the light-independent reaction happens in the stroma.",
 "Light is absorbed by chlorophyll, causing photoionisation: electrons are excited and lost from the chlorophyll, and some of their energy is conserved in ATP and reduced NADP.",
-"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll.",
-"Photoionisation of chlorophyll releases excited electrons, and their energy makes ATP and reduced NADP."
+"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll."
 ],
 "a5-limiting": [
 "The rate of photosynthesis is limited by whichever factor is in shortest supply: light intensity, carbon dioxide concentration or temperature.",
@@ -510,14 +497,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-nitrogen": [
 "Microorganisms recycle nutrients in ecosystems. Ammonification: saprobionts decompose dead organisms and waste, releasing ammonium ions.",
 "Nitrification: nitrifying bacteria oxidise ammonium ions to nitrites and then nitrates, which needs oxygen. Nitrogen fixation: nitrogen-fixing bacteria (free-living or in root nodules) convert nitrogen gas to ammonia/ammonium.",
-"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas.",
-"Nitrification needs oxygen, so it is reduced in waterlogged soil, where denitrification happens instead."
+"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."
 ],
 "a5-oxphos": [
 "Oxidative phosphorylation makes most of the ATP in aerobic respiration, on the inner mitochondrial membrane (folded into cristae).",
 "Reduced coenzymes deliver electrons to the electron transfer chain; the energy released pumps protons into the intermembrane space, and protons diffuse back into the matrix through ATP synthase, making ATP (chemiosmosis).",
-"Oxygen is the final electron acceptor: it combines with electrons and protons to form water.",
-"Without oxygen as the final electron acceptor, the chain stops, so little ATP is made by oxidative phosphorylation."
+"Oxygen is the final electron acceptor: it combines with electrons and protons to form water. Without oxygen the chain stops, so little ATP is made by oxidative phosphorylation."
 ],
 "a5-pass5": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -532,8 +517,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-phosphorus": [
 "Phosphate ions are in rocks; weathering and erosion release them into soil and water. Plants absorb phosphate to make ATP, phospholipids and nucleic acids, and animals get it by eating plants.",
 "Saprobionts release phosphate from dead organisms and waste; some phosphate forms sediments that become rock over long periods. The cycle has no major gaseous phase.",
-"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant.",
-"Mycorrhizal hyphae increase the surface area for absorption of water and phosphate ions."
+"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant."
 ],
 "a5-productivity": [
 "Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
@@ -549,8 +533,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-substrates": [
 "Lipids and proteins can also be respiratory substrates, entering respiration at different stages.",
 "Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
-"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
-"Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
+"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
 ],
 "a6-actionpot": [
 "A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
@@ -572,14 +555,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-diabetes": [
 "Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
 "Type II diabetes: body cells respond less effectively to insulin and the pancreas may not release enough insulin to compensate; it is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
-"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation.",
-"In type I the β cells of the pancreas do not make insulin; in type II the target cells have a reduced response to insulin."
+"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
 "The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
 "Rods: many rods connect to one neurone (retinal convergence), so their generator potentials summate and reach threshold in dim light, giving high sensitivity but low visual acuity and black-and-white vision.",
-"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision.",
-"Rods summate generator potentials from several rods at one neurone, so they are sensitive in dim light, but separate cone pathways give high acuity."
+"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision."
 ],
 "a6-fibres": [
 "Phosphocreatine stored in muscle gives its phosphate to ADP to regenerate ATP without needing oxygen, for short bursts of activity.",
@@ -593,16 +574,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
 ],
 "a6-glucose": [
-"Blood glucose is affected by diet, the breakdown of glycogen and gluconeogenesis. In the liver, glycogenesis converts glucose to glycogen, glycogenolysis breaks glycogen down to glucose, and gluconeogenesis makes glucose from substances such as glycerol, lactate and some amino acids.",
-"When blood glucose rises, β cells of the pancreas release insulin, which binds to receptors on target cells, increases the number of glucose carriers (GLUT4) in muscle and fat cell membranes so more glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
-"When blood glucose falls, α cells of the pancreas release glucagon, which binds to receptors on liver cells and activates the enzymes for glycogenolysis and gluconeogenesis; adrenaline also raises blood glucose by activating glycogenolysis.",
+"Glycogenesis converts glucose to glycogen; glycogenolysis breaks glycogen down to glucose; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
+"High blood glucose triggers pancreatic β cells to release insulin. It binds target-cell receptors, increases GLUT4 carriers in muscle and fat cell membranes so glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
+"Low blood glucose triggers pancreatic α cells to release glucagon. It binds liver-cell receptors and activates glycogenolysis and gluconeogenesis; adrenaline also activates glycogenolysis.",
 "As blood glucose returns towards its usual range, the stimulus for the hormone response decreases (negative feedback)."
 ],
 "a6-heartrate": [
 "Cardiac muscle is myogenic: it contracts without needing nervous stimulation.",
 "The sinoatrial node (SAN) in the wall of the right atrium sends a wave of electrical activity across the atria, so they contract; non-conducting tissue stops the wave passing straight to the ventricles.",
-"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards.",
-"The AVN delays the electrical activity so the atria finish contracting before the ventricles start."
+"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards."
 ],
 "a6-homeo": [
 "Homeostasis keeps internal conditions within restricted limits using control systems.",
@@ -624,14 +604,12 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-loop": [
 "The ascending limb of the loop of Henle actively transports sodium and chloride ions out into the medulla and is impermeable to water, so the medulla's water potential becomes more negative, and more negative still deeper in.",
 "As filtrate passes down the collecting duct through the medulla, water leaves by osmosis and is reabsorbed into the blood.",
-"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed.",
-"Sodium ions are actively transported out of the ascending limb, lowering the water potential of the medulla."
+"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed."
 ],
 "a6-muscle": [
 "Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
 "Thin filaments are actin and thick filaments are myosin; the A band is the length of the myosin, the I band has actin only and the H zone has myosin only.",
-"When a sarcomere contracts, the I band and H zone get shorter and the Z lines move closer, but the A band stays the same.",
-"The filaments slide past each other and do not shorten, so the A band stays the same length."
+"The filaments slide past each other without shortening. The I band and H zone shorten and the Z lines move closer, but the A band stays the same."
 ],
 "a6-pacinian": [
 "Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
@@ -651,20 +629,17 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-reflex": [
 "A simple reflex is a rapid, automatic (involuntary) response to a stimulus that protects the body from harm.",
 "The pathway is stimulus → receptor → sensory neurone → relay neurone (in the central nervous system) → motor neurone → effector → response.",
-"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed.",
-"A reflex arc has three neurones, sensory, relay and motor."
+"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed."
 ],
 "a6-resting": [
 "A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
 "At rest the inside of the axon is negative compared with the outside: the resting potential is about −70 mV and the membrane is polarised.",
-"The sodium–potassium pump actively transports 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in.",
-"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in."
+"The sodium–potassium pump uses ATP to actively transport 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
-"Adrenaline and glucagon cannot enter cells, so they act using the second messenger model.",
+"Adrenaline and glucagon act as first messengers: they cannot enter cells and use a second messenger.",
 "The hormone binds to a specific receptor on the cell-surface membrane of a liver cell, activating the enzyme adenylate cyclase, which converts ATP into cyclic AMP (cAMP), the second messenger.",
-"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis.",
-"The hormone is the first messenger; cAMP is the second messenger inside the cell."
+"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis."
 ],
 "a6-sliding": [
 "An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
@@ -681,8 +656,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-speed": [
 "Conduction is faster with myelination (saltatory conduction: local current spreads beneath the myelin and action potentials are regenerated at the nodes of Ranvier), a larger axon diameter and a higher temperature (up to the point where proteins denature).",
 "The refractory period is a short time after an action potential when the sodium channels cannot be opened.",
-"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses.",
-"Action potentials jump between nodes of Ranvier, so conduction is faster in myelinated axons."
+"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses."
 ],
 "a6-summation": [
 "Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
@@ -693,8 +667,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a6-synapse": [
 "At a cholinergic synapse, an action potential at the presynaptic knob opens calcium ion channels and Ca²⁺ diffuses in; vesicles of acetylcholine fuse with the presynaptic membrane and release it into the cleft by exocytosis.",
 "Acetylcholine diffuses across the cleft and binds to receptors on the postsynaptic membrane, sodium channels open, Na⁺ diffuses in and the membrane depolarises.",
-"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused.",
-"Transmission is one-way because the vesicles are presynaptic and the receptors are only on the postsynaptic membrane."
+"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused. Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
 "A taxis is a directional movement of a whole organism towards (positive) or away from (negative) a stimulus; a kinesis is a non-directional response where the rate of movement or turning changes with the stimulus intensity (woodlice move faster and turn less in dry conditions, so spend more time in damp places).",
@@ -702,10 +675,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
 "a6-tropisms": [
-"Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
+"A tropism is a growth response towards or away from a directional stimulus. In flowering plants, growth factors move from growing regions and regulate these responses.",
 "Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
-"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).",
-"A tropism is a growth response towards (positive) or away from (negative) a directional stimulus."
+"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism)."
 ],
 "a7-chisq": [
 "The chi-squared test tells you whether the difference between observed and expected counts is significant or small enough to be due to chance.",
@@ -820,9 +792,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-cancer": [
 "Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
-"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
-"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
-"A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
+"Tumour suppressor genes help control cell division. A mutation or increased methylation can reduce their activity, removing a control on division.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
 "Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
@@ -854,9 +825,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-genome": [
 "Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
-"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
-"Sequencing methods are continuously updated and have become automated.",
-"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
+"The genome contains coding and non-coding DNA. Liver and muscle cells usually share a genome but express different genes; the cell’s conditions also affect which proteins are present.",
+"Sequencing methods are continuously updated and have become automated."
 ],
 "a8-invivo": [
 "Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
@@ -871,9 +841,8 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-mut8": [
 "Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
-"Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
-"A substitution does not cause a frame shift; an addition or deletion does."
+"A coding substitution affects one triplet and may be silent because the genetic code is degenerate. An addition or deletion shifts the reading frame unless the number of bases is a multiple of three.",
+"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made."
 ],
 "a8-pass8": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -888,8 +857,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-probes": [
 "A DNA probe is a short single-stranded length of DNA, labelled with a radioactive or fluorescent marker, that binds to a target sequence by complementary base pairing (DNA hybridisation).",
 "Probes allow genetic screening for inherited conditions, drug responses or health risks.",
-"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype.",
-"The probe's base sequence is complementary to the target sequence, so it binds to it and the label shows where."
+"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype."
 ],
 "a8-rnai": [
 "Translation of the mRNA from target genes can be inhibited by RNA interference (RNAi), in eukaryotes and some prokaryotes.",
