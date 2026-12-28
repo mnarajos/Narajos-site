@@ -1,6 +1,6 @@
 {
   "status": "unchecked-source-copy-not-for-learner-display",
-  "sourceCommit": "bda1ce64f54b0af5160745f793088736e995e815",
+  "sourceCommit": "3f2605e93bd8a1d90a0d78512025325b229fb958",
   "files": {
     "public/gcse/index.html": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/index.html",
@@ -12,7 +12,7 @@
     },
     "public/gcse/lesson-extras.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-extras.js",
-      "sha256": "ae6efd9b5049ce7630a6c249cab7f5ea5209f2bd982f5fd797128932699a432c"
+      "sha256": "e32f350962cb64924e9ec329aca4f2ebb3042ba2ca2f684bec8a17e308756aaf"
     },
     "public/gcse/lesson-videos.js": {
       "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-videos.js",
