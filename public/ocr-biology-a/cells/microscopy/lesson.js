@@ -398,7 +398,6 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "Use the same unit for both lengths.\nmagnification = ⟦image size|actual size⟧\nactual size = ⟦image size|magnification⟧\nimage size = actual size × magnification",
-    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
-    "Convert both measurements to the same unit before calculating magnification."
+    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail."
   ]
 };

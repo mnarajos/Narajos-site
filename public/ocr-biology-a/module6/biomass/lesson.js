@@ -20,13 +20,10 @@ window.OcrLessonCopy = {
   },
   "takeHome": [
     "Biomass is the mass of living and/or dead biological material in a specified group or area.",
-    "Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
-    "Biomass can be compared using carbon mass or dry mass of tissue per given area.",
-    "The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate.",
-    "For biomass transfer between trophic levels, use:",
-    "Efficiency = biomass transferred ÷ biomass intake × 100",
-    "Use the same units for both biomass values.",
-    "Humans can alter biomass transfer; for example, keeping farm animals warm can reduce energy needed for thermoregulation. Consider heating costs, environmental effects and welfare."
+    "Plants make organic compounds from carbon dioxide; some are respired and some form biomass.",
+    "Compare biomass using dry mass or carbon mass per area; calorimetry estimates chemical energy.",
+    "Biomass transfer efficiency = biomass transferred ÷ biomass intake × 100; use the same units.",
+    "Humans can alter biomass transfer; consider heating costs, environmental effects and animal welfare."
   ],
   "challenge": {
     "teaching": "<p>Plants make organic compounds from carbon dioxide; some sugars are respired and some are used to make biological molecules that form biomass. Biomass can be measured as mass of carbon or dry mass of tissue per area. The chemical energy in dry biomass can be estimated by calorimetry: burn a sample and measure the temperature rise of a known mass of water. The specific heat capacity of water is 4.2 J g⁻¹ °C⁻¹. Energy transferred (J) = mass of water (g) × 4.2 J g⁻¹ °C⁻¹ × temperature rise (°C).</p>",
