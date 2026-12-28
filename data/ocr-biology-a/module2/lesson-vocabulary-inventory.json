@@ -2141,7 +2141,7 @@
     {
       "id": "exon",
       "term": "Exon",
-      "lessonMeaning": "A sequence retained in mature RNA after splicing; it can include coding or untranslated bases.",
+      "lessonMeaning": "A base sequence in a gene that codes for a sequence of amino acids. Some exon bases are not translated.",
       "lessonFiles": [
         "public/ocr-biology-a/module2/gene-transcription-vocabulary.js"
       ],

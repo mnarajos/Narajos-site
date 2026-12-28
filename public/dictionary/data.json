@@ -5683,7 +5683,8 @@
       "definition": "A base sequence in a gene that codes for a sequence of amino acids.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Exons are represented in mature RNA after splicing. Some exon sequences are untranslated.",
       "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",

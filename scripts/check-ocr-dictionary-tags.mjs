@@ -39,7 +39,8 @@ for (const id of tags.lessonOnlyReviewed) {
   const entry = tagged.find(item => item.id === id);
   const lesson = lessonTerms.find(term => term.dictionaryCandidates.length === 1 && term.dictionaryCandidates[0].id === id);
   assert(lesson, `${id}: reviewed lesson meaning is missing`);
-  assert.equal(entry.definition, lesson.lessonMeaning, `${id}: lesson and dictionary wording`);
+  // Word help may add a short note after the dictionary definition.
+  assert(lesson.lessonMeaning === entry.definition || lesson.lessonMeaning.startsWith(entry.definition + ' '), `${id}: lesson and dictionary wording`);
   assert(lesson.lessonSources.some(url => url.includes('ocr.org.uk/Images/687834')), `${id}: OCR specification reference`);
 }
 for (const item of tags.lessonOnlyNew) {
