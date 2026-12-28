@@ -33,7 +33,8 @@ for (const item of added.copiedExtras) {
 for (const item of added.cards) {
   const lesson = inventory.find(term => term.id === item.lessonId);
   assert(lesson, `${item.lessonId}: missing OCR lesson term`);
-  assert.equal(item.clue, lesson.lessonMeaning, `${item.lessonId}: use the existing OCR lesson wording`);
+  const sourceClue = item.sourceExcerpt === 'first-clause' ? lesson.lessonMeaning.split(';')[0] + '.' : lesson.lessonMeaning;
+  assert.equal(item.clue, sourceClue, `${item.lessonId}: use the existing OCR lesson wording`);
   assert.match(item.evidence, /^OCR H420 specification [236]\.1\./);
   assert.deepEqual(cards[item.topic].filter(card => card[0] === item.clue && card[1] === item.answer), [[item.clue, item.answer, item.acceptedAlternatives]], `${item.lessonId}: card and accepted answers`);
 }

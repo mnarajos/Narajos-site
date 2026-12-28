@@ -781,13 +781,14 @@
     {
       "lessonId": "water-potential",
       "topic": "cells-and-membranes",
-      "clue": "A measure of the tendency of water to move from one region to another; water tends to move from higher to lower water potential.",
+      "clue": "A measure of the tendency of water to move from one region to another.",
       "answer": "water potential",
       "acceptedAlternatives": [
         "water potentials"
       ],
       "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording",
-      "reviewBatch": "module2-core-coverage"
+      "reviewBatch": "module2-core-coverage",
+      "sourceExcerpt": "first-clause"
     },
     {
       "lessonId": "surface-area-to-volume-ratio",

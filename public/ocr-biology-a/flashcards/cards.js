@@ -992,7 +992,7 @@ window.OcrFlashcards = {
         ]
       ],
       [
-        "A measure of the tendency of water to move from one region to another; water tends to move from higher to lower water potential.",
+        "A measure of the tendency of water to move from one region to another.",
         "water potential",
         [
           "water potentials"
