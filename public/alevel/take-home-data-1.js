@@ -152,9 +152,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Mitosis enables growth, tissue repair and asexual reproduction."
 ],
 "a2-osmchain": [
-"Name water as the substance that moves, and describe osmosis using water potential: net movement is from higher to lower water potential across a partially permeable membrane. Never write 'water concentration'.",
-"Full marks need the whole chain: cause (solutes or pressure change water potential), comparison (which side is more negative), movement (water moves by osmosis, from where to where) and consequence (what happens to the cell).",
-"At equal water potentials there is no net movement; a plant cell with lower water potential outside becomes flaccid then plasmolysed, and with higher water potential outside becomes turgid.",
+"Osmosis is net water movement from higher to lower water potential across a partially permeable membrane.",
+"Use water potential, not water concentration; explain the cause, comparison, movement and effect on the cell.",
+"At equal water potentials there is no net movement; lower outside potential can make plant cells flaccid or plasmolysed, while higher outside potential makes them turgid.",
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
@@ -182,10 +182,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Viruses are not cells."
 ],
 "a2-vaccines": [
-"A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
-"Herd immunity: when enough people are immune, transmission falls and susceptible people are indirectly protected, though some spread can still occur.",
-"Active immunity: you make your own antibodies, and memory cells make it long-lasting. Passive immunity: antibodies are given (across the placenta, in breast milk or by injection), protecting quickly but only temporarily, with no memory cells.",
-"An ethical issue needs its reason: testing vaccines on animals may make them suffer; compulsory vaccination removes a person’s choice, but it gives herd immunity."
+"Vaccine antigens stimulate a primary response and memory cells, giving a faster response on later infection.",
+"Active immunity produces antibodies and memory cells for long-lasting protection; passive immunity gives antibodies and quick, temporary protection without memory cells.",
+"Herd immunity reduces transmission and indirectly protects susceptible people, although some spread can still occur.",
+"Consider animal suffering in testing and loss of choice from compulsory vaccination alongside its herd-immunity benefit."
 ],
 "a3-absorption": [
 "Sodium is actively transported out of ileum cells; returning down its gradient, it co-transports glucose, galactose or amino acids against theirs.",
@@ -210,9 +210,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
-"Find the familiar idea underneath: surface area to volume ratio, diffusion gradients, haemoglobin's affinity for oxygen or water potential.",
-"If one part of a system changes, follow the chain: what happens to the gradient, then to the rate of exchange?",
-"A dissociation curve to the left means higher affinity, so more oxygen loads at low partial pressures. Tissue fluid returns to capillaries by osmosis because plasma proteins make the blood's water potential more negative."
+"Identify the familiar idea: surface area to volume ratio, diffusion gradient, haemoglobin affinity or water potential.",
+"Follow a change through the system: how does the gradient change, then the rate of exchange?",
+"A left-shifted dissociation curve means higher affinity, so more oxygen loads at low partial pressures.",
+"Plasma proteins lower blood water potential, so tissue fluid returns to capillaries by osmosis."
 ],
 "a3-cvd": [
 "Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, lack of exercise, obesity, a diet high in salt or saturated fat, and genetic factors.",
@@ -810,10 +811,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
 ],
 "a8-fragments": [
-"DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
+"Reverse transcriptase makes cDNA from mRNA; a gene machine makes DNA from a known sequence. Restriction endonucleases cut palindromic recognition sequences, often leaving sticky ends.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
-"PCR copies a fragment in vitro: 95 °C separates the strands, about 55 °C lets primers bind, and about 72 °C lets DNA polymerase extend the primers; with ideal doubling, copies = starting copies × 2ⁿ.",
-"CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
+"PCR copies DNA in vitro: 95 °C separates strands, about 55 °C lets primers bind, and about 72 °C lets polymerase extend them.",
+"With ideal doubling, copies = starting copies × 2ⁿ. cDNA from mRNA has no introns, so bacteria can express it without splicing."
 ],
 "a8-genome": [
 "Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
