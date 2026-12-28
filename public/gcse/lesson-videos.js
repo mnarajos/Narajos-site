@@ -980,6 +980,45 @@
       "triple": true
     }
   ],
+  "c1-transition": [
+    {
+      "id": "A5RpVT1WA8E",
+      "name": "Transition metals",
+      "creator": "Freesciencelessons",
+      "triple": true
+    }
+  ],
+  "p8-solar": [
+    {
+      "id": "mndRVjMovQk",
+      "name": "The solar system",
+      "creator": "Freesciencelessons",
+      "triple": true
+    }
+  ],
+  "p8-stars": [
+    {
+      "id": "V69KZun35K8",
+      "name": "Life cycle of a star",
+      "triple": true
+    }
+  ],
+  "p8-orbits": [
+    {
+      "id": "okMA18ppu98",
+      "name": "Orbits and satellites",
+      "creator": "Freesciencelessons",
+      "triple": true
+    }
+  ],
+  "p8-redshift": [
+    {
+      "id": "C90DOE87TYc",
+      "name": "Red-shift and the Big Bang",
+      "creator": "Freesciencelessons",
+      "triple": true
+    }
+  ],
   "b5-eye": [
     {
       "id": "9SGAicn9rXY",
