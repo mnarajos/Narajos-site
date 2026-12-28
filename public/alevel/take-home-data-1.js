@@ -206,8 +206,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-circulation": [
 "Mammals have a closed, double circulation: blood passes through the heart twice per circuit.",
-"The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; the systemic circuit serves the body.",
-"Returning blood to the heart after the lungs allows it to be pumped to the body at high pressure.",
+"The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; returning blood is pumped to the body at high pressure.",
 "Know the vena cava and aorta (body), pulmonary artery and vein (lungs), and renal artery and vein (kidneys).",
 "Coronary arteries supply heart muscle; a blockage can cause a myocardial infarction."
 ],
@@ -335,11 +334,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Natural selection acts on variation that already exists: individuals with an advantageous allele survive and reproduce more, so its frequency rises. Fewer differences in DNA or amino acid sequences show closer relationships."
 ],
 "a4-dnachrom": [
-"Bacterial chromosomes are circular, outside a nucleus and not packaged around histones.",
+"Bacterial chromosomes are circular, outside a nucleus and not packaged around histones; their DNA is a double helix without introns, and bacteria may have plasmids.",
 "Eukaryotic nuclear DNA is long and linear, and associates with histones to form chromosomes.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
-"A gene is a DNA base sequence coding for a polypeptide’s amino acid sequence or functional RNA, such as rRNA or tRNA.",
-"A gene occupies a fixed position called a locus. Prokaryotic DNA is a double helix with no introns; bacteria may have plasmids."
+"A gene is a DNA base sequence coding for a polypeptide’s amino acid sequence or functional RNA, such as rRNA or tRNA; its fixed position is a locus."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -448,10 +446,9 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a5-chromat": [
 "Required practical 7: compare leaf pigments by chromatography, for example in shade-tolerant and shade-intolerant plants.",
-"Grind leaves with solvent, such as propanone, and spot repeatedly on a pencil origin, drying between spots.",
+"Grind leaves with solvent such as propanone; spot repeatedly on a pencil origin, drying between spots.",
 "Stand paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
-"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
-"Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin using the spot centre; compare with reference pigments run under the same conditions."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
