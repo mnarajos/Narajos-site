@@ -205,7 +205,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulation: blood passes through the heart twice per circuit.",
+"Mammals have a closed, double circulation: blood passes through the heart twice, in pulmonary and systemic circuits.",
 "The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; returning blood is pumped to the body at high pressure.",
 "Know the vena cava and aorta (body), pulmonary artery and vein (lungs), and renal artery and vein (kidneys).",
 "Coronary arteries supply heart muscle; a blockage can cause a myocardial infarction."
