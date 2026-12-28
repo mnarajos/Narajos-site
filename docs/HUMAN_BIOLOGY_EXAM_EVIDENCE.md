@@ -436,3 +436,4 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: replaced the reproductive tissue schematic with labels on the three real micrographs; redrew the epithelium, colon water and walking diagrams; removed the second reflex arc drawing.
 - 2026-12-27: took five icon pictures off F171 lessons (journey plan, care timeline, reflux with meal and bed, fastener aid, examination icons); the lesson text already makes each point.
 - 2026-12-27: two-antibodies challenge revised so both antibodies increase uptake and only P neutralises (example data).
+- 2026-12-27: snake bite question gained a second part on antivenom; MRSA, TB, Histoplasma and urine pictures redrawn; four pictures removed.
