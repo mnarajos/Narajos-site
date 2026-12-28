@@ -9,7 +9,7 @@ if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 var hb="/human-biology/";
 var cord={src:hb+"f170-cord-regions-numbers.svg",width:310,height:300,alt:"A round slice of tissue. Label 1 points to the dark H-shaped region. Label 2 points to the small hole in the centre. Label 3 points to the pale region around the H shape. Label 4 points to the thin layers on the outside."};
-var male={src:hb+"f170-male-side-view-numbers.svg",width:340,height:332,alt:"A simplified side view with the front of the body on the left. Label 1 points to a tube that goes up and over a round organ. Label 2 points to a gland behind that organ. Label 3 points to a round gland below it. Label 4 points to a curved structure on the back of an oval organ. Label 5 points to the tube that leads out of the body."};
+var male={src:hb+"f170-male-side-view-numbers.svg",width:340,height:340,alt:"A simplified side view with the front of the body on the left. Label 1 points to a tube that goes up and over a round organ. Label 2 points to a gland behind that organ. Label 3 points to a larger round gland below the organ. Label 4 points to a coiled tube on the back of an oval organ. Label 5 points to the tube that leads out of the body."};
 var chart={src:hb+"f171-growth-percentiles.svg",width:306,height:370,alt:"Five rising lines show the 3rd, 15th, 50th, 85th and 97th percentiles of weight in kilograms for boys from birth to 24 months. Black dots show one child. At 18 months the lines are at about 8.9, 9.7, 10.9, 12.3 and 13.5 kilograms."};
 kit.add([
 /* ---------- F170 2.2.3 What do blood pressure and an ECG show? ---------- */
