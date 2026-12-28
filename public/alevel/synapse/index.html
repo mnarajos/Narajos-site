@@ -100,7 +100,9 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
 .pi{font-size:.95em}
 .figcard{margin:.5rem 0 .25rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow);color:#14232b}
-.figcard svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.figcard svg{display:block;width:100%;height:auto;max-width:34rem;max-height:max(300px,45vh);margin:0 auto}
+/* While a prediction question is open the diagram stays at the top of the screen. */
+@media (min-height:520px){main.predicting .figcard{position:sticky;top:0;z-index:5}}
 #ssvg{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:29px;font-weight:400}
 .cap .tip{background:var(--acc-soft);border-radius:8px;padding:.35rem .6rem;font-size:.93rem;margin:.45rem 0 .1rem}
 .cap{min-height:12rem}.cap.short{min-height:0}
@@ -387,7 +389,7 @@ const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" 
 let gateSel=-1,gateChecked=false;
 function showGate(){
  const q=QS[A.k],box=$("#gate");
- if(!A.gate||!q){box.hidden=true;box.innerHTML="";return;}
+ if(!A.gate||!q){box.hidden=true;box.innerHTML="";pin(false);return;}
  if(box.dataset.q===q.id&&!box.hidden)return;
  gateSel=-1;gateChecked=false;box.dataset.q=q.id;box.hidden=false;
  box.innerHTML=`<fieldset class="q"><legend><span class="badge">Predict before step ${A.k+1}</span><br>${q.stem}</legend><div id="gopts">`+
@@ -398,7 +400,16 @@ function showGate(){
  $("#gcheck").onclick=checkGate;
  $("#gskip").onclick=()=>endGate(false);
  try{box.querySelector("input").focus({preventScroll:true});}catch(e){}
- try{box.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});}catch(e){}
+ pin(true);
+}
+/* Pin the diagram above an open question, and keep focused answers from hiding behind it. */
+function pin(on){
+ const main=$("#main"),fig=$(".figcard"),was=main.classList.contains("predicting");
+ main.classList.toggle("predicting",on);
+ const stuck=on&&getComputedStyle(fig).position==="sticky",h=stuck?fig.offsetHeight+8:0;
+ document.documentElement.style.scrollPaddingTop=h?h+"px":"";
+ if(on){const y=$("#gate").getBoundingClientRect().top+window.scrollY-h;window.scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"});}
+ else if(was&&fig.getBoundingClientRect().top<0)fig.scrollIntoView({block:"start",behavior:"auto"});
 }
 function checkGate(){
  if(gateSel<0||gateChecked)return;const q=QS[A.k],ok=gateSel===0;gateChecked=true;
@@ -413,7 +424,7 @@ function checkGate(){
  renderList();ui();
  try{$("#gcont").focus({preventScroll:true});}catch(e){}
 }
-function endGate(){const q=QS[A.k];if(q)runDone[q.id]=true;A.gate=false;A.play=true;A.all=false;if(RM){A.p=1;A.play=false;}draw();$("#gate").dataset.q="";showGate();ui();say();try{$(".figcard").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});$("#snext").focus({preventScroll:true});}catch(e){}}
+function endGate(){const q=QS[A.k];if(q)runDone[q.id]=true;A.gate=false;A.play=true;A.all=false;if(RM){A.p=1;A.play=false;}draw();$("#gate").dataset.q="";showGate();ui();say();try{$(".figcard").scrollIntoView({block:"nearest",behavior:"auto"});$("#snext").focus({preventScroll:true});}catch(e){}}
 function renderList(){
  const ids=Object.keys(QS).map(k=>QS[k]).filter(q=>ST.checked[q.id]);
  $("#checked").innerHTML=ids.length?`<p><b>Answers checked:</b></p><ul>${ids.map(q=>`<li>${q.stem}</li>`).join("")}</ul>`:"";
