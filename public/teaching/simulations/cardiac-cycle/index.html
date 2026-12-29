@@ -1083,10 +1083,14 @@ function drawGraphECG(){
   for(const s of sections){gx.fillStyle=s.col;gx.fillRect(pxX(s.a),T,pxX(s.b)-pxX(s.a),(h-B)-T);}
   gx.strokeStyle="rgba(224,120,130,.22)";gx.lineWidth=1;
   for(let x=L;x<w-R;x+=18){gx.beginPath();gx.moveTo(x,T);gx.lineTo(x,h-B);gx.stroke();}
-  gx.textAlign="center";gx.textBaseline="alphabetic";
+  gx.textAlign="center";gx.textBaseline="alphabetic";gx.font="700 9px system-ui";
+  // narrow panel: QRS sits one line up when its neighbours would crowd it
+  const centre=s=>(pxX(s.a)+pxX(s.b))/2, half=s=>gx.measureText(s.lab).width/2;
+  const [,pr,qrs,st]=sections, gap=(a,b)=>centre(b)-half(b)-centre(a)-half(a);
+  const lift=Math.min(gap(pr,qrs),gap(qrs,st))<6?11:0;
   for(const s of sections){
     if(s.a>0){gx.strokeStyle="#d3dce4";gx.setLineDash([2,3]);gx.beginPath();gx.moveTo(pxX(s.a),T);gx.lineTo(pxX(s.a),h-B);gx.stroke();gx.setLineDash([]);}
-    if(s.lab){gx.fillStyle="#4a5c6c";gx.font="700 9px system-ui";gx.fillText(s.lab,(pxX(s.a)+pxX(s.b))/2,T-4);}
+    if(s.lab){gx.fillStyle="#4a5c6c";gx.font="700 9px system-ui";gx.fillText(s.lab,centre(s),T-4-(s===qrs?lift:0));}
   }
 
   // --- ECG trace ---
