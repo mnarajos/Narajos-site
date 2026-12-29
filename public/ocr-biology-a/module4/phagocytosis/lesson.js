@@ -34,7 +34,7 @@ window.OcrCellCopy = {
       "An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "The immune system can recognise pathogens, cells from other people (such as transplants), abnormal body cells such as cancer cells, and toxins.",
       "If a pathogen's antigens change, for example by mutation, existing memory cells may recognise it less effectively. A person can therefore catch a new strain of flu.",
-      "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome. Lysosomes contain hydrolytic enzymes like lysozyme; their hydrolytic enzymes break the pathogen down.",
+      "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome. Lysosomal hydrolytic enzymes, such as lysozyme, break down the pathogen.",
       "Some phagocytes, such as macrophages, display fragments of pathogen antigens on their surface. As antigen-presenting cells, they can activate helper T cells involved in a specific immune response.",
       "Neutrophils are phagocytes with lobed nuclei and granules containing enzymes that help digest engulfed pathogens. Opsonins coat pathogens and make them easier for phagocytes to recognise and engulf. Cytokines are signalling molecules; some attract or activate phagocytes.",
       "To prepare a blood film, place a small sample near one end of a slide and spread it using a second slide held at an angle. Allow the film to air-dry. A stained blood film can show different blood cells. In this example, the neutrophil has a lobed nucleus and is surrounded by red blood cells. A drawing can label the nucleus, cytoplasm and cell surface membrane at the visible boundary. When drawing an observed cell, use clear single lines, preserve its proportions and do not shade. Use straight ruled label lines that touch the structures, without arrowheads or crossing lines."
@@ -340,7 +340,7 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes digest the pathogen. Lysosomes contain hydrolytic enzymes like lysozyme.",
+    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes, such as lysozyme, digest the pathogen.",
     "Neutrophils are phagocytes. Opsonins help phagocytes engulf pathogens; some cytokines attract or activate phagocytes.",
     "Blood films are spread and air-dried; biological drawings use clear single lines and ruled labels."
   ]

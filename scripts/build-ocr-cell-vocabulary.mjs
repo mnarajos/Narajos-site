@@ -18,6 +18,7 @@ const entries=structuredClone(source.entries);
 for(const entry of entries){
  entry.catchup='/ocr-biology-a/cells/'+routes[entry.catchup]+'/';
  entry.sources=['https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf',...entry.sources.filter(url=>url.startsWith('https://openstax.org/'))];
+ if(entry.id==='vesicle')entry.meaning='A small membrane-bound organelle that carries substances around the cell.';
  if(entry.id==='ribosome')entry.meaning='A small structure that uses the instructions in messenger RNA to join amino acids into a polypeptide.';
  if(entry.id==='capsid')entry.here='Some viruses have a lipid envelope; others do not.';
  if(['chitin','capsid','binary-fission'].includes(entry.id)){

@@ -12,7 +12,7 @@ const original = [...source.revise,...source.photoQuestions];
 assert.equal(draft.questions.length,original.length+4);
 assert.deepEqual(draft.questions.slice(0,original.length).map(q=>q.t),original.map(q=>q.t));
 for(let i=0;i<original.length;i++)if(![1,2,3,4,5,6,7,8,10,11].includes(i))assert.deepEqual(draft.questions[i],original[i]);
-assert.match(draft.questions[4].text,/hydrolytic enzymes like lysozyme/);
+assert.match(draft.questions[4].text,/hydrolytic enzymes, such as lysozyme/);
 assert.equal(draft.questions[4].asks[2][1],'lysozyme');
 assert.match(draft.questions[5].text,/hydrolytic \{enzymes\}/);
 assert.doesNotMatch(JSON.stringify(draft.questions),/lysozymes hydrolyse/i);

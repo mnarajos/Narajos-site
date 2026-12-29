@@ -6534,7 +6534,7 @@
     {
       "id": "vesicle",
       "term": "Vesicle",
-      "lessonMeaning": "A small sac enclosed by a membrane. Vesicles can carry substances within a cell or to its surface.",
+      "lessonMeaning": "A small membrane-bound organelle that carries substances around the cell.",
       "lessonFiles": [
         "public/ocr-biology-a/cells/vocabulary.js",
         "public/ocr-biology-a/module2/active-vocabulary.js",

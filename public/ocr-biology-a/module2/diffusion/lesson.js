@@ -83,8 +83,8 @@ window.OcrCellCopy = {
             "Glucose is large and polar, so it needs a carrier protein."
           ],
           [
-            "A sodium ion",
-            "Charged ions do not readily cross the hydrophobic core."
+            "Starch",
+            "Starch is a large carbohydrate polymer and does not pass directly through the bilayer."
           ]
         ],
         "answer": 0,

@@ -35,7 +35,7 @@ window.OcrCellCopy = {
       "Mitochondria carry out the later stages of aerobic respiration and supply most ATP under aerobic conditions. Chloroplasts, in plants and algae, are the site of photosynthesis.",
       "Ribosomes make proteins. Rough ER is covered in ribosomes and processes the proteins they make. Smooth ER has no ribosomes and makes and processes lipids.",
       "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds hydrolytic enzymes.",
-      "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant and algal cells also have a cellulose cell wall outside the membrane, and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
+      "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant cells have a cellulose-containing cell wall outside the membrane and a vacuole filled with cell sap. Fungal cell walls contain chitin.",
       "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system.",
       "The cytoskeleton is a network of protein filaments. It helps provide mechanical strength and shape, acts as tracks for transport within a cell, and enables movement of cells or cell parts. Centrioles help organise microtubules involved in cell division. Cilia and eukaryotic flagella are projections whose movement can move a cell or move fluid over its surface."
     ],

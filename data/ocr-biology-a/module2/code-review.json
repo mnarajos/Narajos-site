@@ -241,7 +241,7 @@
     {
       "t": "pairs",
       "tier": "H",
-      "q": "Match each feature of the genetic code to its meaning.",
+      "q": "Match each term to its meaning.",
       "pairs": [
         [
           "Degenerate",
@@ -261,7 +261,7 @@
         ],
         [
           "Exon",
-          "Sequence retained in mature RNA after splicing"
+          "A base sequence in a gene that codes for a sequence of amino acids"
         ]
       ],
       "decoys": [
