@@ -4,7 +4,7 @@ import {report} from './report.mjs';
 
 const patterns = [
   /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|i\.ytimg\.com\/vi\/)([\w-]{11})(?![\w-])/g,
-  /(?:["']?\bid["']?\s*:\s*)["'](?=[\w-]*[A-Z0-9_])([\w-]{11})["']/g, // {id:"…"} video records
+  /(?:["']?\bid["']?\s*:\s*)["'](?=[\w-]*[A-Z])([\w-]{11})["']/g, // {id:"…"} video records
   /["']a\d\/[\w-]+["']\s*:\s*\[\s*["']([\w-]{11})["']/g, // A-level lesson -> [video, title]
 ];
 const videos = new Map();
