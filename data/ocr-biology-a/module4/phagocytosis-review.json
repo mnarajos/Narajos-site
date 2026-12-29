@@ -416,7 +416,7 @@
       "tier": "F",
       "q": "Read the text about phagocytosis.",
       "hintPrompt": "Identify whether the prompt asks about a whole cell, a vesicle or an enzyme. Find the sentence describing that role, then choose the term.",
-      "text": "A phagocyte engulfs a bacterium, enclosing it in a phagosome. A lysosome fuses with the phagosome and releases hydrolytic enzymes that digest the bacterium. Lysosomes contain hydrolytic enzymes like lysozyme. Some phagocytes may then present fragments of the bacterium’s antigens on their surface.",
+      "text": "A phagocyte engulfs a bacterium, enclosing it in a phagosome. A lysosome fuses with the phagosome and releases hydrolytic enzymes, such as lysozyme, that digest the bacterium. Some phagocytes may then present fragments of the bacterium’s antigens on their surface.",
       "asks": [
         [
           "Tap the type of cell that engulfs pathogens.",
@@ -647,7 +647,7 @@
     }
   },
   "challenge": {
-    "teaching": "<p>Surface molecules can help the immune system recognise pathogens, foreign cells, abnormal cells and toxins. An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well. In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its hydrolytic enzymes digest the pathogen. Lysosomes contain hydrolytic enzymes like lysozyme.</p>",
+    "teaching": "<p>Surface molecules can help the immune system recognise pathogens, foreign cells, abnormal cells and toxins. An antigen is a molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well. In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its hydrolytic enzymes, such as lysozyme, digest the pathogen.</p>",
     "tasks": {
       "ph-antigen": {
         "route": "challenge",
@@ -825,7 +825,7 @@
   },
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes digest the pathogen. Lysosomes contain hydrolytic enzymes like lysozyme.",
+    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes, such as lysozyme, digest the pathogen.",
     "Neutrophils are phagocytes. Opsonins help phagocytes engulf pathogens; some cytokines attract or activate phagocytes.",
     "Blood films are spread and air-dried; biological drawings use clear single lines and ruled labels."
   ],

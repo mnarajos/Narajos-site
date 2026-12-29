@@ -340,7 +340,7 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes digest the pathogen. Lysosomes contain hydrolytic enzymes like lysozyme.",
+    "A phagocyte engulfs a pathogen into a phagosome. A lysosome fuses with it; its hydrolytic enzymes, such as lysozyme, digest the pathogen.",
     "Neutrophils are phagocytes. Opsonins help phagocytes engulf pathogens; some cytokines attract or activate phagocytes.",
     "Blood films are spread and air-dried; biological drawings use clear single lines and ruled labels."
   ]
