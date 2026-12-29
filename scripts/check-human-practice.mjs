@@ -25,6 +25,25 @@ const pages = {
     assert.equal(n('fall'), n('hb0') - n('hb1'));
     assert.equal(n('dec'), sf3(n('fall') / n('hb0') * 100));
     assert.ok(n('hb0') >= 110 && n('hb1') < 105, `${set}: haemoglobin has become low`);
+  },
+  'genetic-testing': (set, v) => {
+    assert.ok(['cystic fibrosis', 'sickle cell anaemia', 'albinism'].includes(v.cond), `${set}: an autosomal recessive condition`);
+  },
+  'laboratory-results': (set, v, n, sf3) => {
+    assert.equal(n('one'), n('um') / n('epu'));
+    assert.equal(n('size'), n('cell') * n('one'));
+    assert.equal(n('rf'), sf3(n('spot') / n('front')));
+    assert.equal(v.aa, { 0.25: 'Glycine', 0.42: 'Valine', 0.6: 'Leucine' }[n('rf')], `${set}: the Rf value matches Table 1`);
+    assert.equal(n('pct'), sf3(0.5 / n('vol') * 100));
+    assert.equal(n('pip'), sf3(0.05 / n('vol') * 100));
+    assert.equal(n('par'), sf3(n('inf') / n('tot') * 100));
+    assert.ok(n('par2') < n('par'));
+  },
+  'specialised-diets': (set, v, n, sf3) => {
+    assert.equal(n('need'), Math.round(n('mass') * 14) / 10);
+    assert.equal(n('pc'), sf3(n('eat') / n('need') * 100));
+    assert.equal(n('vpc'), sf3(n('vc') / 40 * 100));
+    assert.ok(n('eat') < n('need') && n('vc') < 40);
   }
 };
 

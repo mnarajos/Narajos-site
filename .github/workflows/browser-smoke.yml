@@ -103,6 +103,9 @@ jobs:
       - name: Check Key Stage 3 lesson layout, labels and control names
         if: matrix.course == 'learn'
         run: node scripts/check-ks3-language.mjs
+      - name: Check simulation footer and navigation contrast
+        if: matrix.course == 'learn'
+        run: node scripts/check-simulation-footer-contrast.mjs
       - name: Check contrast in device dark mode
         if: matrix.course == 'learn'
         run: node scripts/check-dark-mode.mjs

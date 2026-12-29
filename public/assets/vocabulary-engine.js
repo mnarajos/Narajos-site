@@ -171,9 +171,30 @@
     return false;
   }
 
+  // A button is a box of its own, so a line can break between it and the full stop
+  // or comma after it. <word-keep> holds the two together.
+  function keepPunctuation(button, block) {
+    let node = button;
+    while (!node.nextSibling && node.parentElement !== block && node.parentElement?.matches("b,strong,em,i") &&
+        !node.parentElement.attributes.length) node = node.parentElement;
+    let next = node.nextSibling;
+    while (next?.nodeType === Node.TEXT_NODE && !next.data) next = next.nextSibling;
+    if (next?.nodeType !== Node.TEXT_NODE) return;
+    const tail = next.data.match(/^(?:[’']s)?[.,;:?!)\]”"]*/)[0];
+    if (!tail) return;
+    if (tail.length < next.length) next.splitText(tail.length);
+    const keep = document.createElement("word-keep");
+    keep.style.whiteSpace = "nowrap";
+    button.style.whiteSpace = "normal"; // a long term can still wrap inside itself
+    node.before(keep);
+    keep.append(node, next);
+  }
+
   function removeTrigger(button) {
-    const parent = button.parentNode;
+    const keep = button.closest("word-keep");
+    const parent = (keep || button).parentNode;
     button.replaceWith(...button.childNodes);
+    keep?.replaceWith(...keep.childNodes);
     parent.normalize();
   }
 
@@ -217,9 +238,9 @@
           parts.push({ previous: child, authored });
         } else if (child.nodeType === Node.ELEMENT_NODE) {
           const explicit = byId.get(child.dataset.contextVocabulary);
-          const allowed = child.matches("b,strong,em,i,span,mark,small,u") &&
+          const allowed = child.matches("b,strong,em,i,span,mark,small,u,word-keep") &&
             !child.matches(skipSelector) && !child.matches(proseSelector);
-          if (allowed && !child.attributes.length) {
+          if (allowed && (!child.attributes.length || child.localName === "word-keep")) {
             visit(child, authored);
           } else {
             split(authored);
@@ -256,10 +277,12 @@
     range.setStart(start.node, start.offset);
     range.setEnd(end.node, end.offset + 1);
     const contents = range.extractContents();
-    range.insertNode(makeTrigger(entry, contents, block));
+    const button = makeTrigger(entry, contents, block);
+    range.insertNode(button);
     for (const element of endpoints) {
       if (!element.attributes.length && !element.childElementCount && !element.textContent) element.remove();
     }
+    keepPunctuation(button, block);
   }
 
   function annotate(block, seen, context) {

@@ -84,6 +84,7 @@ const photos = {
   "clinostat-with-cress-seedlings": ["", "", "author", 1080, 1079, "Cress seedlings growing on a round disc fixed to a small motor."],
   "stem-bent-upwards": ["", "", "author", 960, 1280, "A succulent in a pot with a stem that runs sideways and then turns upwards."],
   "passion-flower-labelled": ["", "", "author", 1138, 1280, "A passion flower seen from above, with letters marking a purple stigma (A), a yellow-green anther (B) and the green ovary at the centre (C)."],
+  "lead-thyroid-collar-ecmo": ["", "", "author", 621, 1280, "A doctor in a surgical cap, mask and blue gown, giving a thumbs up and wearing a brightly patterned lead collar around his neck. Tubes of dark red blood run to an ECMO machine in front of him."],
   "one-crop-and-many-species": ["", "", "author", 1280, 842, "Two pictures: a field of lavender in rows (A), and blue cornflowers, white daisy-like flowers and grasses growing together (B)."],
   "cuttings-rooting-in-test-tubes": ["", "", "author", 1090, 1280, "Cuttings from succulent plants standing in test tubes of water, some with fine new roots at the cut ends."],
   "pin-mould-on-twig": ["", "", "author", 1280, 960, "A twig covered in fine white threads, with clusters of tiny black spheres and blue-green fluffy patches."],
