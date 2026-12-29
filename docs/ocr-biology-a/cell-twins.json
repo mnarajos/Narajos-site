@@ -2742,7 +2742,7 @@
     {
       "id": "module2-tests",
       "aqa": "d48fb4ca6a5cfbd24ba89ec35b22c3b6f8a9f216fba31210007dd1b5451bbec4",
-      "ocr": "d5d3c6c97e365b1552b1624fda28ed8dc71462bba28cf68435e28735b1f22740",
+      "ocr": "1a9f2cb30b8dec05c3211db088c9d25a19d03240998ee0a6281fdc3306cae312",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
@@ -2784,13 +2784,13 @@
     {
       "id": "module2-enzyme-factors",
       "aqa": "3235fe2766c7e402518a198916541e34ffb15f05ad1a923d1fc50a8b529afa66",
-      "ocr": "da37b15d333127bece8981d3de4780c3700749203f3f01f42b73dc3a2be1ee8d",
+      "ocr": "ce918684a62b0b03f3ea4c05dd17114cb7c29779255638215d4744c0ee331129",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "module2-enzyme-inhibitors",
       "aqa": "5a732474448d5c86d9b81e1735ac23f28b999abbcf21959d4d2e084d77208be5",
-      "ocr": "7ebb4de13127d672c629458d3a5d4e3ead50ed2cac1e6eb7806b52a0a8fc4339",
+      "ocr": "a76cfe2dbf0a64147e094604ace02eee47c5bddc64b8cd94ff4d2ea6468b18d1",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
@@ -2802,7 +2802,7 @@
     {
       "id": "module2-replication",
       "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
-      "ocr": "0f219cab94c8bf31cabe6272052530c0ca36f42fae2c85a9ba37bd26e518e76e",
+      "ocr": "da1bcc2df959579eeb7eda6ac661cbe31edfa69a760693ef7dfd615a2a3b6057",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {

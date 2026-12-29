@@ -22,6 +22,12 @@ OCR’s own [past-paper finder](https://www.ocr.org.uk/qualifications/past-paper
 
 ## What was inspected
 
+For the Module 2 question review, three further public OCR examiner reports were
+also read: [H420/01 June 2023](https://www.ocr.org.uk/Images/703641-examiners-report-biological-processes.pdf),
+[H420/02 June 2023](https://www.ocr.org.uk/Images/703640-examiners-report-biological-diversity.pdf)
+and [H420/03 June 2023](https://www.ocr.org.uk/Images/703639-examiners-report-unified-biology.pdf).
+The review records relevant question references alongside the affected material.
+
 The specification’s assessment overview, six modules, practical endorsement and mathematical annex were extracted. The June 2025 /01 report’s series overview highlights ECG interpretation, selecting a t-test and applying practical ideas; /02 identifies Simpson-index interpretation; /03 highlights synoptic data interpretation, units and practical explanation. The relevant 2024 and 2025 question/mark-scheme pages are referenced alongside individual findings rather than treating the full sets as a definition glossary.
 
 OCR materials originally returned HTTP 403 to requests without a browser user agent; the same publicly listed documents opened with a normal browser user agent and the official finder as referrer. No sign-in or restricted source was used.
