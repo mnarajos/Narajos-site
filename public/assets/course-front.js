@@ -53,7 +53,7 @@
   tarsier:{alt:"A tarsier with large round eyes holding a bamboo stem.",note:"A tarsier’s huge eyes are an adaptation for voracious nocturnal insect-hunting."},
   moss:{alt:"Moss on a stone wall with green capsules on thin stalks.",note:"Moss leaves have no stomata or mesophyll, absorbing water for photosynthesis directly by osmosis."},
   damselfly:{alt:"A blue damselfly on lavender flowers.",note:"Lavender’s scent comes from volatile simple molecules, with only weak intermolecular forces between them."},
-  "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Sunlight crosses the vacuum of space as electromagnetic waves."},
+  "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Water’s high specific heat capacity means the sea warms and cools slowly, keeping coastal temperatures milder."},
   "kayaker-at-sunset":{alt:"A person paddling a kayak at sunset, with boats and hills behind.",note:"Contracting muscles are sustained by energy transferred during respiration."},
   "sea-urchins":{alt:"A pile of orange sea urchins with long spines.",note:"Sea urchins’ formidable spines deter hungry predators."}
  };
