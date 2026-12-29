@@ -76,7 +76,7 @@
         null,
         "That is the older lock-and-key model.",
         "Binding does not change the primary structure.",
-        "Enzymes are still specific: only complementary substrates bind."
+        "Enzymes remain selective: their active sites bind particular molecules."
       ],
       "why": "The active site moulds around the substrate as the substrate binds.",
       "hintPrompt": "Focus on what happens during substrate binding. Compare a rigid active site with one that can adjust as binding occurs.",
@@ -96,7 +96,7 @@
       "fb": [
         null,
         "That describes the lock-and-key model.",
-        "That describes a non-competitive inhibitor binding.",
+        "This describes binding elsewhere, rather than substrate binding at the active site.",
         "The primary structure does not change."
       ],
       "why": "Induced fit: binding changes the active site slightly. This can strain substrate bonds, helping to lower the activation energy.",
@@ -315,7 +315,7 @@
         "Glucose"
       ],
       "a": 0,
-      "why": "Enzymes are biological catalysts. This lesson checks the details that examiners say students often get wrong."
+      "why": "Enzymes are biological catalysts."
     },
     {
       "t": "sort",
