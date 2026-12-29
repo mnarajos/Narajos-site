@@ -2700,7 +2700,7 @@
     {
       "id": "module2-osmosis",
       "aqa": "dde0660bfb1c85b39a0ffb099feaec086abeef34a8cd299536dafbc42eab84bc",
-      "ocr": "01e7b1c38752301660fc1d2b03448e09deb736172911daad8ac2227e0e7e6bcf",
+      "ocr": "f953200a3ad42dd258013b31c8cad8f318ad0f2375b8055338aed747a3ce6b80",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {

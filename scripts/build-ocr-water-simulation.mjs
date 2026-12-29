@@ -26,6 +26,8 @@ replace("Distilled water has the highest possible water potential, 0 kPa: higher
 replace('In a solution of this concentration, the cylinders would neither gain nor lose mass.','In this model, the mean mass change at this concentration is approximately zero; individual cylinders can differ.');
 replace('A heavier cylinder gains or loses more grams in the same solution.','In this model, a heavier cylinder generally gains or loses more grams in the same solution.');
 replace('Longer times give larger changes.','Different soaking times can change the measured mass change.');
+replace('Why does a narrow range of concentrations around the crossing point give a more precise result?','Why can a narrow range of concentrations around the crossing point improve the estimate?');
+replace('With 0 to 1.0 in steps of 0.2, only two concentrations lie either side of the crossing point. With steps of 0.1 near it, the line is fixed by more points where it matters. Over a narrow range the line is also close to straight.','In this model, steps of 0.1 add points near the crossing, helping define the line where it matters. Over this range the trend is close to straight.');
 replace('No conclusion is possible, because the standard deviations are different','No conclusion is possible, because the standard deviations are the same');
 replace('Different spreads do not stop you comparing the means.','Matching spreads do not stop you comparing the means.');
 assert(!/\bAQA\b|Required practical 3|\(RP3\)/.test(html),'AQA-specific label remains');assert(html.includes('narajos.ocr-a.biology.osmosis.simulation.v1'));
