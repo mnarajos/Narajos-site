@@ -24,6 +24,11 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  // A lesson listed in gcse-learn-photos.js does not read gcse-learn-figures.js, so its drawings must be repeated there or they disappear.
+  for (const k of Object.keys(gcseLearnFigures).filter(key => Object.hasOwn(gcseLearnPhotos, key))) {
+    const shown = [].concat(gcseLearnPhotos[k]).map(entry => entry.build || entry.id || entry.animation);
+    for (const entry of [].concat(gcseLearnFigures[k])) assert.ok(shown.includes(entry.build || entry.id || entry.animation), k + ' has a figure hidden by its photo entry');
+  }
   for (const k of keys) {
     await page.goto(base + '/science-catch-up/lesson/?generic=1&topic=' + k + '&title=Test&code=4.1&year=10&from=gcse');
     await page.getByRole('heading', {name:'Key idea'}).waitFor();
@@ -39,7 +44,7 @@ try {
     for (const entry of animationEntries) assert.equal(await page.locator('lesson-animation[resource="' + entry.animation + '"]').count(), 1, k + ' animation ' + entry.animation);
     assert.equal(await figures.count(), expectedFigures, k + ' figure count');
     if (wantsFigure || photoEntries.some(entry => entry.build)) {
-      const drawn = wantsPhoto ? photoEntries.filter(entry => entry.build).length : expectedFigures;
+      const drawn = wantsPhoto ? photoEntries.filter(entry => entry.build).length : [].concat(gcseLearnFigures[k]).filter(entry => entry.build).length;
       const labels = await figures.locator('svg[role="img"], .catchup-drawing img').evaluateAll(list => list.map(s => (s.getAttribute('aria-label') || s.alt || '').length));
       assert.ok(labels.length >= drawn && labels.every(length => length > 30), k + ' drawn figure needs a text alternative');
     }
