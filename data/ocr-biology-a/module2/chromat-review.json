@@ -252,7 +252,7 @@
         null,
         "The spots can be washed off the paper rather than carried up it.",
         "Some pigments can dissolve directly into the solvent in the beaker.",
-        "The solvent front is unaffected."
+        "The solvent can still move, but the spot may be lost into it."
       ],
       "why": "Keep the solvent below the origin so the spots are not washed into the solvent."
     },
@@ -344,7 +344,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In chromatography, what is the mobile phase?",
+      "q": "In paper chromatography, what is the mobile phase?",
       "opts": [
         "The solvent that moves through the stationary phase",
         "The pencil origin line",
@@ -352,7 +352,7 @@
         "The spot left at the origin"
       ],
       "a": 0,
-      "why": "The mobile phase is the solvent that moves through the stationary phase.",
+      "why": "In paper chromatography, the mobile phase is the solvent moving through the stationary phase.",
       "hint": "Which part moves and carries dissolved substances?"
     },
     {
@@ -408,27 +408,27 @@
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 8,
@@ -438,7 +438,7 @@
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(iii) relates pigment movement to the mobile solvent and attraction to the stationary phase on a TLC plate."
     },
     {
       "position": 10,
@@ -458,7 +458,7 @@
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(iii) relates pigment movement to the mobile solvent and attraction to the stationary phase on a TLC plate."
     },
     {
       "position": 14,
@@ -488,17 +488,17 @@
     {
       "position": 19,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(i) and June 2025 Q16(b)(i) use the ratio of pigment distance to solvent-front distance; the 2025 scheme Q16(b)(iii) credits a more accurate spot-centre measurement."
     },
     {
       "position": 20,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(iii) relates pigment movement to the mobile solvent and attraction to the stationary phase on a TLC plate."
     },
     {
       "position": 21,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 November 2020 Q17(a)(iii) relates pigment movement to the mobile solvent and attraction to the stationary phase on a TLC plate."
     }
   ]
 }
