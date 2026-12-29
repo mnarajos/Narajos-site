@@ -8691,3 +8691,15 @@ Shown to Dr Narajos as screenshots, changed on his feedback and approved.
 - `c10-potable`: flow chart from fresh water to potable water.
 
 Shown to Dr Narajos as screenshots, changed on his feedback and approved.
+
+## Three A-level figures taken off their lessons (29 Dec 2026)
+
+Teacher decision after a check of the 18 December tube figures against the diagram rules and for cognitive load. The drawings stay in the repository but are no longer shown.
+
+| Figure | Why | What the lesson shows instead |
+| --- | --- | --- |
+| "Mass flow from source to sink" (`a3/phloem/0`) | Straight water arrows (water must be a blue wavy arrow), eight labels and a sentence inside the figure; it repeated the practice diagram. | The "mass flow hypothesis" practice diagram already in the lesson: xylem, a sieve tube with sieve plates, companion cells, blue wavy water arrows and orange sucrose arrows. |
+| "Loop length and water conservation" (`a6/loop/2`) | Straight water arrows and a five-sentence caption. | "Water leaves in the medulla" in the same lesson. The lesson text still says that animals in dry habitats have longer loops. |
+| "Body and kidney vessel routes" (`a3/circulation/1`) | No instructional benefit (teacher). | The lesson text names the vena cava, aorta and renal vessels; "Vessels between heart and lungs" stays. |
+
+Not changed: the Human Biology "Oocyte route" figure, which three lessons and the Dictionary's "oviduct" picture use. Held for discussion with the teacher.
