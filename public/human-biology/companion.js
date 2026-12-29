@@ -791,6 +791,7 @@ function areaRows(unit,a,compact=false){
  if(!items.length)return "";
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
  const close=()=>{if(open){out+='</ul>';open=false;}};
+ let numbered="";
  items.forEach(item=>{
   let label=item.num,title=unit==="f172"&&item.id==="a1"?"Genes and chromosomes":item.title,sub=item.sub,head="";
   if(hasSpec){
@@ -816,6 +817,10 @@ function areaRows(unit,a,compact=false){
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
+  // A smaller lesson under a numbered row has no button of its own: that row's Revise includes its questions,
+  // and the lesson keeps its Revise tab.
+  if(!sub)numbered=/^\d+(?:\.\d+)*$/.test(item.id)&&more.targets.revise?item.id:"";
+  const revise=numbered&&item.id.startsWith(numbered+".")?"":more.targets.revise;
   if(compact){
    const prefix=sub?'Lesson':label;
    const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
@@ -823,14 +828,14 @@ function areaRows(unit,a,compact=false){
     (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
     (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
     more.extras.map(x=>hubRowIcon(x,title,true)).join('')+
-    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
+    (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
    return;
   }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
    (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
-   (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
+   (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
    '<p class="hub-row-icons">'+more.extras.map(x=>hubRowIcon(x,title,links)).join("")+'</p></li>';
  });
  close();

@@ -86,7 +86,7 @@
   "section": "1.1.1",
   "catchup": "1.1.1",
   "type": "written",
-  "level": "apply",
+  "level": "stretch",
   "samAligned": false,
   "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
   "markPoints": [

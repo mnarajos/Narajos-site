@@ -1518,7 +1518,7 @@ additions.push({
  safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
- id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
+ id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"stretch",
  stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",

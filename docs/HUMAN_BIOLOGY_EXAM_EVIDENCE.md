@@ -357,7 +357,7 @@ Forms in the third batch: 50 choose one, 38 match, sort or order, 19 written, 12
 
 **Fourth batch.** `public/human-biology/fuller-revise-5.js` (F170, 60 questions for 18 lessons) and `public/human-biology/fuller-revise-6.js` (F171, 45 questions for 15 lessons) top up the lessons that had six to nine. Forms: 44 choose one, 46 match, sort or order, 9 written, 6 calculations.
 
-**Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set shows eight at a time.
+**Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set showed eight at a time until 29 December 2026; it now shows all of a lesson's own questions, up to twenty.
 
 **Limits.** Seven papers cannot show what a later paper will ask.
 
