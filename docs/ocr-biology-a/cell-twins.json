@@ -2802,7 +2802,7 @@
     {
       "id": "module2-replication",
       "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
-      "ocr": "fd02900fc4ee93c74e78d84c84dcfe4e44e885cf49ec7a0610e9be4403cd6464",
+      "ocr": "e726db39337350c563c6d02a91f2f83f99a40b3ec3ead9f9f5a0f36aadced34b",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
