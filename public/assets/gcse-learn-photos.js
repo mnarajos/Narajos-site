@@ -1,6 +1,6 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { catalystProfile, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
+import { catalystProfile, chainLengthTrends, firstAlkanes, greenhouseEffect, polymerForces, potableSteps, rustingTubes, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages, solarSystem } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
@@ -1017,6 +1017,12 @@ export const gcseLearnPhotos = {
 
 // Forces and waves drawings. Each goes before any photograph that follows the same part.
 const rateDrawings = {
+  "c7-crude": [{after: 2, build: firstAlkanes}],
+  "c7-props": [{after: 0, build: chainLengthTrends}],
+  "c2-polymers": [{after: 1, build: polymerForces}],
+  "c9-greenhouse": [{after: 0, build: greenhouseEffect}],
+  "c10-corrosion": [{after: 0, build: rustingTubes}],
+  "c10-potable": [{after: 1, build: potableSteps}],
   "c2-bonds": [{after: 3, build: threeBonds}],
   "c2-ionic": [{after: 0, build: ionicTransfer}],
   "c2-states": [{after: 0, build: chemistryStateChanges}],

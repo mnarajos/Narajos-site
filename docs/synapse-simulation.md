@@ -52,7 +52,7 @@ Fifth look (owner, 29 Dec: "go with leans", after a cognitive-load check of the 
 - The page top is one line ("Follow a nerve impulse across a synapse."). "Progress is saved on this device." and "Related teaching and questions" are under the simulation. The card now starts 373 px down the page instead of 507, so the Play button is on the first screen of an 844 px phone.
 - Step 4 goes in turn: calcium ions arrive and bind to the vesicles, a short pause, the vesicles move down, then they fuse. The step is 5.8 seconds (was 4.4).
 
-Not decided with the owner: stage 2 (drugs and a membrane-potential trace) is not started.
+Next (owner, 29 Dec): summation and inhibitory synapses came first, because both AQA and OCR A need them. They are a separate model, described in [summation-simulation.md](summation-simulation.md). Drug effects are not started.
 
 ## Automatic checks
 

@@ -56,11 +56,11 @@ Each question is a `<section class="ip-q" id="q1">` inside a section card. The p
 
 ## Human Biology sample (28 December 2026)
 
-One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is linked from the F171 topic 1 page (29 December 2026).
 
-## Human Biology F170 sample (29 December 2026)
+## Human Biology exam units (29 December 2026)
 
-One unlisted sample, `/human-biology/independent-practice/cells-microscopy/`: red blood cells, magnification, choosing a microscope, an organelle in a micrograph, and following a secreted protein. 32 marks, problem sets A to C. It is not linked from any lesson until the owner approves it.
+One set for each F170 topic, 29 to 32 marks, problem sets A to C: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171 has `asthma-copd`. Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
 
 ## Human Biology coursework units (28 December 2026)
 

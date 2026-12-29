@@ -290,4 +290,6 @@ place('f171/4.2.2', 0, photos.daily);
  place('f175/a4',0,photos.icsi);
  place('f174/a1',0,photos.ironPlate);
  place('f174/3.1.2',1,photos.treadmill);
+ // own-photo-teaching-figures.js uses this after the later lesson files have loaded.
+ window.KeystoneHumanPlacePhoto = place;
 }());

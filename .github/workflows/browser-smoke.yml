@@ -400,6 +400,8 @@ jobs:
         run: node scripts/check-muscle-contraction.mjs
       - name: Test synapse step-through simulation
         run: node scripts/check-synapse-simulation.mjs
+      - name: Test summation and inhibitory synapses simulation
+        run: node scripts/check-summation-simulation.mjs
       - name: Check workbook sequencing and scoped recall
         run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation

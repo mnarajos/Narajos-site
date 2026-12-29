@@ -1782,7 +1782,11 @@ export const gcseLearnFigures = {
   "c7-addpoly": {after: 2, build: additionPolymer},
   "c7-condpoly": {after: 1, build: condensationPolymer},
   "c7-amino": {after: 0, build: aminoAcid},
-  "c7-acids": {after: 0, build: acidFormulae},
+  "c7-acids": [
+    {after: 0, build: acidFormulae},
+    {after: 0, id: "vinegar-bottle", title: "A carboxylic acid in the kitchen",
+      note: "Vinegar is mostly water with some ethanoic acid dissolved in it. The ethanoic acid gives vinegar its sharp taste and smell."}
+  ],
   "c8-ions": [
     {after: 0, build: flameColours},
     {after: 0, id: "fireworks-red-and-white", title: "Colours in fireworks",
