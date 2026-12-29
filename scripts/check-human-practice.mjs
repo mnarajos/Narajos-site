@@ -31,6 +31,27 @@ const pages = {
       assert.equal(row.indexOf(Math.max(...row)), i - 1, `${set}: rough ER, then Golgi, then vesicles`);
     }
   },
+  'organs-systems': (set, v, n, sf3, html) => {
+    const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${set}: ${a} is ${b}`);
+    assert.equal((html.match(/l5 -56 l5 64/g) || []).length, 6, 'the ECG shows six beats');
+    near(n('hr'), 6 / n('sec') * 60);
+    near(n('pv'), n('tv') * n('br')); near(n('pv2'), n('tv2') * n('br2')); near(n('times'), n('pv2') / n('pv'));
+  },
+  'hormones-nerves-reproduction': (set, v, n) => {
+    const mv = k => Number(v[k].replace('−', '-')), row = (k, count) => Array.from({ length: count }, (_, i) => n(k + i));
+    assert.equal(Math.max(...row('p', 4)), n('p1'), `${set}: healthy person highest at 30 minutes`);
+    assert.ok(Math.abs(n('p3') - n('p0')) < 0.3 && n('q3') > n('q0') + 3, `${set}: only the healthy person is back near the start`);
+    assert.ok(Math.abs(n('q2') - n('q0') - n('rise')) < 1e-9 && Math.abs(n('rise') / n('q0') * 100 - n('pc')) < 1e-9);
+    assert.equal(mv('change'), mv('m2') - mv('m0'));
+    assert.ok(mv('m1') > mv('m0') && mv('m3') < mv('m2') && mv('m4') < mv('m0'), `${set}: rises, falls, then goes below rest`);
+    assert.equal(Math.max(...row('l', 5)), n('l2')); assert.equal(v.d2, v.day);
+  },
+  'microbes': (set, v, n) => {
+    assert.equal(n('min'), n('h') * 60); assert.equal(n('div'), n('min') / n('g'));
+    assert.equal(n('n'), n('n0') * 2 ** n('div')); assert.notEqual(v.n, v.wrong);
+    assert.deepEqual(v.path.split(' → ').map(Number), Array.from({ length: n('div') + 1 }, (_, i) => n('n0') * 2 ** i));
+    assert.equal(n('rise'), n('b1') - n('b0')); assert.equal(n('pc'), n('rise') / n('b0') * 100);
+  },
   'fertility-pregnancy': (set, v, n, sf3) => {
     assert.equal(n('day'), n('cyc') - 7);
     assert.ok(n('prog') < 30, `${set}: the result is below the ovulation level`);
