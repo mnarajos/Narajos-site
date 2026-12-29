@@ -230,7 +230,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A shrew and an elephant maintain similar body temperatures in a cooler environment. The shrew has a higher metabolic rate per gram. Which size-related factor can help explain this?",
+      "q": "A shrew and an elephant maintain similar body temperatures in a cooler environment. The shrew has a higher metabolic rate per gram. Assuming similar insulation, which size-related factor can help explain this?",
       "opts": [
         "The shrew has a larger surface area to volume ratio",
         "The shrew has a smaller surface area to volume ratio",
@@ -240,7 +240,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "It loses heat faster, so it must respire faster to keep its body temperature",
+        "It can lose heat faster per gram, so may need to respire faster per gram to stay warm",
         "It needs less energy because it is smaller",
         "Its large surface absorbs more heat from the environment, so it needs to respire more",
         "Smaller animals have more mitochondria in each cell"
@@ -658,7 +658,7 @@
     {
       "sourceIndex": 12,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. The comparison states comparable insulation and heat loss per gram, rather than assuming the smaller animal loses more total heat."
     },
     {
       "sourceIndex": 13,
