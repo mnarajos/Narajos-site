@@ -532,7 +532,7 @@ export function greenhouseEffect() {
       `<rect x="40" y="283" width="240" height="27" rx="6" fill="#fff" opacity=".93"/>` + lab(160, 302, "Earth's surface warms up", "middle", 16) +
       wave(62, 58, 98, 260, SUN, 9) + lab(92, 70, "from the Sun:", "start", 15) + lab(92, 87, "short wavelength", "start", 15) +
       wave(160, 260, 182, 160, IR, 30) + wave(194, 132, 232, 46, IR, 30) + wave(198, 160, 252, 258, IR, 30) +
-      lab(316, 196, "infrared:", "end", 15) + lab(316, 213, "long", "end", 15) + lab(316, 230, "wavelength", "end", 15), 320, 318),
+      lab(318, 186, "infrared:", "end", 15) + lab(318, 203, "long", "end", 15) + lab(318, 220, "wavelength", "end", 15), 320, 318),
     "Some infrared radiation is sent back down, so the Earth's surface gets warmer.");
 }
 export function rustingTubes() {
