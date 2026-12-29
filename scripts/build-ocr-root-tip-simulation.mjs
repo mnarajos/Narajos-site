@@ -13,6 +13,8 @@ rep('const SKEY="kst-rp2-v1";','const SKEY="narajos.ocr-a.biology.mitosis.root-t
 rep('These cells stop dividing. They get longer, then become specialised.', 'Many cells leave the dividing region, elongate and differentiate; the positions of these regions vary with the root.');
 rep('The final 1 mm holds the root cap and meristem.', 'In this simulated root, the final 1 mm includes the root cap and meristem.');
 rep('The cells must not be damaged, or the stages cannot be identified.', 'Avoid damage that obscures the chromosomes or cell boundaries.');
+// OCR H420/02 June 2024 Q17(b)(ii) asked candidates to draw one cell.
+rep('Two cells is fine: draw no more than two or three.', 'Two cells is fine here. Follow the number requested.');
 rep('A stage that lasts longer contains more of the cells.', 'In a representative sample of similarly cycling cells spread through the cycle, a longer stage will usually contain more cells.');
 rep('Example: 5 of 200 cells are in metaphase, and the cell cycle takes 24 hours. ⟦5|200⟧ × 24 × 60 = 36 minutes.', 'For an estimate, assume a representative sample of similarly cycling cells spread through the cycle. If 5 of 200 cells are in metaphase and the cell cycle takes 24 hours, the estimated time is ⟦5|200⟧ × 24 × 60 = 36 minutes.');
 // Clarify model assumptions without changing the pinned AQA source.
