@@ -421,7 +421,7 @@
       "fb": [
         null,
         "The bilayer is mainly lipid and protein.",
-        "Fixed proteins in a pattern would not be a mosaic or fluid.",
+        "A fixed pattern would not describe fluid movement.",
         "Water crosses, but that is not why the membrane is called fluid."
       ],
       "why": "‘Fluid’ refers to the phospholipids moving; ‘mosaic’ refers to the scattered proteins.",
@@ -645,9 +645,9 @@
       "t": "mcq",
       "alt": "a2-membrane-b1",
       "tier": "F",
-      "q": "In a beetroot membrane investigation, a student forgets to rinse the beetroot pieces after cutting them. What is the effect on the absorbance readings?",
+      "q": "In a beetroot membrane investigation, a student forgets to rinse the beetroot pieces after cutting them. What is a likely effect on the absorbance readings?",
       "opts": [
-        "Higher, as pigment from cut cells is already in the liquid",
+        "Likely higher, as pigment from cut cells may already be in the liquid",
         "Lower, as rinsing would have added more pigment to the liquid",
         "No effect, as the pigment stays inside the cells until heated",
         "The absorbance becomes zero for every one of the samples"
@@ -666,7 +666,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In a beetroot membrane investigation, why are all the beetroot pieces cut to the same size?",
+      "q": "In a beetroot membrane investigation, why are all the beetroot pieces cut to the same dimensions and shape?",
       "opts": [
         "So the surface area for pigment to leak across is equal",
         "So they start with exactly the same shade of red colour",
@@ -676,7 +676,7 @@
       "a": 0,
       "fb": [
         null,
-        "Colour depends on the beetroot, not on the size of the piece.",
+        "Pieces can vary in pigment concentration even when cut to the same size.",
         "The pieces are not put in the cuvette; the liquid is.",
         "The water bath temperature is set separately; the size of each piece does not prevent it changing."
       ],
