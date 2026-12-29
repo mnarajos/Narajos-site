@@ -116,10 +116,11 @@
     .toptabs{margin-left:0;width:100%}
   }
 
-  .view-pick{display:flex;gap:6px;margin-bottom:8px}
+  .view-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
   .view-pick[hidden]{display:none}
-  .view-pick button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 .85rem system-ui,sans-serif;cursor:pointer}
+  .view-pick button{flex:1 1 auto;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 .85rem system-ui,sans-serif;cursor:pointer}
   .view-pick button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .view-pick button:disabled{opacity:.45;cursor:default}
   .toptabs, .btn-row { flex-wrap: wrap; }
   .guide-panel { padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
   .guide-instructions > p { margin: .2rem 0 .55rem; }
@@ -274,7 +275,7 @@ function size(){
   }
 }
 window.addEventListener("resize",size);
-/* Phones only: the respiration diagrams are 940 units wide, too small to read when shrunk to fit.
+/* Phones only: the diagrams are 940 units wide, too small to read when shrunk to fit.
    The view moves in on the part that is changing; "Whole diagram" shows everything. Wider screens are unaffected. */
 const FOCUS={
   glycolysis:[[40,150,370,200],[70,180,290,170],[190,180,300,170],[340,100,330,340],[440,100,340,340],[480,90,440,350],[520,90,400,350],[600,90,320,350],[500,90,420,390]],
@@ -282,17 +283,27 @@ const FOCUS={
   krebs:[[220,70,360,260],[220,70,360,260],[220,190,470,270],[240,120,680,350],[190,110,610,370],[190,110,730,370]],
   anaer:{glu:[30,140,320,290],inv:[30,140,320,290],split:[160,140,390,240],nadPi:[180,130,380,290],adp:[70,130,650,370],travel:[390,140,480,400],
     wait:[180,280,520,260],co2:[180,260,540,280],react:[180,270,560,270],out:[360,260,590,290],last:[180,230,740,310]},
-  oxphos:{chain:[84,84,626,440],synthase:[560,180,300,350]}
+  oxphos:{chain:[84,84,626,440],synthase:[560,180,300,350]},
+  /* photosynthesis: the student picks the part, so the view never moves by itself */
+  ldr:{psii:[80,110,300,340],psi:[390,110,300,340],synthase:[560,180,300,350],dark:[300,80,560,360]},
+  calvin:{fix:[95,70,455,250],red:[395,60,540,450],regen:[100,175,430,330],stopped:[120,100,620,340]}
+};
+const PICK={
+  oxphos:[["chain","Electron chain"],["synthase","ATP synthase"]],
+  ldr:[["psii","PSII"],["psi","PSI"],["synthase","ATP synthase"]],
+  calvin:[["fix","Fixation"],["red","Reduction"],["regen","Regeneration"]]
 };
 let VIEW="follow", FOLLOWING=false, CAM=null, camKey="", camAt=0;
-const narrow=()=>CW<500 && !isGuided() && S.top!=="photosynthesis";
+const narrow=()=>CW<500 && !isGuided();
 function focusRect(){
   if(!narrow() || VIEW==="whole" || (S.sub==="glycolysis"&&S.glyAll)) return null;
   if(S.sub==="glycolysis") return FOCUS.glycolysis[gly().step];
   if(S.sub==="link") return FOCUS.link[lnk().step];
   if(S.sub==="krebs") return FOCUS.krebs[krb().step];
   if(S.sub==="oxphos") return chemiBlocked(CH_CFG.oxphos) ? [120,84,600,440]   /* keeps the "what has stopped" box in view */
-    : FOCUS.oxphos[VIEW==="synthase"?"synthase":"chain"];
+    : FOCUS.oxphos[VIEW];
+  if(S.sub==="ldr") return S.dark ? FOCUS.ldr.dark : FOCUS.ldr[VIEW];
+  if(S.sub==="calvin") return (S.dark||S.noCO2) ? FOCUS.calvin.stopped : FOCUS.calvin[VIEW];
   const I=anaIdx(), st=anaAt(anaElapsed()/anaTotalTime()).st;
   return FOCUS.anaer[Object.keys(FOCUS.anaer).find(k=>I[k]===st && !(k==="co2"&&!anaCfg().co2))||"last"];
 }
@@ -300,13 +311,16 @@ let viewKey="";
 function viewButtons(){
   const box=document.getElementById("view-pick"), show=narrow()&&!(S.sub==="glycolysis"&&S.glyAll);
   const key=show?S.sub:"";
-  if(key!==viewKey){ viewKey=key; VIEW=S.sub==="oxphos"?"chain":"follow";
-    const opts=S.sub==="oxphos"?[["chain","Electron chain"],["synthase","ATP synthase"],["whole","Whole diagram"]]:[["follow","Follow the reaction"],["whole","Whole diagram"]];
+  if(key!==viewKey){ viewKey=key;
+    const opts=[...(PICK[S.sub]||[["follow","Follow the reaction"]]),["whole",(PICK[S.sub]||[]).length>2?"Whole":"Whole diagram"]]; VIEW=opts[0][0];
     box.replaceChildren(...(show?opts.map(([v,label])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=label;
       b.setAttribute("aria-pressed",String(v===VIEW));
       b.addEventListener("click",()=>{ VIEW=v; for(const o of box.children) o.setAttribute("aria-pressed",String(o===b)); });
       return b; }):[]));
     box.hidden=!show; size(); }
+  /* while the model is stopped the view is set to show why, so the part buttons rest */
+  const held=(S.sub==="oxphos"&&chemiBlocked(CH_CFG.oxphos))||(S.sub==="ldr"&&S.dark)||(S.sub==="calvin"&&(S.dark||S.noCO2));
+  for(const b of box.children) if(b.disabled!==held) b.disabled=held;
 }
 function follow(){
   const r=focusRect(), now=performance.now(), key=S.sub+"|"+VIEW;
