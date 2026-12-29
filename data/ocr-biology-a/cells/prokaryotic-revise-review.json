@@ -439,7 +439,7 @@
       "sourceIndex": 15,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
-      "adaptation": "Retained the application question, which supplies the antibiotic binding premise.",
+      "adaptation": "Retained the application question, which supplies the antibiotic binding premise. Clarified that ribosome binding does not turn nuclear DNA into bacterial DNA.",
       "question": {
         "t": "mcq",
         "tier": "H",
@@ -455,7 +455,7 @@
           null,
           "Human cells have no cell wall.",
           "The question says the antibiotic also binds mitochondrial ribosomes; cytoplasmic ribosomes differ from bacterial ribosomes.",
-          "An antibiotic that binds ribosomes does not change DNA."
+          "Binding to ribosomes does not turn nuclear DNA into circular bacterial DNA."
         ],
         "why": "Inhibiting mitochondrial ribosomes can reduce synthesis of proteins needed for aerobic respiration.",
         "nomnem": true,

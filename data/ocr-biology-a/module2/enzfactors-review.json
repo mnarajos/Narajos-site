@@ -240,20 +240,20 @@
       ],
       "opts": [
         "Rises to an optimum, then falls sharply",
-        "Rises and falls symmetrically",
+        "Falls steadily as temperature increases",
         "Rises, then levels off",
         "Rises steadily in a straight line"
       ],
       "graphs": [
         "enzT",
-        "bell",
+        "fall",
         "plat",
         "lin"
       ],
       "a": 0,
       "fb": [
         null,
-        "Above the optimum the enzyme denatures quickly, so the fall is steeper than the rise.",
+        "At first, warming increases kinetic energy and the frequency of successful collisions.",
         "The rate does not level off: above the optimum the enzyme denatures and the rate falls.",
         "Rate rises with kinetic energy only up to the optimum; then it falls as the enzyme denatures."
       ],

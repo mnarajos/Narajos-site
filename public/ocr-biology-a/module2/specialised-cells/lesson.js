@@ -54,7 +54,7 @@ window.OcrSpecialisedCopy = {
     "prior": [
       "Which structure in a cell releases energy from glucose?",
       "Mitochondria",
-      "Mitochondria are where most of the energy is released by respiration.",
+      "In aerobic respiration, mitochondria release energy used to make ATP.",
       [
         "The nucleus",
         "The nucleus contains the genetic material. It does not release energy from glucose."
@@ -366,7 +366,7 @@ window.OcrSpecialisedCopy = {
         "The cell wall"
       ],
       "a": 0,
-      "why": "Mitochondria are where most of the energy is released by respiration.",
+      "why": "In aerobic respiration, mitochondria release energy used to make ATP.",
       "fb": [
         null,
         "The nucleus contains the genetic material. It does not release energy from glucose.",

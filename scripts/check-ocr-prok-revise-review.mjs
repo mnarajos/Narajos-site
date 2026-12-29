@@ -7,7 +7,7 @@ const review=JSON.parse(readFileSync(path+'prokaryotic-revise-review.json','utf8
 assert.equal(review.status,'review-in-progress-not-for-learner-display');
 assert.equal(review.sourceCommit,source.sourceCommit);
 assert.equal(review.items.length,source.revise.length);
-const allowed={4:['why'],6:['q','why'],7:['why'],9:['q','opts','hint'],10:['opts'],11:['q','pairs'],12:['q'],13:['q','why','setOk'],17:['rows','why'],19:['q','why'],20:['q','opts','hint','cards','why'],21:['items','why'],22:['opts2','setOk'],23:['q','why'],24:['q','marks','why']};
+const allowed={4:['why'],6:['q','why'],7:['why'],9:['q','opts','hint'],10:['opts'],11:['q','pairs'],12:['q'],13:['q','why','setOk'],15:['fb'],17:['rows','why'],19:['q','why'],20:['q','opts','hint','cards','why'],21:['items','why'],22:['opts2','setOk'],23:['q','why'],24:['q','marks','why']};
 let pending=0;
 for(const [i,item] of review.items.entries()){
  assert.equal(item.sourceIndex,i+1,'Source position');

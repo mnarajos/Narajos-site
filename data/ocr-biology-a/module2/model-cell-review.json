@@ -76,7 +76,7 @@
       "tier": "F",
       "q": "A small single-celled organism obtains enough oxygen by diffusion across its surface. Why can a large animal not rely on diffusion across its outer surface alone?",
       "opts": [
-        "Its surface area to volume ratio is larger",
+        "Its surface area to volume ratio is smaller",
         "The single-celled organism has a smaller surface area to volume ratio",
         "Both have the same surface area to volume ratio",
         "A large animal has no oxygen requirement"
@@ -84,13 +84,13 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Its surface is large compared with its volume, and every part is close to the surface",
+        "Its surface is small relative to its volume, and inner cells are farther from the surface",
         "It needs more oxygen per gram than a large animal",
         "Its cell-surface membrane is thicker, so the cell can store more oxygen for respiration inside the cell",
         "Large animals have no exchange surfaces at all"
       ],
       "a2": 0,
-      "why": "Large surface area to volume ratio and short diffusion distances let diffusion across the surface meet the needs of a small organism.",
+      "why": "A large animal has a smaller surface area relative to its volume and longer diffusion distances to inner cells.",
       "fixed": true
     },
     {
@@ -205,7 +205,7 @@
       "tier": "F",
       "q": "A practice question asks: “Explain why a flatworm does not need a specialised gas exchange system.” Which answer includes both a large surface area to volume ratio and a short diffusion distance?",
       "cards": [
-        "Its flat shape gives it a large surface area to volume ratio, so the diffusion distance to every cell is short.",
+        "Its flat shape gives it a large surface area to volume ratio and a short diffusion distance to its cells.",
         "Being flat means no cell is far from the surface, and its surface area is large compared with its volume."
       ],
       "opts": [
@@ -653,7 +653,7 @@
     {
       "sourceIndex": 11,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. OCR H420/03 June 2025 Q1(b)(ii) examiner report rejects implying a high SA:V itself reduces diffusion distance; the answer now links both features separately to flat shape."
     },
     {
       "sourceIndex": 12,

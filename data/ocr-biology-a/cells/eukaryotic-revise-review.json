@@ -256,7 +256,7 @@
       "sourceIndex": 9,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(i); June 2024 H420/01 Q21(a) scheme: RER, Golgi and vesicles in secretion.",
-      "adaptation": "Added a fourth option based on confusing secretory animal cells with cells that have large vacuoles.",
+      "adaptation": "Added a fourth option; clarified that ribosomes on rough ER make the enzymes, which the ER transports and Golgi packages.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -270,13 +270,13 @@
         "a": 0,
         "q2": "Which is the best reason?",
         "opts2": [
-          "Enzymes are proteins, made on rough endoplasmic reticulum, packaged by Golgi",
+          "Enzymes are made by ribosomes on rough ER and packaged by the Golgi apparatus",
           "Enzymes are lipids, so they are made and packaged by the smooth endoplasmic reticulum for secretion",
           "Lysosomes release the enzymes out of the cell into the gut",
           "Animal cells use chloroplasts to make the energy needed for secretion"
         ],
         "a2": 0,
-        "why": "Enzymes are proteins. Lots of rough endoplasmic reticulum makes and transports them; lots of Golgi packages them into vesicles for secretion.",
+        "why": "Ribosomes on rough ER make the enzymes; the ER transports them and the Golgi packages them into vesicles for secretion.",
         "fixed": true,
         "hintPrompt": "What type of molecule is a digestive enzyme, and how does a cell make and package it for secretion?"
       }

@@ -633,7 +633,7 @@
       "a": 0,
       "fb": [
         null,
-        "Channel proteins are for ions and polar molecules, which cannot cross the bilayer.",
+        "Channels provide pores for ions and some polar molecules that do not readily cross the bilayer.",
         "A receptor binds a signalling molecule; binding alone does not establish how a drug crosses the bilayer.",
         "Active transport is for movement against a concentration gradient."
       ],

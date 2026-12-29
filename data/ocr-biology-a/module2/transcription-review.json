@@ -403,7 +403,7 @@
     {
       "t": "build",
       "tier": "H",
-      "q": "A DNA template strand has the triplet T A C. Build the mRNA codon transcribed from it.",
+      "q": "A DNA template strand has the triplet 3′–TAC–5′. Build the mRNA codon 5′ to 3′.",
       "tiles": [
         "A",
         "U",
@@ -414,7 +414,7 @@
         "C"
       ],
       "chem": false,
-      "why": "mRNA is complementary to the template strand and has U in place of T: T → A, A → U, C → G."
+      "why": "The strands are antiparallel: 3′–TAC–5′ gives the mRNA codon 5′–AUG–3′."
     },
     {
       "t": "sort",

@@ -364,7 +364,7 @@
         null,
         "Several fields of view give a more representative sample.",
         "This matches the stated region being investigated.",
-        "A set rule makes the counts consistent, so it is valid."
+        "A consistent rule for edge cells makes counting more consistent."
       ],
       "why": "One small area may not represent the stated region. Sampling many cells in several fields can reduce this risk.",
       "hintPrompt": "What makes a sample of cells representative of the root tip?"
@@ -577,8 +577,8 @@
       "fb": [
         null,
         "The cells can be seen; the problem is which field was chosen.",
-        "Choosing the field with most mitosis makes the index too high, not too low.",
-        "The stain works on all the cells."
+        "Choosing the highest field can bias the estimate upwards.",
+        "The issue is how the field was selected, not how the stain works."
       ],
       "why": "Selecting the highest field can bias the index. Sampling several fields across the defined region can reduce selection bias."
     },

@@ -76,7 +76,7 @@
       "fb": [
         null,
         "The genes are still there; they are not expressed.",
-        "Specialisation is not caused by mutation.",
+        "Different gene expression normally explains cell specialisation.",
         "Most nucleated body cells have the same chromosome number; mature red blood cells are an exception because they lack a nucleus."
       ],
       "why": "Different genes are expressed: DNA is transcribed into RNA and mRNA is translated into proteins that contribute to cell structures and functions."
@@ -289,7 +289,7 @@
       "fb": [
         null,
         "The cells are placed in body tissue. They do not form gametes or an embryo there.",
-        "Specialised cells still have all of their DNA. Only some of the genes are expressed.",
+        "These specialised nerve cells retain their DNA; only some genes are expressed.",
         "Totipotent cells can form any type of cell. These cells have specialised as nerve cells."
       ],
       "hint": "What can stem cells do many times? What happens if this is not controlled?",

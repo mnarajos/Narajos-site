@@ -413,7 +413,7 @@
         null,
         "Surface solution adds mass, so readings are too high, not too low.",
         "Some solution stays on the surface and is weighed.",
-        "Every cylinder carries surface solution."
+        "Surface solution can remain on cylinders from any solution."
       ],
       "why": "Blot each cylinder consistently so the measured change reflects the tissue rather than solution left on its surface."
     },

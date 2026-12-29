@@ -74,7 +74,7 @@
         "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
         [
           "It divides to make two identical cells",
-          "Dividing to make identical cells is mitosis, not differentiation."
+          "Mitosis and cytokinesis can produce two cells; differentiation is specialisation."
         ],
         [
           "It loses its nucleus and then stops working properly",
@@ -152,8 +152,8 @@
       "a": 0,
       "fb": [
         null,
-        "That is mitosis.",
-        "The DNA stays the same – a differentiated cell uses different genes and gains different structures.",
+        "Mitosis followed by cytokinesis can produce two cells.",
+        "Differentiation normally changes gene expression, not the DNA sequence.",
         "That is part of the cell cycle, before mitosis."
       ],
       "why": "In simple words: a cell becoming specialised for a job. The next question asks for the exam wording."
@@ -171,8 +171,8 @@
       "a": 0,
       "fb": [
         null,
-        "That is mitosis.",
-        "The DNA stays the same – a differentiated cell uses different genes and gains different structures.",
+        "Mitosis followed by cytokinesis can produce two cells.",
+        "Differentiation normally changes gene expression, not the DNA sequence.",
         "That is part of the cell cycle, before mitosis."
       ],
       "why": "Simple wording: ‘A cell becoming specialised for a job’. Exam wording: ‘A cell becoming specialised to carry out a certain function’. Differentiation means a cell becomes specialised, gaining the structures it needs."
@@ -322,7 +322,7 @@
       "a": 0,
       "fb": [
         null,
-        "Meiosis makes gametes, such as egg cells. Xylem vessel elements are not gametes.",
+        "Meiosis produces haploid cells. Xylem vessel elements are specialised transport cells.",
         "The thick, red-stained walls are still there. The contents of the cells have gone.",
         "The genes in the cells did not change. A different set of features developed."
       ],
@@ -362,7 +362,7 @@
       "why": "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
       "fb": [
         null,
-        "Dividing to make identical cells is mitosis, not differentiation.",
+        "Mitosis and cytokinesis can produce two cells; differentiation is specialisation.",
         "A differentiated cell still works. It has the structures its job needs.",
         "Differentiation is about gaining the structures for a job, not just getting bigger."
       ]
