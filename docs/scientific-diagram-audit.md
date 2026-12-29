@@ -8680,3 +8680,14 @@ Shown to Dr Narajos as screenshots and approved on 28 December.
 - `c2-states`: reuses the changes of state drawing without sublimating, which the chemistry course does not ask for.
 
 Shown to Dr Narajos as screenshots, changed on his feedback and approved.
+
+## 29 December 2026: hydrocarbons, polymers, atmosphere and resources drawings (GCSE Chemistry Learn)
+
+- `c7-crude`: first four alkanes; each added CH₂ takes a new colour and keeps it.
+- `c7-props`: propane against decane, with the differences in properties.
+- `c2-polymers`: covalent bonds along chains; dashed intermolecular forces touch no particular atom.
+- `c9-greenhouse`: short and long wavelengths shown by wave spacing; warm ground as in the greenhouse animation.
+- `c10-corrosion`: three-tube rusting experiment with sealed bungs.
+- `c10-potable`: flow chart from fresh water to potable water.
+
+Shown to Dr Narajos as screenshots, changed on his feedback and approved.
