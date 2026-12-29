@@ -216,7 +216,7 @@ const simulated=read("teaching/simulations/index.html");
 const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
 const simulationDestinations=[
  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
- "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/water-potential/",
+ "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/water-potential/",
  "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
