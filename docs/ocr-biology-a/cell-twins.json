@@ -2772,7 +2772,7 @@
     {
       "id": "module2-proteins",
       "aqa": "7a7638cc9623f5866b988f1fbb7342abbb87134630d36a79094b5f53e26b3373",
-      "ocr": "02150af2cd7a4bed260a7af7a1d78be0bf817a2f114b8b3f2610f4527d6f49ad",
+      "ocr": "d55d4bbc5cf90b5ea31e7166a62768f86f71d63601bd16f55976ac5d44247685",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
