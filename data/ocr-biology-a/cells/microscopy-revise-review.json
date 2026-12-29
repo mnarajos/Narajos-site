@@ -131,7 +131,7 @@
     {
       "sourceIndex": 5,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula; source GEN.amag generates unit conversions and magnification calculations. Actual generated-question rendering remains untested. The original generator has passed an exhaustive 300-case arithmetic test; the OCR interaction is not yet tested. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification and unit conversion. OCR H420/02 June 2025 Q16(a)(ii) and its examiner report describe dividing image size by magnification and converting mm to µm. The source generator previously passed 300 arithmetic cases; one generated OCR learner-page example at this position passed at phone width.",
       "adaptation": "Retained source wording.",
       "question": {
         "t": "gen",
@@ -210,7 +210,7 @@
     {
       "sourceIndex": 9,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(e): magnification formula and scale-bar calculation; source GEN.amag includes nm and scale-bar calculations. Actual generated-question rendering remains untested. The original generator has passed an exhaustive 300-case arithmetic test; the OCR interaction is not yet tested. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification and unit conversion. OCR H420/02 June 2025 Q16(a)(ii) and its examiner report describe dividing image size by magnification and converting mm to µm. The source generator previously passed 300 arithmetic cases; one generated OCR learner-page example at this position passed at phone width.",
       "adaptation": "Retained source wording.",
       "question": {
         "t": "gen",
@@ -256,7 +256,7 @@
     {
       "sourceIndex": 11,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) scheme credits lower resolution and ignores magnification as sole evidence.",
+      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) scheme credits lower resolution and ignores magnification as sole evidence. The examiner report explains that magnification alone cannot exclude a scanning electron microscope.",
       "adaptation": "Removed a past-paper reference from the learner-facing feedback; the marking evidence is retained in this review.",
       "question": {
         "t": "mcq",
@@ -476,7 +476,7 @@
     {
       "sourceIndex": 18,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(e); June 2025 H420/02 Q16(a)(ii) scheme: image size and magnification calculation.",
+      "evidence": "OCR H420 v4.1 2.1.1(e); June 2025 H420/02 Q16(a)(ii) scheme: image size and magnification calculation. The examiner report highlights missed division by magnification and mm-to-µm conversion.",
       "adaptation": "Retained source wording.",
       "question": {
         "t": "num",
