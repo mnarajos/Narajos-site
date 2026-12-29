@@ -16,7 +16,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (588 numbers)
+## Files (601 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -617,3 +617,16 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-586.webp` | 1280 x 960 | Bright setting sun with lens flare over islands and water, purple and red sky. Possible use: light, the Sun as the energy source, course banners. Place not recorded. Added 29 December 2026. |
 | `own-587.webp` | 1280 x 960 | Low sun over a river with racing rowing boats moored in the foreground and distant crew with faces blurred. Possible use: light, the Sun as the energy source, course banners. Place not recorded. Added 29 December 2026. |
 | `own-588.webp` | 1280 x 960 | Small red sun in an orange sky over a bay with boats and a swimmer in silhouette. Possible use: light, the Sun as the energy source, course banners. Place not recorded. Added 29 December 2026. |
+| `own-589.webp` | 720 x 960 | A seated bronze statue of the emperor Constantine outside York Minster, with scaffolding on a tower behind. Possible use: history of the city, stone, weathering of bronze. Added 29 December 2026. |
+| `own-590.webp` | 910 x 960 | A single stained human cheek cell under a light microscope, with a nucleus, a second dark patch and small dots around it. Possible use: cells, microscopy. Added 29 December 2026. |
+| `own-591.webp` | 1280 x 853 | Round head of many star-shaped purple flowers on long stalks (an ornamental onion). Possible use: flowers, pollination. Added 29 December 2026. |
+| `own-592.webp` | 1280 x 853 | Bunch of green bananas with water drops above a flower bud. Possible use: fruit, asexual reproduction and clones in bananas, food security. Added 29 December 2026. |
+| `own-593.webp` | 1280 x 853 | Yellow water-lily flower held above floating leaves. Possible use: flower structure, plants adapted to ponds. Added 29 December 2026. |
+| `own-594.webp` | 1208 x 1280 | Loop of animal intestine with mesentery pinned on a cork board, stitched at one point, forceps behind (the teacher's own surgical practice). Possible use: digestive system, blood supply to the intestine. Added 29 December 2026. |
+| `own-595.webp` | 960 x 1280 | Animal lung with stitches and staples beside a surgical stapler (the teacher's own surgical practice). Possible use: lung tissue, surgery. Added 29 December 2026. |
+| `own-596.webp` | 1280 x 960 | Pig's trotter with a closed skin incision and surgical instruments (the teacher's own suturing practice). Possible use: wound closing, skin. Added 29 December 2026. |
+| `own-597.webp` | 960 x 720 | Pig eyelids closed, with eyelashes, on a dissection board. Possible use: protecting the eye. Added 29 December 2026. |
+| `own-598.webp` | 720 x 960 | Pig eye with open lids and lashes, showing the dark front of the eye and the inner corner. Possible use: the eye, protection. Added 29 December 2026. |
+| `own-599.webp` | 720 x 960 | Pig's trotter opened to show a repaired tendon (the teacher's own surgical practice). Possible use: tendons join muscle to bone, tissue repair. Added 29 December 2026. |
+| `own-600.webp` | 590 x 600 | A cannula in a forearm, held with a clear dressing. Cropped to the arm. Possible use: blood, veins, medical treatment. Added 29 December 2026. |
+| `own-601.webp` | 871 x 1280 | The teacher in a hospital gown in a chair facing a thermal camera, whose screen shows his neck and face in colours. Possible use: infrared radiation, thermal imaging, research with volunteers. Added 29 December 2026. |

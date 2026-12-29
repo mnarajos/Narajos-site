@@ -338,7 +338,9 @@ export const gcseLearnPhotos = {
   "b1-pro": [
     {after: 1, build: bacterialCell},
     {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
-    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."}
+    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
+    {after: 2, id: "cheek-cell-with-bacteria", title: "Comparing sizes",
+      note: "A is the nucleus of a human cheek cell. B marks some bacteria from the mouth. Each bacterium is far smaller than the cheek cell, and is not much bigger than a dot at this magnification."}
   ],
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
@@ -367,8 +369,12 @@ export const gcseLearnPhotos = {
     note: "The rocket engines push hot gases downwards. The gases push the rocket upwards with a force of the same size."},
   "p1-gpe": {after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
     note: "Water at the top of the waterfall is higher, so it has more gravitational potential energy than the same mass of water at the bottom."},
-  "p6-infrared": {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
+  "p6-infrared": [
+    {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
     note: "The heating elements in this toaster are hot enough to glow. They also emit infrared radiation, which we cannot see. It heats the bread."},
+    {after: 0, id: "thermal-camera-screen-neck", title: "A thermal camera picture",
+      note: "A thermal camera detects the infrared radiation that skin emits and shows it as colours. The scale on the right links each colour to a temperature. Here the warmest skin looks white and red, and cooler skin looks yellow and green."}
+  ],
   "c3-moles": {after: 1, id: "one-mole-of-four-substances", title: "One mole of four substances",
     note: "Each beaker holds one mole. From left: sucrose, labelled in Italian (342 g), copper sulfate, sodium chloride (58.5 g) and water (18 g). The number of moles is the same, but the masses and volumes differ. Blue copper sulfate crystals contain water, so their full formula is CuSO₄·5H₂O."},
   "c1-g1": [
@@ -622,6 +628,8 @@ export const gcseLearnPhotos = {
       note: "The balance reads 6.70 g. Measure the mass before the potato goes into the solution, and again afterwards."}
   ],
   "b1-cells": [
+    {after: 0, id: "cheek-cells-labelled", title: "Human cheek cells",
+      note: "These cells came from the lining of a cheek and have been stained. A is a nucleus, B is cytoplasm and C is the cell membrane. There is no cell wall."},
     {after: 1, build: animalCellLabelled},
     {after: 2, build: plantCellLabelled},
     {after: 2, id: "plant-cells-stained", title: "Plant cells under a light microscope",
