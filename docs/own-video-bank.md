@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (78)
+## Files (79)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -106,3 +106,4 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-white-woodlice-on-bark.mp4` | 720 x 1280 | 14.0 s | small white woodlice moving over bark. Possible use: decomposers, distribution and damp habitats. Added 28 December 2026. |
 | `own-albino-catfish-in-planted-tank.mp4` | 720 x 1280 | 14.1 s | a pale catfish (probably an albino bristlenose) resting by plants in an aquarium, then a wider view with other fish. Possible use: adaptations, variation. Added 28 December 2026. |
 | `own-bumblebee-on-lavender.mp4` | 720 x 1280 | 5.0 s | a bumblebee feeding on lavender, then flying to another part of the plant. Possible use: pollination, flight between flowers. Added 28 December 2026. |
+| `own-sunset-over-bay-islands.mp4` | 1200 x 720 | 13.9 s | the sun setting behind cloud over a bay with islands, seen from a hill. Possible use: the Sun as the energy source, light. Added 29 December 2026. |
