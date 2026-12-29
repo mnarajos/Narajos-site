@@ -31,6 +31,13 @@ replace("Both have a fructose unit at the end, joined by a glycosidic bond, so b
 // The explanation appears in both the choice and the model answer.
 replace("The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form", "The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate");
 replace("The end of inulin is similar to part of sucrose, so it can bind to the active site, but it is less complementary, so fewer enzyme–substrate complexes form", "The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate");
+// A negative Benedict’s result does not prove that binding or hydrolysis is absent.
+replace('Only enzyme A produced a reducing sugar from starch.','Only enzyme A gave a positive reducing-sugar test with starch.');
+replace('Enzyme A: it is the only enzyme that produced a reducing sugar from starch.','Enzyme A: it is the only enzyme that gave a positive reducing-sugar test with starch.');
+replace('Two students explained why enzyme A did not hydrolyse cellulose.','For this comparison, assume enzyme A cannot bind cellulose. Two students explain why it does not hydrolyse cellulose.');
+replace('Use the results to explain why enzyme B hydrolyses cellulose but not starch. (3 marks)','Suggest why enzyme B gave a positive test with cellulose but not starch. (3 marks)');
+replace('Starch / α-glucose chains are not complementary to the active site, so no enzyme–substrate complexes form (Benedict’s stays blue).','Starch may not bind effectively to the active site, so little or no reducing sugar is detected.');
+replace('Starch has a different arrangement of α-glucose units, so it is not complementary to the active site and no enzyme–substrate complexes form; the tube stays blue.','Starch has a different arrangement of α-glucose units, so it may not bind effectively. A blue result shows that no reducing sugar was detected, not that binding or hydrolysis is impossible.');
 replace('window.ALevelPolymerEvidence = {','window.OcrPolymerEvidence = {');
 replace("Inulin is unbranched; starch is (coiled and) branched.", "The inulin shown is unbranched; starch contains unbranched amylose and branched amylopectin.");
 replace("Inulin is unbranched, but starch is branched.", "The inulin shown is unbranched, whereas starch contains both unbranched amylose and branched amylopectin.");
