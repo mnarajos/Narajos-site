@@ -186,7 +186,7 @@
         "prompt": "Glucose uptake by facilitated diffusion levels off as external concentration rises. The carriers are saturated and other conditions remain unchanged. Why does the rate level off?",
         "options": [
           [
-            "All the carrier proteins are in use",
+            "The carrier proteins are saturated",
             ""
           ],
           [
@@ -441,7 +441,7 @@
       "fixed": true,
       "q": "In the graph, line B represents uptake through carrier proteins as external concentration increases. Why does line B level off?",
       "opts": [
-        "All the carrier proteins are in use",
+        "The carrier proteins are saturated",
         "The concentration difference has disappeared",
         "The cell has run out of ATP",
         "Simple diffusion has stopped"
@@ -557,15 +557,15 @@
         ],
         [
           "Facilitated diffusion",
-          "Down a concentration gradient through proteins, with no ATP"
+          "Down a concentration gradient through proteins, without direct ATP use"
         ],
         [
           "Active transport",
           "Against a concentration gradient using carrier proteins and ATP"
         ],
         [
-          "Co-transport",
-          "Movement of one substance down its gradient moves another against its gradient"
+          "Co-transport driven by an ion gradient",
+          "An ion moves down its gradient, driving another substance against its gradient"
         ]
       ],
       "decoys": [
@@ -604,7 +604,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "All carriers are in use, so their number limits the rate",
+        "The carriers are saturated, so their number limits the rate",
         "The concentration gradient is the same for both of the cells",
         "With more carriers, each carrier transports glucose more slowly",
         "The number of carriers only matters at low concentrations"

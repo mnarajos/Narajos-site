@@ -183,7 +183,7 @@ window.OcrCellCopy = {
         "prompt": "Glucose uptake by facilitated diffusion levels off as external concentration rises. The carriers are saturated and other conditions remain unchanged. Why does the rate level off?",
         "options": [
           [
-            "All the carrier proteins are in use",
+            "The carrier proteins are saturated",
             ""
           ],
           [
