@@ -83,11 +83,11 @@
       "sourceIndex": 3,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Qualify the comparison as typical: some specialised eukaryotic cells lack a nucleus.",
       "question": {
         "t": "sort",
         "tier": "F",
-        "q": "Sort each feature: prokaryotic cells, eukaryotic cells, or both?",
+        "q": "Sort each feature of typical prokaryotic and eukaryotic cells.",
         "cats": [
           "Prokaryotic only",
           "Eukaryotic only",
@@ -154,14 +154,14 @@
     {
       "sourceIndex": 5,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable.",
-      "adaptation": "Retained source wording.",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable. OCR H420/02 June 2024 Q18(a)(iv) distinguishes 80S cytoplasmic ribosomes in plant cells.",
+      "adaptation": "Compare with eukaryotic cytoplasmic ribosomes: mitochondria and chloroplasts contain their own ribosomes.",
       "question": {
         "t": "cloze",
         "hintPrompt": "Work through cell compartments, protein-making structures and DNA organisation separately. Distinguish the main genetic material from additional DNA loops.",
         "tier": "F",
         "q": "Complete the sentences about prokaryotic cells.",
-        "text": "Prokaryotic cells have no nucleus and no {membrane-bound} organelles. Their {ribosomes} are smaller than in eukaryotic cells. Their main DNA is usually a single {circular} molecule free in the {cytoplasm}. Some also have small loops of DNA called {plasmids}.",
+        "text": "Prokaryotic cells have no nucleus and no {membrane-bound} organelles. Their {ribosomes} are smaller than those in eukaryotic cytoplasm. Their main DNA is usually a single {circular} molecule free in the {cytoplasm}. Some also have small loops of DNA called {plasmids}.",
         "extra": [
           "linear",
           "chromosomes"
