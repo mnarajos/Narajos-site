@@ -45,6 +45,7 @@
   if (Object.values((window.OcrFlashcards || {}).cards || {}).some(deck => deck.length)) {
     home.querySelector('.ocr-note').insertAdjacentHTML('afterend', '<a class="ocr-flash" href="/ocr-biology-a/flashcards/">Flashcards <span aria-hidden="true">\u2192</span></a>');
   }
+  home.querySelector('.ocr-note').insertAdjacentHTML('afterend', '<a class="ocr-flash" href="/dictionary/?course=ocr-biology-a-h420">Dictionary <span aria-hidden="true">\u2192</span></a>');
   main.querySelectorAll('.lesson-list .status, .lesson-list ~ p.status').forEach(status => status.classList.add('ocr-sr'));
   [...main.children].forEach(child => { if (!child.matches('section.course-module')) child.remove(); });
   main.prepend(home);
