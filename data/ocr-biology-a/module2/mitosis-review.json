@@ -105,7 +105,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Why are the two cells produced by mitosis normally genetically identical?",
+      "q": "Why are the two cells produced by mitosis and cytokinesis normally genetically identical?",
       "hintPrompt": "What happens to the genetic material before division, and how are the copies distributed?",
       "opts": [
         "DNA was copied accurately and the copies are shared equally",
@@ -274,7 +274,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A root-tip cell has 16 chromosomes. Assuming accurate replication and segregation with no mutations, how many chromosomes are in each daughter cell after mitosis, and how do they compare?",
+      "q": "A root-tip cell has 16 chromosomes. Assuming accurate replication and segregation with no mutations, how many chromosomes are in each daughter cell after mitosis and cytokinesis, and how do they compare?",
       "opts": [
         "16, genetically identical",
         "8, genetically identical",
@@ -290,7 +290,7 @@
         "Crossing over takes place between the chromatids in prophase"
       ],
       "a2": 0,
-      "why": "Mitosis keeps the chromosome number the same. Separating homologous chromosomes and crossing over happen in meiosis, not mitosis.",
+      "why": "Mitosis preserves chromosome number as sister chromatids separate; each daughter cell receives one copy of each chromosome.",
       "nomnem": true,
       "hintPrompt": "Track the chromosome copies. Distinguish the number reaching one daughter cell from the total number being separated in the dividing cell."
     },
@@ -412,7 +412,7 @@
         "Anaphase: the centromeres divide",
         "Anaphase: the chromatids are pulled to opposite poles of the cell"
       ],
-      "why": "Two points for each stage. Do not write homologous chromosomes: they separate in meiosis, not in mitosis."
+      "why": "Two points for each stage. In mitosis, sister chromatids separate; homologous pairs separate in meiosis I."
     },
     {
       "t": "mcq",
@@ -727,7 +727,7 @@
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation."
     },
     {
       "position": 6,
@@ -767,7 +767,7 @@
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation."
     },
     {
       "position": 14,
@@ -787,7 +787,7 @@
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation."
     },
     {
       "position": 18,
