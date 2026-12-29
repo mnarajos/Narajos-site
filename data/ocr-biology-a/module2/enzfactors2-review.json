@@ -137,7 +137,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when starch has gone. Which change narrows the time interval containing the end point?",
+      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when iodine stops turning blue-black. Which change narrows the time interval containing the end point?",
       "opts": [
         "Test samples more often, for example every 10 seconds",
         "Use a larger volume of starch solution",
@@ -148,7 +148,7 @@
       "fb": [
         null,
         "Changing the starch volume does not shorten the sampling interval.",
-        "Stronger iodine does not tell you sooner when the starch has gone.",
+        "Stronger iodine does not shorten the sampling interval.",
         "Changing temperature changes the independent variable."
       ],
       "why": "Sampling more often narrows the interval in which the end point must lie.",
@@ -531,7 +531,7 @@
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. The question states the observed iodine end point rather than assuming complete removal of starch."
     },
     {
       "position": 7,

@@ -173,7 +173,7 @@
           2
         ]
       ],
-      "why": "Temperature is changed; time to complete hydrolysis is measured; pH and concentrations are controlled.",
+      "why": "Temperature is changed; time until iodine no longer turns blue-black is measured; pH and concentrations are controlled.",
       "hintPrompt": "For each variable, ask whether it is deliberately changed, measured as an outcome, or held constant to make a fair comparison.",
       "nomnem": true
     },
@@ -496,7 +496,7 @@
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. The feedback names the iodine end point rather than assuming that all starch bonds have been hydrolysed."
     },
     {
       "position": 7,
