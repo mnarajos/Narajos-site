@@ -484,7 +484,7 @@
       "tier": "F",
       "q": "Put these steps in order to describe how glucose is absorbed from the ileum.",
       "items": [
-        "Sodium ions are actively transported out of the epithelial cell into the blood",
+        "Sodium ions are actively transported out of the epithelial cell into tissue fluid",
         "The sodium ion concentration in the epithelial cell becomes lower than in the lumen",
         "Sodium ions and glucose bind to the co-transporter on the lumen side",
         "The co-transporter changes shape and moves sodium ions and glucose into the cell together",
@@ -642,7 +642,7 @@
       "err": true,
       "tier": "H",
       "q": "Glucose concentration is higher inside the epithelial cell than in the lumen. A student wrote this about absorption. Tap the word that is wrong.",
-      "text": "Sodium ions are actively transported out of the epithelial cell into the blood. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
+      "text": "Sodium ions are actively transported out of the epithelial cell into tissue fluid. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
       "asks": [
         [
           "Tap the word that is wrong.",
@@ -666,7 +666,7 @@
       "a": 0,
       "fb": [
         null,
-        "The drug stops a pump that uses ATP; the drug does not stop ATP being made.",
+        "The drug blocks the pump; it does not directly block ATP production.",
         "The drug acts on the sodium–potassium pump, not on the co-transport protein.",
         "Osmosis is the movement of water, not glucose."
       ],
@@ -745,7 +745,7 @@
       "a": 0,
       "fb": [
         null,
-        "Flatter villi do not make each cell thinner. Co-transport depends on the number of co-transport proteins.",
+        "Flatter villi do not necessarily make each cell thinner. Co-transport depends on the number of co-transport proteins.",
         "Osmosis is the movement of water. Glucose enters these cells by co-transport with sodium ions.",
         "Amylase hydrolyses starch. It does not transport glucose into cells."
       ],
