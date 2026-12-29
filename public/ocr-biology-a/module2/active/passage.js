@@ -77,7 +77,7 @@ window.OcrActiveChallenge = {
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions move into the blood?",
+      "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions leave the epithelial cells?",
       "opts": [
         "They move against a concentration gradient, using ATP",
         "They move down a concentration gradient, by diffusion",
@@ -91,7 +91,7 @@ window.OcrActiveChallenge = {
         "Channel proteins are used in facilitated diffusion, which is passive.",
         "Osmosis is the movement of water, not ions."
       ],
-      "why": "Active transport uses ATP and carrier proteins to move substances against a concentration gradient.",
+      "why": "Here, ATP-powered pumps move sodium ions out of the cells against their concentration gradient.",
       "hintPrompt": "Separate the direction of movement relative to a concentration gradient from the protein involved and the source of energy.",
       "nomnem": true
     },
