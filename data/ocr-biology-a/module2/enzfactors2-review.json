@@ -475,16 +475,16 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Which statement compares an enzyme-inhibiting medicine with a metabolic poison?",
+      "q": "Which statement compares statins with cyanide?",
       "opts": [
-        "Both can inhibit enzymes, but they affect different target enzymes",
+        "Both inhibit enzymes, but they affect different target enzymes",
         "Neither can affect enzyme activity",
         "All medicines and poisons bind the same enzyme",
         "Every inhibitor is an enzyme"
       ],
       "a": 0,
       "why": "Statins inhibit HMG-CoA reductase; cyanide inhibits cytochrome c oxidase.",
-      "hintPrompt": "Recall the named example and its role."
+      "hintPrompt": "Recall the target enzyme for each example."
     },
     {
       "t": "mcq",
@@ -616,7 +616,7 @@
     {
       "position": 23,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Illustrative example for OCR H420 v4.1 2.1.4(e–f); the named example is not stated as a specification requirement."
+      "evidence": "Illustrative example for OCR H420 v4.1 2.1.4(e–f); the named example is not stated as a specification requirement. The comparison names both examples so it does not imply all medicines and poisons have different targets."
     },
     {
       "position": 24,
