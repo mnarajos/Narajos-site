@@ -17,7 +17,7 @@ Five steps, one idea each, then four questions on other animals.
 | 5 A fast road opens | Sees road deaths, then screens the road | Human impact and conservation |
 | Apply the ideas | Blue tits and bird boxes, frogs in a pond, kestrels, an abiotic factor | Transfer to unfamiliar animals |
 
-Each step has one prediction (labelled **Predict:**, checked by **Run 10 years**), one thing to change, and one to three questions asked one at a time. Question wording uses the student's own results. Every wrong option has its own feedback. **Hint** and **Reteach** are available from the start; **Show answer** appears 10 seconds after Hint is opened, with no countdown. The end of a step shows a neutral "Answers checked" count. **Explore** keeps every control open at any time; nothing is locked.
+Each step has one prediction (labelled **Predict:**, checked by **Run 10 years**), one thing to change, and one to three questions asked one at a time. Question wording uses the student's own results. Questions have four options, each wrong one tied to a likely misconception and given its own feedback; the few with three are complete sets (for example more, fewer, the same) and are marked `setOk`. **Hint** and **Reteach** are available from the start; **Show answer** appears 10 seconds after Hint is opened, with no countdown. The end of a step shows a neutral "Answers checked" count. **Explore** keeps every control open at any time; nothing is locked.
 
 Specification links: AQA A-level Biology 3.7.4 (carrying capacity; abiotic factors; interspecific and intraspecific competition; predation), AQA GCSE Biology 4.7.1 (communities, abiotic and biotic factors, interdependence and competition), and the Key Stage 3 work on relationships in an ecosystem.
 
