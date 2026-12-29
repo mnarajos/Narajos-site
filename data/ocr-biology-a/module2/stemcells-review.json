@@ -13,7 +13,7 @@
       "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
       "Some unipotent cells can form cardiomyocytes.",
       "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
-      "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
+      "Pluripotent stem cells can self-renew and differentiate into any adult cell type; they could be used to treat human disorders.",
       "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
       "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes.",
       "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety.",
@@ -49,7 +49,7 @@
         ],
         [
           "Pluripotent",
-          "Almost any type of cell in the body"
+          "Any adult cell type, but not extra-embryonic tissue"
         ],
         [
           "Multipotent",
@@ -248,7 +248,7 @@
           ]
         ]
       ],
-      "why": "Totipotent cells (first few divisions of an embryo) can become any cell; pluripotent cells (embryos, induced stem cells) can become almost any cell; unipotent cells, such as those that form cardiomyocytes, make one type. All stem cells can divide."
+      "why": "Totipotent cells can form any cell type, including extra-embryonic tissues. Pluripotent cells can form any adult cell type; unipotent cells form one type."
     },
     {
       "t": "short",
@@ -385,7 +385,7 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits a named stem-cell potency."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits a named stem-cell potency. OCR H420/01 June 2022 Q21(d)(i) credits any adult cell or tissue type and inability to form extra-embryonic tissue; the examiner report notes confusion with multipotency."
     },
     {
       "position": 3,
