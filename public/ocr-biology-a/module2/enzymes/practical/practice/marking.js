@@ -34,11 +34,11 @@
     questions: [
       { n: 1, model: [
         '⟦1|{t1}⟧ = **{r1} s⁻¹**, ⟦1|{t2}⟧ = **{r2} s⁻¹** and ⟦1|{t3}⟧ = **{r3} s⁻¹**',
-        'The same colour shows that the **same amount of starch has been hydrolysed**.',
+        'The same colour gives a **consistent endpoint**: approximately the same concentration of starch remains. Different starting concentrations mean the amounts hydrolysed can differ.',
         'A buffer keeps the **pH constant**. A change in pH changes the **shape of the active site**, which changes the rate.'
       ], parts: [
         { id: '1a', marks: 2, learn: factors, points: ['{r1}, {r2} and {r3}', 'Unit: s⁻¹'] },
-        { id: '1b', marks: 1, points: ['It shows the same amount of starch has been hydrolysed'] },
+        { id: '1b', marks: 1, points: ['It gives a consistent endpoint: approximately the same concentration of starch remains'] },
         { id: '1c', marks: 2, learn: factors, points: [
           'To keep the pH constant',
           'A change in pH changes the shape of the active site, which changes the rate'
