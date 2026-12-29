@@ -338,7 +338,7 @@
           "Blue colour"
         ]
       ],
-      "why": "Non-reducing sugars give a positive Benedict’s test only after heating with acid and neutralising. A positive Benedict’s result can be green, yellow, orange or brick-red; brick-red is an example.",
+      "why": "A positive Benedict’s result can be green, yellow, orange or brick-red; brick-red is an example.",
       "hintPrompt": "Work across one row at a time: keep the substance being tested, the procedure and the observation separate. Check the sequence wherever a test uses more than one reagent.",
       "nomnem": true
     },
