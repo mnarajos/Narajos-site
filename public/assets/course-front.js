@@ -81,7 +81,7 @@
   anchor.insertAdjacentHTML(subject?"afterend":"beforebegin",photoMarkup(key));
  }
  function watchPhoto(){
-  var main=document.querySelector("main");if(!main)return;
+  var main=document.querySelector&&document.querySelector("main");if(!main)return;
   placePhoto();
   new MutationObserver(placePhoto).observe(main,{childList:true,subtree:true});
   new MutationObserver(placePhoto).observe(document.body,{attributes:true,attributeFilter:["data-sci"]});

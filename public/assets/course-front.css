@@ -113,6 +113,9 @@
 .cf-photo::before { content: ""; grid-area: 1 / 1; padding-top: 33.333%; }
 .cf-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .cf-photo + .cf-greet { margin-top: 0; }
+/* Hold the banner's place until the script puts the photograph there, so nothing below it moves. */
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo))::before { content: ""; display: block; aspect-ratio: 3 / 1; max-width: 46rem; margin: 1rem 0 .9rem; border-radius: 10px; background: #dfe3df; }
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo)) > .cf-greet { margin-top: 0; }
 .cf-photo-button { position: absolute; z-index: 1; right: .4rem; bottom: .4rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: italic 700 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
 .cf-photo-button span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(20, 24, 20, .72); }
 .cf-photo.is-open .cf-photo-button span { font-style: normal; }

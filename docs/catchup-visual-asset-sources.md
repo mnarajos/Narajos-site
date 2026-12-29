@@ -848,3 +848,17 @@ All are Dr Narajos's own, from the photo bank, cropped to 800 x 500, credited "a
 | `colour-sea-and-sky.webp` | `own-543.webp` | GCSE Physics |
 | `colour-sunset-bay.webp` | `own-537.webp` | Human Biology |
 | `colour-sea-urchins.webp` | `own-532.webp` | KS3 Science |
+
+## Course front banner photographs (29 December 2026, draft in pull request 1739)
+
+Dr Narajos's own photographs, in `public/assets/own-photos/banners/` at 900 and 1800 pixels wide. Cropped to 3:1 with colours adjusted.
+
+| File | Source | Page | Further editing |
+| --- | --- | --- | --- |
+| `turtle` | bank `own-547.webp` | AQA A-level Biology | Glare calmed; enlarged with an upscaling model |
+| `tarsier` | her photograph IMG_0598, sent 28 December | GCSE Science front | None beyond crop and colour |
+| `moss` | her photograph IMG_6306 (moss batch) | GCSE Biology | None recorded beyond crop and colour |
+| `damselfly` | her photograph IMG_9552, sent 28 December | GCSE Chemistry | None beyond crop and colour |
+| `sea-and-sky` | bank `own-543.webp` | GCSE Physics | None recorded beyond crop and colour |
+| `kayaker-at-sunset` | her photographs IMG_0018 and IMG_0012 | Human Biology | **Composite**: the kayaker from IMG_0018 placed into IMG_0012 |
+| `sea-urchins` | bank `own-532.webp` | KS3 Science | None recorded beyond crop and colour |
