@@ -103,6 +103,9 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .figcard svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto;background:#fff;border-radius:10px}
 #ssvg{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:29px;font-weight:400}
 .cap .tip{background:var(--acc-soft);border-radius:8px;padding:.35rem .6rem;font-size:.93rem;margin:.45rem 0 .1rem}
+.cap .tip{visibility:hidden;opacity:0}   /* the space is kept so nothing jumps; the tip appears when the step has finished */
+.cap .tip.on{visibility:visible;opacity:1}
+@media (prefers-reduced-motion:no-preference){.cap .tip{transition:opacity .35s}}
 .cap{min-height:12rem}.cap.short{min-height:0}
 #jump{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0;padding:0}
 #jump .chip{min-width:44px;padding:.35rem .5rem;text-align:center}
@@ -169,9 +172,8 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
   <p><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
   <p class="spec">AQA A-level Biology · 3.6.2.2 · Topic 6</p>
   <h1>Cholinergic synapse: step by step</h1>
-  <p class="lead">Follow a nerve impulse across a synapse in ten steps. Learn it step by step, then test yourself with five questions.</p>
-  <p class="spec">Progress is saved on this device.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
-  <details class="resource-links"><summary>Related teaching and questions</summary><p><a href="/alevel/#catchup-a6-synapse">Synapse teaching</a> · <a href="/alevel/#lesson-a6-synapse">Topic questions</a> · <a href="/alevel/muscle-contraction/">Muscle contraction model (neuromuscular junction)</a></p></details>
+  <p class="lead">Follow a nerve impulse across a synapse.</p>
+  <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
 
   <div class="modebar"><div class="seg" id="modes" role="group" aria-label="How to use this model"><button type="button" data-m="learn" aria-pressed="true">Learn</button><button type="button" data-m="test" aria-pressed="false">Test yourself</button></div><p class="mnote" id="mnote" aria-live="polite"></p></div>
   <div class="figcard">
@@ -198,6 +200,8 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/></svg>glow: membrane depolarised</li>
 </ul>
   <div id="checked" aria-live="polite"></div>
+  <p class="spec">Progress is saved on this device.</p>
+  <details class="resource-links"><summary>Related teaching and questions</summary><p><a href="/alevel/#catchup-a6-synapse">Synapse teaching</a> · <a href="/alevel/#lesson-a6-synapse">Topic questions</a> · <a href="/alevel/muscle-contraction/">Muscle contraction model (neuromuscular junction)</a></p></details>
   <details class="limits"><summary>What this model shows and leaves out</summary>
     <p>This is a simplified model, not to scale. A real synapse has many more vesicles, channels and receptors, and the ions and acetylcholine move at random rather than along set paths. The glow shows the change in membrane potential (depolarisation); it is not a substance moving. The mitochondria that supply ATP are not drawn, and the calcium ions are not shown once the vesicles have fused.</p>
     <p>The model shows an excitatory cholinergic synapse. Summation, inhibitory synapses and the effects of drugs and toxins are not in it yet. The neuromuscular junction in the <a href="/alevel/muscle-contraction/">muscle contraction model</a> works in the same way.</p>
@@ -242,7 +246,8 @@ const MC=[M[0]+.45*WR,M[1]];             /* centre of the docked slice */
 /* the enzyme drifts about in the cleft and rocks a little: a smooth, random-looking wander that depends only on the elapsed real time, so it looks the same in every step */
 const WBX=[-17,4],WBY=[-13,1],WROT=8;       /* how far it can drift (x, y) and rock (degrees) without touching anything */
 const wv=(t,a,b,c,ph)=>.55*Math.sin(a*t+ph)+.3*Math.sin(b*t+1.7*ph+1)+.15*Math.sin(c*t+2.3*ph+2);
-function realT(T){const k=Math.min(STEPS.length-1,Math.floor(T)),p=T-k;let s=0;for(let j=0;j<k;j++)s+=STEPS[j].dur;return (s+p*STEPS[k].dur)/1000;}
+const WCLK=[1800,3000,3800,4400,3000,3600,3200,4400,8200,5400];   /* the enzyme's wander clock (ms per step): fixed, so changing how long a step plays does not move the enzyme or the pieces that start at its mouth */
+function realT(T){const k=Math.min(WCLK.length-1,Math.floor(T)),p=T-k;let s=0;for(let j=0;j<k;j++)s+=WCLK[j];return (s+p*WCLK[k])/1000;}
 function enzPose(T){
  const t=realT(T),h=(v,r)=>lerp(r[0],r[1],(v+1)/2);
  return {x:E[0]+h(wv(t,.83,1.57,2.71,.4),WBX),y:E[1]+h(wv(t,1.11,1.93,3.13,2.1),WBY),a:WROT*wv(t,.97,2.03,3.37,4.2)};
@@ -276,10 +281,10 @@ const XDUR=i=>.05+(REST_X[i]-GAPX)/1000;                        /* time for the 
 
 /* ---------- the ten steps (AQA wording) ---------- */
 const STEPS=[
- {t:"The structures",dur:1800,c:"A cholinergic synapse is the gap, the synaptic cleft, between a presynaptic neurone and a postsynaptic neurone. The end of the presynaptic neurone, the synaptic knob, has vesicles containing acetylcholine and calcium ion channels in its membrane. The postsynaptic membrane has receptors. Acetylcholinesterase is in the cleft.",tip:"Calcium ion channels and vesicles are only in the presynaptic neurone and receptors are only on the postsynaptic membrane, so the impulse can only go one way (unidirectional)."},
+ {t:"The structures",dur:1800,c:"The synaptic cleft is the gap between two neurones. The presynaptic neurone ends in the synaptic knob.",tip:"Calcium ion channels and vesicles are only presynaptic, and receptors only postsynaptic, so transmission is unidirectional."},
  {t:"An action potential arrives",dur:3000,c:"An action potential arrives at the synaptic knob and depolarises the presynaptic membrane.",tip:"Say \u201cthe presynaptic membrane depolarises\u201d, not \u201cthe synapse depolarises\u201d."},
  {t:"Calcium ion channels open",dur:3800,c:"Depolarisation opens calcium ion channels in the presynaptic membrane. Calcium ions diffuse into the synaptic knob through the channel proteins (facilitated diffusion), down their concentration gradient.",tip:"Calcium ions go in, not out. Write \u201csynaptic knob\u201d or \u201cpresynaptic neurone\u201d; \u201cpresynaptic membrane\u201d alone does not name the inside."},
- {t:"Vesicles fuse with the presynaptic membrane",dur:4400,c:"Calcium ions bind to the vesicles. This causes the vesicles containing acetylcholine to move to, and fuse with, the presynaptic membrane.",tip:"AQA credits \u201cfuse with the presynaptic membrane\u201d. The vesicles stay in the knob; only the acetylcholine crosses the cleft."},
+ {t:"Vesicles fuse with the presynaptic membrane",dur:5800,c:"Calcium ions bind to the vesicles. This causes the vesicles containing acetylcholine to move to, and fuse with, the presynaptic membrane.",tip:"AQA credits \u201cfuse with the presynaptic membrane\u201d. The vesicles stay in the knob; only the acetylcholine crosses the cleft."},
  {t:"Acetylcholine is released",dur:3000,c:"Acetylcholine is released from the vesicles into the synaptic cleft (exocytosis).",tip:"Say \u201cless acetylcholine is released\u201d or \u201cno acetylcholine is released\u201d when a drug blocks an earlier step; examiners expect the \u201cless\u201d or \u201cno\u201d."},
  {t:"Acetylcholine diffuses across the cleft",dur:3600,c:"Acetylcholine diffuses across the synaptic cleft, down its concentration gradient.",tip:"Use \u201cacetylcholine\u201d or \u201cneurotransmitter\u201d, not \u201cmessages\u201d or \u201csignals\u201d."},
  {t:"Acetylcholine binds to receptors",dur:3200,c:"Acetylcholine binds to receptors on the postsynaptic membrane. Its shape is complementary to the receptor.",tip:"Call it a receptor. \u201cActive site\u201d belongs to an enzyme, and examiners\u2019 reports note this mistake."},
@@ -318,7 +323,7 @@ const QS={
 };
 
 /* ---------- state ---------- */
-const A={k:0,p:1,play:false,all:false,gate:false,wait:0,mode:"learn"};
+const A={k:0,p:1,play:false,gate:false,mode:"learn"};   /* Play and Next step both play one step and stop at its end */
 const runDone={};
 let ST={checked:{}};
 const SKEY="nj-synapse-v1";
@@ -371,16 +376,16 @@ function poly(pts,u){ /* constant speed along a polyline */
  for(let i=0;i<ls.length;i++){if(d<=ls[i]||i===ls.length-1){const t=ls[i]?cl(d/ls[i]):1;return [lerp(pts[i][0],pts[i+1][0],t),lerp(pts[i][1],pts[i+1][1],t)];}d-=ls[i];}
  return pts[pts.length-1];
 }
-/* the vesicles move down and fuse before the end of step 4 */
-function vesicleCentre(d,T){const q=ez(cl((T-3.5-.02*d)/.32)),s=VSTART[d],e=[DOMES[d],DB[d]-VEND];return [lerp(s[0],e[0],q),lerp(s[1],e[1],q)];}
-function fuse(d,T){return ez(cl((T-3.8-.02*d)/.17));}
+/* step 4: the calcium ions bind to the vesicles first (T 3 to 3.42), then after a pause the vesicles move down (3.54 to 3.82) and fuse (3.83 to 3.97) */
+function vesicleCentre(d,T){const q=ez(cl((T-3.54-.02*d)/.28)),s=VSTART[d],e=[DOMES[d],DB[d]-VEND];return [lerp(s[0],e[0],q),lerp(s[1],e[1],q)];}
+function fuse(d,T){return ez(cl((T-3.83-.02*d)/.14));}
 
 /* calcium ion j on side 0 (left channel) or 1 (right channel): in through the arch, then to the vesicle on its side */
 function caAt(side,j,T){
  const mir=x=>side?620-x:x,P=ARC.map(p=>[mir(p[0]),p[1]]),st=CA_STG[side][j];
  const s=(T-2.1-.14*j)/.7;
  if(s<=0)return null;
- const b0=3.03+.07*j;
+ const b0=3+.06*j;
  if(T<b0){
   const u=cl(s);
   if(u<.62)return bez(P[0],P[1],P[2],u/.62);
@@ -542,14 +547,14 @@ function checkGate(){
  box.querySelectorAll(".opt").forEach(l=>{const v=+l.querySelector("input").value;l.classList.add("out");l.querySelector("input").disabled=true;
   if(v===0){l.classList.add("right");l.querySelector(".mark").textContent="Correct answer";}
   if(v===gateSel&&v!==0){l.classList.add("wrong");l.querySelector(".mark").textContent="Your answer";}});
- $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p><b>Correct answer:</b> ${q.opts[0][0]}</p><p>${q.opts[0][1]}</p><p><a href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}<p><button type="button" class="btn primary" id="gcont">Continue</button></p></div>`;
+ $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p>${q.opts[0][1]}</p><p><a href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}<p><button type="button" class="btn primary" id="gcont">Continue</button></p></div>`;
  $("#grow").hidden=true;
  $("#gcont").onclick=endGate;
  renderList();ui();
  try{$("#gcont").focus({preventScroll:true});}catch(e){}
 }
 function endGate(){
- const q=QS[A.k];if(q)runDone[q.id]=true;A.gate=false;A.play=true;A.all=false;if(RM){A.p=1;A.play=false;}
+ const q=QS[A.k];if(q)runDone[q.id]=true;A.gate=false;A.play=true;if(RM){A.p=1;A.play=false;}
  $("#gate").dataset.q="";showGate();draw();ui();say();
  try{$(".figcard").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});$("#snext").focus({preventScroll:true});}catch(e){}
 }
@@ -560,41 +565,40 @@ function renderList(){
 
 /* ---------- controls ---------- */
 function setPlayBtn(b,play){b.innerHTML=play?'<span class="pi" aria-hidden="true">\u23f8</span>Pause':'<span class="pi" aria-hidden="true">\u25b6</span>Play';b.setAttribute("aria-label",play?"Pause":"Play");}
-function arrive(k,auto){ /* moving forward onto step k */
- A.k=k;A.p=0;A.all=!!auto&&A.all;
+function arrive(k){ /* moving forward onto step k */
+ A.k=k;A.p=0;
  const q=A.mode==="test"?QS[k]:null;
  if(q&&!runDone[q.id]){A.gate=true;A.play=false;}else{A.gate=false;A.play=true;}
 }
 function toNext(){
  if(A.gate)return;
  if(A.p<1){A.p=1;A.play=false;}
- else if(A.k<STEPS.length-1){arrive(A.k+1,false);if(RM&&!A.gate){A.p=1;A.play=false;}}
+ else if(A.k<STEPS.length-1){arrive(A.k+1);if(RM&&!A.gate){A.p=1;A.play=false;}}
  draw();say();showGate();ui();
 }
 function toBack(){
- A.play=false;A.gate=false;A.all=false;
+ A.play=false;A.gate=false;
  if(A.p>0&&A.p<1)A.p=0;else if(A.k>0){A.k--;A.p=1;}
  draw();say();showGate();ui();
 }
-function toPlay(){
+function toPlay(){ /* plays this step; when it has finished, plays it again */
  if(A.gate)return;
- if(A.play){A.play=false;A.all=false;}
+ if(A.play){A.play=false;}
  else{
-  if(A.k===STEPS.length-1&&A.p>=1){A.k=0;A.p=1;for(const id in runDone)delete runDone[id];}
-  A.all=true;
-  if(A.p>=1&&A.k<STEPS.length-1)arrive(A.k+1,true);else A.play=true;
-  if(RM&&A.play){A.p=1;A.wait=0;}
+  if(A.p>=1)A.p=0;
+  A.play=true;
+  if(RM){A.p=1;A.play=false;}
  }
  draw();say();showGate();ui();
 }
 function toReset(){
- A.k=0;A.p=1;A.play=false;A.all=false;A.gate=false;A.wait=0;for(const id in runDone)delete runDone[id];
+ A.k=0;A.p=1;A.play=false;A.gate=false;for(const id in runDone)delete runDone[id];
  draw();say();showGate();ui();
 }
-function jump(k){A.k=k;A.p=1;A.play=false;A.all=false;A.gate=false;A.wait=0;draw();say();showGate();ui();}
+function jump(k){A.k=k;A.p=1;A.play=false;A.gate=false;draw();say();showGate();ui();}
 function setMode(m){
  if(m===A.mode)return;
- A.mode=m;A.gate=false;A.play=false;A.all=false;A.wait=0;
+ A.mode=m;A.gate=false;A.play=false;
  if(m==="test"){A.k=0;A.p=1;for(const id in runDone)delete runDone[id];}
  draw();say();showGate();ui();
  try{$(".figcard").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});}catch(e){}
@@ -622,6 +626,7 @@ function say(){
  const html=A.gate?`<h3 class="sr-only">Step ${A.k+1} of ${STEPS.length}: predict what happens next</h3>`:`<h3 class="sr-only">Step ${A.k+1} of ${STEPS.length}: ${s.t}</h3><p>${s.c}</p><p class="tip"><b>Exam tip:</b> ${s.tip}</p>`+(end?`<p class="endcta"><button type="button" class="btn primary" id="totest">Test yourself</button></p>`:"");
  $("#scap").classList.toggle("short",A.gate);
  if(html!==lastCap){lastCap=html;$("#scap").innerHTML=html;}
+ const tp=$("#scap .tip");if(tp)tp.classList.toggle("on",A.p>=1);   /* the exam tip is drawn but hidden until the step has finished */
  banner();
  $("#ssvg").setAttribute("aria-label",A.gate?`Cholinergic synapse, step ${A.k+1} of ${STEPS.length}: waiting for your prediction.`:`Cholinergic synapse, step ${A.k+1} of ${STEPS.length}: ${s.t}.`);
 }
@@ -634,15 +639,8 @@ function tick(ts){
  const dt=last?Math.min(ts-last,100):0;last=ts;
  if(A.play&&A.p<1){
   A.p=Math.min(1,A.p+dt/STEPS[A.k].dur);
-  if(A.p>=1){
-   A.play=false;
-   if(A.all&&A.k<STEPS.length-1){A.wait=1700;}
-   else{say();ui();}
-  }
+  if(A.p>=1){A.play=false;say();ui();}   /* the step has finished: the exam tip appears and the animation waits for the student */
   draw();
- }else if(A.wait>0){
-  A.wait-=dt;
-  if(A.wait<=0){A.wait=0;if(A.all&&A.k<STEPS.length-1){arrive(A.k+1,true);draw();say();showGate();ui();}}
  }
  requestAnimationFrame(tick);
 }
