@@ -135,7 +135,7 @@
       },
       'tr-uracil': {
         route: 'challenge', title: 'Choosing a label',
-        intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers measured transcription in isolated nuclei by supplying radioactively labelled uracil and measuring how much was built into RNA.</p>',
+        intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers supplied isolated nuclei with labelled uracil-containing RNA nucleotides and measured how much label was incorporated into RNA.</p>',
         prompt: 'Why did they use labelled uracil rather than labelled thymine?', kind: 'choice',
         choices: [['rna', 'Uracil is found in RNA but not ordinarily DNA, so it can label newly made RNA'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
         answer: 'rna', hints: ['Which standard base is found in RNA rather than DNA?'],

@@ -12,6 +12,7 @@ if(dest==='lessons.js'){for(const [before,after] of [
 ['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.','For: nine times as many mutant colonies with chemical X, consistent with an effect on mutation.'],
 ['Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria.','There were nine times as many mutant colonies with chemical X, consistent with an effect on mutation.']]){assert(s.includes(before),before);s=s.replace(before,after);}}
 if(dest==='lessons.js'){for(const [before,after] of [
+['Researchers measured transcription in isolated nuclei by supplying radioactively labelled uracil and measuring how much was built into RNA.','Researchers supplied isolated nuclei with labelled uracil-containing RNA nucleotides and measured how much label was incorporated into RNA.'],
 ['Uracil is found in RNA but not DNA, so the label measures RNA made','Uracil is found in RNA but not ordinarily DNA, so it can label newly made RNA'],
 ['Uracil is only in RNA, so the label measures RNA made.','Uracil is a standard RNA base, so it can label newly made RNA.'],
 ['Only RNA contains uracil, so labelled uracil is built into new RNA, not DNA.','Uracil is a standard RNA base, so labelled uracil can be incorporated into new RNA.'],
