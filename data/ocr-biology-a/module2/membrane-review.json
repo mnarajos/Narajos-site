@@ -657,7 +657,7 @@
         null,
         "Rinsing removes pigment; it does not add any.",
         "Cutting bursts some cells, releasing pigment.",
-        "Some pigment is still released, so the absorbance is not zero."
+        "Pigment from cut cells can increase absorbance; forgetting to rinse does not force it to zero."
       ],
       "why": "Rinsing reduces the amount of pigment already released from cut cells before the temperature treatment starts.",
       "hintPrompt": "Consider pigment released at newly cut surfaces before the intended treatment. What else could then contribute to the colour being measured?",
@@ -698,7 +698,7 @@
       "fb": [
         null,
         "The colorimeter is not the problem here.",
-        "An uncontrolled variable makes repeats vary more, not less.",
+        "Different times confound the results; they do not necessarily change agreement between repeats.",
         "The thermometer is not affected by the timing."
       ],
       "why": "Time in the water is a variable that must be controlled. If it varies, the effect of temperature cannot be separated from the effect of time.",
