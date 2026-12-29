@@ -324,7 +324,7 @@
         null,
         "Meiosis produces haploid cells. Xylem vessel elements are specialised transport cells.",
         "The thick, red-stained walls are still there. The contents of the cells have gone.",
-        "The genes in the cells did not change. A different set of features developed."
+        "They did not take in new genes; different genes were expressed as the cells developed."
       ],
       "hint": "What is the word for a cell becoming specialised?",
       "why": "When a cell differentiates, it becomes specialised for its function. Xylem vessel elements develop thick walls and lose their contents, so water can flow through them."
@@ -353,13 +353,13 @@
       "tier": "F",
       "q": "What happens to a cell during differentiation?",
       "opts": [
-        "It gains the structures its job needs",
+        "Its structures change as it becomes specialised",
         "It divides to make two identical cells",
         "It loses its nucleus and then stops working properly",
         "It grows larger so that it can hold more cytoplasm"
       ],
       "a": 0,
-      "why": "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
+      "why": "During differentiation, cell structures change as the cell becomes adapted to its function.",
       "fb": [
         null,
         "Mitosis and cytokinesis can produce two cells; differentiation is specialisation.",
@@ -408,7 +408,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
+      "q": "A mature muscle cell in an adult does not normally become a nerve cell. Which statement explains this best?",
       "opts": [
         "Most differentiated animal cells do not become another cell type",
         "Muscle cells have no nucleus to give them instructions",
@@ -419,7 +419,7 @@
       "why": "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
       "fb": [
         null,
-        "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus.",
+        "Muscle cells are specialised and still have nuclei.",
         "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too.",
         "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
       ]
