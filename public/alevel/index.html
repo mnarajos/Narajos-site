@@ -3961,7 +3961,7 @@ function showHome(focus){
   '<exam-countdown data-course="alevel" data-layout="panel" hidden></exam-countdown>'+
   (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
  /* On the first visit the same page is already showing (.start-home). Keep it, so that nothing moves or loses a tap. */
- var shown=focus===false&&main.querySelector(".start-home"),plain=function(html){var d=document.createElement("div");d.innerHTML=html;d.querySelectorAll("exam-countdown,.cf-greet").forEach(function(x){x.remove();});return d.innerHTML.trim();};
+ var shown=focus===false&&main.querySelector(".start-home"),plain=function(html){var d=document.createElement("div");d.innerHTML=html;d.querySelectorAll("exam-countdown,.cf-greet,.cf-photo").forEach(function(x){x.remove();});return d.innerHTML.trim();};
  if(shown&&!FCRET&&plain(h)===plain(shown.innerHTML.replace(/<!--[^]*?-->/g,""))){
   shown.replaceWith.apply(shown,Array.from(shown.children));
   var opening=main.querySelector(".start-opening");if(opening)opening.remove();
