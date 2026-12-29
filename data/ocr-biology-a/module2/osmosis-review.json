@@ -421,7 +421,7 @@
       "t": "mcq",
       "hintPrompt": "What does zero mass change tell you about the tissue and solution? Consider where extra measurements would most help locate that condition.",
       "tier": "H",
-      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. How could the student locate the tissue water potential more precisely?",
+      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. How could the student improve the estimate of tissue water potential?",
       "opts": [
         "Add more concentrations near where the line crosses zero",
         "Use larger potato cylinders in every one of the solutions",
@@ -435,7 +435,7 @@
         "A shorter time can give a smaller mass change, making it harder to measure.",
         "Without a range of concentrations there is no line to read from."
       ],
-      "why": "Extra concentrations near zero mass change help locate the intercept; the stated calibration then relates that concentration to water potential."
+      "why": "Extra concentrations near zero mass change can help locate the intercept; the calibration relates that concentration to water potential."
     },
     {
       "t": "mcq",
@@ -1092,7 +1092,7 @@
     {
       "sourceIndex": 5,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
     },
     {
       "sourceIndex": 6,
@@ -1142,7 +1142,7 @@
     {
       "sourceIndex": 15,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
     },
     {
       "sourceIndex": 16,
@@ -1162,7 +1162,7 @@
     {
       "sourceIndex": 19,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
     },
     {
       "sourceIndex": 20,
@@ -1172,7 +1172,7 @@
     {
       "sourceIndex": 21,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. Extra observations near the intercept can improve an estimate; the question does not guarantee greater precision."
     },
     {
       "sourceIndex": 22,
