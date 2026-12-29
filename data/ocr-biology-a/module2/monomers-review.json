@@ -57,7 +57,7 @@
         null,
         "Condensation releases water when the molecules join.",
         "Splitting a molecule using water is hydrolysis.",
-        "Condensation joins molecules but does not split them."
+        "This option describes splitting molecules; condensation joins them."
       ],
       "why": "Condensation joins two molecules by a covalent bond and releases water. Hydrolysis uses water to split a bond.",
       "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
