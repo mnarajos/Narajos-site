@@ -1,6 +1,6 @@
 /* OCR H420 Challenge copy; source and OCR review in cell-trial.md. */
 window.OcrCellChallenge = {
-  "teaching": "<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria carry out the later stages of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plants and algae have cellulose cell walls and a vacuole; fungi have chitin walls. Cells form tissues, tissues form organs and organs form systems.</p>",
+  "teaching": "<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria carry out the later stages of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plant cells have cellulose-containing cell walls and a vacuole; fungal cell walls contain chitin. Cells form tissues, tissues form organs and organs form systems.</p>",
   "tasks": {
     "eu-fungus": {
       "route": "challenge",

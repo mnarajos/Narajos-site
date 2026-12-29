@@ -2670,13 +2670,13 @@
     {
       "id": "eukaryotic",
       "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
-      "ocr": "76bfde9d9b8f95b01bc0785519c8642bee6ba7874f7a810edaa1117af255e310",
+      "ocr": "f799148374952b1f3a7f345b3950641cc801fa4af56eb42d49bb94c2df575dcb",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "prokaryotic",
       "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
-      "ocr": "35f43b1e2207480637cc67a0a7b21807ac752a8e1c5d2aa2693a8550693ccd5d",
+      "ocr": "05c8d1c4f46b5a42db6d59fccdc005155e03974621ea194f59972e18145c291c",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {

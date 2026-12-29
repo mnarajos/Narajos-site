@@ -151,7 +151,7 @@ window.OcrCellCopy = {
           ],
           [
             "Rough ER → nucleus → Golgi → cell membrane",
-            "Proteins do not go back into the nucleus."
+            "Secreted proteins pass from the rough ER to the Golgi."
           ]
         ],
         "answer": 0,
@@ -171,7 +171,7 @@ window.OcrCellCopy = {
           ],
           [
             "Cellulose",
-            "Cellulose is in plant and algal cell walls."
+            "Plant cell walls contain cellulose."
           ],
           [
             "Murein",
@@ -468,7 +468,7 @@ window.OcrCellCopy = {
       "<b>Mitochondria</b> are the site of aerobic respiration. <b>Chloroplasts</b> (in plants and algae) are the site of photosynthesis.",
       "<b>Ribosomes</b> make proteins. <b>Rough endoplasmic reticulum</b> has ribosomes and processes proteins; <b>smooth ER</b> makes and processes lipids.",
       "The <b>Golgi apparatus</b> modifies and packages proteins and lipids into <b>Golgi vesicles</b>. For example, it adds carbohydrate to make <b>glycoproteins</b> and <b>glycolipids</b>. Ribosomes are not made in the Golgi apparatus. <b>Lysosomes</b> are membrane-bound organelles, formed from Golgi vesicles, that release hydrolytic enzymes to break down materials inside cells.",
-      "Plants and algae have a cellulose <b>cell wall</b> and a <b>cell vacuole</b>. Fungi have a cell wall made of <b>chitin</b>.",
+      "Plant cells have a cellulose-containing <b>cell wall</b> and a <b>cell vacuole</b>. Fungal cell walls contain <b>chitin</b>.",
       "In complex multicellular organisms, specialised cells are organised into tissues, tissues into organs, and organs into systems."
     ],
     "gate": "Every later topic – transport, the immune system, protein synthesis – assumes you can link an organelle to its job.",

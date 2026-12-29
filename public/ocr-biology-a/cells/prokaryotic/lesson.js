@@ -66,7 +66,7 @@ window.OcrCellCopy = {
           ],
           [
             "Mitochondria",
-            "Mitochondria are membrane-bound, so bacteria have none."
+            "Bacteria lack membrane-bound organelles such as mitochondria."
           ],
           [
             "A nucleus",
