@@ -165,7 +165,7 @@ window.OcrSpecialisedCopy = {
       "q": "Now in exam wording. What is cell differentiation?",
       "opts": [
         "A cell becoming specialised to carry out a certain function",
-        "A cell dividing by mitosis into two identical cells",
+        "A cell undergoing mitosis and cytokinesis to form two identical cells",
         "A cell changing its DNA so that it can carry out a new function",
         "A cell growing larger and copying its DNA before dividing"
       ],

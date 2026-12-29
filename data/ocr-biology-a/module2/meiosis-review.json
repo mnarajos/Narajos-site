@@ -14,7 +14,7 @@
       "Crossing over and independent assortment during meiosis generate <b>genetic variation</b> among daughter cells.",
       "From a diploid starting cell, <b>two nuclear divisions</b> normally produce <b>four haploid</b> daughter cells.",
       "In <b>meiosis I</b>, homologous chromosomes pair up and are separated. In <b>meiosis II</b>, sister chromatids are separated.",
-      "Compare with mitosis: one division normally produces two genetically identical cells with the same chromosome number as the parent cell.",
+      "Mitosis is one nuclear division; cytokinesis normally produces two genetically identical cells with the parent’s chromosome number.",
       "Before meiosis, DNA replicates in <b>interphase</b>. In <b>prophase I</b>, homologous chromosomes pair and crossing over may occur; in <b>metaphase I</b>, pairs align at the equator. Homologous chromosomes separate in <b>anaphase I</b>, and <b>telophase I</b> produces two haploid nuclei.",
       "In <b>prophase II</b> a spindle forms; in <b>metaphase II</b> chromosomes align at the equator. Sister chromatids separate in <b>anaphase II</b>; <b>telophase II</b> and cytokinesis normally produce four haploid cells."
     ],
@@ -524,7 +524,7 @@
   ],
   "photos": {},
   "challenge": {
-    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment can produce genetic variation. Mitosis has one nuclear division, normally producing two genetically identical daughter cells with the same chromosome number as the parent cell.</p>",
+    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells after two nuclear divisions and cytokinesis. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment can produce genetic variation. Mitosis has one nuclear division; cytokinesis normally produces two genetically identical daughter cells with the parent’s chromosome number.</p>",
     "tasks": {
       "me2-count": {
         "route": "challenge",
