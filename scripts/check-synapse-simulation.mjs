@@ -175,6 +175,17 @@ try {
  geo.caArrowLen.forEach(l=>assert(l<=110,`the calcium arrows are short (${l} units), not long straight lines like radiation`));
  assert.equal(geo.ca.glow,1,'presynaptic membrane is shown depolarised');
  geo.bind.flat().forEach(d=>assert(d!==null&&d>=geo.VR+4&&d<=geo.VR+8,`calcium ions sit on the vesicle membrane before the vesicles move (${d})`));
+ // Step 4 goes in turn: the ions bind (T 3 to 3.42), a short pause, the vesicles move down (3.54 to 3.82), then fuse (3.83 to 3.97).
+ const order=await page.evaluate(()=>{const Z=window.__syn,out={};
+  const still=T=>[0,1].every(d=>Math.hypot(Z.vesicleCentre(d,T)[0]-Z.VSTART[d][0],Z.vesicleCentre(d,T)[1]-Z.VSTART[d][1])<.01);
+  const bound=T=>[0,1].every(d=>{const c=Z.vesicleCentre(d,T);return [0,1,2].every(j=>{const q=Z.caAt(d,j,T);return q&&Math.abs(Math.hypot(q[0]-c[0],q[1]-c[1])-(Z.VR+6))<1.5;});});
+  out.ionsBoundBeforeMove=bound(3.43)&&still(3.43);
+  out.pause=still(3.5)&&bound(3.5)&&[0,1].every(d=>Z.fuse(d,3.5)===0);
+  out.movesThenFuses=[0,1].every(d=>Z.vesicleCentre(d,3.7)[1]>Z.VSTART[d][1]+1&&Z.fuse(d,3.7)===0);
+  out.fusedAtEnd=[0,1].every(d=>Z.fuse(d,3.995)>.99);
+  out.slow=Z.STEPS[3].dur>=5500;
+  return out;});
+ assert.deepEqual(order,{ionsBoundBeforeMove:true,pause:true,movesThenFuses:true,fusedAtEnd:true,slow:true},'step 4: the calcium ions arrive first, then the vesicles move, then they fuse');
  assert.equal(geo.fused.domes,2);assert.deepEqual(geo.fused.f,[1,1],'both vesicles have fused completely by the end of step 4');
  assert.equal(geo.fused.ca,0,'the calcium ions are not drawn once the vesicles have fused');
  assert(geo.released.every(y=>y>205),'released acetylcholine is in the cleft');
@@ -319,7 +330,12 @@ try {
  const rev=page.locator('#gfb a');assert.equal(await rev.count(),1);
  assert.equal(await rev.getAttribute('href'),'/alevel/#catchup-a6-synapse');assert.equal(await rev.getAttribute('target'),'_blank');
  assert.match(await rev.innerText(),/opens in a new tab/);
- assert.match(await page.locator('#gfb').innerText(),/Correct answer:/);
+ // The right answer is marked in the list, so the feedback does not say it again; it explains why it is right.
+ assert.equal(await page.locator('#gate .opt.right .mark').innerText(),'Correct answer');
+ {const fb=await page.locator('#gfb').innerText(),right=(await page.locator('#gate .opt.right .otext').innerText()).replace(/Correct answer\s*$/,'').trim();
+  assert(!/Correct answer/.test(fb),'the feedback does not repeat "Correct answer"');
+  assert(!fb.includes(right),'the feedback does not repeat the text of the right option');
+  assert(fb.split(/\s+/).length<75,'wrong-answer feedback is shorter than before ('+fb.split(/\s+/).length+' words)');}
  assert.equal(await page.locator('#gate .opt.wrong .mark').innerText(),'Your answer');
 
  // A failed save says so.
@@ -344,34 +360,54 @@ try {
  await page.locator('#gcheck').focus();await page.keyboard.press('Enter');
  await page.locator('#gfb .fb').waitFor();
 
- // Play with real timing. Learn: the banner shows each step, the finished step is held before the next one comes,
- // and nothing stops the animation. Test yourself: Play stops at the first question.
+ // Play and Next step with real timing. Each plays one step and stops at its end; nothing moves on by itself.
+ // The exam tip stays hidden while the step runs and appears when it has finished.
  {
   const ctx2=await browser.newContext({viewport:{width:390,height:844}});
   const p2=await ctx2.newPage();
   await p2.goto(base+PATH);await p2.waitForFunction(()=>window.__syn);
-  const watch=()=>{let last=document.querySelector('#bn').textContent+'|'+document.querySelector('#bt').textContent;
-   window.__log=[last];window.__t={};clearInterval(window.__iv);
-   window.__iv=setInterval(()=>{const z=window.__syn.A,key=document.querySelector('#bn').textContent+'|'+document.querySelector('#bt').textContent;
-    if(key!==last){last=key;window.__log.push(key);}
-    if(z.k===1&&z.p>=1&&!window.__t.end)window.__t.end=performance.now();
-    if(z.k===2&&z.p>.02&&!window.__t.next)window.__t.next=performance.now();
-    if(z.gate&&!window.__t.gate)window.__t.gate=performance.now();},40);};
-  await p2.evaluate(watch);
+  const tipOn=()=>p2.evaluate(()=>{const t=document.querySelector('#scap .tip');return !!t&&getComputedStyle(t).visibility==='visible'&&+getComputedStyle(t).opacity>.9;});
+  const tipBox=()=>p2.evaluate(()=>{const t=document.querySelector('#scap .tip').getBoundingClientRect();return Math.round(t.height);});
+  assert.equal(await tipOn(),true,'the first look at step 1 is a finished step, so its exam tip shows');
+  // Next step: plays step 2 and stops at its end.
+  await p2.locator('#snext').click();
+  assert.equal(await p2.evaluate(()=>window.__syn.A.k),1);
+  assert.equal(await p2.locator('#splay').innerText().then(t=>/Pause/.test(t)),true,'while a step plays the button reads Pause');
+  await p2.waitForTimeout(600);
+  assert.equal(await tipOn(),false,'the exam tip is hidden while the step runs');
+  const h1=await tipBox();
+  await p2.waitForFunction(()=>window.__syn.A.p>=1,null,{timeout:10000});
+  await p2.waitForFunction(()=>{const t=document.querySelector('#scap .tip');return getComputedStyle(t).visibility==='visible'&&+getComputedStyle(t).opacity>.9;},null,{timeout:3000}).catch(()=>{});
+  assert.equal(await tipOn(),true,'the exam tip shows when the step has finished');
+  assert.equal(await tipBox(),h1,'the tip keeps its space while hidden, so nothing jumps when it appears');
+  assert.match(await p2.locator('#splay').innerText(),/Play/);
+  await p2.waitForTimeout(2500);
+  assert.deepEqual(await p2.evaluate(()=>({k:window.__syn.A.k,play:window.__syn.A.play,p:window.__syn.A.p})),{k:1,play:false,p:1},'Learn: a finished step waits; the next one does not start by itself');
+  // Play replays the step that is showing, and stops at its end.
   await p2.locator('#splay').click();
-  await p2.waitForFunction(()=>window.__t.next,null,{timeout:20000});
-  let r=await p2.evaluate(()=>({log:window.__log,hold:window.__t.next-window.__t.end,gate:window.__syn.A.gate,mode:window.__syn.A.mode}));
-  assert.deepEqual(r.log,['Step 1 of 10|The structures','Step 2 of 10|An action potential arrives','Step 3 of 10|Calcium ion channels open'],'Learn: Play shows step 2 in the banner, then goes straight on to step 3');
-  assert(r.hold>=1500,`Learn: the finished step is held for about 1.7 seconds before the next one (${Math.round(r.hold)} ms)`);
-  assert.equal(r.gate,false,'Learn: Play is not stopped by a question');
-  await p2.locator('#splay').click(); // pause
+  assert.equal(await p2.evaluate(()=>window.__syn.A.p<.5&&window.__syn.A.play),true,'Play on a finished step plays it again from its start');
+  assert.equal(await tipOn(),false,'the tip hides again while the step replays');
+  await p2.waitForFunction(()=>window.__syn.A.p>=1,null,{timeout:10000});
+  await p2.waitForTimeout(2500);
+  assert.deepEqual(await p2.evaluate(()=>({k:window.__syn.A.k,play:window.__syn.A.play})),{k:1,play:false},'Learn: Play does not go on to step 3');
+  // Pause part way, then Play carries on from there.
+  await p2.locator('#snext').click();
+  await p2.waitForTimeout(900);
+  await p2.locator('#splay').click();
+  const mid=await p2.evaluate(()=>({k:window.__syn.A.k,p:window.__syn.A.p,play:window.__syn.A.play}));
+  assert.equal(mid.k,2);assert(mid.p>0&&mid.p<1&&!mid.play,'Pause stops the step part way');
+  await p2.waitForTimeout(500);
+  assert.equal(await p2.evaluate(()=>window.__syn.A.p),mid.p,'a paused step does not move');
+  await p2.locator('#splay').click();
+  await p2.waitForFunction(()=>window.__syn.A.p>=1,null,{timeout:10000});
+  assert.equal(await p2.evaluate(()=>window.__syn.A.k),2);
+  // Test yourself: Next step stops at the question; Play is off while a question is open.
   await toTest(p2);
-  await p2.evaluate(watch);
-  await p2.locator('#splay').click();
-  await p2.locator('#gate').waitFor({timeout:20000});
-  r=await p2.evaluate(()=>({log:window.__log,hold:window.__t.gate-window.__t.end}));
-  assert.deepEqual(r.log,['Step 1 of 10|The structures','Step 2 of 10|An action potential arrives','Step 3 of 10|Predict what happens next'],'Test: Play shows step 2 in the banner, then step 3 as a question');
-  assert(r.hold>=1500,`Test: the finished step is held for about 1.7 seconds before the question (${Math.round(r.hold)} ms)`);
+  await p2.evaluate(()=>window.__syn.at(1,1));
+  await p2.locator('#snext').click();
+  await p2.locator('#gate').waitFor({timeout:5000});
+  assert.equal(await p2.evaluate(()=>window.__syn.A.k),2);
+  assert.equal(await p2.locator('#bt').innerText(),'Predict what happens next');
   assert.equal(await p2.locator('#splay').isDisabled(),true);
   await ctx2.close();
  }
