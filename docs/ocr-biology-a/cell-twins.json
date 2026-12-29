@@ -2796,13 +2796,13 @@
     {
       "id": "module2-water",
       "aqa": "2ada874fa085cd52d75170d4acdb0fa84929399a598a4a3f577f3174283f2444",
-      "ocr": "7dd5f58685157182beb2b1de41c592865e035dde2a5348226bbda29e57d23f28",
+      "ocr": "bd657f51464e01163f37b7a76d1c2724e43e657f4c95a156547aec43ead9eb31",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "module2-replication",
       "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
-      "ocr": "6f7a5b29666f3a955cad90012e887f03159f2bcb1552f8a2c839bb7ad33cbebb",
+      "ocr": "85d1414737ceb3ca83baf9995f0addc789aba0faf86bb4e15ad019970d3035e1",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {

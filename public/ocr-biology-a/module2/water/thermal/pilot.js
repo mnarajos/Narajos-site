@@ -52,7 +52,7 @@
     previousTask:{'water-compare':'water-heating','water-claim':'water-compare'},
     routeInfo:{challenge:{title:'Challenge',description:'Use measurements to explain temperature changes.',first:'water-heating'}},
     singleReteach:true,
-    targetedTeaching:()=>'<p>Specific heat capacity describes how much energy is needed to raise the temperature of a given mass. Specific latent heat of vaporisation describes the energy needed to evaporate a given mass. Sweating cools when water evaporates, because energy is transferred from the skin.</p>',
+    targetedTeaching:()=>'<p>Specific heat capacity is the energy needed to warm 1 kg by 1 °C. Specific latent heat of vaporisation is the energy needed to evaporate 1 kg without changing its temperature. Sweating cools when water evaporates, because energy is transferred from the skin.</p>',
     reteachTarget:()=> 'water-heating',
   });
   window.OcrWaterThermalEvidence = pilot;
