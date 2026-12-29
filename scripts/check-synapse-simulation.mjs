@@ -318,7 +318,8 @@ try {
   const ctx2=await browser.newContext({viewport:{width:390,height:844}});
   const p2=await ctx2.newPage();
   await p2.goto(base+PATH);await p2.waitForFunction(()=>window.__syn);
-  const watch=()=>{window.__log=[];window.__t={};let last='';clearInterval(window.__iv);
+  const watch=()=>{let last=document.querySelector('#bn').textContent+'|'+document.querySelector('#bt').textContent;
+   window.__log=[last];window.__t={};clearInterval(window.__iv);
    window.__iv=setInterval(()=>{const z=window.__syn.A,key=document.querySelector('#bn').textContent+'|'+document.querySelector('#bt').textContent;
     if(key!==last){last=key;window.__log.push(key);}
     if(z.k===1&&z.p>=1&&!window.__t.end)window.__t.end=performance.now();
