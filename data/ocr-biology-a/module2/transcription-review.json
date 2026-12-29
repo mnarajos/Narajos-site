@@ -212,7 +212,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "Two students answer a question on transcription in a eukaryotic cell. Which answer is more accurate?",
+      "q": "Two students describe transcription of a eukaryotic protein-coding gene containing introns. Which answer is more accurate?",
       "cards": [
         "Hydrogen bonds between the bases break and one strand acts as a template. Free DNA nucleotides pair by complementary base pairing, and DNA polymerase joins them together to form a molecule of mRNA.",
         "Hydrogen bonds break and one DNA strand acts as a template. Free RNA nucleotides pair by complementary base pairing. RNA polymerase joins them, forming pre-mRNA, which is spliced to remove introns."
@@ -233,7 +233,7 @@
         "B is shorter, so it has fewer marks"
       ],
       "a2": 0,
-      "why": "Transcription uses free RNA nucleotides and RNA polymerase; in eukaryotes, pre-mRNA is spliced.",
+      "why": "Transcription uses free RNA nucleotides and RNA polymerase; this gene’s pre-mRNA is spliced.",
       "hint": "Check whether the scientific terms and their relationships are used correctly."
     },
     {
@@ -290,7 +290,7 @@
         "The difference given here is explained by splicing out introns.",
         "A codon and a DNA triplet are both three bases."
       ],
-      "why": "In eukaryotes, pre-mRNA contains introns. Splicing removes them and joins the exons."
+      "why": "In this example, splicing removes the introns and joins the exons."
     },
     {
       "t": "mcq",

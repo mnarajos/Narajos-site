@@ -40,7 +40,7 @@
       "q": "Put the steps of translation in order.",
       "items": [
         "mRNA attaches to a ribosome",
-        "A tRNA with a complementary anticodon brings its amino acid to the first codon",
+        "A tRNA with a complementary anticodon brings its amino acid to the start codon",
         "A second tRNA binds to the next codon",
         "A peptide bond forms between the two amino acids",
         "The ribosome moves along to the next codon",
@@ -275,7 +275,7 @@
     {
       "t": "flow",
       "tier": "H",
-      "q": "Complete the flow diagram of protein synthesis from a eukaryotic gene containing introns.",
+      "q": "Complete the flow diagram of protein synthesis from a eukaryotic nuclear gene containing introns.",
       "steps": [
         "RNA polymerase joins {RNA nucleotides} complementary to the template strand of DNA",
         "Pre-mRNA is {spliced} to remove introns",
@@ -290,7 +290,7 @@
         "codons",
         "Hydrogen bonds"
       ],
-      "why": "Transcription happens in the nucleus and translation at ribosomes in the cytoplasm. Most prokaryotic protein-coding mRNA does not need eukaryotic pre-mRNA splicing."
+      "why": "For this nuclear gene, transcription is in the nucleus and translation is at ribosomes in the cytoplasm. Most prokaryotic protein-coding mRNA does not need eukaryotic pre-mRNA splicing."
     }
   ],
   "photos": {},
