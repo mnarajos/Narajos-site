@@ -75,7 +75,7 @@
         "Osmosis is about water, not solute.",
         "Osmosis is passive and does not use ATP."
       ],
-      "why": "Higher (less negative) ψ → lower (more negative) ψ, across a partially permeable membrane."
+      "why": "Net water movement is from higher to lower water potential, across a partially permeable membrane."
     },
     {
       "t": "mcq",
@@ -369,7 +369,7 @@
         "This is the wrong way round.",
         "Cell size does not decide the direction of osmosis."
       ],
-      "why": "Osmosis is the net movement of water from a higher (less negative) to a lower (more negative) water potential across a partially permeable membrane.",
+      "why": "Osmosis is the net movement of water from higher to lower water potential across a partially permeable membrane.",
       "seq": "wpdir",
       "alt": "r2-a2-osmosis",
       "altv": 1
