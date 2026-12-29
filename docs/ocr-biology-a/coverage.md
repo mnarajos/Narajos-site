@@ -55,7 +55,7 @@ the examples and virtual tasks do not establish practical endorsement.
 | (h) Triglycerides and phospholipids, saturated and unsaturated fatty acids | [Lipids](/ocr-biology-a/module2/lipids/): component structures and C=C distinction. | — |
 | (i) Triglyceride synthesis and breakdown by ester bonds | Lipids: condensation and hydrolysis. | — |
 | (j) Triglyceride, phospholipid and cholesterol properties and functions, including hydrophobic/hydrophilic regions and energy content | Lipids: storage, bilayers and cholesterol; [membranes](/ocr-biology-a/module2/membranes/) develops membrane context. | The specification expects application in prokaryote and eukaryote contexts, not a claim that cholesterol occurs in every membrane. |
-| (k) General amino-acid structure | [Proteins](/ocr-biology-a/module2/proteins/): common structure and R groups. | — |
+| (k) General amino-acid structure | [Proteins](/ocr-biology-a/module2/proteins/): central carbon bonded to an amino group, a carboxyl group, hydrogen and an R group. | — |
 | (l) Peptide-bond formation and breakdown | Proteins: condensation and hydrolysis. | — |
 | (m) Primary, secondary, tertiary and quaternary structures; hydrogen, ionic and disulfide bonds and hydrophobic/hydrophilic interactions | Proteins: all named levels and interactions. | — |
 | (n) Globular proteins, including conjugated haemoglobin with prosthetic group, named enzyme and insulin | Proteins: haemoglobin/haem, amylase and insulin. | — |
@@ -63,7 +63,9 @@ the examples and virtual tasks do not establish practical endorsement.
 | (p) Key inorganic ions and their symbols | Water and ions: Ca²⁺, Na⁺, K⁺, H⁺, NH₄⁺, NO₃⁻, HCO₃⁻, Cl⁻, PO₄³⁻ and OH⁻, with roles. | — |
 | (q) Biuret, Benedict’s reducing/non-reducing sugars, iodine and emulsion tests | [Biochemical tests](/ocr-biology-a/module2/tests/): named tests, interpretation and controls. | Real practical work needs to be arranged and assessed separately. |
 | (r) Quantitative solution concentration, including colorimetry | Biochemical tests: dilution, colorimeter and calibration; linked glucose-calibration activity. | Modelled readings are not experimental data or PAG sign-off. |
-| (s)(i–ii) Paper and thin-layer chromatography; Rf; practical investigation and application to proteins, carbohydrates, vitamins and nucleic acids | [Chromatography](/ocr-biology-a/module2/chromatography/): paper/TLC principles, Rf, pigment practical and other named contexts. | Real investigation remains separate; the worked example uses pigments. |
+| (s)(i–ii) Paper and thin-layer chromatography; Rf; practical investigation and application to proteins, carbohydrates, vitamins and nucleic acids | [Chromatography](/ocr-biology-a/module2/chromatography/): paper/TLC principles, Rf, pigment practical and an amino-acid example; proteins, carbohydrates, vitamins and nucleic acids are named as applications. | The interactive practical uses pigments; real investigation remains separate. |
+
+For the non-pigment example, the [OCR H420/01 June 2025 examiner report](https://www.ocr.org.uk/Images/752106-examiners-report-biological-processes.pdf) distinguishes ninhydrin for amino-acid chromatography from chloroplast-pigment chromatography. The amino-acid structure is also practised in the proteins Revise bank.
 
 ### Working OCR lesson sweep: 2.1.3 nucleotides and nucleic acids
 

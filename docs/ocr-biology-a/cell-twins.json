@@ -2474,6 +2474,192 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "1220b0ec44e7f3ed543d10e108810b02edcfb128cb80f7f5ea79fe7b209cc6e9",
       "reason": "Owner-approved OCR-only wording and lesson review; the AQA twin needs separate review rather than an automatic change."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "bc273afaea59a052cab5acacd9090e5d5cbb884728e782aa6863f22c121cdbaf",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
+      "ocr": "2fcecd9fa543bcbf3481692d9dbf50a82d46db0211b611505df61e4833be6e78",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
+      "ocr": "f5a45e4d3a8fe3945065dc98156fff0298bc48f79d219299224ee871edea2114",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "d14c89b1d1b6c2262352514865aa60b74a3de9c44ee526c16fcea324d758bfc7",
+      "ocr": "01ecb87c99163d850942cfdd262b89d3c33ba7e20906c00917cb60a601958e8e",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "5542ed3cf45415c2b9adbced5b1dda907fc4fe2a027b1caddaadd5c65ef40b86",
+      "ocr": "7d6e9e95a78d55cd21cb956de897bdd25a5dd81f17ce1050d95bbc16036741fd",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "976593ab3201d40b4eec759214259d05e0f13482e12dc89494838a05acdf0d42",
+      "ocr": "f1a3aafdc828268a70698cfea3131d13adfd361b312b03e37277a046ba6c4a3a",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "dde0660bfb1c85b39a0ffb099feaec086abeef34a8cd299536dafbc42eab84bc",
+      "ocr": "4555eff0942b5304b065c2e8ae0069d957e14cd687d16eee7e48765049eb3258",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "0b451ca2c8dc43271851cf8a080b2e9c4baec85cbb9893902f2fd86bb4473737",
+      "ocr": "5179e9219e021229b15fd751b15bf5f465565a6552a7683496ad5db9610e61de",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "b5df50ee7faf484664fab8e224caf5e7b190c43ed280c26fa285fd8e8979ae2c",
+      "ocr": "9224f60d199b124b29e8726276843bddbcb1d546372d168be9dce19118d0571e",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "b4446f97ba8bd63f7929cc55a8bdee7ba71dd618d485192d329d9b707e7f20d1",
+      "ocr": "a98e8f5a8aabfef982e81e3e1c4564aa50f8c5c0ee1d29bcc51b85f13b0e524f",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "a9532d9fed3421cd319caf809062aba6f1b02aca6c6257cc5b58168c3a3d02c6",
+      "ocr": "9ec08669fc773f111a48b74887b4f080f4f78445852788ae770dfea341208c96",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "d6fc74cb8dddcba4eda87e8e5c84522e62f109c5c75e167c5fcade690f17f43f",
+      "ocr": "4dd7b554c5474beabec2f07835fcdcdc50f4cd5fddca1ffd7a9f4d6b95eb01e5",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "9f4c854a67f0ee977feb4d47535927cc04c617c3b57e63884a4a042b60881b6a",
+      "ocr": "ea2378dc23baf2c5aa6e1420834a6abdc6e47a9e0582ea4468b568bce2888e39",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "d48fb4ca6a5cfbd24ba89ec35b22c3b6f8a9f216fba31210007dd1b5451bbec4",
+      "ocr": "3d298d412e1428b7cbbe7aa977dddd7231ea63893c8e213179adc987dba2c9ea",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "a4a5e61d78ec78ac4fdcfb1dd4f6fca710367bf49666a7faaeabb15aaff67b6c",
+      "ocr": "0e06455071f146bd6c2b4641494c30d6533d15c6a086e09849657bf9b41f181c",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "ea0bd3ae548a8ebdf5a856de6f1a24a8a823c12646ded24774c72c55e576aaa5",
+      "ocr": "dbf9746182d70cb2631ad8bae474d90e4623f48213de7da8c138939322cbf1b9",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "9ad8abee9b7dab5b2efa09a83b4e0bc9c9117df14efe63b0511c5e36b0e650c0",
+      "ocr": "299ee5ddc8ae1616fc368ae9cd1c84fceda9679c169388d9d1e80c4a7c5f292b",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "832aee2436b83ca96f16756296a8d3de2750583fea1cfce30d918f98624801a1",
+      "ocr": "b60050985b654c9dda72721257aa5efaea1585a7d1973e9c01702d0c180c9975",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "7a7638cc9623f5866b988f1fbb7342abbb87134630d36a79094b5f53e26b3373",
+      "ocr": "adb8834e5047625774a185cbd38cf5b5cc0df1a58cc66946536265b98019dba2",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "b2de6f6ce3582ebeea0c07a70112ec4ca0345953535bb38a803fb051087fbc4f",
+      "ocr": "8c593f70ec5bf315e12f8dfbe4698da90bef209ffed6a9760950f6be48236cf5",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3235fe2766c7e402518a198916541e34ffb15f05ad1a923d1fc50a8b529afa66",
+      "ocr": "a4526b5e5972b336c75a4dcdaba4c3052cfcfdd048f316fc6a9b931a2239f414",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "5a732474448d5c86d9b81e1735ac23f28b999abbcf21959d4d2e084d77208be5",
+      "ocr": "7f39198e3c84c22fbacad78436eb13ca9dd0a8d0800480452f83dfef3693239d",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "2ada874fa085cd52d75170d4acdb0fa84929399a598a4a3f577f3174283f2444",
+      "ocr": "ebac51f736d4c2b02c7b4e67ed2e23929595d799c3a60754649a5a3f03526983",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
+      "ocr": "20691f2175fd9f854ea647d995af67000918ca2476890a6121dd0e7300290414",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "922c23523813be44dccf51c3ea138d5e32dea486203455c097ba4f3cded1efbb",
+      "ocr": "7c1a410e3abef31ee21ac6ca6ca05477a933b626b77af11ff55635838827d607",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "e1e361e69a826fe10545a461e3c37cad1b83c046deb1c2664b2d9ac4e9b808d2",
+      "ocr": "71dbe4e04154d78b3691aca7d83aeabf9247eafba5f66019e711520365d2521a",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "1ade778260660bc93725ab76b239d78c8e8251dcca611e19545420f2a837788a",
+      "ocr": "c49d6f2a50161ac972a97919da0d9a36c4b55b31da9cba5e8e775fea40360759",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
+      "ocr": "8e8ee5aaf97ffa27ec4f17b2b33d0101a3ad4394dc8da5d7a56c3c7d85c8f2fd",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
+      "ocr": "2c080c74670e02aad345501f117629bdc6db042b6beb1cb7323e9c8d3809db06",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
+      "ocr": "03bc8c7b79cc5e81098f0cf6a7d010693b768963be37709159d569debec61f43",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
+      "ocr": "5b203a4f41ad48203cb709dc7c33f127621155dfaee199c0d6c1fe92a693c442",
+      "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
     }
   ]
 }

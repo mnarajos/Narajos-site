@@ -6,7 +6,7 @@ window.OcrChromatographyCopy = {
     "spec": "OCR H420 2.1.2(s)",
     "needs": [],
     "key": [
-      "Chromatography can be used to separate biological molecules. Leaf pigments provide one example; proteins, carbohydrates, vitamins and nucleic acids can also be studied.",
+      "Chromatography separates biological molecules, such as leaf pigments, proteins, carbohydrates, vitamins and nucleic acids. For example, amino acids from a protein hydrolysate can be separated on paper and revealed using ninhydrin.",
       "Grind the leaves with a solvent (such as propanone) to extract the pigments. Spot the extract repeatedly on a pencil <b>origin line</b>, drying between spots.",
       "Place the paper in a solvent, with the origin <b>above</b> the solvent level. Remove before the solvent reaches the top and mark the <b>solvent front</b>.",
       "<b>Rf = distance moved by the pigment ÷ distance moved by the solvent</b>, both measured from the origin. Use the centre of the pigment spot. Compare with reference pigments run under the same conditions to help identify a pigment.",
