@@ -218,21 +218,21 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What do phloem sieve tubes transport?",
+      "q": "Which substance is transported in phloem sieve tubes?",
       "opts": [
         "Dissolved sugars",
-        "Water and mineral ions",
-        "Oxygen and carbon dioxide",
-        "Grains of starch"
+        "Grains of starch",
+        "Cellulose fibres",
+        "Whole chloroplasts"
       ],
       "a": 0,
       "fb": [
         null,
-        "Water and mineral ions are carried in the xylem.",
-        "Gases move in and out of leaves by diffusion, not in the phloem.",
-        "Starch does not dissolve, so it cannot be transported – sugars are."
+        "Starch is insoluble; phloem transports dissolved sugars.",
+        "Cellulose forms part of plant cell walls.",
+        "Chloroplasts are cell organelles, not substances carried in phloem sap."
       ],
-      "why": "Phloem carries dissolved sugars around the plant. Xylem carries water and mineral ions."
+      "why": "Phloem sap carries dissolved sugars in water, along with other solutes."
     },
     {
       "t": "mcq",
@@ -266,7 +266,7 @@
       "a": 0,
       "fb": [
         null,
-        "Sugars are moved in the phloem, not the xylem.",
+        "Phloem is the main tissue transporting sugars; this question is about water movement in xylem.",
         "Osmosis requires a partially permeable membrane, but the mature xylem vessel elements have lost their cell contents and membranes.",
         "Mineral ions are absorbed from the soil, not made in the xylem."
       ],
@@ -614,7 +614,7 @@
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/01 October 2021 Q20(e) credits water entering phloem and bulk transport of sucrose; water is not exclusive to xylem."
     },
     {
       "position": 6,
