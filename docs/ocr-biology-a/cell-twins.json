@@ -2754,7 +2754,7 @@
     {
       "id": "module2-mitindex",
       "aqa": "ea0bd3ae548a8ebdf5a856de6f1a24a8a823c12646ded24774c72c55e576aaa5",
-      "ocr": "f676ab672941d90823ae8ce445de8a9d9e50cf5e4f66cad62c8828137e1165c9",
+      "ocr": "94f19f120efb702b36ee6ffad5fedc6c348c713d7904470176fbf729f9fade44",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
@@ -2826,13 +2826,13 @@
     {
       "id": "module2-stem-cells",
       "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
-      "ocr": "46200d24c4cc53bebbd8bd3cc701d591287aada5093a5c412ffbd5459d2e7b44",
+      "ocr": "8323225bf210f3469007c9c68e7614e87031be3b1e9f709b46ccb49bfe7b248a",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "module2-specialised-cells",
       "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
-      "ocr": "c5d4f8ea7d0237b6631581be9b9c733d022639badcb693e1e49cf7f20cec83ae",
+      "ocr": "9dd51e3d42bc4da4cab6cb393a5aa0ab441df1a47bbfe46dc6ca8dae8562f54e",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
