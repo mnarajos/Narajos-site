@@ -32,12 +32,12 @@ const pages = {
   'laboratory-results': (set, v, n, sf3) => {
     assert.equal(n('one'), n('um') / n('epu'));
     assert.equal(n('size'), n('cell') * n('one'));
-    assert.equal(n('rf'), sf3(n('spot') / n('front')));
-    assert.equal(v.aa, { 0.25: 'Glycine', 0.42: 'Valine', 0.6: 'Leucine' }[n('rf')], `${set}: the Rf value matches Table 1`);
     assert.equal(n('pct'), sf3(0.5 / n('vol') * 100));
     assert.equal(n('pip'), sf3(0.05 / n('vol') * 100));
-    assert.equal(n('par'), sf3(n('inf') / n('tot') * 100));
-    assert.ok(n('par2') < n('par'));
+    const readings = [1, 2, 3, 4].map(i => n('r' + i)), odd = Number(v.odd.split(' ')[1]) - 1;
+    const rest = readings.filter((x, i) => i !== odd), mean = rest.reduce((a, b) => a + b, 0) / 3;
+    assert.equal(n('mean'), Number(mean.toFixed(2)));
+    assert.ok(rest.every(x => Math.abs(x - mean) < 0.05) && Math.abs(readings[odd] - mean) > 0.2, `${set}: one clear anomaly`);
   },
   'specialised-diets': (set, v, n, sf3) => {
     assert.equal(n('need'), Math.round(n('mass') * 14) / 10);
