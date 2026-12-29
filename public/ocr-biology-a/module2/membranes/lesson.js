@@ -130,7 +130,7 @@ window.OcrCellCopy = {
         "prompt": "What does cholesterol do in a membrane?",
         "options": [
           [
-            "Helps stabilise the phospholipid bilayer",
+            "Helps regulate membrane fluidity",
             ""
           ],
           [
@@ -147,7 +147,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Cholesterol helps stabilise membranes; its effect on fluidity depends on temperature.",
+        "why": "Cholesterol regulates membrane fluidity; its effect depends on temperature.",
         "hints": [
           "How might a molecule between phospholipids affect their movement?"
         ]
