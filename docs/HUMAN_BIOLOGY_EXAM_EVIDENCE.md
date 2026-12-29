@@ -437,3 +437,13 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: took five icon pictures off F171 lessons (journey plan, care timeline, reflux with meal and bed, fastener aid, examination icons); the lesson text already makes each point.
 - 2026-12-27: two-antibodies challenge revised so both antibodies increase uptake and only P neutralises (example data).
 - 2026-12-27: snake bite question gained a second part on antivenom; MRSA, TB, Histoplasma and urine pictures redrawn; four pictures removed.
+
+### More State and Outline short answers, and stronger wrong options (29 December 2026)
+
+An audit of the bank on 29 December (project note `four-way-audit-29-dec-2026`) found that 114 of the 188 written F170 questions said "Explain", 4 said "State" and 5 said "Outline". Ten F170 sections and eight F171 sections had no question that asked pupils to state, outline or name.
+
+`public/human-biology/state-outline-short-answers.js` adds 48 questions of 2 to 4 marks: 28 for F170 (sections 1.1.2, 1.1.3, 1.2.1, 2.1.3, 2.2.1, 3.1.1, 3.3.1, 3.3.2, 4.1.2 and 4.1.5) and 20 for F171 (1.2.2, 1.3.1 for signs and symptoms, 2.1, 3.1, 3.2.1, 4.2.1, 4.2.2 and 5.1.2). They use the builders in `f170-short-answers.js` and appear under "State and outline" on the "1- to 4-mark questions" pages. Each was written from the specification's content list for its section (version 8) and the wording of the course's own lessons; none is taken from a paper. No hints or sentence starters were added in `scaffolds-f170-f171.js`: each question carries one cue.
+
+Not included, because no question was written: statutory medicals for employees (4.2.1) and the order of the stages of analytics (5.1.2, where OCR's own materials disagree).
+
+Twelve Challenge choose-one questions in `lesson-sets-f170.js` and `lesson-sets-f171.js` had wrong options that could be ruled out without the biology (for example "Both have MRSA", or "Antibiotics make viruses grow"). Those options were replaced with common errors, each with its own feedback. The questions, correct answers and option positions are unchanged. This is a first batch: 45 choose-one questions carry the stretch label in F170 and F171, and the other choose-one questions were not reviewed.
