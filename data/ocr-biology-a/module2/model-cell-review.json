@@ -337,11 +337,11 @@
       "fb": [
         null,
         "Oxygen moves into the blood by diffusion. This does not use ATP.",
-        "A larger volume would reduce the surface area to volume ratio.",
+        "Capillaries carry blood, helping maintain a concentration gradient.",
         "The capillaries are just below the skin, so the diffusion pathway is short."
       ],
       "hint": "What does the blood do with the oxygen? How does this affect diffusion?",
-      "why": "The blood carries oxygen away from the skin. The oxygen concentration in the blood near the skin stays low, so the concentration gradient stays steep and oxygen diffuses in faster."
+      "why": "Blood carries oxygen away from the skin, helping maintain a concentration gradient for diffusion into the blood."
     },
     {
       "t": "mcq",
