@@ -1,13 +1,15 @@
 /* Measuring cheek cells with an eyepiece graticule (OCR Human Biology F173, lesson 2.1).
    At ×400 in this drawing, 40 eyepiece units = 100 µm, so one eyepiece unit = 2.5 µm (set for practice: the photograph has no measured scale).
-   Photograph: Mulletsrokk, Cheekcells stained, CC BY-SA 3.0. */
+   Photographs: the author's own. Magnification was not recorded, so each is sized from a typical cheek cell width (an estimate). */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', X0 = 15, D = 7.5, EPU = 2.5;
-  /* Cell edges measured on the 880 × 660 photograph, at the height of each nucleus. */
+  /* Each photograph is cropped and sized so the cell's left edge is at x = 25 and its width matches. */
+  var LEFT = 25;
   var CELLS = [
-    { name: 'A', left: 270, y: 334, width: 24, from: [232, 372], label: [252, 402] },
-    { name: 'B', left: 300, y: 247, width: 27, from: [226, 196], label: [285, 178] }
+    { name: 'A', y: 135, width: 20, from: [8, 235] },
+    { name: 'B', y: 92, width: 24, from: [12, 250] },
+    { name: 'C', y: 125, width: 22, from: [8, 245] }
   ];
   var DIV = 7.7, turn = 0, width = CELLS[0].width, pos, scale, drag = null;
   var $ = function (id) { return document.getElementById(id); };
@@ -49,24 +51,22 @@
   }
   function place(x, y) {
     var c = CELLS[turn];
-    pos = { x: Math.max(100, Math.min(420, x)), y: Math.max(175, Math.min(415, y)) };
+    pos = { x: Math.max(0, Math.min(100, x)), y: Math.max(40, Math.min(270, y)) };
     scale.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ')');
-    $('lined').textContent = Math.abs(pos.x - c.left) <= 4 && Math.abs(pos.y - c.y) <= 16 ? '0 is on the left edge. Now read the right edge.' : '';
+    $('lined').textContent = Math.abs(pos.x - LEFT) <= 4 && Math.abs(pos.y - c.y) <= 16 ? '0 is on the left edge. Now read the right edge.' : '';
   }
   function cell() {
     var svg = $('cellview'), c = CELLS[turn];
     width = c.width;
     svg.textContent = '';
-    add(svg, 'image', { href: '/assets/micrographs/human-cheek.webp', width: 880, height: 660 });
-    CELLS.forEach(function (k) {
-      add(svg, 'circle', { cx: k.label[0], cy: k.label[1], r: 11, fill: k === c ? '#111' : '#fff', stroke: '#111' });
-      add(svg, 'text', { x: k.label[0], y: k.label[1] + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: k === c ? '#fff' : '#111' }, k.name);
-    });
+    add(svg, 'image', { href: '/assets/micrographs/own-cheek-' + c.name.toLowerCase() + '.webp', width: 345, height: 285 });
+    add(svg, 'circle', { cx: 325, cy: 20, r: 13, fill: '#111', stroke: '#fff' });
+    add(svg, 'text', { x: 325, y: 25, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#fff' }, c.name);
     scale = scaleGroup();
     svg.appendChild(scale);
     place(c.from[0], c.from[1]);
-    svg.setAttribute('aria-label', 'Photograph of stained cheek cells with a movable eyepiece scale. Measure cell ' + c.name + '. Use the arrow keys or the buttons to move the scale.');
-    $('task').textContent = 'Measure cell ' + c.name + '.';
+    svg.setAttribute('aria-label', 'Photograph of a stained cheek cell with a movable eyepiece scale. Measure cell ' + c.name + '. Use the arrow keys or the buttons to move the scale.');
+    $('task').textContent = c.name === 'C' ? 'Measure the top cell, C.' : 'Measure cell ' + c.name + '.';
     $('words').textContent = 'With 0 on the left edge of cell ' + c.name + ', its right edge is at mark ' + c.width + '.';
   }
   function point(e) {
