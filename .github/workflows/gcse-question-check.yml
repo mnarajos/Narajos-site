@@ -11,7 +11,7 @@ on:
       - 'public/assets/gcse-*'
   pull_request:
     paths:
-      - '.github/site-health/gcse-questions.mjs'
+      - '.github/site-health/keystone-questions.mjs'
       - '.github/site-health/report.mjs'
       - '.github/workflows/gcse-question-check.yml'
 
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save playwright@1.57.0
-      - run: node .github/site-health/gcse-questions.mjs
+      - run: node .github/site-health/keystone-questions.mjs gcse
         env:
           HOME: /root
           GITHUB_TOKEN: ${{ github.event_name != 'pull_request' && github.token || '' }}
