@@ -26,5 +26,7 @@ replace("Distilled water has the highest possible water potential, 0 kPa: higher
 replace('In a solution of this concentration, the cylinders would neither gain nor lose mass.','In this model, the mean mass change at this concentration is approximately zero; individual cylinders can differ.');
 replace('A heavier cylinder gains or loses more grams in the same solution.','In this model, a heavier cylinder generally gains or loses more grams in the same solution.');
 replace('Longer times give larger changes.','Different soaking times can change the measured mass change.');
+replace('No conclusion is possible, because the standard deviations are different','No conclusion is possible, because the standard deviations are the same');
+replace('Different spreads do not stop you comparing the means.','Matching spreads do not stop you comparing the means.');
 assert(!/\bAQA\b|Required practical 3|\(RP3\)/.test(html),'AQA-specific label remains');assert(html.includes('narajos.ocr-a.biology.osmosis.simulation.v1'));
 const dir='public/ocr-biology-a/module2/osmosis/practical/',path=dir+'index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(path,'utf8'),html,'OCR water simulation is stale');console.log('OCR water simulation matches the copied source and declared adaptations.');}else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);console.log('Generated hidden OCR water simulation from the complete copied source.');}
