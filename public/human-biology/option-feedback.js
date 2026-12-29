@@ -1,4 +1,4 @@
-/* Feedback for wrong options in single-answer Human Biology questions.
+/* Feedback for wrong options in single-answer and choose-two Human Biology questions.
    Each entry lists, for one question, the start of a wrong option's text and the line shown when
    a learner chooses that option. Lines say why the option fails and do not give the correct answer,
    so they are safe to show before Help. Matching by the start of the text keeps each line with its
@@ -447,15 +447,58 @@ var fb={
  "warm-f171-influenza":[["Bacterium","Bacteria cause diseases such as tuberculosis, but influenza is not caused by a bacterium."],["Fungus","Fungi cause diseases such as thrush and athlete's foot, not influenza."],["Protozoan","Protozoans cause diseases such as malaria, not influenza."]],
  "warm-f171-therapy":[["Antibiotics eliminatin","Antibiotics that clear an infection are curative treatment, not supportive treatment."],["Surgery removing a loc","Surgery to remove a tumour aims to treat the cause, so it is not supportive care."],["Vaccination to prevent","Vaccination aims to prevent an infection, not to support a person during illness."]],
  "warm-f171-therapy-v2":[["Surgery to remove a tu","This is curative treatment."],["A vaccine against meas","This is prevention."],["A blood test for diabe","This is a test, not a treatment."]],
- "warm-f171-therapy-v3":[["To remove the cause of","This is curative treatment."],["To find out which dise","This is diagnosis."],["To stop a disease befo","This is prevention."]]
+ "warm-f171-therapy-v3":[["To remove the cause of","This is curative treatment."],["To find out which dise","This is diagnosis."],["To stop a disease befo","This is prevention."]],
+ /* Choose-two (and choose-three) questions: one line for each wrong option. */
+ "cell-stem-benefits":[["No concerns about cont", "Stem cells divide many times, so control of cell division is still a concern."],["All transplanted cells", "No treatment can guarantee that every transplanted cell survives and works."]],
+ "cell-bone-repair":[["Keratin", "Keratin is a structural protein in skin, hair and nails. Blood does not supply it for bone repair."],["Starch", "Starch is a plant storage carbohydrate. It is digested in the gut and is not carried in blood."]],
+ "phys-peakflow-technique":[["Choose the lowest of t", "The lowest reading is the one most likely to come from a weak effort or poor technique."],["Change posture between", "Posture affects how hard a person can breathe out, so changing it makes the readings harder to compare."]],
+ "phys-transplant":[["No donor tissue can ev", "Many transplanted organs work for years, so this is not true."],["Transplantation cannot", "A successful transplant takes over the work of the failed organ."]],
+ "micro-virus":[["All viruses have both ", "A virus has one type of nucleic acid as its genome, not both."],["Viruses have 80S ribos", "Viruses have no ribosomes. 80S ribosomes are found in the cytoplasm of eukaryotic cells."]],
+ "micro-microbiota":[["Guaranteed prevention ", "People with a healthy gut microbiota still get infections, so nothing is guaranteed."],["Manufacture of human a", "Antibodies are made by the person's own plasma cells, not by microorganisms."]],
+ "health-peakflow":[["Resetting the marker t", "Resetting the marker is a correct step. Without it, the scale would still show the last attempt."],["Blowing hard and fast ", "This is the correct technique. Peak flow measures the fastest flow a person can produce."]],
+ "health-casts":[["Guaranteed elimination", "Swelling comes from the injury, and no cast material can guarantee to remove it."],["No requirement for cli", "Any cast must be fitted by a trained person, so that it supports the bone and is not too tight."]],
+ "health-ethics-data":[["Publish all names besi", "Names link the results to a person, so publishing them breaks confidentiality."],["Share unencrypted iden", "Unencrypted data that identifies people can be read by anyone who receives it."]],
+ "f171-antigen-antibody-complex":[["They are made when an ", "An antigen does not change into an antibody. They are separate molecules."],["They require red blood", "Red blood cells carry oxygen. They do not make antibodies."]],
+ "f171-wearable-records":[["Every device provides ", "A diagnosis needs a clinician to interpret the readings, often with other tests."],["A correlation in devic", "Two things changing together does not show that one caused the other."]],
+ "ls-f170-muscle-adaptations":[["A cell wall that keeps", "Human cells do not have a cell wall."],["A single small nucleus", "Skeletal muscle fibres have many nuclei, not one."]],
+ "xp-f170-cell-differences-multi":[["A cell surface membran", "Human cells also have a cell surface membrane, so this is not a difference."],["Cytoplasm", "Human cells also have cytoplasm, so this is not a difference."]],
+ "xp-f170-lh-roles":[["Makes ovarian follicle", "FSH is released by the pituitary gland, not by ovarian follicles."],["Makes the uterus linin", "The uterus lining breaks down when progesterone falls. LH does not cause this."]],
+ "xp-f170-athletes-foot-dry":[["Drying kills all bacte", "Athlete's foot is not caused by bacteria, and drying does not kill all microorganisms."],["Wet skin causes a bad ", "Smell is not the main symptom of athlete's foot. Itching, cracking and flaking skin are."]],
+ "xp-f171-specific-precautions":[["Keep everything clean", "This does not say what is cleaned or how, so it is too vague to follow."],["Sterilise the environm", "This does not name the item or the method, so it is too vague to follow."]],
+ "cell-stem-benefits-v2":[["Guarantees no abnormal", "Stem cells divide many times, so abnormal division is still a risk."],["Can replace every cell", "Adult stem cells can form only a limited range of cell types."]],
+ "cell-organoid-v3":[["The model includes the", "An organoid models one tissue or organ, not all of them."],["A matching response in", "The experiment used an organoid, so it has not shown what happens in a patient."]],
+ "phys-transplant-v2":[["All donor organs are a", "Tissue types differ between people, so a donor organ has to be matched to the patient."],["Rejection cannot occur", "The immune system can attack a donor organ at any time after the operation."]],
+ "endo-menopause-v3":[["Sperm production incre", "Ovaries do not make sperm. Sperm are made in the testes."],["Insulin permanently re", "Insulin controls blood glucose. It does not replace reproductive hormones."]],
+ "micro-virus-v2":[["They all contain their", "Viruses have no ribosomes."],["They all reproduce by ", "Binary fission is how bacteria divide. New viruses are assembled inside a cell."]],
+ "micro-aseptic-v3":[["Making every microbial", "Aseptic technique does not change the microorganisms, so harmful ones stay harmful."],["Eliminating the need f", "A risk assessment is still needed before any work with microorganisms."]],
+ "micro-microbiota-v2":[["Guaranteed prevention ", "People with healthy gut microorganisms still get infections, so nothing is guaranteed."],["Replacement of all hum", "The body still makes its own digestive enzymes, such as amylase and proteases."]],
+ "health-copd-v2":[["Thickening of the alve", "Thicker walls make the diffusion distance longer, so gas exchange becomes slower."],["Increased mucus cleara", "Better mucus clearance would help breathing, so it cannot explain impaired breathing."]],
+ "health-bp-repeat-v2":[["Taking every reading i", "Exercise raises blood pressure for a while, so these readings would not show the usual value."],["Using a different arm ", "Arm position changes the reading, so it should be kept the same."]],
+ "health-ethics-data-v2":[["Publishing names besid", "Names link the measurements to a person, so publishing them breaks confidentiality."],["Sharing login details ", "Anyone with the login details could then see the data."]],
+ "f171-transplant-immunosuppression-v3":[["Guaranteed compatibili", "Immunosuppressant drugs do not change tissue type, so matching is still needed."],["Permanent elimination ", "These drugs act on the immune system. They do not kill pathogens."]],
+ "f171-vaccine-live-v3":[["They always contain on", "A vaccine contains antigens, which trigger an immune response. Injected antibodies give passive immunity instead."],["They can never replica", "The pathogen in a live vaccine can still replicate to a limited extent."]],
+ "f171-wearable-records-v2":[["Every reading is autom", "A reading is one measurement. A diagnosis needs a clinician to interpret it."],["Consent and privacy ne", "Health data is personal, so consent and privacy always matter."]],
+ "phys-peakflow-technique-v3":[["Use only a slow gentle", "Peak flow measures the fastest flow a person can produce, so a gentle breath gives a false low value."],["Record the lowest valu", "A low value may come from poor technique, so it does not show what the lungs can do."]],
+ "var-f171-hypertension-risk-multi":[["Low iron intake", "Low iron intake is linked to anaemia, not to high blood pressure."],["Breathing in pollen", "Pollen can trigger asthma or hay fever. It does not raise blood pressure."]],
+ "var-f171-disclosure-multi":[["A concerned neighbour ", "Concern or curiosity is not a legal or safety reason, so the surgery must not share."],["A journalist asks the ", "Public interest in a well-known person is not a reason to share their health details."]],
+ "f172-inheritance":[["Mitosis of identical b", "Mitosis makes genetically identical cells, so it does not add variation."],["Equal copying without ", "Exact copying with no mutation keeps the DNA the same."]],
+ "f172-consent":[["Automatic testing with", "Testing a person without their agreement takes away their right to choose."],["Sharing results with a", "Genetic results are sensitive and can also affect relatives, so they must not be shared freely."]],
+ "f173-controls":[["Use different temperat", "Temperature affects the result, so changing it makes the tests unfair to compare."],["Change three variables", "If several variables change at once, you cannot tell which one caused a difference."]],
+ "f174-malnutrition":[["Guaranteed increased b", "Bone needs nutrients such as calcium and vitamin D, so a poor intake does not build bone density."],["Permanent prevention o", "A poor intake weakens the immune response. It does not prevent infection."]],
+ "f175-placenta":[["Maternal erythrocytes ", "Maternal and foetal blood do not normally mix, so red blood cells do not cross in large numbers."],["Bacterial cells as a n", "Bacteria are not nutrients, and the placenta acts as a barrier to most of them."]],
+ "f175-infertility-factors":[["Normal sperm movement", "Normal movement helps sperm reach the egg, so it does not reduce fertility."],["Regular ovulation", "Regular ovulation releases an egg each cycle, so it does not reduce fertility."]],
+ "f176-analgesics":[["Increasing every nocic", "More signals from nociceptors would increase pain, not reduce it."],["Destroying all sensory", "This would remove all sensation and cause permanent damage. Pain relief does not work this way."]],
+ "f177-blinding":[["Allowing researchers t", "Researchers might pick patients who are likely to do well, which adds selection bias."],["Only recording positiv", "Leaving out negative outcomes makes the treatment look better than it is."]],
+ "f177-approval":[["Colour of packaging on", "Packaging colour says nothing about whether a medicine is safe or works."],["Advertising slogan", "A slogan is marketing, not evidence about the medicine."]]
 };
 db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledge.questions)||[]).forEach(function(q){
  var list=fb[q.id];if(!list||!Array.isArray(q.options))return;
  var out=Array.isArray(q.optionFeedback)?q.optionFeedback.slice():q.options.map(function(){return "";});
  var safe=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback.slice():[];
+ var right=[].concat(q.correct);
  list.forEach(function(pair){
   for(var i=0;i<q.options.length;i++){
-   if(i!==q.correct&&q.options[i].indexOf(pair[0])===0){
+   if(right.indexOf(i)<0&&q.options[i].indexOf(pair[0])===0){
     if(!out[i]){out[i]=pair[1];if(safe.indexOf(i)<0)safe.push(i);}
     return;
    }
