@@ -280,7 +280,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A fresh equal portion of the same glucose and sucrose solution is hydrolysed with acid, neutralised and tested under the same conditions. More precipitate forms than in the first test. What best explains the increase?",
+      "q": "A glucose and sucrose solution gives a precipitate with Benedict’s reagent. A fresh equal portion is hydrolysed, neutralised and tested in the same way; more precipitate forms. Assume sucrose hydrolysis is the only change affecting reducing sugars. What best explains the increase?",
       "opts": [
         "Hydrolysis produced additional reducing sugars from sucrose",
         "The acid reacted with the Benedict’s reagent to form extra precipitate",
@@ -292,7 +292,7 @@
         null,
         "Acid is neutralised before the second test, and acid does not form the precipitate.",
         "Use a fresh equal portion and comparable conditions before attributing the difference to hydrolysis.",
-        "Glucose is not changed by hydrolysis; sucrose is hydrolysed to glucose and fructose."
+        "In this model, sucrose is hydrolysed to glucose and fructose."
       ],
       "why": "Hydrolysing sucrose releases glucose and fructose, both reducing sugars. Under comparable suitable conditions these can produce more precipitate.",
       "hintPrompt": "Compare the treated and untreated portions under the same test conditions. Ask what the treatment could make newly detectable, rather than attributing the result to the added reagent itself.",
