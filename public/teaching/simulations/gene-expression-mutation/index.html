@@ -1753,7 +1753,7 @@ function gxRate(v,txt){
   ctx.fillStyle=v>0.5?"#7ef2b0":v>0.15?"#ffd98a":"#ff9d95";
   if(v>0.01){ ctx.beginPath(); ctx.roundRect(x0+2,y-7,(w-4)*v,14,5); ctx.fill(); }
   ctx.restore();
-  label(x0+w/2,y-22,"rate of transcription","#9fb8c9",10.5);
+  label(x0+w/2,y-22,S.gxView===5?"translation of the mRNA":"rate of transcription","#9fb8c9",10.5);   /* RNA interference acts after transcription */
   label(x0+w/2,y+22,txt,v>0.5?"#7ef2b0":"#ff9d95",10.5);
 }
 /* two-line captions, in the clear band above the DNA */
