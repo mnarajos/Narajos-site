@@ -2270,6 +2270,24 @@
       "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
       "ocr": "4738e1072f2140ef87c015b641d1743f29a23db8d34418fdd28cbf155af27876",
       "reason": "The OCR copies now mount their existing glossary; the separate AQA source does not require this interface change."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "922c23523813be44dccf51c3ea138d5e32dea486203455c097ba4f3cded1efbb",
+      "ocr": "bf0dac8d38bbeac570c1a486fc7c52fe99fce7e69b7e93ca74a33e42abd43451",
+      "reason": "OCR-only change: the owner chose the exon wording for OCR word help, which matches the meaning AQA already uses, so no AQA change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "e1e361e69a826fe10545a461e3c37cad1b83c046deb1c2664b2d9ac4e9b808d2",
+      "ocr": "d84a430494c726b1538b6937769cadb53a18dfce44018d74403df67013889774",
+      "reason": "OCR-only change: the owner chose the exon wording for OCR word help, which matches the meaning AQA already uses, so no AQA change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "1ade778260660bc93725ab76b239d78c8e8251dcca611e19545420f2a837788a",
+      "ocr": "5525b34bbb28a888e9f47671d02ffce56b03cf86a98a0b83e50fcf5771049f35",
+      "reason": "OCR-only change: the owner chose the exon wording for OCR word help, which matches the meaning AQA already uses, so no AQA change is needed."
     }
   ]
 }
