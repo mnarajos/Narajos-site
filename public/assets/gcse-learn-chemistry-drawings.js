@@ -462,90 +462,104 @@ export function crackingMolecules() {
 
 // Hydrocarbons, polymers, the atmosphere and using resources.
 const ALKANE_BROWN = "#8a4b12";
-// A thin wavy arrow from one point to another, for radiation.
-const wave = (x1, y1, x2, y2, colour) => {
+// A thin wavy arrow from one point to another, for radiation. A short wavelength is drawn with tight waves.
+const wave = (x1, y1, x2, y2, colour, wavelength = 16) => {
   const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length;
   const points = [];
-  for (let d = 0; d <= length - 14; d += 2) { const s = 4 * Math.sin(d / 16 * 2 * Math.PI); points.push([x1 + ux * d - uy * s, y1 + uy * d + ux * s]); }
+  for (let d = 0; d <= length - 14; d += 1) { const s = (wavelength < 14 ? 3.5 : 5) * Math.sin(d / wavelength * 2 * Math.PI); points.push([x1 + ux * d - uy * s, y1 + uy * d + ux * s]); }
   points.push([x2 - ux * 9, y2 - uy * 9]);
   return poly(points.map(p => p.map(v => Math.round(v * 10) / 10)), colour, 2) +
     `<path d="M${x2 - ux * 10 - uy * 5.5} ${y2 - uy * 10 + ux * 5.5}L${x2} ${y2}L${x2 - ux * 10 + uy * 5.5} ${y2 - uy * 10 - ux * 5.5}Z" fill="${colour}"/>`;
 };
 
+const displayedAlkane = (n, y, colourOf) => {
+  const letter = (x, yy, value, colour) => lab(x, yy + 5.5, value, "middle", 16).replace(`fill="${K}"`, `fill="${colour}"`);
+  const stick = (x1, y1, x2, y2, colour) => path(`M${x1} ${y1}L${x2} ${y2}`, colour, 1.8);
+  const x0 = 160 - (n - 1) * 14, end = colourOf(0);
+  let out = letter(x0 - 28, y, "H", end) + stick(x0 - 21, y, x0 - 8, y, end) + letter(x0 + n * 28, y, "H", end) + stick(x0 + (n - 1) * 28 + 8, y, x0 + n * 28 - 7, y, end);
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * 28, colour = colourOf(i);
+    out += letter(x, y, "C", colour) + letter(x, y - 28, "H", colour) + letter(x, y + 28, "H", colour) + stick(x, y - 19, x, y - 9, colour) + stick(x, y + 9, x, y + 19, colour);
+    if (i < n - 1) out += stick(x + 8, y, x + 20, y, colourOf(i + 1));
+  }
+  return out;
+};
+
 export function firstAlkanes() {
-  const letter = (x, y, value) => lab(x, y + 5.5, value, "middle", 16).replace(`fill="${K}"`, `fill="${ALKANE_BROWN}"`);
-  const stick = (x1, y1, x2, y2) => path(`M${x1} ${y1}L${x2} ${y2}`, ALKANE_BROWN, 1.8);
-  const alkane = (n, y) => {
-    const x0 = 160 - (n - 1) * 14;
-    let out = letter(x0 - 28, y, "H") + stick(x0 - 21, y, x0 - 8, y) + letter(x0 + n * 28, y, "H") + stick(x0 + (n - 1) * 28 + 8, y, x0 + n * 28 - 7, y);
-    for (let i = 0; i < n; i++) {
-      const x = x0 + i * 28;
-      out += letter(x, y, "C") + letter(x, y - 28, "H") + letter(x, y + 28, "H") + stick(x, y - 19, x, y - 9) + stick(x, y + 9, x, y + 19);
-      if (i < n - 1) out += stick(x + 8, y, x + 20, y);
-    }
-    return out;
-  };
+  // Methane is brown. Each added CH₂ gets a new colour and keeps it in the longer alkanes.
+  const colours = [ALKANE_BROWN, ...ADDED];
   const rows = [["methane", "CH₄"], ["ethane", "C₂H₆"], ["propane", "C₃H₈"], ["butane", "C₄H₁₀"]];
   return picture("The first four alkanes",
-    diagram("Structural formulae of methane, CH4, ethane, C2H6, propane, C3H8, and butane, C4H10. Each has one more carbon atom than the one before, and all the bonds are single.",
-      rows.map(([word, formula], i) => lab(160, 18 + i * 114, `${word}<tspan dx="18">${formula}</tspan>`).replace(`fill="${K}"`, `fill="${ALKANE_BROWN}"`) + alkane(i + 1, 66 + i * 114)).join(""), 320, 444),
-    "Each alkane adds one carbon atom and two hydrogen atoms.");
+    diagram("Structural formulae of methane, CH4, ethane, C2H6, propane, C3H8, and butane, C4H10. Each has one more CH2 than the one before, shown in a new colour, and all the bonds are single.",
+      rows.map(([word, formula], i) => lab(160, 18 + i * 114, `${word}<tspan dx="18">${formula}</tspan>`) + displayedAlkane(i + 1, 66 + i * 114, n => colours[n])).join(""), 320, 444),
+    "Each new colour is one more CH₂.");
 }
-
 export function chainLengthTrends() {
-  const chain = (y, n) => Array.from({length: n}, (_, i) => (i ? path(`M${160 - (n - 1) * 11 + (i - 1) * 22} ${y}h22`, ALKANE_BROWN, 3) : "")).join("") +
-    Array.from({length: n}, (_, i) => dot(160 - (n - 1) * 11 + i * 22, y, 8, ALKANE_BROWN, "#222")).join("");
+  const brown = () => ALKANE_BROWN;
+  const plain = (y, value) => lab(160, y, value).replace('font-weight="600"', 'font-weight="400"');
+  const heading = (y, value) => lab(160, y, value, "middle", 19).replace('font-weight="600"', 'font-weight="700"');
   return picture("Chain length and properties",
-    diagram("A short hydrocarbon chain has a low boiling point, flows easily and ignites easily. A long chain has a high boiling point, is viscous and is harder to ignite.",
-      lab(160, 20, "short chain") + chain(44, 3) +
-      lab(160, 78, "low boiling point") + lab(160, 100, "flows easily") + lab(160, 122, "ignites easily") +
-      lab(160, 168, "long chain") + chain(192, 13) +
-      lab(160, 226, "high boiling point") + lab(160, 248, "viscous (thick)") + lab(160, 270, "harder to ignite"), 320, 280),
-    "Only the carbon atoms are shown.");
+    diagram("A short alkane, propane, has a low boiling point, flows easily and ignites easily. A long alkane, decane, has a high boiling point, is viscous and is harder to ignite.",
+      heading(20, "short chain") + displayedAlkane(3, 66, brown) +
+      plain(126, "low boiling point") + plain(148, "flows easily") + plain(170, "ignites easily") +
+      heading(216, "long chain") + displayedAlkane(10, 262, brown) +
+      plain(322, "high boiling point") + plain(344, "viscous (thick)") + plain(366, "harder to ignite"), 320, 376),
+    "Propane (C₃H₈) and decane (C₁₀H₂₂) are examples.");
 }
-
 export function polymerForces() {
   const chain = y => poly(Array.from({length: 13}, (_, i) => [22 + i * 23, y + (i % 2 ? -9 : 9)]), "#2b3238", 3) +
     Array.from({length: 13}, (_, i) => dot(22 + i * 23, y + (i % 2 ? -9 : 9), 7, "#4b545d", "#222")).join("");
   return picture("Forces in a polymer",
     diagram("Three long polymer chains lie side by side. Atoms within each chain are joined by strong covalent bonds. Dashed lines between the chains show intermolecular forces.",
-      lab(160, 20, "strong covalent bonds along each chain", "middle", 15) + chain(48) + chain(108) + chain(168) +
-      [68, 160, 252].map(x => path(`M${x} 62V94M${x} 122V154`, ORANGE, 2.4, "none", 'stroke-dasharray="5 4"')).join("") +
-      lab(160, 204, "intermolecular forces between chains", "middle", 15).replace(`fill="${K}"`, `fill="${ORANGE}"`), 320, 214),
+      lab(160, 20, "strong covalent bonds along each chain", "middle", 15) + chain(48) + chain(124) + chain(200) +
+      [79.5, 171.5, 263.5].map(x => path(`M${x} 68V104M${x} 144V180`, ORANGE, 2.4, "none", 'stroke-dasharray="5 4"')).join("") +
+      lab(160, 238, "intermolecular forces between chains", "middle", 15).replace(`fill="${K}"`, `fill="${ORANGE}"`), 320, 248),
     "The molecules are very large, so the forces between them are relatively strong. Polymers are solid at room temperature.");
 }
 
 export function greenhouseEffect() {
   const SUN = "#c58a00", IR = "#c0453a";
+  // Warm patches in the ground, as in the greenhouse effect animation.
+  const patches = [[6, 26], [44, 40], [100, 18], [132, 46], [196, 30], [240, 44], [292, 22]];
+  const molecule = ([x, y]) => dot(x, y, 7, GREY) + dot(x - 12, y, 6, RED) + dot(x + 12, y, 6, RED);
   return picture("The greenhouse effect",
-    diagram("Radiation from the Sun passes through the atmosphere and warms the Earth's surface. The surface gives out infrared radiation. Greenhouse gases in the atmosphere absorb some of it and send it out in all directions, including back down.",
+    diagram("Short wavelength radiation from the Sun passes through the atmosphere and warms the Earth's surface. The warm surface gives out long wavelength infrared radiation. Greenhouse gases in the atmosphere absorb some of it and send it out in all directions, including back down, so the surface gets warmer.",
       dot(36, 36, 24, "#f6c945", "#a87400") + lab(36, 41, "Sun", "middle", 15) +
       `<rect x="0" y="100" width="320" height="70" fill="#dcebf7"/>` + lab(312, 119, "greenhouse", "end", 15) + lab(312, 136, "gases", "end", 15) +
-      [[186, 142], [236, 152], [290, 156], [34, 134]].map(([x, y]) => dot(x, y, 7, GREY) + dot(x - 12, y, 6, RED) + dot(x + 12, y, 6, RED)).join("") +
-      `<rect x="0" y="262" width="320" height="40" fill="#b9d3a5"/>` + lab(160, 288, "Earth's surface") +
-      wave(62, 58, 98, 258, SUN) + lab(92, 82, "from the Sun", "start", 15) +
-      wave(160, 258, 180, 160, IR) + wave(194, 134, 232, 68, IR) + wave(198, 158, 244, 256, IR) +
-      lab(154, 222, "infrared", "end", 15), 320, 302),
-    "Some infrared radiation is sent back down, so the Earth stays warm.");
+      [[186, 142], [236, 152], [290, 156], [34, 134]].map(molecule).join("") +
+      `<rect x="0" y="262" width="320" height="14" fill="#7d9b55"/><rect x="0" y="276" width="320" height="42" fill="#8a6646"/>` +
+      patches.map(([x, w]) => `<rect x="${x}" y="262" width="${w}" height="14" fill="#c9a93c" opacity=".85"/><rect x="${x + 4}" y="276" width="${w - 6}" height="42" fill="#d2602a" opacity=".75"/>`).join("") +
+      `<rect x="40" y="283" width="240" height="27" rx="6" fill="#fff" opacity=".93"/>` + lab(160, 302, "Earth's surface warms up", "middle", 16) +
+      wave(62, 58, 98, 260, SUN, 9) + lab(92, 70, "from the Sun:", "start", 15) + lab(92, 87, "short wavelength", "start", 15) +
+      wave(160, 260, 182, 160, IR, 30) + wave(194, 132, 232, 46, IR, 30) + wave(198, 160, 252, 258, IR, 30) +
+      lab(316, 196, "infrared:", "end", 15) + lab(316, 213, "long", "end", 15) + lab(316, 230, "wavelength", "end", 15), 320, 318),
+    "Some infrared radiation is sent back down, so the Earth's surface gets warmer.");
 }
-
 export function rustingTubes() {
-  const tube = x => path(`M${x - 30} 40v126a30 30 0 0 0 60 0V40`, EDGE, 2.4, "#fff");
-  const water = (x, top) => path(`M${x - 28} ${top}H${x + 28}V166a28 28 0 0 1-56 0Z`, "none", 0, "#cfe3f4");
-  const nail = (x, rust) => path(`M${x - 8} 176l16-70`, "#6b737c", 6) + path(`M${x + 1} 104l14 4`, "#6b737c", 5) +
-    (rust ? [[-5, 164], [0, 142], [5, 121], [-2, 152]].map(([a, b]) => dot(x + a, b, 4.5, "#a4531d")).join("") : "");
-  const bung = x => `<rect x="${x - 26}" y="30" width="52" height="16" rx="3" fill="#8a8f95"/>`;
+  const glass = x => path(`M${x - 30} 52v128a30 30 0 0 0 60 0V52`, "none", 0, "#f7fbfd");
+  // Drawn last, over the contents: walls, a flared rim and a shine down the glass.
+  const walls = x => path(`M${x - 34} 48q4 0 4 5v127a30 30 0 0 0 60 0V53q0-5 4-5`, "#7c8894", 2.4) +
+    path(`M${x - 22} 66V176q1 14 9 20`, "#fff", 4, "none", 'opacity=".85"');
+  const water = (x, top) => path(`M${x - 29} ${top}q29 5 58 0V180a29 29 0 0 1-58 0Z`, "none", 0, "#c4dcf1") + path(`M${x - 29} ${top}q29 5 58 0`, "#7ca9d4", 1.6);
+  // An iron nail: flat head, straight shaft and a sharp point, leaning in the tube.
+  const nail = (x, rust) => `<g transform="rotate(14 ${x} 164)">` +
+    path(`M${x - 5} 114h10v72l-5 16l-5-16Z`, "#3f464e", 1.4, "#8d969f") + path(`M${x - 1.5} 118v66`, "#d5dbe0", 2) +
+    path(`M${x - 13} 108q13-4 26 0v5q-13 3-26 0Z`, "#3f464e", 1.4, "#a3abb3") +
+    (rust ? [[-4, 150, 4, 8], [3, 166, 3.5, 10], [-2, 184, 4, 7], [2, 134, 3, 6], [-7, 110, 6, 3], [4, 194, 2.5, 5]].map(([a, y, w, h]) => `<ellipse cx="${x + a}" cy="${y}" rx="${w}" ry="${h}" fill="#a4501c"/><ellipse cx="${x + a + 1}" cy="${y - 1}" rx="${w / 2}" ry="${h / 2}" fill="#d67a2b"/>`).join("") : "") + `</g>`;
+  // A cork bung, wider at the top, wedged in the mouth so that it touches both sides.
+  const bung = x => path(`M${x - 36} 32h72l-7 34h-58Z`, "#8a5a2b", 1.6, "#cd9a5f") +
+    [[-22, 40], [-8, 52], [6, 38], [18, 50], [-16, 60], [12, 61], [26, 39], [0, 46]].map(([a, y]) => dot(x + a, y, 1.6, "#9a6a37")).join("");
+  const agent = x => [[-17, 190], [-4, 200], [10, 198], [19, 188], [-10, 186], [4, 185], [-1, 204]].map(([a, y]) => dot(x + a, y, 6.5, "#fff", "#8a939b")).join("");
   return picture("What iron needs to rust",
-    diagram("Three test tubes, each with an iron nail. In the first, the nail is in water with air, and it rusts. In the second, the nail is in boiled water under a layer of oil, so there is no air, and it does not rust. In the third, the nail is in dry air with a drying agent and a bung, so there is no water, and it does not rust.",
+    diagram("Three test tubes, each with an iron nail. In the first, the nail is in water with air, and it rusts. In the second, the nail is in boiled water under a layer of oil, with a bung, so there is no air, and it does not rust. In the third, the nail is in dry air with a drying agent and a bung, so there is no water, and it does not rust.",
       lab(54, 20, "air, water") + lab(160, 20, "no air") + lab(266, 20, "no water") +
-      tube(54) + water(54, 130) + nail(54, true) +
-      tube(160) + water(160, 86) + `<rect x="132" y="70" width="56" height="16" fill="#e9c65a"/>` + nail(160, false) + bung(160) +
-      tube(266) + nail(266, false) + [[252, 184], [266, 188], [280, 184], [259, 176], [273, 176]].map(([x, y]) => dot(x, y, 6, "#fff", "#555")).join("") + bung(266) +
-      lab(160, 66, "oil", "middle", 15) + lab(54, 222, "rusts") + lab(160, 222, "no rust") + lab(266, 222, "no rust") +
-      lab(160, 246, "boiled water", "middle", 15) + lab(266, 246, "drying agent", "middle", 15), 320, 256),
+      glass(54) + water(54, 152) + nail(54, true) + walls(54) +
+      glass(160) + water(160, 100) + path("M131 88q29 5 58 0v12q-29 5-58 0Z", "none", 0, "#e9c65a") + nail(160, false) + walls(160) + bung(160) +
+      glass(266) + agent(266) + `<g transform="translate(0 -20)">${nail(266, false)}</g>` + walls(266) + bung(266) +
+      lab(160, 82, "oil", "middle", 15) + lab(54, 238, "rusts") + lab(160, 238, "no rust") + lab(266, 238, "no rust") +
+      lab(160, 262, "boiled water", "middle", 15) + lab(266, 262, "drying agent", "middle", 15), 320, 272),
     "Iron needs both air (oxygen) and water to rust.");
 }
-
 export function potableSteps() {
   const step = (y, words, fill) => box(60, y, 200, 46, words, fill);
   return picture("Making fresh water safe to drink",
