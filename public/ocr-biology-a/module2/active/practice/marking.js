@@ -79,12 +79,12 @@
         ] }] },
       { n: 7,
         model: [
-          'Sucrose uptake **decreases**.',
+          'Sucrose uptake **may decrease**.',
           'With external H⁺ at 15, the inward **H⁺ concentration gradient is smaller**.',
           'So there is **less energy** to move sucrose against its gradient.'
         ],
-        parts: [{ id: '7', marks: 3, ask: '“Predict” needs a direction: more or less uptake. “Explain” needs the reason, so use the numbers to say what happens to the gradient.', points: [
-          { short: 'Sucrose uptake decreases', small: 'Reject: “stops”, because there is still a gradient.' },
+        parts: [{ id: '7', marks: 3, ask: '“Suggest” needs a possible direction: more or less uptake. “Explain” needs the reason, so use the numbers to say what happens to the gradient.', points: [
+          { short: 'Sucrose uptake may decrease', small: 'In this model the remaining proton driving force is sufficient for uptake.' },
           'Smaller H⁺ concentration gradient (15, not 60, outside)',
           'Less energy or driving force for co-transport'
         ] }] }
