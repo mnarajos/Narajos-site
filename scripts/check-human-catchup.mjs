@@ -804,7 +804,7 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f170/4.1.1/1");
     const gramCredit = page.locator('figure').filter({has: page.locator('img[src="/assets/micrographs/hb-gram-comparison.webp"]')});
     assert.equal(await gramCredit.locator("figcaption a").count(), 2, "recap micrograph retains source and licence links");
-    await open("catchup/f172/a1");
+    await open("catchup/f172/a1.meiosis");
     // One-page lessons have no separate "Review the key ideas" disclosure: the diagram sits with the teaching.
     assert(await page.locator('.hb-seq-input img[src$="/meiosis.svg"]').first().isVisible());
 
@@ -841,7 +841,9 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/1.1.5.meiosis", ["f170-crossing-over.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"], ["f170-meiosis-copying.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"]],
       ["f170/4.1.4", ["f170-binary-fission.svg"], ["f170-growth-graph.svg", "f170-growth-graph.svg", "f170-growth-graph.svg"]],
       ["f170/4.1.1", ["f170-gram-envelope.svg", "f170-gram-stain-sequence.svg"], ["f170-gram-envelope.svg", "f170-gram-envelope.svg"]],
-      ["f172/a1", ["f172-gene-allele-locus.svg"], ["meiosis.svg", "f172-meiosis-alleles.svg", "f172-mitosis-alleles.svg"]],
+      ["f172/a1", ["f172-gene-allele-locus.svg"], []],
+      ["f172/a1.meiosis", [], ["meiosis.svg", "f172-meiosis-alleles.svg"]],
+      ["f172/a1.mitosis", [], ["f172-mitosis-alleles.svg"]],
       ["f172/a2", ["f172-genotype-phenotype.svg"], ["punnett-cross.svg", "punnett-cross.svg", "f172-conditional-carrier.svg"]],
       ["f172/a3", ["f172-variant-significance.svg", "f172-genetic-consent.svg"], ["genetic-test.svg", "genetic-test.svg"]],
       ["f172/a4", ["f172-gene-therapy-methods.svg"], ["f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg"]],
