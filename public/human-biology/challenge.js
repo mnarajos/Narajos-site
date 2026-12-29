@@ -398,6 +398,9 @@ function intro(unit,mode="learn",areaCode){
    pill(prefix+(knowledge?"all":"unit-revise"),"Mixed questions","layers")+
    (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+({f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]?'<a class="hb-practice-pill" href="independent-practice/'+{f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]+'/">'+icon("book")+'<span>Independent Practice</span></a>':"")+'</div></section>';
  }
+ // One printable practice set for the whole topic, after its lessons.
+ const practiceSet=area&&mode==="learn"&&{"f170/a1":"cells-microscopy","f170/a2":"organs-systems","f170/a3":"hormones-nerves-reproduction","f170/a4":"microbes","f171/a1":"asthma-copd"}[unit+"/"+area.code];
+ if(practiceSet)h+='<section class="hb-step hb-step-practice" aria-label="Practise this topic"><div class="hb-practice-pills"><a class="hb-practice-pill" href="independent-practice/'+practiceSet+'/">'+icon("book")+'<span>Independent Practice</span></a></div></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
   if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+"More ways to practise"+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
