@@ -185,6 +185,7 @@
     if (tail.length < next.length) next.splitText(tail.length);
     const keep = document.createElement("word-keep");
     keep.style.whiteSpace = "nowrap";
+    button.style.whiteSpace = "normal"; // a long term can still wrap inside itself
     node.before(keep);
     keep.append(node, next);
   }
