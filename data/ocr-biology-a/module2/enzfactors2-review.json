@@ -233,7 +233,7 @@
       "q2": "What is the best reason?",
       "opts2": [
         "B compares the same feature, the rate, for both inhibitors",
-        "A explains where each inhibitor binds rather than comparing rates",
+        "A compares rates while B only describes binding sites",
         "B is longer, so it always scores more",
         "Both name the inhibitors, so both compare rates"
       ],
@@ -394,7 +394,7 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Explain how a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
+      "q": "Explain one possible way a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
       "marks": [
         "The inhibitor binds to the enzyme at a site other than the active site",
         "This changes the tertiary structure, so the active site changes shape",
