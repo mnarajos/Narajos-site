@@ -659,7 +659,7 @@
         "prompt": "Evaluate this statement. (3 marks)",
         "kind": "written",
         "hints": [
-          "What happens in meiosis I that never happens in mitosis?"
+          "How are chromosomes separated in meiosis I?"
         ],
         "criteria": "<p>Review points:</p><ul><li>For: meiosis II is similar to mitosis, separating sister chromatids.</li><li>Against: in meiosis I homologous chromosomes pair and are separated, unlike mitosis.</li><li>Against: DNA replicates once before both divisions; crossing over and independent assortment can produce variation, and the normal products from a diploid cell are haploid.</li></ul><p>Any three relevant points.</p>",
         "model": "Meiosis II is similar to mitosis because sister chromatids are separated. But in meiosis I homologous chromosomes pair and separate, unlike mitosis, and DNA replicates once before both divisions. Crossing over and independent assortment can generate variation among the haploid cells, so the statement is misleading.",
