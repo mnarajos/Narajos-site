@@ -17,9 +17,18 @@
 
   const home = document.createElement('div');
   home.className = 'ocr-home';
-  home.innerHTML = '<p class="ocr-greet">' + greeting + '</p><h1 tabindex="-1">What are we revising today?' +
+  const banner = '/assets/own-photos/banners/pink-flower-';
+  home.innerHTML = '<figure class="cf-photo"><img src="' + banner + '900.webp" srcset="' + banner + '900.webp 900w, ' + banner + '1800.webp 1800w" sizes="(min-width: 48rem) 46rem, 100vw" width="1800" height="600" alt="A pink flower with dark spots and yellow stamens.">' +
+    '<button type="button" class="cf-photo-button" aria-expanded="false" aria-controls="ocr-photo-note" aria-label="About this photo"><span aria-hidden="true">i</span></button>' +
+    '<figcaption class="cf-photo-note" id="ocr-photo-note">Brightly coloured petals attract insect pollinators, which carry pollen between flowers. <a href="/terms/">Author’s own photograph</a></figcaption></figure>' +
+    '<p class="ocr-greet">' + greeting + '</p><h1 tabindex="-1">What are we revising today?' +
     '<svg class="ocr-squiggle" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 6C22 0 36 9 58 6S96 1 116 5s24 1 32-1"/></svg></h1>' +
     '<p class="ocr-note">All lessons are in development.</p><h2>Modules</h2><ul class="ocr-cards"></ul>';
+  home.querySelector('.cf-photo-button').addEventListener('click', event => {
+    const button = event.currentTarget, open = button.parentNode.classList.toggle('is-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.firstChild.textContent = open ? '×' : 'i';
+  });
   modules.forEach((module, index) => {
     const title = module.querySelector('h2');
     const [code, ...name] = title.textContent.split(': ');

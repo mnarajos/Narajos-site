@@ -33,3 +33,28 @@ body.ocr-front>header{position:relative}
 /* Dark screens need lighter module colours and greeting. */
 @media (prefers-color-scheme:dark){.ocr-front .ocr-greet{color:#f0ae72}.ocr-m1{--m:#5ccfc4}.ocr-m2{--m:#93b7f5}.ocr-m3{--m:#f29cae}.ocr-m4{--m:#c3a9f0}.ocr-m5{--m:#8ed69a}.ocr-m6{--m:#f0ae72}}
 body.ocr-front .ocr-flash { display: flex; justify-content: space-between; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 16px; background: #0b6b66; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+
+/* OCR A colours, from the owner's photograph of a pink flower (assets/own-photos/bank/own-557.webp). */
+html:root body { --brand: #8a1f5c; --acc: #8a1f5c; --acc-ink: #fff; --acc-soft: #f3e4ec; --bg: #faf6ec; }
+html:root body.ocr-front { background: var(--bg); }
+html:root body.ocr-front .ocr-flash { background: #6b4f00; color: #fff; }
+html:root body.ocr-front .ocr-brand, html:root body.ocr-front h1 { color: var(--ink, #24323e); }
+html:root body.ocr-front>header { border-top-color: #8a1f5c; }
+@media (prefers-color-scheme: dark) {
+  html:root body { --brand: #f3a6cb; --acc: #f3a6cb; --acc-ink: #2b0c1d; --acc-soft: #3a1d2c; --bg: #131518; }
+  html:root body.ocr-front .ocr-flash { background: #e6c46a; color: #241a00; }
+}
+
+/* The course photograph, as on the other course fronts (shared rules arrive with main). */
+.ocr-front .cf-photo { position: relative; display: grid; grid-template-columns: 100%; max-width: 46rem; margin: 1rem 0 .9rem; overflow: hidden; border-radius: 10px; background: #dfe3df; }
+.ocr-front .cf-photo::before { content: ""; grid-area: 1 / 1; padding-top: 33.333%; }
+.ocr-front .cf-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ocr-front .cf-photo + .ocr-greet { margin-top: 0; }
+.ocr-front .cf-photo-button { position: absolute; z-index: 1; left: .4rem; bottom: .4rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: italic 700 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
+.ocr-front .cf-photo-button span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(20, 24, 20, .72); }
+.ocr-front .cf-photo.is-open .cf-photo-button span { font-style: normal; }
+.ocr-front .cf-photo-button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.ocr-front .cf-photo-note { display: none; position: relative; grid-area: 1 / 1; align-self: end; margin: 0; padding: .55rem .75rem .6rem 3rem; background: rgba(20, 24, 20, .84); color: #fff; font-size: .9rem; line-height: 1.35; }
+.ocr-front .cf-photo-note a { color: #fff; font-size: .8rem; white-space: nowrap; }
+.ocr-front .cf-photo.is-open .cf-photo-note { display: block; }
+@media (max-width: 600px) { .ocr-front .cf-photo-note { margin-top: 3.5rem; } }
