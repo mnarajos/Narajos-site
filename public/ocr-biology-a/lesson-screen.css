@@ -23,3 +23,14 @@ body.ocr-screen > header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:cente
 /* Sections the AQA lesson shows open. */
 .ocr-screen section.ocr-open > h2{font-size:1.15rem;margin:1.1rem 0 .4rem}
 .ocr-screen [hidden]{display:none!important}
+
+/* OCR A colours, from the owner's photograph of a pink flower (assets/own-photos/bank/own-557.webp). */
+html:root body { --brand: #8a1f5c; --acc: #8a1f5c; --acc-ink: #fff; --acc-soft: #f3e4ec; --bg: #faf6ec; }
+html:root body.ocr-front { background: var(--bg); }
+html:root body.ocr-front .ocr-flash { background: #6b4f00; color: #fff; }
+html:root body.ocr-front .ocr-brand, html:root body.ocr-front h1 { color: var(--ink, #24323e); }
+html:root body.ocr-front>header { border-top-color: #8a1f5c; }
+@media (prefers-color-scheme: dark) {
+  html:root body { --brand: #f3a6cb; --acc: #f3a6cb; --acc-ink: #2b0c1d; --acc-soft: #3a1d2c; --bg: #131518; }
+  html:root body.ocr-front .ocr-flash { background: #e6c46a; color: #241a00; }
+}
