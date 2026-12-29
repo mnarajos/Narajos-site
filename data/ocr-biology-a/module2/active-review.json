@@ -943,9 +943,9 @@
         "a": 0,
         "fb": [
           null,
-          "Glucose is not toxic to the cells.",
+          "The passage links the effect to water potential, not cell death.",
           "The passage gives a reason linked to water, not to the bacteria.",
-          "Glucose does not denature proteins."
+          "The passage links the effect to water potential, not denaturation."
         ],
         "why": "If glucose remains unabsorbed in the lumen, it makes the water potential there more negative, so water movement towards the lumen can increase.",
         "hintPrompt": "Compare the water potentials of the drink and the cells. How could extra dissolved glucose change that comparison?",
@@ -966,7 +966,7 @@
           null,
           "Water can cross membranes, by osmosis.",
           "The passage does not say the solution removes the toxin.",
-          "Pure water has the least negative water potential possible: zero."
+          "At atmospheric pressure, pure water has a water potential of zero."
         ],
         "why": "The passage describes sodium and glucose entering cells together and water following by osmosis.",
         "hintPrompt": "Distinguish supplying water from helping its uptake. Which coupled process in lines 7–10 would not get all its inputs from water alone?",
