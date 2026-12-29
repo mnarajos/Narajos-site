@@ -145,3 +145,6 @@ body[class*="course-"] main ul.topics li { gap: 0 !important; margin-block: 0 !i
 body.course-gcse main nav.subject-choices,
 .cf-front nav.cf-row { gap: 0 !important; }
 body.course-gcse main nav.subject-choices a.hsci { border-left: 4px solid var(--subject) !important; padding-left: .8rem !important; min-block-size: 4rem !important; }
+
+/* Flashcards card: soft shapes in the flashcard orange and the course colour, kept pale under the words. */
+.cf-front a.cf-flash { border-radius: 20px; box-shadow: 0 6px 16px rgba(120, 60, 10, .16); background: radial-gradient(circle at 96% -30%, color-mix(in srgb, var(--cf-orange) 45%, transparent) 0 30%, transparent 30.5%), radial-gradient(circle at 80% 150%, color-mix(in srgb, var(--skin-accent, #317462) 26%, transparent) 0 40%, transparent 40.5%), radial-gradient(circle at -6% 120%, color-mix(in srgb, var(--cf-flash-paper) 80%, transparent) 0 30%, transparent 30.5%), var(--cf-flash-bg); }
