@@ -131,7 +131,7 @@ try {
   // an ion is a small diamond (four corners); an arrow head is a triangle in the same colour
   const dia=(svg,c)=>paths(svg,c).filter(e=>((e.getAttribute('d')||'').match(/L/g)||[]).length===3).map(e=>{const n=(e.getAttribute('d').match(/-?[\d.]+/g)).map(Number);return {x:n[0],y:n[3],h:n[2]-n[0]};});
   const heads=(svg,c)=>paths(svg,c).filter(e=>((e.getAttribute('d')||'').match(/L/g)||[]).length===2).length;
-  const domes=svg=>[...svg.querySelectorAll('path')].filter(p=>(p.getAttribute('d')||'').startsWith('M3')&&p.getAttribute('stroke')==='#79568a').length;
+  const domes=svg=>[...svg.querySelectorAll('path')].filter(p=>(p.getAttribute('d')||'').includes('Q')&&p.getAttribute('stroke')==='#79568a').length;
   const T=(k,p)=>k+p;
   // 1: resting. Closed channels, no calcium. Two slices in the static vesicle and four in the two that will fuse.
   let a=f(0,1);out.rest={ca:dia(a.g1,'#2f8a3e').length,vesSlices:paths(a.g1,'#aa4554').length,ach:paths(a.g2,'#aa4554').length,glow:cnt(a.g1,'.glow-pre')};
@@ -160,7 +160,7 @@ try {
   const lab=h=>[...f(8,1).lb.querySelectorAll('text')].map(t=>t.textContent);
   out.labels8=lab();
   // 10: back to the start, with new vesicles and no domes.
-  a=f(9,1);out.end={vesicles:cnt(a.g1,'circle[r="16"]'),domes:domes(a.g1),ca:dia(a.g1,'#2f8a3e').length};
+  a=f(9,1);out.VR=Z.VR;out.end={vesicles:cnt(a.g1,'circle[r="'+Z.VR+'"]'),domes:domes(a.g1),ca:dia(a.g1,'#2f8a3e').length};
   // The neurones are wider at the cleft than elsewhere (sampled inside the drawn outlines).
   const ps=[...document.querySelectorAll('#ssvg > path')],pre=ps[0],post=ps[1];
   const inside=(p,x,y)=>p.isPointInFill(new DOMPoint(x,y));
@@ -174,7 +174,7 @@ try {
  assert.equal(geo.ca.arrows,2,'one curly arrow at each channel');
  geo.caArrowLen.forEach(l=>assert(l<=110,`the calcium arrows are short (${l} units), not long straight lines like radiation`));
  assert.equal(geo.ca.glow,1,'presynaptic membrane is shown depolarised');
- geo.bind.flat().forEach(d=>assert(d!==null&&d>=20&&d<=24,`calcium ions sit on the vesicle membrane before the vesicles move (${d})`));
+ geo.bind.flat().forEach(d=>assert(d!==null&&d>=geo.VR+4&&d<=geo.VR+8,`calcium ions sit on the vesicle membrane before the vesicles move (${d})`));
  assert.equal(geo.fused.domes,2);assert.deepEqual(geo.fused.f,[1,1],'both vesicles have fused completely by the end of step 4');
  assert.equal(geo.fused.ca,0,'the calcium ions are not drawn once the vesicles have fused');
  assert(geo.released.every(y=>y>205),'released acetylcholine is in the cleft');
@@ -209,13 +209,14 @@ try {
   const inBody=(pts,P)=>{for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];for(let k=0;k<=8;k++){const x=lerp(a[0],b[0],k/8),y=lerp(a[1],b[1],k/8),dx=x-P.x,dy=y-P.y,r=Math.hypot(dx,dy),th=((Math.atan2(dy,dx)/D-P.a+180)%360+360)%360-180;if(r<ER-1.2&&Math.abs(th)>34)return true;}}return false;};
   const diamond=(x,y)=>[[x,y-S.CAR],[x+S.CAR,y],[x,y+S.CAR],[x-S.CAR,y]];
   const push=(T,w)=>out.push([+T.toFixed(2),w]);
-  const labels=()=>[...document.querySelectorAll('#ssvg text')].map(t=>{const b=t.getBBox();return {x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height,t:t.textContent,o:+(t.getAttribute('opacity')||1)};}).filter(b=>b.o>.5);
-  const hitLabel=(pts,L)=>{for(const l of L)for(const p of pts)if(p[0]>l.x0-1&&p[0]<l.x1+1&&p[1]>l.y0-1&&p[1]<l.y1+1)return l.t;return null;};
+  /* Label boxes come from the letters themselves (tallest letter .8 em above the baseline, a descender .28 em below it, otherwise .06 em) and are 5% wider than measured, not from the font's own box: system-ui is a different font on another computer, and its ascent and descent differ, which once made a slice appear to touch a label only in CI. */
+  const labels=()=>[...document.querySelectorAll('#ssvg text')].map(t=>{const b=t.getBBox(),fs=parseFloat(getComputedStyle(t).fontSize),x=+t.getAttribute('x'),y=+t.getAttribute('y'),w=b.width*1.05,an=t.getAttribute('text-anchor'),x0=an==='end'?x-w:an==='middle'?x-w/2:x;return {x0,y0:y-.8*fs,x1:x0+w,y1:y+(/[gjpqy]/.test(t.textContent)?.28:.06)*fs,t:t.textContent,o:+(t.getAttribute('opacity')||1)};}).filter(b=>b.o>.5);
+  const hitLabel=(pts,L,m=2)=>{for(const l of L)for(const p of pts)if(p[0]>l.x0-m&&p[0]<l.x1+m&&p[1]>l.y0-m&&p[1]<l.y1+m)return l.t;return null;};
   const ionGap=ions=>{for(let a=0;a<ions.length;a++)for(let b=a+1;b<ions.length;b++){const dx=Math.abs(ions[a].p[0]-ions[b].p[0]),dy=Math.abs(ions[a].p[1]-ions[b].p[1]);if(dx+dy<2*S.CAR+1.5)return ions[a].n+' touches '+ions[b].n;}return null;};
   for(let T=2.0;T<=10.0001;T+=.02){
    const k=Math.min(9,Math.floor(T-1e-9));S.at(k,Math.min(1,T-k));
-   const L=labels(),objs=[],sc=lerp(.4,1,cl((T-4.2)/.3));
-   for(let i=0;i<4;i++){const q=S.achPos(i,T);if(q&&T>4.5)objs.push({n:'slice'+i,poly:slicePoly(q[0],q[1],S.achAng(i,T),sc),kind:'ach',i});}
+   const L=labels(),objs=[],sc=1;
+   for(let i=0;i<4;i++){const q=S.achPos(i,T);if(q&&T>=4.2)objs.push({n:'slice'+i,poly:slicePoly(q[0],q[1],S.achAng(i,T),sc),kind:'ach',i});}
    for(let i=0;i<4;i++){const fo=T<9.72?1:cl(1-(T-9.72)/.26);if(T>=10||fo<=0)continue;const c=S.piecePos(i,true,T),a=S.piecePos(i,false,T);if(c)objs.push({n:'choline'+i,poly:cholPoly(c.p[0],c.p[1],c.a,c.sc),kind:'piece',i});if(a)objs.push({n:'acetyl'+i,poly:acePoly(a.p[0],a.p[1],a.a,a.sc),kind:'piece',i});}
    for(const o of objs){
     if(inBody(o.poly,S.enz(T)))push(T,o.n+' overlaps the enzyme');
@@ -224,6 +225,28 @@ try {
     if(o.kind==='piece'&&T<9)for(const p of o.poly)if(S.RX.some(rx=>Math.abs(p[0]-rx)<39.5&&p[1]>304)){push(T,o.n+' dips into a receptor');break;}
    }
    for(let a=0;a<objs.length;a++)for(let b=a+1;b<objs.length;b++){const A=objs[a],B=objs[b];if(A.kind==='piece'&&B.kind==='piece'&&A.i===B.i&&(T<S.TS(A.i)+.05||T>9.4))continue;if(overlap(A.poly,B.poly,.5))push(T,A.n+' touches '+B.n);}
+   // one size: every slice is drawn at its full radius and no piece is scaled, at every moment
+   {const bad=[...document.querySelectorAll('#ssvg path')].filter(p=>p.getAttribute('fill')==='#aa4554'&&(p.getAttribute('d')||'').includes('A')).filter(p=>{const m=/A([\d.]+) /.exec(p.getAttribute('d'));return !m||Math.abs(+m[1]-WR)>.06;});
+    if(bad.length)push(T,'a slice is not drawn at full size');
+    if(document.querySelector('#d2 g[transform*="scale("]'))push(T,'a piece is drawn at a different size');}
+   // vesicles keep clear of each other and of the labels; the slices in them keep clear of the walls and of each other
+   if(T<=4.2){
+    const vc=[{n:'static vesicle',c:S.V3}];for(let d=0;d<2;d++)vc.push({n:'vesicle'+d,c:S.vesicleCentre(d,T)});
+    for(let a=0;a<vc.length;a++)for(let b=a+1;b<vc.length;b++)if(Math.hypot(vc[a].c[0]-vc[b].c[0],vc[a].c[1]-vc[b].c[1])<2*S.VR+6)push(T,vc[a].n+' touches '+vc[b].n);
+    for(const v of vc)for(const l of L){const dx=Math.max(l.x0-v.c[0],0,v.c[0]-l.x1),dy=Math.max(l.y0-v.c[1],0,v.c[1]-l.y1);if(Math.hypot(dx,dy)<S.VR+2)push(T,v.n+' touches the label '+l.t);}
+    const doms=[...document.querySelectorAll('#d1 path')].filter(e=>(e.getAttribute('d')||'').includes('Q')&&e.getAttribute('stroke')==='#79568a');
+    for(let d=0;d<2;d++){
+     const c=S.vesicleCentre(d,T),f=S.fuse(d,T),P=[2*d,2*d+1].map(i=>slicePoly(S.achPos(i,T)[0],S.achPos(i,T)[1],S.achAng(i,T),1));
+     if(overlap(P[0],P[1],3))push(T,'the two slices in vesicle '+d+' are less than 3 units apart');
+     if(f<.02)for(const poly of P)for(const p of poly)if(Math.hypot(p[0]-c[0],p[1]-c[1])>S.VR-3)push(T,'a slice is too close to the membrane of vesicle '+d);
+     if(f>.98){const dm=doms.find(e=>Math.abs(e.getBBox().x+e.getBBox().width/2-S.DOMES[d])<2);if(!dm)push(T,'no opened vesicle '+d);else for(const poly of P)for(const p of poly)for(const [ox,oy] of [[0,0],[3,0],[-3,0],[0,-3]])if(!dm.isPointInFill(new DOMPoint(p[0]+ox,p[1]+oy)))push(T,'a slice is too close to the wall of opened vesicle '+d);}
+    }
+   }
+   if(T>=4.2&&T<=5.6){
+    const doms=[...document.querySelectorAll('#d1 path')].filter(e=>(e.getAttribute('d')||'').includes('Q')&&e.getAttribute('stroke')==='#79568a');
+    const dpp=(w,poly)=>{let m=1e9;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?cl(((w.x-a[0])*dx+(w.y-a[1])*dy)/l):0;m=Math.min(m,Math.hypot(w.x-a[0]-t*dx,w.y-a[1]-t*dy));}return m;};
+    for(const dm of doms){const len=dm.getTotalLength();for(let u=0;u<=len;u+=2){const w=dm.getPointAtLength(u);for(const o of objs)if(o.kind==='ach'&&dpp(w,o.poly)<2){push(T,o.n+' touches the wall of an opened vesicle');break;}}}
+   }
    if(T>=2.05&&T<=3.97){
     const ions=[];for(let s=0;s<2;s++)for(let j=0;j<3;j++){const q=S.caAt(s,j,T);if(q)ions.push({n:'ca'+s+j,s,p:q});}
     const ves=[{n:'static vesicle',c:S.V3,own:-1}];for(let d=0;d<2;d++)ves.push({n:'vesicle'+d,c:S.vesicleCentre(d,T),own:d});
@@ -237,8 +260,14 @@ try {
     for(const I of ions){const lb=hitLabel(diamond(I.p[0],I.p[1]),L);if(lb)push(T,I.n+' covers the label '+lb);}
    }
   }
+  const insideConvex=(p,poly,tol)=>{let area=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];area+=a[0]*b[1]-b[0]*a[1];}const sg=area>0?1:-1;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(sg*((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/l<-tol)return false;}return true;};
+  for(let i=0;i<4;i++){
+   const d=i<2?1:0,slot=1-(i&1),v=S.VSTART[d],sp=slicePoly(v[0]+S.COFF[slot][0],v[1]+S.COFF[slot][1],S.A0[slot],1);
+   const c=S.piecePos(i,true,9.85);   /* only choline goes back; the acetyl point of the new slice comes from acetyl-CoA, which is not drawn */
+   if(cholPoly(c.p[0],c.p[1],c.a,c.sc).some(p=>!insideConvex(p,sp,1.2)))push(9.85,'choline'+i+' does not fit into the new slice in the new vesicle');
+  }
   return out;});
- assert.deepEqual([...new Set(clash.map(c=>c[1]))],[],`nothing overlaps while the model runs (first at T=${clash[0]&&clash[0][0]})`);
+ assert.deepEqual([...new Set(clash.map(c=>c[1]))],[],`nothing overlaps while the model runs (first: ${clash.slice(0,4).map(c=>'T='+c[0]+' '+c[1]).join('; ')})`);
 
  // The enzyme drifts about and rocks a little at random, in every step; it never touches the membrane or a receptor,
  // it is drawn where the model says it is, and its label line always ends just inside its body.
