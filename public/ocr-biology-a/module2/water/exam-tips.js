@@ -17,7 +17,7 @@ window.OcrExamTraps={
         "Cohesion holds water molecules together. It does not make them evaporate faster.",
         "Sticking to the xylem wall is adhesion.",
         null,
-        "That is linked to the high heat capacity of water."
+        "Water’s high heat capacity slows temperature change; it does not stop it."
       ],
       "hint": "What does attraction between water molecules do inside a long, narrow tube?",
       "why": "Cohesion is attraction between water molecules; it helps maintain a continuous column of water in the xylem.",

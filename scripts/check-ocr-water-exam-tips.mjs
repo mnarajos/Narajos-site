@@ -13,6 +13,8 @@ try {
     await page.locator('[data-exam-traps]').click();
     const box = page.locator('.exam-traps'); await box.waitFor({ state: 'visible' });
     assert.match(await box.innerText(), /Which property of water helps maintain a continuous column/i);
+    await box.locator('input[value="3"]').check(); await box.locator('[data-et="check"]').click();
+    assert.match(await box.innerText(), /slows temperature change; it does not stop it/i);
     await box.locator('input[value="1"]').check(); await box.locator('[data-et="check"]').click();
     assert.match(await box.innerText(), /adhesion/i);
     await box.locator('input[value="2"]').check(); await box.locator('[data-et="check"]').click();
