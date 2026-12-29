@@ -84,6 +84,10 @@
           [
             "Glucose",
             "Glucose is large and polar, so it needs a carrier protein."
+          ],
+          [
+            "Starch",
+            "Starch is a large carbohydrate polymer and does not pass directly through the bilayer."
           ]
         ],
         "answer": 0,
