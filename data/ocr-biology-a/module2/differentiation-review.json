@@ -181,7 +181,7 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about differentiation.",
-      "text": "When a cell {differentiates}, it becomes specialised and gains structures suited to its function. Many animal cells specialise at an {early} stage of development. Adult {stem} cells and plant meristem cells can produce specialised cells throughout life. Cell division in adults supports {repair} and replacement.",
+      "text": "When a cell {differentiates}, it becomes specialised as its structures change to suit its function. Many animal cells specialise at an {early} stage of development. Adult {stem} cells and plant meristem cells can produce specialised cells throughout life. Cell division in adults supports {repair} and replacement.",
       "extra": [
         "late",
         "divides",
@@ -481,7 +481,7 @@
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. Differentiation can involve loss as well as gain of structures, so the activity describes structures changing."
     },
     {
       "position": 4,
