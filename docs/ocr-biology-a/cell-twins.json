@@ -2682,7 +2682,7 @@
     {
       "id": "module2-membrane",
       "aqa": "d14c89b1d1b6c2262352514865aa60b74a3de9c44ee526c16fcea324d758bfc7",
-      "ocr": "8ac08b61350213d6fbb004f36e01ea21f10abc8fb74e9cb4540dda3f93c5b1e5",
+      "ocr": "90d39345e2630fa2b07363d8c3af1d72d3653dc9cd2184ff2e3ee59c56fb1c7f",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
