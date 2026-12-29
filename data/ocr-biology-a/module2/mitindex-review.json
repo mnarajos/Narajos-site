@@ -531,14 +531,14 @@
         "Chromosomes may be harder to distinguish, so some dividing cells may be missed",
         "Cells divide more slowly, so fewer cells are in mitosis",
         "The cells burst open and so cannot be counted at all",
-        "The mitotic index appears higher than it really is"
+        "Chromosomes always become easier to see without staining"
       ],
       "a": 0,
       "fb": [
         null,
         "Staining makes structures easier to see; it does not explain a prior reduction in the division rate.",
         "The main issue is reduced contrast, not cells bursting.",
-        "Missing dividing cells can make the index appear lower, not higher."
+        "Staining increases contrast; leaving it out does not improve visibility."
       ],
       "why": "Staining increases chromosome contrast. Without it, some dividing cells may be missed and the index can be underestimated."
     },
@@ -1056,7 +1056,7 @@
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2025 Q16(a)(iii) credits improved contrast and visible chromosomes after staining."
     },
     {
       "position": 18,
