@@ -22,7 +22,12 @@ for(const suffix of ['', 'colorimeter/']){
   replace("Suggests smaller steps around 40 °C or a colorimeter","Suggests smaller steps around the observed peak or a colorimeter");
   replace("Vibrations break the bonds that hold the tertiary structure, so the active site is no longer complementary to the substrate.","High temperature can disrupt hydrogen and ionic bonds that maintain tertiary structure, changing the active site and its complementarity to the substrate.");
  }
- if(suffix){replace("At 40 °C, the rate falls because less casein is left.","In this model at 40 °C, the rate falls as less casein remains; a real reaction may have other influences.");}
+ if(suffix){
+  replace("At 40 °C, the rate falls because less casein is left.","In this model at 40 °C, the rate falls as less casein remains; a real reaction may have other influences.");
+  replace("The reaction slows as casein is hydrolysed, so the average over the whole interval is lower than the rate at the start","In this model, the reaction slows as casein is hydrolysed, so the average rate of fall is lower than at the start");
+  replace("The initial rate is the rate at the very start, when the casein concentration is known and highest, before it falls.","The initial rate describes the start, before the casein concentration falls.");
+  replace("The tangent correctly shows the rate at the start, before denaturation.","In this model, the tangent shows the rate at the start, before simulated loss of activity.");
+ }
  const dir='public/ocr-biology-a/module2/enzymes/practical/'+suffix,path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),html,`${path} is stale`);else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);}
 }
 console.log(`Original enzyme-rate and colorimeter simulations ${process.argv.includes('--verify')?'verified':'copied'} with OCR working routes, example attribution and separate storage.`);
