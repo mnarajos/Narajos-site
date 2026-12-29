@@ -2736,7 +2736,7 @@
     {
       "id": "module2-atp",
       "aqa": "9f4c854a67f0ee977feb4d47535927cc04c617c3b57e63884a4a042b60881b6a",
-      "ocr": "4f0aadf3b8ece3cec6cbea0a9fd4e7c90f51ec24e4ca5ee375a01ebac1e3100e",
+      "ocr": "ec64f3b38464163f83420de76868a7a7b7747d13e884862735ff355804a24539",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
