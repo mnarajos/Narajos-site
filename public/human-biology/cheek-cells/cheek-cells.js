@@ -1,5 +1,5 @@
 /* Measuring cheek cells with an eyepiece graticule (OCR Human Biology F173, lesson 2.1).
-   At ×400 in this drawing, 40 eyepiece divisions = 100 µm, so one division = 2.5 µm (set for practice: the photograph has no measured scale).
+   At ×400 in this drawing, 40 eyepiece units = 100 µm, so one eyepiece unit = 2.5 µm (set for practice: the photograph has no measured scale).
    Photograph: Mulletsrokk, Cheekcells stained, CC BY-SA 3.0. */
 (function () {
   'use strict';
@@ -101,21 +101,21 @@
   check('f1', 's1', function () {
     var v = num('a1');
     if (isNaN(v)) return 'Type a number.';
-    if (v === EPU) return 'Correct: one eyepiece division is 2.5 µm.';
-    return v === 10 ? '10 µm is one stage micrometer gap. How many eyepiece divisions fit into the whole 100 µm?' : 'Not yet. Find the known length, then divide by the number of eyepiece divisions.';
+    if (v === EPU) return 'Correct: 1 eyepiece unit = 2.5 µm.';
+    return v === 10 ? '10 µm is one stage micrometer gap. How many eyepiece units line up with the whole 100 µm?' : 'Not yet. Write eyepiece units : µm, then divide both sides by the number of eyepiece units.';
   });
-  /* a real cell edge is soft, so one division either way is accepted */
+  /* a real cell edge is soft, so one eyepiece unit either way is accepted */
   check('f2', 's2', function () {
     var v = num('a2');
     if (isNaN(v)) return 'Type a number.';
-    if (Math.abs(v - width) <= 1) return 'Correct: the cell is about ' + width + ' divisions wide.';
+    if (Math.abs(v - width) <= 1) return 'Correct: the cell is about ' + width + ' eyepiece units wide.';
     return 'Not yet. Put 0 on the left edge, level with the nucleus, then read the right edge.';
   });
   check('f3', 's3', function () {
     var v = num('a3'), d = num('a2'), read = Math.abs(d - width) <= 1 ? d : width;
     if (isNaN(v)) return 'Type a number.';
     if (v === read * EPU) return 'Correct: the cell is about ' + v + ' µm wide.';
-    return 'Not yet. Multiply the number of divisions by the length of one division.';
+    return 'Not yet. Multiply the number of eyepiece units by the length of one eyepiece unit.';
   });
   $('another').addEventListener('click', function () {
     turn = (turn + 1) % CELLS.length;
@@ -127,7 +127,7 @@
   $('choices').addEventListener('click', function (e) {
     var c = e.target.getAttribute('data-c');
     if (!c) return;
-    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each division covers more of the slide, so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one division now covers.';
+    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each eyepiece unit covers more of the slide, so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one eyepiece unit now covers.';
   });
   calibration();
   cell();
