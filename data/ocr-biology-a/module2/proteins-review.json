@@ -290,7 +290,7 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Describe the structure of a protein, from its primary to its quaternary structure.",
+      "q": "Describe the four levels of protein structure.",
       "marks": [
         "Primary: the sequence of amino acids, joined by peptide bonds",
         "Secondary: folding into an α-helix or β-pleated sheet",
@@ -657,7 +657,7 @@
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain. OCR H420/01 June 2019 Q20(a)(iii) contrasts a single-chain protein without quaternary structure with haemoglobin."
     },
     {
       "position": 14,
