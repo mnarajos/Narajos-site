@@ -623,7 +623,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A small, lipid-soluble drug is more concentrated outside a cell. Which route could it use to enter the cell down its concentration gradient?",
+      "q": "A small, lipid-soluble drug is more concentrated outside a cell. Which route can it use to enter down its concentration gradient without a transport protein?",
       "opts": [
         "By simple diffusion through the phospholipid bilayer",
         "By facilitated diffusion through a channel protein",
@@ -1010,11 +1010,11 @@
     },
     {
       "sourceIndex": 8,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads and hydrophobic fatty-acid tails."
     },
     {
       "sourceIndex": 9,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) credits ethanol increasing membrane permeability and pigment release."
     },
     {
       "sourceIndex": 10,
@@ -1022,11 +1022,11 @@
     },
     {
       "sourceIndex": 11,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads facing water."
     },
     {
       "sourceIndex": 12,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid solubility or non-polarity enabling passage through the phospholipid bilayer. The question specifies the protein-free route, avoiding an unsupported claim about other possible transport routes."
     },
     {
       "sourceIndex": 13,
@@ -1034,15 +1034,15 @@
     },
     {
       "sourceIndex": 14,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling beetroot-piece dimensions."
     },
     {
       "sourceIndex": 15,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling exposure time."
     },
     {
       "sourceIndex": 16,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) links increased ethanol concentration with increased permeability and pigment release."
     },
     {
       "sourceIndex": 17,
