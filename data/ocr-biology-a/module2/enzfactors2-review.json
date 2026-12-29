@@ -400,7 +400,7 @@
         "This changes the tertiary structure, so the active site changes shape",
         "The substrate is no longer complementary, so fewer enzyme–substrate complexes form"
       ],
-      "why": "The inhibitor binds to the enzyme, never to the substrate."
+      "why": "In this model, the inhibitor binds to the enzyme away from the active site."
     },
     {
       "t": "mcq",
@@ -586,7 +586,7 @@
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding. The feedback describes the stated non-competitive model without a claim about all inhibitors."
     },
     {
       "position": 18,
