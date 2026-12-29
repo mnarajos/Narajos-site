@@ -96,7 +96,11 @@
     .status{min-height:228px;align-content:flex-start}
     .viz .graphbox{height:340px}   /* phones: room for the larger lettering */
     body[data-scene="elec"] .status{min-height:140px}   /* one short message here; room for the longest, so nothing moves */
+    body[data-scene="mech"][data-level="1"] .chips{min-height:0}
+    body[data-scene="mech"][data-level="1"] .status{min-height:150px}
     .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
+  /* Explore: the readouts are redrawn while the heart runs, so hide the later-level ones here */
+  body[data-level="1"] .chips .lvl2, body[data-level="1"] .status .lvl2{display:none}
   .chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
   .chip b{font-family:var(--mono)}
@@ -1123,9 +1127,9 @@ function updatePanels(){
     setHTML(chips,
       chipHTML(m.avOpen?"open":"shut","#ffd36b","AV valves "+(m.avOpen?"OPEN":"SHUT"))+
       chipHTML(m.slOpen?"open":"shut","#b98bff","SL valves "+(m.slOpen?"OPEN":"SHUT"))+
-      chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg")+
-      chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg")+
-      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg"));
+      chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg",2)+
+      chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg",2)+
+      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg",2));
     const co=(SV*S.hr/1000);
     setHTML(document.getElementById("status"),
       stat("Ventricular volume",Math.round(m.vol),"mL")+
@@ -1153,7 +1157,7 @@ function updatePanels(){
   const soundText=sounding?(S.soundKind==="S1"?"“Lub” (S1)":"“Dub” (S2)"):"";
   if(sf.textContent!==soundText)sf.textContent=soundText;
 }
-function chipHTML(cls,col,txt){return '<div class="chip '+cls+'"><span class="dot" style="background:'+col+'"></span>'+txt+'</div>';}
+function chipHTML(cls,col,txt,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="chip '+cls+c+'"><span class="dot" style="background:'+col+'"></span>'+txt+'</div>';}
 function stat(k,v,u,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="stat'+c+'"><div class="k">'+k+'</div><div class="v">'+v+' <small>'+u+'</small></div></div>';}
 function msg(t){return '<div class="msg"><span class="ic">💡</span><span>'+t+'</span></div>';}
 function elecPhaseName(){const p=((S.phi%1)+1)%1,q=qOnset();

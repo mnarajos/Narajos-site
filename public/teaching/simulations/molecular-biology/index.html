@@ -50,6 +50,9 @@ canvas{width:100%;display:block;border-radius:9px}
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
 .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim)}
+details.card summary{cursor:pointer;min-height:24px;color:var(--dim)}
+details.card summary h3{display:inline;margin:0}
+details.card[open] summary{margin-bottom:8px}
 .stepbar{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
   padding:9px 12px;margin-block:9px}
 .stepnum{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--accent);text-transform:uppercase}
@@ -151,7 +154,7 @@ ul.facts li{margin-bottom:5px}
         </div>
         <div class="note" id="keynote">A–T pair with 2 hydrogen bonds; C–G with 3.</div>
       </div>
-      <div class="card"><h3 id="tally-label">Running totals</h3><div id="tally"></div></div>
+      <details class="card" id="tally-card"><summary><h3 id="tally-label">Running totals</h3></summary><div id="tally"></div></details>
       <div class="card"><h3>Key points</h3><ul class="facts" id="facts"></ul></div>
     </div>
   </div>
@@ -2234,6 +2237,8 @@ function seekTo(fr){ const R=STATE(),A=STEPS(); let t=Math.max(0,Math.min(1,fr))
 
 function refresh(){
   const st=STAGES[S.sub];
+  const tc=document.getElementById("tally-card");   // counts stay folded, except Meselson–Stahl where they are the result
+  if(tc.dataset.sub!==S.sub){ tc.dataset.sub=S.sub; tc.open=S.sub==="meselson"; }
   document.getElementById("facts").innerHTML=st.facts.map(f=>"<li>"+f+"</li>").join("");
   document.getElementById("keynote").textContent = st.note;
   document.getElementById("keynote").textContent += (S.sub==="transcription"||S.sub==="translation") ? "  RNA bases are shown in a darker shade than DNA bases." : "";
