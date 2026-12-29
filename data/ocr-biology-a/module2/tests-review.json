@@ -159,7 +159,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of 0.55. What is its glucose concentration?",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.55. Use the calibration curve to find its glucose concentration.",
       "a": 5,
       "unit": "mmol dm⁻³",
       "why": "Read across from 0.55 to the line, then down to 5 mmol dm⁻³.",
@@ -172,7 +172,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of 0.37. What is its glucose concentration?",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.37. Use the calibration curve to find its glucose concentration.",
       "a": 8,
       "unit": "mmol dm⁻³",
       "why": "Read across from 0.37 to the line, then down to 8 mmol dm⁻³.",
@@ -381,7 +381,7 @@
       "t": "mcq",
       "tier": "F",
       "fig": "photo:benedicts-glucose-series-0-to-10",
-      "q": "The photograph shows six solutions after the Benedict’s test. The glucose concentration increases from tube 0 to tube 10. The colour changes from blue, through green, to olive green.\nWhich method gives an instrument-based numerical estimate of the glucose concentration of an unknown sample?",
+      "q": "The photograph shows six solutions after the Benedict’s test. The glucose concentration increases from tube 0 to tube 10. The colour changes from blue, through green, to olive green.\nAn unknown contains no other reducing sugar and is treated in the same way. Which method gives an instrument-based numerical estimate of its glucose concentration?",
       "opts": [
         "Measure its absorbance and read the concentration from a calibration curve",
         "Compare its colour with the six tubes and choose the tube that is the closest match",
@@ -512,7 +512,7 @@
       "te-read": {
         "route": "challenge",
         "title": "Use the calibration curve",
-        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46.</p>",
+        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46. Glucose was its only reducing sugar.</p>",
         "prompt": "Estimate the glucose concentration of the unknown sample.",
         "kind": "number",
         "answer": 4.6,
@@ -728,12 +728,12 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
     },
     {
       "position": 9,
@@ -788,7 +788,7 @@
     {
       "position": 19,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
     },
     {
       "position": 20,
