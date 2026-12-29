@@ -71,8 +71,8 @@ window.OcrSpecialisedCopy = {
     "parts": [
       [
         "What happens to a cell during differentiation?",
-        "It gains the structures its job needs",
-        "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
+        "Its structures change as it becomes specialised",
+        "During differentiation, cell structures change as the cell becomes specialised.",
         [
           "It divides to make two identical cells",
           "Mitosis and cytokinesis can produce two cells; differentiation is specialisation."
@@ -83,7 +83,7 @@ window.OcrSpecialisedCopy = {
         ],
         [
           "It grows larger so that it can hold more cytoplasm",
-          "Differentiation is about gaining the structures for a job, not just getting bigger."
+          "During differentiation, cell structures change as the cell becomes specialised."
         ]
       ],
       [
@@ -122,12 +122,12 @@ window.OcrSpecialisedCopy = {
       ]
     ],
     "apply": [
-      "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
+      "A mature muscle cell in an adult does not normally become a nerve cell. Which statement explains this best?",
       "Most differentiated animal cells do not become another cell type",
       "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
       [
         "Muscle cells have no nucleus to give them instructions",
-        "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus."
+        "Muscle cells are specialised and still have nuclei."
       ],
       [
         "Only plant cells are able to differentiate at any time",
@@ -176,13 +176,13 @@ window.OcrSpecialisedCopy = {
         "Differentiation normally changes gene expression, not the DNA sequence.",
         "That is part of the cell cycle, before mitosis."
       ],
-      "why": "Simple wording: ‘A cell becoming specialised for a job’. Exam wording: ‘A cell becoming specialised to carry out a certain function’. Differentiation means a cell becomes specialised, gaining the structures it needs."
+      "why": "Differentiation is when a cell becomes specialised for a function."
     },
     {
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about differentiation.",
-      "text": "When a cell {differentiates}, it becomes specialised and gains structures suited to its function. Many animal cells specialise at an {early} stage of development. Adult {stem} cells and plant meristem cells can produce specialised cells throughout life. Cell division in adults supports {repair} and replacement.",
+      "text": "When a cell {differentiates}, it becomes specialised as its structures change to suit its function. Many animal cells specialise at an {early} stage of development. Adult {stem} cells and plant meristem cells can produce specialised cells throughout life. Cell division in adults supports {repair} and replacement.",
       "extra": [
         "late",
         "divides",
@@ -325,7 +325,7 @@ window.OcrSpecialisedCopy = {
         null,
         "Meiosis produces haploid cells. Xylem vessel elements are specialised transport cells.",
         "The thick, red-stained walls are still there. The contents of the cells have gone.",
-        "The genes in the cells did not change. A different set of features developed."
+        "They did not take in new genes; different genes were expressed as the cells developed."
       ],
       "hint": "What is the word for a cell becoming specialised?",
       "why": "When a cell differentiates, it becomes specialised for its function. Xylem vessel elements develop thick walls and lose their contents, so water can flow through them."
@@ -354,18 +354,18 @@ window.OcrSpecialisedCopy = {
       "tier": "F",
       "q": "What happens to a cell during differentiation?",
       "opts": [
-        "It gains the structures its job needs",
+        "Its structures change as it becomes specialised",
         "It divides to make two identical cells",
         "It loses its nucleus and then stops working properly",
         "It grows larger so that it can hold more cytoplasm"
       ],
       "a": 0,
-      "why": "During differentiation, a cell gains the structures it needs, so it becomes adapted to its function.",
+      "why": "During differentiation, cell structures change as the cell becomes specialised.",
       "fb": [
         null,
         "Mitosis and cytokinesis can produce two cells; differentiation is specialisation.",
         "A differentiated cell still works. It has the structures its job needs.",
-        "Differentiation is about gaining the structures for a job, not just getting bigger."
+        "During differentiation, cell structures change as the cell becomes specialised."
       ]
     },
     {
@@ -409,7 +409,7 @@ window.OcrSpecialisedCopy = {
     {
       "t": "mcq",
       "tier": "F",
-      "q": "A mature muscle cell in an adult cannot become a nerve cell. Which statement explains this best?",
+      "q": "A mature muscle cell in an adult does not normally become a nerve cell. Which statement explains this best?",
       "opts": [
         "Most differentiated animal cells do not become another cell type",
         "Muscle cells have no nucleus to give them instructions",
@@ -420,7 +420,7 @@ window.OcrSpecialisedCopy = {
       "why": "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
       "fb": [
         null,
-        "Muscle cells have a nucleus. They have lost the ability to change type, not their nucleus.",
+        "Muscle cells are specialised and still have nuclei.",
         "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too.",
         "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
       ]

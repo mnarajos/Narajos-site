@@ -3,3 +3,8 @@ const specialised=read('data/ocr-biology-a/module2/specialised-review.json');
 assert.match(specialised.learnText.parts[1][1],/enzymes that digest proteins around the egg cell/);
 const acrosome=specialised.questions.find(q=>q.q==='What does the acrosome of a sperm cell contain?');
 assert.equal(acrosome.opts[acrosome.a],'Enzymes that digest proteins around the egg cell');
+const {default:vm}=await import('node:vm');
+const context={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/cell-differentiation/lesson.js','utf8'),context);
+const differentiation=read('data/ocr-biology-a/module2/differentiation-review.json');
+assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrSpecialisedCopy.learnQuestions)),differentiation.learnQuestions,'Differentiation Learn questions and feedback must match the reviewed copy.');
