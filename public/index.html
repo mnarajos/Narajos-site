@@ -36,6 +36,10 @@
 .home-course--gcse { --course-colour: #2f6fb8; }
 .home-course--alevel { --course-colour: #a84a13; }
 .home-course--human { --course-colour: #1f3a5f; }
+/* A-level card: sea green for AQA meets flower pink for OCR A in a soft curve. */
+.home-courses .home-course--alevel { border-radius: 20px; box-shadow: 0 6px 16px rgba(20,30,50,.18); background: radial-gradient(circle at 96% -14%,rgba(255,255,255,.2) 0 24%,transparent 24.5%), radial-gradient(circle at 4% 118%,rgba(255,255,255,.13) 0 30%,transparent 30.5%), radial-gradient(ellipse 62% 130% at 100% 100%,#8a1f5c 0 99%,transparent 100%), #317462; }
+.home-course--alevel .home-course-choices a[href="/alevel/"] { color: #1f5a4b; }
+.home-course--alevel .home-course-choices a[href="/ocr-biology-a/"] { color: #8a1f5c; }
 .home-course:hover, .home-course:focus-visible { color: #fff; }
 .home-course:hover .home-course-name, .home-course:focus-visible .home-course-name { text-decoration: underline; text-underline-offset: 4px; }
 .home-course:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
