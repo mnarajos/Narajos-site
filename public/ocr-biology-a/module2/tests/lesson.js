@@ -91,7 +91,7 @@ window.OcrTestsCopy = {
           "Sucrose must be hydrolysed into reducing sugars first."
         ],
         "correct": "Acid hydrolyses sucrose into glucose and fructose, which are reducing sugars. Neutralising lets Benedict’s work. A positive result after hydrolysis does not identify sucrose specifically.",
-        "retry": "Benedict’s only detects reducing sugars.",
+        "retry": "Benedict’s detects reducing sugars directly.",
         "model": "Hydrolyse with acid, neutralise, then repeat Benedict’s. A positive result is consistent with a non-reducing sugar under these conditions; it does not identify sucrose specifically.",
         "next": "te-read"
       },

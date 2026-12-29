@@ -19,10 +19,11 @@ assert.match(draft.questions[source.revise.length].q, /treated in the same way/i
 assert.deepEqual(draft.photos,source.photos);
 const comparable=structuredClone(draft.challenge);
 comparable.teaching=source.challenge.teaching;
-for(const field of ['prompt','correct','model'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
+for(const field of ['prompt','correct','model','retry'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
 for(const field of ['intro','correct'])comparable.tasks['te-read'][field]=source.challenge.tasks['te-read'][field];
 assert.deepEqual(comparable,source.challenge);
 assert.match(draft.challenge.tasks['te-sucrose'].correct,/does not identify sucrose specifically/);
+assert.equal(draft.challenge.tasks['te-sucrose'].retry,'Benedict’s detects reducing sugars directly.');
 assert.match(draft.challenge.tasks['te-read'].intro,/simulated example/);
 assert.match(draft.challenge.tasks['te-read'].intro,/glucose was its only reducing sugar/i);
 assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
