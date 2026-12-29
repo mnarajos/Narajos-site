@@ -2712,7 +2712,7 @@
     {
       "id": "module2-sugars",
       "aqa": "b5df50ee7faf484664fab8e224caf5e7b190c43ed280c26fa285fd8e8979ae2c",
-      "ocr": "1aa90a1650a474dffb2e74930e566dd2ed7f149e406a846228697e4136cd68ec",
+      "ocr": "4181457c264aee37a9cad5e354aa902e16d53b7209444cb0cf62368a288d0896",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
