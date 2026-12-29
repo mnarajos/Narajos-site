@@ -41,7 +41,7 @@
       'code-insulin': {
         route: 'challenge', title: 'How many bases?',
         intro: '<p>Mature human insulin has two polypeptide chains containing 51 amino acids in total. For this calculation, count only the coding triplets for those 51 amino acids, not other parts of the precursor or stop codons.</p>',
-        prompt: 'What is the minimum number of DNA bases needed to code for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
+        prompt: 'How many bases are in the coding strand for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
         hints: ['How many bases code for one amino acid?'],
         correct: 'Each amino acid is coded for by a triplet of three bases: 51 × 3 = 153.', retry: 'Each amino acid needs one triplet of bases.',
         model: '153 (51 × 3).', next: 'code-score'
