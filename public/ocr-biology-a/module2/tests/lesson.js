@@ -173,7 +173,7 @@ window.OcrTestsCopy = {
         "hints": [
           "Benedict’s does not identify which reducing sugar."
         ],
-        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not show which reducing sugar (in milk it is lactose).",
+        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not identify the sugar; ordinary milk commonly contains lactose.",
         "retry": "A brick-red result shows a reducing sugar, not specifically glucose.",
         "model": "Reducing sugar, protein and lipid; no starch detected.",
         "next": "te-control"
