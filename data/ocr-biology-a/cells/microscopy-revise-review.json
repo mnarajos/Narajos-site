@@ -32,7 +32,7 @@
       "sourceIndex": 2,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(f): difference between magnification and resolution.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Clarified that brightness alone is not resolution.",
       "question": {
         "t": "mcq",
         "tier": "F",
@@ -47,7 +47,7 @@
         "fb": [
           null,
           "That is magnification.",
-          "Brightness does not decide whether two points can be told apart.",
+          "Brightness alone is not resolution: resolution is about distinguishing close points.",
           "That is the field of view."
         ],
         "why": "High resolution means you can tell apart two points that are very close together.",
@@ -352,7 +352,7 @@
       "sourceIndex": 14,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i): resolution distinguishes nearby detail, rather than enlargement alone.",
-      "adaptation": "Retained source wording.",
+      "adaptation": "Clarified the distinction between contrast and the stated resolution limit.",
       "question": {
         "t": "mcq",
         "tier": "H",
@@ -367,7 +367,7 @@
         "fb": [
           null,
           "Higher magnification makes the image bigger, not more detailed.",
-          "Staining improves contrast, not resolution.",
+          "Staining improves contrast but does not change the stated resolution limit.",
           "Optical microscopes can show larger organelles, such as nuclei."
         ],
         "why": "Resolution is the minimum distance apart at which two objects can be seen as separate. Objects closer than that appear as one, at any magnification.",
@@ -521,7 +521,7 @@
       "sourceIndex": 20,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(b): prepare and examine slides for light microscopy. The question now specifies transmitted-light preparation rather than all optical microscopy.",
-      "adaptation": "Specified a transmitted-light preparation.",
+      "adaptation": "Specified transmitted-light preparation and explained the benefit without claiming section thickness never affects visible detail.",
       "question": {
         "t": "short",
         "tier": "H",
@@ -530,7 +530,7 @@
           "A thin section has a single layer, or only a few layers, of cells",
           "So light can pass through it"
         ],
-        "why": "Say what thin means for the cells, then what it allows. Thin sections do not increase magnification or resolution."
+        "why": "A thin section lets light through and reduces overlap. It does not increase the microscope’s magnification."
       }
     },
     {
