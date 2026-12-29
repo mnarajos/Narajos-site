@@ -16,6 +16,7 @@ replace('return "/alevel/beetroot/";','return "/ocr-biology-a/module2/membranes/
 replace('return "Back to RP4 Challenge";','return "Back to the membrane lesson";');replace('return "Back to Independent Practice";','return "Back to the membrane lesson";');
 replace(`{t:"Shaking gently once a minute",ok:false,fb:"That is the handbook's method."}],\n  why:`, `{t:"Shaking gently once a minute",ok:false,fb:"That is the handbook's method."}], setOk:true,\n  why:`);
 replace('{t:"Leave each tube for a different time",ok:false,fb:"The time must be the same."}],\n  why:', '{t:"Leave each tube for a different time",ok:false,fb:"The time must be the same."}], setOk:true,\n  why:');
+replace('Cold does not denature them in this way.','The absorbance does not establish whether membrane proteins denatured.');
 // Qualify the model's assumptions and avoid treating an unusual repeat as automatically discardable.
 replace('Pigment keeps leaking for as long as the discs are in','Pigment can continue to leak during the longer exposure');
 replace('Damaged membranes do not repair in minutes.','The model predicts more leakage; a longer exposure does not establish membrane repair.');
