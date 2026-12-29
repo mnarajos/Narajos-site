@@ -192,7 +192,7 @@
       "a": 0,
       "fb": [
         null,
-        "All the cells have the same genes.",
+        "Most plant cells have the same genes; different genes can be expressed.",
         "The cells did express new genes to form leaves and stems.",
         "No mutation is needed."
       ],
@@ -236,7 +236,7 @@
           ]
         ],
         [
-          "Induced stem cells are this type",
+          "Induced pluripotent stem cells are this type",
           [
             1
           ]
