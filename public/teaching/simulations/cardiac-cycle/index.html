@@ -94,6 +94,8 @@
   /* phones: fixed places for the live readings, so changing numbers cannot move the controls */
   @media(max-width:600px){ .chips{display:grid;grid-template-columns:1fr 1fr;min-height:101px;align-content:start}
     .status{min-height:228px;align-content:flex-start}
+    .viz .graphbox{height:340px}   /* phones: room for the larger lettering */
+    body[data-scene="elec"] .status{min-height:140px}   /* one short message here; room for the longest, so nothing moves */
     .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
   .chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
@@ -746,9 +748,17 @@ function traceLine(c,values,series,pxX,pyY){
   c.stroke();c.restore();
 }
 let graphStill=null;
+/* Phones only: both graphs are drawn a quarter larger, so their lettering can be read. */
+const phoneScreen=matchMedia("(max-width:600px)");
+const graphZoom=()=>phoneScreen.matches?1.25:1;   /* by screen, not panel: the desktop panel is narrow too */
 function drawGraphMech(){
-  const box=graph.getBoundingClientRect(),w=box.width,h=box.height;
-  if(w<20||h<20)return;
+  const box=graph.getBoundingClientRect(),zoom=graphZoom();
+  if(box.width<20||box.height<20)return;
+  gx.save();gx.scale(zoom,zoom);
+  paintGraphMech(box.width/zoom,box.height/zoom,zoom);
+  gx.restore();
+}
+function paintGraphMech(w,h,zoom){
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
 
   if(S.pvloop && S.level>=3){ drawPVloop(w,h); return; }
@@ -762,7 +772,7 @@ function drawGraphMech(){
     graphStill={sig,c,layout};
   } else { gx.save();gx.setTransform(1,0,0,1,0,0);gx.drawImage(graphStill.c,0,0);gx.restore(); }
   const {L,R,T,vBot,pxX,pyP,pyV}=graphStill.layout;
-  S.gmap={L,R,w};                             // so click-to-scrub matches the axes
+  S.gmap={L:L*zoom,R:R*zoom,w:w*zoom};        // screen units, so click-to-scrub matches the axes
   drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
 }
 function paintGraphStill(w,h){
@@ -822,8 +832,16 @@ function paintGraphStill(w,h){
       gx.strokeStyle=snd?"#111e2b":"#b0c0cf";gx.lineWidth=snd?1.2:0.9;
       gx.beginPath();gx.moveTo(pxX(ph),T);gx.lineTo(pxX(ph),vBot);gx.stroke();
       gx.font="700 8.5px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="top";
+      if(phoneScreen.matches) return;        // phones: lettering goes on after all the lines, below
       gx.fillStyle="#39485a";gx.fillText(lab,pxX(ph),ly);
       if(snd){gx.fillStyle="#111e2b";gx.fillText(snd,pxX(ph),ly+10);}
+    });
+    if(phoneScreen.matches) VEVENTS.forEach(([ph,lab,snd],i)=>{
+      const ly=(i%2===0)?T+2:T+22;           // a white edge keeps each word clear of the dashed lines
+      gx.setLineDash([]);gx.strokeStyle="#fff";gx.lineWidth=3;gx.lineJoin="round";
+      for(const [word,y,col] of [[lab,ly,"#39485a"],[snd,ly+10,"#111e2b"]]){
+        if(!word) continue;
+        gx.strokeText(word,pxX(ph),y);gx.fillStyle=col;gx.fillText(word,pxX(ph),y); }
     });
     gx.setLineDash([]);
   }
@@ -1033,11 +1051,13 @@ function drawElec(){
 function ecgVentricularPhase(phi){return S.scene==="elec"&&S.block?S.ventPhi+(phi-S.phi)*(38/S.hr):phi;}
 function drawGraphECG(){
   const graph=ecgCanvas,gx=ex;
-  const w=graph.getBoundingClientRect().width,h=graph.getBoundingClientRect().height;
-  if(w<20||h<20)return;
+  const box=graph.getBoundingClientRect();
+  if(box.width<20||box.height<20)return;
+  const zoom=graphZoom(),w=box.width/zoom,h=box.height/zoom;
+  gx.save();gx.scale(zoom,zoom);
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
   const L=20,R=14,T=26,B=46, mid=(T+h-B)*0.54;
-  S.ecgMap={L,R,w};
+  S.ecgMap={L:L*zoom,R:R*zoom,w:w*zoom};
   const pxX=phi=>L+phi*(w-L-R);
   const q=qOnset();
 
@@ -1087,6 +1107,7 @@ function drawGraphECG(){
   // time cursor
   const cx=pxX(((S.phi%1)+1)%1);
   gx.strokeStyle="#111e2b";gx.lineWidth=1.5;gx.beginPath();gx.moveTo(cx,T);gx.lineTo(cx,h-10);gx.stroke();
+  gx.restore();
 }
 
 /* ---------- chips / status / coach ---------- */
