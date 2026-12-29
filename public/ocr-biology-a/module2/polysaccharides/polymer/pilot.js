@@ -278,11 +278,11 @@
     },
     'enz-challenge-gut': {
       route: 'challenge', title: 'Apply it to digestion',
-      intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin. Some bacteria in the human large intestine do make such an enzyme.</p>${figInvertase}`,
+      intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin, and inulin is not absorbed intact in the small intestine. Some bacteria in the large intestine make such an enzyme.</p>${figInvertase}`,
       prompt: 'Suggest how eating inulin could increase the number of these bacteria in the large intestine. (3 marks)', kind: 'written',
       hints: ['Follow the inulin: what happens in the small intestine, and what can the bacteria do with it?'],
-      criteria: marks(['No human enzyme has an active site complementary to inulin, so inulin is not hydrolysed / not absorbed in the small intestine and reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
-      model: 'No human digestive enzyme has an active site complementary to inulin, so it is not hydrolysed or absorbed in the small intestine and reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
+      criteria: marks(['Inulin is not hydrolysed by human enzymes or absorbed intact in the small intestine, so it reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
+      model: 'Inulin is not hydrolysed by human digestive enzymes or absorbed intact in the small intestine, so it reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
     },
     'enz-challenge-evaluate': {
       route: 'challenge', title: 'Evaluate the claim',
