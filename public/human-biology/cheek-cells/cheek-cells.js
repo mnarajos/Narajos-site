@@ -127,7 +127,7 @@
   $('choices').addEventListener('click', function (e) {
     var c = e.target.getAttribute('data-c');
     if (!c) return;
-    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each eyepiece unit covers more of the slide, so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one eyepiece unit now covers.';
+    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each eyepiece unit covers more of the slide (about 10 µm instead of 2.5 µm), so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one eyepiece unit now covers.';
   });
   calibration();
   cell();
