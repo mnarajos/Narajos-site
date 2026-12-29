@@ -274,14 +274,14 @@ window.OcrSpecialisedCopy = {
       "q": "A gardener grows a new plant from a small cutting. Which feature helps the cutting form new roots and shoots?",
       "opts": [
         "Some plant cells can divide and give rise to specialised cells",
-        "Only plant cells can divide by mitosis",
+        "Only plant cells can undergo mitosis",
         "Chloroplasts turn directly into roots",
         "The cell wall makes all plant cells permanently specialised"
       ],
       "a": 0,
       "fb": [
         null,
-        "Animal cells can also divide by mitosis.",
+        "Animal cells also undergo mitosis and cytokinesis.",
         "Roots and shoots develop from cells; chloroplasts do not become roots.",
         "Plant cell walls do not prevent all cell differentiation."
       ],
@@ -302,7 +302,7 @@ window.OcrSpecialisedCopy = {
       "tier": "F",
       "q": "Put these in order to show how a nerve cell forms in an embryo.",
       "items": [
-        "A fertilised egg cell divides by mitosis",
+        "A fertilised egg cell undergoes mitosis and cytokinesis",
         "A ball of unspecialised cells forms",
         "Some of the cells differentiate",
         "Nerve cells with long axons carry electrical impulses"

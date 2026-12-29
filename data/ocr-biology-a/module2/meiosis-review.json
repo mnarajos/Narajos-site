@@ -28,7 +28,7 @@
       "tier": "F",
       "warm": true,
       "prerequisiteOnly": true,
-      "q": "In animals, which type of cell division produces haploid cells during gamete formation?",
+      "q": "In animals, which process produces haploid nuclei during gamete formation?",
       "opts": [
         "Meiosis",
         "Mitosis",
@@ -36,12 +36,12 @@
         "Fertilisation"
       ],
       "a": 0,
-      "why": "In animals, meiosis produces haploid cells during gamete formation. Mitosis produces cells for growth and repair."
+      "why": "In animals, meiosis produces haploid nuclei. Mitosis followed by cytokinesis produces cells for growth and repair."
     },
     {
       "t": "sort",
       "tier": "F",
-      "q": "For typical division of a diploid cell, sort each statement: mitosis, meiosis, or both?",
+      "q": "For typical division of a diploid cell, including cytokinesis, sort each statement: mitosis, meiosis, or both?",
       "cats": [
         "Mitosis only",
         "Meiosis only",
@@ -73,7 +73,7 @@
           2
         ]
       ],
-      "why": "From a diploid starting cell, mitosis normally produces two genetically identical diploid cells. Meiosis normally produces four haploid cells and generates genetic variation.",
+      "why": "From a diploid starting cell, mitosis and cytokinesis normally produce two genetically identical diploid cells. Meiosis and cytokinesis normally produce four haploid cells and generate variation.",
       "alt": "a4-meiosis-1"
     },
     {
@@ -225,7 +225,7 @@
       "q": "Why is it important that gametes are haploid?",
       "opts": [
         "To keep chromosome number constant",
-        "So gametes can then divide by mitosis straight after fertilisation",
+        "So gametes can undergo mitosis straight after fertilisation",
         "So gametes are smaller and can move more easily",
         "So each gamete has two copies of every chromosome"
       ],
@@ -246,8 +246,8 @@
       "tier": "F",
       "q": "Starting with a diploid cell, which answers each give two valid differences between mitosis and meiosis?",
       "cards": [
-        "Mitosis has one division, meiosis has two. Mitosis makes diploid cells, but meiosis makes haploid cells.",
-        "Mitosis normally produces two genetically identical cells; meiosis normally produces four haploid cells and generates variation."
+        "Mitosis has one nuclear division and meiosis has two. After cytokinesis, their cells are diploid and haploid respectively.",
+        "Mitosis and cytokinesis normally produce two genetically identical cells; meiosis and cytokinesis normally produce four haploid cells and generate variation."
       ],
       "opts": [
         "Answer A only",
@@ -383,7 +383,7 @@
           2
         ]
       ],
-      "why": "DNA replicates before both, and chromatids separate in both. Meiosis has two divisions and generates variation; mitosis normally gives genetically identical cells.",
+      "why": "DNA replicates before both, and chromatids separate in both. Meiosis has two nuclear divisions and generates variation; mitosis and cytokinesis normally give genetically identical cells.",
       "alt": "a4-meiosis-1"
     },
     {
@@ -427,7 +427,7 @@
     {
       "t": "table",
       "tier": "F",
-      "q": "For a typical diploid starting cell, complete the table using the usual outcomes of mitosis and meiosis.",
+      "q": "For a typical diploid starting cell, complete the table using the usual outcomes of mitosis and meiosis followed by cytokinesis.",
       "cols": [
         "Feature",
         "Mitosis",
@@ -635,8 +635,8 @@
         "hints": [
           "Number of divisions, number of cells, chromosome number, variation."
         ],
-        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis normally produces two cells; meiosis normally produces four.</li><li>From a diploid starting cell, mitosis normally produces diploid cells; meiosis produces haploid cells.</li><li>Mitosis normally produces genetically identical cells; crossing over and independent assortment during meiosis can produce genetic variation.</li></ul><p>Any three differences.</p>",
-        "model": "From a diploid starting cell, mitosis normally produces two genetically identical diploid cells after one nuclear division. Meiosis normally produces four haploid cells after two nuclear divisions; crossing over and independent assortment can generate genetic variation.",
+        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis and cytokinesis normally produce two cells; meiosis and cytokinesis normally produce four.</li><li>From a diploid starting cell, the cells after mitosis and cytokinesis are normally diploid; those after meiosis and cytokinesis are haploid.</li><li>Cells after mitosis and cytokinesis are normally genetically identical; crossing over and independent assortment during meiosis can produce variation.</li></ul><p>Any three differences.</p>",
+        "model": "From a diploid starting cell, mitosis and cytokinesis normally produce two genetically identical diploid cells. Meiosis and cytokinesis normally produce four haploid cells; crossing over and independent assortment can generate variation.",
         "next": "me2-why"
       },
       "me2-why": {
@@ -726,12 +726,12 @@
     {
       "position": 1,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
     },
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
     },
     {
       "position": 3,
@@ -786,7 +786,7 @@
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
     },
     {
       "position": 14,
@@ -806,7 +806,7 @@
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
     },
     {
       "position": 18,
@@ -821,7 +821,7 @@
     {
       "position": 20,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
     },
     {
       "position": 21,
@@ -844,6 +844,7 @@
     "Added initial coverage of the named OCR meiosis stages; individual review remains open.",
     "Removed an AQA-specific attribution and reframed an uncited marking comparison as scientific reasoning.",
     "Added plausible fourth options where needed; retained the deliberately two-way mitosis-versus-meiosis choice.",
-    "Qualified animal gamete production, sister-chromatid identity and comparisons that assume a diploid starting cell."
+    "Qualified animal gamete production, sister-chromatid identity and comparisons that assume a diploid starting cell.",
+    "Aligned Challenge descriptions with OCR H420/02 June 2024 Q21(d): mitosis is nuclear division; cytokinesis divides the cell."
   ]
 }

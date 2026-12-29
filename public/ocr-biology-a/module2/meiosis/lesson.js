@@ -136,8 +136,8 @@ window.OcrMeiosisCopy = {
         "hints": [
           "Number of divisions, number of cells, chromosome number, variation."
         ],
-        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis normally produces two cells; meiosis normally produces four.</li><li>From a diploid starting cell, mitosis normally produces diploid cells; meiosis produces haploid cells.</li><li>Mitosis normally produces genetically identical cells; crossing over and independent assortment during meiosis can produce genetic variation.</li></ul><p>Any three differences.</p>",
-        "model": "From a diploid starting cell, mitosis normally produces two genetically identical diploid cells after one nuclear division. Meiosis normally produces four haploid cells after two nuclear divisions; crossing over and independent assortment can generate genetic variation.",
+        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis and cytokinesis normally produce two cells; meiosis and cytokinesis normally produce four.</li><li>From a diploid starting cell, the cells after mitosis and cytokinesis are normally diploid; those after meiosis and cytokinesis are haploid.</li><li>Cells after mitosis and cytokinesis are normally genetically identical; crossing over and independent assortment during meiosis can produce variation.</li></ul><p>Any three differences.</p>",
+        "model": "From a diploid starting cell, mitosis and cytokinesis normally produce two genetically identical diploid cells. Meiosis and cytokinesis normally produce four haploid cells; crossing over and independent assortment can generate variation.",
         "next": "me2-why"
       },
       "me2-why": {
