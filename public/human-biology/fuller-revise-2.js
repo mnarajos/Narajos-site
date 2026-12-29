@@ -248,4 +248,7 @@ w("f171-school-trial","5.2.trials","apply","A company tests a new cold medicine 
   ["There is no control group, so the students may have got better without the medicine.",["colds get better with time"],["there is no control (without a reason)"]]],
  "Only 15 students take part, so one unusual result has a large effect. They are all from one school, so the results may not apply to older people.","Give the weakness from the plan, and then its effect on the results.","‘It is not reliable’ is not enough. Say why.","How many patients are there? Where are they from? How long is it?",{needPoints:2})
 ]);
+// A drawing with no labels, so that the student has something to look at without being told the answer.
+var rod=bank.questions.find(function(q){return q.id==="lp-f170-rod-features";});
+if(rod)rod.figure={src:"/human-biology/f170-rod-cell-plain.svg",width:360,height:130,alt:"A rod cell with no labels: a long end filled with stacked layers of membrane, a middle part with several mitochondria, a nucleus and a short rounded ending."};
 })();

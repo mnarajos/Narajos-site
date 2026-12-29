@@ -231,7 +231,7 @@ function filter(unit,scope){
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
- else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope&&q.level!=="stretch";});
+ else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
@@ -511,7 +511,7 @@ function makeSession(unit,scope,route,origin){
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:8;
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:reviseLessonId(scope)?20:challengeLessonId(scope)?8:10;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -560,6 +560,8 @@ function makeSession(unit,scope,route,origin){
   for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
+ // Revise ends with the written answers, after the quicker checks.
+ if(reviseLessonId(scope)||/^\d+(?:\.\d+)*$/.test(scope))ids=ids.filter(id=>byId[id].type!=="written").concat(ids.filter(id=>byId[id].type==="written"));
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};
  if(point)session.point=point.id;
  if(origin){session.topicContext=true;session.returnTo=origin;}
