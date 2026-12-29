@@ -1,4 +1,4 @@
-/* Reading laboratory results (F173): problem sets and mark scheme for the shared
+/* Ideas for practical work (F173): problem sets and mark scheme for the shared
    Independent Practice component (/assets/independent-practice.js).
    All people and results are invented for practice. scripts/check-human-practice.mjs
    checks every set. Skills only: no assignment wording or coursework writing. */
@@ -11,17 +11,15 @@
     "one": "2.5",
     "cell": "24",
     "size": "60",
-    "spot": "4.2",
-    "front": "10.0",
-    "rf": "0.42",
-    "aa": "Valine",
     "vol": "10",
     "pct": "5",
     "pip": "0.5",
-    "inf": "15",
-    "tot": "500",
-    "par": "3",
-    "par2": "0.4"
+    "r1": "0.62",
+    "r2": "0.64",
+    "r3": "0.91",
+    "r4": "0.63",
+    "mean": "0.63",
+    "odd": "Reading 3"
   },
   "B": {
     "epu": "50",
@@ -29,17 +27,15 @@
     "one": "4",
     "cell": "15",
     "size": "60",
-    "spot": "5.7",
-    "front": "9.5",
-    "rf": "0.6",
-    "aa": "Leucine",
     "vol": "20",
     "pct": "2.5",
     "pip": "0.25",
-    "inf": "24",
-    "tot": "600",
-    "par": "4",
-    "par2": "0.5"
+    "r1": "0.48",
+    "r2": "0.21",
+    "r3": "0.47",
+    "r4": "0.49",
+    "mean": "0.48",
+    "odd": "Reading 2"
   },
   "C": {
     "epu": "60",
@@ -47,24 +43,22 @@
     "one": "5",
     "cell": "11",
     "size": "55",
-    "spot": "2.2",
-    "front": "8.8",
-    "rf": "0.25",
-    "aa": "Glycine",
     "vol": "25",
     "pct": "2",
     "pip": "0.2",
-    "inf": "30",
-    "tot": "500",
-    "par": "6",
-    "par2": "0.8"
+    "r1": "0.75",
+    "r2": "0.73",
+    "r3": "0.74",
+    "r4": "0.39",
+    "mean": "0.74",
+    "odd": "Reading 4"
   }
 };
   window.NARAJOS_IP = {
     id: 'human-biology/laboratory-results',
-    title: 'Reading laboratory results',
+    title: 'Ideas for practical work',
     course: 'OCR Level 3 Human Biology · F173',
-    time: 'about 20 to 30 minutes, in one sitting.',
+    time: 'about 25 to 30 minutes, in one sitting.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -122,46 +116,46 @@
  {
   "n": 2,
   "model": [
-   "**2a:** ⟦{spot}|{front}⟧ = **{rf}**",
-   "**2b:** **{aa}**",
-   "**2c:** Ink would **dissolve and move** up the paper; pencil does not."
+   "**2a:** The **volume of food extract** and the **volume of iodine solution**.",
+   "**2b:** It shows the result when there is **no starch**, to compare with.",
+   "**2c:** **Zero** it with a **blank**."
   ],
   "parts": [
    {
     "id": "2a",
     "marks": 2,
     "learn": {
-     "href": "/human-biology/#catchup/f173/a4",
-     "label": "Learn: instruments and separation"
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
     },
     "points": [
      {
-      "short": "{spot} ÷ {front}",
-      "small": "Also tick this for a correct answer with no working."
+      "short": "One variable, such as the volume of food extract",
+      "small": "Accept: time before reading, filter or cuvette size. Ignore: “amount”."
      },
-     "{rf}"
+     "A second variable, such as the volume or concentration of iodine solution"
     ]
    },
    {
     "id": "2b",
     "marks": 1,
     "learn": {
-     "href": "/human-biology/#catchup/f173/a4",
-     "label": "Learn: instruments and separation"
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
     },
     "points": [
-     "{aa}"
+     "To show the result when there is no starch"
     ]
    },
    {
     "id": "2c",
     "marks": 1,
     "learn": {
-     "href": "/human-biology/#catchup/f173/a4",
-     "label": "Learn: instruments and separation"
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
     },
     "points": [
-     "Ink would dissolve in the solvent and move (and mix with the results)"
+     "Set it to zero with a blank"
     ]
    }
   ]
@@ -169,12 +163,56 @@
  {
   "n": 3,
   "model": [
-   "**3a:** ⟦0.5|{vol}⟧ × 100% = **{pct}%**",
-   "**3b:** The **graduated pipette**, because its percentage uncertainty is only **{pip}%**."
+   "**3a:** Liquid is **carried into the next sample**, so a result could be **wrong**.",
+   "**3b:** Use a **clean pipette** for each sample.",
+   "**3c:** So samples are **not mixed up**."
   ],
   "parts": [
    {
     "id": "3a",
+    "marks": 2,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
+    },
+    "points": [
+     "Some of one sample is carried into the next (contamination)",
+     "So a test could give a wrong result"
+    ]
+   },
+   {
+    "id": "3b",
+    "marks": 1,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
+    },
+    "points": [
+     "Use a clean pipette for each sample"
+    ]
+   },
+   {
+    "id": "3c",
+    "marks": 1,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a3",
+     "label": "Learn: biomolecule tests"
+    },
+    "points": [
+     "So the samples and results cannot be mixed up"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "model": [
+   "**4a:** ⟦0.5|{vol}⟧ × 100% = **{pct}%**",
+   "**4b:** The **graduated pipette**, because its percentage uncertainty is only **{pip}%**."
+  ],
+  "parts": [
+   {
+    "id": "4a",
     "marks": 2,
     "learn": {
      "href": "/human-biology/#catchup/f173/a3",
@@ -189,7 +227,7 @@
     ]
    },
    {
-    "id": "3b",
+    "id": "4b",
     "marks": 2,
     "learn": {
      "href": "/human-biology/#catchup/f173/a3",
@@ -206,60 +244,59 @@
   ]
  },
  {
-  "n": 4,
+  "n": 5,
   "model": [
-   "**4a:** ⟦{inf}|{tot}⟧ × 100% = **{par}%**",
-   "**4b:** **Tell the doctor at once**, so malaria treatment can start.",
-   "**4c:** The **treatment is working**.",
-   "**4d:** There may be **too few parasites to see** in that sample."
+   "**5a:** **{odd}**",
+   "**5b:** The mean of the other three readings is **{mean}**.",
+   "**5c:** For example, a **dirty cuvette**.",
+   "**5d:** Repeats let you **spot anomalies** and reduce the effect of **random error**."
   ],
   "parts": [
    {
-    "id": "4a",
-    "marks": 2,
+    "id": "5a",
+    "marks": 1,
     "learn": {
-     "href": "/human-biology/#catchup/f173/a2",
-     "label": "Learn: cells and microscopy"
+     "href": "/human-biology/#catchup/f173/a4",
+     "label": "Learn: instruments and separation"
+    },
+    "points": [
+     "{odd}"
+    ]
+   },
+   {
+    "id": "5b",
+    "marks": 1,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a4",
+     "label": "Learn: instruments and separation"
+    },
+    "points": [
+     "{mean}"
+    ]
+   },
+   {
+    "id": "5c",
+    "marks": 1,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a4",
+     "label": "Learn: instruments and separation"
+    },
+    "points": [
+     "A wrong volume, a dirty cuvette, a different waiting time or air bubbles"
+    ]
+   },
+   {
+    "id": "5d",
+    "marks": 1,
+    "learn": {
+     "href": "/human-biology/#catchup/f173/a4",
+     "label": "Learn: instruments and separation"
     },
     "points": [
      {
-      "short": "{inf} ÷ {tot} × 100%",
-      "small": "Also tick this for a correct answer with no working."
-     },
-     "{par}%"
-    ]
-   },
-   {
-    "id": "4b",
-    "marks": 1,
-    "learn": {
-     "href": "/human-biology/#catchup/f173/a2",
-     "label": "Learn: cells and microscopy"
-    },
-    "points": [
-     "Tell the doctor at once so treatment for malaria can start"
-    ]
-   },
-   {
-    "id": "4c",
-    "marks": 1,
-    "learn": {
-     "href": "/human-biology/#catchup/f173/a2",
-     "label": "Learn: cells and microscopy"
-    },
-    "points": [
-     "The treatment is working"
-    ]
-   },
-   {
-    "id": "4d",
-    "marks": 1,
-    "learn": {
-     "href": "/human-biology/#catchup/f173/a2",
-     "label": "Learn: cells and microscopy"
-    },
-    "points": [
-     "The number of parasites in the blood can be very low or change over time"
+      "short": "Anomalous readings can be spotted, and the mean is less affected by random error",
+      "small": "Ignore: “more accurate” on its own."
+     }
     ]
    }
   ]
