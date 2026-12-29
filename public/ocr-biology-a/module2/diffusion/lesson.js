@@ -81,10 +81,6 @@ window.OcrCellCopy = {
           [
             "Glucose",
             "Glucose is large and polar, so it needs a carrier protein."
-          ],
-          [
-            "A sodium ion",
-            "Charged ions do not readily cross the hydrophobic core."
           ]
         ],
         "answer": 0,
