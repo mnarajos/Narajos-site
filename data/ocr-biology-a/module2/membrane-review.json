@@ -435,7 +435,7 @@
       "pairs": [
         [
           "Cholesterol",
-          "Helps stabilise the membrane and can restrict phospholipid movement"
+          "Helps regulate membrane fluidity"
         ],
         [
           "Channel protein",
@@ -450,7 +450,7 @@
           "Forms a barrier to water-soluble substances"
         ]
       ],
-      "why": "Each component has a role: the bilayer is a barrier; proteins transport; glycoproteins recognise; cholesterol stabilises.",
+      "why": "The bilayer forms a barrier; proteins transport; glycoproteins recognise; cholesterol regulates fluidity.",
       "hintPrompt": "Relate each component’s structure or position to its possible role. Distinguish effects on the bilayer from movement through it and recognition at its surface.",
       "nomnem": true
     },
@@ -535,7 +535,7 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about the membrane.",
-      "text": "The membrane is a phospholipid {bilayer}. The phosphate heads are {hydrophilic} and face outwards. The fatty acid tails are {hydrophobic}, so water-soluble substances cannot easily pass through. {Cholesterol} makes the membrane more stable.",
+      "text": "The membrane is a phospholipid {bilayer}. The phosphate heads are {hydrophilic} and face outwards. The fatty acid tails are {hydrophobic}, so water-soluble substances cannot easily pass through. {Cholesterol} helps regulate membrane fluidity.",
       "extra": [
         "hydrolysis",
         "cellulose"
@@ -586,7 +586,7 @@
         ],
         [
           "Cholesterol",
-          "Helps stabilise the membrane and can restrict phospholipid movement"
+          "Helps regulate membrane fluidity"
         ],
         [
           "Fluid",
@@ -600,7 +600,7 @@
       "decoys": [
         "Protein with a lipid chain attached"
       ],
-      "why": "Fluid describes movement within the bilayer; mosaic describes its mixed components. Cholesterol helps stabilise the membrane.",
+      "why": "Fluid describes movement within the bilayer; mosaic describes its mixed components. Cholesterol helps regulate fluidity.",
       "hintPrompt": "For attached chains, identify what carries the chain. For the model terms, distinguish an arrangement from movement over time.",
       "nomnem": true
     },
@@ -994,7 +994,7 @@
     },
     {
       "sourceIndex": 4,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
     },
     {
       "sourceIndex": 5,
@@ -1010,7 +1010,7 @@
     },
     {
       "sourceIndex": 8,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
     },
     {
       "sourceIndex": 9,
@@ -1018,7 +1018,7 @@
     },
     {
       "sourceIndex": 10,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
     },
     {
       "sourceIndex": 11,
