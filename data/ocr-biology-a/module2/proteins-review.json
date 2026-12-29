@@ -414,7 +414,7 @@
       "a": 0,
       "fb": [
         null,
-        "Heating like this does not break peptide bonds. The sequence of amino acids stays the same.",
+        "Denaturation can change folding while peptide bonds and the amino acid sequence remain intact.",
         "Denaturation does not necessarily hydrolyse peptide bonds; the polypeptide chains can remain intact.",
         "The R groups are not removed; interactions stabilising the folded shape can be disrupted."
       ],
