@@ -188,9 +188,9 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "Sodium ions are needed for glucose to be absorbed from the small intestine. Why?",
+      "q": "How does sodium help glucose enter intestinal cells by co-transport?",
       "opts": [
-        "Glucose is co-transported with sodium",
+        "The sodium gradient drives glucose uptake",
         "Sodium ions hydrolyse disaccharides into glucose",
         "Sodium ions form part of the glucose molecule",
         "Sodium ions lower the pH so that glucose dissolves"
