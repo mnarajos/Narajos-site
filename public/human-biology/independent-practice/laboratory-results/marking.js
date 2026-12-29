@@ -69,9 +69,9 @@
  {
   "n": 1,
   "model": [
-   "**1a:** ⟦{um}|{epu}⟧ = **{one} µm**",
+   "**1a:** Eyepiece units : µm = {epu} : {um} = 1 : {one}, so one eyepiece unit = **{one} µm**",
    "**1b:** {cell} × {one} = **{size} µm**",
-   "**1c:** The image changes size but the graticule does not, so **each division stands for a different length**."
+   "**1c:** The image changes size but the graticule does not, so **each eyepiece unit stands for a different length**."
   ],
   "parts": [
    {
@@ -108,7 +108,7 @@
     },
     "points": [
      "The image of the specimen is a different size",
-     "So each eyepiece division stands for a different length"
+     "So each eyepiece unit stands for a different length"
     ]
    }
   ]

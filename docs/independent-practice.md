@@ -2,6 +2,8 @@
 
 Status: used by all 30 A-level Independent Practice pages, December 2026. All 30 (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem, haemoglobin and fish gills, lipid digestion and absorption, DNA probes and screening, stem cells, genetic fingerprinting, heart dissection, ADH and water balance, control of blood glucose, IAA and plant growth, muscle contraction and fibre types, nerve impulses and synapses, receptors and control of heart rate, allele frequency, selection and speciation, sampling plants with quadrats and transects, cell fractionation and microscopes, HIV and monoclonal antibodies, immune responses and vaccines, enzyme rates and inhibitors, polysaccharides and enzymes, DNA replication, species diversity, DNA to protein, nutrient cycles, productivity and farming) were written or rewritten for the model. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
+For building a set for another course, see the informal [course guide](independent-practice-course-guide.md).
+
 ## What Independent Practice is
 
 Work a learner does alone, usually at home, in one sitting of about 30 to 60 minutes, at roughly the level already taught. It is open book in principle, but the page asks for a first attempt without notes. The learner writes in their exercise book in their usual pen, then self-marks in a second colour, for example purple, and corrects underneath without rubbing out. That marking in the book is the teacher's evidence; the site keeps no record beyond the learner's device.
