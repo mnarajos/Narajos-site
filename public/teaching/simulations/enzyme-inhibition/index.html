@@ -150,6 +150,7 @@
   details.notes p{font-size:12px;color:var(--muted);line-height:1.45}
   body.booting .lvl2,body.booting .lvl3{display:none}
   .hint-strip{font-size:11px;color:var(--muted);text-align:center}
+  .hint-strip:empty{display:none}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media (max-width:1000px){
     main{flex-direction:column;overflow-y:auto}
@@ -243,7 +244,7 @@
       </div>
     </details>
 
-    <div class="hint-strip" id="hint">A competitive inhibitor is a similar shape to the substrate, so it fits the active site. A non-competitive inhibitor fits the allosteric site instead.</div>
+    <div class="hint-strip" id="hint"></div>
   </section>
 
   <aside class="panel">
@@ -976,7 +977,7 @@ function setLevel(n){
   document.body.classList.remove("booting");
   document.getElementById("hint").textContent = n>=3
     ? "Compare the curves: a competitive inhibitor reaches the same Vmax at higher [S]; a non-competitive inhibitor lowers Vmax whatever the [S]."
-    : "A competitive inhibitor is a similar shape to the substrate, so it fits the active site. A non-competitive inhibitor fits the allosteric site instead.";
+    : "";   // the key beside the model already says where each inhibitor binds
   sizeCanvas();
   if(n>=3){buildSeriesList();drawPlot();}
 }
