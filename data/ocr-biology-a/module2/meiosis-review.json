@@ -138,7 +138,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "A diploid germ cell in an animal has 30 units of DNA before replication. Assuming meiosis proceeds normally, what is the mass of DNA in each resulting gamete?",
+      "q": "A diploid germ cell has 30 units of DNA before replication. Assume DNA is divided equally at each meiotic division. What is the mass of DNA in each resulting gamete?",
       "a": 15,
       "unit": "arbitrary units",
       "why": "Replication doubles it to 60; meiosis I halves it to 30; meiosis II halves it again to 15.",
