@@ -217,7 +217,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "In the standard reversible models, a question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on the rate of reaction at a high substrate concentration.” (2 marks) Which answer would score more marks?",
+      "q": "In the standard reversible models, a question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on reaction rate at a high substrate concentration.” Which answer compares the rates?",
       "cards": [
         "A competitive inhibitor binds to the active site of the enzyme. A non-competitive inhibitor binds somewhere else on the enzyme, at a site away from the active site.",
         "At a high substrate concentration, the rate with a competitive inhibitor is close to the rate with no inhibitor. With a non-competitive inhibitor, the rate stays lower."
@@ -225,7 +225,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same"
+        "Both answers compare the rates"
       ],
       "setOk": true,
       "fixed": true,
@@ -233,9 +233,9 @@
       "q2": "What is the best reason?",
       "opts2": [
         "B compares the same feature, the rate, for both inhibitors",
-        "A explains where each inhibitor binds, which is what the marks are for",
-        "B is longer, so it is more likely to include both marking points",
-        "Both name the two inhibitors, so they would score the same"
+        "A explains where each inhibitor binds rather than comparing rates",
+        "B is longer, so it always scores more",
+        "Both name the inhibitors, so both compare rates"
       ],
       "a2": 0,
       "why": "‘Compare’ means say how the same feature differs. A describes each inhibitor separately and never mentions the rate, which is what the question asks about.",
@@ -301,29 +301,29 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Marking trap. A student writes: “The substrate has the same shape as the active site, so it fits and forms an enzyme–substrate complex.” Would this answer gain the mark?",
+      "q": "Which wording best describes how a substrate fits an enzyme’s active site?",
       "opts": [
-        "Gains the mark",
-        "Does not gain it"
+        "Their shapes are complementary",
+        "Their shapes are identical"
       ],
       "setOk": true,
-      "a": 1,
-      "q2": "Which is the best reason?",
+      "a": 0,
+      "q2": "Why is “complementary” the better description?",
       "opts2": [
-        "The shapes are complementary, not the same",
-        "It is correct, because both shapes must be identical",
-        "It should say the enzyme is used up in the reaction",
-        "It needs the word ‘lock’ to gain the mark"
+        "The shapes fit together without being identical",
+        "Both shapes must be identical to fit together",
+        "The enzyme is used up in the reaction",
+        "The shapes must be described using the word “lock”"
       ],
       "a2": 0,
-      "why": "Use ‘complementary’: the active site and substrate have shapes that fit together. ‘Same shape’ is a common reason for losing the mark.",
+      "why": "Complementary shapes fit together. OCR also credits “fits into the active site” in some questions.",
       "nomnem": true,
       "hintPrompt": "Use a familiar fit, such as a plug and socket, to judge whether fitting together requires two identical shapes."
     },
     {
       "t": "two",
       "tier": "H",
-      "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” (3 marks) Which answer would score more marks?",
+      "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” Which answer gives a clearer chain of explanation?",
       "cards": [
         "The enzyme changes shape, so the substrate does not fit into it any more and the enzyme is denatured. This means the reaction cannot happen and no product is formed.",
         "Hydrogen, ionic or disulfide interactions can change, altering tertiary structure. The active site may no longer be complementary to the substrate, so fewer enzyme–substrate complexes form."
@@ -331,7 +331,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same"
+        "Both explain the chain equally clearly"
       ],
       "setOk": true,
       "fixed": true,
@@ -339,9 +339,9 @@
       "q2": "What is the best reason?",
       "opts2": [
         "B names what changes at each step: bonds, tertiary structure, active site, complexes",
-        "A uses the key word ‘denatured’, which is the main marking point",
-        "A makes three statements, so it would get all three marks",
-        "Both say the substrate no longer fits, so they would score the same"
+        "A uses “denatured”, which always explains a change in primary structure",
+        "A makes three statements, so it explains the whole chain",
+        "Both say the substrate no longer fits, so both explain the chain equally"
       ],
       "a2": 0,
       "why": "B identifies a possible link from changed interactions to tertiary structure, active-site shape and complex formation. A change in amino-acid sequence is not itself temperature-induced denaturation.",
@@ -566,7 +566,7 @@
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2024 Q16(c)(ii) accepts “fits into active site” as an alternative to complementary; removed the unsupported universal marking claim."
     },
     {
       "position": 14,

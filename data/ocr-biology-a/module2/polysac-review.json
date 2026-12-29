@@ -173,7 +173,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain how the structure of cellulose is related to its function.” (3 marks) Which answer would score more marks?",
+      "q": "Which answer correctly describes how cellulose chains form a strong cell wall?",
       "cards": [
         "Cellulose is made of β-glucose. Its long, straight chains are held together by glycosidic bonds to form microfibrils, which give the wall strength.",
         "Cellulose is made of β-glucose, forming long, straight chains. Hydrogen bonds link many chains to form microfibrils, which give strength to the cell wall."
@@ -181,7 +181,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same",
+        "Both answers are equally accurate",
         "Neither answer contains any correct point"
       ],
       "fixed": true,
@@ -190,12 +190,12 @@
       "opts2": [
         "A has the wrong bonds linking the chains together",
         "A does not mention β-glucose",
-        "B is longer, so it has more marking points",
-        "B mentions the cell wall, which earns the extra mark"
+        "B is longer, so it must be correct",
+        "B mentions the cell wall, so the bond type does not matter"
       ],
       "a2": 0,
       "why": "Glycosidic bonds join glucose within a chain. Hydrogen bonds link neighbouring chains into microfibrils.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
+      "hint": "Compare bonds within a cellulose chain with those linking neighbouring chains.",
       "nomnem": true
     },
     {

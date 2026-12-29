@@ -420,7 +420,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain why the student counted cells in several fields of view, not just one.” (2 marks) Which answer would score more marks?",
+      "q": "Which answer explains why counting several fields of view can give a more representative sample of a root tip?",
       "cards": [
         "One field of view may not be representative of the whole root tip, so counting several gives a more representative sample and a more valid mitotic index.",
         "Counting several fields of view means more cells are counted. More cells make the mitotic index more accurate and the results more reliable, so it is a better experiment."
@@ -428,7 +428,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same",
+        "Both explain representativeness",
         "Neither answer relates to sampling"
       ],
       "fixed": true,
@@ -442,7 +442,7 @@
       ],
       "a2": 0,
       "why": "The key idea is a representative sample of the root tip. ‘More accurate’ alone is not enough.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      "hint": "Consider whether one field of view represents the whole root tip."
     },
     {
       "t": "short",
