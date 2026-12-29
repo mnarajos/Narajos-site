@@ -439,11 +439,11 @@
       "sourceIndex": 15,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
-      "adaptation": "Retained the application question, which supplies the antibiotic binding premise. Clarified that ribosome binding does not turn nuclear DNA into bacterial DNA.",
+      "adaptation": "Retained the application question, which supplies the antibiotic binding premise. Clarified that ribosome binding does not turn nuclear DNA into bacterial DNA. The question now asks about the effect of mitochondrial binding, avoiding an unsupported assumption about other possible targets.",
       "question": {
         "t": "mcq",
         "tier": "H",
-        "q": "Mitochondria contain ribosomes that share features with bacterial ribosomes. An antibiotic inhibits bacterial ribosomes and can also bind mitochondrial ribosomes. How might it harm human cells?",
+        "q": "Mitochondria contain ribosomes that share features with bacterial ribosomes. An antibiotic inhibits bacterial ribosomes and can also bind mitochondrial ribosomes. What direct effect could binding mitochondrial ribosomes have?",
         "opts": [
           "It could stop protein synthesis inside the mitochondria",
           "It could bind to the cell walls of the human cells",
