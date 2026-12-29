@@ -8,7 +8,7 @@
 
   /* Eukaryotic cell structure */
   C.add('a2', 'euk', {
-    teaching: '<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria are the site of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plants and algae have cellulose cell walls and a vacuole; fungi have chitin walls. Cells form tissues, tissues form organs and organs form systems.</p>',
+    teaching: '<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria are the site of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plants and many algae have cellulose cell walls and a vacuole; fungi have chitin walls. Cells form tissues, tissues form organs and organs form systems.</p>',
     tasks: [
       {id: 'eu-fungus', title: 'Which organism?', intro: '<p>A cell has a nucleus, mitochondria and a cell wall made of chitin, but no chloroplasts.</p>', prompt: 'Which kind of organism is it from?', kind: 'choice',
         choices: [['fungus', 'A fungus'], ['plant', 'A plant'], ['animal', 'An animal'], ['bacterium', 'A bacterium']], answer: 'fungus',
