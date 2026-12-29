@@ -258,11 +258,11 @@
       },
       'mu-structure': {
         route: 'challenge', title: 'From one amino acid to function',
-        intro: '<p>In sickle cell haemoglobin, one glutamate is replaced by valine. The haemoglobin molecules stick together at low oxygen concentration and carry less oxygen.</p>',
+        intro: '<p>In sickle cell haemoglobin, one glutamate is replaced by valine. At low oxygen concentrations, the altered haemoglobin molecules can stick together.</p>',
         prompt: 'Explain how a change in one amino acid can change the haemoglobin molecule. (3 marks)', kind: 'written',
-        hints: ['Primary structure → bonds → tertiary structure.'],
-        criteria: marks(['Change in the primary structure / amino acid sequence (different R group).', 'Changes the hydrogen / ionic / disulfide bonds that form.', 'Changes the tertiary (and quaternary) structure / shape of the polypeptide.']),
-        model: 'Replacing glutamate with valine changes the primary structure. The different R group forms different hydrogen, ionic or disulfide bonds, so the tertiary (and quaternary) structure of haemoglobin changes shape.', next: 'mu-frame'
+        hints: ['Compare the amino acid side groups and how haemoglobin molecules interact.'],
+        criteria: marks(['The primary structure / amino acid sequence changes.', 'A hydrophobic valine side group replaces a charged glutamate side group.', 'This altered surface can cause haemoglobin molecules to stick together when oxygen concentration is low.']),
+        model: 'Replacing glutamate with valine changes the primary structure and replaces a charged side group with a hydrophobic one. The altered surface can cause haemoglobin molecules to stick together at low oxygen concentrations.', next: 'mu-frame'
       },
       'mu-frame': {
         route: 'challenge', title: 'Deletion or substitution?',
@@ -270,7 +270,7 @@
         prompt: 'Which is more likely to change many amino acids, and why?', kind: 'choice',
         choices: [['del', 'The deletion, because it causes a frame shift, so every later triplet is grouped differently'], ['sub', 'The substitution, because the new base changes every later triplet'], ['same', 'Both change exactly one amino acid'], ['delstop', 'The deletion, because a deletion always creates a stop codon']],
         answer: 'del', hints: ['After a deletion, how are the following bases grouped into triplets?'],
-        correct: 'Deleting a base shifts the reading frame, so the triplets after it change; a substitution changes at most one triplet.', retry: 'A substitution affects one triplet. What does losing a base do to the grouping of all later bases?',
+        correct: 'Deleting a base shifts the reading frame, so later triplets can change; a substitution changes at most one triplet.', retry: 'A substitution affects one triplet. What does losing a base do to the grouping of all later bases?',
         model: 'The deletion: it causes a frame shift, so later triplets are grouped differently.', next: 'mu-mutagen'
       },
       'mu-mutagen': {
@@ -286,8 +286,8 @@
         intro: `${mutagenTable}<p>A student concludes: “Chemical X is a mutagen in humans.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['What do the data show, and in which organism? How strong is the evidence?'],
-        criteria: marks(['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
-        model: 'Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
+        criteria: marks(['For: nine times as many mutant colonies with chemical X, consistent with an effect on mutation.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'There were nine times as many mutant colonies with chemical X, consistent with an effect on mutation. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
       }
     }
   };
