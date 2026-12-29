@@ -34,4 +34,8 @@ rep('The pigments will dissolve into the solvent in the tube.', 'The pigments ca
 rep('Solvent evaporates, so the front rises slowly and unevenly.', 'Solvent can evaporate, making the front uneven.');
 rep('That is the AQA example method.', 'Crushing a leaf disc onto the line is one way to apply a sample.');
 rep('Four errors: each would spoil the Rf values in a different way.', 'These four choices can make Rf values unreliable in different ways.');
+// Keep predicted outcomes and visibility conditional on this model.
+rep("Run the chromatogram with no bung on the tube. Predict the result.","In this model, run the chromatogram with no bung on the tube. Predict the result.");
+rep("An open tube lets the solvent evaporate from the paper, so the front rises slowly and unevenly and Rf values become less accurate.","In this model, an open tube lets solvent evaporate, giving a slower, uneven front and less accurate Rf values.");
+rep("Small, concentrated spots are easy to see and better separated.","A small spot can be concentrated and better separated.");
 const dir='public/ocr-biology-a/module2/chromatography/practical/',path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),html);else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);}console.log('OCR chromatography simulation '+(process.argv.includes('--verify')?'verified':'copied')+'.');

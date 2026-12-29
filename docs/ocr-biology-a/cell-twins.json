@@ -2844,7 +2844,7 @@
     {
       "id": "module2-chromatography",
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
-      "ocr": "eb1df53e22aac55d6e17f61abe85fd958302d0d9785da1ca2d3840d7e2a1e227",
+      "ocr": "febb10868f5fd2a3fdf6886127d9acfb47de8a2adc1d3675c62daf905709cbb2",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     }
   ]
