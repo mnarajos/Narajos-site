@@ -122,16 +122,16 @@
         prompt: 'Explain the difference. (2 marks)', kind: 'written',
         hints: ['What is removed from pre-mRNA before it leaves the nucleus?'],
         criteria: marks(['Pre-mRNA is spliced.', 'Introns are removed and the remaining exons are joined.']),
-        model: 'The pre-mRNA is spliced: the introns are removed, so the mRNA is shorter.', next: 'tr-bacteria'
+        model: 'The pre-mRNA is spliced: introns are removed and exons joined, so the mRNA is shorter.', next: 'tr-bacteria'
       },
       'tr-bacteria': {
         route: 'challenge', title: 'A gene in bacteria',
-        intro: '<p>Scientists put a human gene, including its introns, into bacteria. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
+        intro: '<p>Scientists put a human gene, including its introns, into a bacterial strain without eukaryotic pre-mRNA splicing. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
         prompt: 'Which is the most likely explanation?', kind: 'choice',
-        choices: [['splice', 'Bacteria do not splice pre-mRNA, so the introns are not removed'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
-        answer: 'splice', hints: ['Prokaryotes make mRNA directly. What step do they not carry out?'],
-        correct: 'Prokaryotes produce mRNA directly and do not splice, so the introns stay in the mRNA.', retry: 'Bacteria transcribe DNA and use an almost universal genetic code. What happens to introns in eukaryotes?',
-        model: 'Bacteria do not splice pre-mRNA, so the introns remain.', next: 'tr-uracil'
+        choices: [['splice', 'The strain does not remove the introns from the RNA'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
+        answer: 'splice', hints: ['What step does this bacterial strain not carry out?'],
+        correct: 'This strain does not remove the introns, so they remain in the RNA.', retry: 'Bacteria transcribe DNA and use an almost universal genetic code. What happens to introns in eukaryotes?',
+        model: 'This strain does not remove the introns, so they remain in the RNA.', next: 'tr-uracil'
       },
       'tr-uracil': {
         route: 'challenge', title: 'Choosing a label',
