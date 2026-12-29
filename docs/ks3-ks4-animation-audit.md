@@ -71,9 +71,12 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `osmosis-red-blood-cells-ks5`, `osmosis-plant-cells-ks5` | A-level osmosis Learn task "learn-cells" and the collapsed "Review key knowledge" recap | the cell diagrams |
 | `osmosis-plant-cells-ks5` | A-level "Osmosis answers" | "Follow the osmosis chain" |
 
+| `membrane-cotransport-ileum` (added 29 December 2026) | A-level "Active transport and co-transport" (Key idea) | "Glucose absorption in the ileum" |
+| `membrane-cotransport-ileum` | A-level "Absorption in the ileum" (Key ideas, first chunk) | "Sodium–glucose co-transport" |
+
 The oxygen diffusion diagram in Human Biology 1.1.4 has no animation.
 
-Still to build (each would sit beside its static diagram): carrier protein, simple versus facilitated side by side, active transport, sodium-glucose co-transport in the ileum, micelle and bilayer, bile salts and micelles. Rate against concentration is optional.
+Still to build (each would sit beside its static diagram): carrier protein, simple versus facilitated side by side, active transport, micelle and bilayer, bile salts and micelles. Rate against concentration is optional.
 
 ## Pages left as they were
 

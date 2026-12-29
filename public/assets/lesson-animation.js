@@ -284,6 +284,12 @@
       caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
       description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
     },
+    "membrane-cotransport-ileum": {
+      width: 800, height: 516,
+      title: "Co-transport of sodium ions and glucose in the ileum",
+      caption: "Sodium ions are actively transported out of the epithelial cell into the blood, so their concentration in the cell stays low. Sodium ions then move in from the lumen through a co-transporter protein, down their concentration gradient, and glucose enters with them against its concentration gradient. Glucose then moves into the blood by facilitated diffusion. Potassium ions are not shown.",
+      description: "Three compartments are shown from left to right: the lumen of the ileum, an epithelial cell and the blood, separated by two cell-surface membranes. The lumen has many sodium ions and a few glucose molecules. Three green carrier proteins are numbered. Step 1: in the membrane next to the blood, a sodium ion from the cell binds to a carrier protein, ATP binds and is hydrolysed to ADP and Pi, the protein changes shape and the sodium ion is released into the blood. A label says low sodium ion concentration in the cell. Step 2: in the membrane next to the lumen, a sodium ion and a glucose molecule bind to the co-transporter protein together, the protein changes shape and both are released into the cell. Step 3: in the membrane next to the blood, a glucose molecule from the cell binds to a second carrier protein, which changes shape and releases it into the blood. No ATP is used in steps 2 and 3. By the end most of the glucose has left the lumen."
+    },
     "osmosis-utube-ks5": {
       width: 800, height: 450,
       title: "Osmosis across a partially permeable membrane",

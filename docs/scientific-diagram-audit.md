@@ -5880,6 +5880,7 @@ A new basename-only scan on main `ebb1b4a3`, before this entry, found **167 unma
 | `greenhouse-compare` | Year 11 greenhouse opening; compare the effect of greenhouse gases | Not reviewed — context/source verification remains. |
 | `membrane-simple-diffusion` | A-level a2/diffusion/0; movement through the bilayer | Not reviewed — context/source verification remains. |
 | `membrane-channel-protein` | A-level a2/diffusion/0 and Human Biology membrane-transport teaching; channel-mediated diffusion | Not reviewed — context/source verification remains. |
+| `membrane-cotransport-ileum` | A-level a2/active Key idea and a3/absorption/0; sodium–glucose co-transport in the ileum (potassium omitted, one sodium ion per glucose shown) | Not reviewed — context/source verification remains. |
 | `osmosis-utube-ks5` | A-level osmosis theory/Exam Skills/Learn movement and Human Biology membrane transport; water-potential terminology | Not reviewed — context/source verification remains. |
 | `osmosis-red-blood-cells-ks5` | A-level osmosis Learn cells and a2/osmosis/1 recap; animal-cell comparison | Not reviewed — context/source verification remains. |
 | `osmosis-plant-cells-ks5` | A-level osmosis Learn cells, a2/osmosis/1 recap and a2/osmchain/1; plant-cell comparison | Not reviewed — context/source verification remains. |
