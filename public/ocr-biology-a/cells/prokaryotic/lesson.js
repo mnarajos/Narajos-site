@@ -34,7 +34,7 @@ window.OcrCellCopy = {
       {
         "label": "Prior learning check",
         "kind": "choice",
-        "prompt": "Which structure do both animal and plant cells have?",
+        "prompt": "Which structure is found in typical animal and plant cells?",
         "options": [
           [
             "A nucleus",
@@ -50,7 +50,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Both are eukaryotic, so both have a nucleus.",
+        "why": "Typical animal and plant cells have a nucleus; some mature specialised cells do not.",
         "hints": [
           "Both are eukaryotic."
         ]
@@ -82,7 +82,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "How is bacterial DNA different from DNA in a eukaryotic nucleus?",
+        "prompt": "How is the main DNA in a typical bacterium different from DNA in a eukaryotic nucleus?",
         "options": [
           [
             "It is circular and not wound around histones",
@@ -98,7 +98,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Bacterial DNA is circular and not associated with histones.",
+        "why": "Typical bacterial DNA is circular and is not wound around histones like eukaryotic nuclear DNA.",
         "hints": [
           "Look at the shape of the DNA."
         ]
@@ -106,7 +106,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "What is a bacterial cell wall made of?",
+        "prompt": "What material is found in most bacterial cell walls?",
         "options": [
           [
             "Murein",
@@ -122,7 +122,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Bacterial walls are made of murein, also called peptidoglycan.",
+        "why": "Most bacterial cell walls contain murein, also called peptidoglycan.",
         "hints": [
           "Think about the wall material made of sugar chains linked by short peptides."
         ]
@@ -166,7 +166,7 @@ window.OcrCellCopy = {
         "hints": [
           "Which structures are shared by both cell types, and what may differ in their outer layers?"
         ],
-        "why": "Only bacteria have murein walls; all cells have ribosomes and a membrane."
+        "why": "Bacterial cell walls can contain murein; ribosomes and cell membranes occur in both groups."
       },
       {
         "kind": "choice",
@@ -190,10 +190,10 @@ window.OcrCellCopy = {
         ],
         "points": [
           "Bacteria have no nucleus; their DNA is free in the cytoplasm.",
-          "Bacterial DNA is circular and not associated with histones.",
+          "Typical bacterial DNA is circular and is not wound around histones like eukaryotic nuclear DNA.",
           "Bacteria have no membrane-bound organelles, such as mitochondria.",
           "Bacteria have smaller ribosomes.",
-          "Bacteria have a murein cell wall (animal cells have no wall)."
+          "Most bacteria have a murein cell wall (animal cells have no wall)."
         ]
       },
       {

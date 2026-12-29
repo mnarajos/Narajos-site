@@ -30,7 +30,7 @@ window.OcrCellChallenge = {
       "hints": [
         "Which cell wall is made of chitin?"
       ],
-      "correct": "Fungi have cell walls made of chitin; plant walls are cellulose and animal cells have no wall.",
+      "correct": "Fungal walls contain chitin; plant walls contain cellulose and animal cells have no wall.",
       "retry": "Animal cells have no cell wall; plant walls are cellulose.",
       "model": "A fungus.",
       "next": "eu-pancreas"

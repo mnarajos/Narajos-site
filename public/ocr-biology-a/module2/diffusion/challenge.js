@@ -199,7 +199,7 @@ window.OcrCellChallenge = {
       "hints": [
         "What does the model show well, and what does it leave out?"
       ],
-      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
       "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
       "next": null
     }

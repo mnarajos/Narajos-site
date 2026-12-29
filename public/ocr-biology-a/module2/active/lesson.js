@@ -364,7 +364,7 @@ window.OcrCellCopy = {
         "kind": "choice",
         "prompt": "Ileum epithelial cells have many mitochondria. Why?",
         "options": [
-          "To release ATP for the sodium–potassium pump",
+          "To provide ATP for the sodium–potassium pump",
           "To make glucose for the blood",
           "To provide energy for facilitated diffusion",
           "To provide ATP for water to move by osmosis"

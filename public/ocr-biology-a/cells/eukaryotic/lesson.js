@@ -59,7 +59,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Animal, plant, fungal and protist cells are eukaryotic and have a nucleus.",
+        "why": "Typical eukaryotic cells have a nucleus; some mature specialised cells do not.",
         "hints": [
           "Eu- means 'true' nucleus."
         ]
@@ -103,11 +103,11 @@ window.OcrCellCopy = {
           ],
           [
             "Lysosomes",
-            "Lysosomes break down materials; they do not release energy."
+            "Lysosomes break down materials; mitochondria supply ATP for contraction."
           ]
         ],
         "answer": 0,
-        "why": "Aerobic respiration in mitochondria releases ATP.",
+        "why": "Aerobic respiration transfers energy used to make ATP.",
         "hints": [
           "Where is ATP made?"
         ]
@@ -163,7 +163,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "What is a fungal cell wall made of?",
+        "prompt": "What material is found in fungal cell walls?",
         "options": [
           [
             "Chitin",
@@ -279,7 +279,7 @@ window.OcrCellCopy = {
         "hints": [
           "Enzymes are proteins."
         ],
-        "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi."
+        "why": "Ribosomes on rough ER make the enzyme; the Golgi packages it."
       },
       {
         "kind": "choice",
@@ -323,7 +323,7 @@ window.OcrCellCopy = {
         "hints": [
           "Look for the many thin parallel membranes that fill much of this cell."
         ],
-        "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, rough ER makes the proteins."
+        "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, ribosomes on rough ER make the proteins."
       },
       {
         "kind": "choice",

@@ -276,7 +276,7 @@ window.OcrCellCopy = {
           "Both are passive and use no ATP.",
           "Both move molecules down a concentration gradient.",
           "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
-          "Simple diffusion is for small, non-polar molecules; facilitated diffusion is for ions and larger polar molecules."
+          "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
         ]
       },
       {
