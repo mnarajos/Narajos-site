@@ -50,7 +50,7 @@
  var photoDir="/assets/own-photos/banners/";
  var photos={
   turtle:{alt:"A sea turtle swimming over a reef, seen from above.",note:"A sea turtle over a reef. The A-level colours come from this photo: the green of the water and the gold on the shell."},
-  tarsier:{alt:"A tarsier with large round eyes holding a bamboo stem.",note:"A Philippine tarsier in Bohol, one of the smallest primates. Its huge eyes are an adaptation for hunting insects at night."},
+  tarsier:{alt:"A tarsier with large round eyes holding a bamboo stem.",note:"A Philippine tarsier, one of the world’s smallest primates. Its huge eyes are an adaptation for voracious nocturnal insect-hunting."},
   moss:{alt:"Moss on a stone wall with green capsules on thin stalks.",note:"Moss on a stone wall. The green capsules on stalks hold its spores."},
   damselfly:{alt:"A blue damselfly on lavender flowers.",note:"A blue damselfly on lavender. The Chemistry colours come from this photo."},
   "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Sea and sky from a hillside. The Physics colours come from this photo."},
