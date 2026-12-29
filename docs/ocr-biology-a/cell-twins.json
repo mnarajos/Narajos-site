@@ -2706,7 +2706,7 @@
     {
       "id": "module2-monomers",
       "aqa": "0b451ca2c8dc43271851cf8a080b2e9c4baec85cbb9893902f2fd86bb4473737",
-      "ocr": "be3fcd7f07a02d3b859b2043479429f60d4c03edd1e40a2b3b32ab44332b26f5",
+      "ocr": "a54caead284d241a10bcff7949a195e9daa617e474bdeda0eccbd8ea4832f93c",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
@@ -2718,19 +2718,19 @@
     {
       "id": "module2-polysaccharides",
       "aqa": "b4446f97ba8bd63f7929cc55a8bdee7ba71dd618d485192d329d9b707e7f20d1",
-      "ocr": "605a23b107fae0b914790065a16ab47b8b0c6b0258b9b5c8df8a45b98e49cb2b",
+      "ocr": "1ef1c702c8839b7c476eca5adb94fedca46fbfae75e974b2e78e41e35ab7d672",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "module2-lipids",
       "aqa": "a9532d9fed3421cd319caf809062aba6f1b02aca6c6257cc5b58168c3a3d02c6",
-      "ocr": "fef2c71a545ec2851a9139bd6b52d14e7b323595023a58696830596ebdca129b",
+      "ocr": "90ed627e2f300f636cabd796b0480e7f5fc88537c53b6c56671c443bf3d1657c",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
       "id": "module2-nucleic",
       "aqa": "d6fc74cb8dddcba4eda87e8e5c84522e62f109c5c75e167c5fcade690f17f43f",
-      "ocr": "5eab85aa30313be84ee37973740f22c24d11eadf7d27a9716cbe0ae163f9e231",
+      "ocr": "9a19d9349a4b56fc3c972f96c82275fe4857508cb453a92700ac4b8c53f9b91a",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
