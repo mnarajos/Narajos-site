@@ -92,7 +92,7 @@ From 28 December 2026, at the teacher's request, each course takes two colours f
 | | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
 | --- | --- | --- | --- | --- |
 | Page background | `#fff1cc` | `#faf9f6` | `#faf9f6` | `#f6f8fa` |
-| Main colour | `#8a4300` | Biology `#47640f`, Chemistry `#5b3f9e`, Physics `#0b4f9c` | `#0a5a55` | `#263750` |
+| Main colour | `#a4550a` | Biology `#477715`, Chemistry `#5b3f9e`, Physics `#0b4f9c` | `#317462` | `#456a8e` |
 | Second colour (filled action buttons, header line) | `#6a2c10` | Biology `#6d4a2a`, Chemistry `#1a6a8a`, Physics `#0a6a7a` | `#8a5a00` | `#a63f17` |
 | Header | Solid main colour, white text, 5px second-colour line | The same | The same | The same |
 | Heading font | Fredoka bold | Source Sans 3 bold | Source Sans 3 bold | Source Sans 3 semi-bold |

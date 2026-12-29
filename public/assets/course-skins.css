@@ -10,7 +10,7 @@
 body.course-ks3 {
   --skin-popup-radius: 26px;
   --skin-popup-edge: 4px;
-  --skin-accent: #8a4300;
+  --skin-accent: #a4550a;
   --skin-accent-soft: #fdefc4;
   --skin-on-accent: #fff;
   --skin-bg: #fff1cc;
@@ -20,7 +20,7 @@ body.course-ks3 {
   --skin-radius-panel: 22px;
   --skin-radius-option: 16px;
   --skin-radius-control: 999px;
-  --skin-header-bg: #8a4300;
+  --skin-header-bg: #a4550a;
   --skin-header-ink: #fff;
   --skin-heading-font: Fredoka, "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -31,7 +31,7 @@ body.course-ks3 {
 body.course-gcse {
   --skin-popup-radius: 10px;
   --skin-popup-edge: 4px;
-  --skin-accent: #47640f;
+  --skin-accent: #477715;
   --skin-accent-soft: #edf3dc;
   --skin-on-accent: #fff;
   --skin-bg: #faf9f6;
@@ -41,7 +41,7 @@ body.course-gcse {
   --skin-radius-panel: 8px;
   --skin-radius-option: 6px;
   --skin-radius-control: 6px;
-  --skin-header-bg: #47640f;
+  --skin-header-bg: #477715;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -55,7 +55,7 @@ body.course-gcse[data-sci="p"] { --skin-accent: #0b4f9c; --skin-accent-soft: #e3
 body.course-alevel {
   --skin-popup-radius: 12px;
   --skin-popup-edge: 2px;
-  --skin-accent: #0a5a55;
+  --skin-accent: #317462;
   --skin-accent-soft: #e2f0ec;
   --skin-on-accent: #fff;
   --skin-bg: #faf9f6;
@@ -65,7 +65,7 @@ body.course-alevel {
   --skin-radius-panel: 8px;
   --skin-radius-option: 8px;
   --skin-radius-control: 8px;
-  --skin-header-bg: #0a5a55;
+  --skin-header-bg: #317462;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -76,7 +76,7 @@ body.course-alevel {
 body.course-human-biology {
   --skin-popup-radius: 12px;
   --skin-popup-edge: 2px;
-  --skin-accent: #263750;
+  --skin-accent: #456a8e;
   --skin-accent-soft: #fbe8de;
   --skin-on-accent: #fff;
   --skin-bg: #f6f8fa;
@@ -86,7 +86,7 @@ body.course-human-biology {
   --skin-radius-panel: 8px;
   --skin-radius-option: 8px;
   --skin-radius-control: 8px;
-  --skin-header-bg: #263750;
+  --skin-header-bg: #456a8e;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 600;
@@ -102,7 +102,7 @@ body.course-human-biology {
     --skin-bg: #14232b;
     --skin-panel: #1e3440;
     --skin-line: #3f5866;
-    --skin-header-bg: #8a4300;
+    --skin-header-bg: #a4550a;
     --skin-header-ink: #fff;
     --skin-action: #f3a27c;
     --skin-on-action: #0f1a1e;
@@ -115,7 +115,7 @@ body.course-human-biology {
     --skin-bg: #151a1e;
     --skin-panel: #1f262c;
     --skin-line: #3a444c;
-    --skin-header-bg: #47640f;
+    --skin-header-bg: #477715;
     --skin-header-ink: #fff;
     --skin-action: #e0b487;
     --skin-on-action: #0f1a1e;
@@ -131,7 +131,7 @@ body.course-human-biology {
     --skin-bg: #121a1b;
     --skin-panel: #1b2526;
     --skin-line: #364345;
-    --skin-header-bg: #0a5a55;
+    --skin-header-bg: #317462;
     --skin-header-ink: #fff;
     --skin-action: #e6b450;
     --skin-on-action: #0f1a1e;
@@ -144,7 +144,7 @@ body.course-human-biology {
     --skin-bg: #0f1722;
     --skin-panel: #182435;
     --skin-line: #34455c;
-    --skin-header-bg: #263750;
+    --skin-header-bg: #456a8e;
     --skin-header-ink: #fff;
     --skin-action: #f39a72;
     --skin-on-action: #0f1a1e;
