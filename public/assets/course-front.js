@@ -49,13 +49,13 @@
     come from. The round button shows a short note over the photo (also shown on hover). */
  var photoDir="/assets/own-photos/banners/";
  var photos={
-  turtle:{alt:"A sea turtle swimming over a reef, seen from above.",note:"A sea turtle over a reef. The A-level colours come from this photo: the green of the water and the gold on the shell."},
+  turtle:{alt:"A sea turtle swimming over a reef, seen from above.",note:"A young hawksbill turtle in the Philippines. Turtle haemoglobin generally has a lower oxygen affinity than mammalian haemoglobin, which may help unload oxygen to tissues during dives."},
   tarsier:{alt:"A tarsier with large round eyes holding a bamboo stem.",note:"A Philippine tarsier, one of the world’s smallest primates. Its huge eyes are an adaptation for voracious nocturnal insect-hunting."},
-  moss:{alt:"Moss on a stone wall with green capsules on thin stalks.",note:"Moss on a stone wall. The green capsules on stalks hold its spores."},
-  damselfly:{alt:"A blue damselfly on lavender flowers.",note:"A blue damselfly on lavender. The Chemistry colours come from this photo."},
-  "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Sea and sky from a hillside. The Physics colours come from this photo."},
-  "kayaker-at-sunset":{alt:"A person paddling a kayak at sunset, with boats and hills behind.",note:"A kayaker at sunset. Muscles need energy to contract, and it is transferred by respiration. Two photos combined."},
-  "sea-urchins":{alt:"A pile of orange sea urchins with long spines.",note:"Sea urchins. Their spines protect them from predators."}
+  moss:{alt:"Moss on a stone wall with green capsules on thin stalks.",note:"The rootless mosses on this Italian stone wall have leaves mostly one cell thick, with no stomata or mesophyll. They photosynthesise using water absorbed directly by osmosis."},
+  damselfly:{alt:"A blue damselfly on lavender flowers.",note:"A blue damselfly perched on fragrant lavender. Its scent comes from volatile simple molecules, with only weak intermolecular forces between them."},
+  "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Sea and sky viewed from a hillside. Sunlight reaches this scene by travelling through the vacuum of space as electromagnetic waves."},
+  "kayaker-at-sunset":{alt:"A person paddling a kayak at sunset, with boats and hills behind.",note:"A kayaker paddling at sunset. Each powerful stroke depends on contracting muscles, sustained by energy transferred during respiration. Two photos combined."},
+  "sea-urchins":{alt:"A pile of orange sea urchins with long spines.",note:"A cluster of sea urchins. Their formidable spines deter hungry predators."}
  };
  function photoKey(){
   var body=document.body,list=body.classList,sci=body.dataset.sci;
