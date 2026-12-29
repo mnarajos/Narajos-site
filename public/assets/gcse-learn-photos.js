@@ -1,7 +1,7 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
 import { catalystProfile, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
-import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
+import { antibodySpecific, outputOverTwoDays, phagocytosisStages, solarSystem } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
 import { chemistryStateChanges, ionBallStick, ionCountModel, agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
@@ -13,6 +13,8 @@ import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 import { gcseLearnFigures } from "./gcse-learn-figures.js";
 export const gcseLearnPhotos = {
+  "c1-atoms": {after: 1, id: "stalactite-in-cave", title: "A compound in a cave",
+      note: "The rock hanging from the roof of this cave is a stalactite. It is mostly calcium carbonate, CaCO₃. This compound always has one calcium atom for every carbon atom and every three oxygen atoms."},
   "b5-bodytemp": [{after: 1, animation: "own-thermal-imaging-camera"}, ...[].concat(gcseLearnFigures["b5-bodytemp"])],
   "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
   "p1-insulators": [
@@ -248,6 +250,8 @@ export const gcseLearnPhotos = {
   ],
   "b2-lungs": [
     {after: 1, build: alveolusCapillary},
+    {after: 2, id: "lung-stitched-practice", title: "Lung tissue used to practise surgery",
+      note: "This is part of an animal lung that was used to practise surgery. An edge of the lung has been closed with staples and blue stitches. The metal tool puts in the staples. Doctors practise like this before they operate on patients. Lung tissue is soft and spongy because it contains millions of alveoli."},
     {after: 4, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
       note: "Lung tissue seen with a scanning electron microscope. The walls between the alveoli have broken down and left large spaces. So the surface area for gas exchange is smaller."}
   ],
@@ -780,6 +784,8 @@ export const gcseLearnPhotos = {
   "p5-freebody": {after: 0, id: "aircraft-in-level-flight", title: "Four forces on an aircraft",
     note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
   "b3-defence": [
+    {after: 0, id: "trotter-closed-cut-practice", title: "A closed cut in skin",
+      note: "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so its edges meet in a thin line. Doctors practise like this before they treat patients. A cut lets pathogens get past the skin. Closing it helps to keep them out while the skin heals."},
     {after: 1, build: phagocytosisStages},
     {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
       note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
@@ -838,8 +844,8 @@ export const gcseLearnPhotos = {
     {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
       note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
   ],
-  "p8-solar": {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
-    note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."},
+  "p8-solar": [{after: 0, build: solarSystem}, {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
+    note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."}],
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
     note: "A: the spring hangs from a stand next to an upright rule, with the masses on the bench. B: with a stack of masses hanging from the spring, the pointer on the spring shows its position on the rule."},
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
