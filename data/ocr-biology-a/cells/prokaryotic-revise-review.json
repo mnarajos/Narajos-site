@@ -30,15 +30,15 @@
     {
       "sourceIndex": 2,
       "status": "science-and-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
-      "adaptation": "Retained source wording.",
+      "evidence": "OCR H420 v4.1 2.1.1(k): prokaryotic cell structure; 4.1.1(n) covers antibiotics where applicable. Original AQA source figure was exercised with keyboard labels and a descriptive six-position SVG alternative at 390 px. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page. OCR H420/01 November 2020 Q19(c)(i) credits circular DNA and possible plasmids as similarities to bacteria.",
+      "adaptation": "Qualified the label and feedback as the bacterial model shown; bacterial DNA and plasmids vary.",
       "question": {
         "t": "tap",
         "hintPrompt": "Compare boundaries, small particles, DNA loops and projections. Follow each pointer to the feature itself before choosing a label.",
         "tier": "F",
         "mode": "label",
         "fig": "prokA",
-        "q": "Label this prokaryotic cell.",
+        "q": "Label this model of a bacterial cell.",
         "pts": [
           [
             20,
@@ -73,7 +73,7 @@
           "circular DNA",
           "ribosome"
         ],
-        "why": "The capsule is outside the wall. The flagellum is the tail. Plasmids are small extra loops of DNA; the main DNA is one large circular molecule.",
+        "why": "This model shows a capsule outside the cell wall, a flagellum, small circular plasmids and one larger circular DNA molecule.",
         "extra": [
           "nucleus"
         ]
@@ -287,13 +287,13 @@
       "sourceIndex": 10,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(g,k) covers eukaryotic and prokaryotic cell structures; 4.1.1(n) includes antibiotic benefits and risks. June 2025 H420/01 Q16(a)(ii) credits 70S ribosomes in mitochondria and chloroplasts. Antibiotic mechanisms are presented as application contexts.",
-      "adaptation": "Kept the supplied antibiotic-selectivity context and added a fourth distractor.",
+      "adaptation": "Explained antibiotic selectivity through ribosome structure, not size alone, and retained the mitochondrial qualification.",
       "question": {
         "t": "two",
         "tier": "H",
         "q": "Some antibiotics inhibit bacterial ribosomes. Why can they inhibit bacterial protein synthesis more than protein synthesis on human cytoplasmic ribosomes?",
         "opts": [
-          "Human ribosomes are larger",
+          "Human cytoplasmic ribosomes have different structures",
           "Human ribosomes are smaller",
           "Human ribosomes are inside the nucleus",
           "Bacterial and human cytoplasmic ribosomes are structurally identical"
