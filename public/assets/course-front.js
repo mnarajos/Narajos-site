@@ -44,6 +44,59 @@
    if(!node.querySelector(".cf-squiggle"))node.insertAdjacentHTML("beforeend",squiggle);
   });
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fill);else fill();
+
+ /* One photograph at the top of each course front and each GCSE subject page: the photograph the course colours
+    come from. The round button shows a short note over the photo (also shown on hover). */
+ var photoDir="/assets/own-photos/banners/";
+ var photos={
+  turtle:{alt:"A sea turtle swimming over a reef, seen from above.",note:"Turtle haemoglobin generally has a lower oxygen affinity than mammalian haemoglobin, which may help unload oxygen to tissues during dives."},
+  tarsier:{alt:"A tarsier with large round eyes holding a bamboo stem.",note:"A tarsier’s huge eyes are an adaptation for voracious nocturnal insect-hunting."},
+  moss:{alt:"Moss on a stone wall with green capsules on thin stalks.",note:"Moss leaves have no stomata or mesophyll, absorbing water for photosynthesis directly by osmosis."},
+  damselfly:{alt:"A blue damselfly on lavender flowers.",note:"Lavender’s scent comes from volatile simple molecules, with only weak intermolecular forces between them."},
+  "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Land and sea receive the same solar irradiation. Water’s high specific heat capacity helps give the sea a narrower temperature range than land."},
+  "kayaker-at-sunset":{alt:"A person paddling a kayak at sunset, with boats and hills behind.",note:"Contracting muscles are sustained by energy transferred during respiration."},
+  "sea-urchins":{alt:"A pile of orange sea urchins with long spines.",note:"Sea urchins’ formidable spines deter hungry predators."}
+ };
+ function photoKey(){
+  var body=document.body,list=body.classList,sci=body.dataset.sci;
+  if(list.contains("course-alevel"))return "turtle";
+  if(list.contains("course-human-biology"))return "kayaker-at-sunset";
+  if(list.contains("course-ks3"))return "sea-urchins";
+  if(!list.contains("course-gcse"))return "";
+  if(/^#subject-/.test(location.hash))return sci==="b"?"moss":sci==="c"?"damselfly":sci==="p"?"sea-and-sky":"";
+  return "tarsier";
+ }
+ function photoMarkup(key){
+  var p=photos[key],file=photoDir+key;
+  return '<figure class="cf-photo" data-cf-photo="'+key+'"><img src="'+file+'-900.webp" srcset="'+file+'-900.webp 900w, '+file+'-1800.webp 1800w" sizes="(min-width: 48rem) 46rem, 100vw" width="1800" height="600" alt="'+p.alt+'" decoding="async">'+
+   '<button type="button" class="cf-photo-button" aria-expanded="false" aria-controls="cf-photo-note" aria-label="About this photo"><span aria-hidden="true">i</span></button>'+
+   '<figcaption class="cf-photo-note" id="cf-photo-note">'+p.note+' <a href="/terms/">Author’s own photograph</a></figcaption></figure>';
+ }
+ function placePhoto(){
+  var main=document.querySelector("main");if(!main)return;
+  var key=photoKey(),old=main.querySelector(".cf-photo"),subject=/^#subject-/.test(location.hash);
+  var anchor=key?(subject&&document.body.classList.contains("course-gcse")?main.querySelector("p.crumb"):main.querySelector(".cf-front .cf-greet")):null;
+  if(old&&(!anchor||old.dataset.cfPhoto!==key)){old.remove();old=null;}
+  if(!anchor||old)return;
+  anchor.insertAdjacentHTML(subject?"afterend":"beforebegin",photoMarkup(key));
+ }
+ function watchPhoto(){
+  var main=document.querySelector&&document.querySelector("main");if(!main)return;
+  placePhoto();
+  new MutationObserver(placePhoto).observe(main,{childList:true,subtree:true});
+  new MutationObserver(placePhoto).observe(document.body,{attributes:true,attributeFilter:["data-sci"]});
+  window.addEventListener("hashchange",function(){setTimeout(placePhoto,0);});
+  document.addEventListener("click",function(event){
+   var button=event.target.closest&&event.target.closest(".cf-photo-button");if(!button)return;
+   var open=button.parentNode.classList.toggle("is-open");
+   button.setAttribute("aria-expanded",String(open));button.firstChild.textContent=open?"×":"i";
+  });
+  document.addEventListener("keydown",function(event){
+   var figure=event.key==="Escape"&&document.querySelector(".cf-photo.is-open");
+   if(figure)figure.querySelector(".cf-photo-button").click();
+  });
+ }
+ function start(){fill();watchPhoto();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
  window.NarajosCourseFront={greeting:greeting,heading:heading,label:label,flashcards:flashcards,drawing:drawing};
 })();

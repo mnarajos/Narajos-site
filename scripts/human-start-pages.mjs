@@ -17,7 +17,7 @@ try{
   return page.evaluate(()=>{
    const copy=document.querySelector('main').cloneNode(true);
    const greet=copy.querySelector('.cf-greet');if(greet)greet.textContent='';
-   copy.querySelectorAll('.hb-continue,.kr-remind').forEach(e=>e.remove());
+   copy.querySelectorAll('.hb-continue,.kr-remind,.cf-photo').forEach(e=>e.remove());
    copy.querySelectorAll('.is-next').forEach(e=>e.classList.remove('is-next'));
    copy.querySelectorAll('.hb-topic-progress').forEach(e=>{e.textContent='0 of 00 lessons done';});
    copy.querySelectorAll('exam-countdown').forEach(e=>{const c=document.createElement('exam-countdown');for(const n of ['data-course','data-paper','data-layout'])if(e.hasAttribute(n))c.setAttribute(n,e.getAttribute(n));c.hidden=true;e.replaceWith(c);});

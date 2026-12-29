@@ -65,6 +65,10 @@ Owner decisions, 24 December 2026, from mock-ups the owner approved. They apply 
 - **Top bar on Key Stage 3 and Science by year pages** (owner decisions, 24 December 2026). These pages carry a one-row course bar like the GCSE, A-level and Human Biology apps: the keystone logo with "Narajos Keystone" and the course name, which lead to the course front ("KS3 Science" to `/ks3/` for Key Stage 3 pages and Years 7 and 8; "GCSE Science" to `/gcse/` for Years 9 to 11; "Science by year" on the page that lists the years), then the Narajos home link, and the dictionary on Key Stage 3. The **Learning Tools** and **Teaching Tools** menus stay on the site's own pages (the homepage, teaching pages and About). `assets/site-nav.js` builds the bar; `scripts/check-about-navigation.mjs` checks it.
 - Dark mode is checked on every front before a change is shown to the owner. `scripts/check-course-fronts.mjs` checks the order, the dates, the wording and contrast in light and dark.
 
+### The course photograph (draft, in preview: not yet agreed for release)
+
+Each course front, and each GCSE subject page, shows one of Dr Narajos's own photographs above the greeting: the photograph the course colours come from. It is the same shape (3 to 1), size and place everywhere, with no writing on it. A round button opens a short note over the photograph saying what it shows; the note also shows on hover. The note says only what can be seen or has been checked, and ends with the credit "Author's own photograph" linked to the Terms. `public/assets/course-front.js` adds it (`photos`), from files in `public/assets/own-photos/banners/` at 900 and 1800 pixels wide. Edits to a photograph (colour changes, a lens flare removed, two photographs combined) are said in the note or on the About page. Lists of links on these pages are plain rows with a line between them; Flashcards stays a card.
+
 ## GCSE Combined and Triple
 
 Owner decisions, 25 December 2026. GCSE is one course with a Combined or Triple setting. The words are "Combined" and "Triple", never "separate sciences". Combined (AQA Trilogy) is the default; Triple (AQA GCSE Biology, Chemistry and Physics) adds to it.
