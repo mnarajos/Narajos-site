@@ -242,7 +242,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A mark scheme describes the ribosome moving along the mRNA to the next codon. What is this movement called?",
+      "q": "During translation, what is the ribosome’s movement to the next codon called?",
       "opts": [
         "Translocation",
         "Transcription",
@@ -363,7 +363,7 @@
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. The question asks directly about ribosomal translocation without claiming an unidentified mark scheme."
     },
     {
       "position": 15,

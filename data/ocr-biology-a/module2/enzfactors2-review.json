@@ -158,7 +158,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In an enzyme investigation, the student judges by eye when the iodine stops turning blue-black. Why is this end point less accurate, and what is the best improvement?",
+      "q": "In an enzyme investigation, the student judges by eye when the iodine stops turning blue-black. What makes this end point subjective, and which change reduces that?",
       "opts": [
         "Colour is judged by eye – use a colorimeter with a fixed absorbance end point",
         "The iodine is too dilute – add more iodine solution to each well of the spotting tile",
@@ -169,7 +169,7 @@
       "fb": [
         null,
         "More iodine does not make the judgement less subjective.",
-        "Reaction time is not the problem; the judgement of colour is.",
+        "A finer timer does not remove the judgement of colour.",
         "Repeats do not remove a subjective end point, and ‘reliable’ is vague."
       ],
       "why": "A calibrated colorimeter and a defined absorbance threshold reduce the subjectivity of judging colour, though measurement uncertainty remains.",
@@ -536,7 +536,7 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/02 June 2025 Q18(a)(ii) examiner report stresses precise measurement terminology. Subjective colour judgement does not by itself establish accuracy."
     },
     {
       "position": 8,
