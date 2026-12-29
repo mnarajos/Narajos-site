@@ -23,7 +23,7 @@
       prompt: 'A student concludes that the starting cells were pluripotent. What does the evidence support, and what observation would give stronger evidence about the range of possible cell types?',
       hints: ['How many different specialised cell types do the observations support? What does pluripotent mean?'],
       criteria: 'Limit the conclusion to evidence for muscle-like differentiation. Explain what additional, distinct outcomes would strengthen evidence for broader potential.',
-      model: 'Some tracked cells acquired the muscle marker and displayed a muscle-like function. That supports differentiation in one direction. Pluripotency means the ability to form the cell types of the body. Evidence of multiple distinct lineages and appropriate functions from the same starting cell type would strengthen a claim of broader potency. A single lineage, or an unidentified mixture of starting cells, cannot establish pluripotency.',
+      model: 'Some tracked cells acquired the muscle marker and displayed a muscle-like function. That supports differentiation in one direction. Pluripotency means the ability to form any adult cell type. Evidence of multiple distinct lineages and appropriate functions from the same starting cell type would strengthen a claim of broader potency. A single lineage, or an unidentified mixture of starting cells, cannot establish pluripotency.',
       next: null
     }
   };
@@ -39,7 +39,7 @@
     targetedTeaching: (_, id) => ({
       'challenge-expression': '<p>Transcription makes RNA from a DNA template. Translation uses mRNA to make a polypeptide. During specialisation, cells can change which genes are expressed without a change in their DNA sequence.</p>',
       'challenge-function': '<p>A proportion compares the count with the size of the relevant group. A cell marker describes a feature, while a functional test measures something the cell does.</p>',
-      'challenge-potency': '<p>Potency describes the range of cell types a cell can give rise to. Pluripotent cells can give rise to the cell types of the body. Evidence for one specialised outcome cannot establish that range.</p>'
+      'challenge-potency': '<p>Potency describes the range of cell types a cell can give rise to. Pluripotent cells can give rise to any adult cell type. Evidence for one specialised outcome cannot establish that range.</p>'
     })[id],
     reteachTarget: id => id
   });
