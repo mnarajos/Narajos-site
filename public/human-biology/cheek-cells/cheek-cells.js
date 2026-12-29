@@ -1,9 +1,17 @@
 /* Measuring cheek cells with an eyepiece graticule (OCR Human Biology F173, lesson 2.1).
-   At ×400 in this drawing, 40 eyepiece divisions = 100 µm, so one division = 2.5 µm. */
+   At ×400 in this drawing, 40 eyepiece units = 100 µm, so one eyepiece unit = 2.5 µm (set for practice: the photograph has no measured scale).
+   Photographs: the author's own. Magnification was not recorded, so each is sized from a typical cheek cell width (an estimate). */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', X0 = 15, D = 7.5, EPU = 2.5;
-  var widths = [24, 20, 28, 22, 26], turn = 0, start = 8, width = widths[0];
+  /* Each photograph is cropped and sized so the cell's left edge is at x = 25 and its width matches. */
+  var LEFT = 25;
+  var CELLS = [
+    { name: 'A', y: 135, width: 20, from: [8, 235] },
+    { name: 'B', y: 92, width: 24, from: [12, 250] },
+    { name: 'C', y: 125, width: 22, from: [8, 245] }
+  ];
+  var DIV = 7.7, turn = 0, width = CELLS[0].width, pos, scale, drag = null;
   var $ = function (id) { return document.getElementById(id); };
   function add(svg, tag, attrs, text) {
     var el = document.createElementNS(NS, tag);
@@ -27,28 +35,65 @@
     for (var i = 0; i <= 10; i++) add(svg, 'line', { x1: X0 + i * 4 * D, y1: 62, x2: X0 + i * 4 * D, y2: 108, stroke: '#7a1f1f', 'stroke-width': 2 });
     add(svg, 'text', { x: X0, y: 132, 'font-size': 12, fill: '#7a1f1f' }, 'Stage micrometer: each gap = 10 µm');
   }
-  function blob(svg, left, right, cy, ry, faint) {
-    var w = right - left, X = function (f) { return (left + w * f).toFixed(1); }, Y = function (f) { return (cy + ry * f).toFixed(1); };
-    /* a soft irregular outline; vertical tangents keep the widest points exactly at left and right */
-    var d = 'M' + X(0) + ' ' + Y(0) +
-      'C' + X(0) + ' ' + Y(-0.45) + ' ' + X(0.12) + ' ' + Y(-0.95) + ' ' + X(0.4) + ' ' + Y(-0.92) +
-      'C' + X(0.68) + ' ' + Y(-0.89) + ' ' + X(1) + ' ' + Y(-0.65) + ' ' + X(1) + ' ' + Y(0) +
-      'C' + X(1) + ' ' + Y(0.55) + ' ' + X(0.85) + ' ' + Y(1) + ' ' + X(0.55) + ' ' + Y(0.92) +
-      'C' + X(0.25) + ' ' + Y(0.84) + ' ' + X(0) + ' ' + Y(0.6) + ' ' + X(0) + ' ' + Y(0) + 'Z';
-    add(svg, 'path', { d: d, fill: faint ? '#e3edf8' : '#c7daf2', stroke: faint ? '#9bb3d3' : '#2f4f86', 'stroke-width': faint ? 1 : 2.5 });
-    add(svg, 'ellipse', { cx: (left + right) / 2 + w * 0.06, cy: cy + (faint ? 0 : 26), rx: w * 0.09, ry: ry * 0.18, fill: faint ? '#a9bfdd' : '#2b3f77' });
+  function scaleGroup() {
+    var g = document.createElementNS(NS, 'g');
+    function line(x1, y1, x2, y2, w) {
+      add(g, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#fff', 'stroke-width': w + 2, 'stroke-opacity': 0.75 });
+      add(g, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#111', 'stroke-width': w });
+    }
+    line(0, 0, 40 * DIV, 0, 1.2);
+    for (var i = 0; i <= 40; i++) {
+      var long = i % 5 === 0;
+      line(i * DIV, 0, i * DIV, long ? -16 : -9, long ? 1.6 : 0.9);
+      if (long) add(g, 'text', { x: i * DIV, y: -20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#111', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, i);
+    }
+    return g;
+  }
+  function place(x, y) {
+    var c = CELLS[turn];
+    pos = { x: Math.max(0, Math.min(100, x)), y: Math.max(40, Math.min(270, y)) };
+    scale.setAttribute('transform', 'translate(' + pos.x + ' ' + pos.y + ')');
+    $('lined').textContent = Math.abs(pos.x - LEFT) <= 4 && Math.abs(pos.y - c.y) <= 16 ? '0 is on the left edge. Now read the right edge.' : '';
   }
   function cell() {
-    var svg = $('cellview'), left = X0 + start * D, right = left + width * D;
+    var svg = $('cellview'), c = CELLS[turn];
+    width = c.width;
     svg.textContent = '';
-    blob(svg, 8, 92, 40, 30, true);
-    blob(svg, 232, 322, 226, 30, true);
-    blob(svg, left, right, 130, Math.min(96, width * D * 0.46), false);
-    graticule(svg, 130);
-    [left, right].forEach(function (x) { add(svg, 'line', { x1: x, y1: 134, x2: x, y2: 178, stroke: '#2f4f86', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }); });
-    svg.setAttribute('aria-label', 'A cheek cell with its nucleus, behind the eyepiece graticule. Dashed lines mark its left and right edges.');
-    $('words').textContent = 'The left edge of the cell is at graticule mark ' + start + '. The right edge is at mark ' + (start + width) + '.';
+    add(svg, 'image', { href: '/assets/micrographs/own-cheek-' + c.name.toLowerCase() + '.webp', width: 345, height: 285 });
+    add(svg, 'circle', { cx: 325, cy: 20, r: 13, fill: '#111', stroke: '#fff' });
+    add(svg, 'text', { x: 325, y: 25, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#fff' }, c.name);
+    scale = scaleGroup();
+    svg.appendChild(scale);
+    place(c.from[0], c.from[1]);
+    svg.setAttribute('aria-label', 'Photograph of a stained cheek cell with a movable eyepiece scale. Measure cell ' + c.name + '. Use the arrow keys or the buttons to move the scale.');
+    $('task').textContent = c.name === 'C' ? 'Measure the top cell, C.' : 'Measure cell ' + c.name + '.';
+    $('words').textContent = 'With 0 on the left edge of cell ' + c.name + ', its right edge is at mark ' + c.width + '.';
   }
+  function point(e) {
+    var m = $('cellview').getScreenCTM().inverse();
+    return { x: m.a * e.clientX + m.e, y: m.d * e.clientY + m.f };
+  }
+  var view = $('cellview');
+  view.addEventListener('pointerdown', function (e) {
+    var p = point(e);
+    drag = { dx: pos.x - p.x, dy: pos.y - p.y };
+    view.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var p = point(e);
+    place(p.x + drag.dx, p.y + drag.dy);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (t) { view.addEventListener(t, function () { drag = null; }); });
+  function move(dx, dy) { place(pos.x + dx * DIV / 2, pos.y + dy * DIV); }
+  view.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (k) { e.preventDefault(); move(k[0], k[1]); }
+  });
+  [].forEach.call(document.querySelectorAll('[data-move]'), function (btn) {
+    btn.addEventListener('click', function () { var k = btn.getAttribute('data-move').split(','); move(+k[0], +k[1]); });
+  });
   function num(id) { var v = $(id).value.trim().replace(',', '.').replace(/\s*(µm|um)$/i, ''); return v === '' ? NaN : Number(v); }
   function check(form, out, fn) {
     $(form).addEventListener('submit', function (e) { e.preventDefault(); $(out).textContent = fn(); });
@@ -56,34 +101,33 @@
   check('f1', 's1', function () {
     var v = num('a1');
     if (isNaN(v)) return 'Type a number.';
-    if (v === EPU) return 'Correct: one eyepiece division is 2.5 µm.';
-    return v === 10 ? '10 µm is one stage micrometer gap. How many eyepiece divisions fit into the whole 100 µm?' : 'Not yet. Find the known length, then divide by the number of eyepiece divisions.';
+    if (v === EPU) return 'Correct: 1 eyepiece unit = 2.5 µm.';
+    return v === 10 ? '10 µm is one stage micrometer gap. How many eyepiece units line up with the whole 100 µm?' : 'Not yet. Write eyepiece units : µm, then divide both sides by the number of eyepiece units.';
   });
+  /* a real cell edge is soft, so one eyepiece unit either way is accepted */
   check('f2', 's2', function () {
     var v = num('a2');
     if (isNaN(v)) return 'Type a number.';
-    if (v === width) return 'Correct: ' + width + ' divisions.';
-    return v === start + width ? 'That is the mark at the right edge. Take away the mark at the left edge.' : 'Not yet. Read the mark at each dashed line, then subtract.';
+    if (Math.abs(v - width) <= 1) return 'Correct: the cell is about ' + width + ' eyepiece units wide.';
+    return 'Not yet. Put 0 on the left edge, level with the nucleus, then read the right edge.';
   });
   check('f3', 's3', function () {
-    var v = num('a3');
+    var v = num('a3'), d = num('a2'), read = Math.abs(d - width) <= 1 ? d : width;
     if (isNaN(v)) return 'Type a number.';
-    if (v === width * EPU) return 'Correct: the cell is ' + width * EPU + ' µm wide.';
-    return 'Not yet. Multiply the number of divisions by the length of one division.';
+    if (v === read * EPU) return 'Correct: the cell is about ' + v + ' µm wide.';
+    return 'Not yet. Multiply the number of eyepiece units by the length of one eyepiece unit.';
   });
   $('another').addEventListener('click', function () {
-    turn = (turn + 1) % widths.length;
-    width = widths[turn];
-    start = [8, 11, 6, 13, 9][turn];
+    turn = (turn + 1) % CELLS.length;
     ['a2', 'a3'].forEach(function (i) { $(i).value = ''; });
     ['s2', 's3'].forEach(function (i) { $(i).textContent = ''; });
     cell();
-    $('a2').focus({ preventScroll: true });
+    $('cellview').focus({ preventScroll: true });
   });
   $('choices').addEventListener('click', function (e) {
     var c = e.target.getAttribute('data-c');
     if (!c) return;
-    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each division covers more of the slide, so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one division now covers.';
+    $('s4').textContent = c === 'more' ? 'Correct. At lower magnification each eyepiece unit covers more of the slide (about 10 µm instead of 2.5 µm), so you must calibrate again.' : 'Not this one. At ×100 the image is smaller, but the graticule looks the same. Think about how much of the slide one eyepiece unit now covers.';
   });
   calibration();
   cell();
