@@ -70,7 +70,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "From high to low concentration, through channel or carrier proteins, with no ATP.",
+        "why": "From high to low concentration, through channel or carrier proteins, without directly using ATP.",
         "hints": [
           "Is energy from ATP used?"
         ]
@@ -78,7 +78,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "Which is needed for active transport but not for facilitated diffusion?",
+        "prompt": "Which is needed by an ATP-driven pump but not by facilitated diffusion?",
         "options": [
           [
             "A carrier protein",
@@ -98,7 +98,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 1,
-        "why": "Only active transport uses energy from ATP.",
+        "why": "The pump uses energy from ATP hydrolysis; facilitated diffusion does not use ATP directly.",
         "hints": [
           "Which process needs an energy input to move particles against their gradient?"
         ]
@@ -343,7 +343,7 @@ window.OcrCellCopy = {
         "hints": [
           "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?"
         ],
-        "why": "Only active transport moves substances against a concentration gradient."
+        "why": "Active transport moves ions against their concentration gradient."
       },
       {
         "kind": "choice",
