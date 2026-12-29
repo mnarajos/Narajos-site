@@ -13,7 +13,7 @@ const cases=[
  {id:'alevel-paper3-essay',url:'/alevel/#lesson-p3w-eplan'},
  {id:'alevel-paper3-investigation',url:'/alevel/#lesson-p3e-stock'},
  {id:'human-f170',url:'/human-biology/#challenge/f170/a1',long:true},
- {id:'human-f172',url:'/human-biology/#challenge/f172/a1',long:true},
+ {id:'human-f172',url:'/human-biology/#challenge/f172/a2',long:true},
  {id:'human-f175',url:'/human-biology/#challenge/f175/a1',long:true},
  {id:'ks3-speed',url:'/ks3/lesson/?topic=journey-speed&guided=1&route=revise&task=2',long:true}
 ];
