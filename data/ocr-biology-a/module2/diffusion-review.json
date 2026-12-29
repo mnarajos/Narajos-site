@@ -660,7 +660,7 @@
     }
   ],
   "challenge": {
-    "teaching": "<p>Simple diffusion is the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
+    "teaching": "<p>Simple diffusion is the net movement of particles from a higher to a lower concentration without transport proteins. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
     "tasks": {
       "di-oxygen": {
         "route": "challenge",
@@ -762,7 +762,7 @@
         "route": "challenge",
         "title": "A faulty channel",
         "intro": "<p>In cystic fibrosis, a faulty CFTR channel reduces chloride transport across cells lining the lungs.</p>",
-        "prompt": "Why can chloride ions not simply diffuse through the phospholipid bilayer instead?",
+        "prompt": "Why do chloride ions cross the bilayer so slowly without a transport protein?",
         "kind": "choice",
         "choices": [
           [
