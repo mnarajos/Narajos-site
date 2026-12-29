@@ -462,7 +462,7 @@
           "Complementary bases on the two strands"
         ]
       ],
-      "why": "Examiners penalise naming the right bond in the wrong place – for example calling the bond in a triglyceride glycosidic, or confusing the backbone with the bonds between bases."
+      "why": "Ester bonds join glycerol to fatty acids; phosphodiester bonds join nucleotides in a strand."
     },
     {
       "t": "two",
@@ -546,7 +546,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What is the role of ethanol in this DNA extraction?",
+      "q": "What is the role of ethanol in DNA extraction?",
       "opts": [
         "It precipitates DNA from solution",
         "It produces DNA by transcription",
