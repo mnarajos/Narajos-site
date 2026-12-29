@@ -85,6 +85,7 @@ const photos = {
   "stem-bent-upwards": ["", "", "author", 960, 1280, "A succulent in a pot with a stem that runs sideways and then turns upwards."],
   "passion-flower-labelled": ["", "", "author", 1138, 1280, "A passion flower seen from above, with letters marking a purple stigma (A), a yellow-green anther (B) and the green ovary at the centre (C)."],
   "lead-thyroid-collar-ecmo": ["", "", "author", 621, 1280, "A doctor in a surgical cap, mask and blue gown, giving a thumbs up and wearing a brightly patterned lead collar around his neck. Tubes of dark red blood run to an ECMO machine in front of him."],
+  "protein-lipid-carbohydrate-foods": ["", "", "author", 1230, 470, "Three foods in their packaging: chicken breast fillets (A), a block of butter (B) and pieces of mango (C)."],
   "vinegar-bottle": ["", "", "author", 389, 1028, "A plastic bottle of cloudy, pale liquid with a yellow cap. The green label says vinegar."],
   "oil-and-vinegar-layers": ["", "", "author", 394, 786, "A stoppered glass bottle labelled oil and vinegar. A pale yellow layer floats on a dark brown layer, with a sharp line between them."],
   "insect-on-orange-flower": ["", "", "author", 720, 1024, "A small striped insect on the centre of a large orange flower."],

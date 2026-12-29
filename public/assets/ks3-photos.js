@@ -10,6 +10,8 @@ const ks3Photos = {
       "Lung tissue seen with a powerful microscope. Each hollow is an air sac. The colour is added by computer."],
     1: ["red-blood-cells-sem-close-up", "Red blood cells",
       "These cells carry oxygen in the blood. The picture was made with a powerful microscope, and the colour is added by computer."]},
+  "health-and-lifestyle": {0: ["protein-lipid-carbohydrate-foods", "Three foods, three main nutrients",
+    "A: chicken supplies a lot of protein. B: butter is mostly lipid. C: mango supplies carbohydrate, which is mainly sugars."]},
   reproduction: {0: ["insect-on-orange-flower", "An insect on a flower",
     "The insect is feeding at the centre of the flower. Pollen can stick to its body, and it may carry the pollen to another flower."],
     1: ["newly-fertilised-human-egg", "A human egg cell soon after a sperm cell entered it",
