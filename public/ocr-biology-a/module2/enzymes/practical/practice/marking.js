@@ -58,7 +58,7 @@
         { id: '2c', marks: 1, points: ['At the start, the substrate has not yet been used up'] }
       ] },
       { n: 3, model: [
-        'The **substrate concentration is limiting**, so some active sites are **not occupied**.',
+        'One possible explanation is that the **substrate concentration is limiting**, so some active sites are **not occupied**.',
         'P is a **competitive inhibitor** with a **similar shape to the substrate**. It binds to the **active site**. At high substrate concentration, substrate is much more likely to bind than P.',
         'R is a **non-competitive inhibitor** that binds **away from the active site**. The **tertiary structure** changes, so the active site changes shape. The substrate is no longer complementary, so fewer enzyme–substrate complexes form.'
       ], parts: [

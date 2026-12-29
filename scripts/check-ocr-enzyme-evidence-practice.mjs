@@ -421,6 +421,10 @@ try {
 
     for (const [i, q] of qs.entries()) {
       await markQuestion(page, q, values, false);
+      if (q.n === 3) {
+        assert.match(await page.locator('#q3').innerText(), /Doubling the enzyme concentration did not double the rate\. Suggest why\./);
+        assert.match(await page.locator('#q3 .model-answer').innerText(), /One possible explanation is that the substrate concentration is limiting/);
+      }
       await page.locator(`#q${q.n}`).getByRole('button', { name: qs[i + 1] ? `Continue to Q${qs[i + 1].n}` : 'Finish', exact: true }).click();
       if (qs[i + 1]) assert.equal(await page.locator(`#q${qs[i + 1].n}`).isVisible(), true, 'the next question opens');
       if (i === 0) { await page.reload(); assert.equal(await page.locator('#q2').isVisible(), true, 'progress kept after a reload'); }
