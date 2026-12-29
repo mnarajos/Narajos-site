@@ -8,3 +8,6 @@ const context={window:{}};
 vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/cell-differentiation/lesson.js','utf8'),context);
 const differentiation=read('data/ocr-biology-a/module2/differentiation-review.json');
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrSpecialisedCopy.learnQuestions)),differentiation.learnQuestions,'Differentiation Learn questions and feedback must match the reviewed copy.');
+const specialisedContext={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/specialised-cells/lesson.js','utf8'),specialisedContext);
+assert.deepEqual(JSON.parse(JSON.stringify(specialisedContext.window.OcrSpecialisedCopy.learnQuestions)),specialised.learnQuestions,'Specialised-cell Learn questions and feedback must match the reviewed copy.');

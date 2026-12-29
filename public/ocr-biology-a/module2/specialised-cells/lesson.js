@@ -79,7 +79,7 @@ window.OcrSpecialisedCopy = {
         ],
         [
           "Change into any other type of cell later",
-          "Most animal cells lose the ability to change once they have differentiated."
+          "Most differentiated animal cells cannot become any cell type; some stem cells produce specialised cells."
         ],
         [
           "Take in water by the process of osmosis",
@@ -349,11 +349,11 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "The leaves absorb light, not the root hairs.",
-        "With fewer root hairs, less water enters the root. Plant cells also have a strong cell wall.",
+        "Losing root hairs can reduce water uptake. Plant cells also have a strong cell wall.",
         "Leaves take in carbon dioxide for photosynthesis. Respiration releases energy from organic molecules."
       ],
       "hint": "What do root hair cells absorb from the soil?",
-      "why": "Root hairs give the root a large surface area for absorbing water. With fewer root hairs, less water enters the plant by osmosis, so the plant may wilt."
+      "why": "Root hairs give the root a large surface area for absorbing water. Losing root hairs can reduce water uptake, so the plant may wilt."
     },
     {
       "t": "mcq",
@@ -389,7 +389,7 @@ window.OcrSpecialisedCopy = {
       "fb": [
         null,
         "DNA is copied before mitosis; mitosis is nuclear division, not differentiation.",
-        "Most animal cells lose the ability to change once they have differentiated.",
+        "Most differentiated animal cells cannot become any cell type; some stem cells produce specialised cells.",
         "Water can move by osmosis across a partially permeable cell membrane; this does not define differentiation."
       ]
     },
