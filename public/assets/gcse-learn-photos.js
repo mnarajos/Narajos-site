@@ -685,7 +685,9 @@ export const gcseLearnPhotos = {
   "p4-contam": [
     {after: 1, build: irradiationContamination},
     {after: 3, id: "hot-laboratory-manipulator-arms", title: "Handling radioactive materials from a distance",
-    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."}
+    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."},
+    {after: 3, id: "lead-thyroid-collar-ecmo", title: "A lead collar protects the thyroid",
+    note: "This doctor is working with an ECMO machine, which takes blood out of a patient, adds oxygen to it and returns it. X-rays are used to help guide the tubes into place. The patterned collar contains lead, which absorbs much of the radiation before it reaches his thyroid gland. X-rays are not nuclear radiation, but shielding lowers the dose in the same way."}
   ],
   "p4-model": {after: 2, id: "alpha-cloud-chamber", title: "Tracks left by alpha particles",
     note: "This is a cloud chamber, a container of cold vapour. Each short, thick white streak is a trail of tiny droplets left by an alpha particle. The particles are too small to see, so scientists study the evidence that they leave. This is not the gold foil experiment."},
