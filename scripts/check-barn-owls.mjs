@@ -1,0 +1,207 @@
+#!/usr/bin/env node
+// Browser check for the barn owl model (/teaching/simulations/barn-owls/), Level 1: what limits a population?
+// It walks all five steps and the Apply questions, tries a wrong answer, Hint, Reteach and Show answer,
+// checks that the model's results point the way the teaching says, that work is restored after a reload,
+// that every term in a step's word list has a meaning, and that the page fits and passes axe at 320 and 1280 px.
+// See docs/barn-owl-simulation.md.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const PAGE = '/teaching/simulations/barn-owls/';
+const site = await servePublic({ directory: 'public' });
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+const errors = [];
+const open = async (viewport = { width: 390, height: 844 }, options = {}) => {
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce', ...options });
+  page.on('pageerror', e => errors.push(e.message));
+  // The shared simulation styles ask for a web font. It is blocked here so the check does not depend on the network.
+  page.on('console', m => { if (m.type() === 'error' && !/fonts\.(?:googleapis|gstatic)\.com/.test(m.location().url || '')) errors.push(m.text()); });
+  await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
+  await page.goto(site.base + PAGE);
+  return page;
+};
+const text = (page, sel) => page.locator(sel).innerText();
+const run = page => page.locator('#run').click();
+const set = (page, name, value) => page.locator(`button[data-set="${name}"][data-val="${value}"]`).click();
+const pick = (page, i) => page.locator(`#q-${i}`).check();
+const check = page => page.locator('#check').click();
+const answer = async (page, i) => { await pick(page, i); await check(page); };
+const next = page => page.locator('#next').click();
+const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const scan = async (page, label) => {
+  await page.addScriptTag({ content: axe.source });
+  const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => v.id + ': ' + v.nodes.map(n => n.target.join(' ')).slice(0, 3).join(' | ')));
+  assert.deepEqual(found, [], 'axe at ' + label);
+};
+
+try {
+  // 1. The model: results must point the way the teaching says.
+  {
+    const page = await open();
+    const sim = o => page.evaluate(o => { const R = window.__sim(Object.assign({ place: 'far', road: false, screened: false }, o)); return { pairs: R.avg, road: R.roadTotal, young: R.youngTotal }; }, o);
+    const today = await sim({ grass: 25, boxes: 0 }), boxes = await sim({ grass: 25, boxes: 6 });
+    const grass = await sim({ grass: 150, boxes: 0 }), both = await sim({ grass: 150, boxes: 6 }), goal = await sim({ grass: 100, boxes: 4 });
+    assert(today.pairs > 0.5 && today.pairs < 1.5, 'the land today supports about one pair, got ' + today.pairs);
+    assert(boxes.pairs - today.pairs < 0.5, 'nest boxes alone change little');
+    assert(grass.pairs < 2.5 && grass.pairs > today.pairs, 'rough grass alone is held back by nest sites');
+    assert(both.pairs > grass.pairs + 2, 'grass and boxes together support far more pairs');
+    assert(goal.pairs >= 3, '100 hectares and 4 boxes reach the goal of three pairs');
+    const open0 = await sim({ grass: 100, boxes: 6, road: true }), near = await sim({ grass: 100, boxes: 6, road: true, place: 'near' });
+    const screened = await sim({ grass: 100, boxes: 6, road: true, screened: true });
+    assert(near.road > open0.road, 'boxes beside the road raise road deaths');
+    assert(screened.road < 6 && screened.road < open0.road / 2, 'screening cuts road deaths by more than half');
+    assert(open0.young / open0.road > 0.6, 'most owls killed on the road are in their first year');
+    assert.equal(today.road, 0, 'no road deaths before the road opens');
+    // every listed word has a meaning
+    const missing = await page.evaluate(() => STEPS.flatMap(s => s.words || []).filter(w => !WORDS[w]));
+    assert.deepEqual(missing, [], 'words without a meaning');
+    await page.close();
+  }
+
+  // 2. The five steps and Apply, at phone width.
+  const page = await open();
+  assert(!(await page.locator('#result').isVisible()) && !(await page.locator('#after').isVisible()), 'the result and question panels stay hidden until the first run');
+  assert.match(await text(page, 'h1'), /Barn owls of Hugglescote/);
+  assert.equal(await page.locator('.sim-utility-nav a[href="/teaching/simulations/"]').count(), 1, 'route back to all simulations');
+  assert.match(await text(page, '#task'), /Step 1 of 5/);
+  assert.match(await text(page, '#task legend'), /^Predict: .*Run 10 years/s, 'the prediction says which control checks it');
+  await page.locator('#pred-1').check();
+  await run(page);
+  assert.match(await text(page, '#headline'), /about 0\.\d pairs|about 1\.\d pairs/);
+  assert.match(await text(page, '#compare'), /You predicted: About 2 pairs/);
+  assert.match(await text(page, '#scenecap'), /After ten years: 1 of 2 nest sites in use/);
+  assert.equal(await page.locator('#scene svg[role="img"]').count(), 1, 'the scene has a text alternative');
+  assert.match(await text(page, '#after'), /Question 1 of 1/);
+  // wrong answer: its own feedback, the question stays open
+  await answer(page, 1);
+  assert.match(await text(page, '#fb'), /Not yet\..*two, enough for two pairs.*Try again/s);
+  assert.equal(await page.locator('#show').isHidden(), true, 'Show answer waits for Hint');
+  await page.locator('#qhint').click();
+  assert.match(await text(page, '#after'), /Hint\. What do barn owls eat/);
+  await page.locator('#reteach').click();
+  assert.match(await text(page, '#after'), /Reteach\. Every animal needs food/);
+  assert.equal(await page.locator('#q-1').isChecked(), true, 'the chosen answer is kept when help opens');
+  await answer(page, 0);
+  assert.match(await text(page, '#after'), /too few voles to feed two pairs.*Answers checked: 1 of 1.*Key idea: Carrying capacity.*intraspecific competition/s);
+  assert.equal(await page.locator('#after .learning-feedback').count(), 1, 'the shared praise component is used');
+  await next(page);
+
+  // step 2: no boxes gives a prompt, then six boxes change little
+  assert.match(await text(page, '#task'), /Step 2 of 5/);
+  await run(page);
+  assert.match(await text(page, '#after'), /Add some nest boxes, then run again/);
+  await set(page, 'boxes', 6);
+  await run(page);
+  assert.match(await text(page, '#scenecap'), /1 of 8 nest sites in use/);
+  assert.match(await text(page, '#after legend'), /Nest sites went from 2 to 8\. Pairs went from \d\.\d to \d\.\d\./);
+  await answer(page, 0); await answer(page, 0);
+  assert.match(await text(page, '#after'), /Key idea: Limiting factor/);
+  await next(page);
+
+  // step 3: the goal, the hint that names what is limiting, and the table
+  await set(page, 'boxes', 0); await set(page, 'grass', 150);
+  await page.locator('#hint').click();
+  assert.match(await text(page, '#hintout'), /short of places to nest/);
+  await set(page, 'grass', 100); await set(page, 'boxes', 6);
+  await run(page);
+  assert.match(await text(page, '#headline'), /Goal met/);
+  assert.match(await text(page, '#compare'), /Last run .*This run:/s);
+  assert.equal(await page.locator('#after table td').count(), 4, 'the four set-ups are compared in a table');
+  await answer(page, 1); await answer(page, 0);
+  assert.match(await text(page, '#after'), /Key idea: Interdependence/);
+  await next(page);
+
+  // step 4: the chicks graph and the vole years
+  await run(page);
+  assert.match(await text(page, '#chart'), /Chicks fledged each year/);
+  await answer(page, 0); await answer(page, 0); await answer(page, 0);
+  assert.match(await text(page, '#after'), /Key idea: Carrying capacity is not fixed/);
+  await next(page);
+
+  // step 5: the road, the map opens, screening meets the goal
+  assert.match(await text(page, '#task'), /made up for this story.*Screening means tall hedges/s);
+  await run(page);
+  assert.match(await text(page, '#headline'), /Not yet.*killed on the road in ten years: \d+/s);
+  assert.equal(await page.locator('#mapbox').evaluate(d => d.open), true, 'the map is open when the road matters');
+  assert.match(await text(page, '#map'), /Hugglescote.*River Sence/s);
+  await set(page, 'screened', true);
+  await run(page);
+  assert.match(await text(page, '#headline'), /Goal met/);
+  await answer(page, 0); await answer(page, 0);
+  assert.match(await text(page, '#after'), /Key idea: Human impact and conservation/);
+  await next(page);
+
+  // Apply: Show answer comes 10 seconds after Hint, with no countdown
+  assert.match(await text(page, '#task'), /Apply the ideas/);
+  await page.locator('#qhint').click();
+  assert.equal(await page.locator('#show').isHidden(), true);
+  await page.locator('#show').waitFor({ state: 'visible', timeout: 13000 });
+  await page.locator('#show').click();
+  assert.match(await text(page, '#fb'), /Answer shown\./);
+  await answer(page, 0); await answer(page, 0); await answer(page, 0);
+  assert.match(await text(page, '#after'), /Answers checked: 4 of 4.*end of Level 1/s);
+  assert.doesNotMatch(await text(page, 'main'), /right first time|mastered|mastery/i);
+
+  // work is restored after a reload, without replaying the celebration
+  await page.locator('button[data-step="2"]').click();
+  await page.reload();
+  assert.match(await text(page, '#task'), /Step 3 of 5/);
+  assert.match(await text(page, '#headline'), /Goal met/);
+  assert.match(await text(page, '#after'), /Answers checked: 2 of 2/);
+  assert.equal(await page.locator('[data-feedback-animate]').count(), 0);
+
+  // Explore keeps every control open
+  await page.locator('button[data-step="6"]').click();
+  assert.equal(await page.locator('#task .seg').count(), 5, 'all five controls in Explore');
+  await run(page);
+
+  // start again clears this level only after a second press
+  await page.locator('#restart').click();
+  await page.locator('#restart-no').click();
+  assert.match(await text(page, '#task'), /Every control is open/);
+  await page.locator('#restart').click();
+  await page.locator('#restart-yes').click();
+  assert.match(await text(page, '#task'), /Step 1 of 5/);
+  assert.equal(await page.locator('#steps .done').count(), 0);
+
+  // keyboard: a control keeps focus after it redraws the scene
+  await page.locator('button[data-step="2"]').click();
+  await page.locator('button[data-set="grass"][data-val="50"]').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset?.val), '50');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-pressed')), 'true');
+  await page.close();
+
+  // 3. Layout and automated accessibility checks at 320 and 1280 px, light and dark.
+  for (const width of [320, 1280]) for (const colorScheme of ['light', 'dark']) {
+    const p = await open({ width, height: 900 }, { colorScheme });
+    assert.equal(await overflow(p), 0, `no sideways scrolling at ${width}px before a run`);
+    await p.locator('button[data-step="4"]').click();
+    await set(p, 'screened', true);
+    await run(p);
+    await pick(p, 1); await check(p);
+    await p.locator('#qhint').click(); await p.locator('#reteach').click();
+    await p.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
+    assert.equal(await overflow(p), 0, `no sideways scrolling at ${width}px after a run`);
+    await scan(p, `${width}px ${colorScheme}`);
+    await p.close();
+  }
+
+  // 4. Saving failure is reported.
+  {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await p.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+    await p.goto(site.base + PAGE);
+    await p.locator('#run').click();
+    assert.equal(await p.locator('#save-warning').isVisible(), true, 'a failed save is reported');
+    await p.close();
+  }
+
+  assert.deepEqual(errors, [], 'no page or console errors');
+  console.log('Barn owl model: model direction, five steps, Apply, help timing, restore, restart, keyboard, 320/1280 px light and dark, axe and save warning all passed.');
+} finally {
+  await browser.close();
+  await new Promise(resolve => site.server.close(resolve));
+}

@@ -44,6 +44,7 @@ try{
   ['It was 24 centimetres, 3 grams, 5 newtons, 0 degrees Celsius, 75 beats per minute and 50 percentage points.',['24 centimetres','3 grams','5 newtons','0 degrees Celsius','75 beats per minute','50 percentage points']],
   ['The band was 70 bp (2.5 × 10⁶ bp), the reading 5.2 ± 0.3 mm, 48 Bq, 1 mm per hour and 20 arbitrary units.',['70 bp','2.5 × 10⁶ bp','5.2 ± 0.3 mm','48 Bq','1 mm per hour','20 arbitrary units']],
   ['A 30 Ω resistor, 500 lux, 18 breaths/min, 20 pixels and an angle of 45 degrees.',['30 Ω','500 lux','18 breaths/min','20 pixels','45 degrees']],
+  ['The map has 25 hectares of rough grass, and 1 hectare is a square 100 m by 100 m.',['25 hectares','1 hectare','100 m','100 m']],
   ['Relative atomic masses: N = 14, H = 1, Cl = 35.5, O = 16 and v = 5 m/s.',['N = 14','H = 1','Cl = 35.5','O = 16','v = 5 m/s']],
   ['Left alone: 10 men, 3 samples, 2 groups, version 2 of the form, room 12, 5 mgs, 3 Unit tests, Level 3 and H2O.',[]]
  ];
