@@ -19,6 +19,18 @@ const pages = {
   assert.ok(n('dP') < 60 && n('eP') >= 75, `${set}: the man's result is clearly low`);
   assert.ok(n('t2') > n('t1'));
   },
+  'cells-microscopy': (set, v, n) => {
+    const num = k => Number(v[k].replace(/\s/g, ''));
+    assert.equal(num('tot'), num('ob') * 10);
+    assert.equal(num('um'), num('img') * 1000);
+    assert.equal(num('act'), num('um') / num('mag'));
+    assert.ok(num('act') >= 10 && num('act') <= 15, `${set}: a sensible width for a white blood cell`);
+    for (const i of [1, 2, 3]) {
+      const row = [1, 2, 3].map(j => n(`r${i}${j}`));
+      assert.equal(row.reduce((a, b) => a + b), 100, `${set}: row ${i} adds up to 100%`);
+      assert.equal(row.indexOf(Math.max(...row)), i - 1, `${set}: rough ER, then Golgi, then vesicles`);
+    }
+  },
   'fertility-pregnancy': (set, v, n, sf3) => {
     assert.equal(n('day'), n('cyc') - 7);
     assert.ok(n('prog') < 30, `${set}: the result is below the ovulation level`);

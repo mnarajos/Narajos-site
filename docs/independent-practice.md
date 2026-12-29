@@ -58,6 +58,10 @@ Each question is a `<section class="ip-q" id="q1">` inside a section card. The p
 
 One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
 
+## Human Biology F170 sample (29 December 2026)
+
+One unlisted sample, `/human-biology/independent-practice/cells-microscopy/`: red blood cells, magnification, choosing a microscope, an organelle in a micrograph, and following a secreted protein. 32 marks, problem sets A to C. It is not linked from any lesson until the owner approves it.
+
 ## Human Biology coursework units (28 December 2026)
 
 `/human-biology/independent-practice/fertility-pregnancy/` (F175) practises the skills inside the unit on short invented cases, pitched like simple A-level questions, ending in "what is the most important next step, and why". It never asks for a plan, report or presentation, and uses no assignment wording. The owner asked for it to go live; it is linked from the F175 unit page.
