@@ -1033,7 +1033,7 @@ const find=id=>ALL().find(t=>t.id===id);
 const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
 const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
 const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
-const AREAS=[["core","Core investigation"],["explore","Investigate further"],["apply","Apply"]];
+const AREAS=[["core","Core"],["explore","Investigate further"],["apply","Apply"]];
 const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
 /* the run a task uses: once a numerical task has used a run, it keeps it */
 function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict"||t.type==="run")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
@@ -1267,7 +1267,7 @@ const STRIP=`<ol class="strip">${[["dil","Dilute the 10 mmol dm⁻³ standard: 0
 const SECTIONS=[
 /* ---------------- Core investigation ---------------- */
 {id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make standards, test them with Benedict's, measure absorbance, plot a calibration curve and read the urine samples.",
- outro:'<p class="note">Next: compare qualitative and quantitative Benedict\'s in Explore methods. Each card there can be opened on its own.</p>',tasks:[
+ outro:'<p class="note">Next: compare qualitative and quantitative Benedict\'s in Investigate further. Each card there can be opened on its own.</p>',tasks:[
  {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">AQA handbook method, qualitative Benedict\'s. Wear eye protection: Benedict\'s is an irritant.</p>'},
  {id:"c2",type:"num",title:"Volumes for a standard",skill:"Calculate the volumes needed to make a standard by dilution",unit:"cm³",tol:.011,
   worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = ⟦4|10⟧ × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",

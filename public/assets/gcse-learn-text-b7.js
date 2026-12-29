@@ -136,7 +136,7 @@ export const gcseLearnTextB7 = {
  "b7-maintain": {
   idea: "People can take action to reduce the loss of biodiversity, but there are costs and conflicts to weigh up.",
   parts: [
-   ["What can be done", "Breeding programmes help endangered species. Rare habitats are protected and regenerated. Farmers can reintroduce hedgerows and field margins where only one crop is grown, which gives more habitats. Some governments reduce deforestation and carbon dioxide emissions. People can recycle resources instead of dumping waste in landfill. The photo below shows cattle in a field, with hedgerows and lines of trees between the fields beyond."],
+   ["What can be done", "Breeding programmes help endangered species. Rare habitats are protected and regenerated. Farmers can reintroduce hedgerows and field margins where only one crop is grown, which gives more habitats. Some governments reduce deforestation and carbon dioxide emissions. People can recycle resources instead of dumping waste in landfill. The photo below shows cattle in a field, with hedgerows and lines of trees between the fields beyond. The next picture compares a field planted with one crop (A) with a patch where many kinds of plant grow together (B). Field margins like this give more species a place to live."],
    ["Weighing up", "These actions cost money and may reduce the land or income that people have. People may disagree, because their needs differ from the needs of wildlife. Decisions have to balance the benefits to people and to biodiversity."],
    ["Why it is worth it", "Protecting biodiversity keeps ecosystems stable, and it protects the resources that people use."]
   ],

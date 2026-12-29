@@ -375,3 +375,87 @@ export function concentrationBeakers() {
       lab(78, 238, "50 g/dm³") + lab(242, 238, "100 g/dm³"), 320, 248),
     "Twice the mass of solute in the same volume gives twice the concentration.");
 }
+
+// Bonding, structure and cracking.
+const ion = (x, y, symbol, r = 15, fill = "#f7d9d5") => dot(x, y, r, fill, "#333") + lab(x, y + 5, symbol, "middle", 14);
+
+export function threeBonds() {
+  const plus = (x, y) => ion(x, y, "+", 17, "#f7d9d5");
+  const electron = (x, y) => dot(x, y, 4.5, BLUE);
+  return picture("Three types of strong bond",
+    diagram("Ionic bonding: a positive sodium ion and a negative chloride ion attract each other. Covalent bonding: two chlorine atoms share a pair of electrons. Metallic bonding: positive metal ions in rows, with delocalised electrons between them.",
+      lab(160, 20, "ionic") + ion(130, 56, "Na⁺", 21) + ion(178, 56, "Cl⁻", 30, "#d9ecd9") +
+      lab(160, 122, "covalent") + `<circle cx="133" cy="166" r="34" fill="none" stroke="${EDGE}" stroke-width="2"/><circle cx="187" cy="166" r="34" fill="none" stroke="${EDGE}" stroke-width="2"/>` +
+      lab(121, 172, "Cl") + lab(199, 172, "Cl") + dot(160, 159, 4.5, K) + `<path d="M156 170l8 8m0-8l-8 8" stroke="${K}" stroke-width="2.4"/>` +
+      lab(160, 236, "metallic") + [0, 1, 2, 3].map(c => plus(91 + c * 46, 268) + plus(91 + c * 46, 314)).join("") +
+      [[114, 291], [160, 291], [206, 291], [68, 268], [114, 246], [206, 337], [252, 291], [137, 337], [68, 314]].map(([x, y]) => electron(x, y)).join("") +
+      electron(96, 360) + lab(108, 365, "delocalised electron", "start", 16), 320, 376),
+    "Ionic: ions attract. Covalent: atoms share electrons. Metallic: positive ions attract delocalised electrons.");
+}
+
+export function ionicTransfer() {
+  const shells = (cx, cy, counts, mark) => counts.map((n, s) => {
+    const r = 22 + s * 14;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${EDGE}" stroke-width="1.4"/>` +
+      Array.from({length: n}, (_, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / (s === 0 ? 2 : 8);
+        const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+        return mark === "x" || (s === 2 && counts.borrowed === i) ? `<path d="M${x - 3.5} ${y - 3.5}l7 7m0-7l-7 7" stroke="${K}" stroke-width="1.8"/>` : dot(x, y, 3.8, K);
+      }).join("");
+  }).join("");
+  const nucleus = (x, y, symbol) => lab(x, y + 5, symbol, "middle", 15);
+  const brackets = (x, y, r, charge) => path(`M${x - r + 8} ${y - r}h-8v${2 * r}h8M${x + r - 8} ${y - r}h8v${2 * r}h-8`, K, 1.8) + lab(x + r + 4, y - r + 8, charge, "start", 16);
+  const cl = Object.assign([2, 8, 7], {}), cli = Object.assign([2, 8, 8], {borrowed: 6});
+  return picture("Sodium gives an electron to chlorine",
+    diagram("Before: a sodium atom with electrons 2, 8, 1 and a chlorine atom with electrons 2, 8, 7. An arrow shows the outer electron of sodium moving to chlorine. After: a sodium ion, 2, 8, with a 1 plus charge, and a chloride ion, 2, 8, 8, with a 1 minus charge.",
+      shells(78, 78, [2, 8, 1], "x") + nucleus(78, 78, "Na") + shells(236, 78, cl, "dot") + nucleus(236, 78, "Cl") +
+      path("M84 26Q140 -4 196 48", ORANGE, 2.4) + path("M196 48l-11-3m11 3l-2-11", ORANGE, 2.4) +
+      lab(78, 148, "2,8,1") + lab(236, 148, "2,8,7") + arrow(160, 164, 160, 196) +
+      shells(74, 266, [2, 8], "x") + nucleus(74, 266, "Na") + brackets(74, 266, 46, "+") +
+      shells(226, 266, cli, "dot") + nucleus(226, 266, "Cl") + brackets(226, 266, 60, "−") +
+      lab(74, 348, "2,8") + lab(226, 348, "2,8,8"), 320, 358),
+    "Both ions have a full outer shell. Opposite charges attract.");
+}
+
+export function weakForces() {
+  const water = (x, y) => dot(x - 13, y + 10, 9, "#fff", "#333") + dot(x + 13, y + 10, 9, "#fff", "#333") + dot(x, y, 15, RED, "#333");
+  const liquid = [[50, 56], [106, 66], [58, 112], [112, 122]];
+  // [x, y, turn]: uneven places and different orientations in the gas.
+  const gas = [[228, 62, 145], [296, 90, -70], [206, 136, 55], [272, 170, 200]];
+  return picture("Boiling water",
+    diagram("Left, water molecules close together in liquid water, with dashed lines showing weak forces between molecules. Right, after boiling, the molecules are far apart, turned in different directions, with faint dashed lines showing that the forces between them are now much weaker. Each molecule is still whole because the covalent bonds have not broken.",
+      lab(80, 20, "liquid") + lab(248, 20, "gas") +
+      path("M50 56L106 66L112 122L58 112Z", ORANGE, 2.4, "none", 'stroke-dasharray="5 5"') +
+      path("M228 62L296 90L272 170L206 136Z", ORANGE, 2, "none", 'stroke-dasharray="5 5" opacity=".3"') +
+      liquid.map(([x, y]) => water(x, y)).join("") + gas.map(([x, y, turn]) => `<g transform="rotate(${turn} ${x} ${y})">${water(x, y)}</g>`).join("") + arrow(146, 92, 184, 92) +
+      lab(80, 170, "weak forces", "middle", 16).replace(`fill="${K}"`, `fill="${ORANGE}"`) +
+      lab(160, 224, "molecules still whole", "middle", 15), 320, 232),
+    "Boiling overcomes the weak forces between molecules. The strong covalent bonds do not break.");
+}
+
+export function crackingMolecules() {
+  // Brown for the alkanes and green for the alkene; the arrow, conditions and plus sign stay black.
+  const ALKANE = "#8a4b12", ALKENE = "#1d7a3a";
+  const tint = (svg, colour) => svg.replaceAll(`fill="${K}"`, `fill="${colour}"`).replaceAll(BOND, colour);
+  const letter = (x, y, value) => lab(x, y + 5.5, value, "middle", 16);
+  const stick = (x1, y1, x2, y2) => path(`M${x1} ${y1}L${x2} ${y2}`, BOND, 1.8);
+  const name = (y, word, formula, colour) => tint(lab(160, y, `${word}<tspan dx="18">${formula}</tspan>`), colour);
+  // A straight-chain alkane with every bond drawn, centred on x = 160.
+  const alkane = (n, y) => {
+    const x0 = 160 - (n - 1) * 14;
+    let out = letter(x0 - 28, y, "H") + stick(x0 - 21, y, x0 - 8, y) + letter(x0 + n * 28, y, "H") + stick(x0 + (n - 1) * 28 + 8, y, x0 + n * 28 - 7, y);
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * 28;
+      out += letter(x, y, "C") + letter(x, y - 28, "H") + letter(x, y + 28, "H") + stick(x, y - 19, x, y - 9) + stick(x, y + 9, x, y + 19);
+      if (i < n - 1) out += stick(x + 8, y, x + 20, y);
+    }
+    return out;
+  };
+  const ethene = y => letter(146, y, "C") + letter(174, y, "C") + stick(154, y - 3, 166, y - 3) + stick(154, y + 3, 166, y + 3) +
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => letter(160 + a * 34, y + b * 22, "H") + stick(160 + a * 21, y + b * 8, 160 + a * 28, y + b * 16)).join("");
+  return picture("Cracking decane",
+    diagram("Structural formulae. Decane, C10H22, a chain of ten carbon atoms with single bonds, is cracked using heat and a catalyst into octane, C8H18, a chain of eight carbon atoms, and ethene, C2H4, which has a double bond between its two carbon atoms.",
+      name(18, "decane", "C₁₀H₂₂", ALKANE) + tint(alkane(10, 66), ALKANE) + arrow(160, 108, 160, 150) + lab(172, 134, "heat, catalyst", "start", 16) +
+      name(176, "octane", "C₈H₁₈", ALKANE) + tint(alkane(8, 224), ALKANE) + lab(160, 282, "+", "middle", 22) + name(308, "ethene", "C₂H₄", ALKENE) + tint(ethene(350), ALKENE), 320, 386),
+    "Octane is an alkane. Ethene is an alkene, with a C=C double bond.");
+}

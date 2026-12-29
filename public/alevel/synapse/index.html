@@ -285,7 +285,7 @@ const STEPS=[
  {t:"Acetylcholine binds to receptors",dur:3200,c:"Acetylcholine binds to receptors on the postsynaptic membrane. Its shape is complementary to the receptor.",tip:"Call it a receptor. \u201cActive site\u201d belongs to an enzyme, and examiners\u2019 reports note this mistake."},
  {t:"Sodium ions enter the postsynaptic neurone",dur:4400,c:"Binding opens sodium ion channels in the receptors. Sodium ions diffuse into the postsynaptic neurone, so its membrane depolarises. If the threshold is reached, an action potential starts in the postsynaptic neurone.",tip:"The glow shows the change in membrane potential. It is not a substance moving."},
  {t:"Acetylcholinesterase breaks down acetylcholine",dur:8200,c:"Acetylcholinesterase is an enzyme. Acetylcholine fits its active site and is hydrolysed into acetyl and choline. With the acetylcholine removed, the sodium ion channels close, so the postsynaptic membrane is not stimulated continuously.",tip:"If acetylcholinesterase is inhibited, acetylcholine stays bound for longer and more sodium ions enter."},
- {t:"Acetyl and choline are reused",dur:5400,c:"Acetyl and choline are taken back into the presynaptic neurone. There they are combined to remake acetylcholine, using ATP from mitochondria, and the acetylcholine is stored in vesicles ready for the next action potential.",tip:"Mark schemes may call the acetyl part ethanoic acid. The mitochondria that supply ATP are not drawn."}
+ {t:"Choline is reused",dur:5400,c:"Choline is taken back into the presynaptic neurone. Inside the neurone, choline combines with an acetyl group from acetyl-CoA to remake acetylcholine. The acetylcholine is stored in vesicles ready for the next action potential.",tip:"The acetyl group used to remake acetylcholine comes from acetyl-CoA inside the neurone. The model does not show acetyl-CoA."}
 ];
 
 /* ---------- predict questions (Test yourself; shown before the step that answers them) ---------- */
@@ -428,7 +428,8 @@ function piecePos(i,ch,T){
   const P=enzPose(T),S0=mouthPt(P,M[0]-E[0]+(ch?CRC:TIPC)),pts=[S0,[GAPX,S0[1]],[GAPX,263],[300,263],rest];
   return {p:poly(pts,u),a:(ch?RC[i]:RT[i])*u+P.a*(1-u),sc:1};
  }
- const s=cl((T-9-.05*(3-i)-(ch?0:.02))/.6),e=ez(s);
+ if(!ch)return {p:rest,a:RT[i],sc:1};   /* acetyl stays in the cleft and fades; the acetyl group of the new acetylcholine comes from acetyl-CoA, which is not drawn */
+ const s=cl((T-9-.05*(3-i))/.6),e=ez(s);
  return {p:[lerp(rest[0],F[0],e),lerp(rest[1],F[1],e)],a:lerp(ch?RC[i]:RT[i],A0[slot],e),sc:1};
 }
 
@@ -490,7 +491,7 @@ function frame(k,p){
   if(a)g2+=acetyl(a.p[0],a.p[1],fo,a.a,a.sc);
  }
  /* labels that depend on the step */
- const L=(x,y,t,o,anc,col)=>o>.02?`<text x="${x}" y="${y}"${anc?` text-anchor="${anc}"`:""} fill="${col||C.ink}"${o<1?` opacity="${n1(o*100)/100}"`:""}>${t}</text>`:"";
+ const L=(x,y,t,o,anc,col)=>o>.02?`<text x="${x}" y="${y}"${t==="acetylcholine"?' textLength="174" lengthAdjust="spacingAndGlyphs"':""}${anc?` text-anchor="${anc}"`:""} fill="${col||C.ink}"${o<1?` opacity="${n1(o*100)/100}"`:""}>${t}</text>`:"";
  const caO=T>2.05&&T<3.6?1:0;
  lb+=L(116,198,"Ca\u00b2\u207a",caO,"end",C.ca)+L(504,198,"Ca\u00b2\u207a",caO,null,C.ca);
  const achO=T>=4.3&&T<8?1:T>=8&&T<8.15?1-(T-8)/.15:0;
@@ -506,9 +507,9 @@ function frame(k,p){
 const SVGS=`<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="0" y1="-26" x2="0" y2="22"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcedf4"/></linearGradient></defs>`+
  `<path d="${BULBP}" fill="#ebe3f4" stroke="#79568a" stroke-width="3.4" stroke-linejoin="round"/><g id="d1"></g>`+
  `<path d="${POSTP}" fill="#dcedf4" stroke="#3a789b" stroke-width="3.4" stroke-linejoin="round"/><g id="d2"></g>`+
- `<text x="332" y="38" fill="#4d3566">presynaptic neurone</text><text x="8" y="112" fill="${C.ink}">calcium ion</text><text x="8" y="144" fill="${C.ink}">channel</text><path d="M118 142L157 153" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
+ `<text x="332" y="38" textLength="278" lengthAdjust="spacingAndGlyphs" fill="#4d3566">presynaptic neurone</text><text x="8" y="112" fill="${C.ink}">calcium ion</text><text x="8" y="144" fill="${C.ink}">channel</text><path d="M118 142L157 153" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`+
  `<text x="276" y="88" fill="${C.ink}">vesicle</text><text x="16" y="276" fill="${C.ink}">synaptic</text><text x="16" y="308" fill="${C.ink}">cleft</text>`+
- `<text x="294" y="238" text-anchor="end" fill="${C.ink}">acetylcholinesterase</text><text x="452" y="316" fill="${C.ink}">receptor</text><text x="404" y="540" fill="#1f5a75">postsynaptic</text><text x="404" y="572" fill="#1f5a75">neurone</text><g id="dl"></g>`;
+ `<text x="294" y="238" text-anchor="end" textLength="280" lengthAdjust="spacingAndGlyphs" fill="${C.ink}">acetylcholinesterase</text><text x="452" y="316" fill="${C.ink}">receptor</text><text x="404" y="540" fill="#1f5a75">postsynaptic</text><text x="404" y="572" fill="#1f5a75">neurone</text><g id="dl"></g>`;
 
 /* ---------- questions (Test yourself) ---------- */
 let gateSel=-1,gateChecked=false;
