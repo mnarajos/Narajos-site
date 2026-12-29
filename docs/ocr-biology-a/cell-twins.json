@@ -2688,7 +2688,7 @@
     {
       "id": "module2-diffusion",
       "aqa": "5542ed3cf45415c2b9adbced5b1dda907fc4fe2a027b1caddaadd5c65ef40b86",
-      "ocr": "d05e14615df10d8757eb757c4b177012b26d7ddee135722661f322a921d46295",
+      "ocr": "1599ede372cf42ff4c6ae2632520cc8c96b12ff2b497c2f1f6b1140d1d2f4b9f",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {
