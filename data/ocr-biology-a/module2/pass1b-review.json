@@ -133,14 +133,14 @@
       "opts": [
         "Shorter chains could form fewer bonds and sheets linking them to other chains",
         "Shorter chains contain no peptide bonds, so they break apart easily",
-        "Shorter chains are made of different amino acids from the spider’s",
+        "Shorter chains cannot form any hydrogen bonds",
         "Bacteria cannot make proteins, so the fibres contain no protein at all"
       ],
       "a": 0,
       "fb": [
         null,
         "Every polypeptide has peptide bonds.",
-        "The passage says the genes are the spider’s genes, so the amino acids are the same.",
+        "Shorter polypeptides can still form hydrogen bonds.",
         "Bacteria do make the proteins; they are just shorter."
       ],
       "why": "Hydrogen bonds help stabilise β-pleated sheets. Shorter chains may have fewer repeats and form fewer interactions, providing a possible explanation for weaker fibres."
