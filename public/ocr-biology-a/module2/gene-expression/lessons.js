@@ -137,10 +137,10 @@
         route: 'challenge', title: 'Choosing a label',
         intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers measured transcription in isolated nuclei by supplying radioactively labelled uracil and measuring how much was built into RNA.</p>',
         prompt: 'Why did they use labelled uracil rather than labelled thymine?', kind: 'choice',
-        choices: [['rna', 'Uracil is found in RNA but not DNA, so the label measures RNA made'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
-        answer: 'rna', hints: ['Which base is only in RNA?'],
-        correct: 'Only RNA contains uracil, so labelled uracil is built into new RNA, not DNA.', retry: 'RNA contains uracil instead of thymine.',
-        model: 'Uracil is only in RNA, so the label measures RNA made.', next: 'tr-calc'
+        choices: [['rna', 'Uracil is found in RNA but not ordinarily DNA, so it can label newly made RNA'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
+        answer: 'rna', hints: ['Which standard base is found in RNA rather than DNA?'],
+        correct: 'Uracil is a standard RNA base, so labelled uracil can be incorporated into new RNA.', retry: 'RNA contains uracil instead of thymine.',
+        model: 'Uracil is a standard RNA base, so it can label newly made RNA.', next: 'tr-calc'
       },
       'tr-calc': {
         route: 'challenge', title: 'Calculate the effect',
@@ -154,9 +154,9 @@
         route: 'challenge', title: 'Evaluate the conclusion',
         intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show? What else could reduce the RNA made? How strong is the evidence?'],
-        criteria: marks(['For: labelled RNA fell by 88%, so much less RNA was made / transcription was reduced.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
-        model: 'Labelled RNA fell by 88%, so much less RNA was made, which fits inhibition of RNA polymerase. But the data only show that less RNA was made, not which step was affected: α-amanitin could, for example, reduce the supply of RNA nucleotides. The results are simulated, from one concentration, with no repeats.', next: null
+        hints: ['What do the data show? What else could affect the label incorporated? How strong is the evidence?'],
+        criteria: marks(['For: labelled RNA fell by 88%, consistent with reduced transcription.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Labelled RNA fell by 88%, consistent with reduced transcription and possible RNA polymerase inhibition. The data do not establish total RNA production or which step was affected: altered nucleotide supply or labelling could also affect the result. The results are simulated, from one concentration, with no repeats.', next: null
       }
     },
     translation: {

@@ -147,7 +147,7 @@
       "a": 0,
       "fb": [
         null,
-        "More starch would only make the reaction take longer.",
+        "Changing the starch volume does not shorten the sampling interval.",
         "Stronger iodine does not tell you sooner when the starch has gone.",
         "Changing temperature changes the independent variable."
       ],
