@@ -362,7 +362,7 @@
       "a": 0,
       "fb": [
         null,
-        "Several fields of view give a more representative sample.",
+        "Several fields of view can give a more representative sample.",
         "This matches the stated region being investigated.",
         "A consistent rule for edge cells makes counting more consistent."
       ],
@@ -422,7 +422,7 @@
       "tier": "F",
       "q": "Which answer explains why counting several fields of view can give a more representative sample of a root tip?",
       "cards": [
-        "One field of view may not be representative of the whole root tip, so counting several gives a more representative sample and a more valid mitotic index.",
+        "One field may not represent the whole root tip, so counting several can improve how representative the sample is.",
         "Counting several fields of view means more cells are counted. More cells make the mitotic index more accurate and the results more reliable, so it is a better experiment."
       ],
       "opts": [
