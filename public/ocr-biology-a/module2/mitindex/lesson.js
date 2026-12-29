@@ -55,7 +55,7 @@ window.OcrCellCopy = {
           ],
           [
             "Interphase",
-            "In interphase chromosomes are not visible."
+            "In interphase individual chromosomes are not usually distinguishable with a light microscope."
           ],
           [
             "Telophase",
@@ -83,7 +83,7 @@ window.OcrCellCopy = {
           ],
           [
             "It has chloroplasts",
-            "Root cells have no chloroplasts."
+            "Root tips are used because many cells divide there."
           ],
           [
             "All its cells are in interphase",
