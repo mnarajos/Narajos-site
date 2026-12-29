@@ -99,6 +99,7 @@
     body[data-scene="mech"][data-level="1"] .chips{min-height:0}
     body[data-scene="mech"][data-level="1"] .status{min-height:150px}
     .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
+  @media(max-width:359px){ body[data-scene="mech"][data-level="1"] .status{min-height:178px} }   /* the longest message wraps further here */
   /* Explore: the readouts are redrawn while the heart runs, so hide the later-level ones here */
   body[data-level="1"] .chips .lvl2, body[data-level="1"] .status .lvl2{display:none}
   .chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
@@ -238,7 +239,7 @@
 
     <div class="status" id="status"></div>
 
-    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. A crossing of the pressures on either side of a valve marks its opening or closing.</div>
+    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. A crossing of the pressures on either side of a valve marks its opening or closing. On the graph, AV = atrioventricular valves and SL = semi-lunar valves.</div>
   </section>
 
   <aside class="panel">
@@ -312,8 +313,8 @@
       <summary>The science behind the model</summary>
       <div id="notes-mech" class="scene-mech" style="display:block">
         <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. A crossing of the pressure lines on either side of a valve marks its opening or closing.</p>
-        <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semilunar valves closing at the start of diastole.</p>
-        <p><b>Isovolumetric phases.</b> Just after the AV valves close and just after the SL valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
+        <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semi-lunar valves closing at the start of diastole.</p>
+        <p><b>Isovolumetric phases.</b> Just after the atrioventricular valves close and just after the semi-lunar valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
         <p><b>Filling is mostly passive.</b> About 80% of ventricular filling happens passively before the atria contract; atrial systole tops up the rest (the “atrial kick”).</p>
       </div>
       <div id="notes-elec" class="scene-elec block" style="display:none">
@@ -386,9 +387,9 @@ function computeModel(){
   PHASES=[
     {n:"Atrial systole",a:0,b:c.avClose,short:"Atria contract — the ‘atrial kick’ tops up the ventricles."},
     {n:"Isovolumetric contraction",a:c.avClose,b:c.slOpen,short:"All valves shut. Pressure shoots up; volume can’t change."},
-    {n:"Ventricular ejection",a:c.slOpen,b:c.slClose,short:"SL valves open; blood is forced into the aorta and pulmonary artery."},
+    {n:"Ventricular ejection",a:c.slOpen,b:c.slClose,short:"Semi-lunar valves open; blood is forced into the aorta and pulmonary artery."},
     {n:"Isovolumetric relaxation",a:c.slClose,b:c.avOpen,short:"All valves shut again. Pressure falls fast; volume stays constant."},
-    {n:"Ventricular filling",a:c.avOpen,b:1.001,short:"AV valves open; blood flows passively into the ventricles."}
+    {n:"Ventricular filling",a:c.avOpen,b:1.001,short:"Atrioventricular valves open; blood flows passively into the ventricles."}
   ];
   K_VOL=[[0,112],[c.avClose,EDV],[c.slOpen,EDV],[c.slClose,ESV],[c.avOpen,ESV],
          [Math.min(c.avOpen+0.06,0.97),ESV+24],[Math.min(c.avOpen+0.26,0.99),EDV-20],[1,112]];
@@ -402,8 +403,8 @@ function computeModel(){
   // contraction + ejection; diastole spans isovolumetric relaxation + filling).
   CORE=[
     {n:"Atrial systole",a:0,b:c.avClose,short:"The atria contract, pushing the last of the blood into the ventricles."},
-    {n:"Ventricular systole",a:c.avClose,b:c.slClose,short:"The ventricles contract: pressure rises, the AV valves shut, then blood is ejected."},
-    {n:"Diastole",a:c.slClose,b:1.001,short:"The heart relaxes: the SL valves shut, then the ventricles fill again."}
+    {n:"Ventricular systole",a:c.avClose,b:c.slClose,short:"The ventricles contract: pressure rises, the atrioventricular valves shut, then blood is ejected."},
+    {n:"Diastole",a:c.slClose,b:1.001,short:"The heart relaxes: the semi-lunar valves shut, then the ventricles fill again."}
   ];
 }
 function corePhaseOf(phi){phi=((phi%1)+1)%1;for(const p of CORE)if(phi>=p.a&&phi<p.b)return p;return CORE[0];}
@@ -591,9 +592,10 @@ function chamberFill(kind){
   }
   return clamp(f,0.1,0.95);
 }
-function heartLabel(c,x,y,txt,sz){
+function heartLabel(c,x,y,txt,sz,side){
   c.save();const k=labelScale();c.font="700 "+(sz||12)*k+"px system-ui,sans-serif";
   const w=c.measureText(txt).width+10;
+  if(side==="right") x=Math.min(x,WW-4-w/2);   // long names stay inside the picture
   c.fillStyle="rgba(9,20,30,.72)";
   c.beginPath();c.roundRect(x-w/2,y-9*k,w,17*k,5);c.fill();
   c.fillStyle="#eaf4ff";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
@@ -729,8 +731,8 @@ function drawMechOverlay(m){
     heartLabel(hx,150,54+gap,"pulmonary artery",9);
     // clear colour-coded state badges beside each valve set
     const bx=436-(k-1)*20, step=19*k+4;
-    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"AV valves",9);
-    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"SL valves",9);
+    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"atrioventricular valves",8,"right");
+    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"semi-lunar valves",8,"right");
   }
   if(S.pressOnHeart){
     heartLabel(hx,354,172,Math.round(m.pa)+" mmHg",11);
@@ -1135,8 +1137,8 @@ function updatePanels(){
   const chips=document.getElementById("chips");
   if(S.scene==="mech"){
     setHTML(chips,
-      chipHTML(m.avOpen?"open":"shut","#ffd36b","AV valves "+(m.avOpen?"OPEN":"SHUT"))+
-      chipHTML(m.slOpen?"open":"shut","#b98bff","SL valves "+(m.slOpen?"OPEN":"SHUT"))+
+      chipHTML(m.avOpen?"open":"shut","#ffd36b","Atrioventricular valves "+(m.avOpen?"OPEN":"SHUT"))+
+      chipHTML(m.slOpen?"open":"shut","#b98bff","Semi-lunar valves "+(m.slOpen?"OPEN":"SHUT"))+
       chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg",2)+
       chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg",2)+
       chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg",2));
@@ -1232,7 +1234,7 @@ function setScene(sc){
   document.getElementById("notes-elec").style.display=sc==="elec"?"block":"none";
   document.getElementById("mechanical-graph-panel").hidden=sc!=="mech";
   document.getElementById("hint").textContent= sc==="mech"
-    ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing."
+    ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing. On the graph, AV = atrioventricular valves and SL = semi-lunar valves."
     : "The impulse starts at the SAN, is delayed at the AVN, then spreads through the His–Purkinje system. Electrical events come just before the contractions they cause.";
   buildLegend();applyLevel();sizeCanvas();
 }
