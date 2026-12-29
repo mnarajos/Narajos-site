@@ -2706,7 +2706,7 @@
     {
       "id": "module2-monomers",
       "aqa": "0b451ca2c8dc43271851cf8a080b2e9c4baec85cbb9893902f2fd86bb4473737",
-      "ocr": "1691f7433f49b93a15c59cb63988119a7834d774065910fe694ccf3c611524a9",
+      "ocr": "f10507a33bea20b0ecbca73e7812823831d205b16879e8754f89ebbdf125cb32",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     },
     {

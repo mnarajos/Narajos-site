@@ -690,12 +690,12 @@
     {
       "sourceId": "mp-monomer",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(a) and examiner report distinguish glucose and amino-acid monomers from polymers."
     },
     {
       "sourceId": "mp-reaction",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-water",
@@ -705,12 +705,12 @@
     {
       "sourceId": "mp-hydrolyse",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-explain",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-mass",
