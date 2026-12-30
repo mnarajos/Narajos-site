@@ -1389,7 +1389,7 @@ function bootRead(){
       near:v=>Math.abs(v-0.8)<.01?"0.8 s is the time for one beat. Divide 60 by it to find the beats in one minute.":Math.abs(v-48)<.01?"You multiplied 60 by 0.8. Heart rate = 60 ÷ time for one beat.":Math.abs(v-4)<.01?"4 is the number of small squares between two R peaks. Multiply by 0.2 s, then divide 60 by that time.":"Count the small squares from one R peak to the next. Multiply by 0.2 s to find the time for one beat, then divide 60 by that time.",
       why:()=>"There are 4 small squares between R peaks, so one beat takes 4 × 0.2 = 0.8 s. Heart rate = 60 ÷ 0.8 = 75 beats per minute."},
     name("c5","brady","The beats are 1.4 s apart, so the heart rate is about 43 beats per minute. The long gap is between each T wave and the next P wave. Take care with the spelling: bradycardia.","Bradycardia: beats far apart"),
-    name("c6","tachy","The beats are 0.4 s apart, so the heart rate is 150 beats per minute.","Tachycardia: beats close together"),
+    name("c6","tachy","The beats are 0.4 s apart, so the heart rate is 150 beats per minute. If a question asks how the trace looks, describe the trace: the QRS complexes are closer together, with a smaller gap between each T wave and the next P wave.","Tachycardia: beats close together"),
     name("c7","ectopic","One beat comes early, then there is a longer gap before the normal rhythm returns. Ectopic means out of place.","Ectopic heartbeat: one beat comes early"),
     name("c8","fib","There are no distinct P waves, so the atria are not contracting together, and the ventricles contract at irregular intervals.","Fibrillation: no distinct P waves, irregular beats")
   ];
