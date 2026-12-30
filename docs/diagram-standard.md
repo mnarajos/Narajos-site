@@ -203,6 +203,8 @@ Students move between topics, so conventions should not change between pages. Th
 
 Each course follows its own specification where that sets a form: AQA GCSE for KS3 and GCSE, AQA A-level for A-level Biology, and OCR for Human Biology.
 
+Guidance (30 December 2026), not a merge check: draw glucose as a hexagon where the figure allows it.
+
 Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
 
 ## Examples of what this standard catches
