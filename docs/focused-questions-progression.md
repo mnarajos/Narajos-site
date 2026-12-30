@@ -100,3 +100,13 @@ Why these two first: the school's Year 11 November trial results (electrolysis 1
 - **Triple.** A question or lesson with `triple:true` shows a "Triple" chip in the colours of the "Triple only" marker on the GCSE pages (`public/assets/gcse-course-choice.css`). No triple-only question is in the tool yet.
 
 **Labels on icons and short tags (30 December 2026).** The owner asked that every icon say what it means on hover, or on a tap on a phone. The Answers and two Copy buttons, the course label and the card tags show a label on mouse hover, keyboard focus and tap. On a touch screen, holding an icon button shows its label without pressing it. The browser's own `title` tooltip is not used for these, because it does not appear on a tap.
+
+## Human Biology (30 December 2026)
+
+The owner chose to add the two examined Human Biology units, F170 and F171, so that teachers have quick starters for both.
+
+- **Course switch.** In Years 12 and 13 the course label beside "Year" is now a pair of buttons, "A-level Biology" and "Human Biology" (Cambridge OCR Advanced National, level 3). Years 7 to 11 are unchanged. The choice is kept with the set, saved sets and copied links (`c=hb`).
+- **Lessons.** One for each specification section (46), grouped by unit and topic area, the same in Year 12 and Year 13.
+- **Questions** are in `public/teacher/human-biology.js`. They come from the recall cards, key terms and checked questions already on the Human Biology pages, read through for use at the start of a lesson. The file is edited by hand; it is not rebuilt from those pages, so a correction to a lesson question may need making here too.
+- **What a set draws on.** Only Human Biology. "Older" and "recent" run within one unit, because a school may teach F170 and F171 side by side. A unit's first topic has nothing before it, so its Do Now asks about that topic.
+- **Not built:** Step by step sets and number generators for Human Biology (not asked for; the owner finds step by step overloading for these pupils).

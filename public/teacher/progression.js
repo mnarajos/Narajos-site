@@ -606,9 +606,9 @@ QS.push(
  {"id":"fq-a8-r9","l":"fq-a8","ty":"R","f":"short","m":"b","lv":2,"t":"F","idea":"fqa8r9","q":"Give the three stages of one cycle of the polymerase chain reaction, with their temperatures.","a":"95 °C: the DNA strands separate; 55 °C: primers bind (anneal); 72 °C: DNA polymerase joins the nucleotides","w":"Temperatures in the wrong order."}
 );
 
-function courseOf(y){return y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
+function courseOf(y){return y==='hb'?'Human Biology':y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
 // The chosen topic first, then the rest of the course in year order.
-function sourceOptions(){const rest=LESSONS.filter(l=>courseOf(l.y)===courseOf(S.year)).map((l,i)=>[l,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]).map(x=>x[0].k);return [...new Set([S.lesson,...rest])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
+function sourceOptions(){const rest=LESSONS.filter(l=>courseOf(l.y)===courseOf(courseKey())).map((l,i)=>[l,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]).map(x=>x[0].k);return [...new Set([S.lesson,...rest])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
 function chosenSourceKeys(){const allowed=sourceOptions();const keys=Array.isArray(S.sources)?S.sources.filter(k=>allowed.includes(k)):[];return keys.length?[...new Set(keys)]:[S.lesson];}
 function relatedSourceKeys(){
  const chosen=chosenSourceKeys(),available=sourceOptions();
