@@ -1136,7 +1136,7 @@ window.ALevelTeachingFamilies = {
           "Aortic valve opens",
         ],
         answer: 0,
-        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
+        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semi-lunar valve.",
         hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
