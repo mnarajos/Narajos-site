@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser check for the barn owl model (/teaching/simulations/barn-owls/), Level 1: what limits a population?
+// Browser check for the barn owl model (/teaching/simulations/barn-owls/), Level 1 (what limits a population) and Level 2 (chance)
 // It walks all five steps and the Apply questions, tries a wrong answer, Hint, Reteach and Show answer,
 // checks that the model's results point the way the teaching says, that work is restored after a reload,
 // that every term in a step's word list has a meaning, and that the page fits and passes axe at 320 and 1280 px.
@@ -189,6 +189,77 @@ try {
     await p.close();
   }
 
+  // 5. Level 2: chance. Fixed seeds, so every number below is the same on every visit.
+  {
+    const p = await open();
+    const sets = await p.evaluate(() => { const L = { grass: 100, boxes: 6, place: 'far' }, S = window.__chance.set;
+      return { a: S(L, 400), big: S({ ...L, grass: 150 }, 600), small: S({ ...L, grass: 50 }, 400), cut: S({ ...L, imm: false }, 400) }; });
+    assert(sets.a.min !== sets.a.max, 'chance makes runs of the same land differ');
+    assert(sets.big.mean > sets.a.mean + 1, 'more rough grass raises the mean by more than chance does');
+    assert(sets.small.lost > sets.big.lost, 'the small population ends with no pairs more often');
+    assert(sets.cut.met < sets.a.met && sets.cut.lost > sets.a.lost, 'with no owls arriving the land does worse');
+    await p.locator('#levels button[data-level="1"]').click();
+    assert.match(await text(p, '#lead'), /Level 2/);
+    assert.equal(await p.locator('#steps button').count(), 6);
+    // step 1: three single runs are needed before the questions
+    await run(p);
+    assert.match(await text(p, '#after'), /Run it 2 more times/);
+    assert.match(await text(p, '#headline'), /Run 1: .*5\.75 pairs/s);
+    await run(p); await run(p);
+    assert.equal(await p.locator('#compare .runs li').count(), 3);
+    assert.match(await text(p, '#after'), /Question 1 of 2/);
+    // options are shuffled the same way every time, and a wrong answer gets its own feedback
+    const order = await p.locator('#after input[name="q"]').evaluateAll(all => all.map(i => i.id));
+    assert.equal(order.length, 4);
+    assert.notDeepEqual(await p.locator('button[data-step="1"]').click().then(() => run(p)).then(() => p.locator('#after input[name="q"]').evaluateAll(all => all.map(i => i.id))), ['q-0', 'q-1', 'q-2', 'q-3'], 'the correct answer is not always first');
+    assert.match(await text(p, '#headline'), /16 of 20 runs \(80%\)/);
+    assert.equal(await p.locator('#chart circle').count(), 20, 'one dot for each run');
+    await pick(p, 1); await check(p);
+    assert.match(await text(p, '#fb'), /Not yet\..*luckiest/s);
+    await answer(p, 0);
+    assert.equal(await p.locator('#fb').count(), 1);
+    await pick(p, 1); await check(p);
+    assert.equal(await p.locator('#fb').count(), 1, 'only one feedback box at a time');
+    await answer(p, 0); await answer(p, 0);
+    await next(p);
+    // step 3: the same land twice, then more rough grass; the A-level note comes with the key idea
+    await run(p);
+    assert.equal(await p.locator('#chart circle').count(), 60);
+    assert.match(await text(p, '#after'), /mean of 3\.9 pairs, then 3\.6.*difference of 0\.3/s);
+    await answer(p, 0); await answer(p, 0);
+    assert.match(await text(p, '#after'), /A-level: statistical tests/);
+    await next(p);
+    await run(p);
+    assert.match(await text(p, '#headline'), /3 of 20.*50 hectares.*0 of 20/s);
+    await answer(p, 0); await answer(p, 0); await next(p);
+    await run(p);
+    assert.match(await text(p, '#headline'), /16 of 20.*8 of 20/s);
+    await answer(p, 0); await answer(p, 0); await next(p);
+    for (let i = 0; i < 4; i++) await answer(p, 0);
+    assert.match(await text(p, '#after'), /Answers checked: 4 of 4.*end of Level 2/s);
+    // the level and step are restored, and each level keeps its own progress
+    await p.reload();
+    assert.match(await text(p, '#lead'), /Level 2/);
+    assert.equal(await p.locator('#steps .done').count(), 5); // step 1's questions were left unanswered above
+    await p.locator('#levels button[data-level="0"]').click();
+    assert.match(await text(p, '#task'), /Step 1 of 5.*The land today/s);
+    assert.equal(await p.locator('#steps .done').count(), 0);
+    await p.locator('#levels button[data-level="1"]').click();
+    await p.locator('#restart').click(); await p.locator('#restart-yes').click();
+    assert.equal(await p.locator('#steps .done').count(), 0, 'start again clears this level');
+    await p.close();
+    for (const width of [320, 1280]) for (const colorScheme of ['light', 'dark']) {
+      const q = await open({ width, height: 900 }, { colorScheme });
+      await q.locator('#levels button[data-level="1"]').click();
+      await q.locator('button[data-step="4"]').click();
+      await run(q); await pick(q, 1); await check(q);
+      await q.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
+      assert.equal(await overflow(q), 0, `Level 2: no sideways scrolling at ${width}px`);
+      await scan(q, `Level 2 ${width}px ${colorScheme}`);
+      await q.close();
+    }
+  }
+
   // 4. Saving failure is reported.
   {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -200,7 +271,7 @@ try {
   }
 
   assert.deepEqual(errors, [], 'no page or console errors');
-  console.log('Barn owl model: model direction, five steps, Apply, help timing, restore, restart, keyboard, 320/1280 px light and dark, axe and save warning all passed.');
+  console.log('Barn owl model: Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
 } finally {
   await browser.close();
   await new Promise(resolve => site.server.close(resolve));

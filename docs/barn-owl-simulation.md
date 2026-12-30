@@ -1,4 +1,4 @@
-# Barn owl model: what limits a population?
+# Barn owl model: what limits a population (Level 1) and chance (Level 2)
 
 Page: `/teaching/simulations/barn-owls/`. One hand-written page, `public/teaching/simulations/barn-owls/index.html`, holding the model, the artwork, the steps and the questions. Check it with `node scripts/check-barn-owls.mjs`.
 
@@ -20,6 +20,29 @@ Five steps, one idea each, then four questions on other animals.
 Each step has one prediction (labelled **Predict:**, checked by **Run 10 years**), one thing to change, and one to three questions asked one at a time. Question wording uses the student's own results. Questions have four options, each wrong one tied to a likely misconception and given its own feedback; the few with three are complete sets (for example more, fewer, the same) and are marked `setOk`. **Hint** and **Reteach** are available from the start; **Show answer** appears 10 seconds after Hint is opened, with no countdown. The end of a step shows a neutral "Answers checked" count. **Explore** keeps every control open at any time; nothing is locked.
 
 Specification links: AQA A-level Biology 3.7.4 (carrying capacity; abiotic factors; interspecific and intraspecific competition; predation), AQA GCSE Biology 4.7.1 (communities, abiotic and biotic factors, interdependence and competition), and the Key Stage 3 work on relationships in an ecosystem.
+
+## Level 2: chance
+
+Added 30 December 2026 at the owner's request ("start Level 2"; chance only, with counting voles kept for its own level; counts and percentages together; merge when checks pass). A level switch sits above the steps. Each level keeps its own progress, and nothing is locked.
+
+| Step | What the student does | Key idea shown afterwards |
+| --- | --- | --- |
+| 1 Run it again | Runs the land that met Level 1's goal (100 hectares, two barns, six nest boxes) at least three times; the results differ | Chance |
+| 2 Run it 20 times | Reads a dot plot of 20 runs, the mean and the range, and "goal met in 16 of 20 runs (80%)" | Repeats, mean and range; probability |
+| 3 Chance, or a real difference? | Compares two sets of 20 runs on the same land (means 3.9 and 3.6) with a set on 150 hectares (mean 5.4) | A difference is likely to be real when it is much bigger than the difference chance alone makes. A fold-out for A-level names the null hypothesis, the 0.05 probability level and the t-test, with no calculation |
+| 4 Small populations | Compares 50 hectares with 150 hectares; 3 of 20 runs against 0 of 20 end with no pairs | Small populations can be lost to chance |
+| 5 Cut off | Compares the land with and without young owls arriving; goal met in 16 of 20 runs against 8 of 20 | Immigration; linked habitats |
+| Apply the ideas | Dormice, a fish model, frogs in two ponds, red squirrels on an island | Transfer |
+
+How chance works in the model: each run draws its own start point in the four-year vole cycle, its own winters (ordinary 74%, wet 18%, hard 8%) and its own births and deaths. Seeds are fixed, so every student meets the same runs in the same order and the questions can quote the numbers on screen. The sets shown were chosen to be close to the long-run figures from 2,000 runs: goal met in 80% of runs with 100 hectares, 25% with 50 hectares, 94% with 150 hectares, and 34% with 100 hectares and no arrivals; runs ending with no pairs 2%, 13%, under 1% and 28%.
+
+The A-level note's claim was checked on the runs shown: a t-test gives t = 4.0 for 100 against 150 hectares (38 degrees of freedom, probability below 0.05) and t = 0.65 for the two sets from the same land (above 0.05).
+
+Estimate that matters most here: about 0.8 young owls a year arrive from outside the map. No published figure was found, so the size of the "cut off" effect is illustrative. The page says the number is an estimate.
+
+Wording: "the probability that the difference is due to chance" and "reject the null hypothesis" follow the usual A-level phrasing as reported by revision sites; AQA's own mark schemes were not read for it.
+
+Answer options in both levels are now shown in a fixed shuffled order for each question, so the correct answer is not always first. Predictions that form a natural sequence keep their order.
 
 ## Vocabulary
 
@@ -73,4 +96,4 @@ Simulated numbers, not counts from real farms. One food supply stands for field 
 
 ## Not started
 
-Level 2 (chance and small populations; estimating voles by mark-release-recapture), Level 3 (competition with kestrels; pyramids and energy transfer), Level 4 (red squirrels, grey squirrels and pine martens). Links from lessons to this page. Rereading the AQA and OCR examiners' reports in the boards' own files for the question wording.
+Counting voles by mark-release-recapture (the next level; needs a sourced figure for field voles per hectare), competition with kestrels and energy transfer, then red squirrels, grey squirrels and pine martens. Links from lessons to this page. Rereading the AQA and OCR examiners' reports in the boards' own files for the question wording.

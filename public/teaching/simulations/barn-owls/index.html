@@ -60,7 +60,7 @@ main :focus-visible{outline:3px solid #dc772c;outline-offset:2px}
 <header class="bo-top">
   <p class="spec">Ecology · Key Stage 3 · AQA GCSE Biology 4.7.1 · AQA A-level Biology 3.7.4</p>
   <h1>Barn owls of Hugglescote</h1>
-  <p class="lead">Level 1: what decides how many barn owls the land can support?</p>
+  <p class="lead" id="lead">Level 1: what decides how many barn owls the land can support?</p>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
 </header>
 <p id="say" class="sr-only" role="status"></p>
@@ -72,6 +72,7 @@ main :focus-visible{outline:3px solid #dc772c;outline-offset:2px}
 .steps button[aria-current="step"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .steps button.done::after{content:" ✓"}
 </style>
+<div class="seg levels" id="levels" role="group" aria-label="Levels"></div>
 <nav class="steps" id="steps" aria-label="Steps in this level"></nav>
 
 <style>
@@ -121,6 +122,8 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
 .scene svg{border-radius:10px}
 #mapbox svg{border-radius:.55rem;margin:8px 0}
 .help{padding:10px 12px;border-radius:.55rem;border:1px dashed var(--line)}
+.levels button{text-align:left}
+.runs{margin:0;padding-left:20px;font-variant-numeric:tabular-nums}
 </style>
 <section class="card" id="result" aria-labelledby="result-h" hidden>
   <h2 id="result-h" tabindex="-1">What happened in ten years</h2>
@@ -131,7 +134,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
   <div id="chart"></div>
   <div class="legend" id="chartlegend"></div>
   <details id="mapbox"><summary>Map of the land</summary><div id="map"></div><div class="legend" id="maplegend"></div></details>
-  <details><summary>How this is worked out</summary>
+  <details id="worked"><summary>How this is worked out</summary>
     <p class="note">You see the typical result: the average of 300 runs through the same ten years of voles and weather. Chance comes in at Level 2.</p>
     <div class="wide" id="table" tabindex="0" role="region" aria-label="Numbers for each of the ten years"></div></details>
 </section>
@@ -150,7 +153,8 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
   <ul>
     <li>The map shows real places in roughly their real positions. The fields, woods and strips of rough grass are drawn to illustrate the idea. The fast road is made up.</li>
     <li>One food supply stands for all the small mammals that barn owls eat: field voles, shrews and mice.</li>
-    <li>Every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance. A real small population can die out through bad luck.</li>
+    <li>In Level 1 every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance.</li>
+    <li>Level 2 switches chance on. Each run has its own years of many and few voles, its own winters and its own luck in which owls live or die. The runs come in the same order for everyone, so that the questions match what you see. About one young owl a year arrives from outside the map. That number is an estimate.</li>
     <li>Survival and breeding are based on figures from the British Trust for Ornithology, the Barn Owl Trust and the Mammal Society. Some values are estimates: how much food owls find away from rough grass, how the danger falls with distance from a road, and how much screening helps.</li>
     <li>Barn owls are protected by law. It is an offence to disturb them at the nest.</li>
   </ul>
@@ -191,7 +195,7 @@ function runOnce(sc, seed){
   sc.sites.forEach(s => adults.set(s, 0)); BARNS.forEach(s => adults.set(s, 2));
   const out = {pairs:[], chicks:[], road:[], young:[], occ:new Map(sc.sites.map(s => [s, 0]))};
   for (let y = 0; y < 10; y++) {
-    const voles = ENV[y].v, wf = WINTER[ENV[y].w];
+    const env = sc.env || ENV, voles = env[y].v, wf = WINTER[env[y].w];
     const food = (s, n, u) => { const w = n / 2; let share = 0;
       for (const c of RANGE[s]) if (u[c] > 0) share += sc.rough[c] * (w / u[c]);
       return BASE + (1 - BASE) * (share / (PER_PAIR * w)) * voles; };
@@ -214,7 +218,7 @@ function runOnce(sc, seed){
     for (const [s, k] of fledged) { const f = Math.min(F.get(s), 1.5);
       const sv = clamp(0.20 + 0.22 * f, 0, 0.55) * wf, rr = roadRisk(s, sc);
       for (let i = 0; i < k; i++) { if (rng() < rr) { rd++; ry++; } else if (rng() < sv) { if (rng() < 0.5) floaters++; } } }
-    floaters += poisson(rng, 0.8);                               // GUESS: arrivals from neighbouring parishes
+    floaters += poisson(rng, sc.imm === undefined ? 0.8 : sc.imm);                               // GUESS: arrivals from neighbouring parishes
     // two widowed owls pair up
     const singles = [...adults].filter(e => e[1] === 1).map(e => e[0]).sort((a, b) => (F.get(a) || 0) - (F.get(b) || 0));
     while (singles.length >= 2) { const lose = singles.shift(), keep = singles.pop(); adults.set(keep, 2); adults.set(lose, 0); }
@@ -249,7 +253,17 @@ function diagnose(o, base){ // what would help most? try more food, more nest si
   gains.sort((a, b) => b[1] - a[1]);
   return gains[0][1] > 0.3 ? gains[0][0] : null;
 }
+/* Level 2: chance. Each run has its own vole years and winters, as well as its own luck in births and deaths.
+   Seeds are fixed, so every student meets the same runs in the same order and the questions match what they see. */
+function chanceEnv(seed){ const r = rngFrom(seed * 7919 + 17), start = Math.floor(r() * 4), cyc = [1.0, 3.2, 1.0, 0.32];
+  return Array.from({length:10}, (_, y) => { const u = r(); return {v: cyc[(start + y) % 4], w: u < 0.74 ? "ordinary" : u < 0.92 ? "wet" : "hard"}; }); }
+function chanceRun(o, seed){ const sc = scenario(o); sc.env = chanceEnv(seed); sc.imm = o.imm === false ? 0 : 0.8;
+  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9]}; }
+function chanceSet(o, base, n = 20){ const runs = []; for (let i = 0; i < n; i++) runs.push(chanceRun(o, base + i));
+  const a = runs.map((r) => r.avg);
+  return {runs, avgs:a, n, mean:a.reduce((x, y) => x + y, 0) / n, min:Math.min(...a), max:Math.max(...a), met:a.filter((v) => v >= 3).length, lost:runs.filter((r) => r.last === 0).length}; }
 window.__sim = (o) => simulate(scenario(o));
+window.__chance = {run:chanceRun, set:chanceSet};
 
 /* ============================== artwork ==============================
    Everything here is drawn in code. No outside images. The scene and the map keep their own colours in light and dark themes.
@@ -410,7 +424,7 @@ function mapSVG(o, sc, R){
    Each step has one prediction, one thing to do, and one or two questions asked one at a time.
    Every wrong option has its own feedback. Hint and Reteach are always there; Show answer comes 10 seconds after Hint. */
 const f1 = (v) => v.toFixed(1), pr = (v) => `${f1(v)} ${Math.abs(v - 1) < 0.05 ? "pair" : "pairs"}`;
-const STEPS = [
+const STEPS1 = [
  {key:"today", title:"The land today", words:["field vole","rough grass","hectare","pair","population","species","carrying capacity","competition","intraspecific competition"], controls:[], fixed:{grass:25, boxes:0},
   brief:["Barn owls eat mostly <b>field voles</b>, small mammals like mice. Voles live in <b>rough grass</b>: long grass that grows in clumps and is not mown or grazed.",
          "This land has 25 hectares of rough grass and two old barns. (A hectare is a square 100 m by 100 m.) A <b>pair</b> of owls, a male and a female, nests in each barn."],
@@ -563,8 +577,165 @@ const WORDS = {
   "screening":"Tall hedges or trees along both sides of a road.",
   "territory":"The area an animal lives and hunts in.",
   "dispersal":"Moving away from the place of birth.",
-  "conservation":"Protecting living things and their habitats (the places they live)."
+  "conservation":"Protecting living things and their habitats (the places they live).",
+  "chance":"An event happens by chance when it cannot be predicted exactly, like the roll of a dice.",
+  "mean":"The sum of the values divided by the number of values.",
+  "range":"The largest value minus the smallest value.",
+  "probability":"A measure of how likely an event is, from 0 (impossible) to 1 (certain).",
+  "immigration":"Movement of organisms into an area from somewhere else.",
+  "wildlife corridor":"A strip of habitat, such as a hedge or rough grass, that links two areas so that animals can move between them."
 };
+/* ============================== Level 2: chance ============================== */
+const L2 = {grass:100, boxes:6, place:"far", road:false, screened:false};
+const SINGLE_SEEDS = [5, 4, 16, 9, 11, 15, 8, 6];   // chosen so that the first three runs show the spread
+const SETS = { a:{o:L2, base:400}, a2:{o:L2, base:300}, big:{o:Object.assign({}, L2, {grass:150}), base:600},
+  small:{o:Object.assign({}, L2, {grass:50}), base:400}, cut:{o:Object.assign({}, L2, {imm:false}), base:400} };
+const setMemo = {};
+const setOf = (k) => setMemo[k] || (setMemo[k] = chanceSet(SETS[k].o, SETS[k].base));
+const q2 = (v) => String(+v.toFixed(2)), pct = (k, n) => Math.round(100 * k / n), r1 = (v) => +v.toFixed(1);
+const STEPS2 = [
+ {key:"again", chance:"single", minRuns:3, runLabel:"Run 10 years", title:"Run it again", words:["chance"],
+  brief:["In Level 1 you saw the typical result: the average of 300 runs through the same ten years. Real land gets one run. Here each run has its own luck: which years have many voles, how hard each winter is, and which owls live or die. Events like these happen by <b>chance</b>: they cannot be predicted exactly.",
+         "This is the land that met the goal in Level 1: 100 hectares of rough grass, the two old barns and six nest boxes. Nothing about the land changes between runs. Run it at least three times."],
+  predict:{q:"You run the same land three times. The three results will be…", opts:["exactly the same","close together","spread out, from many pairs to few"], right:2, setOk:true},
+  qs:[{id:"na1", q:(c) => `The land was the same in every run. Yet the results went from ${q2(Math.min(...c.runs))} to ${q2(Math.max(...c.runs))} pairs. Why?`,
+       opts:[["Chance events were different in each run", true, "Which years had many voles, how hard the winters were and which owls died all differed by chance."],
+             ["The land changed between runs", false, "Every run had 100 hectares of rough grass, two barns and six nest boxes."],
+             ["Each run started with the owls left from the run before", false, "Every run starts afresh with a pair in each barn. One run does not affect the next."],
+             ["The model made mistakes in some runs", false, "The differences are not mistakes. The model follows the same rules every time, and the rules include chance, as real life does."]],
+       hint:"What was the same in every run? What could be different?",
+       reteach:"Toss ten coins and count the heads. Toss them again. The coins are the same, yet the count changes. Chance makes results vary even when nothing else differs."},
+      {id:"na2", q:() => "A farmer wants to know how many pairs this land supports. Which is the best evidence?",
+       opts:[["Many runs, looked at together", true, "One run can be lucky or unlucky. Many runs show what usually happens and how much it varies."],
+             ["The first run", false, (c) => `The first run gave ${q2(c.runs[0])} pairs and the second gave ${q2(c.runs[1])}. No single run can be trusted alone.`],
+             ["The run with the most pairs", false, "That is the luckiest run, not the usual one."],
+             ["The most recent run", false, "The order of the runs means nothing. One run does not affect the next."]],
+       hint:"Could one run have been unusually lucky or unlucky?",
+       reteach:"One throw of a dice tells you little about the dice. Sixty throws show that each number comes up about ten times."}],
+  idea:["Chance","Some events cannot be predicted: which years the voles are few, how hard a winter is, which owl meets a lorry. So the same land can give different results, and one result alone tells you little."]},
+ {key:"twenty", chance:"sets", sets:[["a","100 hectares"]], scene:true, runLabel:"Run 20 times", title:"Run it 20 times", words:["mean","range","probability"],
+  brief:["One run tells you little, so scientists repeat. Here the same land is run 20 times. Each dot on the graph is one run: its average number of pairs over the last four years.",
+         "The <b>mean</b> is the sum of the values divided by the number of values. The <b>range</b> is the largest value minus the smallest value."],
+  predict:{q:"In how many of the 20 runs will the goal of three pairs be met?", opts:["All 20","About 15","About 5","None"], right:1},
+  head:(c) => `The goal was met in <strong>${c.a.met} of 20</strong> runs (${pct(c.a.met, 20)}%)`,
+  qs:[{id:"nt1", q:(c) => `The 20 results went from ${q2(c.a.min)} to ${q2(c.a.max)} pairs, with a mean of ${f1(c.a.mean)}. What is the best estimate of the number of pairs this land supports?`,
+       opts:[[(c) => `About ${f1(c.a.mean)} pairs, the mean`, true, "The mean uses every run, so one lucky or unlucky run changes it little."],
+             [(c) => `${q2(c.a.max)} pairs, the highest result`, false, "That was the luckiest of the 20 runs. Most runs gave fewer."],
+             [(c) => `${q2(c.a.min)} pairs, the lowest result`, false, "That was the unluckiest of the 20 runs. Most runs gave more."],
+             ["It cannot be estimated, because the results vary", false, "Results that vary can still be summarised. The mean gives the best estimate and the range shows the spread."]],
+       hint:"Which value takes every run into account?",
+       reteach:"Five students time the same swing of a pendulum and get slightly different times. The mean of the five is a better estimate than any one of them."},
+      {id:"nt2", q:(c) => `The goal was met in ${c.a.met} of 20 runs (${pct(c.a.met, 20)}%). What does this tell a farmer with land like this?`,
+       opts:[["The goal is likely to be met, but it is not certain", true, (c) => `${c.a.met} in 20 is a probability of ${q2(c.a.met / 20)}. A probability of 1 would be certain.`],
+             ["The goal is certain to be met", false, (c) => `In ${20 - c.a.met} of the 20 runs the same land missed the goal.`],
+             [(c) => `The goal will be met in ${c.a.met} years out of every 20`, false, "Each dot is a whole run of ten years, not one year. The figure shows how often a run meets the goal."],
+             [(c) => `${pct(c.a.met, 20)}% of the owls survive`, false, "The figure counts runs that met the goal. It does not count owls."]],
+       hint:"A probability is a measure of how likely an event is, from 0 (impossible) to 1 (certain).",
+       reteach:"A forecast of an 80% chance of rain means rain is likely, not certain. On about 2 days in 10 like this, it stays dry."},
+      {id:"nt3", q:() => "Why are 20 runs better than 3?",
+       opts:[["With more runs, one unusual result changes the mean less", true, "So the mean is a better estimate of what usually happens."],
+             ["More runs remove chance from the model", false, "Chance still affects every run. More runs let you see its effect and average it out."],
+             ["More runs give the owls longer to breed", false, "Every run lasts ten years and starts afresh. Runs do not add together."],
+             ["More runs always make the range smaller", false, "More runs often make the range larger, because there are more opportunities for an unusually high or low result."]],
+       hint:"Think what one very unlucky run does to a mean of 3 results, and to a mean of 20.",
+       reteach:"One score of 0 pulls the mean of three test scores down a long way. It hardly moves the mean of twenty."}],
+  idea:["Repeats, mean and range","Repeat, then find the mean and the range. The mean is the best estimate. The range shows how far chance can push a result. How often an outcome happens, out of all the runs, estimates its probability."]},
+ {key:"real", chance:"sets", cols:["mean","lohi"], sets:[["a","100 hectares: first 20 runs"],["a2","100 hectares: another 20 runs"],["big","150 hectares: 20 runs"]], runLabel:"Run the sets", title:"Chance, or a real difference?", words:["mean","chance"],
+  brief:["Two results are different. Was that chance, or did something really change? To decide, first find out how much difference chance makes when nothing changes.",
+         "So the same land is run for another 20 runs. Then land with 150 hectares of rough grass is run 20 times."],
+  predict:{q:"The same land is run for another 20 runs. The new mean will be…", opts:["exactly the same as the first mean","close to the first mean, but not the same","very different from the first mean"], right:1, setOk:true},
+  head:() => "Each dot is one run of ten years. Compare the three means.",
+  qs:[{id:"nr1", q:(c) => `The same land gave a mean of ${f1(c.a.mean)} pairs, then ${f1(c.a2.mean)}. What caused this difference of ${c.d1}?`,
+       opts:[["Chance alone", true, "Nothing about the land changed, so only chance can explain it."],
+             ["The second set of runs was done less carefully", false, "The model follows the same rules in every run. Nothing was done differently."],
+             ["The first 20 runs used up some of the voles", false, "Every run starts afresh with the same land."],
+             ["One of the two means must be wrong", false, "Both are correct. Two sets of results from the same set-up rarely give exactly the same mean."]],
+       hint:"Did anything about the land change between the two sets?",
+       reteach:"Two classes each toss a coin 20 times. One gets 9 heads and the other 12. The coins are the same. The difference is chance."},
+      {id:"nr2", q:(c) => `With 150 hectares the mean was ${f1(c.big.mean)}. That is ${c.d2} more than the ${f1(c.a.mean)} from 100 hectares. Chance alone made a difference of ${c.d1}. What is the best conclusion?`,
+       opts:[["The extra rough grass probably made a real difference", true, (c) => `A difference of ${c.d2} is far bigger than the ${c.d1} that chance alone made.`],
+             ["The difference is probably due to chance", false, (c) => `Chance alone moved the mean by ${c.d1}. This difference is ${c.d2}.`],
+             ["Land with 150 hectares gives more pairs than land with 100 hectares in every run", false, (c) => `Look at the dots. The lowest run with 150 hectares gave ${q2(c.big.min)} pairs, and the highest with 100 hectares gave ${q2(c.a.max)}. The mean is higher with 150 hectares, but not every run is.`],
+             ["Nothing can be concluded, because chance affects every run", false, "Chance affects every run, but repeats show how big its effect is. A difference much bigger than that is unlikely to be chance."]],
+       hint:"Compare the two differences: the one from chance alone, and the one between 100 and 150 hectares.",
+       reteach:"If two classes tossing the same coin differ by 3 heads, a coin that gives 19 heads in 20 is doing something chance does not explain."}],
+  idea:["Chance, or a real difference","Results differ a little by chance alone. A difference is likely to be real when it is much bigger than the difference chance alone makes. Repeats are how you find out."],
+  extra:`<details><summary>A-level: statistical tests</summary><p>A statistical test puts a number on this idea. It starts from a null hypothesis: that there is no difference between the two means. It then gives the probability that a difference as big as the one found is due to chance.</p><p>If that probability is less than 0.05 (5%), the null hypothesis is rejected. The difference is then called significant. The test for comparing two means is the t-test.</p><p>For these runs, a t-test gives a probability of less than 0.05 for 100 hectares against 150 hectares. For the two sets from the same land it gives a probability of more than 0.05.</p></details>`},
+ {key:"small", chance:"sets", cols:["mean","met","lost"], sets:[["small","50 hectares"],["big","150 hectares"]], runLabel:"Run the sets", title:"Small populations", words:["population","chance"],
+  brief:["Land with less rough grass supports fewer pairs. A small population faces an extra danger. Each land below is run 20 times.",
+         "Look at the last column of the table: runs that ended with no pairs at all."],
+  predict:{q:"Which land is more likely to end a run with no pairs left?", opts:["50 hectares","150 hectares","Both equally"], right:0, setOk:true},
+  head:(c) => `Runs that ended with no pairs: <strong>${c.small.lost} of 20</strong> with 50 hectares, <strong>${c.big.lost} of 20</strong> with 150 hectares`,
+  qs:[{id:"ns1", q:(c) => `With 50 hectares, ${c.small.lost} of 20 runs ended with no pairs. With 150 hectares, ${c.big.lost} did. Why is the small population at greater risk?`,
+       opts:[["With only one or two pairs, a few chance deaths can remove them all", true, "A hard winter that a large population survives can finish a small one."],
+             ["Hard winters come more often to land with less rough grass", false, "Winters come by chance. They are no more frequent on one land than on the other."],
+             ["A small population stops breeding", false, "Pairs still breed. With few pairs there are few chicks, so losses are replaced slowly."],
+             ["The small population has reached its carrying capacity", false, "Reaching carrying capacity does not make a population die out. The risk comes from having so few owls that chance can remove them all."]],
+       hint:"How many owls must die for one pair to be lost? For five pairs?",
+       reteach:"A team of two cannot play if one player is ill. A squad of twenty hardly notices one absence."},
+      {id:"ns2", q:(c) => `With 50 hectares, the other ${20 - c.small.lost} runs still had pairs in year 10. What does this show?`,
+       opts:[["Dying out is a risk, not a certainty", true, "Chance decides which small populations are lost. The smaller the population, the higher the probability."],
+             ["50 hectares is enough for a safe population", false, (c) => `${c.small.lost} of 20 runs ended with no pairs. That is a serious risk.`],
+             ["Those runs must have had more rough grass", false, "Every run in the set had 50 hectares."],
+             ["The model does not work for small populations", false, "The variation is the point. Real small populations vary in the same way, which is why they are at risk."]],
+       hint:"The land was the same in all 20 runs. What differed?",
+       reteach:"Crossing a busy road without looking does not always end in an accident. It is still a serious risk."}],
+  idea:["Small populations","A small population can be wiped out by a run of bad luck that a large one would survive. This is one reason conservation aims for large populations, not a few survivors."]},
+ {key:"cut", chance:"sets", cols:["mean","met","lost"], sets:[["a","Young owls arrive from outside"],["cut","No owls arrive"]], runLabel:"Run the sets", title:"Cut off", words:["immigration","wildlife corridor"],
+  brief:["Until now, about one young owl a year has arrived from neighbouring land. Movement of organisms into an area is called <b>immigration</b>.",
+         "Now imagine new building all round the map, so that no owls arrive. The land itself is unchanged: 100 hectares of rough grass, two barns and six nest boxes."],
+  predict:{q:"With no owls arriving, the goal will be met…", opts:["as often as before","less often","more often, because there is less competition"], right:1, setOk:true},
+  head:(c) => `Goal met in <strong>${c.a.met} of 20</strong> runs with owls arriving, and <strong>${c.cut.met} of 20</strong> with none`,
+  qs:[{id:"nk1", q:(c) => `With owls arriving, the goal was met in ${c.a.met} of 20 runs. With none arriving, it was met in ${c.cut.met} of 20. The land was the same. Why did the arrivals matter?`,
+       opts:[["They replace owls lost by chance, so empty nest sites fill again", true, "An owl that has lost its mate can pair with a newcomer, and an empty nest site can be used again."],
+             ["Arriving owls bring extra food", false, "No food arrives with them. The rough grass and voles were the same in both sets."],
+             ["Arriving owls take food from the residents, so they do harm", false, (c) => `If they did harm, the land would do better without them. It did worse: the goal was met in ${c.cut.met} of 20 runs, down from ${c.a.met}.`],
+             ["They did not matter. The difference is due to chance", false, (c) => `In step 3, chance alone moved the mean by ${c.d1}. Here the mean fell from ${f1(c.a.mean)} to ${f1(c.cut.mean)}.`]],
+       hint:"What happens to a nest site when one owl of a pair dies, and no new owl can arrive?",
+       reteach:"A football team that loses players through the season can carry on if new players join. With no new players, each loss is permanent."},
+      {id:"nk2", q:() => "Which action would best protect a small population that has been cut off?",
+       opts:[["Link it to other populations with strips of rough grass and hedges", true, "A strip of habitat that links two areas is called a wildlife corridor. Animals can move along it and replace losses."],
+             ["Fence the land so that no owls leave", false, "Owls fly over fences, and keeping animals in does not replace those that die."],
+             ["Add more nest boxes", false, "This land already has more nest sites than pairs. Nest sites are not in short supply."],
+             ["Nothing is needed, because the carrying capacity has not changed", false, "The land can still support the same number. But with no arrivals, a chance loss is not made good."]],
+       hint:"What did the land lose when it was cut off?",
+       reteach:"A pond joined to a stream is restocked by fish swimming in. A pond with no stream keeps only the fish it has."}],
+  idea:["Linked populations","Animals arriving from elsewhere can rescue a small population after bad luck. A population that is cut off is at much greater risk, even when its habitat is good. This is why conservation links habitats together."]},
+ {key:"apply2", title:"Apply the ideas", quiz:true, words:["chance","mean","probability","immigration"],
+  brief:["Four questions about other animals. The ideas are the same ones you met with the owls."],
+  qs:[{id:"np1", q:() => "Four dormice are released into a wood that suits dormice well. Three years later there are none. What is the most likely explanation?",
+       opts:[["With so few animals, chance deaths removed them all", true, "Good habitat does not protect a very small population from bad luck."],
+             ["The wood must have been unsuitable", false, "The question says the wood suits dormice well."],
+             ["The carrying capacity of the wood was four", false, "Carrying capacity is the maximum population size the wood can support. It does not explain a fall to none."],
+             ["Animals that have been moved cannot breed", false, "Released animals do breed. The number released was very small."]],
+       hint:"How many deaths would it take to lose a population of four?", reteach:"A small population can be wiped out by a run of bad luck that a large one would survive."},
+      {id:"np2", q:() => "A model of a fish population is run once, and the fish survive. What should be done before trusting this result?",
+       opts:[["Run it many times, then look at the mean and the range", true, "One run can be lucky. Repeats show what usually happens and how much it varies."],
+             ["Nothing. The model has given its answer", false, "One run is one possible outcome. Another run could end differently."],
+             ["Run it once more and keep the higher result", false, "Keeping the higher result keeps the luckier run. Use all the runs."],
+             ["Change the starting number of fish until the result repeats", false, "Changing the set-up answers a different question. Repeat the same set-up to see the effect of chance."]],
+       hint:"What did three runs of the same land show in step 1?", reteach:"Repeat, then find the mean and the range. The mean is the best estimate."},
+      {id:"np3", q:() => "Two sets of 20 runs on the same pond gave means of 41 frogs and 44 frogs. A third set, for a pond with more weed, gave a mean of 43 frogs. What can be concluded?",
+       opts:[["There is no evidence that more weed made a difference", true, "A mean of 43 lies within the difference that chance alone made, from 41 to 44."],
+             ["More weed raised the number of frogs", false, "43 is more than 41, but the same pond gave 44 by chance alone."],
+             ["More weed lowered the number of frogs", false, "43 is less than 44, but the same pond gave 41 by chance alone."],
+             ["The third set must contain a mistake", false, "Nothing suggests a mistake. Its mean is close to the others."]],
+       hint:"How much did the mean change when nothing about the pond changed?", reteach:"A difference is likely to be real only when it is much bigger than the difference chance alone makes."},
+      {id:"np4", q:() => "Red squirrels live in a wood on an island. Others live in a mainland wood of the same size, linked to other woods by hedges. Which population is more likely to die out?",
+       opts:[["The island population, because no squirrels can arrive to replace losses", true, "With no immigration, a chance loss is not made good."],
+             ["The mainland population, because squirrels can leave", false, "Some leave, but others arrive. Arrivals replace losses after a bad year."],
+             ["Both equally, because the woods are the same size", false, "The same size means a similar carrying capacity. But the island gets no immigration."],
+             ["Neither, because a population at its carrying capacity is safe", false, "Chance can remove a small population whatever the carrying capacity."]],
+       hint:"Which wood is cut off?", reteach:"Animals arriving from elsewhere can rescue a small population after bad luck."}]}
+];
+const LEVELS = [
+ {name:"Level 1", short:"What limits a population", lead:"Level 1: what decides how many barn owls the land can support?", steps:null,
+  end:`<strong>You have reached the end of Level 1.</strong> Level 2 switches chance on: the same land no longer gives the same result every time.`, next:1},
+ {name:"Level 2", short:"Chance", lead:"Level 2: the same land, run again. How much does chance matter?", steps:STEPS2,
+  end:`<strong>You have reached the end of Level 2.</strong> More levels are planned: counting voles, then competition and energy transfer. They are not built yet.`}
+];
+LEVELS[0].steps = STEPS1;
+let STEPS = STEPS1;
 const LABELS = {
   grass:{lab:"Rough grass on the map", help:"1 hectare is a square 100 m by 100 m.", choices:[[25,"25 hectares"],[50,"50 hectares"],[100,"100 hectares"],[150,"150 hectares"]]},
   boxes:{lab:"Nest boxes", choices:[[0,"None"],[4,"4"],[6,"6"]]},
@@ -573,7 +744,7 @@ const LABELS = {
   screened:{lab:"Screening: tall hedges or trees along the road", choices:[[false,"None"],[true,"Both sides"]]}
 };
 const STORE = "narajos-barn-owls-v1";
-const FRESH = () => ({step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, qa:{}, prev:null});
+const FRESH = () => ({level:0, at:[0, 0], step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
 let S = FRESH();
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); $("save-warning").hidden = true; } catch (e) { $("save-warning").hidden = false; } }
 function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textContent = t; }, 30); }
@@ -594,10 +765,19 @@ const qDone = (q) => { const a = S.qa[q.id]; return !!(a && (a.right || a.shown)
 const stepDone = (st) => st.qs && st.qs.every(qDone);
 
 function renderSteps(){
+  $("levels").innerHTML = LEVELS.map((L, i) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}">${L.name}: ${L.short}</button>`).join("");
+  $("lead").textContent = LEVELS[S.level].lead;
   $("steps").innerHTML = STEPS.map((st, i) => `<button type="button" data-step="${i}" class="${stepDone(st) ? "done" : ""}" ${i === S.step ? 'aria-current="step"' : ""}>${st.free ? "Explore" : st.quiz ? "Apply" : i + 1}</button>`).join("");
 }
-function radios(name, q, opts, chosen){
-  return `<fieldset><legend>${esc(q)}</legend>${opts.map((o, i) => `<label class="bo-opt"><input type="radio" id="${name}-${i}" name="${name}" value="${i}" ${chosen === i ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</fieldset>`;
+function orderFor(id, n){ // a fixed shuffle for each question, so the correct answer is not always in the same place
+  let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const r = rngFrom(h), a = Array.from({length:n}, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const ot = (x, c) => typeof x[0] === "function" ? x[0](c) : x[0];
+function radios(name, q, opts, chosen, order){
+  return `<fieldset><legend>${esc(q)}</legend>${(order || opts.map((_, i) => i)).map((i) => `<label class="bo-opt"><input type="radio" id="${name}-${i}" name="${name}" value="${i}" ${chosen === i ? "checked" : ""}><span>${esc(opts[i])}</span></label>`).join("")}</fieldset>`;
 }
 function renderTask(){
   const st = STEPS[S.step], o = settingsFor(st);
@@ -607,7 +787,13 @@ function renderTask(){
   if (st.quiz) { $("task").innerHTML = h + words; return; }
   if (st.goalText) h += `<p><strong>${esc(st.goalText)}</strong></p>`;
   h += words;
-  if (st.predict) h += radios("pred", "Predict: " + st.predict.q + " Then press “Run 10 years” to check.", st.predict.opts, S.pred[st.key]);
+  if (st.predict) h += radios("pred", "Predict: " + st.predict.q + ` Then press “${st.runLabel || "Run 10 years"}” to check.`, st.predict.opts, S.pred[st.key]);
+  if (st.chance) {
+    if (st.chance === "single" || st.scene) h += `<div class="scene">${sceneSVG(L2, 2)}</div><p class="note">Before each run: a pair of owls in each barn, and 6 empty nest boxes.</p>`;
+    h += `<div class="controls"><div class="fixed">${st.chance === "single" ? "Set-up for every run: 100 hectares, 6 boxes, plus the two old barns." : "Each set is 20 runs of ten years. " + (st.sets.length > 1 ? "Sets: " + st.sets.map((t) => esc(t[1])).join("; ") + "." : "Set-up: 100 hectares, 6 boxes, plus the two old barns.")}</div></div>`;
+    h += `<div class="row"><button type="button" class="btn" id="run">${st.runLabel}</button></div><div id="hintout"></div>`;
+    $("task").innerHTML = h; return;
+  }
   h += `<div class="scene">${sceneSVG(o, 2)}</div><p class="note">Before: a pair of owls in each barn${o.boxes ? `, and ${o.boxes} empty nest boxes` : ""}.${o.road ? (o.screened ? " The road is screened by tall hedges." : " The road is open.") : ""}</p>`;
   let ctl = "";
   for (const c of st.controls) {
@@ -626,6 +812,9 @@ function renderTask(){
 
 /* ---- questions: one at a time, with feedback written for each option ---- */
 function context(st){
+  if (S.level === 1) { const c = {a:setOf("a"), a2:setOf("a2"), big:setOf("big"), small:setOf("small"), cut:setOf("cut")};
+    c.runs = SINGLE_SEEDS.slice(0, S.runs.again || 0).map((sd) => chanceRun(L2, sd).avg);
+    c.d1 = Math.abs(r1(c.a.mean) - r1(c.a2.mean)).toFixed(1); c.d2 = (r1(c.big.mean) - r1(c.a.mean)).toFixed(1); return c; }
   const c = {o: cur ? cur.o : settingsFor(st), now: cur ? cur.R.avg : 0, base: sim({grass:25, boxes:0, place:"far"}).avg};
   if (st.table === "grass") c.t = [[25,0],[25,6],[150,0],[150,6]].map(([g, b]) => sim({grass:g, boxes:b, place:"far"}).avg);
   if (st.table === "road") { const g = c.o.grass, b = c.o.boxes || 6;
@@ -650,14 +839,15 @@ function tableFor(st, c){
 function renderAfter(){
   const st = STEPS[S.step], box = $("after"); clearTimeout(timer);
   if (st.free || (!st.quiz && !S.ran[st.key])) { box.hidden = true; return; }
-  const need = st.need && cur ? st.need(cur.o) : "";
+  const left = st.minRuns ? st.minRuns - (S.runs[st.key] || 0) : 0;
+  const need = left > 0 ? `Run it ${left} more ${left === 1 ? "time" : "times"}. Each run is different.` : st.need && cur ? st.need(cur.o) : "";
   if (need) { box.innerHTML = `<div class="fb no">${esc(need)}</div>`; box.hidden = false; return; }
   const c = context(st), i = st.qs.findIndex((q) => !qDone(q));
   let h = "";
   if (i >= 0) {
     const q = st.qs[i], a = S.qa[q.id] || {};
     h += (i === 0 ? tableFor(st, c) : "") + `<span class="count"><strong>Question ${i + 1} of ${st.qs.length}</strong></span>`;
-    h += radios("q", q.q(c), q.opts.map((x) => x[0]), a.pick);
+    h += radios("q", q.q(c), q.opts.map((x) => ot(x, c)), a.pick, orderFor(q.id, q.opts.length));
     h += `<div class="row"><button type="button" class="btn" id="check">Check</button><button type="button" class="btn ghost" id="qhint">Hint</button><button type="button" class="btn ghost" id="reteach">Reteach</button>`;
     const ready = !!a.hintAt && Date.now() - a.hintAt >= 10000;   // Show answer comes 10 seconds after Hint is opened, with no countdown
     h += `<button type="button" class="btn ghost" id="show"${ready ? "" : " hidden"}>Show answer</button>`;
@@ -671,13 +861,14 @@ function renderAfter(){
     const q = st.qs[st.qs.length - 1];
     h += `<span class="count">Answers checked: ${st.qs.length} of ${st.qs.length}</span>`;
     if (st.idea) h += `<div class="idea"><b>Key idea: ${esc(st.idea[0])}</b>${esc(st.idea[1])}</div>`;
-    if (st.quiz) h += `<div class="fb"><strong>You have reached the end of Level 1.</strong> More levels are planned: chance and small populations, then competition and energy transfer. They are not built yet.</div>`;
+    if (st.extra) h += st.extra;
+    if (st.quiz) h += `<div class="fb">${LEVELS[S.level].end}</div>` + (LEVELS[S.level].next ? `<div class="row"><button type="button" class="btn" data-level="${LEVELS[S.level].next}">Go to ${LEVELS[LEVELS[S.level].next].name}</button></div>` : "");
     else h += `<div class="row"><button type="button" class="btn" id="next">${S.step === 4 ? "Continue to Apply the ideas" : "Continue to step " + (S.step + 2)}</button></div>`;
   }
   const lastQ = i > 0 ? st.qs[i - 1] : (i < 0 ? st.qs[st.qs.length - 1] : null), la = lastQ && S.qa[lastQ.id];
   if (la && S.justDone === lastQ.id) { const r = lastQ.opts.find((x) => x[1]), fb = typeof r[2] === "function" ? r[2](c) : r[2];
     const praise = la.shown ? "<strong>Answer shown.</strong>" : (window.KeystoneFeedback ? KeystoneFeedback.markup("correct", {key: lastQ.id, animate: S.fresh === lastQ.id}) : "<strong>Correct!</strong>");
-    h = `<div class="fb" id="fb" tabindex="-1">${praise} ${esc(r[0])}. ${esc(fb)}</div>` + h; S.fresh = null; }
+    h = `<div class="fb" id="fb" tabindex="-1">${praise} ${esc(ot(r, c))}. ${esc(fb)}</div>` + h; S.fresh = null; }
   box.innerHTML = h; box.hidden = false;
 }
 
@@ -726,7 +917,55 @@ function drawChart(R, showChicks, showGoal, prev){
     `<tr><th>Chicks</th>${R.chicks.map((v) => `<td>${v.toFixed(1)}</td>`).join("")}</tr>` +
     `<tr><th>Road deaths</th>${R.road.map((v) => `<td>${v.toFixed(1)}</td>`).join("")}</tr></table>`;
 }
+function dotPlot(sets){ // one row for each set; each dot is one run
+  const W = 340, L = 12, Rt = 12, rowH = 78, x = (v) => L + (W - L - Rt) * v / 8, H = sets.length * rowH + 30;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plots. ${sets.map((t) => `${t.lab}: mean ${f1(t.mean)} pairs, lowest ${q2(t.min)}, highest ${q2(t.max)}`).join(". ")}.">`;
+  sets.forEach((t, k) => { const y0 = k * rowH, base = y0 + rowH - 14, count = {};
+    let tall = 1; t.avgs.forEach((v) => { count[v] = (count[v] || 0) + 1; tall = Math.max(tall, count[v]); });
+    const gap = Math.min(9, 40 / tall), seen = {};
+    s += `<text x="${L}" y="${y0 + 13}" font-size="11" font-weight="700">${esc(t.lab)}</text>`;
+    s += `<line x1="${x(3)}" x2="${x(3)}" y1="${y0 + 20}" y2="${base}" stroke="var(--good)" stroke-dasharray="5 4"/><line x1="${L}" x2="${W - Rt}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+    t.avgs.forEach((v) => { seen[v] = (seen[v] || 0) + 1; s += `<circle cx="${x(v)}" cy="${base - 5 - (seen[v] - 1) * gap}" r="4" fill="var(--owl)" stroke="var(--surface)" stroke-width="1"/>`; });
+    s += `<path d="M${x(t.mean)},${base + 2} l-5,9 h10 z" fill="var(--ink)"/>`; });
+  const ay = sets.length * rowH;
+  for (let v = 0; v <= 8; v++) s += `<text x="${x(v)}" y="${ay + 10}" font-size="10" text-anchor="middle">${v}</text>`;
+  return s + `<text x="${W / 2}" y="${ay + 25}" font-size="10" text-anchor="middle">pairs (average over the last four years of a run)</text></svg>`;
+}
+function runChance(quiet){
+  const st = STEPS[S.step], single = st.chance === "single";
+  if (single && quiet !== true) { if ((S.runs[st.key] || 0) >= SINGLE_SEEDS.length) { say("You have used all eight runs."); return; } S.runs[st.key] = (S.runs[st.key] || 0) + 1; }
+  cur = {o:L2, R:null}; S.ran[st.key] = true; S.justDone = null;
+  const c = context(st), n = S.runs[st.key] || 0; let cmp = "", spoken = "";
+  const shown = (!single || n >= st.minRuns) && st.predict && S.pred[st.key] !== undefined;
+  if (shown) cmp += `<p class="cmp">You predicted: ${esc(st.predict.opts[S.pred[st.key]])}. ${S.pred[st.key] === st.predict.right ? "That matches the result." : "The result is different. The questions below help you work out why."}</p>`;
+  for (const id of ["scene", "scenecap"]) $(id).hidden = !single; $("mapbox").hidden = true; $("worked").hidden = true;
+  if (single) { const r = chanceRun(L2, SINGLE_SEEDS[n - 1]), before = n > 1 ? chanceRun(L2, SINGLE_SEEDS[n - 2]) : null;
+    $("result-h").textContent = "What happened in ten years";
+    $("headline").innerHTML = `Run ${n}: this land supported about <strong>${q2(r.avg)}</strong> ${r.avg === 1 ? "pair" : "pairs"}` + (r.avg >= 3 ? `<span class="pill yes">Goal met</span>` : `<span class="pill not">Goal not met</span>`);
+    cmp += `<p><strong>Your runs so far</strong> (average pairs over the last four years)</p><ol class="runs">${c.runs.map((v) => `<li>${q2(v)}</li>`).join("")}</ol>`;
+    const used = Math.min(r.last, 8);
+    $("scene").innerHTML = sceneSVG(L2, used); $("scenecap").textContent = `Year 10 of run ${n}: ${used} of 8 nest sites in use. Each owl face marks a nest site used by a pair.`;
+    drawChart({pairs:r.pairs, chicks:r.chicks, road:Array(10).fill(0)}, false, true, before ? before.pairs : null);
+    spoken = `Run ${n} ready. About ${q2(r.avg)} pairs.`;
+  } else { const sets = st.sets.map(([k, lab]) => Object.assign({lab}, setOf(k)));
+    $("result-h").textContent = sets.length > 1 ? "What happened in each set of 20 runs" : "What happened in 20 runs";
+    $("headline").innerHTML = st.head(c);
+    const COL = {mean:["Mean pairs", (t) => f1(t.mean)], lohi:["Lowest and highest", (t) => `${q2(t.min)} and ${q2(t.max)}`], range:["Range", (t) => q2(t.max - t.min)],
+      met:["Goal met", (t) => `${t.met} of 20 (${pct(t.met, 20)}%)`], lost:["Ended with no pairs", (t) => `${t.lost} of 20 (${pct(t.lost, 20)}%)`]}, cols = st.cols || ["mean", "lohi", "range", "met"];
+    cmp += `<div class="wide" tabindex="0" role="region" aria-label="Results for each set of 20 runs"><table><tr><th>Set of 20 runs</th>${cols.map((k) => `<th>${COL[k][0]}</th>`).join("")}</tr>` +
+      sets.map((t) => `<tr><th>${esc(t.lab)}</th>${cols.map((k) => `<td>${COL[k][1](t)}</td>`).join("")}</tr>`).join("") + `</table></div>`;
+    $("chart").innerHTML = dotPlot(sets);
+    $("chartlegend").innerHTML = `<span>● one run</span><span>▲ mean</span><span>dashed line: the goal, 3 pairs</span>`;
+    spoken = "Results ready. " + $("headline").textContent;
+  }
+  $("compare").innerHTML = cmp; $("result").hidden = false; renderAfter(); $("hintout").innerHTML = "";
+  if (quiet === true) return;
+  save(); say(spoken); $("result-h").focus({preventScroll:true});
+  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
 function runNow(quiet){
+  if (STEPS[S.step].chance) return runChance(quiet);
+  for (const id of ["scene", "scenecap", "mapbox", "worked"]) $(id).hidden = false; $("result-h").textContent = "What happened in ten years";
   const st = STEPS[S.step], o = settingsFor(st), sc = scenario(o), R = sim(o), prev = quiet === true ? null : S.prev;
   cur = {o, R}; S.ran[st.key] = true; S.justDone = null;
   let h = `This land supported about <strong>${f1(R.avg)}</strong> ${Math.abs(R.avg - 1) < 0.05 ? "pair" : "pairs"}`;
@@ -762,24 +1001,27 @@ function hint(){
 }
 
 /* ============================== events ============================== */
-function go(i){ S.step = clamp(i, 0, STEPS.length - 1); if (STEPS[S.step].key === "road") S.road = true;
+function go(i){ S.step = clamp(i, 0, STEPS.length - 1); S.at[S.level] = S.step; if (STEPS[S.step].key === "road") S.road = true;
   cur = null; S.justDone = null; $("result").hidden = true; renderSteps(); renderTask(); renderAfter(); save();
   $("task").scrollIntoView({block:"start"}); const h = $("task-h"); if (h) h.focus({preventScroll:true}); }
 function currentQ(){ const st = STEPS[S.step]; return st.qs ? st.qs.find((q) => !qDone(q)) : null; }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.step !== undefined) return go(+b.dataset.step);
+  if (b.dataset.level !== undefined) { S.at[S.level] = S.step; S.level = +b.dataset.level; STEPS = LEVELS[S.level].steps; go(S.at[S.level] || 0);
+    const on = document.querySelector(`#levels button[data-level="${S.level}"]`); if (b.closest("#levels") && on) on.focus({preventScroll:true}); return; }
   if (b.dataset.set) { let v = b.dataset.val; v = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v; S[b.dataset.set] = v; renderTask(); save();
     const again = document.querySelector(`button[data-set="${b.dataset.set}"][data-val="${b.dataset.val}"]`); if (again) again.focus({preventScroll:true}); return; }
   if (b.id === "restart") { $("again").innerHTML = `<span>This clears your answers for this level on this device.</span><button type="button" class="btn" id="restart-yes">Clear and start again</button><button type="button" class="btn ghost" id="restart-no">Cancel</button>`; $("restart-yes").focus(); return; }
-  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { S = FRESH(); save(); go(0); }
+  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
+      if (S.level === 0) Object.assign(S, {grass:25, boxes:0, place:"far", road:false, screened:false, prev:null}); save(); go(0); }
     $("again").innerHTML = `<button type="button" class="btn ghost" id="restart">Start this level again</button>`; return; }
   if (b.id === "run") return runNow();
   if (b.id === "hint") return hint();
   if (b.id === "next") return go(S.step + 1);
   const q = currentQ(); if (!q) return;
   const a = S.qa[q.id] = S.qa[q.id] || {};
-  if (b.id === "check") { if (a.pick === undefined) { say("Choose an answer first."); return; } a.checked = true; if (q.opts[a.pick][1]) { a.right = true; S.justDone = q.id; S.fresh = q.id; } }
+  if (b.id === "check") { if (a.pick === undefined) { say("Choose an answer first."); return; } a.checked = true; S.justDone = null; if (q.opts[a.pick][1]) { a.right = true; S.justDone = q.id; S.fresh = q.id; } }
   if (b.id === "qhint") a.hintAt = a.hintAt || Date.now();
   if (b.id === "reteach") a.reteach = true;
   if (b.id === "show") { a.shown = true; S.justDone = q.id; }
@@ -792,7 +1034,8 @@ document.addEventListener("change", (e) => { const t = e.target, st = STEPS[S.st
   if (t.name === "q") { const q = currentQ(); if (q) { const a = S.qa[q.id] = S.qa[q.id] || {}; a.pick = +t.value; a.checked = false; } } });
 function start(){
   try { const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (saved && typeof saved.step === "number" && saved.step < STEPS.length) S = Object.assign(FRESH(), saved, {justDone:null, fresh:null}); } catch (e) { $("save-warning").hidden = false; }
+    if (saved && typeof saved.step === "number") { const lv = saved.level === 1 ? 1 : 0;
+      if (saved.step < LEVELS[lv].steps.length) { S = Object.assign(FRESH(), saved, {level:lv, justDone:null, fresh:null}); STEPS = LEVELS[lv].steps; } } } catch (e) { $("save-warning").hidden = false; }
   renderSteps(); renderTask();
   const st = STEPS[S.step]; if (!st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
 }
