@@ -155,22 +155,26 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .figcard .player{margin-top:.4rem}
 .figcard .cap{margin:.5rem 0 0}
 .figcard #gate{margin:.6rem 0 0}
+body[data-board="ocr"] .aqa-only,body:not([data-board="ocr"]) .ocr-only{display:none!important}
 
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
 </head>
-<body data-tc="a6">
+<body data-tc="a6" data-board="aqa">
+<script>if(new URLSearchParams(location.search).get("board")==="ocr"){document.body.dataset.board="ocr";document.title=document.title.replace(" – ",", OCR A – ");}</script>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
   </div>
 </header>
+<script>if(document.body.dataset.board==="ocr"){const b=document.querySelector("a.brand");b.href="/teaching/simulations/";b.setAttribute("aria-label","OCR A A-level Biology, models and simulations");b.querySelector(".btxt").lastChild.textContent="OCR A Biology";}</script>
 <main id="main" class="wrap" tabindex="-1">
-  <p><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
-  <p class="spec">AQA A-level Biology · 3.6.2.2 · Topic 6</p>
+  <p><span class="aqa-only"><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · </span><a href="/teaching/simulations/">Models and simulations</a></p>
+  <p class="spec aqa-only">AQA A-level Biology · 3.6.2.2 · Topic 6</p>
+  <p class="spec ocr-only">OCR A-level Biology A · 5.1.3(d) · Module 5</p>
   <h1>Cholinergic synapse: step by step</h1>
   <p class="lead">Follow a nerve impulse across a synapse.</p>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
@@ -201,10 +205,11 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 </ul>
   <div id="checked" aria-live="polite"></div>
   <p class="spec">Progress is saved on this device.</p>
-  <details class="resource-links"><summary>Related teaching and questions</summary><p><a href="/alevel/summation/">Summation and inhibitory synapses model</a> · <a href="/alevel/#catchup-a6-synapse">Synapse teaching</a> · <a href="/alevel/#lesson-a6-synapse">Topic questions</a> · <a href="/alevel/muscle-contraction/">Muscle contraction model (neuromuscular junction)</a></p></details>
+  <p class="ocr-only"><a href="/alevel/summation/?board=ocr">Summation and inhibitory synapses</a></p>
+  <details class="resource-links aqa-only"><summary>Related teaching and questions</summary><p><a href="/alevel/summation/">Summation and inhibitory synapses model</a> · <a href="/alevel/synapse-drugs/">Drug effects at a synapse</a> · <a href="/alevel/#catchup-a6-synapse">Synapse teaching</a> · <a href="/alevel/#lesson-a6-synapse">Topic questions</a> · <a href="/alevel/muscle-contraction/">Muscle contraction model (neuromuscular junction)</a></p></details>
   <details class="limits"><summary>What this model shows and leaves out</summary>
     <p>This is a simplified model, not to scale. A real synapse has many more vesicles, channels and receptors, and the ions and acetylcholine move at random rather than along set paths. The glow shows the change in membrane potential (depolarisation); it is not a substance moving. The mitochondria that supply ATP are not drawn, and the calcium ions are not shown once the vesicles have fused.</p>
-    <p>The model shows an excitatory cholinergic synapse. Summation and inhibitory synapses have <a href="/alevel/summation/">their own model</a>. The effects of drugs and toxins are not in it yet. The neuromuscular junction in the <a href="/alevel/muscle-contraction/">muscle contraction model</a> works in the same way.</p>
+    <p>The model shows an excitatory cholinergic synapse. Summation and inhibitory synapses have their own model.<span class="aqa-only"> So do <a href="/alevel/synapse-drugs/">drug effects</a>. The neuromuscular junction in the <a href="/alevel/muscle-contraction/">muscle contraction model</a> works in the same way.</span></p>
   </details>
 </main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -322,11 +327,25 @@ const QS={
   ["Calcium ions would stop entering the synaptic knob, so no more acetylcholine is released.","Calcium ions enter the presynaptic neurone when an action potential arrives. They do not respond to what is in the cleft."]]}
 };
 
+/* ---------- OCR A (?board=ocr): only the words that differ; the drawing, steps and questions are shared ---------- */
+const OCR=document.body.dataset.board==="ocr";
+if(OCR){
+ const tip={0:"The gap is the synaptic cleft. \u201cSynapse\u201d alone does not name it.",
+  2:"Write \u201ccalcium ions\u201d or Ca\u00b2\u207a, not \u201ccalcium\u201d. They go into the synaptic knob, not out of it.",
+  3:"Write that vesicles \u201cfuse with\u201d the presynaptic membrane. Vesicles do not cross the synaptic cleft.",
+  4:"Exocytosis releases the neurotransmitter. The vesicles are not released.",
+  6:"Call it a receptor. \u201cActive site\u201d belongs to an enzyme.",
+  7:"Say what happens to the membrane: sodium ions enter, so the inside becomes less negative (depolarisation)."};
+ for(const k in tip)STEPS[k].tip=tip[k];
+ QS[2].opts[1][1]="The concentration of calcium ions is lower inside the knob, so they diffuse in, not out.";
+ QS[3].opts[0][1]="Calcium ions cause vesicles containing acetylcholine to move to, and fuse with, the presynaptic membrane.";
+}
+
 /* ---------- state ---------- */
 const A={k:0,p:1,play:false,gate:false,mode:"learn"};   /* Play and Next step both play one step and stop at its end */
 const runDone={};
 let ST={checked:{}};
-const SKEY="nj-synapse-v1";
+const SKEY=OCR?"nj-synapse-ocr-v1":"nj-synapse-v1";
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.checked)ST.checked=d.checked;}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify(ST));$("#save-warning").hidden=true;}catch(e){$("#save-warning").hidden=false;}}
 
@@ -547,7 +566,7 @@ function checkGate(){
  box.querySelectorAll(".opt").forEach(l=>{const v=+l.querySelector("input").value;l.classList.add("out");l.querySelector("input").disabled=true;
   if(v===0){l.classList.add("right");l.querySelector(".mark").textContent="Correct answer";}
   if(v===gateSel&&v!==0){l.classList.add("wrong");l.querySelector(".mark").textContent="Your answer";}});
- $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p>${q.opts[0][1]}</p><p><a href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}<p><button type="button" class="btn primary" id="gcont">Continue</button></p></div>`;
+ $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p>${q.opts[0][1]}</p>${OCR?"":`<p><a href="/alevel/#catchup-a6-synapse" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}`}<p><button type="button" class="btn primary" id="gcont">Continue</button></p></div>`;
  $("#grow").hidden=true;
  $("#gcont").onclick=endGate;
  renderList();ui();

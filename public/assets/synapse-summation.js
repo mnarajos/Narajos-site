@@ -1,6 +1,6 @@
 /* Summation and inhibitory synapses: one shared model for every course that needs it.
-   The page sets the course: <main data-board="aqa" data-store="...">. The drawing, the graph and the steps are the same for
-   every exam board; BOARDS holds only the words that differ. See docs/summation-simulation.md before adding a board. */
+   The link sets the board (?board=ocr for OCR A). The drawing, the graph and the steps are the same for every exam board;
+   BOARDS holds only the words that differ. Controls are in step-model.js. See docs/summation-simulation.md. */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
@@ -8,8 +8,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ez=t=>t*t*(3-2*t);
 const n1=v=>Math.round(v*10)/10;
-const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const MAIN=$("main"),BOARD=MAIN.dataset.board||"aqa",KEY=MAIN.dataset.store||"narajos-summation-"+BOARD;
+const BOARD=StepModel.board;
 
 const C={ach:"#aa4554",achS:"#6e2230",na:"#1f5fa8",naS:"#143f70",cl:"#a8327e",clS:"#6d1c50",nt:"#b5702a",ntS:"#6f3f0f",glow:"#e8a317",ink:"#14232b",trace:"#1f5a75"};
 
@@ -48,7 +47,10 @@ const QS={
   ["The threshold is reached, because chloride ions add to the depolarisation.","Chloride ions are negative, so they work against the depolarisation."]]}
 };
 /* Words that differ between exam boards: BOARDS.<board>={tips:{<step index>:"..."}}. AQA uses the words above. */
-const BOARDS={aqa:{}};
+const BOARDS={aqa:{},ocr:{tips:{
+ 0:"Acetylcholine binds to a receptor. Never write \u201cactive site\u201d for a receptor.",
+ 3:"GABA works in this way: it opens chloride ion channels in the postsynaptic membrane.",
+ 4:"Finish the explanation: not enough sodium ions enter, so the threshold is not reached."}}};
 const words=BOARDS[BOARD]||{};
 if(words.tips)Object.keys(words.tips).forEach(k=>{STEPS[k].tip=words.tips[k];});
 
@@ -69,14 +71,14 @@ function mv(k,t){
  return REST;
 }
 
-/* ---------- geometry (viewBox 0 0 620 620) ---------- */
-const VBFULL="0 0 620 620",VBPIN="0 0 620 338";
+/* ---------- geometry (viewBox 0 0 620 630) ---------- */
+const VBFULL="0 0 620 630",VBPIN="0 0 620 338";
 const X={A:112,B:308,C:504},HW=66,SY0=68,BY=106,PY=194,FY=236;     /* centres, bulb half width, top of the axon, bulb top, presynaptic face, postsynaptic face */
 const bulb=x=>`M${x-13} ${SY0}V${BY-8}C${x-13} ${BY+6} ${x-HW} ${BY+2} ${x-HW} ${BY+44}V${PY-18}Q${x-HW} ${PY} ${x-HW+18} ${PY}H${x+HW-18}Q${x+HW} ${PY} ${x+HW} ${PY-18}V${BY+44}C${x+HW} ${BY+2} ${x+13} ${BY+6} ${x+13} ${BY-8}V${SY0}`;
 const POST=`M640 262H602C592 262 590 ${FY} 574 ${FY}H42Q18 ${FY} 18 260V308Q18 332 42 332H574C590 332 592 306 602 306H640`;
 const NOTCH=22,CHW=42;                                              /* receptor pocket spacing and receptor half width */
 /* graph */
-const GX=112,GW=496,GT=374,VT=-45,VB=-80,SC=5.6;
+const GX=112,GW=496,GT=384,VT=-45,VB=-80,SC=5.6;
 const gy=v=>GT+(VT-v)*SC,gx=t=>GX+GW*t/SPAN;
 
 /* ---------- drawing ---------- */
@@ -141,127 +143,39 @@ const SVGS=`<defs><clipPath id="plot"><rect x="${GX}" y="${GT}" width="${GW}" he
  `<path d="M${GX} ${GT}V${gy(VB)}H${GX+GW}" fill="none" stroke="${C.ink}" stroke-width="2.4"/>`+
  TICKS.map(v=>`<path d="M${GX-7} ${n1(gy(v))}H${GX}" stroke="${C.ink}" stroke-width="2"/><text x="${GX-11}" y="${n1(gy(v)+10)}" text-anchor="end" fill="${C.ink}">\u2212${-v}</text>`).join("")+
  `<text id="thl" x="${GX+GW}" y="${n1(gy(THR)+27)}" text-anchor="end" fill="#a3221a">threshold</text><text x="${GX+GW/2}" y="${n1(gy(VB)+32)}" text-anchor="middle" fill="${C.ink}">time</text>`+
- `<text transform="translate(26 ${n1((GT+gy(VB))/2)}) rotate(-90)" text-anchor="middle" fill="${C.ink}">potential (mV)</text>`+
+ `<text x="8" y="367" fill="${C.ink}">membrane potential (mV)</text>`+
  `<path id="trace" fill="none" stroke="${C.trace}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"/><circle id="dot" r="6.5" fill="${C.trace}"/><text id="apl" fill="${C.ink}">action potential</text></g>`;
 
-/* ---------- state, saving ---------- */
-const A={k:0,p:0,play:false,gate:false,mode:"learn"};
-const runDone={};
-let ST={checked:{}};
-try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.checked&&typeof r.checked==="object")ST={checked:r.checked};}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));$("#save-warning").hidden=true;}catch(e){$("#save-warning").hidden=false;}}
-
-/* ---------- questions ---------- */
-let gateSel=-1,gateChecked=false;
-function padPin(){document.documentElement.style.scrollPaddingTop=$("#pin").classList.contains("on")?($("#pin").offsetHeight+12)+"px":"";}
-function pinCrop(on){$("#pin").classList.toggle("on",on);$("#ssvg").setAttribute("viewBox",on?VBPIN:VBFULL);$("#graph").style.display=on?"none":"";padPin();}
-window.addEventListener("resize",padPin);
-function showGate(){
- const q=A.mode==="test"?QS[A.k]:null,box=$("#gate");
- if(!A.gate||!q){box.hidden=true;box.innerHTML="";box.dataset.q="";pinCrop(false);return;}
- if(box.dataset.q===q.id&&!box.hidden)return;
- gateSel=-1;gateChecked=false;box.dataset.q=q.id;box.hidden=false;
- box.innerHTML=`<fieldset class="q"><legend><span class="badge">Predict first</span><br>${q.stem}</legend><div id="gopts">`+
-  q.order.map(oi=>`<label class="opt"><input type="radio" name="gq" value="${oi}"><span class="otext">${q.opts[oi][0]}<span class="mark"></span></span></label>`).join("")+
-  `</div><div class="row" id="grow"><button type="button" class="btn primary" id="gcheck" disabled>Check</button></div><div id="gfb" aria-live="polite"></div></fieldset>`;
- box.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{gateSel=+i.value;$("#gcheck").disabled=gateChecked;}));
- $("#gcheck").onclick=checkGate;
- pinCrop(true);
-}
-function checkGate(){
- if(gateSel<0||gateChecked)return;const q=QS[A.k],ok=gateSel===0;gateChecked=true;
- ST.checked[q.id]=true;save();runDone[q.id]=true;
- $("#gate").querySelectorAll(".opt").forEach(l=>{const i=l.querySelector("input"),v=+i.value;l.classList.add("out");i.disabled=true;
-  if(v===0){l.classList.add("right");l.querySelector(".mark").textContent="Correct answer";}
-  if(v===gateSel&&v!==0){l.classList.add("wrong");l.querySelector(".mark").textContent="Your answer";}});
- $("#gfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${q.opts[gateSel][1]}</p>${ok?"":`<p>${q.opts[0][1]}</p><p><a href="${MAIN.dataset.lesson}" target="_blank" rel="noopener noreferrer">Revise this in the lesson (opens in a new tab)</a></p>`}<p><button type="button" class="btn primary" id="gcont">Continue</button></p></div>`;
- $("#grow").hidden=true;$("#gcont").onclick=endGate;
- renderList();ui();
- try{$("#gcont").focus({preventScroll:true});}catch(e){}
-}
-function endGate(){
- A.gate=false;A.play=true;if(RM){A.p=1;A.play=false;}
- $("#gate").dataset.q="";refresh();
- try{$(".figcard").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});$("#snext").focus({preventScroll:true});}catch(e){}
-}
-function renderList(){
- const ids=Object.keys(QS).map(k=>QS[k]).filter(q=>ST.checked[q.id]);
- $("#checked").innerHTML=ids.length?`<p><b>Answers checked:</b></p><ul>${ids.map(q=>`<li>${q.stem}</li>`).join("")}</ul>`:"";
+/* ---------- OCR A: a data question at the end of Test yourself (OCR sets tables of membrane potentials) ---------- */
+const DATA={id:"q-data",intro:"Neurones P, Q and R each form a synapse with neurone S. The resting potential of S is \u221270 mV and its threshold is \u221255 mV. A 1 means that the neurone sent one impulse. All the impulses in a recording were sent at the same time.",
+ rows:[[1,0,0,"\u221264"],[0,1,0,"\u221263"],[0,0,1,"\u221275"],[1,1,0,"+39"],[1,1,1,"\u221262"]],
+ stem:"Which conclusion do the data support?",order:[2,0,3,1],opts:[
+  ["R is inhibitory, and recording 4 shows spatial summation.","In recording 3 the potential of S becomes more negative than \u221270 mV, so R is inhibitory. In recording 4, P and Q together reach the threshold, although neither did alone."],
+  ["R is inhibitory, and recording 4 shows temporal summation.","Temporal summation is several impulses from one neurone. In recording 4, two neurones each send one impulse."],
+  ["R is excitatory, and recording 4 shows spatial summation.","Look at recording 3. With R alone, the potential of S changes from \u221270 mV to \u221275 mV, which is further from the threshold."],
+  ["P is inhibitory, and recording 5 shows spatial summation.","Look at recording 1. With P alone, the potential of S changes from \u221270 mV to \u221264 mV, which is nearer to the threshold."]]};
+function openData(){
+ const b=$("#data");b.hidden=false;let sel=-1;
+ b.innerHTML=`<h2>Use the data</h2><p>${DATA.intro}</p><table><caption class="sr-only">Impulses sent by P, Q and R, and the potential of S</caption><thead><tr><th scope="col">Recording</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">Potential of S furthest from rest (mV)</th></tr></thead><tbody>${DATA.rows.map((r,i)=>`<tr><th scope="row">${i+1}</th>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`+
+  `<fieldset class="q"><legend>${DATA.stem}</legend>${DATA.order.map(i=>`<label class="opt"><input type="radio" name="dq" value="${i}"><span class="otext">${DATA.opts[i][0]}<span class="mark"></span></span></label>`).join("")}<div class="row"><button type="button" class="btn primary" id="dcheck" disabled>Check</button></div><div id="dfb" aria-live="polite"></div></fieldset>`;
+ b.querySelectorAll("input").forEach(i=>i.onchange=()=>{sel=+i.value;$("#dcheck").disabled=false;});
+ $("#dcheck").onclick=()=>{
+  const ok=sel===0;
+  b.querySelectorAll(".opt").forEach(l=>{const i=l.querySelector("input"),v=+i.value;l.classList.add("out");i.disabled=true;if(v===0){l.classList.add("right");l.querySelector(".mark").textContent="Correct answer";}else if(v===sel){l.classList.add("wrong");l.querySelector(".mark").textContent="Your answer";}});
+  $("#dfb").innerHTML=`<div class="fb ${ok?"good":"bad"} new"><h3>${ok?"Yes":"Not quite"}</h3><p>${DATA.opts[sel][1]}</p>${ok?"":`<p>${DATA.opts[0][1]}</p>`}</div>`;$("#dcheck").parentNode.hidden=true;
+ };
+ b.scrollIntoView({block:"start"});b.focus({preventScroll:true});
 }
 
-/* ---------- controls: Play and Next step each play one step, then wait ---------- */
-function refresh(){draw();say();showGate();ui();}
-function run(){A.play=true;if(RM){A.p=1;A.play=false;}}
-function arrive(k){
- A.k=k;A.p=0;const q=A.mode==="test"?QS[k]:null;
- if(q&&!runDone[q.id]){A.gate=true;A.play=false;}else{A.gate=false;run();}
-}
-function toNext(){
- if(A.gate)return;
- if(A.p===0&&!A.play)run();
- else if(A.p<1){A.p=1;A.play=false;}
- else if(A.k<STEPS.length-1)arrive(A.k+1);
- refresh();
-}
-function toBack(){
- A.play=false;
- if(!A.gate&&A.p>0&&(A.p<1||A.k===0))A.p=0;else if(A.k>0){A.k--;A.p=1;}
- A.gate=false;refresh();
-}
-function toPlay(){if(A.gate)return;if(A.play)A.play=false;else{if(A.p>=1)A.p=0;run();}refresh();}
-function restart(){A.k=0;A.p=0;A.play=false;A.gate=false;for(const id in runDone)delete runDone[id];}
-function toReset(){restart();refresh();}
-function jump(k){A.k=k;A.p=1;A.play=false;A.gate=false;refresh();}
-function setMode(m){
- if(m===A.mode)return;
- A.mode=m;restart();refresh();
- try{$(".figcard").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});}catch(e){}
-}
-function ui(){
- const b=$("#splay");b.innerHTML=`<span class="pi" aria-hidden="true">${A.play?"\u23f8":"\u25b6"}</span>${A.play?"Pause":"Play"}`;b.setAttribute("aria-label",A.play?"Pause":"Play");
- b.disabled=A.gate;
- $("#sback").disabled=A.k===0&&A.p===0;
- $("#snext").disabled=A.gate||(A.k===STEPS.length-1&&A.p>=1);
- document.querySelectorAll("#jump button").forEach((x,i)=>x.setAttribute("aria-current",i===A.k?"step":"false"));
- document.querySelectorAll("#modes button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===A.mode?"true":"false"));
- $("#mnote").textContent=A.mode==="learn"?"Watch each step and read what it shows.":"Predict what happens next, then watch it.";
-}
-let lastCap="",lastBan="";
-function say(){
- const s=STEPS[A.k],n=`Step ${A.k+1} of ${STEPS.length}`,t=A.gate?"Predict what happens next":s.t,end=A.mode==="learn"&&A.k===STEPS.length-1&&A.p>=1;
- const html=A.gate?`<h3 class="sr-only">${n}: predict what happens next</h3>`:`<h3 class="sr-only">${n}: ${s.t}</h3><p>${s.c}</p><p class="tip"><b>Exam tip:</b> ${s.tip}</p>`+(end?`<p class="endcta"><button type="button" class="btn primary" id="totest">Test yourself</button></p>`:"");
- $("#scap").classList.toggle("short",A.gate);
- if(html!==lastCap){lastCap=html;$("#scap").innerHTML=html;}
- const tp=$("#scap .tip");if(tp)tp.classList.toggle("on",A.p>=1);
- $("#bn").textContent=n;$("#bt").textContent=t;
- const bars=$("#bar").children;for(let i=0;i<bars.length;i++)bars[i].className=i<A.k?"on":i===A.k?"cur":"";
- const key=n+t;if(lastBan&&key!==lastBan&&!RM){const b=$("#banner");b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash");}lastBan=key;
- $("#ssvg").setAttribute("aria-label",A.gate?`Synapses on one postsynaptic neurone, step ${A.k+1} of ${STEPS.length}: waiting for your prediction.`:`Synapses on one postsynaptic neurone with a graph of its membrane potential, step ${A.k+1} of ${STEPS.length}: ${s.t}.`);
-}
-function draw(){
- const f=frame(A.k,A.p);
+function drawStep(k,p){
+ const f=frame(k,p);
  $("#gpre").innerHTML=f.pre;$("#gpost").innerHTML=f.post;$("#gmol").innerHTML=f.g;$("#apg").setAttribute("opacity",n1(f.ap*100)/100);
  $("#glab").innerHTML=f.shown.map(n=>{const c=n==="C",col=c?"#6b4112":"#4d3566";return `<text x="${X[n]}" y="28" text-anchor="middle" fill="${col}">neurone ${n}</text><text x="${X[n]}" y="58" text-anchor="middle" fill="${col}">${c?"inhibitory":"excitatory"}</text>`;}).join("");
- $("#trace").setAttribute("d",tracePath(A.k,f.t));
- const v=mv(A.k,f.t),d=$("#dot");d.setAttribute("cx",n1(gx(f.t)));d.setAttribute("cy",n1(gy(v)));d.setAttribute("opacity",v>VT||v<VB?0:1);
- const l=$("#apl");if(f.fired){const q=apLabel(A.k);l.setAttribute("x",n1(q[0]));l.setAttribute("text-anchor",q[1]);l.setAttribute("y",GT+24);l.style.display="";}else l.style.display="none";
+ $("#trace").setAttribute("d",tracePath(k,f.t));
+ const v=mv(k,f.t),d=$("#dot");d.setAttribute("cx",n1(gx(f.t)));d.setAttribute("cy",n1(gy(v)));d.setAttribute("opacity",v>VT||v<VB?0:1);
+ const l=$("#apl");if(f.fired){const q=apLabel(k);l.setAttribute("x",n1(q[0]));l.setAttribute("text-anchor",q[1]);l.setAttribute("y",GT+24);l.style.display="";}else l.style.display="none";
 }
-let last=0;
-function tick(ts){
- const dt=last?Math.min(ts-last,100):0;last=ts;
- if(A.play&&A.p<1){A.p=Math.min(1,A.p+dt/STEPS[A.k].dur);if(A.p>=1){A.play=false;say();ui();}draw();}
- requestAnimationFrame(tick);
-}
-function build(){
- $("#ssvg").innerHTML=SVGS;
- $("#bar").innerHTML=STEPS.map(()=>"<i></i>").join("");
- $("#jump").innerHTML=STEPS.map((s,i)=>`<li><button type="button" class="chip" data-k="${i}" aria-label="Go to step ${i+1}: ${s.t}">${i+1}</button></li>`).join("");
- document.querySelectorAll("#jump button").forEach(b=>b.onclick=()=>jump(+b.dataset.k));
- document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
- $("#scap").addEventListener("click",e=>{if(e.target&&e.target.id==="totest")setMode("test");});
- $("#sback").onclick=toBack;$("#snext").onclick=toNext;$("#splay").onclick=toPlay;$("#sreset").onclick=toReset;
- renderList();refresh();requestAnimationFrame(tick);
-}
-window.__sum={A,STEPS,QS,SPAN,REST,THR,X,mv,summed,molAt,ionAt,openF,BOARD,at:(k,p)=>{A.k=k;A.p=p;A.play=false;A.gate=false;refresh();}};
-build();
+const M=StepModel({steps:STEPS,questions:QS,store:BOARD==="ocr"?"narajos-ocr-a-summation":"narajos-alevel-summation",lesson:BOARD==="ocr"?"":"/alevel/#catchup-a6-summation",
+ alt:"Synapses on one postsynaptic neurone with a graph of its membrane potential",full:VBFULL,pin:VBPIN,svg:SVGS,draw:drawStep,after:BOARD==="ocr"?{label:"Use the data",open:openData}:null});
+window.__sum=Object.assign(M,{SPAN,REST,THR,X,mv,summed,molAt,ionAt,openF,BOARD});
 })();

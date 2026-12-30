@@ -456,5 +456,17 @@ try {
   assert(foc.top>=foc.pinBottom-1,`a focused answer is not hidden under the pinned drawing (${foc.top} v ${foc.pinBottom}) at ${width}px`);
   await p.close();
  }
+ // OCR A (?board=ocr): the same ten steps with OCR A's header, tips and saved progress, and no AQA words or lesson links.
+ {
+  const ctx3=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),p3=await ctx3.newPage();
+  await p3.goto(base+PATH+'?board=ocr');await p3.waitForFunction(()=>window.__syn);
+  const text=[];for(let k=0;k<10;k++){await p3.evaluate(k=>window.__syn.at(k,1),k);text.push(await p3.locator('body').innerText());}
+  assert.match(text[0],/OCR A-level Biology A · 5\.1\.3\(d\)/);assert(!/AQA/.test(text.join(' ')),'no AQA wording for OCR A');assert.match(text[4],/Exocytosis releases the neurotransmitter/);
+  assert(!/AQA/.test(await p3.evaluate(()=>JSON.stringify(window.__syn.QS))),'no AQA wording in the OCR A feedback');
+  assert.equal(await p3.locator('a[href^="/alevel/#"]:visible').count(),0);assert.equal(await p3.locator('a[href="/alevel/summation/?board=ocr"]:visible').count(),1);
+  await toTest(p3);await p3.evaluate(()=>window.__syn.at(1,1));await p3.locator('#snext').click();await p3.locator('#gate input[value="1"]').check();await p3.locator('#gcheck').click();
+  assert.equal(await p3.locator('#gfb a').count(),0);assert.deepEqual(await p3.evaluate(()=>[!!localStorage.getItem('nj-synapse-ocr-v1'),!!localStorage.getItem('nj-synapse-v1')]),[true,false]);
+  await ctx3.close();
+ }
  console.log('synapse simulation checks passed');
 } finally { await browser.close(); server.close(); }
