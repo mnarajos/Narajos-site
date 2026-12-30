@@ -10,7 +10,7 @@
 body.course-ks3 {
   --skin-popup-radius: 26px;
   --skin-popup-edge: 4px;
-  --skin-accent: #8a4300;
+  --skin-accent: #984f09;
   --skin-accent-soft: #fdefc4;
   --skin-on-accent: #fff;
   --skin-bg: #fff1cc;
@@ -20,7 +20,7 @@ body.course-ks3 {
   --skin-radius-panel: 22px;
   --skin-radius-option: 16px;
   --skin-radius-control: 999px;
-  --skin-header-bg: #8a4300;
+  --skin-header-bg: #984f09;
   --skin-header-ink: #fff;
   --skin-heading-font: Fredoka, "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -31,7 +31,7 @@ body.course-ks3 {
 body.course-gcse {
   --skin-popup-radius: 10px;
   --skin-popup-edge: 4px;
-  --skin-accent: #47640f;
+  --skin-accent: #426e13;
   --skin-accent-soft: #edf3dc;
   --skin-on-accent: #fff;
   --skin-bg: #faf9f6;
@@ -41,7 +41,7 @@ body.course-gcse {
   --skin-radius-panel: 8px;
   --skin-radius-option: 6px;
   --skin-radius-control: 6px;
-  --skin-header-bg: #47640f;
+  --skin-header-bg: #426e13;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -55,7 +55,7 @@ body.course-gcse[data-sci="p"] { --skin-accent: #0b4f9c; --skin-accent-soft: #e3
 body.course-alevel {
   --skin-popup-radius: 12px;
   --skin-popup-edge: 2px;
-  --skin-accent: #0a5a55;
+  --skin-accent: #2c6958;
   --skin-accent-soft: #e2f0ec;
   --skin-on-accent: #fff;
   --skin-bg: #faf9f6;
@@ -65,7 +65,7 @@ body.course-alevel {
   --skin-radius-panel: 8px;
   --skin-radius-option: 8px;
   --skin-radius-control: 8px;
-  --skin-header-bg: #0a5a55;
+  --skin-header-bg: #2c6958;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 700;
@@ -76,7 +76,7 @@ body.course-alevel {
 body.course-human-biology {
   --skin-popup-radius: 12px;
   --skin-popup-edge: 2px;
-  --skin-accent: #263750;
+  --skin-accent: #3f6182;
   --skin-accent-soft: #fbe8de;
   --skin-on-accent: #fff;
   --skin-bg: #f6f8fa;
@@ -86,7 +86,7 @@ body.course-human-biology {
   --skin-radius-panel: 8px;
   --skin-radius-option: 8px;
   --skin-radius-control: 8px;
-  --skin-header-bg: #263750;
+  --skin-header-bg: #3f6182;
   --skin-header-ink: #fff;
   --skin-heading-font: "Source Sans 3", Poppins, system-ui, sans-serif;
   --skin-heading-weight: 600;
