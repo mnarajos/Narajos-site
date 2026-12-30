@@ -96,11 +96,23 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .q .txt{font-size:1.02rem}
 .q .opts{margin:4px 0 0;padding:0;list-style:none;font-size:.95rem}
 .q .ans{margin-top:6px;font-size:.92rem}
+.results.noans .q .ans{display:none}
+.ans .points{margin:0;padding:0;list-style:none;font-weight:700}.ans .points li{padding-left:1.05em;position:relative;margin:.12em 0}.ans .points li::before{content:"";position:absolute;left:.15em;top:.55em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.55}
+.ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.yearhead{display:flex;align-items:center;gap:.4em;margin:0 0 8px}.yearhead h2{margin:0}
+.course{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);white-space:nowrap}
+.btn.icon{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink)}
+[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tip{position:fixed;z-index:1000;max-width:min(260px,calc(100vw - 16px));padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:.85rem;font-weight:600;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip[hidden]{display:none}
 .chip.flag{background:var(--gold);color:#1d1300;font-weight:700}
-.chip.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
+.chip.chip.triple{background:#fde7cf;border:1px solid #e8792b;color:#8a4a12;font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}}
+:root[data-theme="dark"] .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}
+.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
 .chip.fmt{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .chip svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
 .chip.c-need{background:var(--need-bg);color:var(--need);font-weight:700}
@@ -216,7 +228,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 .actions .btn,.action-menu summary{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .actions svg{width:17px;height:17px;flex:none}
 .actions .action-icon{width:44px;padding:0}
-.actions .btn:not(.solid):hover,.action-menu summary:hover{background:var(--brand-soft)}
+@media(hover:hover){.actions .btn:not(.solid):hover,.action-menu summary:hover{background:var(--brand-soft)}}
 .copy-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:5px;align-items:stretch}
 .copy-pair .btn{font-size:.85rem;padding:6px 9px}
 .action-menu{position:relative;border:0;padding:0}
@@ -301,7 +313,8 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 @media(max-width:860px){.print-menu .action-panel{left:auto;right:0}}
 @media(max-width:640px){
   header.brand{flex-wrap:nowrap;padding:9px 14px}header.brand a.narajos-home span{display:none}
-  .sumbar .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .sumbar .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .actions .print-menu summary{width:100%;box-sizing:border-box}
   .actions #newset{position:absolute;top:0;right:4px;border:0;background:none;min-height:44px;padding-inline:8px;margin:0}
   .actions .btn{font-size:.8rem;padding-inline:4px;gap:4px;margin-top:0;min-width:0}
   .actions #copyq span,.actions #copyms span{white-space:normal;text-align:left;line-height:1.1}
@@ -326,7 +339,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <h2 id="year-heading">Year</h2>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -395,8 +408,9 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="total" id="total" role="status"></div>
       <div class="actions">
         <button type="button" class="btn" id="newset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg><span>New set</span></button>
-        <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
-        <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
+        <button type="button" class="btn icon" id="showans" aria-pressed="true" aria-label="Answers" data-tip="Hide answers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button type="button" class="btn icon" id="copyq" aria-label="Copy questions" data-tip="Copy questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="M11.9 11.6a1.7 1.7 0 1 1 2.4 1.6c-.5.3-.8.6-.8 1.2M13.5 16.9v.1"/></svg></button>
+        <button type="button" class="btn icon" id="copyms" aria-label="Copy mark scheme" data-tip="Copy mark scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="m10.9 13.8 1.9 1.9 3.4-3.9"/></svg></button>
         <details class="action-menu print-menu" id="print-menu">
           <summary>More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
           <div class="action-panel">
@@ -3167,7 +3181,7 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  const c=d.config; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -3391,6 +3405,8 @@ EX("x_wv8",{a:"Microwaves pass through walls, cloud and the atmosphere; visible 
 })();
 function generate(){
   if(S.mode==="quiz")return generateQuiz();
+  // An Essay Do Now is its own three questions, in order.
+  if(lessonOf(S.lesson)&&lessonOf(S.lesson).essay){const list=FQ_SEQUENCES[S.lesson].map(q=>({...q,slot:"recent",reason:""}));list.forEach(q=>{q.on=true;});return list;}
   const P=partition(); const used=new Set(); const ideas=new Set(); const out=[];
   const types=S.types.slice();
   // pick n questions of one purpose from a set of lessons
@@ -3507,7 +3523,7 @@ function moreLike(i){
 
 // ---------- timing ----------
 function secsOf(q,nearlyAll){
-  let s=SECS[q.f]||25; s*=CLSF[S.cls]; if(S.mode==="donow") s*=1.2; /* writing in books */ if(nearlyAll) s*=1.5; return s;
+  let s=q.secs||SECS[q.f]||25; s*=CLSF[S.cls]; if(S.mode==="donow") s*=1.2; /* writing in books */ if(nearlyAll) s*=1.5; return s;
 }
 function fmtRange(a,b){const r=x=>Math.max(1,Math.round(x/30)/2);const lo=r(a),hi=r(b);const f=v=>String(v).replace(".5","½");return lo===hi?`about ${f(lo)} min`:`about ${f(lo)}–${f(hi)} min`;}
 function fmtMin(s){const m=s/60; if(m<1) return "under a minute"; const r=Math.round(m*2)/2; return "about "+(r%1? r.toFixed(1).replace(".5","½"):r)+" minute"+(r>1?"s":"");}
@@ -3524,14 +3540,54 @@ const ICON={
  ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function catOf(q){ if(q.gen) return "skill"; if(q.l===S.lesson) return "today"; if(isNeed(q)) return "need"; return q.slot==="older"?"older":"recent"; }
 function ansText(q){return q.f==="mcq"?"ABCD"[q.a]+" "+q.o[q.a]:q.a;}
+// A card's tag is its icon and the topic alone: the icon already says recent, older, today or skill, and the full wording is the tooltip.
+// What an icon or short tag means: shown on hover or keyboard focus, and on a phone by tapping it.
+// Holding an icon button shows its meaning without pressing it.
+(function(){
+  const tip=document.createElement("div"); tip.className="tip"; tip.id="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.append(tip);
+  let target=null,timer=0,hold=0,held=false,touch=false;
+  const hide=()=>{clearTimeout(timer);tip.hidden=true;target?.removeAttribute("aria-describedby");target=null;};
+  const show=(el,text,ms)=>{
+    hide(); target=el; el.setAttribute("aria-describedby","tip"); tip.textContent=text; tip.style.left=tip.style.top="0px"; tip.hidden=false;
+    const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+"px";
+    tip.style.top=(r.top-h-8>=8?r.top-h-8:r.bottom+8)+"px";
+    if(ms) timer=setTimeout(hide,ms);
+  };
+  const tipped=e=>e.target.closest?.("[data-tip]");
+  document.addEventListener("pointerover",e=>{const el=tipped(e);if(el&&el!==target&&e.pointerType==="mouse")show(el,el.dataset.tip);});
+  document.addEventListener("pointerout",e=>{if(e.pointerType==="mouse"&&target&&!target.contains(e.relatedTarget))hide();});
+  document.addEventListener("focusin",e=>{const el=tipped(e);if(el&&el.matches(":focus-visible"))show(el,el.dataset.tip);});
+  document.addEventListener("focusout",()=>{if(!touch)hide();});
+  document.addEventListener("pointerdown",e=>{clearTimeout(hold);held=false;touch=e.pointerType!=="mouse";const el=tipped(e);if(!el){hide();return;}if(touch)hold=setTimeout(()=>{held=true;show(el,el.dataset.tip,3000);},450);});
+  for(const type of ["pointerup","pointercancel"]) document.addEventListener(type,()=>clearTimeout(hold));
+  document.addEventListener("click",e=>{
+    const el=tipped(e); if(!el) return;
+    if(held){held=false;e.preventDefault();e.stopImmediatePropagation();return;}
+    setTimeout(()=>show(el,el.dataset.done||el.dataset.tip,2500),0);
+  },true);
+  document.addEventListener("contextmenu",e=>{if(touch&&tipped(e))e.preventDefault();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
+  addEventListener("scroll",()=>{clearTimeout(hold);hide();},{passive:true,capture:true});
+})();
+function shortReason(r){return r.replace(/^(Recent|Older|Skill|Today’s lesson): /,"").replace(/^Year \d+ /,"");}
+// The answer on a set-up card. Several points go on separate lines, so a mark scheme is never a block of prose.
+function cardAns(q){
+  const parts=ansParts(q); if(!parts) return `<b>${esc(ansText(q))}</b>`;
+  return `${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<ul class="points">${parts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+}
+// The course for the chosen year, as a short label beside "Year". Each year has one course in this tool at present.
+const COURSE_TAG={KS3:["KS3","Key Stage 3 science"],GCSE:["AQA · Combined","AQA GCSE Combined Science: Trilogy. Everyone is entered for Higher tier; HT marks Higher-tier-only questions."],"A-level Biology":["AQA · Biology","AQA A-level Biology"]};
+function syncCourse(){const el=$("#course"),c=COURSE_TAG[courseOf(S.year)];el.hidden=firstVisit||!c;if(c){el.textContent=c[0];el.dataset.tip=c[1];el.tabIndex=0;}}
+function syncAnswers(){const on=S.showAns!==false;const eye=$("#showans");eye.setAttribute("aria-pressed",String(on));eye.dataset.tip=on?"Hide answers":"Show answers";eye.dataset.done=on?"Answers shown":"Answers hidden";document.querySelector(".results").classList.toggle("noans",!on);}
 function card(q,i){
   const cat=catOf(q); const li=document.createElement("li"); li.className="q c-"+cat+(q.on?" on":"");
   const id="cb"+i;
   li.innerHTML=`<input type="checkbox" id="${id}" ${q.on?"checked":""} aria-label="Use question">
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
-    <div class="ans"><span class="vh">Answer: </span><b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
-    <div class="meta">${q.reason?`<span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}${cat==="need"?" · aim 100%":""}</span>`:""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
+    <div class="ans"><span class="vh">Answer: </span>${cardAns(q)}${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
+    <div class="meta">${q.reason?`<span class="chip c-${cat}" tabindex="0" data-tip="${esc(q.reason)}">${ICON[cat]}${esc(cat==="need"?q.reason:shortReason(q.reason))}${cat==="need"?" · aim 100%":""}</span>`:""}${q.triple||lessonOf(q.l).triple?'<span class="chip triple" tabindex="0" data-tip="Triple science only: not in Combined Science">Triple</span>':""}${q.t==="HT"?'<span class="chip tier" tabindex="0" data-tip="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
   li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
@@ -3557,7 +3613,7 @@ function render(){
   setPill("quiz-count",String(S.count));
   $("#quiz-timed").checked=S.timed;
   $("#donow-settings").hidden=S.mode==="quiz"; $("#quiz-timing").hidden=S.mode!=="quiz";
-  renderSources(); syncOptions();
+  renderSources(); syncOptions(); syncCourse(); syncAnswers();
   $("#newset").hidden=S.mode==="quiz";
   $("#quiz-availability").textContent=S.mode==="quiz"&&sugg.length<S.count?`Only ${sugg.length} question${sugg.length===1?"":"s"} for ${quizSourceKeys().length>1?"these topics":"this topic"}.`:"";
   sugg.forEach((q,i)=>{
@@ -3661,7 +3717,7 @@ function howFor(q){
   if(q.step===undefined) return "";
   const a=String(q.a), parts=ansParts(q);
   const num=n=>["","one","two","three","four","five","six"][n]||n;
-  if(parts) return parts.any?"":parts.every(x=>/[=→]/.test(x))?`Write ${num(parts.length)} lines.`:`Write ${num(parts.length)} points.`;
+  if(parts) return parts.any||parts.list?"":parts.every(x=>/[=→]/.test(x))?`Write ${num(parts.length)} lines.`:`Write ${num(parts.length)} points.`;
   if(/ = /.test(a)) return "Write the equation.";
   if(/^(Yes|No)\b[:,]/.test(a)) return "Write yes or no, then the reason.";
   if(/^\d[+−]$/.test(a)) return "Write the number and the sign.";
@@ -3679,10 +3735,11 @@ function qHTML(q){
 // numbered in Step by step, where each part is a line of working or a stage of a method; bullet points otherwise.
 function ansParts(q){
   if(q.f==="mcq"||typeof q.a!=="string"||!(q.a.includes("; ")||(q.a.length>90&&/[a-z)]{3}\. [A-Z]/.test(q.a)))) return null;
-  const any=q.a.match(/^Any (one|two|three): /);
+  // "Any two: a; b; c" is a choice; "List: a; b; c" is an open list, where pupils count how many they have.
+  const any=q.a.match(/^(?:Any (one|two|three)|List): /);
   // A long answer written as sentences is also split, one sentence to a point ("e.g." and "a.c." do not end a sentence).
   const parts=q.a.slice(any?any[0].length:0).split(q.a.includes("; ")?"; ":/(?<=[a-z)]{3}\.) (?=[A-Z])/).map(t=>t.trim()).filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1));
-  if(any) parts.any=any[1];
+  if(any){if(any[1])parts.any=any[1];else parts.list=true;}
   return parts;
 }
 // upto: how many points are showing. The rest keep their space, so nothing moves as each one appears.
@@ -3690,7 +3747,7 @@ function ansHTML(q,showWhy,upto){
   const parts=ansParts(q);
   const extra=`${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}`;
   if(!parts) return `<div class="bigans">${mathHTML(esc(ansText(q)))}${extra}</div>`;
-  const n=upto||parts.length, tag=q.step!==undefined&&!parts.any?"ol":"ul";
+  const n=upto||parts.length, tag=q.step!==undefined&&!parts.any&&!parts.list?"ol":"ul";
   return `<div class="bigans">${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<${tag} class="parts">${parts.map((t,k)=>`<li${k<n?"":' class="wait" aria-hidden="true"'}>${mathHTML(esc(t))}</li>`).join("")}</${tag}>${n>=parts.length?extra:""}</div>`;
 }
 // Teacher view: every chosen question with its answer, what to watch for and what to say.
@@ -3788,7 +3845,7 @@ function revealTo(n){
     ctrls(["|",{t:"Next point",solid:true,f:()=>revealTo(n+1)}]); return;
   }
   const need=isNeed(q)&&!q.isFollow;
-  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
+  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any||parts.list?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
   decide(q);
   // Coaching a long answer: after the scores, pupils add what they missed, so the board ends up complete.
   if(parts&&S.mode==="quiz"){const b=document.createElement("button");b.className="btn";b.textContent="Add what was missing";
@@ -3946,6 +4003,7 @@ $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft()
 $("#newset").addEventListener("click",generateDifferent);
 $("#copyq").addEventListener("click",()=>copy(qText(),"Questions"));
 $("#copyms").addEventListener("click",()=>copy(msText(),"Mark scheme"));
+$("#showans").addEventListener("click",()=>{S.showAns=S.showAns===false;syncAnswers();saveDraft();});
 $("#printq").addEventListener("click",()=>printSheet("questions"));
 $("#printms").addEventListener("click",()=>printSheet("answers"));
 $("#printboth").addEventListener("click",()=>printSheet("both"));
