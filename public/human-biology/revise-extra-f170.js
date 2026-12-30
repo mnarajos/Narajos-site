@@ -123,11 +123,11 @@
     "Differentiation is the process by which a cell becomes specialised. Different genes are expressed, so the cell develops a structure suited to one function.",
     "What changes in a cell as it becomes specialised?");
   Q("stem-adult-limits", "1.1.1", "apply", "Adult stem cells from bone marrow are used to replace blood cells. Why are they less suitable for replacing nerve cells in the brain?",
-    ["Brain cells are never damaged or lost", "They mainly make types of blood cell", "Adult stem cells cannot divide at all", "They do not contain the genes of nerve cells"], 1,
+    ["They would be rejected, even in the same patient", "They mainly make types of blood cell", "They divide too slowly to replace any cells", "They do not contain the genes of nerve cells"], 1,
     "Adult stem cells usually produce a limited range of cell types related to their tissue. Bone marrow stem cells mainly give rise to blood cells.",
     "What range of cell types can an adult stem cell produce?");
   Q("stem-rbc", "1.1.1", "apply", "A mature red blood cell has no nucleus. Which consequence follows?",
-    ["It carries less oxygen than other cells", "It cannot divide to make more cells", "It can turn into a white blood cell", "It can keep making new proteins for life"], 1,
+    ["It carries less oxygen than other cells", "It cannot divide to make more cells", "It lives longer than cells that have a nucleus", "It can keep making new proteins for life"], 1,
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
 
@@ -167,7 +167,7 @@
     "Movement down a gradient through a protein, without ATP, is facilitated diffusion. Active transport moves substances against a gradient and uses ATP.",
     "Is the movement down or against the gradient, and is ATP used?");
   Q("mt-osmosis", "1.1.4", "core", "A red blood cell is placed in a solution with a higher water potential than its cytoplasm. What happens?",
-    ["Water leaves the cell and it shrinks", "Water enters the cell and it may burst", "Glucose enters by active transport", "Nothing, because water cannot cross membranes"], 1,
+    ["Water leaves the cell and it shrinks", "Water enters the cell and it may burst", "Solutes leave the cell until both sides are equal", "Water enters, but the cell wall stops it bursting"], 1,
     "Water moves by osmosis from higher to lower water potential, so water enters the cell. An animal cell has no wall and can burst.",
     "Which way does water move between two water potentials?");
   Q("mt-cyanide", "1.1.4", "apply", "A respiratory poison stops ATP production. Which process across the membrane is affected first?",
@@ -175,7 +175,7 @@
     "Active transport needs ATP from respiration. Diffusion, osmosis and facilitated diffusion are passive and do not use ATP directly.",
     "Which of these processes uses ATP?");
   Q("mt-surface", "1.1.4", "apply", "Cells lining the small intestine have microvilli and many carrier proteins. How does this increase glucose absorption?",
-    ["It makes the cells thicker, so less glucose is lost", "There is more surface and more carriers", "It raises the amount of glucose inside the gut", "It means no concentration gradient is needed"], 1,
+    ["It makes the diffusion distance much shorter", "There is more surface and more carriers", "The microvilli sweep glucose towards the carriers", "It means no concentration gradient is needed"], 1,
     "Microvilli increase the membrane area, and more carrier proteins provide more sites for glucose to cross, so the rate of absorption rises.",
     "What do both features increase?");
   Q("mt-endocytosis", "1.1.4", "core", "A white blood cell engulfs a bacterium by surrounding it with membrane. What is this process?",
@@ -416,7 +416,7 @@
     "Microorganisms in a culture can outgrow or harm the human cells. Aseptic technique keeps them out.",
     "What could get into the culture from outside?");
   Q("cul-medium", "1.2.3", "core", "Which condition must be controlled for human cells to grow in culture?",
-    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "Salt concentration, which should be as high as possible", "The blood supply to the dish"], 1,
+    ["Humidity, which should be as low as possible", "Temperature and pH of the medium", "Glucose concentration, which should be as high as possible", "The size of the dish, because cells stop dividing in small dishes"], 1,
     "Human cells need a medium with nutrients at a suitable temperature and pH, kept free of microorganisms.",
     "What conditions do enzymes in cells depend on?");
   Q("cul-invitro", "1.2.3", "core", "What does in vitro mean?",
@@ -428,11 +428,11 @@
     "Human-based models can reduce animal use and give results from human tissue. They do not replace testing in whole organisms and people.",
     "What can a human model show, and what can it not?");
   Q("cul-blood", "1.2.3", "apply", "A large organoid has dead cells in its centre. Which limitation of organoids explains this?",
-    ["Organoids contain no cells until they are transplanted into a patient", "Organoids often lack a blood supply to deliver oxygen and nutrients", "Organoids are too small to see, so dead cells go unnoticed", "Organoids are always made from animal cells that die early"], 1,
+    ["The medium cannot enter cells once they have specialised", "Organoids often lack a blood supply to deliver oxygen and nutrients", "The cells in the centre are the oldest, so they die first", "The cells in the centre are crushed by the cells around them"], 1,
     "Without blood vessels, oxygen and nutrients reach the centre only by diffusion, so central cells in a large organoid can die.",
     "How do oxygen and nutrients reach cells in a body?");
   Q("cul-stem", "1.2.3", "apply", "Why are stem cells used to grow organoids?",
-    ["They cannot divide, so the organoid stays small", "They can divide and differentiate into the cell types of the tissue", "They are already a complete organ, so no growth is needed", "They do not need a culture medium because they make their own nutrients"], 1,
+    ["They keep dividing without any growth factors", "They can divide and differentiate into the cell types of the tissue", "They are taken from that organ, so they are already specialised", "They cannot be rejected, because they have no antigens"], 1,
     "Stem cells can divide and differentiate, so they can produce and organise the different cell types of the modelled tissue.",
     "What two things can stem cells do?");
   Q("cul-immune", "1.2.3", "apply", "A vaccine response is studied in a lung organoid with no immune cells. Which conclusion is justified?",

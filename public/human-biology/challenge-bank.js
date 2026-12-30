@@ -342,7 +342,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a drug tested on cultured cells be tested further before patients take it?",
-      "options": ["A dish of cells is not a whole body","Cultured cells have different genes from every person","Cultured cells cannot respond to any drug","Cultured cells cannot be observed closely enough"],
+      "options": ["A dish of cells is not a whole body","Cultured cells have different genes from every person","Cultured cells are too few to show any effect","Cultured cells divide, but cells in the body do not"],
       "correct": 0,
       "model": "A dish of cells is not a whole body",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",

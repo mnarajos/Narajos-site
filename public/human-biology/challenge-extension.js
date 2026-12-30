@@ -1423,10 +1423,10 @@ additions.push({
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
  stem:"A reagent acts only on bacterial (70S) ribosomes. It is added to these and to human (80S) ribosomes. What happens to protein synthesis?",
- options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because ribosomes cannot be affected"],correct:0,
+ options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because the reagent cannot enter a ribosome"],correct:0,
  model:"The 70S ribosomes stop, and the 80S ones carry on",
  explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
- optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","Some antibiotics act on bacterial ribosomes."],
+ optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","The information says that the reagent acts on 70S ribosomes."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
  id:"f170-lysosome-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"written",level:"apply",
