@@ -139,6 +139,12 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
 @keyframes bo-flap{from{transform:scaleY(1)}to{transform:scaleY(.74)}}
 @keyframes bo-hunt{0%{transform:translate(-50px,118px)}28%{transform:translate(140px,130px)}44%{transform:translate(214px,124px)}50%{transform:translate(226px,188px)}56%{transform:translate(236px,150px)}100%{transform:translate(420px,92px)}}
 .still .scene *{animation-play-state:paused!important}
+.points{margin:10px 0 4px;font-size:1.05rem}
+.seg button[aria-disabled="true"]{opacity:.55}
+.res{margin:6px 0;padding-left:20px}.aw-h{font-size:1rem;margin:12px 0 4px}
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.awards li{padding:8px 10px;border:1px solid var(--line);border-radius:.55rem}
+.awards li.got{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
 .motionrow{margin:6px 0 0}.motionrow .btn{min-height:44px;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.motionrow{display:none}.scene .sway,.scene .scurry,.scene .tw,.scene .drift,.scene .flap{animation:none}.scene .fly{display:none}}
 #mapbox svg{border-radius:.55rem;margin:8px 0}
@@ -175,6 +181,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
     <li>The map shows real places in roughly their real positions. The fields, woods and strips of rough grass are drawn to illustrate the idea. The fast road is made up.</li>
     <li>One food supply stands for all the small mammals that barn owls eat: field voles, shrews and mice.</li>
     <li>In Level 1 every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance.</li>
+    <li>Play: the points are a game device, not real costs, and the awards are for fun. Each attempt shows the same 20 possible futures, so a better result comes from a better choice, not from luck.</li>
     <li>The scene is an illustration. The grass, voles, stars and hunting owl move to make it feel alive; the movement carries no data. “Pause movement” stops it.</li>
     <li>In Level 2, step 1, each run plays as a short time-lapse. The pictures show the model's numbers for each year: more or fewer voles, the nest sites in use, and wet or hard winters. They are not a film of real events.</li>
     <li>Level 2 switches chance on. Each run has its own years of many and few voles, its own winters and its own luck in which owls live or die. The runs come in the same order for everyone, so that the questions match what you see. About one young owl a year arrives from outside the map. That number is an estimate.</li>
@@ -281,10 +288,10 @@ function diagnose(o, base){ // what would help most? try more food, more nest si
 function chanceEnv(seed){ const r = rngFrom(seed * 7919 + 17), start = Math.floor(r() * 4), cyc = [1.0, 3.2, 1.0, 0.32];
   return Array.from({length:10}, (_, y) => { const u = r(); return {v: cyc[(start + y) % 4], w: u < 0.74 ? "ordinary" : u < 0.92 ? "wet" : "hard"}; }); }
 function chanceRun(o, seed){ const sc = scenario(o); sc.env = chanceEnv(seed); sc.imm = o.imm === false ? 0 : 0.8;
-  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9]}; }
+  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9], road:out.road.reduce((x, y) => x + y, 0)}; }
 function chanceSet(o, base, n = 20){ const runs = []; for (let i = 0; i < n; i++) runs.push(chanceRun(o, base + i));
   const a = runs.map((r) => r.avg);
-  return {runs, avgs:a, n, mean:a.reduce((x, y) => x + y, 0) / n, min:Math.min(...a), max:Math.max(...a), met:a.filter((v) => v >= 3).length, lost:runs.filter((r) => r.last === 0).length}; }
+  return {runs, avgs:a, n, mean:a.reduce((x, y) => x + y, 0) / n, min:Math.min(...a), max:Math.max(...a), met:a.filter((v) => v >= 3).length, lost:runs.filter((r) => r.last === 0).length, road:runs.reduce((x, r) => x + r.road, 0) / n}; }
 window.__sim = (o) => simulate(scenario(o));
 window.__chance = {run:chanceRun, set:chanceSet};
 
@@ -765,12 +772,37 @@ const STEPS2 = [
              ["Neither, because a population at its carrying capacity is safe", false, "Chance can remove a small population whatever the carrying capacity."]],
        hint:"Which wood is cut off?", reteach:"Animals arriving from elsewhere can rescue a small population after bad luck."}]}
 ];
+/* ============================== Play: be the warden ==============================
+   The owner decided on 30 December 2026 that this simulation is the one place on the site with awards.
+   Each round: spend points, watch one possible future, then see how the land did in 20 possible futures. */
+const COST = {grass:{25:0, 50:1, 100:2, 150:4}, boxes:{0:0, 4:1, 6:2}, screened:{false:0, true:2}, link:{false:0, true:2}, place:{far:0, near:0}};
+const AWARDS = {
+  meadow:{name:"Vole meadow", how:"100 hectares or more of rough grass", why:"Rough grass is where field voles live, and voles are the owls' food.", test:(set, c) => c.grass >= 100},
+  full:{name:"Full house", how:"three pairs or more in at least 15 of 20 futures", why:"The land now has enough food and enough places to nest.", test:(set) => set.met >= 15},
+  safe:{name:"Safe hands", how:"no more than 1 of 20 futures ends with no pairs", why:"A larger population is rarely wiped out by bad luck.", test:(set) => set.lost <= 1},
+  thrifty:{name:"Thrifty warden", how:"earn Full house with points left over", why:"You spent only on what the owls were short of.", test:(set, c, left) => set.met >= 15 && left > 0},
+  crossing:{name:"Safe crossing", how:"fewer than 5 owls killed on the road in ten years", why:"Tall hedges make owls fly up and over the traffic.", test:(set) => set.road < 5},
+  neighbour:{name:"Good neighbour", how:"link the land, and no more than 1 of 20 futures ends with no pairs", why:"Owls arriving from linked land replace those lost by chance.", test:(set, c) => c.link && set.lost <= 1}
+};
+const STEPS0 = [
+ {key:"p1", play:true, budget:4, controls:["grass","boxes"], awards:["meadow","full","safe","thrifty"], title:"Round 1: a home for owls",
+  brief:"Two pairs of barn owls nest in old barns near Hugglescote. Barn owls eat field voles, and field voles live in rough grass. Spend your points, then run ten years."},
+ {key:"p2", play:true, road:true, budget:5, controls:["grass","boxes","place","screened"], awards:["meadow","full","safe","crossing"], title:"Round 2: the fast road",
+  brief:"A fast road now crosses the land. Lorries kill owls that fly low across it. Tall hedges along the road make owls fly up and over. Different choices win different awards."},
+ {key:"p3", play:true, cut:true, budget:6, controls:["grass","boxes","link"], awards:["meadow","full","safe","thrifty","neighbour"], title:"Round 3: cut off",
+  brief:"New houses surround the land, so young owls no longer arrive from outside. A strip of rough grass and hedges could link the land to its neighbours."}
+];
+const playChoice = (st) => S.play[st.key] || (S.play[st.key] = {grass:25, boxes:0, place:"far", screened:false, link:false});
+const playO = (st) => { const c = playChoice(st); return {grass:c.grass, boxes:c.boxes, place:c.place, road:!!st.road, screened:!!st.road && c.screened, imm:st.cut ? c.link : true}; };
+const spent = (st, c) => st.controls.reduce((t, k) => t + COST[k][c[k]], 0);
 const LEVELS = [
  {name:"Level 1", short:"What limits a population", lead:"Level 1: what decides how many barn owls the land can support?", steps:null,
   end:`<strong>You have reached the end of Level 1.</strong> Level 2 switches chance on: the same land no longer gives the same result every time.`, next:1},
  {name:"Level 2", short:"Chance", lead:"Level 2: the same land, run again. How much does chance matter?", steps:STEPS2,
-  end:`<strong>You have reached the end of Level 2.</strong> More levels are planned: counting voles, then competition and energy transfer. They are not built yet.`}
+  end:`<strong>You have reached the end of Level 2.</strong> More levels are planned: counting voles, then competition and energy transfer. They are not built yet.`},
+ {name:"Play", short:"Be the warden", lead:"Can you fill the land around Hugglescote with barn owls?", steps:STEPS0}
 ];
+const LEVEL_ORDER = [2, 0, 1]; // Play is shown first and is where a new visitor starts
 LEVELS[0].steps = STEPS1;
 let STEPS = STEPS1;
 const LABELS = {
@@ -778,10 +810,11 @@ const LABELS = {
   boxes:{lab:"Nest boxes", choices:[[0,"None"],[4,"4"],[6,"6"]]},
   place:{lab:"Where the nest boxes are", choices:[["far","2 km or more from the road"],["near","Beside the road"]]},
   road:{lab:"The fast road", choices:[[false,"Not built"],[true,"Open"]]},
-  screened:{lab:"Screening: tall hedges or trees along the road", choices:[[false,"None"],[true,"Both sides"]]}
+  screened:{lab:"Screening: tall hedges or trees along the road", choices:[[false,"None"],[true,"Both sides"]]},
+  link:{lab:"Link to neighbouring land: a strip of rough grass and hedges", choices:[[false,"None"],[true,"Linked"]]}
 };
 const STORE = "narajos-barn-owls-v1";
-const FRESH = () => ({level:0, at:[0, 0], step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
+const FRESH = () => ({level:2, at:[0, 0, 0], play:{}, tries:{}, pran:{}, awards:{}, step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
 let S = FRESH();
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); $("save-warning").hidden = true; } catch (e) { $("save-warning").hidden = false; } }
 function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textContent = t; }, 30); }
@@ -799,10 +832,10 @@ function settingsFor(st){
   return o;
 }
 const qDone = (q) => { const a = S.qa[q.id]; return !!(a && (a.right || a.shown)); };
-const stepDone = (st) => st.qs && st.qs.every(qDone);
+const stepDone = (st) => st.play ? !!S.pran[st.key] : st.qs && st.qs.every(qDone);
 
 function renderSteps(){
-  $("levels").innerHTML = LEVELS.map((L, i) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}">${L.name}: ${L.short}</button>`).join("");
+  $("levels").innerHTML = LEVEL_ORDER.map((i) => [LEVELS[i], i]).map(([L, i]) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}">${L.name}: ${L.short}</button>`).join("");
   $("lead").textContent = LEVELS[S.level].lead;
   $("steps").innerHTML = STEPS.map((st, i) => `<button type="button" data-step="${i}" class="${stepDone(st) ? "done" : ""}" ${i === S.step ? 'aria-current="step"' : ""}>${st.free ? "Explore" : st.quiz ? "Apply" : i + 1}</button>`).join("");
 }
@@ -816,9 +849,49 @@ const ot = (x, c) => typeof x[0] === "function" ? x[0](c) : x[0];
 function radios(name, q, opts, chosen, order){
   return `<fieldset><legend>${esc(q)}</legend>${(order || opts.map((_, i) => i)).map((i) => `<label class="bo-opt"><input type="radio" id="${name}-${i}" name="${name}" value="${i}" ${chosen === i ? "checked" : ""}><span>${esc(opts[i])}</span></label>`).join("")}</fieldset>`;
 }
+function renderPlay(st){
+  const c = playChoice(st), o = playO(st), left = st.budget - spent(st, c);
+  let h = `<h2 id="task-h" tabindex="-1">${st.title}</h2><p>${st.brief}</p><p class="goal"><strong>Goal:</strong> three pairs or more.</p>`;
+  h += `<div class="scene">${sceneSVG(o, 2)}</div>${motionBtn()}`;
+  h += `<p class="points" id="points"><strong>Points left: ${left}</strong> of ${st.budget}</p><div class="controls">`;
+  for (const k of st.controls) { const L = LABELS[k];
+    h += `<div class="ctl"><span class="lab" id="pl-${k}">${L.lab}</span><div class="seg" role="group" aria-labelledby="pl-${k}">` + L.choices.map(([v, t]) => { const cost = COST[k][v], extra = cost - COST[k][c[k]];
+      return `<button type="button" data-pset="${k}" data-val="${v}" aria-pressed="${c[k] === v}"${extra > left ? ` aria-disabled="true"` : ""}>${t}${k === "place" ? "" : ` · ${cost} ${cost === 1 ? "point" : "points"}`}</button>`; }).join("") + `</div></div>`; }
+  h += `</div><div class="row"><button type="button" class="btn" id="run">Run 10 years</button></div>`;
+  $("task").innerHTML = h;
+}
+function runPlay(quiet){
+  if (playing) return;
+  const st = STEPS[S.step], c = playChoice(st), o = playO(st), fresh = quiet !== true && quiet !== "shown";
+  if (fresh) S.tries[st.key] = (S.tries[st.key] || 0) + 1;
+  S.pran[st.key] = true; cur = {o, R:null};
+  if (fresh && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(o, 400, "One possible future: ten years on your land", () => runPlay("shown")); }
+  const set = chanceSet(o, 400), left = st.budget - spent(st, c), had = Object.assign({}, S.awards);
+  const won = st.awards.filter((id) => AWARDS[id].test(set, c, left)); if (quiet !== true) won.forEach((id) => { S.awards[id] = true; });
+  for (const id of ["scene", "scenecap"]) $(id).hidden = false; $("mapbox").hidden = true; $("worked").hidden = true;
+  const used = Math.min(set.runs[0].last, 2 + o.boxes);
+  $("scene").innerHTML = sceneSVG(o, used); $("scenecap").textContent = `Year 10 of the first future: ${used} of ${2 + o.boxes} nest sites in use.`;
+  $("result-h").textContent = `Attempt ${S.tries[st.key] || 1}: your land in 20 possible futures`;
+  $("headline").innerHTML = `Three pairs or more in <strong>${set.met} of 20</strong> futures (${pct(set.met, 20)}%)`;
+  let h = `<ul class="res"><li>Ended with no pairs: <strong>${set.lost} of 20</strong> futures (${pct(set.lost, 20)}%)</li>` + (st.road ? `<li>Owls killed on the road in ten years: <strong>about ${Math.round(set.road)}</strong></li>` : "") + `<li>Mean: <strong>${f1(set.mean)}</strong> pairs</li></ul>`;
+  h += `<h3 class="aw-h">Awards this round: ${won.length} of ${st.awards.length}</h3><ul class="awards">` + st.awards.map((id) => { const A = AWARDS[id], got = won.includes(id);
+    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span> <strong>${A.name}</strong>${got ? (had[id] ? "" : ` <span class="pill yes">New</span>`) + `<br>${A.why}` : `<br>To earn it: ${A.how}.`}</li>`; }).join("") + `</ul>`;
+  const all = Object.keys(AWARDS), mine = all.filter((id) => S.awards[id]);
+  h += `<p class="note">Your collection: ${mine.length} of ${all.length} awards${mine.length ? " (" + mine.map((id) => AWARDS[id].name).join(", ") + ")" : ""}. Change your spending and run again to try for others.</p>`;
+  h += `<div class="row">` + (S.step < STEPS.length - 1 ? `<button type="button" class="btn" data-step="${S.step + 1}">Next round</button>` : `<button type="button" class="btn" data-level="0">Level 1: find out why it works</button>`) + `</div>`;
+  $("compare").innerHTML = h;
+  $("chart").innerHTML = dotPlot([Object.assign({lab:"Each dot is one possible future"}, set)]);
+  $("chartlegend").innerHTML = `<span>● one future</span><span>▲ mean</span><span>dashed line: the goal, 3 pairs</span>`;
+  $("result").hidden = false; renderSteps(); renderAfter();
+  if (quiet === true) return;
+  save(); say(`Results ready. Three pairs or more in ${set.met} of 20 futures. Awards this round: ${won.length ? won.map((id) => AWARDS[id].name).join(", ") : "none yet"}.`);
+  $("result-h").focus({preventScroll:true});
+  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
 /* The scene moves gently. Anyone can stop it; it is already still for reduced motion. */
 const motionBtn = () => `<div class="row motionrow"><button type="button" class="btn ghost" id="motion" aria-pressed="${!!S.still}">${S.still ? "Play movement" : "Pause movement"}</button></div>`;
 function renderTask(){
+  if (STEPS[S.step].play) return renderPlay(STEPS[S.step]);
   const st = STEPS[S.step], o = settingsFor(st);
   let h = `<span class="count">${st.free ? "Every control is open" : st.quiz ? "After the five steps" : `Step ${S.step + 1} of 5`}</span><h2 id="task-h" tabindex="-1">${esc(st.title)}</h2>`;
   h += st.brief.map((p) => `<p>${p}</p>`).join("");
@@ -877,6 +950,8 @@ function tableFor(st, c){
 }
 function renderAfter(){
   const st = STEPS[S.step], box = $("after"); clearTimeout(timer);
+  if (st.play) { box.innerHTML = ""; box.hidden = true; return; }
+  box.hidden = false;
   if (st.free || (!st.quiz && !S.ran[st.key])) { box.hidden = true; return; }
   const left = st.minRuns ? st.minRuns - (S.runs[st.key] || 0) : 0;
   const need = left > 0 ? `Run it ${left} more ${left === 1 ? "time" : "times"}. Each run is different.` : st.need && cur ? st.need(cur.o) : "";
@@ -983,22 +1058,22 @@ function weatherSVG(w){
     for (let i = 0; i < 70; i++) { const x = r() * 380, y = r() * 224 - 24; s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - 4).toFixed(0)}" y2="${(y + 13).toFixed(0)}" stroke="#CFE3F0" stroke-width="1" opacity="0.6"/>`; } }
   return s + `</g></svg>`;
 }
-function playRun(st, done){
-  const n = S.runs[st.key], seed = SINGLE_SEEDS[n - 1], r = chanceRun(L2, seed), env = chanceEnv(seed), beats = [];
+function playRun(o, seed, heading, done){
+  const r = chanceRun(o, seed), env = chanceEnv(seed), beats = [], sitesN = 2 + o.boxes;
   env.forEach((e, y) => { beats.push({y, winter:false}); if (e.w !== "ordinary") beats.push({y, winter:true}); });
   for (const id of ["scene", "scenecap"]) $(id).hidden = false; $("mapbox").hidden = true; $("worked").hidden = true;
-  $("result-h").textContent = `Run ${n}: ten years on this land`;
+  $("result-h").textContent = heading;
   $("headline").innerHTML = ""; $("chart").innerHTML = ""; $("chartlegend").innerHTML = ""; $("after").hidden = true;
   $("compare").innerHTML = `<div class="row"><button type="button" class="btn ghost" id="skip">Skip to the result</button></div>`;
   $("result").hidden = false; playing = {done}; let i = 0;
   const frame = () => { if (!playing) return;
     if (i >= beats.length) { playing = null; $("after").hidden = false; return done(); }
     const b = beats[i++], e = env[b.y], lv = e.v > 2 ? "many" : e.v < 0.5 ? "few" : "an average number of", pr = r.pairs[b.y], ch = r.chicks[b.y];
-    $("scene").innerHTML = sceneSVG(L2, Math.min(pr, 8), b.winter ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (b.winter ? weatherSVG(e.w) : "");
+    $("scene").innerHTML = sceneSVG(o, Math.min(pr, sitesN), b.winter ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (b.winter ? weatherSVG(e.w) : "");
     $("scenecap").textContent = b.winter ? `Winter after year ${b.y + 1}: ${e.w === "hard" ? "hard. Snow hides the voles." : "wet. Owls cannot hunt well in rain."}`
       : `Year ${b.y + 1} of 10: ${lv} voles. ${pr} ${pr === 1 ? "pair" : "pairs"}, ${ch} ${ch === 1 ? "chick" : "chicks"} fledged.`;
     playing.t = setTimeout(frame, b.winter ? 1000 : 1150); };
-  frame(); say(`Run ${n} is playing, year by year. Skip to the result is available.`);
+  frame(); say(`${heading}. Playing year by year. Skip to the result is available.`);
   $("result").scrollIntoView({block:"start", behavior:"smooth"});
 }
 function runChance(quiet){
@@ -1006,7 +1081,7 @@ function runChance(quiet){
   const st = STEPS[S.step], single = st.chance === "single";
   if (single && quiet !== true && quiet !== "shown") { if ((S.runs[st.key] || 0) >= SINGLE_SEEDS.length) { say("You have used all eight runs."); return; } S.runs[st.key] = (S.runs[st.key] || 0) + 1; }
   cur = {o:L2, R:null}; S.ran[st.key] = true; S.justDone = null;
-  if (single && quiet !== true && quiet !== "shown" && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(st, () => runChance("shown")); }
+  if (single && quiet !== true && quiet !== "shown" && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(L2, SINGLE_SEEDS[S.runs[st.key] - 1], `Run ${S.runs[st.key]}: ten years on this land`, () => runChance("shown")); }
   const c = context(st), n = S.runs[st.key] || 0; let cmp = "", spoken = "";
   const shown = (!single || n >= st.minRuns) && st.predict && S.pred[st.key] !== undefined;
   if (shown) cmp += `<p class="cmp">You predicted: ${esc(st.predict.opts[S.pred[st.key]])}. ${S.pred[st.key] === st.predict.right ? "That matches the result." : "The result is different. The questions below help you work out why."}</p>`;
@@ -1036,6 +1111,7 @@ function runChance(quiet){
   $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 }
 function runNow(quiet){
+  if (STEPS[S.step].play) return runPlay(quiet);
   if (STEPS[S.step].chance) return runChance(quiet);
   for (const id of ["scene", "scenecap", "mapbox", "worked"]) $(id).hidden = false; $("result-h").textContent = "What happened in ten years";
   const st = STEPS[S.step], o = settingsFor(st), sc = scenario(o), R = sim(o), prev = quiet === true ? null : S.prev;
@@ -1085,9 +1161,13 @@ document.addEventListener("click", (e) => {
   if (b.dataset.set) { let v = b.dataset.val; v = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v; S[b.dataset.set] = v; renderTask(); save();
     const again = document.querySelector(`button[data-set="${b.dataset.set}"][data-val="${b.dataset.val}"]`); if (again) again.focus({preventScroll:true}); return; }
   if (b.id === "restart") { $("again").innerHTML = `<span>This clears your answers for this level on this device.</span><button type="button" class="btn" id="restart-yes">Clear and start again</button><button type="button" class="btn ghost" id="restart-no">Cancel</button>`; $("restart-yes").focus(); return; }
-  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
+  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; delete S.play[st.key]; delete S.tries[st.key]; delete S.pran[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
       if (S.level === 0) Object.assign(S, {grass:25, boxes:0, place:"far", road:false, screened:false, prev:null}); save(); go(0); }
     $("again").innerHTML = `<button type="button" class="btn ghost" id="restart">Start this level again</button>`; return; }
+  if (b.dataset.pset) { const st = STEPS[S.step], c = playChoice(st), k = b.dataset.pset, raw = b.dataset.val, v = raw === "true" ? true : raw === "false" ? false : isNaN(+raw) ? raw : +raw;
+    if (b.getAttribute("aria-disabled") === "true") { say("Not enough points for that. Spend less on something else first."); return; }
+    c[k] = v; save(); renderPlay(st); const again = document.querySelector(`[data-pset="${k}"][data-val="${raw}"]`); if (again) again.focus({preventScroll:true});
+    say(`Points left: ${st.budget - spent(st, c)} of ${st.budget}.`); return; }
   if (b.id === "motion") { S.still = !S.still; document.body.classList.toggle("still", S.still); b.setAttribute("aria-pressed", S.still); b.textContent = S.still ? "Play movement" : "Pause movement"; save(); return; }
   if (b.id === "skip") { const d = playing && playing.done; stopPlay(); if (d) d(); return; }
   if (b.id === "run") return runNow();
@@ -1108,11 +1188,12 @@ document.addEventListener("change", (e) => { const t = e.target, st = STEPS[S.st
   if (t.name === "q") { const q = currentQ(); if (q) { const a = S.qa[q.id] = S.qa[q.id] || {}; a.pick = +t.value; a.checked = false; } } });
 function start(){
   try { const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (saved && typeof saved.step === "number") { const lv = saved.level === 1 ? 1 : 0;
+    if (saved && typeof saved.step === "number") { const lv = [0, 1, 2].includes(saved.level) ? saved.level : 0;
       if (saved.step < LEVELS[lv].steps.length) { S = Object.assign(FRESH(), saved, {level:lv, justDone:null, fresh:null}); STEPS = LEVELS[lv].steps; } } } catch (e) { $("save-warning").hidden = false; }
+  STEPS = LEVELS[S.level].steps;
   document.body.classList.toggle("still", !!S.still);
   renderSteps(); renderTask();
-  const st = STEPS[S.step]; if (!st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
+  const st = STEPS[S.step]; if (st.play ? S.pran[st.key] : !st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
 }
 start();
 </script>
