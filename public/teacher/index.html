@@ -99,7 +99,8 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .results.noans .q .ans{display:none}
 .ans .points{margin:0;padding:0;list-style:none;font-weight:700}.ans .points li{padding-left:1.05em;position:relative;margin:.12em 0}.ans .points li::before{content:"";position:absolute;left:.15em;top:.55em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.55}
 .ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-h2 .course{font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);margin-left:.4em;vertical-align:middle;white-space:nowrap}
+.yearhead{display:flex;align-items:center;gap:.4em;margin:0 0 8px}.yearhead h2{margin:0}
+.course{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);white-space:nowrap}
 .btn.icon{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
@@ -338,7 +339,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <h2 id="year-heading">Year <span class="course" id="course" hidden></span></h2>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
