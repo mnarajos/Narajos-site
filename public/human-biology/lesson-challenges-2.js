@@ -110,11 +110,10 @@ w("f170-hormone-and-response","3.3.1.variation","stretch","Two people were born 
  "A hormone has an effect only if there is enough of it and the cells can respond.","A typical hormone level does not prove that the hormone has its typical effect.","A hormone needs two things to have an effect. Which one is missing in each person?",
  table("Before birth (example data)",["Person","Testosterone, compared with the typical male pattern","Can cells respond to it?"],[["P","Lower","Yes"],["Q","The same","No"]])),
 w("f170-before-birth-hormones","3.3.2.pregnancy","stretch","A student looks at the table and says, ‘Progesterone does not fall at the end of this pregnancy, so birth cannot start.’\n\nUse the table to explain why the student is wrong.",
- [["Between week 30 and week 39, oestrogen doubles (45 to 90), but progesterone stays at 450.",["oestrogen rises and progesterone does not"],["the hormones change (without values)"]],
-  ["So oestrogen rises compared with progesterone: progesterone is 10 times higher at week 30, but only 5 times higher at week 39.",["the balance between the hormones changes"],["there is more progesterone than oestrogen"]],
-  ["This change makes the muscle of the uterus more able to contract.",["the uterus muscle can contract more easily"],["the uterus changes"]],
-  ["Oxytocin then stimulates strong contractions, which push the baby out.",["oxytocin causes strong contractions"],["birth starts"]]],
- "The balance of the two hormones matters, not only the level of progesterone. Between weeks 30 and 39, progesterone stays at 450 but oestrogen doubles from 45 to 90. Progesterone is then only 5 times higher, not 10 times. The uterus muscle can contract more easily, and oxytocin then stimulates strong contractions.",
+ [["At week 30, progesterone is 10 times higher than oestrogen (450 ÷ 45).",["10 times"],["405 higher (this is a difference)"]],
+  ["At week 39, progesterone is only 5 times higher than oestrogen (450 ÷ 90).",["5 times"],["360 higher (this is a difference)"]],
+  ["Oestrogen has risen compared with progesterone, so the uterus muscle can contract more easily and birth can start.",["the balance has moved towards oestrogen, which helps the muscle contract"],["oestrogen rises (without comparing it with progesterone)"]]],
+ "At week 30, progesterone is 10 times higher than oestrogen. At week 39, it is only 5 times higher. Progesterone has not fallen, but oestrogen has risen compared with it. So the uterus muscle can contract more easily, and birth can start.",
  "To compare two hormones, divide one level by the other.","One hormone can stay the same while its effect changes, because the other hormone changes.","How many times higher is progesterone than oestrogen at week 30? And at week 39?",
  table("Hormones in the blood (example data)",["Week of pregnancy","Oestrogen (nmol/L)","Progesterone (nmol/L)"],[["20","30","240"],["30","45","450"],["39","90","450"]])),
 w("f170-growing-cell","1.1.2.units","stretch","A round cell grows until its radius is twice as long.\n\nUse the table to calculate the ratio of surface area to volume for each cell. Explain why the large cell gets oxygen less easily.",
@@ -262,12 +261,13 @@ var support={
  ],
  "lp-f170-before-birth-hormones": [
   [
-   "how each hormone changes between week 30 and week 39",
-   "how many times higher progesterone is than oestrogen in each week",
-   "what this change does to the muscle of the uterus",
-   "what oxytocin does"
+   "how many times higher progesterone is than oestrogen in week 30",
+   "how many times higher it is in week 39",
+   "why birth can start although progesterone has not fallen"
   ],
-  []
+  [
+   "Progesterone keeps the uterus muscle relaxed. Oestrogen helps it to contract."
+  ]
  ],
  "lp-f170-growing-cell": [
   [
