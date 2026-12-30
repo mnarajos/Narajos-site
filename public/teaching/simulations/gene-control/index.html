@@ -198,12 +198,12 @@ function step(){
     if(!h.cool&&near(h,rec.x,rec.y-24,32)){if(S.block){h.cool=40;h.vy=-2.4;}else if(!S.bound){S.bound=h;h.dwell=Math.round(rand(420,620));}}}
   S.horm=S.horm.filter(h=>h.life>0||S.bound===h);
   for(const m of S.small){
-    if(m.pro) {ease(m,m.pro.x,m.pro.y-13);if(--m.dwell<=0){m.pro.on=null;m.pro=null;m.cool=90;m.vy=-2.4;}continue;}
+    if(m.pro) {ease(m,m.pro.x,m.pro.y-13);m.life--;if(--m.dwell<=0){m.pro.on=null;m.pro=null;m.cool=90;m.vy=-2.4;}continue;}
     if(S.busy===m){ease(m,enz.x,enz.y+26);if(--m.dwell<=0){m.k="camp";m.life=Math.round(rand(1300,1900));m.vy=2.6;m.cool=30;S.busy=null;S.made++;}continue;}
     drift(m,14,L.mem+34,L.W-14,L.H-14,3.3);
     if(m.k==="atp"){if(S.bound&&!S.busy&&near(m,enz.x,enz.y+28,44)){S.busy=m;m.dwell=24;}}
     else{if(--m.life<=0){m.k="atp";m.cool=0;continue;}
-      if(!m.cool)for(const p of S.pro)if(!p.on&&near(m,p.x,p.y-13,24)){p.on=m;m.pro=p;m.dwell=Math.round(rand(520,760));m.life=Math.max(m.life,m.dwell+60);break;}}}
+      if(!m.cool)for(const p of S.pro)if(!p.on&&near(m,p.x,p.y-13,24)){p.on=m;m.pro=p;m.dwell=Math.round(rand(520,760));break;}}}
   for(const p of S.pro){drift(p,34,L.mem+90,L.W-34,L.H-34,1.5);p.morph+=((p.on?1:0)-p.morph)*.07;
     for(const q of S.pro)if(q!==p){const d=Math.hypot(q.x-p.x,q.y-p.y)||1;if(d<62){p.x-=(q.x-p.x)/d*.8;p.y-=(q.y-p.y)/d*.8;}}}
 }
