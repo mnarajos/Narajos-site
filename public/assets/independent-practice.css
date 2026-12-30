@@ -164,6 +164,10 @@
   .ip-framed #ta-scheme{display:none}
   .ip-framed.ta-print-scheme #main>.practice-card,.ip-framed.ta-print-scheme .ip-start{display:none}
   .ip-framed.ta-print-scheme #ta-scheme{display:block}
+  /* No blank last sheet, and a line space between a section's introduction and its first question. */
+  .ip-framed #ta-scheme .ip-scheme-part:last-child{margin-bottom:0}
+  .ip-framed.ta-print-scheme #main{padding-bottom:0;margin-bottom:0}
+  .ip-framed .practice-card>.ip-part{margin-top:.7rem}
 }
 .ta-model .frac-eq{display:inline-block;margin:0;vertical-align:middle}
 #ta-scheme .ip-scheme-part{margin-bottom:1.2rem}

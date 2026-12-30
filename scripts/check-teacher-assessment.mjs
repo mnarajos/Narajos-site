@@ -7,17 +7,29 @@ import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 import { lock, unlock } from './lock-mark-scheme.mjs';
 
-const path = '/human-biology/independent-practice/asthma-copd/teachers/';
-const dir = 'public' + path;
-const html = await readFile(dir + 'index.html', 'utf8');
-const locked = JSON.parse(await readFile(dir + 'mark-scheme.locked.json', 'utf8'));
-assert.deepEqual(Object.keys(locked).sort(), ['data', 'iterations', 'iv', 'salt'], 'only the locked form is published');
-assert.ok(locked.iterations >= 600000, 'the password is slow to guess');
-assert.deepEqual((await readdir(dir)).sort(), ['index.html', 'mark-scheme.locked.json'], 'no readable mark scheme beside the page');
-const marks = [...html.matchAll(/data-marks="(\d+)"/g)].map(m => Number(m[1]));
-assert.equal(marks.reduce((a, b) => a + b, 0), 30, 'the questions total 30 marks');
+const root = 'public/human-biology/independent-practice/';
+const pages = [];
+for (const slug of await readdir(root)) {
+  if (!(await readdir(root + slug)).includes('teachers')) continue;
+  const path = `/human-biology/independent-practice/${slug}/teachers/`, dir = 'public' + path;
+  const html = await readFile(dir + 'index.html', 'utf8');
+  const locked = JSON.parse(await readFile(dir + 'mark-scheme.locked.json', 'utf8'));
+  assert.deepEqual(Object.keys(locked).sort(), ['data', 'iterations', 'iv', 'salt'], `${slug}: only the locked form is published`);
+  assert.ok(locked.iterations >= 600000, `${slug}: the password is slow to guess`);
+  assert.deepEqual((await readdir(dir)).sort(), ['index.html', 'mark-scheme.locked.json'], `${slug}: no readable mark scheme beside the page`);
+  assert.ok((await readFile(root + slug + '/index.html', 'utf8')).includes('href="teachers/"'), `${slug}: the practice page links to it`);
+  const marks = [...html.matchAll(/data-marks="(\d+)"/g)].map(m => Number(m[1]));
+  assert.equal(marks.reduce((a, b) => a + b, 0), 30, `${slug}: the questions total 30 marks`);
+  pages.push({ slug, path, marks });
+}
+assert.equal(pages.length, 5, 'asthma and COPD, and the four F170 topics');
+// Asthma and COPD
 assert.equal(350 - 280, 70); assert.equal(70 / 280, 0.25); assert.equal(350 / 400, 0.875);
 assert.equal((72 - 45) / 72, 0.375); assert.equal(40 / 200, 0.2); assert.equal(6 / 200, 0.03);
+// F170: the sums the questions ask for
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is ${b}`);
+near(600 / 10, 60); near(45 * 1000 / 30, 1500); near((105 - 60) / 60, 0.75); near(9 / 15, 0.6); near((180 - 1.8) / 180, 0.99);
+near((36.8 - 34.4) / 40, 0.06); near(0.9 / 0.01, 90); near(0.9 / 0.6, 1.5); near((48 + 51 + 45) / 3, 48); near(60000 / 1000, 60);
 
 // A made-up scheme and password, so that the real ones are never needed to test the page.
 const sample = { total: 1, parts: [{ id: '1a', marks: 1, points: [{ short: 'Test point', small: 'Reject: nothing.' }], model: 'A **test** answer.' }] };
@@ -28,6 +40,7 @@ await assert.rejects(unlock(test, 'wrong'));
 const { server, base } = await servePublic();
 const browser = await chromium.launch({ headless: true });
 try {
+ for (const { slug, path, marks } of pages) {
   const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -55,7 +68,9 @@ try {
   await page.evaluate(() => { document.documentElement.classList.remove('ip-print-lines'); document.documentElement.classList.add('ta-print-scheme'); });
   assert.equal(await page.locator('#ta-scheme').isVisible(), true);
   assert.equal(await page.locator('.ip-part:visible').count(), 0);
-  assert.deepEqual(errors, []);
+  assert.deepEqual(errors, [], slug);
+  await page.close();
+ }
   console.log("Teachers' assessment passed: locked mark scheme, password, printing and 320px accessibility.");
 } finally {
   await browser.close();
