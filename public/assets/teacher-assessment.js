@@ -23,7 +23,7 @@
   var box = 'font: 9pt sans-serif; color: #333;';
   var text = function (t) { return '"' + String(t).replace(/["\\]/g, '') + '"'; };
   document.head.appendChild(el('style', { text: '@page { size: A4; margin: 16mm 14mm;' +
-    ' @top-left { content: "Narajos · OCR Level 3 Human Biology · F171"; ' + box + ' }' +
+    ' @top-left { content: ' + text('Narajos · OCR Level 3 Human Biology · ' + (main.getAttribute('data-unit') || 'F171')) + '; ' + box + ' }' +
     ' @top-right { content: ' + text(main.getAttribute('data-title')) + '; ' + box + ' }' +
     ' @bottom-left { content: "narajos.com"; ' + box + ' }' +
     ' @bottom-right { content: "Page " counter(page) " of " counter(pages); ' + box + ' } }' }));
@@ -71,7 +71,12 @@
       block.appendChild(el('ul', {}, p.points.map(function (pt) {
         if (typeof pt === 'string') return rich('li', pt);
         var li = rich('li', pt.short);
-        li.appendChild(rich('small', pt.small));
+        // "Reject" in white on black, as on the practice pages.
+        var small = el('small');
+        pt.small.split(/\b(Reject): ?/).forEach(function (piece, i) {
+          if (i % 2) small.appendChild(el('b', { cls: 'ip-reject', text: piece })); else if (piece) small.appendChild(rich('span', piece));
+        });
+        li.appendChild(small);
         return li;
       })));
       if (p.note) block.appendChild(rich('p', p.note));

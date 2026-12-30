@@ -62,6 +62,8 @@ One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, fo
 
 One set for each F170 and F171 topic, 27 to 32 marks, problem sets A to C. F170: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171: `asthma-copd`, `treating-disease`, `immune-response`, `diagnosis-monitoring` and `using-evidence` (30 December). Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
 
+Teachers' assessments (30 December 2026, owner's request): asthma and COPD, and each F170 topic, have a 30-mark assessment at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
+
 ## Human Biology coursework units (28 December 2026)
 
 `/human-biology/independent-practice/fertility-pregnancy/` (F175) practises the skills inside the unit on short invented cases, pitched like simple A-level questions, ending in "what is the most important next step, and why". It never asks for a plan, report or presentation, and uses no assignment wording. The owner asked for it to go live; it is linked from the F175 unit page.
