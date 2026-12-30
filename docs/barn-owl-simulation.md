@@ -21,6 +21,26 @@ Each step has one prediction (labelled **Predict:**, checked by **Run 10 years**
 
 Specification links: AQA A-level Biology 3.7.4 (carrying capacity; abiotic factors; interspecific and intraspecific competition; predation), AQA GCSE Biology 4.7.1 (communities, abiotic and biotic factors, interdependence and competition), and the Key Stage 3 work on relationships in an ecosystem.
 
+## Play: be the warden (30 December 2026)
+
+**Owner's exception.** The site's standards say no scores and no badges. On 30 December 2026 the owner decided that this simulation is the one self-contained place with awards ("this could be the one self contained thing with a score", "multiple awards that a student can get for each round", overlapping across rounds). The exception applies to this page only and is not a pattern for other pages. The teaching levels stay unscored: Check, Hint, Reteach and the neutral "Answers checked" count are unchanged.
+
+The owner also asked that the very first round has little writing and no predicting, so that students become interested first. Play is therefore where a new visitor starts, shown first in the level switch. It has no predictions and no questions. Level 1 and Level 2 remain one tap away, and returning visitors stay where they were.
+
+Each round: spend a few points, press "Run 10 years", watch one possible future as a time-lapse (skippable; not played under reduced motion), then see how the same land did in 20 possible futures. There is no single score. Three plain results are shown: futures with three pairs or more, futures that ended with no pairs, and (with the road) owls killed on the road. Every attempt uses the same 20 futures, so a better result comes from a better choice, not from luck, and the attempt number is shown.
+
+| Round | Points | Choices and costs | Awards on offer |
+| --- | --- | --- | --- |
+| 1 A home for owls | 4 | Rough grass 25, 50, 100, 150 hectares (0, 1, 2, 4 points); nest boxes 0, 4, 6 (0, 1, 2) | Vole meadow, Full house, Safe hands, Thrifty warden |
+| 2 The fast road | 5 | As round 1, plus where the boxes go (free) and screening (2) | Vole meadow, Full house, Safe hands, Safe crossing |
+| 3 Cut off | 6 | As round 1, plus a link to neighbouring land (2) | Vole meadow, Full house, Safe hands, Thrifty warden, Good neighbour |
+
+Awards: Vole meadow (100 hectares or more of rough grass); Full house (three pairs or more in at least 15 of 20 futures); Safe hands (no more than 1 of 20 futures ends with no pairs); Thrifty warden (Full house with points left over); Safe crossing (fewer than 5 owls killed on the road in ten years); Good neighbour (land linked, and no more than 1 of 20 futures ends with no pairs). An earned award shows one sentence saying why it worked. An unearned one shows what result earns it, not which choice.
+
+Design checks from the model (20 futures each): in round 1, all four points on rough grass gives 0 of 20, because the owls have nowhere extra to nest; 100 hectares with 4 boxes gives 16 of 20 with a point to spare. In round 2, no single choice wins all four awards: more grass without screening meets the goal but kills about 13 owls on the road. In round 3, 100 hectares with 4 boxes and the link (16 of 20) beats 150 hectares with 6 boxes and no link (15 of 20, with 3 futures ending with no pairs).
+
+Not built yet: cards celebrating conservation biologists and ecologists alongside the awards. Every fact on a card is to be checked against a source first, and no portraits of real people will be shown.
+
 ## Level 2: chance
 
 Added 30 December 2026 at the owner's request ("start Level 2"; chance only, with counting voles kept for its own level; counts and percentages together; merge when checks pass). A level switch sits above the steps. Each level keeps its own progress, and nothing is locked.
@@ -47,6 +67,10 @@ Answer options in both levels are now shown in a fixed shuffled order for each q
 ### Time-lapse of a single run (30 December 2026)
 
 The owner asked for the model to feel more like a game and to look better. First sample: in Level 2, step 1, each run plays year by year before its result appears. The scene shows that year's voles (many, average, few), the nest sites in use, and a snow or rain frame after a hard or wet winter, with a caption giving the year's numbers. It has a "Skip to the result" button, does not play for anyone whose device asks for reduced motion, and stops if the student leaves the step. The pictures are drawn from the model's numbers; the page says they are not a film of real events.
+
+### Art pass on the scene (30 December 2026)
+
+Second piece of the owner's request for a more game-like, better-looking model. The dusk scene gained stars, a thin moon, drifting cloud, hedgerow trees on the skyline, ground mist, evening light with darker corners, and a little grain. The rough grass sways, the voles move, and when the land holds owls and no road is shown, one owl quarters the grass and drops onto a vole. The movement is decoration and carries no data; the page says so. It stops under reduced motion, and a "Pause movement" button by each task scene stops it for anyone and is remembered on the device.
 
 ## Vocabulary
 

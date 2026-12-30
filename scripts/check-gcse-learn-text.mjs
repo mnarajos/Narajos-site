@@ -6,6 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
 import { gcseLearnPhotos } from '../public/assets/gcse-learn-photos.js';
 import { gcseLearnFigures } from '../public/assets/gcse-learn-figures.js';
+import { gcseEquations } from '../public/assets/gcse-equations.js';
 
 const photoRegistrySource = readFileSync(new URL('../public/assets/catchup-photos.js', import.meta.url), 'utf8');
 const keys = Object.keys(gcseLearnText);
@@ -14,6 +15,12 @@ for (const k of keys) {
   const t = gcseLearnText[k];
   assert.ok(t.idea && t.parts.length >= 2 && t.watch, k + ' needs idea, parts and watch');
   assert.equal(t.take.length, 3, k + ' needs three take-home messages');
+  // Equation markers: each names a known equation, sits on its own line, and is in a lesson part, where the page can draw it.
+  assert.ok(!/\[\[\w+:/.test([t.idea, t.watch, ...t.take].join('\n')), k + ' has an equation marker outside its parts');
+  for (const [, text] of t.parts) for (const line of text.split('\n').filter(row => row.includes('[['))) {
+    const marker = /^\[\[(equation|reminder|recall):(\w+)\]\]$/.exec(line);
+    assert.ok(marker && Object.hasOwn(gcseEquations, marker[2]), k + ' has a wrong equation marker: ' + line);
+  }
 }
 const {server,base} = await servePublic();
 let browser;
@@ -34,6 +41,7 @@ try {
     await page.getByRole('heading', {name:'Key idea'}).waitFor();
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
+    assert.equal(await page.locator('.equation-card').count(), gcseLearnText[k].parts.reduce((sum, part) => sum + part[1].split('[[').length - 1, 0), k + ' equation cards');
     assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
     const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k) && [].concat(gcseLearnPhotos[k]).some(entry => !entry.animation);
     const wantsFigure = Object.hasOwn(gcseLearnFigures, k);

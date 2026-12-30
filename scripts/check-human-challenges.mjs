@@ -188,6 +188,10 @@ for(const q of db.questions){
   const choices=q.classification?3:4;
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
+ for(const start of (db.reviewedFeedback||{})[q.id]||[]){
+  const hits=q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
+  assert(hits.length===1&&hits[0]!==q.correct&&q.optionFeedback[hits[0]],q.id+' reviewed feedback entry "'+start+'" must match one wrong option that has feedback. If you reworded the option, reread its feedback and update the entry in option-feedback.js.');
+ }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
  if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
   assert(Array.isArray(q.optionFeedback)&&q.options.every((_,i)=>i===q.correct||String(q.optionFeedback[i]||"").trim()),q.id+" needs its own feedback line for every wrong option");
