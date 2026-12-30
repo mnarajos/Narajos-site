@@ -8754,3 +8754,9 @@ Dictionary pictures retaken: "oviduct" (now the anatomy figure) and "trachea (in
 - Replaced the drawn "two kinds of evidence" figure with a labelled, traced barium swallow and a separate symptom card. Added three labelled CT views of a large hiatus hernia as their own lesson step.
 - Removed the unused reflux daily-life drawing; the lesson already shows photographs.
 - Limit: the tracing was drawn by eye from the Radiopaedia images and has not been checked by a radiologist.
+
+## Hiatus hernia scans: less to read (30 December 2026)
+
+- Owner feedback: the labelling is good and the see-through colour coding is liked, but labels that explain (for example that gas is black), long or avoidable label lines and lines crossing structures add load.
+- The four scan figures now use one or two word labels placed on or beside the structure, with no label lines, and one colour per structure across all views.
+- Second round of owner feedback, same day: left and right shown as a circled R and L; the oesophagus, hernia and stomach drawn as one continuous tube with fading colours and no dividing lines, with dashed lines carrying the oesophagus up towards the neck; "R lung" and "L lung"; captions name the plane (axial, coronal, sagittal); aorta, pulmonary artery and vena cava shaded where each view shows them.
