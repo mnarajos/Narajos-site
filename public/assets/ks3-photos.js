@@ -58,8 +58,10 @@ const ks3Photos = {
     "These cameras record the time when each car passes. More cameras do the same further along the road. The distance between the cameras is known, so the average speed can be calculated."]},
   "balanced-moments": {1: ["tower-crane-counterweight", "Balancing a crane",
     "The heavy block hangs under the short arm of the crane. It helps to balance the long arm and the load that the crane lifts."]},
-  "earth-structure": {0: ["shells-in-rock", "Shells in a sedimentary rock",
+  "earth-structure": {0: [["shells-in-rock", "Shells in a sedimentary rock",
     "Shells were buried in sediment. The sediment later became rock, with the shells still inside it."],
+    ["basalt-columns-causeway", "Columns of igneous rock",
+    "These columns at the Giant's Causeway are basalt, an igneous rock. Lava cooled and shrank, and it cracked into columns."]],
     1: ["granite-and-gneiss", "Two rocks",
     "A: granite is an igneous rock. B: gneiss is a metamorphic rock. It has stripes that look like layers, but it is not a sedimentary rock."]}
 };
@@ -67,7 +69,14 @@ const ks3Photos = {
 export function ks3Photo(lessonId, index) {
   const entry = ks3Photos[lessonId]?.[index];
   if (!entry) return null;
-  const figure = photo(...entry);
-  figure.classList.add("ks3-real-photo");
-  return figure;
+  // A paragraph can have one photo or a list of photos.
+  const figures = (Array.isArray(entry[0]) ? entry : [entry]).map(item => {
+    const figure = photo(...item);
+    figure.classList.add("ks3-real-photo");
+    return figure;
+  });
+  if (figures.length === 1) return figures[0];
+  const group = document.createDocumentFragment();
+  group.append(...figures);
+  return group;
 }
