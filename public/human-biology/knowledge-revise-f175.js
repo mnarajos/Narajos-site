@@ -66,7 +66,7 @@
   S("a1-embryo", "1.3", "apply", "produce", "f175/a1#fusion", "C:M R:M A:M S:M",
     "Ten weeks after fertilisation, is the developing human called an embryo or a foetus, and why?",
     [["A foetus, because the main organs have formed and it is now mostly growing", ""],
-     ["An embryo, because it has not yet been born", "It is called a foetus from about eight weeks after fertilisation."],
+     ["An embryo, because it has not yet been born", "The name changes during pregnancy; not being born does not mean it stays an embryo."],
      ["A blastocyst, because it is still a hollow ball of cells", "The blastocyst stage is in the first week."],
      ["A zygote, because it came from one fertilised cell", "Zygote describes the single fertilised cell only."]],
     "From about eight weeks after fertilisation the organs have formed, and the term foetus is used.", "When do the main organs form?");
@@ -97,22 +97,22 @@
     "Where do the cells come from in chorionic villus sampling?",
     [["The placenta", ""],
      ["The amniotic fluid", "Amniocentesis samples amniotic fluid."],
-     ["The mother's blood", "That is a screening blood test."],
+     ["The mother's blood", "A maternal blood sample is taken from the mother, not directly from tissue in the pregnancy."],
      ["The umbilical cord after birth", "CVS is done during pregnancy."]],
     "CVS takes cells from the chorionic villi of the placenta, which share the foetus's genes.", "Chorionic villi are part of which organ?");
   S("a2-ectopic", "2.4", "core", "recognise", "f175/a2#complications", "C:M R:M A:M S:L",
     "Where does an ectopic pregnancy most often implant?",
     [["In an oviduct", ""],
      ["In the endometrium of the uterus", "Implantation in the uterus lining is normal."],
-     ["In the ovary's follicle", "This is rare; most ectopic pregnancies are in an oviduct."],
+     ["In the ovary's follicle", "Implantation in an ovarian follicle can occur but is uncommon."],
      ["In the placenta", "The placenta forms after implantation."]],
     "Ectopic means outside the usual place. Most implant in an oviduct, which cannot support the pregnancy.", "Where does the blastocyst travel?");
   S("a2-gdm", "2.4", "apply", "produce", "f175/a2#complications", "C:H R:M A:H S:M",
     "Why can blood glucose rise during pregnancy in gestational diabetes?",
     [["Placental hormones reduce the response to insulin", ""],
      ["The foetus releases glucose into the mother's blood", "The foetus takes glucose from the mother."],
-     ["The pancreas stops making all insulin", "That describes type 1 diabetes, not gestational diabetes."],
-     ["The kidneys stop filtering glucose", "The cause is reduced insulin response."]],
+     ["The pancreas stops making all insulin", "Insulin production varies in diabetes; gestational diabetes does not mean the pancreas has stopped making all insulin."],
+     ["The kidneys stop filtering glucose", "The kidneys continue to filter blood glucose; the option does not account for gestational diabetes."]],
     "Hormones from the placenta make cells respond less to insulin, so glucose can stay high.", "Which organ makes hormones in pregnancy?");
   S("a2-preterm", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:H A:M S:M",
     "Why may a baby born at 30 weeks need help with breathing?",
@@ -124,7 +124,7 @@
   S("a2-pe", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M",
     "At 32 weeks a woman has raised blood pressure and protein in her urine. Which condition do these signs suggest?",
     [["Pre-eclampsia", ""],
-     ["Gestational diabetes", "That is detected by raised glucose, not protein and blood pressure."],
+     ["Gestational diabetes", "Glucose testing investigates gestational diabetes; raised blood pressure and urine protein do not by themselves establish it."],
      ["Ectopic pregnancy", "That is an early implantation problem."],
      ["Multiple pregnancy", "That is found on a scan."]],
     "Raised blood pressure with protein in the urine after 20 weeks suggests pre-eclampsia.", "Which signs are checked at every visit?");
@@ -155,7 +155,7 @@
     "What is endometriosis?",
     [["Tissue like the uterine lining growing outside the uterus", ""],
      ["A blockage of the vas deferens", "That affects sperm transport in males."],
-     ["A lack of the hormone FSH", "Endometriosis is about tissue in the wrong place, not FSH."],
+     ["A lack of the hormone FSH", "FSH is a hormone; a hormone deficiency is not what the term endometriosis describes."],
      ["Implantation in an oviduct", "That is an ectopic pregnancy."]],
     "Endometrium-like tissue outside the uterus can cause pain and scarring that reduce fertility.", "Endo-metrium refers to which lining?");
   S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
@@ -176,21 +176,21 @@
     "A woman had a pelvic infection years ago and now cannot conceive, although she ovulates. Which cause fits best?",
     [["Scarred, blocked oviducts", ""],
      ["Anovulation", "She ovulates, so anovulation is ruled out."],
-     ["Low sperm count", "Her history points to the female tract."],
+     ["Low sperm count", "A semen analysis would be needed to assess sperm count; the woman's history does not measure it."],
      ["Pre-eclampsia", "That occurs in pregnancy."]],
     "Infection can scar the oviducts, so gametes cannot meet even though ovulation happens.", "What can infection damage?");
   S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
     "A couple's semen analysis is normal. Why does the clinic still investigate further?",
     [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],
      ["A normal semen analysis proves the female has a problem", "It rules out one cause; it does not prove another."],
-     ["Semen analysis is never reliable", "It is a useful test; other steps still need checking."],
+     ["Semen analysis is never reliable", "Semen analysis measures characteristics of sperm; it is a useful investigation."],
      ["The couple must start IVF straight away", "Investigation comes before choosing treatment."]],
     "Each test checks one step. Other steps still need checking.", "How many steps are there?");
   S("a3-age", "3.1", "apply", "produce", "f175/a3#causes", "C:M R:H A:M S:M",
     "Why is a woman's age asked about early in a fertility history?",
     [["Fertility declines with age as the number and quality of oocytes fall", ""],
      ["Age decides the sperm count", "Sperm count is measured in the male."],
-     ["Older women do not ovulate at all", "Ovulation continues until menopause."],
+     ["Older women do not ovulate at all", "Some older women continue to ovulate; age alone does not mean ovulation has stopped."],
      ["Age has no effect on fertility", "Age is one of the strongest factors."]],
     "Oocyte numbers and quality decline with age, which affects the chance and urgency of treatment.", "What happens to oocytes over time?");
   X("a3-written", "3.3", "stretch", "transfer", "f175/a3#causes", "C:H R:M A:H S:H", {
@@ -239,8 +239,8 @@
   S("a4-hfea", "4.3", "core", "recognise", "f175/a4#compare", "C:M R:H A:M S:L",
     "What is the role of the HFEA in the UK?",
     [["It licenses and regulates fertility clinics", ""],
-     ["It carries out IVF in hospitals", "Clinics carry out treatment; the HFEA regulates them."],
-     ["It decides each couple's diagnosis", "Clinicians diagnose; the HFEA regulates."],
+     ["It carries out IVF in hospitals", "IVF treatment is carried out in clinics by healthcare professionals."],
+     ["It decides each couple's diagnosis", "Diagnosis is a clinical decision, not a role of the regulator."],
      ["It manufactures fertility drugs", "Drug companies make medicines."]],
     "The HFEA licenses clinics, sets rules and publishes information, including success rates.", "Regulator or provider?");
   S("a4-consent", "4.3", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
@@ -248,7 +248,7 @@
     [["Each person has a say in how embryos from their gametes are used", ""],
      ["Consent makes the embryos more likely to implant", "Consent does not affect implantation."],
      ["Storage is illegal in all cases", "Storage is allowed with consent and a licence."],
-     ["Only the clinic decides what happens to embryos", "The people providing the gametes must consent."]],
+     ["Only the clinic decides what happens to embryos", "Written consent records people's choices; a clinic cannot assume it has sole authority."]],
     "Consent protects each person's right to decide how their gametes and embryos are used.", "Whose gametes formed the embryos?");
   X("a4-written", "4.1", "stretch", "transfer", "f175/a4#compare", "C:H R:M A:H S:H", {
     type: "written", stem: "A woman has blocked oviducts and her partner has a low sperm count. Explain which treatment is most suitable.",
@@ -271,7 +271,7 @@
     [["Low body weight can stop ovulation", ""],
      ["Her oviducts have become blocked by exercise", "Exercise does not block the oviducts."],
      ["Her uterus has stopped making progesterone", "Progesterone comes from the corpus luteum after ovulation."],
-     ["She has an ectopic pregnancy", "Missing periods here are explained by low body weight."]],
+     ["She has an ectopic pregnancy", "An ectopic pregnancy cannot be inferred from the information given."]],
     "Very low body weight can disrupt hormone signals, so ovulation and periods stop.", "Which step needs enough body fat?");
   S("a4-embryologist", "4.1", "core", "recognise", "f175/a4#methods", "C:M R:M A:M S:L",
     "In an IVF clinic, who usually carries out fertilisation in the laboratory?",
@@ -325,7 +325,7 @@
     "In a vasectomy the sperm ducts are cut or sealed.", "Which operation is carried out on men?");
   S("a1-pill-interaction", "1.4", "core", "produce", "f175/1.4#interaction", "C:M R:M A:M S:M",
     "Why can some other medicines make the contraceptive pill less effective?",
-    [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "The issue is the hormone level from the pill."], ["They block the oviducts", "Medicines do not block the oviducts."]],
+    [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "These interactions change how some medicines work; there is no evidence here that they increase egg number."], ["They block the oviducts", "Medicines do not block the oviducts."]],
     "Some medicines speed up the breakdown of the pill's hormones or reduce their absorption.", "What does the pill depend on?");
   S("a3-folic-acid", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
     "Which is part of preconception care?",
@@ -337,15 +337,15 @@
     "In laparoscopy a thin camera is passed through a small cut.", "Which test is an operation?");
   S("a3-complementary", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
     "Which statement about acupuncture and fertility is most accurate?",
-    [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "It is used alongside medical care."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
+    [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "Medical investigations and treatments may still be needed."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
     "Complementary therapies may reduce stress, but evidence for improved fertility is limited.", "How strong is the evidence?");
   S("a3-polycystic-image", "3.2", "core", "recognise", "f175/3.2.images#findings", "C:M R:M A:M S:L",
     "An ultrasound image of an ovary shows many small black circles around its edge. What does this suggest?",
-    [["A polycystic ovary", ""], ["A fibroid", "A fibroid is one large, solid, grey lump joined to the uterus."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."], ["A cyst caused by endometriosis", "That is usually one smooth, round shape filled with even grey."]],
+    [["A polycystic ovary", ""], ["A fibroid", "Fibroids are solid uterine growths and can vary in size and appearance."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."], ["A cyst caused by endometriosis", "An endometrioma has a different appearance from multiple small peripheral follicles; appearances can vary."]],
     "The small black circles are follicles that have stopped growing.", "Are there many shapes or just one?");
   S("a3-pcos-limit", "3.2", "core", "produce", "f175/3.2.images#findings", "C:M R:M A:M S:M",
     "Why is an ultrasound image not enough on its own to diagnose PCOS?",
-    [["Hormone levels and periods must be checked too", ""], ["Ultrasound cannot show the inside of an ovary", "Ultrasound does show follicles inside an ovary."], ["PCOS affects the oviducts and not the ovaries", "In PCOS, follicles in the ovaries stop growing."], ["Follicles look white, so they are easy to miss", "Follicles contain clear fluid, so they look black."]],
+    [["Hormone levels and periods must be checked too", ""], ["Ultrasound cannot show the inside of an ovary", "Ultrasound does show follicles inside an ovary."], ["PCOS affects the oviducts and not the ovaries", "PCOS involves the ovaries; it is not a condition restricted to the oviducts."], ["Follicles look white, so they are easy to miss", "Follicles contain clear fluid, so they look black."]],
     "Some people have ovaries that look polycystic but do not have the syndrome.", "What else is part of the syndrome?");
   S("a3-laparoscopy-dye", "3.2", "core", "produce", "f175/3.2.images#laparoscopy", "C:M R:M A:M S:M",
     "During a laparoscopy, how can a doctor tell that an oviduct is open?",
@@ -357,10 +357,10 @@
     "A simple cyst contains only clear fluid. A solid part means that more tests are needed.", "What does solid tissue look like on ultrasound?");
   S("a3-scarring-image", "3.2", "core", "recognise", "f175/3.2.images#scarring", "C:M R:M A:M S:M",
     "On an ultrasound image, a thin, dark band splits the pale lining of the uterus into two parts. What does this suggest?",
-    [["Scarring in the uterus", ""], ["A fibroid in the uterus", "A fibroid is a large, solid, round lump joined to the uterus."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
+    [["Scarring in the uterus", ""], ["A fibroid in the uterus", "Fibroids are solid growths in or around the uterus; appearance and size can vary."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
     "In a normal uterus, the pale lining is one area. Scar tissue can split it.", "What can form in the lining after an infection or an operation?");
   S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
     "What is clomiphene used for in fertility treatment?",
-    [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
+    [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Low sperm motility is a male-factor problem; this question concerns the medicine's use in ovarian fertility treatment."], ["To prevent implantation", "That would prevent pregnancy."]],
     "Clomiphene is a medicine that brings about ovulation.", "What is missing when a woman is not ovulating?");
 })();
