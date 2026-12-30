@@ -1,5 +1,9 @@
 # Static scientific diagram audit
 
+## 30 December 2026: glucose drawn as a hexagon (A-level, Human Biology, GCSE)
+
+Every drawing that mentions glucose was looked at. Eight showed glucose units as circles or squares and now use hexagons: disaccharides, hydrolysis of sucrose, carbohydrate digestion and glucose in the liver (A-level); digesting starch, absorbing glucose and insulin targets (Human Biology); dialysis (GCSE). Fructose is a pentagon and galactose a hexagon of a different colour. Left as they are: drawings where circles are carbon atoms or mixed small molecules, stored-fuel symbols in muscle fibres, and the small beads in the amylose helix.
+
 ## 30 December 2026: GCSE Chemistry and Physics, drawings a photograph cannot replace
 
 46 GCSE Chemistry and Physics Learn lessons had no drawing. Only those where the idea cannot be seen in a photograph were drawn: alpha scattering and the plum pudding and nuclear models (c1-model, p4-model), sodium's shells (c1-shells), strong and weak acids (c4-strong), the aluminium cell (c4-alu), measuring for Rf (c8-chroma), the field of a bar magnet (p7-fields), and the fields of a wire and a solenoid (p7-electro). Alpha paths are calculated from repulsion by a point nucleus; the nucleus is not to scale. The other lessons keep their photographs.
