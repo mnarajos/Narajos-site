@@ -2,6 +2,7 @@ import "./option-order.js";
 import { appendTransfer } from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { removeRepeatedFigures } from "./figure-dedupe.js";
+import { hasEquation, lessonParagraphs } from "./gcse-equations.js";
 import { seniorHints } from "./school-catchup-senior-hints.js";
 
 // One-page layout for the Year 9, 10 and 11 lessons. Teaching and questions
@@ -159,7 +160,7 @@ export function mountInlineJourney(host, model, lesson) {
         teaching.append(head);
       } else teaching.append(title);
       if (step.visual) teaching.append(step.visual());
-      teaching.append(keyedParagraph(step.teach[1]));
+      teaching.append(...(hasEquation(step.teach[1]) ? lessonParagraphs(step.teach[1]) : [keyedParagraph(step.teach[1])]));
       if (step.after) teaching.append(step.after());
       place(teaching);
     }
