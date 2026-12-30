@@ -296,7 +296,11 @@
       "Management therapies work alongside medication and other care."
     ]
   }, kit => [
-    {type: "input", key: "exercise", heading: "What can exercise add?", paragraphs: [
+    {type: "input", key: "exercise", heading: "What can exercise add?", figures: [{
+      src: "/assets/clinical-photos/physiotherapy-parallel-bars.webp", width: 960, height: 539,
+      alt: "An older woman stands between two parallel bars in a physiotherapy gym. She holds the bars and lifts one foot off the floor. A physiotherapist stands beside her with his hands ready to support her.",
+      caption: "A balance exercise. The physiotherapist stays close, so the patient can practise safely."
+    }], paragraphs: [
       "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person."
     ]},
     {type: "input", key: "cognitive", heading: "What can cognitive therapy add?", paragraphs: [

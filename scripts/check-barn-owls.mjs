@@ -67,11 +67,10 @@ try {
   assert.match(await text(page, 'h1'), /Barn owls of Hugglescote/);
   assert.equal(await page.locator('.sim-utility-nav a[href="/teaching/simulations/"]').count(), 1, 'route back to all simulations');
   assert.match(await text(page, '#task'), /Step 1 of 5/);
-  assert.match(await text(page, '#task legend'), /^Predict: .*Run 10 years/s, 'the prediction says which control checks it');
-  await page.locator('#pred-1').check();
+  assert.equal(await page.locator('#task input[type="radio"]').count(), 0, 'step 1 opens with a run, not a prediction');
+  assert.equal(await page.locator('#task > p').count() <= 2, true, 'step 1 has little to read');
   await run(page);
   assert.match(await text(page, '#headline'), /about 0\.\d pairs|about 1\.\d pairs/);
-  assert.match(await text(page, '#compare'), /You predicted: About 2 pairs/);
   assert.match(await text(page, '#scenecap'), /After ten years: 1 of 2 nest sites in use/);
   assert.equal(await page.locator('#scene svg[role="img"]').count(), 1, 'the scene has a text alternative');
   assert.match(await text(page, '#after'), /Question 1 of 1/);
@@ -91,7 +90,10 @@ try {
 
   // step 2: no boxes gives a prompt, then six boxes change little
   assert.match(await text(page, '#task'), /Step 2 of 5/);
+  assert.match(await text(page, '#task legend'), /^Predict: .*Run 10 years/s, 'the prediction says which control checks it');
+  await page.locator('#pred-0').check();
   await run(page);
+  assert.match(await text(page, '#compare'), /You predicted: rise to about 6/);
   assert.match(await text(page, '#after'), /Add some nest boxes, then run again/);
   await set(page, 'boxes', 6);
   await run(page);
@@ -214,14 +216,14 @@ try {
     await run(p);
     assert.match(await text(p, '#result-h'), /Attempt 1/);
     assert.match(await text(p, '#headline'), /0 of 20 futures/);
-    assert.match(await text(p, '#compare'), /Awards this round: 2 of 4.*Vole meadow.*New/s);
+    assert.match(await text(p, '#compare'), /Awards this round: 2 of 4.*Vole meadow.*New.*This award celebrates Charles Elton \(1900 to 1991, English ecologist\)/s);
     assert.equal(await p.locator('#after').isVisible(), false, 'no questions in Play');
     // rough grass and nest boxes together, with a point to spare
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
     await run(p);
     assert.match(await text(p, '#result-h'), /Attempt 2/);
     assert.match(await text(p, '#headline'), /16 of 20 futures \(80%\)/);
-    assert.match(await text(p, '#compare'), /Awards this round: 4 of 4.*Your collection: 4 of 6/s);
+    assert.match(await text(p, '#compare'), /Awards this round: 4 of 4.*Georgina Mace \(1953 to 2020.*Your collection: 4 of 6/s);
     assert.equal(await p.locator('#chart circle').count(), 20);
     await p.reload();
     assert.match(await text(p, '#headline'), /16 of 20 futures/);
