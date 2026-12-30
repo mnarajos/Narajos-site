@@ -467,7 +467,7 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 /* Equations (gcse-equations.js): one quantity on each line, and each quantity keeps one colour. The name and the symbol are
    always written too, so the colour is never the only clue. */
 .equation-card { margin: .9rem 0; padding: .85rem 1rem; border: 1px solid var(--line, #e3e4e2); border-radius: 12px; background: #fff; }
-.school-step-notes .equation-card p { margin: 0; }
+.ks3-lesson .equation-card p { margin: 0; }
 .eq-rows { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); row-gap: .55rem; line-height: 1.45; }
 .eq-next { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
 .eq-sign { font-weight: 650; }
@@ -478,10 +478,10 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .eq-3, .eq-3 * { color: #8a2a78; }
 .eq-4, .eq-4 * { color: #146c69; }
 .eq-name, .eq-symbol, .eq-value { font-weight: 650; }
-.school-step-notes .equation-card .eq-label { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line, #e3e4e2); }
-.school-step-notes .equation-card .eq-line { font-size: 1.25em; white-space: nowrap; }
-.school-step-notes .equation-card .eq-line-words { font-size: 1em; white-space: normal; }
-.school-step-notes .equation-card .eq-note { margin-top: .35rem; white-space: normal; }
+.ks3-lesson .equation-card .eq-label { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line, #e3e4e2); }
+.ks3-lesson .equation-card .eq-line { font-size: 1.25em; white-space: nowrap; }
+.ks3-lesson .equation-card .eq-line-words { font-size: 1em; white-space: normal; }
+.ks3-lesson .equation-card .eq-note { margin-top: .35rem; white-space: normal; }
 .eq-whole { white-space: nowrap; }
 .eq-working { display: block; margin-block: .2em; }
 .eq-working .frac > span, .eq-line .frac > span { align-self: stretch; padding-inline: .7em; }
