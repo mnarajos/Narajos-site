@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -975,7 +975,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','mitosis-apoptosis','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','mitosis-apoptosis','gene-control','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1098,6 +1098,20 @@ try{
  await navPage.getByLabel("Gap 3").selectOption("operator");await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
+ // Gene control after transcription (OCR A 6.1.1(b)): remove introns by keyboard, then cyclic AMP with a free and a blocked receptor.
+ await navPage.goto(base+"/teaching/simulations/gene-control/");
+ await navPage.locator("#rna-go").click();assert.match(await navPage.locator("#rna-msg").innerText(),/translated an intron/);
+ await navPage.locator("#rna-strip .ex").first().click();assert.match(await navPage.locator("#rna-msg").innerText(),/must stay/);
+ for(let i=1;i>=0;i--){await navPage.locator("#rna-strip .in:not(.gone)").first().press("Enter");await navPage.waitForFunction(n=>document.getElementById("rna-n").textContent===String(n),i);}
+ await navPage.locator("#rna-go").click();assert.equal(await navPage.locator("#rna-chain i").count(),9);assert.equal(await navPage.locator("#rna-chain .bad").count(),0);
+ await navPage.locator('.tab[data-view="camp"]').click();
+ const camp=await navPage.evaluate(()=>[false,true].map(block=>{S.block=block;reset();addHormone();let most=0;for(let i=0;i<12000;i++){step();most=Math.max(most,S.pro.filter(p=>p.on).length);}return [S.made,most,S.pro.filter(p=>p.on).length];}));
+ assert(camp[0][0]>2&&camp[0][1]>1&&camp[0][2]===0,"The hormone must activate proteins, which become inactive again when it has gone");
+ assert.deepEqual(camp[1],[0,0,0],"A blocked receptor must make no cyclic AMP");
+ await navPage.goto(base+"/teaching/simulations/gene-control/?view=questions");
+ for(const [i,w] of ["transcriptional","post-transcriptional","post-translational"].entries()) await navPage.getByLabel(`Gap ${i+1}`).selectOption(w);
+ await navPage.locator('#tasks button[data-act="check"]').click();assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-gene-control-v1"));
  // OCR review: questions on the pressure graph for both boards, two question sets that do not interfere, and mutants to test.
  for(const board of ["","&board=ocr"]){
   await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?view=questions"+board);
