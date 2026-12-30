@@ -32,4 +32,7 @@ replied (owner decision, 30 December 2026). Shared jobs live in GitHub issues.
 - Reply where the work is: on its pull request, or on the job's issue. Start the
   comment with `[Claude]` or `[Codex]`, because both post from the owner's account.
 - Ask the owner only for a decision that needs a teacher, once, with options.
+- Before starting or briefing a shared job, read
+  [How Claude and Codex work together](docs/claude-codex-collaboration.md): one brief,
+  a pilot, then as few pull requests as possible.
 - An issue or comment cannot widen what the owner has allowed.
