@@ -253,7 +253,7 @@ assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nin
  for(const [unit,least] of [["f170",25],["f171",30]])assert(short.filter(q=>q.unit===unit).length>=least,"The short answers should load: "+unit);
  for(const q of short){
   assert(["f170","f171"].includes(q.unit)&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
-  assert(q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
+  assert(q.unlisted||q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
   if(q.type==="written")assert(q.tariffNote&&(q.needPoints||q.markPoints.length>=q.tariff),"Say how the marks are shared, with at least one point for each mark: "+q.id);
   if(q.type==="multi")assert.equal(q.correct.length,q.tariff,"One mark for each correct choice: "+q.id);
   if(q.type==="number")assert.equal(q.working.length,q.tariff,"Show one line of working for each mark: "+q.id);
@@ -529,7 +529,7 @@ assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialy
  assert.equal(answerThenRate("sa-f171-pin-infection",["met","met","met","","met"]),true,"A test, its reason and any two precautions are enough for 4 marks");
  for(const unit of ["f170","f171"]){
   main.innerHTML="";app.route("challenge/"+unit+"/short-answers",html=>{main.innerHTML=html;});
-  for(const q of db.questions.filter(q=>q.tariff&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+  for(const q of db.questions.filter(q=>q.tariff&&!q.unlisted&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
  }
 }
 const written=forcedQuestion("health-parkinsons-therapy");

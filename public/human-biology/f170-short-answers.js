@@ -209,4 +209,67 @@ Object.keys(existing).forEach(function (id) {
  if (q.markPoints) q.tariffNote = "one for each point.";
  if (e[3]) q.working = e[3];
 });
+
+/* Marks for the older written questions on cells and organisation (topic 1). The marks are ours, not OCR's.
+   They are marked unlisted, so the 1- to 4-mark page does not grow. */
+var shares = {
+ "lp-f170-plasma-carry": "one for one substance, one for two more, one for the reason."
+};
+[
+ "cell-s-phase",
+ "cell-organoid",
+ "visual-f170-airway-block",
+ "f170-gamete-contributions",
+ "f170-lysosome-evidence",
+ "f170-vesicle-directions",
+ "f170-tubule-liver-evidence",
+ "f170-fractionation-transfer",
+ "f170-organelle-export-evidence",
+ "f170-cheek-organelle-evidence",
+ "xp-f170-1-1-1",
+ "xp-f170-1-1-4",
+ "xp-f170-1-1-5",
+ "xp-f170-1-2-1",
+ "xp-f170-1-2-2",
+ "lp-f170-dihybrid-one-carrier",
+ "lp-f170-two-meters",
+ "lp-f170-nucleolus-rough-link",
+ "lp-f170-endo-two-pieces",
+ "lp-f170-rod-features",
+ "lp-f170-chloroplast-origin",
+ "lp-f170-stomach-mucus",
+ "lp-f170-debris-count",
+ "lp-f170-mtdna-explain",
+ "lp-f170-graft-antigens",
+ "lp-f170-plasma-carry",
+ "f170-stem-culture-source",
+ "f170-dna-copy-transfer",
+ "f170-genome-reference-use",
+ "f170-epithelial-repair-support",
+ "f170-culture-maintenance-needs",
+ "cell-protein-route-v3",
+ "cell-stem-benefits-v3",
+ "cell-organoid-v2",
+ "p-cell-stem-benefits-challenge",
+ "p-cell-protein-route-challenge",
+ "p-cell-membrane-transport-challenge",
+ "p-cell-stage-metaphase-challenge",
+ "p-f170-tissue-hierarchy-challenge",
+ "p-cell-epithelium-challenge",
+ "p-cell-organoid-challenge",
+ "var-f170-atp-secretion",
+ "var3-f170-neurone-structure",
+ "var3-f170-tissue-culture-evaluate",
+ "f170-inherit-carrier-cross",
+ "f170-inherit-mrt-evaluate",
+ "f170-neurone-roles-explain",
+ "f170-plasma-transport-case"
+].forEach(function (id) {
+ var q = byId[id];
+ if (!q || q.tariff) return;
+ q.unlisted = true;
+ q.tariff = q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = shares[id] || "one for each point.";
+});
+if (byId["cell-protein-route-v3"]) byId["cell-protein-route-v3"].stem = "A secreted protein has just been made on the rough ER. Outline how it gets to the outside of the cell.";
 })();
