@@ -62,6 +62,8 @@ One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, fo
 
 One set for each F170 and F171 topic, 27 to 32 marks, problem sets A to C. F170: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171: `asthma-copd`, `treating-disease`, `immune-response`, `diagnosis-monitoring` and `using-evidence` (30 December). Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
 
+Marks and pitch (checked against the specification and assessment guide, 30 December 2026): a point-marked part is typically worth 1 to 4 marks in F170 and F171. Only F171 has levels-marked questions, one of 6 and one of 9 marks. F170 does not assess analysis and evaluation (PO3), so its questions do not say "evaluate" or "discuss". `y = mx + c` is mathematical skill M3.3, listed for F171 2.2; explain m and c in the question. False negatives are named only in F173 (handling specimens), so an F171 question says what the term means.
+
 Teachers' assessments (30 December 2026, owner's request): asthma and COPD, and each F170 topic, have a 30-mark assessment at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
 
 ## Human Biology coursework units (28 December 2026)
