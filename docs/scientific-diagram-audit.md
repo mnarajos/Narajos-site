@@ -8743,3 +8743,10 @@ Teacher instruction: fix the faults already identified without waiting to be ask
 Dictionary pictures retaken: "oviduct" (now the anatomy figure) and "trachea (insects)". The "in vitro fertilisation" picture is still a crop of the retired IVF route drawing.
 
 **Not done:** the "Two kinds of evidence" figure in the hiatus lesson. The teacher wants a real Radiopaedia scan of a hiatus hernia with labels, and a separate small card for the reported symptom ("symptoms are what a patient reports"), with no "schematic" note. Radiopaedia could not be reached from this session. A candidate is the barium swallow case "Gastro-oesophageal reflux disease and hiatus hernia on barium swallow" (rID 190928, CC BY-NC-SA 3.0). `f171-reflux-daily-life.svg` is not used by any page.
+
+## Remaining label faults and the hiatus hernia scans (30 December 2026)
+
+- Fixed: capital initials on common-noun labels in several A-level and Human Biology figures; label clashes on the hiatus position and pulmonary valve figures; sentences inside the sickle vessel and aorta widening figures; IVF and ICSI figure redrawn.
+- Replaced the drawn "two kinds of evidence" figure with a labelled, traced barium swallow and a separate symptom card. Added three labelled CT views of a large hiatus hernia as their own lesson step.
+- Removed the unused reflux daily-life drawing; the lesson already shows photographs.
+- Limit: the tracing was drawn by eye from the Radiopaedia images and has not been checked by a radiologist.

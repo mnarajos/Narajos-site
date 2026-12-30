@@ -877,7 +877,7 @@ export const keywordPictures = [
     "SCI-0421@alevel-chemistry SCI-0697@alevel-chemistry"],
   ["reactivity-series", "/assets/keyword-pictures/reactivity-series.webp", 860, 543, "From most to least reactive in this comparison: zinc, iron, copper.", 0, 
     "SCI-0753@ks3"],
-  ["in-vitro-fertilisation-ivf", "/assets/keyword-pictures/in-vitro-fertilisation-ivf.webp", 860, 955, "Sperm and an egg are brought together outside the body. If an embryo develops, it is transferred into the uterus, past the blocked oviducts.", 0, 
+  ["in-vitro-fertilisation-ivf", "/assets/keyword-pictures/in-vitro-fertilisation-ivf.webp", 500, 659, "An egg sits in a dish with several sperm around it, so fertilisation can happen outside the body.", 0, 
     "SCI-0449@aaq"],
   ["ivf-embryo-eight-cells", "/assets/catchup-photos/ivf-embryo-eight-cells.webp", 960, 639, "Light microscope image with a pale blue background. A ball of large round cells sits inside a clear outer layer.", ["Wellcome Collection", "https://wellcomecollection.org/works/ergc92jn", "K. Hardy", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "resized, WebP"], 
     "SCI-0310@aaq SCI-0310@ks3 aaq-cleavage"],
