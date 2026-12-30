@@ -372,8 +372,8 @@ export const gcseLearnPhotos = {
   ],
   "p5-newton3": {after: 1, id: "space-shuttle-lift-off", title: "A rocket lifting off",
     note: "The rocket engines push hot gases downwards. The gases push the rocket upwards with a force of the same size."},
-  "p1-gpe": [{after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
-    note: "Water at the top of the waterfall is higher, so it has more gravitational potential energy than the same mass of water at the bottom."},
+  "p1-gpe": [{after: 0, id: "person-on-stone-columns", title: "Standing higher up",
+    note: "At the top of these stone columns, he has more energy in his gravitational potential store than he had at the bottom."},
     {after: 1, id: "staircase-from-above", title: "The height of a staircase",
       note: "To find the energy gained by climbing these stairs, use the vertical height from the bottom to the top. Do not use the distance along the stairs."},
     {after: 3, id: "stairs-climbed-in-a-week", title: "Flights of stairs climbed in one week",
@@ -829,6 +829,8 @@ export const gcseLearnPhotos = {
       note: "A root tip seen through a light microscope. New cells form here by mitosis, and this helps the root to grow. Most of the cells have a round, dark nucleus. In a few cells you can see chromosomes, because the cell is dividing."}
   ],
   "b7-land": [
+    {after: 0, id: "town-and-fields-from-above", title: "Land use seen from above",
+      note: "Much of this land is used for buildings, roads and mown fields. Land used in these ways leaves less habitat for wild plants and animals."},
     {after: 1, id: "bog-moss-isle-of-skye", title: "Bog moss on the Isle of Skye",
       note: "The red mound beside the pool is bog moss, which grows in wet ground. There is little oxygen in the wet ground, so dead moss only partly decays. Over thousands of years it builds up as peat."},
     {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
@@ -931,6 +933,7 @@ export const gcseLearnPhotos = {
     {after: 1, animation: "own-drone-hovering-and-descending"}
   ],
   "b7-communities": [
+    {after: 0, animation: "own-view-across-upland-fields"},
     {after: 1, id: "water-birds-crowding", title: "Different species in the same place",
       note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
