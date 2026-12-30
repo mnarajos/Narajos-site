@@ -75,6 +75,8 @@ try{
  assert.deepEqual(await page.evaluate(()=>[sugg.length,sugg.every((q,i)=>q.id==='fs-ions-step-'+i),sugg.every(q=>q.first&&q.w&&q.say&&q.again)]),[17,true,true]);
  assert.deepEqual(await page.locator('#lesson option').evaluateAll(o=>o.map(x=>x.value)),['fs-ions','fs-bond','fs-react','fs-acid','fs-elec','fs-g1','fs-moles','fs-calc','fs-units','fs-osm','fs-plant','fs-photo','fs-mains','fs-half']);
  assert(await page.evaluate(()=>Object.keys(FQ_SEQUENCES).filter(k=>k.startsWith('fs-')).every(k=>FQ_SEQUENCES[k].length>=10&&FQ_SEQUENCES[k].every(q=>q.first&&q.w&&q.say&&q.again&&q.again[0]!==q.q&&q.first!==q.a&&howFor(q)))));
+ // No two steps in a set share their wording: the set would silently lose one of them.
+ assert.deepEqual(await page.evaluate(()=>Object.keys(FQ_SEQUENCES).filter(k=>new Set(FQ_SEQUENCES[k].map(q=>q.q.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())).size!==FQ_SEQUENCES[k].length)),[]);
  // An answer with several points goes up one point at a time as a numbered list, then pupils show a score.
  await page.selectOption('#lesson','fs-calc');
  await page.evaluate(()=>{sugg=sugg.filter(q=>q.step===6);render();});
@@ -108,9 +110,24 @@ try{
  await page.getByRole('button',{name:'Ask again',exact:true}).click();assert.match(await page.locator('#sbody').textContent(),/What is the charge on a proton\?/);
  await page.keyboard.press('Escape');await page.reload();
  assert.deepEqual(await page.evaluate(()=>[S.step,S.lesson,sugg.length]),[true,'fs-ions',17]);
- // Every year has Step by step sets: four KS3 foundations for Years 7 and 8, two A-level sets for each of Years 12 and 13.
+ // Every year has Step by step sets: four KS3 foundations for Years 7 and 8, two A-level sets for Year 12 and three for Year 13.
  await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.getByRole('button',{name:'Step by step',exact:true}).isEnabled());
- assert.deepEqual(await page.evaluate(()=>[7,8,12,13].map(y=>{S.year=y;return stepKeys().join(',');})),['fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-a-wp,fs-a-hb','fs-a-ap,fs-a-bg']);
+ assert.deepEqual(await page.evaluate(()=>[7,8,12,13].map(y=>{S.year=y;return stepKeys().join(',');})),['fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-a-wp,fs-a-hb','fs-a-ap,fs-a-bg,fs-a-essay-grad']);
+ // Essay preparation (A-level Paper 3). The sequence is a Year 13 Step by step set; an Essay Do Now is one title's three questions, in order, in a Do Now and in an MWB quiz, and is never mixed into another set.
+ await page.getByRole('button',{name:'Year 13 · A-level Biology',exact:true}).click();
+ assert.equal(await page.evaluate(()=>{S.year=13;return stepKeys().join(',');}),'fs-a-ap,fs-a-bg,fs-a-essay-grad');
+ assert.equal(await page.evaluate(()=>FQ_SEQUENCES['fs-a-essay-grad'].length),17);
+ await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','fq-essay-prot');
+ assert.deepEqual(await page.evaluate(()=>sugg.filter(q=>q.on).map(q=>q.id)),['fq-essay-prot-0','fq-essay-prot-1','fq-essay-prot-2']);
+ await page.click('#start');assert.match(await page.locator('#sbody').innerText(),/The importance of proteins in organisms/);
+ await page.getByRole('button',{name:'Go to answers',exact:true}).click();await page.getByRole('button',{name:'3, 2, 1, show me',exact:true}).click();
+ await page.getByRole('button',{name:'Reveal answer',exact:true}).click({timeout:8000});
+ assert.equal(await page.locator('#sbody ul.parts li').count(),9);assert.equal(await page.locator('#sbody ul.parts li.wait').count(),8);
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'MWB quiz',exact:true}).click();
+ assert.deepEqual(await page.evaluate(()=>sugg.map(q=>q.id)),['fq-essay-prot-0','fq-essay-prot-1','fq-essay-prot-2']);
+ await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','fq-a8');
+ assert(await page.evaluate(()=>[...Array(20)].every(()=>{regen();return !sugg.some(q=>/^fq-essay/.test(q.l));})));
  // A-level Biology: sixteen questions a topic, enough for a Do Now that does not repeat.
  assert.deepEqual(await page.evaluate(()=>[1,2,3,4,5,6,7,8].map(n=>QS.filter(q=>q.l==='fq-a'+n).length)),[16,16,16,16,16,16,16,16]);
  assert.equal(await page.evaluate(()=>new Set(QS.map(q=>q.id)).size===QS.length),true);
