@@ -21,7 +21,8 @@ export const gcseLearnTextP1 = {
   parts: [
    ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows water falling from a height."],
    ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
-   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 2 × 10 × 4\nEp = 80 J"]
+   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 2 × 10 × 4\nEp = 80 J"],
+   ["Using real data", "The chart below shows the flights of stairs that one person climbed each day for a week. On Saturday he climbed 109 flights. The phone counts one flight for about every 3 m of height gained. Use a mass of 60 kg. How much energy was transferred to his gravitational potential store by all the climbs on Saturday?\nEp = m g h\nHeight = 109 × 3 = 327 m\nEp = 60 × 10 × 327\nEp = 196 200 J\nThis is the total for all the climbs. Each time he came back down, his gravitational potential store decreased again."]
   ],
   watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
   take: [
