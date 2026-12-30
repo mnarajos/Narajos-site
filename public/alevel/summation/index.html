@@ -30,8 +30,8 @@
 <script>if(document.body.dataset.board==="ocr"){const b=document.querySelector("a.brand");b.href="/teaching/simulations/";b.setAttribute("aria-label","OCR A A-level Biology, models and simulations");b.querySelector(".btxt").lastChild.textContent="OCR A Biology";}</script>
 <main id="main" class="wrap" tabindex="-1">
   <p><span class="aqa-only"><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · </span><a href="/teaching/simulations/">Models and simulations</a></p>
-  <p class="spec aqa-only">AQA A-level Biology · 3.6.2.2 · Topic 6</p>
-  <p class="spec ocr-only">OCR A-level Biology A · 5.1.3(d) · Module 5</p>
+  <div class="specrow"><p class="spec aqa-only">3.6.2.2 · Topic 6</p><p class="spec ocr-only">5.1.3(d) · Module 5</p><nav class="board-seg" aria-label="Exam board"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></nav></div>
+  <script>document.querySelector('.board-seg a[data-board="'+document.body.dataset.board+'"]').setAttribute("aria-current","true");</script>
   <h1>Summation and inhibitory synapses</h1>
   <p class="lead">What decides if the threshold is reached?</p>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
