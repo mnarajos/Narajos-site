@@ -450,11 +450,11 @@ try{
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
  const expectedDestinations=[
-  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
   "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -975,7 +975,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1057,9 +1057,36 @@ try{
  await navPage.locator('#tasks button[data-area="further"]').click();
  await navPage.locator("#ask-sub").press("End");
  assert.match(await navPage.locator("#ask-read").innerText(),/0\.98 AU.*0\.93 AU/);
- await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-v1"));
+ await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-ocr-v1"));
  await navPage.locator('.tab[data-view="model"]').click();
  assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#btn-run").isVisible());
+ await navPage.getByRole("button",{name:"Non-reversible",exact:true}).click();
+ assert.equal(await navPage.evaluate(()=>S.nonrev),true);
+ // OCR 2.1.4(f): more end product means that enzyme 1 is inhibited more of the time.
+ await navPage.getByRole("button",{name:"End-product inhibition",exact:true}).click();
+ assert(await navPage.locator("#path-canvas").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ const endProduct=await navPage.evaluate(()=>["slow","fast"].map(use=>{PA.use=use;pwReset();let on=0,d=0;for(let i=0;i<40000;i++){pwStep();on+=PA.enz[0].allo?1:0;d+=PA.mols.filter(m=>m.k==="D").length;}return[on,d];}));
+ assert(endProduct[0][0]>endProduct[1][0]*1.4&&endProduct[0][1]>endProduct[1][1]*1.4,"Slow use of the end product should leave more of it, and inhibit enzyme 1 for longer");
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
+ assert(await navPage.locator('.tab[data-view="path"]').isHidden(),"AQA does not name end-product inhibition");
+ assert(await navPage.locator(".nonrev").isHidden(),"AQA does not name non-reversible inhibitors");
+ // Lac operon (OCR A 6.1.1(b)): no transcription without lactose; lactose switches it on, and using it up switches it off.
+ await navPage.goto(base+"/teaching/simulations/lac-operon/");
+ const lac=await navPage.evaluate(()=>{reset();const on=()=>S.pol.some(p=>p.st==="dna");let before=false,after=false,off=false;
+  for(let i=0;i<6000;i++){step();before=before||on();}
+  addLactose();for(let i=0;i<60000&&!off;i++){step();after=after||on();off=S.used&&S.rep.st==="bound"&&!on();}
+  return {before,after,off,enzyme:S.pro.some(p=>p.k==="gal")};});
+ assert.equal(lac.before,false,"With no lactose, the repressor must block transcription");
+ assert.equal(lac.after,true,"Lactose must allow transcription");assert.equal(lac.off,true,"Transcription must stop when the lactose is used up");
+ await navPage.reload();await navPage.locator("#lac-add").press("Enter");
+ await navPage.waitForFunction(()=>S.t>10&&S.lac.length===8);
+ await navPage.locator("#lac-run").click();assert.equal(await navPage.evaluate(()=>S.run),false);
+ await navPage.locator('.tab[data-view="ask"]').click();
+ await navPage.locator("#tasks .opt",{hasText:"The promoter"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/RNA polymerase binds/);
+ await navPage.locator("#tasks .opt",{hasText:"The operator"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
  // Exercise the terminal reaction independently of random particle timing.
