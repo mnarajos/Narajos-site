@@ -144,6 +144,19 @@ try{
  await page.getByRole('button',{name:'Year 11',exact:true}).click();await page.getByRole('button',{name:'Do Now',exact:true}).click();
  assert(await page.evaluate(()=>sugg.every(q=>!String(q.id).startsWith('fs-'))));
  // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.
+ // Every icon and short tag says what it means: on a phone by tapping it, or by holding an icon button without pressing it; with a mouse by hovering.
+ const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),ph=await phone.newPage();ph.on('pageerror',e=>errors.push(e.message));
+ await ph.goto(base+'/teacher/?y=13&t=fq-essay-prot&a=donow');
+ const tip=ph.locator('#tip');await ph.tap('#showans');await tip.waitFor({state:'visible'});assert.equal(await tip.textContent(),'Answers hidden');
+ await ph.tap('#course');await ph.waitForFunction(()=>document.querySelector('#tip').textContent==='AQA A-level Biology');
+ const spot=await ph.locator('#showans').boundingBox(),touch=await phone.newCDPSession(ph);
+ await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:spot.x+spot.width/2,y:spot.y+spot.height/2}]});await ph.waitForTimeout(700);
+ await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await ph.waitForTimeout(150);
+ assert.equal(await tip.textContent(),'Show answers');assert.equal(await ph.locator('#showans').getAttribute('aria-pressed'),'false');
+ const box=await tip.boundingBox();assert(box.x>=0&&box.x+box.width<=390);
+ await ph.tap('#showans');await ph.waitForFunction(()=>document.querySelector('#showans').getAttribute('aria-pressed')==='true');
+ await phone.close();
+ await page.hover('#copyms');assert.equal(await page.locator('#tip').textContent(),'Copy mark scheme');
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
  await desk.goto(base+'/teacher/?y=10&t=el2&a=quiz');
  const board=await shared.newPage();board.on('pageerror',e=>errors.push(e.message));await board.goto(base+'/teacher/?mirror=1');
