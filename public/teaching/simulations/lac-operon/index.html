@@ -49,6 +49,9 @@
   .reads dt{color:var(--muted);font-weight:600}.reads dd{margin:0;font-weight:700;text-align:right}
   details.notes summary{font-size:13.5px;font-weight:700;cursor:pointer;color:var(--accent-deep);min-height:28px}
   details.notes p{font-size:13.5px;line-height:1.45;margin:.4rem 0}
+  .pick{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pick legend{font-size:13.5px;font-weight:700;padding:0 0 5px}
+  .pick button{flex:1 1 0;min-width:0;border:1.5px solid var(--accent-deep);background:#fff;color:var(--accent-deep);border-radius:10px;min-height:44px;padding:5px 6px;font:700 13px/1.2 system-ui;cursor:pointer}
+  .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
   #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
   .read-fig{border-radius:10px}
   @media(min-width:1001px){ #model-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.9fr) minmax(0,1fr)} #lac-msg{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
@@ -86,11 +89,17 @@
     <div class="side">
       <div class="btn-row"><button class="act primary" id="lac-run">▶ Start</button><button class="act ghost" id="lac-reset">↻ Restart</button></div>
       <button class="act add" id="lac-add">＋ Add lactose</button>
+      <fieldset class="pick"><legend>Repressor protein</legend><button data-mut="normal" aria-pressed="true">Normal</button><button data-mut="op" aria-pressed="false">Cannot fit operator</button><button data-mut="lac" aria-pressed="false">Cannot bind lactose</button></fieldset>
       <dl class="reads">
         <div><dt>Lactose molecules in the cell</dt><dd id="lac-n">0</dd></div>
         <div><dt>Operator</dt><dd id="lac-op">repressor bound</dd></div>
         <div><dt>Structural genes</dt><dd id="lac-on">not being transcribed</dd></div>
       </dl>
+      <details class="notes"><summary>Key words</summary>
+        <p><b>Transcription:</b> making mRNA from the base sequence of a gene. RNA polymerase is the enzyme that joins the mRNA nucleotides together.</p>
+        <p><b>Translation:</b> making a protein from the base sequence of mRNA, at a ribosome.</p>
+        <p><b>Repressor:</b> a protein that stops a gene from being transcribed.</p>
+        <p><b>β-galactosidase:</b> “β” is the Greek letter beta.</p></details>
       <details class="notes"><summary>What the parts do</summary>
         <p><b>Lac operon:</b> “lac” is short for lactose. An operon is a group of genes that are switched on and off together, by one operator.</p>
         <p><b>Regulator gene:</b> codes for the repressor protein. It is near the operon but not part of it.</p>
@@ -137,13 +146,14 @@ const LAY={
   wide:{W:900,H:470,mem:92,dna:372,sc:1,g:{reg:[30,175],pro:[235,325],op:[325,415],Z:[415,600],Y:[600,745],A:[745,860]}},
   tall:{small:true,W:400,H:520,mem:80,dna:422,sc:.8,g:{reg:[6,82],pro:[104,166],op:[166,228],Z:[228,298],Y:[298,352],A:[352,396]}}
 };
-const S={run:false,lay:null,t:0,lac:[],sug:[],rep:null,pol:[],rib:[],rna:[],pro:[],added:false,lastMsg:"",msgT:0,used:false,on:false};
+/* a changed repressor: "op" cannot fit the operator, "lac" cannot bind lactose */
+const S={mut:"normal",run:false,lay:null,t:0,lac:[],sug:[],rep:null,pol:[],rib:[],rna:[],pro:[],added:false,lastMsg:"",msgT:0,used:false,on:false};
 const mid=k=>{const g=S.lay.g[k];return(g[0]+g[1])/2;};
 const mover=(x,y,o={})=>({x,y,vx:rand(-2,2),vy:rand(-2,2),st:"free",cool:0,fade:1,...o});
 const cyt=()=>[rand(30,S.lay.W-30),rand(S.lay.mem+50,S.lay.dna-80)];
 function reset(){
   const L=S.lay;S.t=0;S.lac=[];S.sug=[];S.rna=[];S.added=false;S.used=false;S.lastMsg="";S.msgT=0;
-  S.rep=mover(mid("op"),L.dna-26,{st:"bound",lac:null,dwell:0,morph:0});
+  S.rep=S.mut==="op"?mover(L.W*.5,L.mem+110,{lac:null,dwell:0,morph:0}):mover(mid("op"),L.dna-26,{st:"bound",lac:null,dwell:0,morph:0});
   S.pol=[0,1].map(()=>mover(...cyt(),{prog:0}));S.rib=[0,1,2].map(()=>mover(...cyt(),{prog:0}));
   S.pro=[{k:"perm",x:L.W*.3,y:L.mem,st:"seated",life:Infinity,fade:1,busy:0}];
 }
@@ -175,7 +185,7 @@ function step(){
   const r=S.rep;
   r.morph+=((r.lac?1:0)-r.morph)*.07;
   if(!r.lac){
-    for(const m of S.lac) if(m.st==="free"&&!m.out&&!m.cool&&near(m,r.x,r.y-20,42*L.sc+6)){m.st="rep";r.lac=m;r.dwell=Math.round(rand(420,640));break;}
+    if(S.mut!=="lac") for(const m of S.lac) if(m.st==="free"&&!m.out&&!m.cool&&near(m,r.x,r.y-20,42*L.sc+6)){m.st="rep";r.lac=m;r.dwell=Math.round(rand(420,640));break;}
   } else {
     ease(r.lac,r.x,r.y-23*L.sc,.25);
     if(--r.dwell<=0){const m=r.lac;m.st="free";m.cool=60;m.vy=-2.6;r.lac=null;}
@@ -185,7 +195,7 @@ function step(){
   } else {
     drift(r,40,yT+20,L.W-40,L.dna-26*L.sc,2.8);
     const busy=S.pol.some(p=>p.st==="dna"&&p.x>L.g.pro[0]-60&&p.x<L.g.op[1]+42*L.sc);
-    if(!r.lac&&!r.cool&&r.morph<.25&&!busy&&near(r,mid("op"),L.dna-26,46)) r.st="bound";
+    if(!r.lac&&!r.cool&&r.morph<.25&&!busy&&S.mut!=="op"&&near(r,mid("op"),L.dna-26,46)) r.st="bound";
   }
   /* RNA polymerase: binds to the promoter only when the operator is clear, then transcribes all three genes */
   for(const p of S.pol){
@@ -327,6 +337,10 @@ function draw(){const f=fit($("lac-canvas"));if(!f)return;const k=f.w/S.lay.W;f.
 /* ---------- message and readouts ---------- */
 function message(){
   const inside=S.lac.filter(m=>!m.out).length,trans=S.pol.some(p=>p.st==="dna"),read=S.rib.some(b=>b.st==="rna"),dig=S.pro.some(p=>p.sub);
+  if(S.mut==="op"&&!S.t) return "This repressor has changed, so it cannot fit the operator. There is no lactose. Predict what will happen to the genes, then press Start.";
+  if(S.mut==="lac"&&!S.t&&!S.added) return "This repressor has changed, so lactose cannot bind to it. Predict what will happen when you add lactose. Then press Start and test it.";
+  if(S.mut==="op"&&(!S.added||S.used)) return "There is no lactose, but the repressor cannot fit the operator. RNA polymerase can always bind to the promoter, so the genes are transcribed all the time.";
+  if(S.mut==="lac"&&inside) return "Lactose is in the cell, but it cannot bind to this repressor. The repressor stays on the operator, so the genes are not transcribed.";
   if(!S.added) return S.run||S.t?"There is no lactose. The repressor is bound to the operator, so RNA polymerase cannot bind to the promoter. The structural genes are not transcribed."
     :"This bacterium usually respires glucose. Here there is no glucose. To use lactose instead, the cell needs a way to take it in and an enzyme to break it down. Press Start, then add lactose.";
   if(S.used&&operatorBlocked()) return "The lactose has been used up. The repressor is bound to the operator again, so transcription has stopped.";
@@ -464,14 +478,14 @@ const TASKS=[
       {t:"Only the regulator gene is transcribed",fb:"The regulator gene is transcribed, but look at the operator too. It is always clear in this mutant."},
       {t:"Lactose is made by the structural genes",fb:"Genes code for proteins. Lactose is a sugar, and these genes code for proteins that take it in and break it down."}],
     hint:"In this mutant, can anything block RNA polymerase?",
-    why:"The operator is always clear, so RNA polymerase can always bind to the promoter. The proteins are made even when there is no lactose."},
+    why:"The operator is always clear, so RNA polymerase can always bind to the promoter. The proteins are made even when there is no lactose. To test this, set the repressor to “Cannot fit operator” in the model."},
   {id:"a2",area:"apply",type:"mcq",fig:"on",short:"A repressor that cannot bind lactose keeps the genes switched off",
     q:"The figure shows a normal bacterium. In a different mutant, lactose cannot bind to the repressor, but the repressor still fits the operator. What happens in the mutant when lactose is present?",
     opts:[{t:"The repressor stays on the operator, so the genes are not transcribed",ok:true},{t:"The repressor leaves the operator, so the genes are transcribed",fb:"In a normal bacterium, what makes the repressor change shape and leave? Can that happen here?"},
       {t:"The repressor stays on the operator, but the genes are transcribed",fb:"You are right that the repressor stays. What does it do to RNA polymerase?"},
       {t:"The repressor leaves the operator, but the genes are not transcribed",fb:"If the repressor left, RNA polymerase could bind. But would the repressor leave in this mutant?"}],
     hint:"What normally makes the repressor leave the operator?",
-    why:"Without lactose bound, the repressor does not change shape. It stays on the operator, so RNA polymerase cannot bind, even when there is plenty of lactose."},
+    why:"Without lactose bound, the repressor does not change shape. It stays on the operator, so RNA polymerase cannot bind, even when there is plenty of lactose. To test this, set the repressor to “Cannot bind lactose” in the model."},
   {id:"a3",area:"apply",type:"written",fig:"on",short:"Explaining how lactose switches the genes on",
     q:"Explain how the presence of lactose leads to the production of β-galactosidase. (5 marks)",
     pts:["Lactose binds to the repressor","The repressor changes shape, so it cannot bind to the operator","RNA polymerase can bind to the promoter","The structural genes are transcribed, which makes mRNA","The mRNA is translated at a ribosome to make β-galactosidase"],
@@ -486,6 +500,7 @@ const STATES=["With and without lactose",["No lactose: the repressor is bound to
 const LEVELS=["Three levels of control",["Transcriptional: controls whether mRNA is made. Examples are the lac operon and transcription factors.","Post-transcriptional: changes RNA after it is made. An example is the removal of introns.","Post-translational: changes a protein after it is made. An example is activation by cyclic AMP."],"“Post” means after.",true];
 
 /* ---------- start ---------- */
+document.querySelectorAll("[data-mut]").forEach(b=>b.addEventListener("click",()=>{if(S.mut===b.dataset.mut)return;S.mut=b.dataset.mut;document.querySelectorAll("[data-mut]").forEach(x=>x.setAttribute("aria-pressed",x===b));setRun(false);reset();draw();ui(true);}));
 $("lac-run").addEventListener("click",()=>{setRun(!S.run);ui(true);});
 $("lac-add").addEventListener("click",()=>{if(S.lac.length>24)return;addLactose();setRun(true);ui(true);});
 $("lac-reset").addEventListener("click",()=>{setRun(false);reset();draw();ui(true);});
