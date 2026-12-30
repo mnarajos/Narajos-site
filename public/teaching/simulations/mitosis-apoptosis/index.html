@@ -102,6 +102,12 @@
           <div><dt>Cells removed by apoptosis</dt><dd id="n-gone"></dd></div>
           <div><dt>Cells in the hand now</dt><dd id="n-now"></dd></div>
         </dl>
+        <details class="notes"><summary>Key words</summary>
+          <p><b>Digit:</b> a finger, thumb, or toe.</p>
+          <p><b>Mitosis:</b> nuclear division that gives two genetically identical nuclei. The cell then splits into two.</p>
+          <p><b>Apoptosis:</b> programmed cell death. You can say it “ay-pop-TOE-sis”.</p>
+          <p><b>Phagocyte:</b> a white blood cell that takes in and digests cells and fragments.</p>
+          <p><b>Stimulus:</b> a change that a cell responds to, such as a signal from another cell.</p></details>
         <details class="notes"><summary>What controls this</summary>
           <p><b>Homeobox genes</b> code for transcription factors, which switch other genes on or off. <b>Hox genes</b> are homeobox genes that control body plan in animals.</p>
           <p>Some of the genes they control regulate the cell cycle and apoptosis. These genes respond to internal and external stimuli.</p></details>
@@ -329,9 +335,9 @@ const TASKS=[
     why:"Apoptosis removes the cells between the digits. This leaves five separate digits."},
   {id:"c2",area:"core",type:"mcq",fig:"grow",short:"Mitosis makes genetically identical cells, so the hand has more cells",
     q:"What does mitosis do as the hand develops?",
-    opts:[{t:"It makes more genetically identical cells, so the tissue grows",ok:true},{t:"It makes each cell larger, so the tissue grows",fb:"Mitosis changes the number of cells. In the model, are the cells in the finished hand bigger, or are there more of them?"},
-      {t:"It makes genetically different cells for each digit",fb:"The cells made by mitosis are genetically identical. Different digits form because different genes are switched on."},
-      {t:"It removes the cells that the hand does not need",fb:"That is the job of apoptosis. Mitosis is cell division."}],
+    opts:[{t:"It makes more genetically identical cells",ok:true},{t:"It makes the cells in the hand larger",fb:"Mitosis changes the number of cells. In the model, are the cells in the finished hand bigger, or are there more of them?"},
+      {t:"It makes different genes for each of the digits",fb:"Mitosis copies the same genes into every new cell. Different digits form because different genes are switched on."},
+      {t:"It removes the cells that are not needed",fb:"That is the job of apoptosis. Mitosis is cell division."}],
     hint:"Is the finished hand made of bigger cells or more cells?",
     why:"Mitosis produces genetically identical cells. More cells means that tissues and organs can grow."},
   {id:"c3",area:"core",type:"mcq",fig:"bits",short:"Apoptosis is programmed cell death",
@@ -376,6 +382,10 @@ const TASKS=[
       {t:"A hormone carried in the blood",fb:"This reaches the cell from the blood, so it is an external stimulus."},{t:"A change in the temperature around it",fb:"This is a change in the surroundings, so it is an external stimulus."}],
     hint:"Internal means inside the cell.",
     why:"DNA damage happens inside the cell. If it cannot be repaired, the cell may die by apoptosis. This helps to prevent tumours."},
+  {id:"f4",area:"further",type:"num",fig:"grow",ans:60,unit:"amino acids",short:"A homeobox of 180 base pairs codes for 60 amino acids",
+    q:"A homeobox is a sequence of 180 base pairs found in every homeobox gene. How many amino acids does it code for?",
+    hint:"How many bases on mRNA code for one amino acid?",near:v=>Math.abs(v-90)<.1?"You divided by 2. Each amino acid is coded for by a triplet of bases.":Math.abs(v-540)<.1?"You multiplied by 3. Each amino acid needs three bases, so there are fewer amino acids than bases.":"Each amino acid is coded for by three bases on one strand. Divide 180 by that number.",
+    why:()=>"180 ÷ 3 = 60 amino acids. This part of the transcription factor is the part that binds to DNA."},
   {id:"f3",area:"further",type:"mcq",fig:"grow",short:"Homeobox sequences are conserved because most changes to them are harmful",
     q:"Homeobox sequences are very similar in animals, plants, and fungi. What is the best explanation?",
     opts:[{t:"Most mutations in them are harmful, so few are passed on",ok:true},{t:"Mutations never happen in the base sequence of these genes",fb:"Mutations are random, so they can happen in any gene. What happens to an embryo with a changed body plan?"},
@@ -424,7 +434,7 @@ $("cell-back").addEventListener("click",()=>{D.to=Math.max(0,D.to-1);D.u=D.to;dr
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 window.addEventListener("resize",layout);
 reset();layout();
-ASK=simQuestions({tasks:TASKS,teach:{c1:TWO,c2:TWO,c3:DIE,c4:DIE,c5:TWO,c6:CTRL,f1:DIE,f2:CTRL,f3:CTRL,a1:TWO,a2:DIE,a3:TWO,a4:TWO},key:"nj-mitosis-apoptosis-v1",changed:drawAsk});
+ASK=simQuestions({tasks:TASKS,teach:{c1:TWO,c2:TWO,c3:DIE,c4:DIE,c5:TWO,c6:CTRL,f1:DIE,f2:CTRL,f3:CTRL,f4:["From bases to amino acids",["Three bases, a triplet, code for one amino acid.","Suppose a sequence has 120 base pairs. Only one strand is used as the template, so count 120 bases.","120 ÷ 3 = 40 amino acids."],"Use the same steps with the number in the question."],a1:TWO,a2:DIE,a3:TWO,a4:TWO},key:"nj-mitosis-apoptosis-v1",changed:drawAsk});
 {const v=new URLSearchParams(location.search).get("view");if(v==="questions")setView("ask");else if(v==="cell")setView("cell");}
 requestAnimationFrame(frame);
 </script>

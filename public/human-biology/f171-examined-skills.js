@@ -131,7 +131,10 @@
       s: [
         ["i", "body", "Blood pressure, BMI and temperature", [
           "A reading can be wrong even if the equipment works. The patient may be in the wrong position, or may have just been active. Doctors use readings to make decisions, so each reading must be taken with care."],
-          null, { caption: "Good practice: blood pressure, BMI and temperature", head: ["Measurement", "Good practice, and why"], rows: [
+          [F("/assets/clinical-photos/bp-good-practice.webp", 640, 640, "A man sits in a chair and rests his forearm on a table. His shirt sleeve is rolled up. A black blood pressure cuff is around his bare upper arm. His mouth is closed.",
+            "Good practice. The cuff is on a bare arm, level with the heart. The patient is resting and does not talk."),
+          F("/assets/clinical-photos/bp-two-mistakes.webp", 640, 640, "The same man sits with his forearm on the table. He now wears a thick jumper, and the cuff is around the outside of the sleeve. His mouth is open and his other hand is raised as he speaks.",
+            "Two mistakes. The cuff is on top of a thick sleeve, and the patient is talking. Each mistake can make the reading too high.")], { caption: "Good practice: blood pressure, BMI and temperature", head: ["Measurement", "Good practice, and why"], rows: [
             ["Blood pressure", "The patient sits and rests for five minutes first, and does not talk. The cuff goes on a bare arm, level with the heart. Activity, talking or a sleeve under the cuff can make the reading too high."],
             ["BMI", "The patient takes off shoes and heavy clothes. Measure height and mass at the same visit. A coat and shoes make the BMI too high."],
             ["Temperature", "Clean the thermometer before and after use. Wait after a hot or cold drink. Leave it in place until it beeps."]] }],

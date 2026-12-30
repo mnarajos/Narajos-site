@@ -356,6 +356,8 @@
       <summary>The science behind the model</summary>
       <p><b>Competitive inhibition.</b> The inhibitor is a similar shape to the substrate and is complementary to part of the active site, so the two compete for it. Only one can occupy the site at a time, so fewer enzyme–substrate complexes form. Raising the substrate concentration means substrate wins the competition more often, so the inhibition is overcome and the same V<sub>max</sub> is still reached — it just takes more substrate.</p>
       <p><b>Non-competitive inhibition.</b> The inhibitor binds the allosteric site, a site other than the active site. This changes the tertiary structure, so the active site is no longer complementary to the substrate and no enzyme–substrate complex can form. Adding more substrate cannot help, because substrate and inhibitor are not competing for the same site, so V<sub>max</sub> is lowered.</p>
+      <p class="ocr-only"><b>Two models of enzyme action.</b> In the lock and key hypothesis, the active site always has the right shape for the substrate, as a lock does for its key. In the induced-fit hypothesis, the active site is close to the right shape, and it changes shape slightly as the substrate binds.</p>
+      <p class="ocr-only"><b>Two complexes.</b> When the substrate binds, an enzyme–substrate complex forms. The reaction happens in the active site, and there is then an enzyme–product complex. The products leave, and the enzyme can be used again.</p>
       <p><span class="aqa-only"><b>Both are reversible here.</b> Each</span><span class="ocr-only"><b>Reversible binding.</b> A reversible</span> inhibitor stays bound only for a while and then leaves, free to bind again. Inhibitors are not used up and do not denature the enzyme.</p>
       <p><b>What the chamber shows and what the graph computes.</b> The chamber illustrates the <em>mechanism</em> — which molecule binds where, and what is turned away. The rate readout and the graphs come from the kinetic model above, so they are exact and repeatable rather than depending on the luck of individual collisions. Counting products by eye over a few seconds will be noisy, exactly as a real experiment is.</p>
       <p><b>Arbitrary units.</b> Rate is scaled so 1.00 AU is V<sub>max</sub> for 4 enzymes at 37 °C and optimum pH with no inhibitor — the rate approached when every active site is saturated with substrate.</p>
@@ -1233,6 +1235,7 @@ function figQ10(c,w,h){
     c.beginPath();c.arc(px(t),py(f(t)),5,0,6.29);c.fillStyle="#2269a9";c.fill();}
 }
 const FIG_OCR={
+  free:{title:"An enzyme and its substrate",cap:"The shapes are simplified. The substrate has not bound yet.",say:"An enzyme with nothing bound to it. A substrate molecule with two rounded ends is outside the enzyme, near the active site.",draw:(c,w,h)=>figEnzyme(c,w,h,"free")},
   path:{draw:figPath,title:"A metabolic pathway",cap:"A metabolic pathway is a series of reactions. Each reaction has its own enzyme.",say:"A pathway. Enzyme 1 changes A to B, enzyme 2 changes B to C, and enzyme 3 changes C to D. A dashed line shows that D inhibits enzyme 1."},
   chloride:{draw:(c,w,h)=>figCofactor(c,w,h,"chloride ion"),title:"Amylase and a chloride ion",cap:"The shapes are simplified.",say:"An enzyme with a chloride ion bound near the active site. A substrate molecule is outside the enzyme."},
   zinc:{draw:(c,w,h)=>figCofactor(c,w,h,"zinc ion"),title:"Carbonic anhydrase and a zinc ion",cap:"The shapes are simplified.",say:"An enzyme with a zinc ion bound near the active site. A substrate molecule is outside the enzyme."},
@@ -1260,6 +1263,19 @@ const OCR_TASKS=[
       {t:"A prosthetic group",fb:"A prosthetic group is bound permanently. These ions bind only for a short time."}],
     hint:"The ions are inorganic, they bind for a short time, and they are not used up.",
     why:"A cofactor is a non-protein substance that an enzyme needs in order to work. Chloride ions are an inorganic cofactor for amylase."},
+  {id:"o7",area:"core",type:"mcq",fig:"free",short:"Induced fit: the active site changes shape slightly as substrate binds",
+    q:"How is the induced-fit hypothesis different from the lock and key hypothesis?",
+    opts:[{t:"The active site changes shape slightly as the substrate binds",ok:true},{t:"The active site already has exactly the right shape for the substrate",fb:"That describes the lock and key hypothesis. A lock does not change shape when the key goes in."},
+      {t:"The substrate changes into a product before it reaches the active site",fb:"In both hypotheses, the reaction happens while the substrate is in the active site."},
+      {t:"The substrate binds to the allosteric site and not to the active site",fb:"In both hypotheses, the substrate binds to the active site."}],
+    hint:"“Induced” means caused to happen. What does the substrate cause when it binds?",
+    why:"In induced fit, the active site and the substrate are not a perfect match at first. As the substrate binds, the active site changes shape slightly and fits more closely around it."},
+  {id:"o8",area:"further",type:"mcq",fig:"free",short:"Many coenzymes are made from vitamins",
+    q:"Many coenzymes cannot be made without a certain type of substance in the diet. Which type?",
+    opts:[{t:"Vitamins",ok:true},{t:"Enzymes",fb:"Enzymes in food are proteins, so they are digested. Think about substances that are needed in very small amounts."},
+      {t:"Chloride ions",fb:"Chloride ions are a cofactor themselves. They are inorganic, but coenzymes are organic molecules."},{t:"Starch",fb:"Starch is a store of glucose. Think about substances that are needed in very small amounts."}],
+    hint:"These organic substances are needed in very small amounts, and a lack of one can cause a deficiency disease.",
+    why:"Vitamins are a source of coenzymes. Coenzymes are organic molecules that help enzymes to work, often by carrying chemical groups from one reaction to another."},
   {id:"o4",area:"further",type:"mcq",fig:"zinc",short:"A prosthetic group is a permanently bound cofactor",
     q:"Carbonic anhydrase always has a zinc ion as part of its structure. What is the zinc ion called?",
     opts:[{t:"A prosthetic group, because it is permanently bound to the enzyme",ok:true},{t:"A coenzyme, because it is an organic molecule made from a vitamin",fb:"Coenzymes are organic molecules, and many are made from vitamins. A zinc ion is inorganic."},
@@ -1449,7 +1465,8 @@ function bootAsk(){
     const STAY=["Where it binds, and whether it leaves",["Competitive or non-competitive tells you where the inhibitor binds.","Reversible or non-reversible tells you whether it can leave.","A non-reversible inhibitor forms strong covalent bonds and stays bound."],"An inhibitor can be described in both ways, for example “a non-reversible, non-competitive inhibitor”.",true];
     const HELP=["Cofactors, coenzymes, and prosthetic groups",["Cofactor: a non-protein substance that an enzyme needs in order to work.","Coenzyme: an organic cofactor. Many are made from vitamins.","Prosthetic group: a cofactor that is permanently bound to the enzyme."],"Ask two questions: is it organic, and is it permanently bound?",true];
     const Q10=["Calculating Q₁₀",["Find two rates at temperatures 10 °C apart. Suppose the rate is 0.40 at 25 °C and 0.72 at 35 °C.","Divide the rate at the higher temperature by the rate at the lower temperature: 0.72 ÷ 0.40.","Q₁₀ = 1.8. It has no unit."],"A Q₁₀ of 2 means that the rate doubles for each 10 °C rise."];
-    Object.assign(teach,{o1:PATH,o5:PATH,o2:STAY,o3:HELP,o4:HELP,o6:Q10});
+    const FIT=["Two models of enzyme action",["Lock and key: the active site always has the right shape for the substrate. Nothing changes shape.","Induced fit: the active site is close to the right shape. It changes shape slightly as the substrate binds."],"In both models, only a substrate with a complementary shape can bind.",true];
+    Object.assign(teach,{o1:PATH,o5:PATH,o2:STAY,o3:HELP,o8:HELP,o7:FIT,o4:HELP,o6:Q10});
   }
   ASK=simQuestions({tasks:BOARD==="ocr"?ASK_TASKS.concat(OCR_TASKS):ASK_TASKS,teach,key:BOARD==="ocr"?"nj-enzyme-inhibition-ocr-v1":"nj-enzyme-inhibition-v1",changed:drawAsk});
   document.getElementById("ask-sub").addEventListener("input",drawAsk);
@@ -1566,6 +1583,9 @@ function boot(){
   requestAnimationFrame(frame);
 }
 boot();
+/* On a narrow screen, Start goes straight under the model, so its effect can be seen without scrolling. */
+(function(){const mq=matchMedia("(max-width:1000px)"),row=document.querySelector("aside.panel .btn-row"),panel=document.querySelector("aside.panel"),wrap=document.querySelector(".chamber-wrap");
+  const place=()=>{if(mq.matches)wrap.after(row);else panel.prepend(row);};mq.addEventListener("change",place);place();})();
 </script>
 </body>
 </html>

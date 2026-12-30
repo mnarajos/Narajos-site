@@ -21,6 +21,10 @@
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
   // Above "Maintaining the resting potential".
   "a6/resting/1": ["membrane-sodium-potassium-pump"],
+  // Above "An action potential over time".
+  "a6/actionpot/0": ["axon-voltage-gated-channels"],
+  // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
+  "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".
   "a1/enzymes/1": ["enzyme-binding"],
   // The author's own clips (credit "Author's own video"). Tropisms: after the notes on IAA. Species: after the courtship notes.
