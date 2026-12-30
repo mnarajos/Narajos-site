@@ -7,6 +7,7 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var fb={
+ "var-f170-red-cell-water-best":[["Solutes diffuse out","Losing solutes would not make a cell swell. Think about what moves in."],["Water is pumped","Cells do not pump water. It moves without using ATP."],["Water moves in, because the cells","Pure water has no solutes, so the cells cannot have fewer."]],
  "cell-culture-safety":[["Cultured cells have di","Cultured cells are human cells with human genes."],["Cultured cells are too few","A dish can hold many thousands of cells, and their response can be measured."],["Cultured cells divide, but","Many cells in the body divide too. Think about what a dish does not have."]],
  "cell-epithelium-v3":[["It gives the surface a","Being thin does not add area. Folds, or many alveoli, do that."],["It is made of many lay","Many layers would make the diffusion path longer, which does not suit an exchange surface."],["Its cells use ATP to m","Gases cross by diffusion, which does not use ATP."]],
  "cell-identify-membrane":[["Nuclear envelope","The nuclear envelope surrounds the nucleus only, not the whole cell."],["Cytoplasm","Cytoplasm is the fluid-filled region inside the cell; it fills the space rather than forming a thin boundary line."],["Cell wall","Human cells do not have a cell wall; cell walls are found in plant, fungal and bacterial cells."]],
@@ -505,6 +506,65 @@ db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledg
   }
  });
  q.optionFeedback=out;q.safeOptionFeedback=safe;
+});
+/* Lines written beside their questions in other files. Each was reviewed on 30 December 2026: it says why
+   the chosen option is wrong without giving the answer, so it can be shown before Help. Full option text. */
+var reviewed={
+ "f170-ribosome-fractions":["Both carry on, because the reagent cannot enter a ribosome"],
+ "f171-diet-iron-role":["It makes red blood cells live longer."],
+ "f171-occupation-impact":["Workers who are injured pay more tax."],
+ "f170-gtt-curve-read":["The results differ, so the test must be repeated"],
+ "f170-gtt-fasting-reason":["So that the kidneys can remove all glucose first"],
+ "f171-ms-ra-management-aim":["To replace the damaged cells"],
+ "ls-f170-rods-pigment":["Many mitochondria that release energy for the cell", "A synapse that passes a signal on to the next cell"],
+ "ls-f170-rods-mitochondria":["They absorb the light and pass its energy to the pigment"],
+ "ls-f170-rods-challenge-owl":["It has a wider field of view than a human"],
+ "ls-f170-rods-challenge-vitA":["The mitochondria in rods need vitamin A to make their ATP"],
+ "ls-f170-muscle-together":["Each cell shortens further when its neighbours contract", "Together, the cells use less ATP than one cell alone", "The force depends on the muscle’s length, not its cells"],
+ "ls-f170-muscle-challenge-cardiac":["So the atria and the ventricles contract at the same moment", "So the impulse from the brain reaches the heart sooner"],
+ "ls-f170-surfaces-challenge":["Microvilli add surface area, and mitochondria store glucose", "Microvilli sweep glucose along, and mitochondria supply ATP", "Microvilli add surface area, and mitochondria make carriers"],
+ "ls-f170-surfaces-challenge-cilia":["Damaged cilia cannot trap dust, so more dust sticks to the mucus", "Without cilia, cells stop making mucus, so the airways dry out"],
+ "ls-f170-organelle-evidence-challenge-lyso":["Their enzymes fold the cell membrane round the bacteria"],
+ "ls-f170-graft-challenge-creatinine":["The anti-rejection medicine is broken down to creatinine"],
+ "ls-f171-a3-challenge-1":["Antibodies from the first infection have stayed at a high level.", "His phagocytes now recognise this virus and engulf it faster.", "A vaccine that he was given as a child is still protecting him."],
+ "ls-f171-a5-challenge-2":["Without names, the researchers cannot check that the data are correct.", "A date of birth is private, but a postcode is not, so only one should go.", "The data are anonymous, but people did not agree to share them."],
+ "ls-f171-movement-challenge":["A medicine that blocks dopamine receptors in the brain"],
+ "ls-f171-oxygen-challenge":["Both have iron-deficiency anaemia; a lack of iron makes cells sickle.", "Both have sickle cell anaemia; small, pale cells are an early stage."],
+ "ls-f171-tissues-challenge":["Motor neurone disease", "Rheumatoid arthritis", "Parkinson’s disease"],
+ "ls-f171-tissues-challenge-2":["These changes show an infection of the skin, so the patient should use an antibiotic cream first and wait.", "These changes are normal with age, so the mole needs to be checked only if it starts to hurt."],
+ "ls-f171-viruses-challenge":["The virus has become resistant to antibiotics, because they were overused.", "The virus is hidden inside body cells, where antibiotics cannot reach it.", "Antibiotics need a strong immune system, and COVID-19 has weakened it."],
+ "ls-f171-bacteria-revise-3":["It is too small for antibiotics to bind to."],
+ "ls-f171-bacteria-challenge":["Hostel patient: MRSA; tick bite patient: Lyme disease", "Hostel patient: TB; tick bite patient: malaria"],
+ "ls-f171-fungi-challenge":["The antibiotics weakened her white blood cells, so Candida could infect her for the first time."],
+ "ls-f171-protozoa-revise-3":["It destroys the mother’s red blood cells, so the baby gets no oxygen.", "It is inherited, so the baby gets a faulty gene from the mother.", "It passes to the baby only in breast milk after birth."],
+ "ls-f171-worms-revise-3":["Cooking all meat well before people eat it"],
+ "xp-f170-csf-ventricles":["Synapses", "Sinuses"],
+ "lp-f170-kidney-tired":["The kidneys break down red blood cells faster."],
+ "lp-f171-sepsis":["Immunodeficiency", "An allergy"],
+ "lp-f170-angina-rest":["At rest, her heart muscle respires only anaerobically"],
+ "lp-f170-hypo-brain":["The blood vessels in the brain become blocked."],
+ "lp-f171-hiv-aids":["HIV is an early symptom. AIDS is the virus that causes it."],
+ "lp-f171-diet-not-working":["Type 2 diabetes can be treated only with insulin."],
+ "lp-f171-not-feasible":["The study would need a control group."],
+ "lp-f170-feno-normal":["He has COPD, because his FeNO is normal."],
+ "lp-f171-antibody-binds":["The DNA or RNA inside a virus"],
+ "lp-f170-sensor-lag":["Tissue fluid has much more glucose than blood"],
+ "lp-f171-hiatus-repair":["Her oesophagus is now used to the acid."],
+ "lp-f170-gut-bacteria":["The antibiotics stop white blood cells from working."],
+ "lp-f170-autonomic-meaning":["Actions that we learn by practice"],
+ "lp-f170-why-halve":["So that each gamete carries only dominant alleles"],
+ "lp-f170-osteoporosis":["The cartilage in her hip has worn away."],
+ "lp-f171-not-suitable":["He must fast before every finger-prick test."],
+ "f170-lh-surge-timing":["The ovary makes one new egg cell each month", "Only one of the two ovaries works"]
+};
+db.questions.forEach(function(q){
+ var list=reviewed[q.id];if(!list||!Array.isArray(q.options)||!Array.isArray(q.optionFeedback))return;
+ var safe=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback.slice():[];
+ list.forEach(function(text){
+  var i=q.options.indexOf(text);
+  if(i>=0&&i!==q.correct&&q.optionFeedback[i]&&safe.indexOf(i)<0)safe.push(i);
+ });
+ q.safeOptionFeedback=safe;
 });
 db.optionFeedbackIds=Object.keys(fb);
 })();

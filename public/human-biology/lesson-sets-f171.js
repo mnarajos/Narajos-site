@@ -60,7 +60,7 @@ S("ls-f171-a5-challenge-1",5,"5.2","a5","A study finds that people who drink mor
 S("ls-f171-a5-challenge-2",5,"5.3","a5","Researchers publish health data without names. They keep each person’s full date of birth and postcode. Why is this a problem?",
  ["Someone could work out who a person is.","Without names, the researchers cannot check that the data are correct.","A date of birth is private, but a postcode is not, so only one should go.","The data are anonymous, but people did not agree to share them."],
  "Very few people share the same date of birth and postcode. So the data are not anonymous.",
- ["Checking the data is a separate issue. The problem here is privacy.","The two details together can point to one person, so both should be made less exact.","Consent matters, but these data are not anonymous. Very few people share both details."],
+ ["Checking the data is a separate issue. The problem here is privacy.","A postcode can be private information too. Think about the two details together.","Consent matters, but these data are not anonymous. Very few people share both details."],
  "Only keep the data needed, in a form that cannot identify people.","Could someone work out who this is?"),
 /* ---- 1.2.1 In context lessons ---- */
 S("ls-f171-hiatus-challenge",1,"1.2.1","1.2.1.hiatus","A fictional patient with a hiatus hernia finds heartburn is worse when lying flat after a large meal. Which explanation fits?",
@@ -122,7 +122,7 @@ S("ls-f171-tissues-challenge-2",1,"1.2.1","1.2.1.tissues","A fictional patient h
 S("ls-f171-viruses-challenge",1,"1.3.1","1.3.1.viruses","Why do antibiotics not help a fictional patient with COVID-19 unless they also have a bacterial infection?",
  ["COVID-19 is caused by a virus, and antibiotics act on bacteria, not viruses.","The virus has become resistant to antibiotics, because they were overused.","The virus is hidden inside body cells, where antibiotics cannot reach it.","Antibiotics need a strong immune system, and COVID-19 has weakened it."],
  "Antibiotics target bacterial structures. Viruses reproduce inside human cells and lack those structures, so antibiotics do not affect them.",
- ["Resistance develops in bacteria. Antibiotics never acted on viruses.","A virus has none of the structures that antibiotics target, inside a cell or outside it.","Antibiotics act directly on bacteria. They have no target in a virus."],
+ ["Resistance develops in bacteria. This is a different kind of pathogen.","Reaching the virus is not the problem. Some antibiotics do enter body cells.","A weak immune system is not the reason. Think about what antibiotics target."],
  "Match the treatment to the type of pathogen.","Is the cause a bacterium or a virus?"),
 S("ls-f171-bacteria-revise-1",1,"1.3.1","1.3.1.bacteria","Which pathogen causes tuberculosis (TB)?",
  ["A bacterium","A virus","A fungus","A protozoan"],
