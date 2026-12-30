@@ -31,6 +31,10 @@
 .read .task .ask{margin-top:.8rem}.read .task .ask .btn{width:100%}
 .read .task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;max-width:9rem;min-height:44px;box-sizing:border-box}
 .read .task textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:8rem;box-sizing:border-box}
+.read .gaps{margin:.6rem 0;line-height:3.3}.read .gaps.done{line-height:1.6}.read .gap{white-space:nowrap}.read .gap-done{color:var(--good)}
+.read .gaps select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.3rem .4rem;min-height:44px;max-width:100%;vertical-align:middle}
+.read .gaps select:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+.read .gaps select.wrong{border-color:var(--bad);background:var(--bad-soft)}.read .gap-x{color:var(--bad);font-weight:700;margin-left:.25rem}
 .read .task h3{font-size:1rem;margin:.9rem 0 .3rem}
 .read .pts{list-style:none;padding:0;margin:.5rem 0}.read .pts label{display:flex;gap:.7rem;padding:.45rem 0;align-items:flex-start;min-height:44px;box-sizing:border-box}
 .read .pts input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}

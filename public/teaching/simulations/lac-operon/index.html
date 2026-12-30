@@ -54,7 +54,8 @@
   @media(min-width:1001px){ #model-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.9fr) minmax(0,1fr)} #lac-msg{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
     #ask-canvas{height:290px} }
   @media(max-width:1000px){ main{flex-direction:column;overflow-y:auto} #ask-canvas{height:178px} }
-  @media(max-width:600px){ #lac-canvas{aspect-ratio:400/520} #lac-msg{font-size:13.5px;min-height:97px} }
+  @media(max-width:600px){ #lac-canvas{aspect-ratio:400/520} #lac-msg{font-size:13.5px;min-height:98px} }
+  @media(max-width:360px){ #lac-msg{min-height:118px} }
 </style>
 <link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
@@ -91,11 +92,13 @@
         <div><dt>Structural genes</dt><dd id="lac-on">not being transcribed</dd></div>
       </dl>
       <details class="notes"><summary>What the parts do</summary>
+        <p><b>Lac operon:</b> “lac” is short for lactose. An operon is a group of genes that are switched on and off together, by one operator.</p>
         <p><b>Regulator gene:</b> codes for the repressor protein. It is near the operon but not part of it.</p>
         <p><b>Promoter:</b> the length of DNA where RNA polymerase binds.</p>
         <p><b>Operator:</b> the length of DNA where the repressor binds.</p>
-        <p><b>Structural genes:</b> <i>lacZ</i> codes for β-galactosidase, the enzyme that breaks lactose down. <i>lacY</i> codes for lactose permease, which carries lactose into the cell. <i>lacA</i> codes for a third protein, which is not shown.</p></details>
+        <p><b>Structural genes:</b> <i>lacZ</i> codes for β-galactosidase, a lactase. This enzyme breaks lactose down into glucose and galactose. <i>lacY</i> codes for lactose permease, which carries lactose into the cell. <i>lacA</i> codes for a third protein, which is not shown.</p></details>
       <details class="notes"><summary>What is simplified</summary>
+        <p>There is no glucose outside the cell in this model. In a real cell, plenty of glucose keeps transcription of these genes low, even when there is lactose.</p>
         <p>There is always a little lactose permease in the membrane, so some lactose can enter before the genes are switched on.</p>
         <p>In a real cell, a molecule made from lactose binds to the repressor. Exam answers say that lactose binds.</p>
         <p>The proteins disappear slowly here. In a real cell, they are shared out as the bacterium divides.</p></details>
@@ -325,14 +328,14 @@ function draw(){const f=fit($("lac-canvas"));if(!f)return;const k=f.w/S.lay.W;f.
 function message(){
   const inside=S.lac.filter(m=>!m.out).length,trans=S.pol.some(p=>p.st==="dna"),read=S.rib.some(b=>b.st==="rna"),dig=S.pro.some(p=>p.sub);
   if(!S.added) return S.run||S.t?"There is no lactose. The repressor is bound to the operator, so RNA polymerase cannot bind to the promoter. The structural genes are not transcribed."
-    :"There is no lactose in the cell. Press Start to see what happens when RNA polymerase reaches the promoter. Then add lactose.";
+    :"This bacterium usually respires glucose. Here there is no glucose. To use lactose instead, the cell needs a way to take it in and an enzyme to break it down. Press Start, then add lactose.";
   if(S.used&&operatorBlocked()) return "The lactose has been used up. The repressor is bound to the operator again, so transcription has stopped.";
   if(S.used) return "The lactose has been used up. With no lactose bound, the repressor can bind to the operator again.";
   if(operatorBlocked()&&S.rep.lac) return "Lactose has bound to the repressor. The repressor is changing shape.";
   if(operatorBlocked()) return inside?"Lactose is in the cell. Watch for lactose reaching the repressor.":"Lactose enters the cell through lactose permease, a protein in the membrane.";
   if(read) return "A ribosome is translating the mRNA. It makes β-galactosidase and lactose permease.";
   if(trans) return "The operator is clear. RNA polymerase is transcribing the structural genes. All three genes are copied into one mRNA molecule.";
-  if(dig) return "β-galactosidase breaks lactose down into glucose and galactose.";
+  if(dig) return "β-galactosidase, a lactase, breaks lactose down into glucose and galactose.";
   if(S.rep.lac) return "Lactose is bound to the repressor. The repressor has changed shape, so it cannot bind to the operator.";
   return "The operator is clear, so RNA polymerase can bind to the promoter.";
 }
@@ -358,8 +361,8 @@ function setView(v){
 }
 
 /* ---------- questions ----------
-   OCR has set this topic as recognition questions (specimen Paper 2 Q10; June 2023 Paper 2 Q7; June 2024 Paper 2 Q7), so
-   Core checks the parts and the two states. Apply uses mutations, which can only be answered from how the parts work. */
+   Core checks the parts and the two states, then sums them up in one gap-fill. Apply uses mutations and a new setting,
+   which can only be answered from how the parts work. */
 let ASK=null;
 function figState(on,small){                                        // a still picture of the operon, using the same drawings
   const keep={...S};
@@ -424,6 +427,14 @@ const TASKS=[
       {t:"A gene that codes for a repressor protein",fb:"That is a regulator gene."},{t:"A group of enzymes that break down lactose",fb:"An operon is made of DNA. Some of its genes code for proteins that the cell uses to take in and break down lactose."}],
     hint:"One RNA polymerase copies all three structural genes in one go.",
     why:"The structural genes lacZ, lacY, and lacA share one promoter, so they are transcribed together. Operons are found in prokaryotes, such as the bacterium E. coli."},
+  {id:"c6",area:"core",type:"gaps",fig:"off",short:"Lactose inactivates the repressor, so the genes can be transcribed",
+    q:"Choose a word for each gap.",
+    text:["<b>No lactose:</b> the repressor is {0}, so it can {1} the {2}.",
+      "<b>Lactose present:</b> lactose {3} the repressor, so it cannot bind to the DNA. Now {4} of the three genes can take place. This induces (switches on) their {5}."],
+    gaps:[{o:["active","inactive"],a:"active"},{o:["bind to","break down","transcribe"],a:"bind to"},{o:["operator","promoter","regulator gene"],a:"operator"},
+      {o:["activates","inactivates","makes"],a:"inactivates"},{o:["replication","transcription","translation"],a:"transcription"},{o:["expression","mutation","replication"],a:"expression"}],
+    hint:"Start with the figure. With no lactose, is the repressor doing its job?",
+    why:"To induce means to make something happen. Lactose induces these genes because it stops the repressor from blocking them."},
 
   {id:"f1",area:"further",type:"mcq",fig:"off",short:"The lac operon is control at the transcriptional level",
     q:"At which level does the lac operon control gene expression?",
@@ -464,7 +475,11 @@ const TASKS=[
   {id:"a3",area:"apply",type:"written",fig:"on",short:"Explaining how lactose switches the genes on",
     q:"Explain how the presence of lactose leads to the production of β-galactosidase. (5 marks)",
     pts:["Lactose binds to the repressor","The repressor changes shape, so it cannot bind to the operator","RNA polymerase can bind to the promoter","The structural genes are transcribed, which makes mRNA","The mRNA is translated at a ribosome to make β-galactosidase"],
-    model:"Lactose binds to the repressor protein. The repressor changes shape, so it can no longer bind to the operator. RNA polymerase can now bind to the promoter. It transcribes the structural genes, making mRNA. Ribosomes translate the mRNA, which makes β-galactosidase."}
+    model:"Lactose binds to the repressor protein. The repressor changes shape, so it can no longer bind to the operator. RNA polymerase can now bind to the promoter. It transcribes the structural genes, making mRNA. Ribosomes translate the mRNA, which makes β-galactosidase."},
+  {id:"a4",area:"apply",type:"written",fig:"on",short:"Explaining why bacteria in a calf make more lactose permease",
+    q:"A young calf drinks milk. An adult cow eats grass. <i>E. coli</i> live in the gut of both. Explain why the <i>E. coli</i> in the calf are likely to have more lactose permease. (3&nbsp;marks)",
+    pts:["Milk contains lactose, so there is more lactose around the bacteria in the calf","Lactose binds to the repressor, so the repressor cannot bind to the operator","The gene for lactose permease (<i>lacY</i>) is transcribed, so more of the protein is made"],
+    model:"Milk contains lactose, so the bacteria in the calf have more lactose around them. Lactose binds to the repressor, so the repressor cannot bind to the operator. RNA polymerase transcribes the structural genes. One of these, <i>lacY</i>, codes for lactose permease, so more of it is made."}
 ];
 const PARTS=["The parts of the lac operon",["Regulator gene: codes for the repressor protein. It is near the operon but not part of it.","Promoter: the length of DNA where RNA polymerase binds.","Operator: the length of DNA where the repressor binds.","Structural genes: code for the proteins that take in and break down lactose."],"The operon is the promoter, the operator, and the structural genes.",true];
 const STATES=["With and without lactose",["No lactose: the repressor is bound to the operator. RNA polymerase cannot bind to the promoter. The structural genes are not transcribed.","Lactose present: lactose binds to the repressor. The repressor changes shape and leaves the operator. RNA polymerase binds to the promoter and transcribes the structural genes."],"To answer a question about a mutation, ask one thing first: is the repressor on the operator?",true];
@@ -477,7 +492,7 @@ $("lac-reset").addEventListener("click",()=>{setRun(false);reset();draw();ui(tru
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 window.addEventListener("resize",layout);
 layout();
-ASK=simQuestions({tasks:TASKS,teach:{c1:PARTS,c2:STATES,c3:STATES,c4:PARTS,c5:PARTS,f1:LEVELS,f2:STATES,f3:STATES,a1:STATES,a2:STATES,a3:STATES},key:"nj-lac-operon-v1",changed:drawAsk});
+ASK=simQuestions({tasks:TASKS,teach:{c1:PARTS,c2:STATES,c3:STATES,c4:PARTS,c5:PARTS,c6:STATES,f1:LEVELS,f2:STATES,f3:STATES,a1:STATES,a2:STATES,a3:STATES,a4:STATES},key:"nj-lac-operon-v1",changed:drawAsk});
 if(new URLSearchParams(location.search).get("view")==="questions") setView("ask");
 requestAnimationFrame(frame);
 </script>
