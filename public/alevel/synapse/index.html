@@ -156,6 +156,13 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .figcard .cap{margin:.5rem 0 0}
 .figcard #gate{margin:.6rem 0 0}
 body[data-board="ocr"] .aqa-only,body:not([data-board="ocr"]) .ocr-only{display:none!important}
+/* exam board switch: the same two links as the cardiac cycle model */
+.specrow{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.2rem 0}.specrow .spec{margin:0}
+.board-seg{display:flex;background:var(--card);border:1px solid var(--muted);border-radius:10px;padding:3px}
+.board-seg a{display:flex;align-items:center;min-height:32px;padding:0 .7rem;border-radius:7px;font-weight:700;font-size:.85rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.board-seg a[aria-current=true]{background:var(--ink);color:var(--card)}
+.board-seg a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main>p:first-child{margin:.6rem 0 .3rem}h1{margin-bottom:.4rem}.lead{margin:.3rem 0 .6rem}.modebar{margin-top:.4rem}
 
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
@@ -173,8 +180,8 @@ body[data-board="ocr"] .aqa-only,body:not([data-board="ocr"]) .ocr-only{display:
 <script>if(document.body.dataset.board==="ocr"){const b=document.querySelector("a.brand");b.href="/teaching/simulations/";b.setAttribute("aria-label","OCR A A-level Biology, models and simulations");b.querySelector(".btxt").lastChild.textContent="OCR A Biology";}</script>
 <main id="main" class="wrap" tabindex="-1">
   <p><span class="aqa-only"><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · </span><a href="/teaching/simulations/">Models and simulations</a></p>
-  <p class="spec aqa-only">AQA A-level Biology · 3.6.2.2 · Topic 6</p>
-  <p class="spec ocr-only">OCR A-level Biology A · 5.1.3(d) · Module 5</p>
+  <div class="specrow"><p class="spec aqa-only">3.6.2.2 · Topic 6</p><p class="spec ocr-only">5.1.3(d) · Module 5</p><nav class="board-seg" aria-label="Exam board"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></nav></div>
+  <script>document.querySelector('.board-seg a[data-board="'+document.body.dataset.board+'"]').setAttribute("aria-current","true");</script>
   <h1>Cholinergic synapse: step by step</h1>
   <p class="lead">Follow a nerve impulse across a synapse.</p>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
