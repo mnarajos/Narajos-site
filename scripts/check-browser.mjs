@@ -1145,6 +1145,21 @@ try{
  await ecg.scrollIntoViewIfNeeded();
  await screen(navPage,"cardiac-optional-ecg-mobile");
  await navPage.setViewportSize({width:1280,height:900});
+ // OCR A version of the cardiac cycle: the link sets the board; AQA above is the default.
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?board=ocr");
+ await navPage.locator("body:not(.booting)").waitFor();
+ assert.equal(await navPage.locator(".board-seg [aria-current]").innerText(),"OCR A");
+ assert.match(await navPage.locator("#spec-ref").innerText(),/OCR A 3\.1\.2/i);
+ assert(await navPage.locator("#ecg-panel").isHidden(),"OCR cardiac cycle view keeps the pressure graph clear of the ECG");
+ await navPage.locator('button[data-scene="elec"]').click();
+ assert(await navPage.locator("#ecg-panel").isVisible(),"OCR conduction view shows the ECG that 3.1.2(h) requires");
+ await navPage.locator('button[data-level="3"]').click();
+ assert(await navPage.locator("#e-avn").isVisible(),"Conduction controls must show in the conduction view");
+ assert(await navPage.locator("#e-block").locator("xpath=ancestor::label").isHidden(),"OCR names four abnormal rhythms; heart block is not one");
+ await navPage.locator('button[data-scene="mech"]').click();
+ assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
  await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f170/p-']").count(),29);

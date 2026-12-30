@@ -56,6 +56,16 @@
   .level-seg button{border:0;background:transparent;padding:6px 11px;border-radius:7px;cursor:pointer;
     font-size:12.5px;font-weight:700;color:var(--muted)}
   .level-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .sim-utility-nav .board-seg a{padding:6px 11px;border-radius:7px;font:700 12px system-ui;color:var(--ink);text-decoration:none;min-height:32px;display:flex;align-items:center}
+  .sim-utility-nav .board-seg a[aria-current="true"]{background:var(--ink);color:#fff}
+  .sim-utility-nav .board-seg a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .board-group{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:12px}
+  .board-group>span:first-child{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .sim-utility-nav .board-seg a{white-space:nowrap}
+  @media(max-width:600px){ .board-group>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .board-group{margin-right:8px} }
+  @media(max-width:430px){ .sim-utility-nav{flex-wrap:wrap} .sim-utility-nav .board-group{order:3;margin:0 0 6px}
+    .board-group>span:first-child{position:static;width:auto;height:auto;clip-path:none} }
+  body[data-board="ocr"] .aqa-only, body[data-board="aqa"] .ocr-only{display:none!important}
 
   main{flex:1;display:flex;min-height:0}
   .stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:11px 12px 8px;gap:9px}
@@ -164,6 +174,7 @@
   details.notes p{font-size:12px;color:var(--muted);line-height:1.45}
 
   body.booting .lvl2,body.booting .lvl3{display:none}
+  .scene-col{display:flex;flex-direction:column;gap:11px}
   .scene-elec{display:none}
   body[data-scene="elec"] .scene-mech{display:none}
   body[data-scene="elec"] .scene-elec{display:flex}
@@ -189,16 +200,16 @@
 <script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body class="booting sim-fullscreen" data-scene="mech" data-level="1" data-ecg="false">
-<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><span class="board-group"><span id="board-label">Exam board</span><span class="level-seg board-seg" role="group" aria-labelledby="board-label"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></span></span><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
 
 <header>
   <div class="brand">
     <h1 class="t">The Cardiac Cycle</h1>
-    <div class="s">AQA 3.3.4.1 · Cardiac cycle | 3.6.1.3 · Heartbeat control</div>
+    <div class="s" id="spec-ref">AQA 3.3.4.1 · Cardiac cycle | 3.6.1.3 · Heartbeat control</div>
   </div>
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-scene="mech" aria-pressed="true">🫀 Cardiac cycle</button>
-    <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr">Y13</span></button>
+    <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr aqa-only">Y13</span></button>
   </div>
   <button type="button" class="ecg-toggle" id="btn-ecg" aria-expanded="false" aria-controls="ecg-panel">Show ECG</button>
   <div class="level-group">
@@ -223,8 +234,8 @@
         <canvas id="graph" role="img" aria-label="Cardiac pressure and volume traces. Each line has a distinct pattern and a label."></canvas>
       </div>
       <section class="graphbox" id="ecg-panel" aria-labelledby="ecg-title" hidden>
-        <div class="ghead"><h2 class="t" id="ecg-title">ECG · Investigate further</h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
-        <p class="ecg-note">Beyond the named AQA Biology requirements. The trace shares the heart's clock; it is a simplified teaching model.</p>
+        <div class="ghead"><h2 class="t" id="ecg-title"><span class="aqa-only">ECG · Investigate further</span><span class="ocr-only">ECG trace</span></h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
+        <p class="ecg-note"><span class="aqa-only">Beyond the named AQA Biology requirements. </span>The trace shares the heart's clock; it is a simplified teaching model.<span class="ocr-only"> It records electrical activity, not pressure.</span></p>
         <canvas id="ecg" role="img" aria-label="Schematic electrocardiogram showing P, QRS and T waves with a time cursor synchronised to the heart animation."></canvas>
       </section>
     </div>
@@ -267,7 +278,7 @@
     </div>
 
     <!-- MECHANICAL controls -->
-    <div class="scene-mech" style="display:flex;flex-direction:column;gap:11px">
+    <div class="scene-mech scene-col">
       <div class="sectlabel">Show on the heart</div>
       <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
       <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-flow" checked><span class="slider-ui"></span></span> Blood flow arrows</label>
@@ -295,7 +306,7 @@
     </div>
 
     <!-- ELECTRICAL controls -->
-    <div class="scene-elec block" style="flex-direction:column;gap:11px">
+    <div class="scene-elec scene-col">
       <div class="sectlabel">Conduction</div>
       <label class="toggle-row"><span class="switch"><input type="checkbox" id="e-labels" checked><span class="slider-ui"></span></span> Labels</label>
       <div class="ctrl lvl3">
@@ -303,8 +314,8 @@
         <input type="range" id="e-avn" min="0" max="100" value="40" step="1">
         <div class="sub">The AVN delays the impulse so the atria finish emptying before the ventricles contract.<span class="ecg-detail"> AV conduction contributes to the PR interval on the ECG.</span></div>
       </div>
-      <label class="toggle-row lvl3"><span class="switch"><input type="checkbox" id="e-block"><span class="slider-ui"></span></span> Complete heart block (AVN)</label>
-      <div class="sub lvl3" style="font-size:11px;color:var(--muted)">With the AVN blocked, the impulse can't reach the ventricles. They fall back on a slow escape rhythm, so the atria and ventricles beat independently.</div>
+      <label class="toggle-row lvl3 aqa-only"><span class="switch"><input type="checkbox" id="e-block"><span class="slider-ui"></span></span> Complete heart block (AVN)</label>
+      <div class="sub lvl3 aqa-only" style="font-size:11px;color:var(--muted)">With the AVN blocked, the impulse can't reach the ventricles. They fall back on a slow escape rhythm, so the atria and ventricles beat independently.</div>
     </div>
 
     <div class="legend" id="legend"></div>
@@ -318,9 +329,10 @@
         <p><b>Filling is mostly passive.</b> About 80% of ventricular filling happens passively before the atria contract; atrial systole tops up the rest (the “atrial kick”).</p>
       </div>
       <div id="notes-elec" class="scene-elec block" style="display:none">
-        <p><b>The SAN is the pacemaker.</b> It sets the rhythm and sends a wave of depolarisation across both atria, making them contract.<span class="ecg-detail"> Atrial depolarisation produces the P wave on the ECG.</span></p>
+        <p><b>Cardiac muscle is myogenic.</b> It contracts without needing a nerve impulse. At rest, the heartbeat starts in the heart itself.</p>
+        <p><b>The SAN is the pacemaker.</b> It sets the rhythm and sends a wave of excitation (depolarisation) across both atria, making them contract.<span class="ecg-detail"> Atrial depolarisation produces the P wave on the ECG.</span></p>
         <p><b>The AVN delays the impulse</b> by about 0.1 s so the atria finish emptying before the ventricles contract. Non-conducting tissue between the atria and ventricles stops the impulse spreading directly, so the AVN is the only route.</p>
-        <p><b>His → Purkinje.</b> The impulse travels down the bundle of His through the septum, then the Purkinje fibres carry it up through the ventricle walls, so the ventricles contract from the apex upwards.<span class="ecg-detail"> Ventricular depolarisation produces the QRS complex; the T wave represents ventricular repolarisation.</span></p>
+        <p><b>Bundle of His, then Purkyne tissue.</b> The impulse travels down the bundle of His through the septum, then the Purkyne tissue carries it up through the ventricle walls, so the ventricles contract from the apex upwards.<span class="ecg-detail"> Ventricular depolarisation produces the QRS complex; the T wave represents ventricular repolarisation.</span></p>
         <p><b>Activation precedes contraction.</b> Electrical activation triggers the subsequent contraction of cardiac muscle.</p>
       </div>
     </details>
@@ -335,7 +347,7 @@
    THE CARDIAC CYCLE — A-level. Self-contained, offline, single file.
    Two tabs share ONE cardiac clock (phi in [0,1)):
      • Cardiac cycle  — pressure, volume, valves, heart sounds, flow, contraction
-     • Electrical conduction (Y13) — SAN/AVN/His/Purkinje + ECG, synced to phi
+     • Electrical conduction (Y13) — SAN/AVN/His/Purkyne + ECG, synced to phi
    Valve state is DERIVED from pressure crossings, exactly as the spec expects.
    ======================================================================= */
 
@@ -419,6 +431,8 @@ function mechPhaseLabel(){
 }
 
 /* ---------- state ---------- */
+const BOARD=new URLSearchParams(location.search).get("board")==="ocr"?"ocr":"aqa";
+document.body.dataset.board=BOARD;
 const S={
   scene:"mech", level:1, running:false,
   phi:0, hr:75, speed:0.5,
@@ -909,7 +923,7 @@ function drawPVloop(w,h){
 
 /* ---------- ELECTRICAL scene ---------- */
 /* Conduction geometry. Bundle of His is a thick mass in the septal wall; the
-   Purkinje fibres run from the apex UP the ventricle walls. */
+   Purkyne fibres run from the apex UP the ventricle walls. */
 const COND={
   san:{x:202,y:132}, avn:{x:258,y:246},
   hisTop:{x:258,y:252}, hisBot:{x:258,y:344},
@@ -926,7 +940,7 @@ const ECOL={
   san:"#34d399", sanHi:"#6ee7b7",     // SAN — green
   avn:"#fb923c", avnHi:"#fdba74",     // AVN — orange
   his:"#a78bfa", hisHi:"#c4b5fd",     // bundle of His / branches — violet
-  purk:"#38bdf8", purkHi:"#7dd3fc"    // Purkinje fibres — cyan
+  purk:"#38bdf8", purkHi:"#7dd3fc"    // Purkyne fibres — cyan
 };
 /* QRS onset sits just before AV closure. The base offset is small so the AVN
    delay (the PR gap) is a touch longer for teaching clarity. Slider shifts it. */
@@ -1023,7 +1037,7 @@ function drawElec(){
   hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(298,404,COND.apex.x,COND.apex.y);
   hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(220,404,COND.apex.x,COND.apex.y);hx.stroke();
 
-  // Purkinje fibres (cyan): from the APEX, up the ventricle walls; the bright
+  // Purkyne fibres (cyan): from the APEX, up the ventricle walls; the bright
   // activation travels apex -> tips as the wavefront (wv) rises
   for(const f of PURK){
     hx.strokeStyle="#2b7a97";hx.lineWidth=2.4;hx.lineCap="round";
@@ -1040,7 +1054,7 @@ function drawElec(){
     }
   }
 
-  // node glows (SAN green, AVN orange, apex = Purkinje origin cyan)
+  // node glows (SAN green, AVN orange, apex = Purkyne origin cyan)
   const glow=(node,active,col)=>{hx.save();hx.globalAlpha=0.3+0.7*active;
     hx.beginPath();hx.arc(node.x,node.y,8+7*active,0,6.29);
     hx.fillStyle=col;hx.shadowColor=col;hx.shadowBlur=18*active;hx.fill();hx.restore();};
@@ -1053,7 +1067,7 @@ function drawElec(){
     heartLabel(hx,196,104,"SAN (pacemaker)",11);
     heartLabel(hx,306,242,"AVN",11);
     heartLabel(hx,318,296,"bundle of His",9);
-    heartLabel(hx,356,406,"Purkinje fibres",10);
+    heartLabel(hx,356,406,"Purkyne tissue",10);
     heartLabel(hx,108,230,"non-conducting tissue",9);
     heartLabel(hx,300,456,"apex",9);
     if(avnActive>0.5 && p<q) heartLabel(hx,258,224,"…AVN delay…",10);
@@ -1068,7 +1082,8 @@ function drawGraphECG(){
   const zoom=graphZoom(),w=box.width/zoom,h=box.height/zoom;
   gx.save();gx.scale(zoom,zoom);
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
-  const L=20,R=14,T=26,B=46, mid=(T+h-B)*0.54;
+  const scale=BOARD==="ocr"&&!(S.scene==="elec"&&S.block), B=scale?60:46;
+  const L=20,R=14,T=26, mid=(T+h-B)*0.54;
   S.ecgMap={L:L*zoom,R:R*zoom,w:w*zoom};
   const pxX=phi=>L+phi*(w-L-R);
   const q=qOnset();
@@ -1104,7 +1119,14 @@ function drawGraphECG(){
   gx.strokeStyle="#c0334d";gx.lineWidth=2;gx.stroke();
 
   // --- cardiac-cycle phase bar: ties the ECG to the mechanical phases ---
-  const by=h-B+8, bh=15;
+  if(scale){ const cyc=60/S.hr, step=cyc>1.2?0.4:cyc>0.5?0.2:0.1;
+    gx.strokeStyle="#39485a";gx.lineWidth=1;gx.fillStyle="#39485a";gx.font="600 8px system-ui";gx.textBaseline="top";
+    gx.beginPath();gx.moveTo(L,h-B);gx.lineTo(w-R,h-B);gx.stroke();
+    for(let k=0;k*step<=cyc+1e-9;k++){ const x=pxX(k*step/cyc);
+      gx.beginPath();gx.moveTo(x,h-B);gx.lineTo(x,h-B+4);gx.stroke();
+      const last=x>w-R-12;gx.textAlign=k===0?"left":last?"right":"center";
+      gx.fillText(k===0?"0":(k*step).toFixed(1)+" s",k===0?x+3:last?w-R:x,h-B+6); } }
+  const by=h-B+(scale?22:8), bh=15;
   const bands=S.scene==="elec"&&S.block?[]:[[0,CROSS.avClose,"Atrial systole","#f4e3ca"],
                [CROSS.avClose,CROSS.slClose,"Ventricular systole","#f2d3d9"],
                [CROSS.slClose,1,"Diastole","#d5e9de"]];
@@ -1183,7 +1205,7 @@ function elecCoach(){const p=((S.phi%1)+1)%1,q=qOnset();
   if(S.block)return "AVN blocked: atrial impulses continue from the SAN, but do not reach the ventricles, which beat on their own slow escape rhythm.";
   if(p<0.07)return "The SAN fires. Depolarisation spreads across both atria"+(S.ecg?" (the P wave)":"")+", triggering atrial contraction.";
   if(p<q)return "The impulse is held at the AVN. This delay lets the atria finish emptying before the ventricles contract.";
-  if(p<q+0.06)return "The impulse races down the bundle of His and Purkinje fibres — the ventricles depolarise"+(S.ecg?" (the QRS complex)":"")+".";
+  if(p<q+0.06)return "The impulse races down the bundle of His and the Purkyne tissue — the ventricles depolarise"+(S.ecg?" (the QRS complex)":"")+".";
   if(p<0.46)return "The ventricles contract, then repolarise"+(S.ecg?" (the T wave)":"")+".";
   return "The heart is resting before the SAN fires again.";}
 function elecPhaseNameShort(){return elecPhaseName();}
@@ -1235,8 +1257,10 @@ function setScene(sc){
   document.getElementById("mechanical-graph-panel").hidden=sc!=="mech";
   document.getElementById("hint").textContent= sc==="mech"
     ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing. On the graph, AV = atrioventricular valves and SL = semi-lunar valves."
-    : "The impulse starts at the SAN, is delayed at the AVN, then spreads through the His–Purkinje system. Electrical events come just before the contractions they cause.";
+    : "The impulse starts at the SAN, is delayed at the AVN, then spreads through the bundle of His and the Purkyne tissue. Electrical events come just before the contractions they cause.";
   buildLegend();applyLevel();sizeCanvas();
+  // OCR 3.1.2(h) requires ECG traces: in view with the conduction model, out of the way of the pressure graph
+  if(BOARD==="ocr" && S.ecgChosen===undefined && S.ecg!==(sc==="elec")) setECG(sc==="elec");
 }
 function setECG(on){
   S.ecg=!!on;document.body.dataset.ecg=String(S.ecg);
@@ -1244,8 +1268,8 @@ function setECG(on){
   const b=document.getElementById("btn-ecg");b.setAttribute("aria-expanded",String(S.ecg));b.textContent=S.ecg?"Hide ECG":"Show ECG";
   buildLegend();sizeCanvas();updatePanels();
 }
-document.getElementById("btn-ecg").addEventListener("click",()=>setECG(!S.ecg));
-document.getElementById("hide-ecg").addEventListener("click",()=>{setECG(false);document.getElementById("btn-ecg").focus();});
+document.getElementById("btn-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(!S.ecg);});
+document.getElementById("hide-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(false);document.getElementById("btn-ecg").focus();});
 function updateGraphDescription(){
   const loop=S.pvloop && S.level>=3;
   document.getElementById("graph-title").textContent=loop?"Ventricular pressure against volume":"Pressure & volume against time";
@@ -1259,8 +1283,7 @@ function applyLevel(){
   document.querySelectorAll(".lvl2").forEach(el=>el.style.display=n>=2?"":"none");
   document.querySelectorAll(".lvl3").forEach(el=>el.style.display=n>=3?"":"none");
   // scene-specific elements hidden when not in that scene
-  document.querySelectorAll(".scene-mech").forEach(el=>{ if(S.scene!=="mech") el.style.display="none"; });
-  document.querySelectorAll(".scene-elec").forEach(el=>{ if(S.scene!=="elec") el.style.display="none"; });
+  // the style sheet shows each view's own controls (body[data-scene]); an inline "none" here used to hide them for good
   document.body.classList.remove("booting");
 }
 function setLevel(n){
@@ -1354,7 +1377,7 @@ function buildLegend(){
       lg("bx","#34d399","SAN (pacemaker)")+
       lg("bx","#fb923c","AVN")+
       lg("bx","#a78bfa","Bundle of His")+
-      lg("bx","#38bdf8","Purkinje fibres")+
+      lg("bx","#38bdf8","Purkyne tissue")+
       lg("bx","#ffd94d","Depolarising muscle")+
       lg("bx","#4d94e8","Repolarising muscle")+
       (S.ecg?lg("sw","#c0334d","ECG trace"):"");
@@ -1372,7 +1395,13 @@ function boot(){
     document.getElementById(series.control).closest("label").querySelector(".ln-key").outerHTML=
       NarajosGraphSeries.swatch(series.colour,series.dash);
   }
-  computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);requestAnimationFrame(frame);}
+  document.querySelectorAll(".board-seg a").forEach(a=>{ if(a.dataset.board===BOARD) a.setAttribute("aria-current","true"); });
+  if(BOARD==="ocr"){
+    document.getElementById("spec-ref").textContent="OCR A 3.1.2(f)–(h) · Cardiac cycle, heart action, ECG traces";
+    document.title="The Cardiac Cycle — OCR A-level Biology A";
+  }
+  computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);
+  requestAnimationFrame(frame);}
 boot();
 </script>
 </body>
