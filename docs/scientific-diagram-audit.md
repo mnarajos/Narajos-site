@@ -8721,3 +8721,20 @@ Teacher instruction: search every existing figure first, replace a weak figure w
 The two standalone copies must be regenerated if their source drawings change.
 
 **Kept, no better figure exists:** Human Biology nephron overview and "Obstructed oviduct"; A-level insect tracheal system, "Cohesion in the xylem" and vein valves. Their open faults are in the project note of 29 December.
+
+## Faults fixed in the figures that were kept (30 Dec 2026)
+
+Teacher instruction: fix the faults already identified without waiting to be asked.
+
+| Figure | Change |
+| --- | --- |
+| Human Biology hiatus practice diagram (`assets/practice-diagrams/hiatus.svg`, used by one Challenge question) | Redrawn from the stomach shape of the hiatus position figure. The old drawing was a straight tube ending in a rounded bulb, with a badly filled oesophagus. Labels are lower case, with thin black lines. |
+| Human Biology "Obstructed oviduct" (`oviduct-obstruction.svg`) | Redrawn on the female reproductive anatomy figure, with a solid block in each oviduct and only four labels (ovary, oviduct, uterus, block). The old drawing had a cup for a uterus and three lines of prose. |
+| Human Biology nephron overview | Labels only: the three sentences are gone. Water returns to the blood capillary on a blue wavy arrow and ions on a purple wavy arrow. The "tubule" label no longer touches its line. Labels are lower case. |
+| A-level insect tracheal system | Oxygen now crosses each gap on a thin red wavy arrow that ends inside the cell. |
+| A-level "Cohesion in the xylem" | Thin black label lines beside the vessel; the "cohesion" line meets a hydrogen bond at a clear angle and no longer runs on from it. "Molecules greatly enlarged" moved to the caption. |
+| A-level vein valves | In-figure sentences cut to "valve open" and "valve closed"; the note that the veins are cut lengthways moved to the caption. |
+
+Dictionary pictures retaken: "oviduct" (now the anatomy figure) and "trachea (insects)". The "in vitro fertilisation" picture is still a crop of the retired IVF route drawing.
+
+**Not done:** the "Two kinds of evidence" figure in the hiatus lesson. The teacher wants a real Radiopaedia scan of a hiatus hernia with labels, and a separate small card for the reported symptom ("symptoms are what a patient reports"), with no "schematic" note. Radiopaedia could not be reached from this session. A candidate is the barium swallow case "Gastro-oesophageal reflux disease and hiatus hernia on barium swallow" (rID 190928, CC BY-NC-SA 3.0). `f171-reflux-daily-life.svg` is not used by any page.
