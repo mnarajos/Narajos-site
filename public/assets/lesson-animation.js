@@ -291,6 +291,12 @@
       caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
       description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
     },
+    "membrane-glucose-carrier": {
+      width: 640, height: 420,
+      title: "Facilitated diffusion of glucose through carrier proteins",
+      caption: "Glucose (g) binds to a specific binding site on the carrier protein. The protein then changes shape and releases the glucose on the other side of the membrane. The net movement of glucose is down its concentration gradient, from outside to inside the cell, until the concentrations are equal. Glucose then moves both ways at the same rate, so there is no net movement. No ATP is needed.",
+      description: "A cell-surface membrane contains two identical green glucose carrier proteins. Glucose molecules are purple hexagons marked g. At first there are twelve outside the cell, labelled high glucose concentration, and two inside the cell, labelled low glucose concentration. A glucose molecule enters a carrier that is open to the outside and fits into a binding site of the same shape; a label on the carrier says glucose binds. After a pause the label says carrier changes shape: the carrier closes to the outside and then opens to the inside. The label then says glucose released and the glucose moves into the cell. The empty carrier changes back. This repeats until there are seven glucose molecules on each side and both labels say equal glucose concentration. After that, one carrier moves a glucose molecule in while the other moves a different one out, so the concentrations stay equal. No glucose molecule crosses the membrane more than once and no ATP is shown."
+    },
     "membrane-cotransport-ileum": {
       width: 800, height: 420,
       title: "Co-transport of sodium ions and glucose in the ileum",
