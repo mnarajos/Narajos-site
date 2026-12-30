@@ -75,10 +75,12 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `membrane-cotransport-ileum` | A-level "Absorption in the ileum" (Key ideas, first chunk) | "Sodium–glucose co-transport" |
 | `membrane-glucose-carrier` (added 30 December 2026) | A-level "Simple and facilitated diffusion" (Key ideas, first chunk, after the two membrane animations) | "Two routes down a concentration gradient" and "A carrier changes shape" |
 | `membrane-glucose-carrier` | Human Biology 1.1.4 "Cell membranes and transport" | the carrier diffusion diagram |
+| `membrane-active-transport` (added 30 December 2026) | A-level "Active transport and co-transport" (step "How the carrier works") | "Active transport" |
+| `membrane-active-transport` | Human Biology 1.1.4 "Cell membranes and transport" | the osmosis and active transport diagram |
 
 The oxygen diffusion diagram in Human Biology 1.1.4 has no animation.
 
-Still to build (each would sit beside its static diagram): simple versus facilitated side by side, active transport, micelle and bilayer, bile salts and micelles. Rate against concentration is optional.
+Still to build (each would sit beside its static diagram): simple versus facilitated side by side, micelle and bilayer, bile salts and micelles. Rate against concentration is optional.
 
 ## Pages left as they were
 

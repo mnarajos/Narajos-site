@@ -333,6 +333,7 @@
     // Step-by-step lessons name each step's figure; a step without one (such as
     // the opening check of earlier learning) shows none.
     const keyIdea = index < 0;
+    const slot = keyIdea ? "key" : "step" + index;
     if (family.stepFigures) {
       const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
       if (chosen == null) return null;
@@ -358,8 +359,8 @@
     if (family.figureFamily) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
-      // The Key idea keeps any looping animation placed above its still figure (lesson-animations.js).
-      if (keyIdea && box.firstElementChild) box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], family.catchup?.split("-")[1], "key") || "");
+      // The Key idea and each step keep any looping animation placed above their still figure (lesson-animations.js).
+      if (box.firstElementChild) box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], family.catchup?.split("-")[1], slot) || "");
       // Keep step diagrams phone-sized on wide screens, like the other Topic 7 figures.
       const diagram = box.querySelector("svg");
       if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
