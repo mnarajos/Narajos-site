@@ -8703,3 +8703,21 @@ Teacher decision after a check of the 18 December tube figures against the diagr
 | "Body and kidney vessel routes" (`a3/circulation/1`) | No instructional benefit (teacher). | The lesson text names the vena cava, aorta and renal vessels; "Vessels between heart and lungs" stays. |
 
 Not changed: the Human Biology "Oocyte route" figure, which three lessons and the Dictionary's "oviduct" picture use. Held for discussion with the teacher.
+
+## Weak tube figures replaced by better figures already on the site (30 Dec 2026)
+
+Teacher instruction: search every existing figure first, replace a weak figure where a better one exists, then judge what is left, including for shapes that look ridiculous, misshapen or phallic. The search covered all 472 SVG files, the figure titles in every lesson script, the 446 Dictionary pictures, the practice diagrams and the diagram bank, and each affected lesson was viewed in the page. The old drawings stay in the repository, unmapped.
+
+| Weak figure | Problem | Now shown instead |
+| --- | --- | --- |
+| Human Biology "Sperm route" (`f170-sperm-route.svg`) | A hooked tube beside an oval; stub label lines; a sentence in the figure. | "The male reproductive system from the side" (`f170-male-side-view.svg`), in the gametes lesson and the reproductive tissues recap. |
+| Human Biology "Oocyte route" (`f175-oocyte-route.svg`) | Two drawings and a sentence in one frame; an oval, a tube and a domed end read as a crude shape. | "Female reproductive anatomy" (`f170-female-reproductive-anatomy.svg`, a standalone copy of the schematic in `assets/catchup-visuals.js`). |
+| Human Biology "A blocked route" (`f175-blocked-gamete-routes.svg`) | A circle, a shaft and a domed end: reads as phallic. Four lines of prose. It repeated the obstructed oviduct figure in the same lesson. | Removed. The lesson keeps "Obstructed oviduct" and "Where fertility can fail". |
+| Human Biology "An IVF route" (`f175-ivf-bypass.svg`) | Third IVF figure in one lesson; mostly text; label under the minimum size. | Removed. The lesson keeps "IVF and ICSI" and "Where sperm and oocyte meet". |
+| Human Biology "Airways to air sacs" (`f171-bronchiole-alveoli.svg`) | Bronchioles ended in closed tips; the alveoli were a separate drawing; sentences in the figure. | The A-level "Airways to the alveoli" drawing (`f171-airways-to-alveoli.svg`, a standalone copy of the figure in `alevel/catchup-exchange-extra-figures.js`). |
+| Human Biology side-view hiatus hernia (`f171-hiatus-hernia.svg`) in the hiatus lesson | Bold and coloured labels; the lesson already compared the usual position with a sliding hernia. | Removed from the lesson. It is still used by one photo question. |
+| A-level "Water movement through a leaf" (`a3/xylem/0`) | Straight water arrows, a plain oval for a mesophyll cell and a thick label line. | Removed. "Water loss changes water potential" and "Air conditions and water-vapour loss" in the same lesson cover it. |
+
+The two standalone copies must be regenerated if their source drawings change.
+
+**Kept, no better figure exists:** Human Biology nephron overview and "Obstructed oviduct"; A-level insect tracheal system, "Cohesion in the xylem" and vein valves. Their open faults are in the project note of 29 December.
