@@ -189,6 +189,13 @@ try {
     await p.close();
   }
 
+  {
+    const p = await open();
+    assert.equal(await p.locator('#motion').isVisible(), false, 'no pause button is needed when nothing moves');
+    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationName), 'none');
+    assert.equal(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).display), 'none');
+    await p.close();
+  }
   // 5. Level 2: chance. Fixed seeds, so every number below is the same on every visit.
   {
     const p = await open();
@@ -282,6 +289,15 @@ try {
     await p.locator('button[data-step="0"]').click();
     await p.reload();
     assert.equal(await p.locator('#compare .runs li').count(), 2, 'a run left part-way still counts and shows its result');
+    // the scene moves, and Pause movement stops it and is remembered
+    assert.notEqual(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).animationName), 'none');
+    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationPlayState), 'running');
+    await p.locator('#motion').click();
+    assert.equal(await p.locator('#motion').innerText(), 'Play movement');
+    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationPlayState), 'paused');
+    await p.reload();
+    assert.equal(await p.locator('#motion').getAttribute('aria-pressed'), 'true');
+    assert.equal(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).animationPlayState), 'paused');
     assert.deepEqual(errors, []);
     await p.close();
   }
