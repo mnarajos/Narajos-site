@@ -7,7 +7,7 @@
  "use strict";
  const placements = {
   // Above "Two routes down a concentration gradient" and "A carrier changes shape".
-  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein"],
+  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein", "membrane-glucose-carrier"],
   // Above "Glucose absorption in the ileum" in the Key idea of Active transport and co-transport
   // ("key": a step-by-step lesson's Key idea figure), and above "Sodium–glucose co-transport" (Absorption in the ileum).
   "a2/active/key": ["membrane-cotransport-ileum"],

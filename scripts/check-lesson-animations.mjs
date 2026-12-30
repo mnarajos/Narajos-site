@@ -25,13 +25,14 @@ const pages = [
   // A-level and Human Biology: each animation is stacked directly above the still
   // figure (the fourth item is a heading or caption that must come after the last
   // animation). The still figures stay until the teacher decides they can go.
-  ["A-level Simple and facilitated diffusion", "/alevel/#catchup-a2-diffusion", ["membrane-simple-diffusion", "membrane-channel-protein"], "Two routes down a concentration gradient"],
+  ["A-level Simple and facilitated diffusion", "/alevel/#catchup-a2-diffusion", ["membrane-simple-diffusion", "membrane-channel-protein", "membrane-glucose-carrier"], "Two routes down a concentration gradient"],
   ["A-level Osmosis and water potential", "/alevel/#catchup-a2-osmosis", ["osmosis-utube-ks5"], "Net water movement across a membrane"],
   ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
   ["A-level Active transport and co-transport", "/alevel/#catchup-a2-active", ["membrane-cotransport-ileum"], "Glucose absorption in the ileum"],
   ["A-level Absorption in the ileum", "/alevel/#catchup-a3-absorption", ["membrane-cotransport-ileum"], "Sodium–glucose co-transport"],
   ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5"], "Compare the two movements"],
+  ["Human Biology carrier protein diffusion", "/human-biology/#catchup/f170/1.1.4", ["membrane-glucose-carrier"], "Follow binding, shape change and release"],
   ["Year 9 Ionic compounds", "/science-catch-up/lesson/?topic=ionic-conduction&year=9", ["ionic-solid", "ionic-molten"]],
   ["Year 9 Melting molecular substances", "/science-catch-up/lesson/?topic=molecular-melting&year=9", ["ice-melting"]],
   ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-lock-and-key"]],
