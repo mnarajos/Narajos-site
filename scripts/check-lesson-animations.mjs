@@ -31,6 +31,7 @@ const pages = [
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
   ["A-level Active transport and co-transport", "/alevel/#catchup-a2-active", ["membrane-cotransport-ileum"], "Glucose absorption in the ileum"],
   ["A-level How the carrier works", "/alevel/#catchup-a2-active", ["membrane-active-transport"], "Against the concentration gradient, using a carrier protein and ATP", ["Start step by step", "Next step", "Next step"]],
+  ["A-level Neurones and the resting potential", "/alevel/#catchup-a6-resting", ["membrane-sodium-potassium-pump"], "Maintaining the resting potential"],
   ["A-level Absorption in the ileum", "/alevel/#catchup-a3-absorption", ["membrane-cotransport-ileum"], "Sodium–glucose co-transport"],
   ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5", "membrane-active-transport"], "Compare the two movements"],
   ["Human Biology carrier protein diffusion", "/human-biology/#catchup/f170/1.1.4", ["membrane-glucose-carrier"], "Follow binding, shape change and release"],
