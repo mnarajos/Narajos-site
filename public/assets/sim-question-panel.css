@@ -35,6 +35,8 @@
 .read .pts{list-style:none;padding:0;margin:.5rem 0}.read .pts label{display:flex;gap:.7rem;padding:.45rem 0;align-items:flex-start;min-height:44px;box-sizing:border-box}
 .read .pts input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
 .read .hint{background:var(--acc-soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0}
+.read table.count{border-collapse:collapse;margin:.6rem 0 .8rem}
+.read table.count th,.read table.count td{border:1px solid var(--line);padding:.4rem .8rem;text-align:left}
 .read .done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
 .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:12px}
 @media(max-width:1000px){ .read{grid-template-columns:1fr;overflow:visible;padding:10px} .read-fig{height:150px} .read-trace{padding:8px 10px}

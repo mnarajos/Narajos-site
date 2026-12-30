@@ -450,7 +450,7 @@ try{
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
  const expectedDestinations=[
-  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
   "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
@@ -1057,9 +1057,19 @@ try{
  await navPage.locator('#tasks button[data-area="further"]').click();
  await navPage.locator("#ask-sub").press("End");
  assert.match(await navPage.locator("#ask-read").innerText(),/0\.98 AU.*0\.93 AU/);
- await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-v1"));
+ await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-ocr-v1"));
  await navPage.locator('.tab[data-view="model"]').click();
  assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#btn-run").isVisible());
+ await navPage.getByRole("button",{name:"Non-reversible",exact:true}).click();
+ assert.equal(await navPage.evaluate(()=>S.nonrev),true);
+ // OCR 2.1.4(f): more end product means that enzyme 1 is inhibited more of the time.
+ await navPage.getByRole("button",{name:"End-product inhibition",exact:true}).click();
+ assert(await navPage.locator("#path-canvas").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ const endProduct=await navPage.evaluate(()=>["slow","fast"].map(use=>{PA.use=use;pwReset();let on=0,d=0;for(let i=0;i<40000;i++){pwStep();on+=PA.enz[0].allo?1:0;d+=PA.mols.filter(m=>m.k==="D").length;}return[on,d];}));
+ assert(endProduct[0][0]>endProduct[1][0]*1.4&&endProduct[0][1]>endProduct[1][1]*1.4,"Slow use of the end product should leave more of it, and inhibit enzyme 1 for longer");
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
+ assert(await navPage.locator('.tab[data-view="path"]').isHidden(),"AQA does not name end-product inhibition");
+ assert(await navPage.locator(".nonrev").isHidden(),"AQA does not name non-reversible inhibitors");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
  // Exercise the terminal reaction independently of random particle timing.

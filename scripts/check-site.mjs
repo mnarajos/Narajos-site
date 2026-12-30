@@ -215,7 +215,7 @@ requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools mu
 const simulated=read("teaching/simulations/index.html");
 const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
 const simulationDestinations=[
- "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+ "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
  "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/",
  "/teaching/simulations/cardiac-cycle/?board=ocr", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
