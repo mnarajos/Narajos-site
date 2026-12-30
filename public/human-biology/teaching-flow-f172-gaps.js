@@ -135,7 +135,7 @@
     ]),
     ask("chromosome-bands", mc("chromosome-bands", "Interpret", "A cell has 46 chromosomes. Part of the band pattern normally seen on chromosome 4 is attached to chromosome 8. Which observation supports a change in structure?", 1,
       "Bands from one chromosome occur on another chromosome.",
-      [["There are three whole copies of chromosome 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
+      [["There are three whole copies of chromosome number 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
        ["There are 46 chromosomes in total.", "A count alone cannot locate the segment."],
        ["One DNA base has been replaced by another.", "Individual bases cannot be resolved in this picture."]],
       "A change in location of a chromosome segment is a translocation. The band positions supply the evidence, even when the total chromosome count is unchanged.",
