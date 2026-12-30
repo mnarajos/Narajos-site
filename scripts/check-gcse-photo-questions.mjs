@@ -65,12 +65,14 @@ try {
     const seen = await page.evaluate(() => {
       const i = document.querySelector('#qf .fig img'), box = i.getBoundingClientRect(), credit = document.querySelector('#qf .photo-credit');
       return {ratio: box.width / box.height, natural: i.naturalWidth / i.naturalHeight, height: box.height / parseFloat(getComputedStyle(document.documentElement).fontSize), parts: document.querySelectorAll('#qf legend .stem-part').length,
-        closed: credit && !credit.open, over: document.documentElement.scrollWidth - document.documentElement.clientWidth};
+        closed: credit && !credit.open, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        bar: getComputedStyle(document.querySelector('#qf > .actions')).position};
     });
     assert.ok(Math.abs(seen.ratio - seen.natural) < 0.03, name + ': the photograph keeps its shape');
     assert.ok(seen.height <= 22.1, name + ': the photograph is at most 22rem high, which leaves room for the question');
     assert.equal(seen.parts, q.q.split('\n').length, name + ': paragraphs');
     assert.equal(seen.closed, true, name + ': the credit is there, closed at first');
+    assert.equal(seen.bar, 'static', name + ': the buttons follow the options and do not cover the photograph');
     assert.ok(seen.over <= 1, name + ': no sideways scrolling at 320 px');
   }
   assert.deepEqual(errors, [], 'no page errors');
