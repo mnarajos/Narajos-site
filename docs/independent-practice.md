@@ -64,7 +64,9 @@ One set for each F170 and F171 topic, 27 to 32 marks, problem sets A to C. F170:
 
 Marks and pitch (checked against the specification and assessment guide, 30 December 2026): a point-marked part is typically worth 1 to 4 marks in F170 and F171. Only F171 has levels-marked questions, one of 6 and one of 9 marks. F170 does not assess analysis and evaluation (PO3), so its questions do not say "evaluate" or "discuss". `y = mx + c` is mathematical skill M3.3, listed for F171 2.2; explain m and c in the question. False negatives are named only in F173 (handling specimens), so an F171 question says what the term means.
 
-Teachers' assessments (30 December 2026, owner's request): asthma and COPD, and each F170 topic, have a 30-mark assessment at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
+Long questions (30 December 2026, owner's request): each F171 student set ends with one levels-marked question, and its teachers' set has the other kind, so every topic has a 6-mark "Analyse" and a 9-mark "Discuss". Give an invented case, bullets that say what to write about, and sentence starters. In `marking.js` set `levels: true` on the part: the student ticks the points made, then chooses a level and a mark. The level wording is our own guide and says so. The long question is the same in problem sets A, B and C.
+
+Teachers' assessments (30 December 2026, owner's request): each F170 and F171 topic has a 30-mark assessment (asthma and COPD has 39 marks) at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
 
 ## Human Biology coursework units (28 December 2026)
 

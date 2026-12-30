@@ -85,7 +85,7 @@
     id: 'human-biology/diagnosis-monitoring',
     title: 'Diagnosis and monitoring',
     course: 'OCR Level 3 Human Biology · F171',
-    time: 'about 30 to 40 minutes, in one sitting.',
+    time: 'about 45 to 60 minutes. You can do Section 6 on another day.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -344,7 +344,40 @@
     ]
    }
   ]
- }
+ },
+{
+ "n": 6,
+ "model": [
+  "One advantage of the glucose sensor is that it takes readings **at night**. Omar’s glucose falls too low at night, so the sensor can **warn him before he becomes ill**.",
+  "It also takes readings **while he is driving**. A finger-prick test shows **one time only**, so he may miss a low level.",
+  "However, the sensor stays on the skin, and plasters make **his skin sore**. If his phone **runs out of battery**, he gets no warning. A finger-prick test **does not need a phone**.",
+  "I would recommend **the glucose sensor**, because a low level at night, or when he is driving, is dangerous. He should **charge his phone every night** and keep a finger-prick test **in case the sensor stops working**."
+ ],
+ "parts": [
+  {
+   "id": "6",
+   "marks": 9,
+   "levels": true,
+   "ask": "“Discuss” needs both sides. Link each point to a fact about Omar, then finish with a decision.",
+   "learn": {
+    "href": "/human-biology/#catchup/f171/4.2.2.choosing",
+    "label": "Learn: choosing a monitoring method"
+   },
+   "points": [
+    "Sensor, for: it takes readings at night, so it can find a low level while he sleeps",
+    "Sensor, for: the warning means that he can eat some sugar before he becomes ill",
+    "Sensor, for: many readings show a pattern, so his treatment can be changed",
+    "Sensor, for: he cannot test his blood while he drives, but the sensor still takes readings",
+    "Sensor, against: it stays on the skin, and plasters make his skin sore",
+    "Sensor, against: if his phone has no battery, he gets no readings or warnings",
+    "Finger-prick, for: it does not need a phone and nothing stays on his skin",
+    "Finger-prick, against: each test shows one time only, so he may miss a low level at night",
+    "Finger-prick, against: he has to remember to test, and each test can hurt",
+    "Recommendation: gives a clear decision with a reason that fits Omar"
+   ]
+  }
+ ]
+}
 ]
   };
 })();

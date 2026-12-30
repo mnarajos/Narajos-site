@@ -19,10 +19,15 @@ for (const slug of await readdir(root)) {
   assert.deepEqual((await readdir(dir)).sort(), ['index.html', 'mark-scheme.locked.json'], `${slug}: no readable mark scheme beside the page`);
   assert.ok((await readFile(root + slug + '/index.html', 'utf8')).includes('href="teachers/"'), `${slug}: the practice page links to it`);
   const marks = [...html.matchAll(/data-marks="(\d+)"/g)].map(m => Number(m[1]));
-  assert.equal(marks.reduce((a, b) => a + b, 0), 30, `${slug}: the questions total 30 marks`);
+  assert.equal(marks.reduce((a, b) => a + b, 0), slug === 'asthma-copd' ? 39 : 30, `${slug}: total marks`);
+  assert.ok(html.includes(slug === 'asthma-copd' ? '39 marks' : '30 marks'), `${slug}: the page says the total`);
+  // F171 has a 6-mark and a 9-mark question. The teachers' set has the one that the student set does not.
+  const student = [...(await readFile(root + slug + '/index.html', 'utf8')).matchAll(/class="ip-marks">\((\d) marks?\)/g)].map(m => Number(m[1]));
+  const long = [...student, ...marks].filter(m => m > 5).sort();
+  assert.deepEqual(long, html.includes('Human Biology F171') ? [6, 9] : [], `${slug}: long questions`);
   pages.push({ slug, path, marks });
 }
-assert.equal(pages.length, 5, 'asthma and COPD, and the four F170 topics');
+assert.equal(pages.length, 9, 'four F170 topics and five F171 topics');
 // Asthma and COPD
 assert.equal(350 - 280, 70); assert.equal(70 / 280, 0.25); assert.equal(350 / 400, 0.875);
 assert.equal((72 - 45) / 72, 0.375); assert.equal(40 / 200, 0.2); assert.equal(6 / 200, 0.03);
@@ -30,6 +35,9 @@ assert.equal((72 - 45) / 72, 0.375); assert.equal(40 / 200, 0.2); assert.equal(6
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is ${b}`);
 near(600 / 10, 60); near(45 * 1000 / 30, 1500); near((105 - 60) / 60, 0.75); near(9 / 15, 0.6); near((180 - 1.8) / 180, 0.99);
 near((36.8 - 34.4) / 40, 0.06); near(0.9 / 0.01, 90); near(0.9 / 0.6, 1.5); near((48 + 51 + 45) / 3, 48); near(60000 / 1000, 60);
+// F171
+assert.equal(Math.round(3.14 * 13 * 13), 531); near(40000 * 8 / 100, 3200); near((36.8 + 37.1 + 36.9) / 3 * 3, 110.8); near(36 / (36 + 54), 0.4);
+assert.equal(36 + 54 + 4 + 906, 1000); near((64 + 70) / 2, 67); near(84 / 560, 0.15);
 
 // A made-up scheme and password, so that the real ones are never needed to test the page.
 const sample = { total: 1, parts: [{ id: '1a', marks: 1, points: [{ short: 'Test point', small: 'Reject: nothing.' }], model: 'A **test** answer.' }] };

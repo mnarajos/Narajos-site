@@ -64,7 +64,7 @@
     id: 'human-biology/using-evidence',
     title: 'Using evidence',
     course: 'OCR Level 3 Human Biology · F171',
-    time: 'about 30 to 40 minutes, in one sitting.',
+    time: 'about 45 to 60 minutes. You can do Section 6 on another day.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -333,7 +333,40 @@
     ]
    }
   ]
- }
+ },
+{
+ "n": 6,
+ "model": [
+  "In the walking group, mean systolic pressure **fell by 10 mmHg**, from 148 to 138. In the control group it **fell by only 2 mmHg**. Both groups started at almost the same value, so this is a useful comparison.",
+  "This suggests that walking **helps to lower blood pressure**, which reduces the risk of heart disease.",
+  "However, the evidence is weaker because **12 people left** the walking group. They may be the people it did not help.",
+  "People also **chose their own group**, so the groups may be different **in other ways, such as diet**. The study was **small and short**.",
+  "So the results **support the programme**, but they **do not prove** that walking caused the change."
+ ],
+ "parts": [
+  {
+   "id": "6",
+   "marks": 6,
+   "levels": true,
+   "ask": "“Analyse” means use the numbers, say what they suggest, then say how sure you can be.",
+   "learn": {
+    "href": "/human-biology/#catchup/f171/5.2.trials",
+    "label": "Learn: fair clinical trials"
+   },
+   "points": [
+    "Walking group: mean systolic pressure fell by 10 mmHg, from 148 to 138",
+    "Control group: it fell by only 2 mmHg, from 147 to 145",
+    "The groups started with almost the same blood pressure, so the comparison is useful",
+    "This suggests that walking helps to lower blood pressure",
+    "Lower blood pressure reduces the risk of disease of the heart and blood vessels",
+    "12 people left the walking group, and they may be the people it did not help",
+    "People chose their group, so the groups may differ in other ways, such as diet or motivation",
+    "The study was small and lasted only eight weeks, so it does not show long-term effects",
+    "So the results support the programme, but do not prove that walking caused the change"
+   ]
+  }
+ ]
+}
 ]
   };
 })();
