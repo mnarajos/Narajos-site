@@ -39,7 +39,8 @@
    <text x="153" y="28" text-anchor="middle">Before</text><text x="416" y="28" text-anchor="middle">After ringing</text><text x="28" y="275">Outer bark and phloem</text><path d="M142 260l-25-80" stroke="#344958"/><text x="298" y="275">Xylem remains</text><path d="M394 260l20-72" stroke="#344958"/>
    <text x="492" y="114">Swelling</text><path d="M490 118l-18 10" stroke="#344958"/><text x="491" y="178">Ring removed</text><path d="M490 182l-29-15" stroke="#344958"/>`, 300);
  // massFlow is kept but no longer shown: the lesson's "mass flow hypothesis" practice diagram (assets/practice-diagrams/phloem.svg) teaches the same route better.
- const figures = {"a3/xylem/0": xylemRoute, "a3/xylem/1": xylemColumn + potometer, "a3/phloem/1": ringing};
+ // xylemRoute is kept but no longer shown: "Water loss changes water potential" and "Air conditions and water-vapour loss" in the same lesson cover it.
+ const figures = {"a3/xylem/1": xylemColumn + potometer, "a3/phloem/1": ringing};
  window.ALevelTransportFigures = {render(topic, id, group) {
   const compact = window.ALevelTransportDetails?.render(topic, id, group);
   if (compact && topic === "a3" && id === "xylem" && group === 1) return xylemColumn + compact;
