@@ -1159,6 +1159,24 @@ try{
  assert(await navPage.locator("#e-block").locator("xpath=ancestor::label").isHidden(),"OCR names four abnormal rhythms; heart block is not one");
  await navPage.locator('button[data-scene="mech"]').click();
  assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ // OCR "Reading ECG traces" tab: one trace on screen with the question; answers are checked with feedback.
+ assert(await navPage.locator('.tab[data-scene="read"]').isVisible());
+ await navPage.locator('.tab[data-scene="read"]').click();
+ assert(await navPage.locator("#read-panel").isVisible());assert(await navPage.locator(".stage").isHidden());
+ assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/0\.8 seconds apart/);
+ await navPage.locator("#tasks .opt",{hasText:"A rise in pressure in the atria"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/electrical activity, not pressure/);
+ assert(await navPage.locator('#tasks .rt-row button[data-act="teach"]').isVisible(),"Reteach is offered from the start");
+ await navPage.locator("#tasks .opt",{hasText:"Depolarisation of the atria"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.locator('#tasks button[data-area="further"]').click();
+ assert(await navPage.locator("#read-hr").isVisible());await navPage.locator("#read-hr").press("Home");
+ assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/1\.5 seconds apart/);
+ await navPage.locator('#tasks button[data-area="core"]').click();
+ await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-ecg-v1"));
+ await navPage.locator('button[data-scene="mech"]').click();assert(await navPage.locator("#read-panel").isHidden());
+ await navPage.goto(base+"/teaching/simulations/cardiac-cycle/");await navPage.locator("body:not(.booting)").waitFor();
+ assert(await navPage.locator('.tab[data-scene="read"]').isHidden(),"The AQA version has no ECG-reading tab");
  assert(await navPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
  await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();

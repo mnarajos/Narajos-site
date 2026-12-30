@@ -181,6 +181,51 @@
   body[data-scene="elec"] .scene-elec.block{display:block}
   .hint-strip{font-size:11px;color:var(--muted);text-align:center}
 
+  /* ---------- Reading ECG traces (OCR A 3.1.2(h)) ---------- */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  body.reading .stage, body.reading aside.panel, body.reading .level-group, body.reading #btn-ecg{display:none}
+  .read{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:12px;overflow-y:auto;align-items:start;
+    --acc:#97223a;--acc-ink:#fff;--acc-soft:#fdeff1;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--tc:var(--accent)}
+  .read[hidden]{display:none}
+  .read-trace{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:0 6px 20px rgba(17,30,43,.12)}
+  .read-trace h2{margin:0 0 6px;font-size:14px}
+  #read-canvas{display:block;width:100%;height:210px}
+  .read-cap{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .read-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700}
+  .read-rate[hidden]{display:none}
+  .read-rate input{flex:1 1 140px;min-height:32px;accent-color:var(--accent)}
+  .read-rate output{font-family:var(--mono);font-weight:700;min-width:15ch}
+  .read .note{font-size:13px;color:var(--bad)}
+  .read .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.5rem 1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+  .read .btn.primary,.read .btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+  .read .btn:focus-visible,.read .opt:has(input:focus-visible){outline:3px solid #1f4fd1;outline-offset:2px}
+  .read .row{display:flex;flex-wrap:wrap;gap:.5rem}.read .row .btn{flex:1 1 8rem}
+  .read .areas .btn{flex:0 1 auto;padding:.45rem .8rem}
+  .read .task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1rem;font-size:15px;line-height:1.45}
+  .read .task .n{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}
+  .read .task h2,.read fieldset.q legend{font-size:1.05rem;font-weight:700;line-height:1.4;margin:0 0 .5rem;padding:0}
+  .read fieldset.q{border:0;padding:0;margin:0;min-width:0}
+  .read .opt{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.7rem;min-height:44px;box-sizing:border-box;padding:.65rem .9rem;margin:.45rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .read .opt input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+  .read .opt .otext{flex:1 1 0;min-width:0}
+  .read .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+  .read .opt.right{border-color:var(--good);background:var(--good-soft)}.read .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .read .opt.out{opacity:.6;cursor:default}
+  .read .mark{flex:1 0 100%;padding-left:1.95rem;font-weight:700;font-size:.9rem}.read .right .mark{color:var(--good)}.read .wrong .mark{color:var(--bad)}
+  .read .fb{border-radius:14px;padding:.2rem 1rem .6rem;margin:.6rem 0;border:2px solid}
+  .read .fb.good{background:var(--good-soft);border-color:var(--good)}.read .fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+  .read .fb h3{margin:.6rem 0 .3rem;font-size:1.05rem}.read .fb p{margin:.3rem 0}
+  .read .task .ask{margin-top:.8rem}.read .task .ask .btn{width:100%}
+  .read .task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;max-width:9rem;min-height:44px;box-sizing:border-box}
+  .read .task textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:8rem;box-sizing:border-box}
+  .read .task h3{font-size:1rem;margin:.9rem 0 .3rem}
+  .read .pts{list-style:none;padding:0;margin:.5rem 0}.read .pts label{display:flex;gap:.7rem;padding:.45rem 0;align-items:flex-start;min-height:44px;box-sizing:border-box}
+  .read .pts input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+  .read .hint{background:var(--acc-soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0}
+  .read .done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+  .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:12px}
+  @media(max-width:1000px){ .read{grid-template-columns:1fr;overflow:visible;padding:10px} #read-canvas{height:150px} .read-trace{padding:8px 10px}
+    .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:250px} }   /* keep them clear of the trace, which stays on screen */
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media (max-width:1000px){
     main{flex-direction:column;overflow-y:auto}
@@ -210,6 +255,7 @@
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-scene="mech" aria-pressed="true">🫀 Cardiac cycle</button>
     <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr aqa-only">Y13</span></button>
+    <button class="tab ocr-only" data-scene="read" aria-pressed="false">📈 Reading ECG traces</button>
   </div>
   <button type="button" class="ecg-toggle" id="btn-ecg" aria-expanded="false" aria-controls="ecg-panel">Show ECG</button>
   <div class="level-group">
@@ -337,9 +383,23 @@
       </div>
     </details>
   </aside>
+  <section id="read-panel" class="read" hidden aria-labelledby="read-title">
+    <div class="read-trace">
+      <h2 id="read-title">ECG trace</h2>
+      <canvas id="read-canvas" role="img" aria-label="ECG trace"></canvas>
+      <div class="read-rate" id="read-rate" hidden><label for="read-hr">Heart rate</label><input type="range" id="read-hr" min="40" max="150" step="5" value="75"><output id="read-hr-out" for="read-hr">75 beats per minute</output></div>
+      <p class="read-cap">Each small square is 0.2 s wide. An ECG records electrical activity, not pressure.</p>
+    </div>
+    <div class="read-q">
+      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section>
+    </div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script src="/assets/graph-series.js"></script>
 <script>
 "use strict";
@@ -1213,6 +1273,7 @@ function elecPhaseNameShort(){return elecPhaseName();}
 /* ---------- loop ---------- */
 let last=performance.now(), lastPanels=0;
 function frame(now){
+  if(document.body.classList.contains("reading")){ last=now; requestAnimationFrame(frame); return; }   // the heart is off screen
   const dt=Math.min(0.1,(now-last)/1000); last=now;   // a stall must not leap the heart forward
   if(S.running){
     if(S.focus!=null && CORE[S.focus]){       // play just one phase, slowly, on a loop
@@ -1248,8 +1309,148 @@ function detectSounds(){
   S.prevAV=m.avOpen; S.prevSL=m.slOpen;
 }
 
+
+/* ---------- Reading ECG traces: OCR A 3.1.2(h) ----------
+   Tasks follow the forms OCR has set: name what P, QRS and T record (June 2025 Q20(d)); heart rate from a trace with a
+   time scale (specimen Q16); identify the abnormality with a reason (June 2025 Q20(e)). Traces are calculated curves,
+   not recordings, so every time is exact. Beats are R-peak times in seconds; p:false means no P wave before the beat. */
+const STRIP=5.6, SQUARE=0.2;
+const evenBeats=rr=>{const a=[];for(let t=0.3;t<STRIP+rr;t+=rr)a.push({t,p:true});return a;};
+const READ_TRACES={
+  normal:{beats:evenBeats(0.8),say:"Beats are evenly spaced, 0.8 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  tachy:{beats:evenBeats(0.4),say:"Beats are evenly spaced, 0.4 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  brady:{beats:evenBeats(1.4),say:"Beats are evenly spaced, 1.4 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  ectopic:{beats:[0.3,1.1,1.9,2.7].map(t=>({t,p:true})).concat([{t:3.25,p:false},{t:4.3,p:true},{t:5.1,p:true},{t:5.9,p:true}]),
+    say:"Beats are 0.8 seconds apart, except that the fifth beat comes early, 0.55 seconds after the fourth, and is followed by a longer gap."},
+  fib:{beats:[0.3,0.8,1.7,2.1,2.8,3.8,4.3,4.9,5.7].map(t=>({t,p:false})),wavy:true,
+    say:"The gaps between beats keep changing. There are no distinct P waves, and the line between beats is wavy."}
+};
+function readValue(tr,t){
+  const g=(c,s)=>Math.exp(-((t-c)*(t-c))/(2*s*s)); let v=0;
+  tr.beats.forEach((b,i)=>{
+    if(Math.abs(t-b.t)>1.2) return;
+    const next=tr.beats[i+1], rr=Math.min(1,next?next.t-b.t:0.8), k=Math.sqrt(rr/0.8);
+    if(b.p) v+=0.13*g(b.t-0.16,0.022);
+    v+=-0.08*g(b.t-0.022,0.008)+g(b.t,0.011)-0.22*g(b.t+0.024,0.010)+0.26*g(b.t+0.24*k,0.045*k);
+  });
+  if(tr.wavy) v+=0.035*Math.sin(2*Math.PI*6.3*t)+0.025*Math.sin(2*Math.PI*9.1*t+1);
+  return v;
+}
+let READ_Q=null;
+function drawRead(){
+  const cv=document.getElementById("read-canvas"), box=cv.getBoundingClientRect();
+  if(box.width<40||box.height<40) return;
+  const task=READ_Q&&READ_Q.cur(), slide=!!(task&&task.slider), hr=+document.getElementById("read-hr").value;
+  document.getElementById("read-rate").hidden=!slide;
+  document.getElementById("read-hr-out").textContent=hr+" beats per minute";
+  const gap=Math.round(6000/hr)/100;
+  const tr=slide?{beats:evenBeats(60/hr),say:"Beats are evenly spaced, about "+gap+" seconds apart. Each beat has a P wave, a QRS complex and a T wave."}
+    :READ_TRACES[(task&&task.trace)||"normal"];
+  cv.setAttribute("aria-label","ECG trace with a time scale; each small square is 0.2 seconds wide. "+tr.say);
+  const dpr=Math.min(window.devicePixelRatio||1,2), w=box.width, h=box.height, c=cv.getContext("2d");
+  cv.width=w*dpr; cv.height=h*dpr; c.setTransform(dpr,0,0,dpr,0,0);
+  const L=8,R=8,T=8,B=22, sq=(w-L-R)/(STRIP/SQUARE), x=t=>L+t/SQUARE*sq, base=T+(h-T-B)*0.72, amp=(h-T-B)*0.62;
+  c.fillStyle="#fff"; c.fillRect(0,0,w,h);
+  for(let i=0;i<=STRIP/SQUARE+1e-9;i++){ const major=i%5===0;      // a line every 0.2 s, darker every 1 s
+    c.strokeStyle=major?"rgba(192,51,77,.42)":"rgba(192,51,77,.16)"; c.lineWidth=1;
+    c.beginPath(); c.moveTo(x(i*SQUARE),T); c.lineTo(x(i*SQUARE),h-B); c.stroke(); }
+  for(let y=base;y>T;y-=sq){ c.strokeStyle="rgba(192,51,77,.16)"; c.beginPath(); c.moveTo(L,y); c.lineTo(w-R,y); c.stroke(); }
+  for(let y=base+sq;y<h-B;y+=sq){ c.strokeStyle="rgba(192,51,77,.16)"; c.beginPath(); c.moveTo(L,y); c.lineTo(w-R,y); c.stroke(); }
+  c.fillStyle="#39485a"; c.font="600 11px system-ui,sans-serif"; c.textBaseline="top";
+  for(let s=0;s<=STRIP;s++){ c.textAlign=s===0?"left":"center"; c.fillText(s===0?"0":s+" s",s===0?L:x(s),h-B+5); }
+  c.save(); c.beginPath(); c.rect(L,0,w-L-R,h); c.clip();
+  c.beginPath(); const n=Math.round((w-L-R)*3);
+  for(let i=0;i<=n;i++){ const t=STRIP*i/n, y=base-readValue(tr,t)*amp; i?c.lineTo(x(t),y):c.moveTo(x(t),y); }
+  c.strokeStyle="#111e2b"; c.lineWidth=1.8; c.lineJoin="round"; c.stroke(); c.restore();
+}
+function bootRead(){
+  const WAVES="An ECG records electrical activity, not pressure or the movement of blood.";
+  const wave=(id,name,ok,wrong,why,short)=>({id,area:"core",type:"mcq",trace:"normal",q:"What does the "+name+" on an ECG trace record?",
+    opts:[{t:ok,ok:true}].concat(wrong.map(([t,fb])=>({t,fb}))),why,short,hint:"Work through one beat in order: atria first, then ventricles. Depolarisation comes before repolarisation."});
+  const NAMES={tachy:"Tachycardia, because the beats are close together",brady:"Bradycardia, because the T wave and the next P wave are far apart",
+    ectopic:"Ectopic heartbeat, because one beat comes early",fib:"Fibrillation, because there are no distinct P waves and the beats are irregular"};
+  const MEANS={tachy:"In tachycardia, the beats are closer together than normal.",brady:"In bradycardia, the beats are further apart than normal.",
+    ectopic:"An ectopic heartbeat is a single beat that comes early.",fib:"In fibrillation, there are no distinct P waves and the beats are irregular."};
+  const SEEN={tachy:"Here the gaps are equal and short: 0.4 s between beats.",brady:"Here the gaps are equal and long: 1.4 s between beats.",
+    ectopic:"Here the rhythm is regular except for one early beat, which is followed by a longer gap.",fib:"Here the gaps keep changing and the line between beats is wavy, with no distinct P waves."};
+  const name=(id,trace,why,short)=>({id,area:"core",type:"mcq",fixed:true,trace,q:"This trace shows abnormal heart activity. Identify the abnormality and give a reason.",
+    opts:Object.keys(NAMES).map(k=>k===trace?{t:NAMES[k],ok:true}:{t:NAMES[k],fb:MEANS[k]+" "+SEEN[trace]}),why,short,
+    hint:"Check the spacing of the beats first. Then look for a P wave before each QRS complex."});
+  const TASKS=[
+    wave("c1","P wave","Depolarisation of the atria",[["Depolarisation of the ventricles","That is the QRS complex. The P wave comes first, as the wave of excitation spreads across the atria."],["Repolarisation of the ventricles","That is the T wave, at the end of the beat."],["A rise in pressure in the atria",WAVES+" The P wave is the electrical event that comes just before the atria contract."]],
+      "The SAN sends a wave of excitation across the atria. This depolarisation is the P wave. The atria then contract.","P wave: depolarisation of the atria"),
+    wave("c2","QRS complex","Depolarisation of the ventricles",[["Depolarisation of the atria","That is the P wave, which comes before the QRS complex."],["Repolarisation of the ventricles","That is the T wave, which comes after the QRS complex."],["The highest pressure in the ventricles",WAVES+" Ventricular pressure peaks later, while the ventricles are contracting."]],
+      "The wave of excitation passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise, then contract.","QRS complex: depolarisation of the ventricles"),
+    wave("c3","T wave","Repolarisation of the ventricles",[["Depolarisation of the ventricles","That is the QRS complex. The T wave comes after it."],["Depolarisation of the atria","That is the P wave, at the start of the beat."],["The ventricles filling with blood",WAVES+" The T wave is the ventricles repolarising."]],
+      "After the ventricles depolarise, they repolarise. This is the T wave.","T wave: repolarisation of the ventricles"),
+    {id:"c4",area:"core",type:"num",trace:"normal",ans:75,unit:"beats per minute",short:"Heart rate = 60 ÷ time for one beat",
+      q:"This trace shows a normal heart rhythm. Each small square is 0.2 s wide. Calculate the heart rate in beats per minute.",
+      hint:"Heart rate = 60 ÷ time for one beat in seconds.",
+      near:v=>Math.abs(v-0.8)<.01?"0.8 s is the time for one beat. Divide 60 by it to find the beats in one minute.":Math.abs(v-48)<.01?"You multiplied 60 by 0.8. Heart rate = 60 ÷ time for one beat.":Math.abs(v-4)<.01?"4 is the number of small squares between two R peaks. Multiply by 0.2 s, then divide 60 by that time.":"Count the small squares from one R peak to the next. Multiply by 0.2 s to find the time for one beat, then divide 60 by that time.",
+      why:()=>"There are 4 small squares between R peaks, so one beat takes 4 × 0.2 = 0.8 s. Heart rate = 60 ÷ 0.8 = 75 beats per minute."},
+    name("c5","brady","The beats are 1.4 s apart, so the heart rate is about 43 beats per minute. The long gap is between each T wave and the next P wave. Take care with the spelling: bradycardia.","Bradycardia: beats far apart"),
+    name("c6","tachy","The beats are 0.4 s apart, so the heart rate is 150 beats per minute.","Tachycardia: beats close together"),
+    name("c7","ectopic","One beat comes early, then there is a longer gap before the normal rhythm returns. Ectopic means out of place.","Ectopic heartbeat: one beat comes early"),
+    name("c8","fib","There are no distinct P waves, so the atria are not contracting together, and the ventricles contract at irregular intervals.","Fibrillation: no distinct P waves, irregular beats")
+  ];
+  TASKS.push(
+    {id:"f1",area:"further",type:"mcq",slider:true,short:"A slower heart rate lengthens the gap from T wave to next P wave",
+      q:"Move the heart rate slider and watch one beat. In this model, which part of the trace changes most as the heart rate falls?",
+      opts:[{t:"The gap between the T wave and the next P wave gets longer",ok:true},
+        {t:"The QRS complex gets much wider",fb:"Watch one QRS complex as you move the slider. Its width stays the same."},
+        {t:"The P wave gets taller",fb:"The height of the P wave does not change. Look at the flat line after the T wave."},
+        {t:"The T wave disappears",fb:"The T wave is still there at every heart rate. Look at the flat line after it."}],
+      hint:"Set a low heart rate, then a high one. Compare the flat line between one beat and the next.",
+      why:"The P wave, QRS complex and T wave change little. The time between beats, from the T wave to the next P wave, changes most. This is why bradycardia shows as a long gap between the T wave and the next P wave."},
+    {id:"f2",area:"further",type:"mcq",trace:"fib",short:"Describe differences precisely: no distinct P waves",
+      q:"A question asks how this trace differs from a normal trace. Which description is correct?",
+      opts:[{t:"There are no distinct P waves",ok:true},
+        {t:"There are no QRS complexes",fb:"The tall QRS complexes are still there. Look at what comes before each one."},
+        {t:"The beats are evenly spaced but slower",fb:"Measure two or three gaps between QRS complexes. They are not equal."},
+        {t:"One beat comes early and the rest are regular",fb:"More than one gap is different here. The whole rhythm is irregular."}],
+      hint:"Compare what comes just before each QRS complex here with a normal beat.",
+      why:"A normal beat has a clear P wave before the QRS complex. Here the line is wavy, with no distinct P waves. Describe what you can see: “no distinct P waves” is more precise than “no P wave”."},
+    {id:"f3",area:"further",type:"mcq",trace:"fib",short:"Irregular rhythm: gaps between QRS complexes are not equal",
+      q:"Which is a second correct difference between this trace and a normal trace?",
+      opts:[{t:"The gaps between QRS complexes are not equal",ok:true},
+        {t:"Every gap between QRS complexes is longer than normal",fb:"Some gaps here are shorter than 0.8 s and some are longer."},
+        {t:"The QRS complexes point downwards",fb:"The QRS complexes still point upwards, as in a normal trace."},
+        {t:"There are two QRS complexes in every beat",fb:"Each beat has one QRS complex. Look at the spacing between them."}],
+      hint:"Count the small squares between several pairs of QRS complexes.",
+      why:"In a normal trace the QRS complexes are evenly spaced. Here the gaps keep changing, so the rhythm is irregular."},
+    {id:"a1",area:"apply",type:"num",trace:"tachy",ans:100,unit:"%",short:"Percentage increase = increase ÷ starting value × 100%",
+      q:"At rest, this person’s beats were 0.8 s apart. This trace was recorded during exercise. Calculate the percentage increase in heart rate.",
+      hint:"Find both heart rates first. Then divide the increase by the heart rate at rest.",
+      near:v=>Math.abs(v-50)<.01?"You divided by the heart rate during exercise. For a percentage increase, divide the increase by the starting value: the heart rate at rest.":Math.abs(v-75)<.01?"75 beats per minute is the increase. Divide it by the heart rate at rest, then multiply by 100%.":Math.abs(v-150)<.01?"150 beats per minute is the heart rate during exercise. Find the increase from the heart rate at rest, then divide by the heart rate at rest.":Math.abs(v-200)<.01?"The new heart rate is 200% of the old one. The increase is the difference between them.":"Heart rate = 60 ÷ time for one beat. Work out both heart rates, then: increase ÷ heart rate at rest × 100%.",
+      why:()=>"At rest: 60 ÷ 0.8 = 75 beats per minute. During exercise the beats are 0.4 s apart: 60 ÷ 0.4 = 150 beats per minute. Increase = 75. Percentage increase = 75 ÷ 75 × 100% = 100%."},
+    {id:"a2",area:"apply",type:"mcq",trace:"tachy",short:"Adrenaline increases heart rate: beats closer together",
+      q:"Three patients each had an ECG at rest. Patient X is healthy. Patient Y has a tumour that releases large amounts of adrenaline. Patient Z has bradycardia. Which patient gave this trace?",
+      opts:[{t:"Patient Y",ok:true},{t:"Patient X",fb:"A healthy heart at rest gives beats about 0.8 s apart. Measure the gap here."},{t:"Patient Z",fb:"In bradycardia the beats are further apart than normal. Here they are closer together."}],setOk:true,   /* three patients are named, so three options is the whole set */
+      hint:"Work out the heart rate from the trace. Then think about what adrenaline does to heart rate.",
+      why:"The beats are 0.4 s apart, so the heart rate is 150 beats per minute. Adrenaline increases heart rate, so this is patient Y."},
+    {id:"a3",area:"apply",type:"written",trace:"normal",short:"Linking the start of the heartbeat to the ECG",
+      q:"Describe how the heartbeat is started and coordinated at rest, and link each stage to this ECG trace. (6 marks)",
+      pts:["Cardiac muscle is myogenic: it starts its own contraction, with no nerve impulse needed at rest","The SAN starts a wave of excitation, which spreads across the atria","The atria depolarise (the P wave) and then contract","There is a delay at the AVN, so the atria finish contracting before the ventricles start","The wave of excitation passes down the bundle of His and through the Purkyne tissue","The ventricles depolarise (the QRS complex) and contract from the apex upwards","The ventricles repolarise (the T wave)","Stages are in the correct order, and the answer says “impulse” or “wave of excitation”, not “signal”"],
+      model:"Cardiac muscle is myogenic, so it starts its own contraction without a nerve impulse. The SAN starts a wave of excitation that spreads across the atria. The atria depolarise, which is the P wave, and then contract. The wave is delayed at the AVN, so the atria finish contracting before the ventricles start. The wave then passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise, which is the QRS complex, and contract from the apex upwards. The ventricles then repolarise, which is the T wave."}
+  );
+  const ORDER=["P, QRS and T in order",["The SAN starts a wave of excitation across the atria: the P wave.","After a short delay at the AVN, the wave passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise: the QRS complex.","The ventricles then repolarise: the T wave."],"An ECG records these electrical changes. Each contraction follows just after its electrical event."];
+  const FOUR=["Four abnormal rhythms",["Tachycardia: fast. The beats are evenly spaced and close together.","Bradycardia: slow. The beats are evenly spaced and far apart.","Ectopic heartbeat: one beat comes early, out of place.","Fibrillation: irregular beats with no distinct P waves."],"Check the spacing first, then look for P waves.",true];
+  const PERCENT=["Percentage increase",["Find the starting value and the new value. Suppose a heart rate rises from 60 to 90 beats per minute.","Increase = 90 − 60 = 30.","Divide the increase by the starting value: 30 ÷ 60 = 0.5.","Multiply by 100%: 0.5 × 100% = 50%."],"Divide by the starting value, not the new value."];
+  const DIFFER=["Describing how a trace differs",["Compare one feature at a time with a normal trace.","Spacing: are the QRS complexes evenly spaced, closer together, or further apart?","P waves: is there a clear P wave before each QRS complex?","Write what the trace shows, such as “no distinct P waves” or “QRS complexes closer together”."],"Name the wave and say exactly what is different.",true];
+  const TEACH={c1:ORDER,c2:ORDER,c3:ORDER,c5:FOUR,c6:FOUR,c7:FOUR,c8:FOUR,f1:FOUR,f2:DIFFER,f3:DIFFER,a1:PERCENT,a2:FOUR,a3:ORDER,
+    c4:["Heart rate from a trace",["Find two R peaks next to each other.","Count the small squares between them. Suppose there are 5.","Each square is 0.2 s, so one beat takes 5 × 0.2 = 1.0 s.","Heart rate = 60 ÷ 1.0 = 60 beats per minute."],"Use the same steps with the squares on this trace."]};
+  READ_Q=simQuestions({tasks:TASKS,teach:TEACH,key:"nj-cardiac-ecg-v1",numLabel:"Heart rate",changed:drawRead});
+  window.addEventListener("resize",drawRead);
+  document.getElementById("read-hr").addEventListener("input",drawRead);
+  window.__cardiacRead={TASKS,TEACH,READ_TRACES,readValue};
+}
+
 /* ---------- wiring ---------- */
 function setScene(sc){
+  const read=sc==="read";
+  document.getElementById("read-panel").hidden=!read; document.body.classList.toggle("reading",read);
+  if(read){ setRunning(false); updateWhoosh(0);
+    document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.scene===sc)); drawRead(); return; }
   S.scene=sc;document.body.dataset.scene=sc;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.scene===sc));
   document.getElementById("notes-mech").style.display=sc==="mech"?"block":"none";
@@ -1401,6 +1602,7 @@ function boot(){
     document.title="The Cardiac Cycle — OCR A-level Biology A";
   }
   computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);
+  if(BOARD==="ocr"){ bootRead(); if(new URLSearchParams(location.search).get("view")==="ecg") setScene("read"); }
   requestAnimationFrame(frame);}
 boot();
 </script>
