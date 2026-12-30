@@ -47,7 +47,11 @@ export const gcseLearnQuestionsB7 = {
    ["A long dry period reduces a population of frogs. Which type of factor changed?", "An abiotic factor, the moisture level", "A long dry period changes the moisture level, which is a non-living factor.",
     ["A biotic factor, the number of pathogens", "A dry period is not caused by a living thing."],
     ["A biotic factor, competition from another species", "A dry period is a change in the weather, not a living factor."],
-    ["An abiotic factor, the light intensity", "A dry period changes the moisture, not the light intensity."]]
+    ["An abiotic factor, the light intensity", "A dry period changes the moisture, not the light intensity."]],
+   ["Look at the values on the photo of the fish tank. The heater breaks, and the temperature rises to 31 °C. Which value for dissolved oxygen is most likely?", "7.5 mg/dm³", "Warm water holds less dissolved oxygen, so the value falls below 8 mg/dm³.",
+    ["8.0 mg/dm³", "This is the value at 25 °C. The amount of dissolved oxygen changes with temperature."],
+    ["9.0 mg/dm³", "This is higher than at 25 °C. Warm water holds less oxygen, not more."],
+    ["11.0 mg/dm³", "This is much higher than at 25 °C. Cold water can hold this much oxygen, but warm water cannot."]]
   ],
   apply: ["Why is the availability of food a biotic factor?", "It comes from living things", "Food comes from other living things, so it is a biotic factor.",
    ["It is a non-living resource", "Food is made by living things, so it is not non-living."],

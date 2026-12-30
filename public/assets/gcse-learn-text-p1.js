@@ -20,9 +20,9 @@ export const gcseLearnTextP1 = {
   idea: "An object lifted above the ground gains energy in its gravitational potential store. The higher it is and the greater its mass, the bigger the store.",
   parts: [
    ["What it depends on", "The gravitational potential energy depends on the mass of the object, the strength of gravity, and the height above the ground. The photo below shows a person who has climbed up some stone columns."],
-   ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols, Ep = m g h. Mass is in kg, height is in metres and energy is in joules. Gravitational field strength on Earth is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
-   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nEp = 2 × 10 × 4\nEp = 80 J"],
-   ["Using real data", "The chart below shows the flights of stairs that one person climbed each day for a week. On Saturday he climbed 109 flights. The phone counts one flight for about every 3 m of height gained. Use a mass of 60 kg. How much energy was transferred to his gravitational potential store by all the climbs on Saturday?\nEp = m g h\nHeight = 109 × 3 = 327 m\nEp = 60 × 10 × 327\nEp = 196 200 J\nThis is the total for all the climbs. Each time he came back down, his gravitational potential store decreased again."]
+   ["The equation", "gravitational potential energy = mass × gravitational field strength × height. In symbols:\nEp = m g h\nEp is gravitational potential energy, in joules (J)\nm is mass, in kilograms (kg)\ng is gravitational field strength, in newtons per kilogram (N/kg)\nh is height, in metres (m)\nOn Earth, g is about 9.8 N/kg. An exam question gives you the value to use. The examples here use 10 N/kg to keep the numbers simple."],
+   ["Worked example", "A 2 kg book is lifted 4 m. How much gravitational potential energy does it gain?\nEp = m g h\nmass (m) = 2 kg\ngravitational field strength (g) = 10 N/kg\nheight (h) = 4 m\nEp = 2 × 10 × 4\nEp = 80 J"],
+   ["Using real data", "The chart below shows the flights of stairs that one person climbed each day for a week. On Saturday he climbed 109 flights. The phone counts one flight for about every 3 m of height gained. Use a mass of 60 kg. How much energy was transferred to his gravitational potential store by all the climbs on Saturday?\nEp = m g h\nheight gained (h) = 109 × 3 = 327 m\nEp = 60 × 10 × 327\nEp = 196 200 J\nThis is the total for all the climbs. Each time he came back down, his gravitational potential store decreased again."]
   ],
   watch: "Use the height above the starting level, in metres. Do not use the distance travelled along a slope.",
   take: [
@@ -53,7 +53,7 @@ export const gcseLearnTextP1 = {
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
    ["Worked example", "A 3 kg ball falls 20 m. How fast is it moving when it lands?\nEp = m g h\nEp = 3 × 10 × 20 = 600 J\nThis energy is transferred to the kinetic store.\nEk = ½ m v²\nRearrange: v² = ⟦2 × Ek|m⟧\nv² = ⟦2 × 600|3⟧ = 400\nv = 20 m/s"],
    ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."],
-   ["Values from a photo", "The photo below shows a waterfall. The labels give the height of the top and of the pool. 2 kg of water falls from the top to the pool. How much energy is transferred to its kinetic store, if air resistance is ignored?\nEp = m g h\nHeight fallen = 10 − 0 = 10 m\nEp = 2 × 10 × 10\nEp = 200 J\nSo 200 J is transferred to the kinetic store."]
+   ["Values from a photo", "The photo below shows a waterfall. The labels give the height of the top and of the pool. 2 kg of water falls from the top to the pool. How much energy is transferred to its kinetic store, if air resistance is ignored?\nEp = m g h\nmass (m) = 2 kg\ngravitational field strength (g) = 10 N/kg\nheight fallen (h) = start height − end height\nh = 10 − 0 = 10 m\nEp = 2 × 10 × 10\nEp = 200 J\nSo 200 J is transferred to the kinetic store."]
   ],
   watch: "Energy is not 'used up'. It is transferred to other stores, and the total stays the same.",
   take: [
@@ -66,9 +66,10 @@ export const gcseLearnTextP1 = {
   idea: "Specific heat capacity is the amount of energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
   parts: [
    ["What it means", "Different materials need different amounts of energy to warm up. Water has a high specific heat capacity, so it needs a lot of energy to heat up. The graph below shows what happens when 1 kg of water and 1 kg of aluminium get the same energy."],
-   ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols, ΔE = m c Δθ. Energy is in joules, mass in kg, specific heat capacity in J/kg °C and temperature change in °C."],
+   ["The equation", "change in thermal energy = mass × specific heat capacity × temperature change. In symbols:\nΔE = m c Δθ\nΔE is change in thermal energy, in joules (J)\nm is mass, in kilograms (kg)\nc is specific heat capacity, in joules per kilogram per degree Celsius (J/kg °C)\nΔθ is temperature change, in degrees Celsius (°C)\nThe symbol Δ means a change."],
    ["Worked example", "How much energy heats 3 kg of water by 20 °C? The specific heat capacity of water is 4200 J/kg °C.\nΔE = m c Δθ\nΔE = 3 × 4200 × 20\nΔE = 252 000 J"],
-   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The diagram below shows the apparatus. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."]
+   ["Required practical", "In the practical, you heat a block or a liquid with an electric heater. Insulate it to reduce energy losses. Measure the temperature rise and the energy supplied. Then calculate the specific heat capacity. The diagram below shows the apparatus. The photographs show a metal block on a balance (A), a dropper held over the smaller hole of the block (B), and the block in its insulation with a heater rod, a thermometer, meters and a stop-clock (C)."],
+   ["Values from a photo", "The photo below shows a boulder on a sunny day. The labels give its mass and its temperature in the morning and in the afternoon. The specific heat capacity of the rock is 800 J/kg °C. Assume that all of the boulder warms up by the same amount. What is the change in its thermal energy?\nΔE = m c Δθ\nmass (m) = 1000 kg\nspecific heat capacity (c) = 800 J/kg °C\ntemperature change (Δθ) = end temperature − start temperature\nΔθ = 25 − 10 = 15 °C\nΔE = 1000 × 800 × 15\nΔE = 12 000 000 J"]
   ],
   watch: "The temperature change is the final temperature minus the starting temperature. Do not use the final temperature on its own.",
   take: [
@@ -330,7 +331,8 @@ export const gcseLearnTextP1 = {
    ["Distance and displacement", "Distance is how far an object moves and is a scalar. Displacement includes the direction, so it is a vector. If you walk round a track and end where you started, your distance is large but your displacement is zero."],
    ["Velocity", "Velocity is speed in a given direction. Two objects can have the same speed but different velocities if they move in different directions, like the carousel horses in the photo below."],
    ["Distance–time graphs", "On a distance–time graph, a horizontal line means the object is stationary. A straight sloping line means constant speed. A steeper line means a faster speed. The gradient of the line is the speed."],
-   ["Worked example", "A runner covers 200 m in 25 s. What is the average speed?\ndistance = speed × time\nRearrange: speed = ⟦distance|time⟧\nspeed = ⟦200|25⟧\nspeed = 8 m/s"]
+   ["Worked example", "A runner covers 200 m in 25 s. What is the average speed?\ndistance = speed × time\nRearrange: speed = ⟦distance|time⟧\nspeed = ⟦200|25⟧\nspeed = 8 m/s"],
+   ["Values from a photo", "The photo below shows a path up a hill. The labels give the distance along the path. A walker has an average speed of 1.5 m/s. How long does it take to walk from the start to the end?\ns = v t\nspeed (v) = 1.5 m/s\ndistance (s) = end distance − start distance\ns = 450 − 0 = 450 m\nRearrange: t = ⟦s|v⟧\nt = ⟦450|1.5⟧\nt = 300 s\nThis is 5 minutes."]
   ],
   watch: "Speed is a scalar and velocity is a vector. A change of direction is a change of velocity, even at constant speed.",
   take: [
@@ -662,8 +664,8 @@ export const gcseLearnTextP1 = {
    ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W. The photo below shows the marking on another lamp."],
    ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s.\nP = ⟦E|t⟧\nP = ⟦1200|60⟧\nP = 20 W"],
    ["Comparing two motors", "Two motors lift the same load to the same height. So they do the same work. The motor that takes less time has the greater power. The bar chart below shows two motors that each do 1000 J of work."],
-   ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P × t\nE = 2000 × 90\nE = 180 000 J"],
-   ["Power to climb", "The photo below shows a bay. The labels give two heights above sea level. A walker of mass 50 kg climbs from the beach to the cliff-top path in 500 s. What is the useful power of the walker?\nHeight gained = 90 − 5 = 85 m\nEp = m g h\nEp = 50 × 10 × 85 = 42 500 J\nP = ⟦E|t⟧\nP = ⟦42 500|500⟧\nP = 85 W"]
+   ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P t\nE = 2000 × 90\nE = 180 000 J"],
+   ["Power to climb", "The photo below shows a bay. The labels give two heights above sea level. A walker of mass 50 kg climbs from the beach to the cliff-top path in 500 s. What is the useful power of the walker?\nEp = m g h\nmass (m) = 50 kg\ngravitational field strength (g) = 10 N/kg\nheight gained (h) = end height − start height\nh = 90 − 5 = 85 m\nEp = 50 × 10 × 85 = 42 500 J\nP = ⟦E|t⟧\nP = ⟦42 500|500⟧\nP = 85 W"]
   ],
   watch: "Change minutes to seconds, and kilowatts to watts, before you calculate. A motor with more power does not do more work. It does the work in less time.",
   take: [

@@ -272,4 +272,89 @@ var shares = {
  if (q.markPoints) q.tariffNote = shares[id] || "one for each point.";
 });
 if (byId["cell-protein-route-v3"]) byId["cell-protein-route-v3"].stem = "A secreted protein has just been made on the rough ER. Outline how it gets to the outside of the cell.";
+
+/* Marks for the older written questions on physiology (topic 2), set in the same way. [marks, how they are shared, points needed]
+   is given where the question asks for fewer or more things than there are points. */
+var physiologyShares = {
+ "xp-f170-2-1-1": [2, "one for each reason."],
+ "f170-liver-double-supply": [2, "one for each vessel with what it carries."],
+ "var2-f170-kidney-failure": [2, "any two of these effects."],
+ "lp-f170-dialysis-wait": [2, "any two of these changes, each with its reason."],
+ "f170-circulation-transports": [4, "one for each thing transported (three), and one for the other function.", 2]
+};
+[
+ "phys-vsd",
+ "phys-ecg-explanation",
+ "phys-homeostasis-cross",
+ "visual-f170-volume-effort",
+ "f170-lung-diffusion-compare",
+ "xp-f170-2-1-1",
+ "xp-f170-2-1-2",
+ "xp-f170-2-1-4",
+ "xp-f170-2-2-1",
+ "lp-f170-exercise-flow",
+ "lp-f170-ecg-two-rhythms",
+ "lp-f170-aneurysm-burst",
+ "lp-f170-ulcer-tired",
+ "lp-f170-ibd-weight",
+ "lp-f170-jaundice-explain",
+ "lp-f170-sketch-trained",
+ "lp-f170-ultrasound-lungs",
+ "lp-f170-stairs-breathing",
+ "lp-f170-blood-heat",
+ "lp-f170-aneurysm-watch",
+ "lp-f170-two-tumours",
+ "lp-f170-cirrhosis-surgery",
+ "lp-f170-emphysema-section",
+ "lp-f170-outlet-weight",
+ "lp-f170-sweat-sketch",
+ "lp-f170-colonoscopy-choice",
+ "lp-f170-dialysis-wait",
+ "lp-f170-living-liver",
+ "f170-physiologist-setting-purpose",
+ "f170-cardiac-delay-timing",
+ "phys-vsd-v2",
+ "phys-transplant-v3",
+ "phys-homeostasis-cross-v2",
+ "phys-peakflow-technique-v2",
+ "p-f170-physiology-function-challenge",
+ "p-phys-heart-septum-challenge",
+ "p-phys-bone-dexa-challenge",
+ "p-phys-transplant-challenge",
+ "p-phys-tissue-order-challenge",
+ "p-phys-homeostasis-cross-challenge",
+ "p-phys-peakflow-technique-challenge",
+ "var2-f170-emphysema-explain",
+ "var2-f170-kidney-failure",
+ "var2-f170-artificial-heart",
+ "var3-f170-skin-blood-flow",
+ "var3-f170-ultrasound-evaluate",
+ "var3-f170-feno-limit",
+ "f170-vein-structure-explain",
+ "f170-capillary-damage-case",
+ "f170-liver-double-supply",
+ "f170-liver-canaliculi-block",
+ "f170-stomach-features-explain",
+ "f170-ileum-removed-case",
+ "f170-kidney-protein-evidence",
+ "f170-diaphragm-paralysis-case",
+ "f170-bone-repair-supply",
+ "f170-bed-rest-muscle-bone",
+ "f170-artificial-vs-transplant",
+ "f170-dialysis-or-transplant-case",
+ "f170-circulation-transports",
+ "f170-lymph-node-removal-case",
+ "f170-ecg-limits-case",
+ "f170-tests-choose-case"
+].forEach(function (id) {
+ var q = byId[id], e = physiologyShares[id];
+ if (!q || q.tariff) return;
+ q.unlisted = true;
+ q.tariff = e ? e[0] : q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = e ? e[1] : "one for each point.";
+ if (e && e[2]) q.needPoints = e[2];
+});
+if (byId["xp-f170-2-1-1"]) byId["xp-f170-2-1-1"].stem = "A healthy person's pulse rate is measured twice and the two results are different. State two reasons why this might happen.";
+/* This question asks for two features and lists three, so any two are enough. */
+if (byId["lp-f170-rod-features"]) Object.assign(byId["lp-f170-rod-features"], { tariff: 2, tariffNote: "any two of these features, each with how it helps." });
 })();

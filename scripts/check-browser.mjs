@@ -1086,6 +1086,17 @@ try{
  assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/RNA polymerase binds/);
  await navPage.locator("#tasks .opt",{hasText:"The operator"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
+ // The gap-fill marks each gap, keeps the right ones, and gives no answer away.
+ await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("nj-lac-operon-v1"));s.at.core=5;localStorage.setItem("nj-lac-operon-v1",JSON.stringify(s));});
+ await navPage.goto(base+"/teaching/simulations/lac-operon/?view=questions");
+ const gaps=["active","bind to","operator","inactivates","transcription","expression"];
+ await navPage.locator('#tasks button[data-act="check"]').click();assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/every gap/);
+ for(let i=0;i<gaps.length;i++) await navPage.getByLabel(`Gap ${i+1}`).selectOption(i===2?"promoter":gaps[i]);
+ await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/5 of 6 gaps are right/);
+ assert.deepEqual(await navPage.locator("#tasks select.wrong").evaluateAll(x=>x.map(e=>e.dataset.gap)),["2"]);
+ await navPage.getByLabel("Gap 3").selectOption("operator");await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");

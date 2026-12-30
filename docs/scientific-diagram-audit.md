@@ -1,5 +1,9 @@
 # Static scientific diagram audit
 
+## 30 December 2026: GCSE Chemistry and Physics, drawings a photograph cannot replace
+
+46 GCSE Chemistry and Physics Learn lessons had no drawing. Only those where the idea cannot be seen in a photograph were drawn: alpha scattering and the plum pudding and nuclear models (c1-model, p4-model), sodium's shells (c1-shells), strong and weak acids (c4-strong), the aluminium cell (c4-alu), measuring for Rf (c8-chroma), the field of a bar magnet (p7-fields), and the fields of a wire and a solenoid (p7-electro). Alpha paths are calculated from repulsion by a point nucleus; the nucleus is not to scale. The other lessons keep their photographs.
+
 ## 30 December 2026: glucose movement figure (A-level, Human Biology, GCSE)
 
 Changed at the owner's request: glucose and water now have different wavy arrows, each process is named, membrane sides are labelled and glucose is a hexagon. Placed on the A-level homeostasis page, the Human Biology lesson on low and high blood glucose, and (GCSE wording) the GCSE lesson on controlling blood glucose.

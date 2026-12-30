@@ -3,17 +3,20 @@
    come from sim-help.js, which must load first. The page needs #tasks, #live and #save-warning.
    A page calls simQuestions once and passes: tasks, teach (see sim-help.js), and key (the name the answers are saved under;
    changing it loses saved answers). If it needs them: numLabel (what a number box asks for), ready (false while a
-   "control" question has nothing on the model to check yet), and changed (called after the question or its result changes). */
+   "control" question has nothing on the model to check yet), and changed (called after the question or its result changes).
+   A "gaps" question has text (paragraphs, with {0} where the first gap goes) and gaps ({o: the words to choose from, a: the answer}). */
 (function(){
 "use strict";
 window.simQuestions=function({tasks:TASKS,teach:TEACH,key:KEY,numLabel="Your answer",ready=()=>true,changed=()=>{}}){
 const $=id=>document.getElementById(id);
 const AREAS=[["core","Core"],["further","Investigate further"],["apply","Apply"]];
-let P={area:"core",at:{},res:{},hint:{},vr:{},wr:{},tried:{},teach:{},ans:{},sel:{},txt:{},ord:{},pts:{}};
+let P={area:"core",at:{},res:{},hint:{},vr:{},wr:{},tried:{},teach:{},ans:{},sel:{},txt:{},ord:{},pts:{},gap:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")P={...P,...d};}catch(e){}
 if(!AREAS.some(a=>a[0]===P.area))P.area="core";P.ans={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){$("save-warning").hidden=false;}}
 const say=t=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=t;},30);};
+const gapText=(t,f,done)=>t.text.map(p=>`<p class="gaps${done?" done":""}">${p.replace(/\{(\d+)\}([.,]?)/g,(_,i,end)=>`<span class="gap">${f(+i,t.gaps[i])}${end}</span>`)}</p>`).join("");
+for(const t of TASKS)if(t.type==="gaps")t.answer=()=>gapText(t,(i,g)=>`<b>${g.a}</b>`,true);
 const HELP=simHelp({st:()=>P,save,say,run:()=>null,teach:TEACH});
 const inArea=a=>TASKS.filter(t=>t.area===a),cur=()=>inArea(P.area)[P.at[P.area]||0];
 function order(t){if(t.fixed)return t.opts.map((_,i)=>i);if(!P.ord[t.id]){const a=t.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}P.ord[t.id]=a;}return P.ord[t.id];}
@@ -28,6 +31,7 @@ function card(){
  if(t.type==="mcq")h+=`<fieldset class="q"><legend tabindex="-1" id="qh">${t.q}</legend>${data}${order(t).map(i=>{const o=t.opts[i],w=wr.includes(i),r=done&&o.ok;return`<label class="opt${r?" right":w?" wrong":done?" out":""}"><input type="radio" name="o" value="${i}"${P.sel[t.id]===i?" checked":""}${done?" disabled":""}><span class="otext">${o.t}</span>${r?'<span class="mark">✓ Correct</span>':w?'<span class="mark">✗ Not this one</span>':""}</label>`;}).join("")}</fieldset>`;
  else h+=`<h2 tabindex="-1" id="qh">${t.q}</h2>${data}`;
  if(t.type==="num")h+=`<label><span class="sr-only">${numLabel}</span><input type="text" inputmode="decimal" id="num" autocomplete="off" value="${(P.txt[t.id]||"").replace(/[^0-9.,%\s-]/g,"")}"${done?" disabled":""}></label> <b>${t.unit||""}</b>`;
+ if(t.type==="gaps"){const v=P.gap[t.id]||[],bad=wr;h+=gapText(t,(i,g)=>done?`<b class="gap-done">${g.a}</b>`:`<select data-gap="${i}" aria-label="Gap ${i+1}"${bad.includes(i)?' class="wrong" aria-invalid="true"':""}><option value="">Choose</option>${g.o.map(o=>`<option${v[i]===o?" selected":""}>${o}</option>`).join("")}</select>${bad.includes(i)?'<span class="gap-x"><span aria-hidden="true">✗</span><span class="sr-only">Not this one</span></span>':""}`,done);}
  if(t.type==="written")h+=`<label class="sr-only" for="wr">Your answer</label><textarea id="wr"></textarea>`;
  if(t.type==="written"&&done)h+=`<h3>Mark points</h3><p>Tick each point that your answer makes.</p><ul class="pts">${t.pts.map((p,i)=>`<li><label><input type="checkbox" data-pt="${i}"${(P.pts[t.id]||[]).includes(i)?" checked":""}><span>${p}</span></label></li>`).join("")}</ul><h3>Model answer</h3><p>${t.model}</p>`;
  const why=typeof t.why==="function"?t.why():t.why;
@@ -42,6 +46,9 @@ function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
  if(t.type==="written"){P.res[t.id]=1;save();show("qh");say("The mark points and a model answer are below your answer.");return;}
  if(t.type==="control"){const m=t.check();if(m){msg=m;P.tried[t.id]=1;}else P.res[t.id]=1;}
  else if(t.type==="num"){const raw=$("num").value.trim().replace(/%$/,"").trim().replace(",","."),v=Number(raw);P.txt[t.id]=$("num").value;if(raw===""||!isFinite(v)){msg="Enter a number.";}else if(Math.abs(v-t.ans)<.05)P.res[t.id]=1;else{msg=t.near(v);P.tried[t.id]=1;}}
+ else if(t.type==="gaps"){const v=P.gap[t.id]||[],k=t.id+":0",bad=t.gaps.map((g,i)=>v[i]===g.a?-1:i).filter(i=>i>=0);
+  if(t.gaps.some((g,i)=>!v[i])){msg="Choose a word for every gap first.";}else if(!bad.length){P.res[t.id]=1;delete P.wr[k];}
+  else{P.wr[k]=bad;msg=`${t.gaps.length-bad.length} of ${t.gaps.length} gaps are right. Change the ${bad.length===1?"one":bad.length} marked ✗.`;}}
  else{const i=P.sel[t.id];if(i==null){msg="Choose an answer first.";}else if(t.opts[i].ok)P.res[t.id]=1;else{msg=t.opts[i].fb;const k=t.id+":0";P.wr[k]=[...new Set([...(P.wr[k]||[]),i])];}}
  save();show("fb");changed();}
 const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");changed();};
@@ -49,8 +56,10 @@ $("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
  if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
  const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
  if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
- else if(a==="redo"){for(const k of["res","tried","sel","ord","hint"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
+ else if(a==="redo"){for(const k of["res","tried","sel","ord","hint","gap"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
 $("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
+ else if(e.target.dataset.gap!=null){const i=+e.target.dataset.gap,v=[...(P.gap[t.id]||[])],k=t.id+":0";v[i]=e.target.value;P.gap[t.id]=v.map(x=>x||"");
+  if((P.wr[k]||[]).includes(i)){P.wr[k]=P.wr[k].filter(x=>x!==i);e.target.classList.remove("wrong");e.target.removeAttribute("aria-invalid");const x=e.target.nextElementSibling;if(x&&x.className==="gap-x")x.remove();}save();}
  else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
 $("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
 $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
