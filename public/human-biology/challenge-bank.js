@@ -1011,9 +1011,9 @@ window.KeystoneHumanChallenges={
       "stem": "What is the fungal mycelium?",
       "options": [
         "A network of hyphae",
-        "A bacterial chromosome",
-        "A viral protein shell",
-        "A kind of human connective tissue"
+        "A single thread of a fungus",
+        "A spore that grows into a fungus",
+        "The cell wall of a fungus"
       ],
       "correct": 0,
       "model": "A network of hyphae",

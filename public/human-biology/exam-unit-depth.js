@@ -287,7 +287,7 @@ W("f170-autonomic-exercise-case", "f170", 3, "3.2.1", "3.2.1.divisions", "stretc
 C("f170-lh-surge-timing", "f170", 3, "3.3.2", "3.3.2.timing", "apply",
  "Why is one egg usually released in each menstrual cycle, and not one every day?",
  "The LH surge happens about once a cycle",
- [["Testosterone blocks ovulation each day", "Testosterone is the main male sex hormone."], ["FSH is made only once in a lifetime", "FSH is released in every cycle."], ["The ovary holds only twelve eggs", "The ovaries hold many thousands of immature eggs."]],
+ [["The ovary makes one new egg cell each month", "Egg cells are present from birth. The ovary does not make new ones."], ["FSH is made only once in a lifetime", "FSH is released in every cycle."], ["Only one of the two ovaries works", "Both ovaries work. This does not explain the timing."]],
  "Ovulation needs a surge of LH, and the hormone pattern produces this about once in each cycle.", "Oestrogen from a growing follicle triggers the LH surge. Afterwards progesterone and oestrogen hold FSH and LH down until the next cycle.",
  "Ovulation is set by the hormone cycle, not by a shortage of eggs.", "Which hormone surge causes ovulation?");
 W("f170-periodic-continuous-explain", "f170", 3, "3.3.2", "3.3.2.timing", "apply",

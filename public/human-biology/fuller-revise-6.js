@@ -108,7 +108,7 @@ sort("f171-home-reading","4.2.2.choosing","core","Is each point a benefit or a l
  [["The patient is relaxed",0],["There are many readings",0],["No travel is needed",0],["The patient may forget",1],["The cuff may be used wrongly",1]],
  "Benefits: relaxed, many readings, no travel. Limitations: the patient may forget or use the cuff wrongly.","Staff can show the patient the correct method, and this reduces the limitation.","A reading at home is useful only if it is taken correctly.","Does this make the result better or worse?"),
 s("f171-not-suitable","4.2.2.choosing","apply","Mr Evans is 87. He has poor eyesight and shaking hands. Why might a finger-prick glucose meter not suit him?","He may not read or use it correctly.",
- [["He has no need to test at his age.","People of any age with diabetes need to monitor their glucose."],["The meter is less accurate for older blood.","The age of a person does not change the accuracy."],["He can use only a blood pressure cuff.","A cuff measures blood pressure, not glucose."]],
+ [["He has no need to test at his age.","People of any age with diabetes need to monitor their glucose."],["He must fast before every finger-prick test.","A finger-prick test can be done with or without food."],["He can use only a blood pressure cuff.","A cuff measures blood pressure, not glucose."]],
  "He may not read or use it correctly.","He must see the small screen and put a drop of blood on the strip.","A reason must use facts about the patient, such as his eyesight and his hands.","What does he have to see and do?"),
 /* ---------- 1.2.1 Asthma and COPD ---------- */
 sort("f171-asthma-copd","1.2.1.airways","core","Sort each description by the disease.",["Asthma","COPD"],
