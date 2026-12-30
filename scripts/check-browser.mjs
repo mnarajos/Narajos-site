@@ -1253,7 +1253,9 @@ try{
  assert(await navPage.locator("#e-avn").isVisible(),"Conduction controls must show in the conduction view");
  assert(await navPage.locator("#e-block").locator("xpath=ancestor::label").isHidden(),"OCR names four abnormal rhythms; heart block is not one");
  await navPage.locator('button[data-scene="mech"]').click();
- assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.locator('[data-focus="0"]').isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.locator("#t-flow").isHidden(),"Display settings start folded");await navPage.locator("#more summary").first().click();
+ assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Opening the settings shows the display switches");
  // OCR "Reading ECG traces" tab: one trace on screen with the question; answers are checked with feedback.
  assert(await navPage.locator('.tab[data-scene="read"]').isVisible());
  await navPage.locator('.tab[data-scene="read"]').click();
