@@ -116,7 +116,7 @@
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",
-      [["The oviducts must be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
+      [["Both of her oviducts must now be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
        ["The sperm count is low.", "A woman's progesterone gives no information about sperm."],
        ["She is certainly pregnant.", "Pregnancy keeps progesterone high, not low."]],
       "A low value can suggest ovulation has not occurred. If the expected period date was wrong, the sample may have missed the rise. Timing and cycle history matter.",
