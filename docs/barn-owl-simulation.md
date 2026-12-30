@@ -39,7 +39,20 @@ Awards: Vole meadow (100 hectares or more of rough grass); Full house (three pai
 
 Design checks from the model (20 futures each): in round 1, all four points on rough grass gives 0 of 20, because the owls have nowhere extra to nest; 100 hectares with 4 boxes gives 16 of 20 with a point to spare. In round 2, no single choice wins all four awards: more grass without screening meets the goal but kills about 13 owls on the road. In round 3, 100 hectares with 4 boxes and the link (16 of 20) beats 150 hectares with 6 boxes and no link (15 of 20, with 3 futures ending with no pairs).
 
-Not built yet: cards celebrating conservation biologists and ecologists alongside the awards. Every fact on a card is to be checked against a source first, and no portraits of real people will be shown.
+### People celebrated by the awards
+
+The owner asked that the awards celebrate mainly British, and also international, conservation biologists and ecologists. An earned award shows two or three sentences about one person whose work matches what the student did. Awards are tied to actions, not arranged as a ladder, so no scientist is ranked above another. No portraits are shown. Two cards are live as a sample for the owner; the other four awards have no person yet.
+
+| Award | Person | What the card says | Sources (read 30 December 2026) |
+| --- | --- | --- | --- |
+| Vole meadow | Charles Elton, 1900 to 1991, English ecologist | Studied why numbers of voles and other small mammals rise and crash; set up the Bureau of Animal Population at Oxford in 1932; published *Voles, Mice and Lemmings* in 1942 | Oxford Research Archive, Elton Archive ("Reflections on the Bureau of Animal Population"); Western Kentucky University chronology of biogeographers; Lindström and others, *Biological Reviews* 2001 |
+| Safe hands | Georgina Mace, 1953 to 2020, British conservation scientist | Studied what makes small populations likely to die out; led the work that gave the IUCN Red List its criteria for extinction risk | University College London memorial page; IUCN, "IUCN mourns the loss of leading conservationist Georgina Mace"; Royal Society fellow page; *Nature* obituary |
+
+Candidates for the other awards, not yet checked: Carl Jones (Mauritius kestrel), E. O. Wilson and Robert MacArthur (island biogeography), Rachel Carson, Wangari Maathai, Roy Dennis, Peter Scott, Gerald Durrell, the founders of the Barn Owl Trust.
+
+### Lighter start to Level 1, and more artwork (30 December 2026)
+
+Level 1, step 1 no longer opens with a prediction: it has one short paragraph and a run, then its question. The word meanings it used to spell out in the text are in "Words in this step". Predictions start at step 2. Artwork: the lorry has lights; the snow frame has drifts, snow on the far hills and flakes of different sizes; the rain frame has a darker sky, slanting rain and puddles; the map has soft shading at its edges and a little paper grain.
 
 ## Level 2: chance
 
