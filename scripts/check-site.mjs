@@ -99,7 +99,7 @@ const required=[
  "teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html","teaching-for-lasting-learning/index.html"
 ];
 for(const p of required)requireTrue(existsSync(path.join(root,p)),"Missing public page: "+p);
-const simSlugs=["enzyme-kinetics","enzyme-inhibition","cell-fractionation","eye","molecular-biology","gene-expression-mutation","gene-technologies","bioenergetics","cardiac-cycle"];
+const simSlugs=["enzyme-kinetics","enzyme-inhibition","cell-fractionation","eye","molecular-biology","gene-expression-mutation","gene-technologies","bioenergetics","cardiac-cycle","barn-owls"];
 for(const slug of simSlugs)requireTrue(existsSync(path.join(root,"teaching/simulations",slug,"index.html")),"Missing simulation: "+slug);
 requireTrue(existsSync(path.join(root, "favicon.svg")) && /<svg\b/.test(read("favicon.svg")), "Missing Narajos SVG favicon");
 requireTrue(pngSize("apple-touch-icon.png") === "180x180", "Expected a 180×180 PNG Apple touch icon");

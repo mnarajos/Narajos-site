@@ -386,6 +386,8 @@ jobs:
         run: node scripts/check-cancer-tab.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
+      - name: Test the barn owl model
+        run: node scripts/check-barn-owls.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Check the A-level CRAS profile is up to date
