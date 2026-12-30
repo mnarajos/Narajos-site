@@ -524,8 +524,12 @@ export const gcseLearnPhotos = {
     note: "The weight of the masses stretches this spring. The stretched spring has energy in its elastic potential energy store."},
   "p6-types": {after: 1, id: "transverse-wave-on-a-string", title: "A wave on a string",
     note: "This string vibrates up and down so quickly that it looks blurred. The vibrations are at right angles to the length of the string, so the wave is transverse."},
-  "c4-strong": {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
+  "c4-strong": [
+    {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
     note: "Hydrochloric acid is a strong acid because it ionises completely in water. The label has two hazard symbols. The one on the left means corrosive."},
+    {after: 4, id: "lake-with-ph-labels", title: "The pH of a lake",
+      note: "The labels show the pH of the water in 1990 and today. They are example values, not measurements of this lake."}
+  ],
   "c2-polymers": {after: 1, id: "broccoli-in-plastic-film", title: "A polymer we use every day",
     note: "The clear film around this broccoli is made of a polymer. Its very long molecules make it a solid at room temperature."},
   "c9-footprint": {after: 1, id: "household-recycling-boxes", title: "Recycling from a home",
@@ -905,7 +909,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
     {after: 2, id: "seedling-conditions-packet-and-bottle", title: "Controlling conditions for seedlings",
-    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."}
+    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."},
+    {after: 3, id: "fish-tank-with-water-labels", title: "Conditions in a fish tank",
+      note: "The labels show the temperature, the pH and the dissolved oxygen of the water. They are example values for these questions."}
   ],
   "b7-adapt": [
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
@@ -1053,7 +1059,11 @@ const rateDrawings = {
   "c3-moles": [{after: 2, build: moleRoutes}],
   "c3-eqmoles": [{after: 2, build: massByRatio}],
   "c3-limiting": [{after: 2, build: limitingParticles}],
-  "c3-conc": [{after: 2, build: concentrationBeakers}],
+  "c3-conc": [
+    {after: 2, build: concentrationBeakers},
+    {after: 4, id: "pool-with-chlorine-labels", title: "A swimming pool",
+      note: "The labels show the volume of the water and the concentration of chlorine that is needed. The volume is an example value for these questions."}
+  ],
   "c6-rate": [{after: 2, build: rateGraph}],
   "c6-factors": [{after: 1, build: surfaceAreaCubes}],
   "c6-collision": [{after: 0, animation: "collision-energy"}, {after: 2, build: concentrationCollisions}],

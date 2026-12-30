@@ -70,7 +70,8 @@ export const gcseLearnTextC3 = {
    ["Meaning", "In a more concentrated solution, there is more solute in the same volume. The solute is the substance that dissolves, and the solvent is the liquid that it dissolves in. The photo below shows one solute at different concentrations."],
    ["The equation", "concentration (g/dm³) = ⟦mass of solute (g)|volume of solution (dm³)⟧\nThe volume in a question is often in cm³. Change it to dm³ first. 1 dm³ = 1000 cm³, so divide by 1000."],
    ["Worked example", "25 g of sugar is dissolved to make 500 cm³ of solution. What is the concentration?\nconcentration = ⟦mass|volume⟧\nVolume = ⟦500|1000⟧ = 0.5 dm³\nConcentration = ⟦25|0.5⟧\nConcentration = 50 g/dm³"],
-   ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."]
+   ["Rearranging", "mass = concentration × volume, and volume = ⟦mass|concentration⟧. A solution with a concentration of 50 g/dm³ has 50 g of solute in each dm³."],
+   ["Chlorine in a swimming pool", "The picture below shows a swimming pool. Chlorine is added to the water to kill microbes. The labels give the volume of the water and the concentration of chlorine that is needed. What mass of chlorine must be dissolved in the water?\nmass = concentration × volume\nconcentration = 0.002 g/dm³\nvolume = 200 000 dm³\nmass = 0.002 × 200 000\nmass = 400 g"]
   ],
   watch: "A volume in cm³ has to be changed to dm³ before you use the equation.",
   take: [
@@ -177,7 +178,8 @@ export const gcseLearnTextC3 = {
    ["Strong acids", "Hydrochloric, nitric and sulfuric acids are strong acids. They ionise completely in water, so every molecule releases its hydrogen ion. The photo below shows a bottle of hydrochloric acid."],
    ["Weak acids", "Ethanoic, citric and carbonic acids are weak acids. They only partly ionise in solution, so most of the molecules stay as molecules. The reaction is reversible, which is shown by the equilibrium arrow ⇌."],
    ["Strength and concentration", "Strength is about the amount of ionisation. Concentration is the amount of acid in a given volume. You can have a dilute solution of a strong acid or a concentrated solution of a weak acid."],
-   ["Higher tier: pH and hydrogen ions", "The lower the pH, the higher the concentration of hydrogen ions. When the pH of a solution decreases by one unit, the hydrogen ion concentration increases by a factor of 10."]
+   ["Higher tier: pH and hydrogen ions", "The lower the pH, the higher the concentration of hydrogen ions. When the pH of a solution decreases by one unit, the hydrogen ion concentration increases by a factor of 10."],
+   ["Higher tier: a change in a lake", "Acid rain can lower the pH of a lake. The photo below shows a lake. The labels give the pH of its water in 1990 and today. How has the hydrogen ion concentration changed?\nchange in pH = 7 − 5 = 2 units\nA higher pH means a lower hydrogen ion concentration.\nIt changes by a factor of 10 for each unit.\n10 × 10 = 100\nSo the hydrogen ion concentration has decreased by a factor of 100."]
   ],
   watch: "Strong does not mean concentrated, and weak does not mean dilute.",
   take: [
