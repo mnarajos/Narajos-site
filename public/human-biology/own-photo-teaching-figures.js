@@ -1,7 +1,7 @@
 /* The author's own photographs in Human Biology Learn pages (added 29 December 2026).
  * Each is placed after a numbered explanation paragraph. This file loads after every file that makes
  * lessons, because a photograph cannot be placed in a lesson that does not exist yet.
- * A caption for an animal specimen says what was done to it and that doctors practise this way first
+ * A caption for an animal specimen says what was done to it and that medical students and doctors practise this way first
  * (rule in docs/own-photo-bank.md).
  */
 (function () {
@@ -13,11 +13,11 @@
   ecmo: own("lead-thyroid-collar-ecmo", 621, 1280, "A doctor in a surgical cap, mask and blue gown stands behind equipment. Tubes of dark red blood run to an ECMO machine in front of him. He wears a patterned collar around his neck.",
    "This doctor is working with an ECMO machine. It takes blood out of the patient, adds oxygen, removes carbon dioxide and returns the blood. This supports a patient whose lungs or heart are failing. It does not cure the cause."),
   intestine: own("intestine-stitched-practice", 1208, 832, "A loop of grey, see-through animal intestine pinned to a cork board. A small group of green stitches holds it together.",
-   "This piece of animal intestine has been stitched because it was used to practise surgery. After surgeons remove a diseased part of an intestine, they often join the two healthy ends. Doctors practise joining tissue like this before they treat patients."),
+   "This piece of animal intestine has been stitched because it was used to practise surgery. After surgeons remove a diseased part of an intestine, they often join the two healthy ends. Medical students and doctors practise joining tissue like this before they treat patients."),
   tendon: own("tendon-stitched-practice", 720, 480, "A pale, shiny cord of tissue lies along the inside of an animal limb. Dark stitches hold it together at one point. The skin has been folded back.",
-   "The pale cord is a tendon in an animal limb. It was cut and then stitched together so that a doctor could practise repairing it. The dark spot is the stitching. Doctors practise like this before they treat patients. A cut tendon cannot pull on the bone, so a repair can help movement to return."),
+   "The pale cord is a tendon in an animal limb. It was cut and then stitched together so that a medical student could practise repairing it. The dark spot is the stitching. Medical students and doctors practise like this before they treat patients. A cut tendon cannot pull on the bone, so a repair can help movement to return."),
   trotter: own("trotter-closed-cut-practice", 1024, 816, "A pig's trotter on a black tray with scissors, a needle holder and blue thread beside it. A thin straight line along the skin shows where a cut has been closed.",
-   "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so that its edges meet. Doctors practise like this before they treat patients. After a real operation, staff check a closed wound like this for signs of infection."),
+   "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so that its edges meet. Medical students and doctors practise like this before they treat patients. After a real operation, staff check a closed wound like this for signs of infection."),
   cheek: own("cheek-cells-labelled", 600, 700, "Three overlapping human cheek cells under a light microscope, each with a dark oval in it. Letters mark a dark oval (A), the pale material around it (B) and the outer edge of a cell (C).",
    "Cells collected from the lining of a cheek and stained. A: nucleus. B: cytoplasm. C: cell-surface membrane. You can see the shape of each cell, but not how the cells were arranged in the tissue."),
   mould: own("mould-hyphae-and-spores", 864, 704, "A blue-stained mould under a light microscope. Thin branching threads carry clusters of small round dots.",

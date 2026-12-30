@@ -1849,7 +1849,7 @@ export const gcseLearnFigures = {
     {after: 2, build: digestionOrgans},
     {after: 3, build: bileDroplets},
     {after: 4, id: "intestine-stitched-practice", title: "An intestine and its blood vessels",
-      note: "This piece of animal intestine has been stitched because it was used to practise surgery. Doctors practise joining tissue like this before they treat patients. The thin lines that fan out are blood vessels. In a living animal, blood carries absorbed food away from the intestine."}
+      note: "This piece of animal intestine has been stitched because it was used to practise surgery. Medical students and doctors practise joining tissue like this before they treat patients. The thin lines that fan out are blood vessels. In a living animal, blood carries absorbed food away from the intestine."}
   ]
 };
 

@@ -251,7 +251,7 @@ export const gcseLearnPhotos = {
   "b2-lungs": [
     {after: 1, build: alveolusCapillary},
     {after: 2, id: "lung-stitched-practice", title: "Lung tissue used to practise surgery",
-      note: "This is part of an animal lung that was used to practise surgery. An edge of the lung has been closed with staples and blue stitches. The metal tool puts in the staples. Doctors practise like this before they operate on patients. Lung tissue is soft and spongy because it contains millions of alveoli."},
+      note: "This is part of an animal lung that was used to practise surgery. An edge of the lung has been closed with staples and blue stitches. The metal tool puts in the staples. Medical students and doctors practise like this before they operate on patients. Lung tissue is soft and spongy because it contains millions of alveoli."},
     {after: 4, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
       note: "Lung tissue seen with a scanning electron microscope. The walls between the alveoli have broken down and left large spaces. So the surface area for gas exchange is smaller."}
   ],
@@ -785,7 +785,7 @@ export const gcseLearnPhotos = {
     note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
   "b3-defence": [
     {after: 0, id: "trotter-closed-cut-practice", title: "A closed cut in skin",
-      note: "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so its edges meet in a thin line. Doctors practise like this before they treat patients. A cut lets pathogens get past the skin. Closing it helps to keep them out while the skin heals."},
+      note: "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so its edges meet in a thin line. Medical students and doctors practise like this before they treat patients. A cut lets pathogens get past the skin. Closing it helps to keep them out while the skin heals."},
     {after: 1, build: phagocytosisStages},
     {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
       note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
