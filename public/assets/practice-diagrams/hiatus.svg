@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
-<rect width="600" height="360" fill="#fafcfb"/>
-<path d="M300 24V140" stroke="#b86f67" stroke-width="30" stroke-linecap="butt"/><path d="M300 24V140" stroke="#f0c9c2" stroke-width="24" stroke-linecap="butt"/>
-<path d="M262 142Q262 124 300 124Q338 124 338 142L338 196L352 214Q404 232 404 270Q404 330 300 330Q196 330 196 270Q196 232 248 214L262 196Z" fill="#f3d9ad" stroke="#b08a3e" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M300 30V150" stroke="#f0c9c2" stroke-width="22"/>
-<path d="M96 192H264V210H96Z M336 192H504V210H336Z" fill="#c9d3d8" stroke="#637580" stroke-width="3" stroke-linejoin="round"/>
-<path d="M130 174V192" stroke="#000" stroke-width="1.3"/><text x="96" y="166" font-size="27" font-family="system-ui,sans-serif" fill="#000">Diaphragm</text>
-<path d="M312 70H350" stroke="#000" stroke-width="1.3"/><text x="356" y="78" font-size="27" font-family="system-ui,sans-serif" fill="#000">Oesophagus</text>
-<path d="M458 266H402" stroke="#000" stroke-width="1.3"/><text x="464" y="276" font-size="27" font-family="system-ui,sans-serif" fill="#000">Stomach</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+<rect width="600" height="360" fill="#f9fbfa"/>
+<g transform="translate(-221 -26) scale(1.35)">
+<path d="M304 134Q331 116 356 116M416 116Q441 116 468 134" stroke="#b2515b" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path transform="translate(386 0)" d="M-9 34H9V82C24 68 48 78 45 98C43 110 30 110 25 119C60 122 78 150 70 185C66 222 44 240 20 244C-2 248-22 242-36 232L-58 240L-64 224L-42 216C-24 212-14 196-14 172C-14 150-22 134-24 119C-32 106-28 90-9 82Z" fill="#f7d4c4" stroke="#873d35" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g font-family="system-ui, sans-serif" font-size="22" fill="#111">
+<path d="M306 52H372M206 148L168 132M388 226H436" stroke="#111" stroke-width="1.2" fill="none"/>
+<text x="378" y="59">oesophagus</text>
+<text x="162" y="134" text-anchor="end">diaphragm</text>
+<text x="442" y="233">stomach</text>
+</g>
 </svg>
