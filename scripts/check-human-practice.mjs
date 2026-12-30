@@ -135,6 +135,19 @@ try {
   assert.equal(await page.locator('.ip-lines').count(), shown.length, 'every part has answer lines ready');
   assert.equal(await page.locator('.ip-lines').first().isVisible(), false, 'answer lines are for print only');
   assert.ok(await fits(), 'page fits at 320 px'); await scan('questions');
+  // A 6- or 9-mark question: the student chooses a level and a mark.
+  const long = [...cfg.questions].find(q => q.parts[0].levels);
+  assert.equal(!!long, cfg.course.endsWith('F171'), `${name}: F171 sets end with a long question`);
+  if (long) {
+    const marks = long.parts[0].marks;
+    await page.goto(site.base + path + '#q' + long.n); await page.reload();
+    const card = page.locator('#q' + long.n);
+    await card.locator('.ip-primary').click();
+    assert.equal(await card.locator('.ip-level-marks input').count(), marks);
+    await card.locator(`.ip-level-marks input[value="${marks - 1}"]`).check();
+    await card.getByText(`Q${long.n}: ${marks - 1}/${marks}`).waitFor();
+    assert.ok(await fits(), 'levels fit at 320 px'); await scan('levels');
+  }
   await page.getByRole('link', { name: 'Mark scheme to read or print' }).click();
   await page.locator('.ip-scheme').waitFor();
   assert.equal(await page.locator('.ip-scheme-part:not(.ip-scheme-model)').count(), shown.length);

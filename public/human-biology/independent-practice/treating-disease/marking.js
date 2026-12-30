@@ -43,7 +43,7 @@
     id: 'human-biology/treating-disease',
     title: 'Treating disease',
     course: 'OCR Level 3 Human Biology · F171',
-    time: 'about 30 to 40 minutes, in one sitting.',
+    time: 'about 45 to 60 minutes. You can do Section 6 on another day.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -309,7 +309,40 @@
     ]
    }
   ]
- }
+ },
+{
+ "n": 6,
+ "model": [
+  "One reason to prescribe today is that Kai takes an immunosuppressant. His immune system is **less active**, so a bacterial infection **could become serious** before the result arrives.",
+  "However, most sore throats are caused by **viruses**, and **antibiotics do not work on viruses**. An antibiotic may not help him at all.",
+  "Using antibiotics when they are not needed also makes **resistant bacteria more common**. The resistant bacteria **survive and reproduce**, so antibiotics may not work for Kai in the future.",
+  "The swab will show **whether bacteria are the cause**, so the doctor can choose the right medicine.",
+  "I would recommend **waiting for the result, but starting treatment at once if he gets worse**. This is because the cause is probably a virus, but his weak immune system means that he must be checked carefully."
+ ],
+ "parts": [
+  {
+   "id": "6",
+   "marks": 9,
+   "levels": true,
+   "ask": "“Discuss” needs both sides. Use the facts about Kai, then finish with a decision and your main reason.",
+   "learn": {
+    "href": "/human-biology/#catchup/f171/2.1",
+    "label": "Learn: curative therapies"
+   },
+   "points": [
+    "For: his immune system is less active, so an infection could become serious quickly",
+    "For: if bacteria are the cause, an antibiotic kills them or stops them growing",
+    "For: he does not have to wait three days in pain",
+    "Against: antibiotics do not work on viruses, and most sore throats are caused by viruses",
+    "Against: using antibiotics when they are not needed makes resistant bacteria more common",
+    "Against: resistant bacteria survive and reproduce, so antibiotics may not work for him or others later",
+    "Against: the swab result will show whether bacteria are the cause, so the right medicine can be chosen",
+    "Recommendation: gives a clear decision, such as waiting but starting treatment if he gets worse",
+    "Recommendation: gives a reason that fits Kai"
+   ]
+  }
+ ]
+}
 ]
   };
 })();

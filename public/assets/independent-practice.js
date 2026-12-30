@@ -234,8 +234,22 @@
     mine.length = p.points.length; // saved ticks may be from before the page was edited
     return mine;
   }
+  // A 6- or 9-mark question (`levels: true`) is marked by levels: the student ticks the points
+  // made, then chooses the level and the mark. The wording is our own guide.
+  var LEVELS = {
+    6: [[3, [6, 5], 'I explained several points in detail. I linked the information in the question to biology, with the correct terms.'],
+      [2, [4, 3], 'I made some correct points, but I only stated some of them, or I did not link them to this case.'],
+      [1, [2, 1], 'I made one or two simple points, or I mostly repeated the question.']],
+    9: [[3, [9, 8, 7], 'I explained points on both sides for this case. I finished with a clear recommendation and my reasons.'],
+      [2, [6, 5, 4], 'I wrote about both sides, but I did not explain every point, or my recommendation had weak reasons.'],
+      [1, [3, 2, 1], 'I listed a few points, mostly on one side or copied from the question, with little or no recommendation.']]
+  };
+  var levelSource = 'This is our own guide to how these questions are marked. It is not OCR’s mark scheme.';
+  function levelRange(l) { return l[1][l[1].length - 1] + ' to ' + l[1][0] + ' marks'; }
+
   // Marks for a part: one for each ticked point, up to the marks available.
   function score(q, p) {
+    if (p.levels) return Number((qState(q).level || {})[p.id]) || 0;
     var mine = ticks(q, p), met = mine.filter(Boolean).length;
     // `needs.point` is one point, or a list of groups with at least one tick needed
     // in each group (for example one point that supports and one that does not).
@@ -357,6 +371,22 @@
         }
         group.appendChild(tick);
       });
+      if (p.levels) {
+        var pick = el('div', { cls: 'ip-levels', role: 'radiogroup', 'aria-label': 'Level and mark for Q' + p.id }, [
+          el('p', { cls: 'ip-ask' }, [el('strong', { text: 'Now choose your mark. ' }), 'Find the level that fits your answer best. Take the higher mark if all of it fits. You do not need every point above.'])
+        ]);
+        LEVELS[p.marks].forEach(function (l) {
+          pick.appendChild(el('p', { cls: 'ip-level' }, [el('strong', { text: 'Level ' + l[0] + ' (' + levelRange(l) + '): ' }), l[2]]));
+          pick.appendChild(el('div', { cls: 'ip-level-marks' }, l[1].map(function (m) {
+            var r = el('input', { type: 'radio', name: 'ip-level-' + p.id, value: String(m) });
+            r.checked = score(q, p) === m;
+            r.addEventListener('change', function () { s.level = s.level || {}; s.level[p.id] = m; save(); show(); if (s.done) renderEnd(); });
+            return el('label', {}, [r, String(m), el('span', { cls: 'ip-sr', text: m === 1 ? ' mark' : ' marks' })]);
+          })));
+        });
+        pick.appendChild(el('p', { cls: 'ip-part-note', text: levelSource }));
+        group.appendChild(pick);
+      }
       if (p.examples) {
         group.appendChild(el('p', { cls: 'ip-part-note', text: 'Examples that count:' }));
         group.appendChild(el('ul', { cls: 'ip-examples' }, p.examples.map(function (li) { return li.cloneNode(true); })));
@@ -483,6 +513,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.ip-part'), function (block) {
       var lines = el('div', { cls: 'ip-lines', 'aria-hidden': 'true' });
       for (var i = 0; i < Math.max(3, block.ipMarks * 2); i++) lines.appendChild(el('span'));
+      if (block.ipMarks > 5) block.classList.add('ip-part-long');
       block.appendChild(lines);
     });
   }
@@ -510,6 +541,11 @@
           }
           return li;
         })));
+        if (p.levels) {
+          block.appendChild(el('p', {}, [el('strong', { text: 'Choose a level' })]));
+          block.appendChild(el('ul', {}, LEVELS[p.marks].map(function (l) { return el('li', {}, [el('strong', { text: 'Level ' + l[0] + ' (' + levelRange(l) + '): ' }), l[2]]); })));
+          block.appendChild(el('small', { text: levelSource }));
+        }
         if (p.examples) {
           block.appendChild(el('p', { text: 'Examples that count:' }));
           block.appendChild(el('ul', {}, p.examples.map(function (li) { return li.cloneNode(true); })));

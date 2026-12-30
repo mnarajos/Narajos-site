@@ -52,7 +52,7 @@
     id: 'human-biology/immune-response',
     title: 'The immune response',
     course: 'OCR Level 3 Human Biology · F171',
-    time: 'about 30 to 40 minutes, in one sitting.',
+    time: 'about 45 to 60 minutes. You can do Section 6 on another day.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -289,7 +289,38 @@
     ]
    }
   ]
- }
+ },
+{
+ "n": 6,
+ "model": [
+  "Jo has **fewer white blood cells** than Max. Her result, 2.5, is **below the normal range** of 4 to 11.",
+  "This is because the immunosuppressant **reduces the activity of her immune system**. She has fewer B cells, so **fewer plasma cells** are made and **fewer antibodies** are released. After the booster she has 60 units, but Max has 480.",
+  "Her antibodies did rise from 10 to 60 after the booster. This suggests that she made **some memory cells**.",
+  "This means that Jo has **some protection, but less than Max**. She could still become ill, so it would help if **the people around her were vaccinated** too."
+ ],
+ "parts": [
+  {
+   "id": "6",
+   "marks": 6,
+   "levels": true,
+   "ask": "“Analyse” means use the results and your biology together. Compare the two people, then explain why.",
+   "learn": {
+    "href": "/human-biology/#catchup/f171/3.2.2.classes",
+    "label": "Learn: vaccine types and boosters"
+   },
+   "points": [
+    "Jo’s white blood cells (2.5) are below the normal range, and Max’s (7.0) are within it",
+    "Immunosuppressants reduce the activity of the immune system",
+    "She has fewer B cells, so fewer plasma cells are made",
+    "Plasma cells make antibodies, so she makes fewer antibodies: 60 compared with 480 after the booster",
+    "Her antibodies still rise after the booster, from 10 to 60, so she has made some memory cells",
+    "She has some protection, but probably less than Max",
+    "So she may become ill if she meets the pathogen, and she still needs other protection",
+    "Vaccinating the people around her would lower her risk (herd immunity)"
+   ]
+  }
+ ]
+}
 ]
   };
 })();

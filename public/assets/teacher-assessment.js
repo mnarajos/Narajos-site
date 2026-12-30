@@ -31,6 +31,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.ip-part'), function (part) {
     var lines = el('div', { cls: 'ip-lines', 'aria-hidden': 'true' });
     for (var i = 0; i < Math.max(3, Number(part.getAttribute('data-marks')) * 2); i++) lines.appendChild(el('span'));
+    if (Number(part.getAttribute('data-marks')) > 5) part.classList.add('ip-part-long');
     part.appendChild(lines);
   });
 
@@ -79,6 +80,10 @@
         li.appendChild(small);
         return li;
       })));
+      if (p.levels) {
+        block.appendChild(el('p', {}, [el('strong', { text: 'Choose a level' })]));
+        block.appendChild(el('ul', {}, p.levels.map(function (l) { return rich('li', l); })));
+      }
       if (p.note) block.appendChild(rich('p', p.note));
       block.appendChild(el('p', { cls: 'ta-model' }, [el('strong', { text: 'Model answer ' + p.id + ': ' }), rich('span', p.model)]));
       scheme.appendChild(block);
