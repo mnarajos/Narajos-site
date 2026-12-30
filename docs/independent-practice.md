@@ -60,7 +60,7 @@ One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, fo
 
 ## Human Biology exam units (29 December 2026)
 
-One set for each F170 topic, 29 to 32 marks, problem sets A to C: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171 has `asthma-copd`. Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
+One set for each F170 and F171 topic, 27 to 32 marks, problem sets A to C. F170: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171: `asthma-copd`, `treating-disease`, `immune-response`, `diagnosis-monitoring` and `using-evidence` (30 December). Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
 
 ## Human Biology coursework units (28 December 2026)
 
