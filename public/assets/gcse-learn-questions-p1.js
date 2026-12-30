@@ -106,7 +106,11 @@ export const gcseLearnQuestionsP1 = {
    ["Why is the real speed a little lower when air resistance acts?", "Some energy goes to the thermal store", "The air and the object warm up, so less energy goes to the kinetic store.",
     ["Energy is destroyed by the air", "Energy is not destroyed."],
     ["Gravity becomes weaker in air", "Gravity is the same."],
-    ["The mass of the object increases", "The mass does not change."]]
+    ["The mass of the object increases", "The mass does not change."]],
+   ["Use the heights on the photo of the waterfall. 5 kg of water falls from the top to the pool, and air resistance is ignored. How much energy is transferred to its kinetic store?", "500 J", "Height fallen = 10 m. Energy lost from the gravitational store = m g h = 5 × 10 × 10 = 500 J, which is transferred to the kinetic store.",
+    ["50 J", "The height was left out. Multiply by 10 m as well."],
+    ["250 J", "This is half of the energy. All of the energy lost from the gravitational store is transferred."],
+    ["25 J", "The numbers were added. Multiply the mass, the gravitational field strength and the height."]]
   ],
   apply: ["A ball falls from rest and has 40 J in the kinetic store after falling. How much energy has left its gravitational store, if air resistance is ignored?", "40 J", "The energy lost from one store equals the energy gained by the other.",
    ["20 J", "That is half of the energy gained."],
@@ -813,7 +817,11 @@ export const gcseLearnQuestionsP1 = {
    ["A 1500 W heater is switched on for 2 minutes. How much energy does it transfer?", "180 000 J", "P = ⟦E|t⟧, so E = P × t. 2 minutes = 120 s. E = 1500 × 120 = 180 000 J",
     ["3000 J", "You used 2 minutes. Change the time to 120 seconds first."],
     ["750 J", "You divided. Multiply the power by the time in seconds."],
-    ["12.5 J", "You divided the power by 120. Multiply instead."]]
+    ["12.5 J", "You divided the power by 120. Multiply instead."]],
+   ["Use the heights on the photo of the bay. A walker of mass 60 kg climbs from the beach to the cliff-top path in 5 minutes. What is the useful power of the walker?", "170 W", "Height gained = 90 − 5 = 85 m. E = m g h = 60 × 10 × 85 = 51 000 J. 5 minutes = 300 s. P = ⟦E|t⟧ = ⟦51 000|300⟧ = 170 W",
+    ["180 W", "This uses 90 m. The walker starts at 5 m, so the height gained is 85 m."],
+    ["10 200 W", "This uses 5 minutes. Change the time to 300 seconds first."],
+    ["17 W", "The gravitational field strength was left out. Multiply by 10 N/kg as well."]]
   ],
   apply: ["Kettle X and kettle Y heat the same mass of water by the same amount. Kettle X takes less time. What does this show?", "Kettle X has the greater power", "Both transfer the same energy, and kettle X does it in less time.",
    ["Kettle X transfers more energy to the water", "The mass of water and the temperature rise are the same."],
