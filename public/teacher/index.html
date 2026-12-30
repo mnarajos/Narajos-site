@@ -96,6 +96,11 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .q .txt{font-size:1.02rem}
 .q .opts{margin:4px 0 0;padding:0;list-style:none;font-size:.95rem}
 .q .ans{margin-top:6px;font-size:.92rem}
+.results.noans .q .ans{display:none}
+.ans .points{margin:0;padding:0;list-style:none;font-weight:700}.ans .points li{padding-left:1.05em;position:relative;margin:.12em 0}.ans .points li::before{content:"";position:absolute;left:.15em;top:.55em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.55}
+.ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+h2 .course{font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);margin-left:.4em;vertical-align:middle;white-space:nowrap}
+#showans{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink)}
@@ -326,7 +331,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <h2 id="year-heading">Year</h2>
+      <h2 id="year-heading">Year <span class="course" id="course" hidden></span></h2>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -395,6 +400,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="total" id="total" role="status"></div>
       <div class="actions">
         <button type="button" class="btn" id="newset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg><span>New set</span></button>
+        <button type="button" class="btn" id="showans" aria-pressed="true" aria-label="Answers" title="Show or hide the answers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
         <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
         <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
         <details class="action-menu print-menu" id="print-menu">
@@ -3167,7 +3173,7 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  const c=d.config; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -3526,13 +3532,22 @@ const ICON={
  ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function catOf(q){ if(q.gen) return "skill"; if(q.l===S.lesson) return "today"; if(isNeed(q)) return "need"; return q.slot==="older"?"older":"recent"; }
 function ansText(q){return q.f==="mcq"?"ABCD"[q.a]+" "+q.o[q.a]:q.a;}
+// The answer on a set-up card. Several points go on separate lines, so a mark scheme is never a block of prose.
+function cardAns(q){
+  const parts=ansParts(q); if(!parts) return `<b>${esc(ansText(q))}</b>`;
+  return `${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<ul class="points">${parts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+}
+// The course for the chosen year, as a short label beside "Year". Each year has one course in this tool at present.
+const COURSE_TAG={KS3:["KS3","Key Stage 3 science"],GCSE:["AQA · Combined","AQA GCSE Combined Science: Trilogy. Everyone is entered for Higher tier; HT marks Higher-tier-only questions."],"A-level Biology":["AQA · Biology","AQA A-level Biology"]};
+function syncCourse(){const el=$("#course"),c=COURSE_TAG[courseOf(S.year)];el.hidden=firstVisit||!c;if(c){el.textContent=c[0];el.title=c[1];}}
+function syncAnswers(){const on=S.showAns!==false;$("#showans").setAttribute("aria-pressed",String(on));document.querySelector(".results").classList.toggle("noans",!on);}
 function card(q,i){
   const cat=catOf(q); const li=document.createElement("li"); li.className="q c-"+cat+(q.on?" on":"");
   const id="cb"+i;
   li.innerHTML=`<input type="checkbox" id="${id}" ${q.on?"checked":""} aria-label="Use question">
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
-    <div class="ans"><span class="vh">Answer: </span><b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
+    <div class="ans"><span class="vh">Answer: </span>${cardAns(q)}${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
     <div class="meta">${q.reason?`<span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}${cat==="need"?" · aim 100%":""}</span>`:""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
@@ -3559,7 +3574,7 @@ function render(){
   setPill("quiz-count",String(S.count));
   $("#quiz-timed").checked=S.timed;
   $("#donow-settings").hidden=S.mode==="quiz"; $("#quiz-timing").hidden=S.mode!=="quiz";
-  renderSources(); syncOptions();
+  renderSources(); syncOptions(); syncCourse(); syncAnswers();
   $("#newset").hidden=S.mode==="quiz";
   $("#quiz-availability").textContent=S.mode==="quiz"&&sugg.length<S.count?`Only ${sugg.length} question${sugg.length===1?"":"s"} for ${quizSourceKeys().length>1?"these topics":"this topic"}.`:"";
   sugg.forEach((q,i)=>{
@@ -3949,6 +3964,7 @@ $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft()
 $("#newset").addEventListener("click",generateDifferent);
 $("#copyq").addEventListener("click",()=>copy(qText(),"Questions"));
 $("#copyms").addEventListener("click",()=>copy(msText(),"Mark scheme"));
+$("#showans").addEventListener("click",()=>{S.showAns=S.showAns===false;syncAnswers();saveDraft();});
 $("#printq").addEventListener("click",()=>printSheet("questions"));
 $("#printms").addEventListener("click",()=>printSheet("answers"));
 $("#printboth").addEventListener("click",()=>printSheet("both"));

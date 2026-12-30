@@ -119,6 +119,12 @@ try{
  assert.equal(await page.evaluate(()=>FQ_SEQUENCES['fs-a-essay-grad'].length),17);
  await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','fq-essay-prot');
  assert.deepEqual(await page.evaluate(()=>sugg.filter(q=>q.on).map(q=>q.id)),['fq-essay-prot-0','fq-essay-prot-1','fq-essay-prot-2']);
+ // The course shows beside "Year"; a long answer on a card is points on separate lines; Answers hides and shows every answer and is remembered.
+ assert.equal(await page.locator('#course').innerText(),'AQA · Biology');
+ assert.equal(await page.locator('#qlist .q').first().locator('.ans .points li').count(),9);
+ await page.click('#showans');assert.equal(await page.locator('#qlist .ans:visible').count(),0);
+ await page.reload();assert.equal(await page.locator('#showans').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('#qlist .ans:visible').count(),0);
+ await page.click('#showans');assert(await page.locator('#qlist .ans:visible').count()>0);
  await page.click('#start');assert.match(await page.locator('#sbody').innerText(),/The importance of proteins in organisms/);
  await page.getByRole('button',{name:'Go to answers',exact:true}).click();await page.getByRole('button',{name:'3, 2, 1, show me',exact:true}).click();
  await page.getByRole('button',{name:'Reveal answer',exact:true}).click({timeout:8000});
