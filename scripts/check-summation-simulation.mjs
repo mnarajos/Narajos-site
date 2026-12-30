@@ -87,6 +87,22 @@ try{
  assert.equal(await tip(),false);await p2.locator('#splay').click();const at=await p2.evaluate(()=>window.__sum.A.p);assert(at>0&&at<1);await p2.waitForTimeout(300);assert.equal(await p2.evaluate(()=>window.__sum.A.p),at);
  await p2.locator('#splay').click();await p2.waitForFunction(()=>window.__sum.A.p>=1,null,{timeout:25000});assert.equal(await tip(),true);
  await p2.waitForTimeout(1200);assert.deepEqual(await p2.evaluate(()=>[window.__sum.A.k,window.__sum.A.play]),[0,false],'the next step does not start by itself');
+ // OCR A (?board=ocr): same model, its own header, tips and saved progress; no AQA words or lesson links; a data question at the end.
+ const p3=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});p3.on('pageerror',e=>errors.push(e.message));
+ await p3.goto(base+PATH+'?board=ocr');await p3.waitForFunction(()=>window.__sum);
+ assert.match(await p3.locator('main').innerText(),/OCR A-level Biology A · 5\.1\.3\(d\)/);assert.match(await p3.locator('a.brand').innerText(),/OCR A Biology/);
+ const seen=[];for(let k=0;k<5;k++){await p3.evaluate(k=>window.__sum.at(k,1),k);seen.push(await p3.locator('body').innerText());}
+ assert(!/AQA/.test(seen.join(' ')),'no AQA wording for OCR A');assert.match(seen[3],/GABA/);
+ assert.equal(await p3.locator('a[href^="/alevel/#"]:visible').count(),0,'no AQA lesson links for OCR A');
+ await p3.locator('#totest').click();await p3.evaluate(()=>window.__sum.at(0,1));await p3.locator('#snext').click();await p3.locator('#gate input[value="1"]').check();await p3.locator('#gcheck').click();
+ assert.equal(await p3.locator('#gfb a').count(),0);
+ assert.deepEqual(await p3.evaluate(()=>[!!localStorage.getItem('narajos-ocr-a-summation'),!!localStorage.getItem('narajos-alevel-summation')]),[true,false]);
+ await p3.evaluate(()=>window.__sum.at(4,1));await p3.locator('#toafter').click();await p3.locator('#data table').waitFor();
+ assert.equal(await p3.locator('#data tbody tr').count(),5);assert.equal(await p3.locator('#data .opt').count(),4);
+ assert(await p3.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p3.evaluate(axe.source);assert.deepEqual(await p3.evaluate(async()=>(await window.axe.run('#data',{runOnly:['wcag2a','wcag2aa']})).violations.map(v=>v.id)),[]);
+ await p3.locator('#data input[value="2"]').check();await p3.locator('#dcheck').click();assert.match(await p3.locator('#dfb').innerText(),/Look at recording 3/);assert.equal(await p3.locator('#data .right .mark').innerText(),'Correct answer');
+ await page.goto(base+PATH);await page.waitForFunction(()=>window.__sum);await page.evaluate(()=>window.__sum.at(4,1));assert.equal(await page.locator('#toafter').count(),0,'the data question is for OCR A');assert(!/OCR/.test(await page.locator('body').innerText()));
  assert.deepEqual(errors,[]);
  console.log('summation simulation checks passed');
 }finally{await browser.close();server.close();}

@@ -138,3 +138,5 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .figcard .cap{margin:.5rem 0 0}
 .figcard #gate{margin:.6rem 0 0}
 #sum-key{margin-top:.7rem}
+body[data-board="ocr"] .aqa-only,body:not([data-board="ocr"]) .ocr-only{display:none!important}
+#data{margin:1.2rem 0}#data table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem}#data th,#data td{border:1px solid var(--line);padding:.4rem .3rem;text-align:center;font-size:.95rem}#data thead th{vertical-align:bottom;line-height:1.25}
