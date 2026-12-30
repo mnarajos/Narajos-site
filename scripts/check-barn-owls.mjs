@@ -13,13 +13,14 @@ const PAGE = '/teaching/simulations/barn-owls/';
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
 const errors = [];
-const open = async (viewport = { width: 390, height: 844 }, options = {}) => {
+const open = async (viewport = { width: 390, height: 844 }, { stay, ...options } = {}) => {
   const page = await browser.newPage({ viewport, reducedMotion: 'reduce', ...options });
   page.on('pageerror', e => errors.push(e.message));
   // The shared simulation styles ask for a web font. It is blocked here so the check does not depend on the network.
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(?:googleapis|gstatic)\.com/.test(m.location().url || '')) errors.push(m.text()); });
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await page.goto(site.base + PAGE);
+  if (!stay) await page.locator('#levels button[data-level="0"]').click(); // a new visitor lands on Play; most parts of this check start from Level 1
   return page;
 };
 const text = (page, sel) => page.locator(sel).innerText();
@@ -196,6 +197,56 @@ try {
     assert.equal(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).display), 'none');
     await p.close();
   }
+  // 7. Play: a new visitor starts here. Little reading, no prediction and no questions.
+  {
+    const p = await open(undefined, { stay: true });
+    assert.match(await text(p, '#lead'), /Can you fill the land/);
+    assert.match(await text(p, '#task-h'), /Round 1/);
+    assert.equal(await p.locator('#task input[type="radio"]').count(), 0, 'the first round asks for no prediction');
+    assert((await p.locator('#task p').first().innerText()).split(/\s+/).length < 45, 'the first round has only a few lines to read');
+    assert.match(await text(p, '#points'), /Points left: 4 of 4/);
+    // all the points on rough grass: plenty of food, nowhere extra to nest
+    await p.locator('[data-pset="grass"][data-val="150"]').click();
+    assert.match(await text(p, '#points'), /Points left: 0 of 4/);
+    assert.equal(await p.locator('[data-pset="boxes"][data-val="6"]').getAttribute('aria-disabled'), 'true');
+    await p.locator('[data-pset="boxes"][data-val="6"]').click({ force: true });
+    assert.equal(await p.locator('[data-pset="boxes"][data-val="0"]').getAttribute('aria-pressed'), 'true', 'a choice that costs too much is refused');
+    await run(p);
+    assert.match(await text(p, '#result-h'), /Attempt 1/);
+    assert.match(await text(p, '#headline'), /0 of 20 futures/);
+    assert.match(await text(p, '#compare'), /Awards this round: 2 of 4.*Vole meadow.*New/s);
+    assert.equal(await p.locator('#after').isVisible(), false, 'no questions in Play');
+    // rough grass and nest boxes together, with a point to spare
+    await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
+    await run(p);
+    assert.match(await text(p, '#result-h'), /Attempt 2/);
+    assert.match(await text(p, '#headline'), /16 of 20 futures \(80%\)/);
+    assert.match(await text(p, '#compare'), /Awards this round: 4 of 4.*Your collection: 4 of 6/s);
+    assert.equal(await p.locator('#chart circle').count(), 20);
+    await p.reload();
+    assert.match(await text(p, '#headline'), /16 of 20 futures/);
+    await p.getByRole('button', { name: 'Next round' }).click();
+    assert.match(await text(p, '#task-h'), /Round 2/);
+    await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="screened"][data-val="true"]').click();
+    await run(p);
+    assert.match(await text(p, '#compare'), /Owls killed on the road in ten years: about 2.*Safe crossing/s);
+    await p.locator('#steps button[data-step="2"]').click();
+    await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="link"][data-val="true"]').click();
+    await run(p);
+    assert.match(await text(p, '#compare'), /Good neighbour.*Your collection: 6 of 6/s);
+    await p.getByRole('button', { name: /Level 1: find out why/ }).click();
+    assert.match(await text(p, '#task'), /Step 1 of 5/);
+    await p.close();
+    for (const width of [320, 1280]) for (const colorScheme of ['light', 'dark']) {
+      const q = await open({ width, height: 900 }, { colorScheme, stay: true });
+      await q.locator('[data-pset="grass"][data-val="100"]').click(); await run(q);
+      await q.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
+      assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px`);
+      await scan(q, `Play ${width}px ${colorScheme}`);
+      await q.close();
+    }
+  }
+
   // 5. Level 2: chance. Fixed seeds, so every number below is the same on every visit.
   {
     const p = await open();
@@ -313,7 +364,7 @@ try {
   }
 
   assert.deepEqual(errors, [], 'no page or console errors');
-  console.log('Barn owl model: Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
+  console.log('Barn owl model: Play (three rounds, points, awards), Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
 } finally {
   await browser.close();
   await new Promise(resolve => site.server.close(resolve));
