@@ -116,6 +116,8 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
 .chip.fmt{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .chip svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.tag.aim{display:flex;align-items:center;gap:.3em;color:var(--need);font-weight:700}
+.tag.aim svg{width:1.2em;height:1.2em;flex:none}
 .chip.c-need{background:var(--need-bg);color:var(--need);font-weight:700}
 .chip.c-recent{background:var(--recent-bg);color:var(--recent)}
 .chip.c-older{background:var(--older-bg);color:var(--older)}
@@ -361,7 +363,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <details id="quiz-sources"><summary>Add topics <span id="source-count"></span></summary>
         <label for="source-search">Search topics</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
         <fieldset id="source-list"><legend>Topics</legend></fieldset>
-        <label><input type="checkbox" id="include-related"> Add prerequisite questions</label>
+        <label><input type="checkbox" id="include-related"> Add questions from earlier topics</label>
         <p class="hint" id="related-help"></p>
       </details>
     </div>
@@ -3282,7 +3284,7 @@ function reasonFor(q,slot){
   const L=lessonOf(q.l);
   if(q.gen) return "Skill: "+(GENS.find(g=>g.id===q.gen)||{}).name;
   const where=L.y==="hb"?lessonName(L):L.today?(L.y===S.year&&L.unit===lessonOf(S.lesson).unit?lessonName(L):`Year ${L.y} ${L.unit}: ${lessonName(L)}`):(L.y?`Year ${L.y} `:"")+L.unit;
-  if(isNeed(q)) return "Prerequisite: "+where;
+  if(isNeed(q)) return "Aim for 100%: "+where;
   if(q.l===S.lesson) return "Today’s lesson: "+lessonName(L);
   if(L.today) return (slot==="older"?"Older: ":"Recent: ")+where;
   return (slot==="recent"?"Recent: ":"Older: ")+where;
@@ -3538,12 +3540,13 @@ function fmtMin(s){const m=s/60; if(m<1) return "under a minute"; const r=Math.r
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 const FMT={short:"Short answer",tf:"True or false",mcq:"Multiple choice",error:"Find the error",who:"Who is right?",explain:"Explain",calc:"Calculation"};
 const ICON={
- need:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h7M12.5 8v3M15 8v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ need:'<svg class="target" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/></svg>',
  recent:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  older:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8a6 6 0 1 0 2-4.5M2 2v3.5h3.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  today:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="currentColor"/></svg>',
  skill:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M3 3h4M5 1v4M9 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const aimTag=`<div class="tag aim" role="img" aria-label="Aim for 100%">${ICON.need}<span>100%</span></div>`;
 function catOf(q){ if(q.gen) return "skill"; if(q.l===S.lesson) return "today"; if(isNeed(q)) return "need"; return q.slot==="older"?"older":"recent"; }
 function ansText(q){return q.f==="mcq"?"ABCD"[q.a]+" "+q.o[q.a]:q.a;}
 // A card's tag is its icon and the topic alone: the icon already says recent, older, today or skill, and the full wording is the tooltip.
@@ -3596,7 +3599,7 @@ function card(q,i){
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
     <div class="ans"><span class="vh">Answer: </span>${cardAns(q)}${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
-    <div class="meta">${q.reason?`<span class="chip c-${cat}" tabindex="0" data-tip="${esc(q.reason)}">${ICON[cat]}${esc(cat==="need"?q.reason:shortReason(q.reason))}${cat==="need"?" · aim 100%":""}</span>`:""}${q.triple||lessonOf(q.l).triple?'<span class="chip triple" tabindex="0" data-tip="Triple science only: not in Combined Science">Triple</span>':""}${q.t==="HT"?'<span class="chip tier" tabindex="0" data-tip="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
+    <div class="meta">${q.reason?`<span class="chip c-${cat}" tabindex="0" data-tip="${esc(q.reason.replace(/^Prerequisite\b/,"Aim for 100%"))}">${ICON[cat]}${cat==="need"?"100%":esc(shortReason(q.reason))}</span>`:""}${q.triple||lessonOf(q.l).triple?'<span class="chip triple" tabindex="0" data-tip="Triple science only: not in Combined Science">Triple</span>':""}${q.t==="HT"?'<span class="chip tier" tabindex="0" data-tip="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
   li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
@@ -3682,7 +3685,7 @@ function qText(){
 }
 function msText(){
   const c=chosen(); const L=["Mark scheme – "+heading()];
-  c.forEach((q,i)=>{L.push(`${i+1}. ${ansText(q)}${q.acc?` (accept ${q.acc})`:""}${isNeed(q)?"  [Prerequisite – Aim: 100%]":""}`); if(S.errors&&q.w) L.push(`   Watch for: ${q.w}`);});
+  c.forEach((q,i)=>{L.push(`${i+1}. ${ansText(q)}${q.acc?` (accept ${q.acc})`:""}${isNeed(q)?"  [Aim for 100%]":""}`); if(S.errors&&q.w) L.push(`   Watch for: ${q.w}`);});
   if(useExt()) L.push(`Challenge question – look for: ${extQ.a}`);
   return L.join("\n");
 }
@@ -3829,7 +3832,7 @@ function feedbackStart(){ R.i=0; R.phase="fb"; boardQuestion(); }
 function boardQuestion(){
   const q=R.list[R.i]; const dn=S.mode==="donow";
   $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
-  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag how">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":(howFor(q)||"Write your answer on your whiteboard.")+" Keep it hidden."}</div>`;
+  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?aimTag:"")+qHTML(q)+`<div class="tag how">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":(howFor(q)||"Write your answer on your whiteboard.")+" Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
   else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer();
     // A first step is for a class that cannot start: it is a prompt, never the answer.
@@ -3855,7 +3858,7 @@ function revealTo(n){
     ctrls(["|",{t:"Next point",solid:true,f:()=>revealTo(n+1)}]); return;
   }
   const need=isNeed(q)&&!q.isFollow;
-  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any||parts.list?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
+  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any||parts.list?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?aimTag:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
   decide(q);
   // Coaching a long answer: after the scores, pupils add what they missed, so the board ends up complete.
   if(parts&&S.mode==="quiz"){const b=document.createElement("button");b.className="btn";b.textContent="Add what was missing";
