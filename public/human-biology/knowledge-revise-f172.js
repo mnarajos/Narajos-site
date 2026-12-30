@@ -626,10 +626,10 @@
     "So a difference is not just due to more cells",
     [["So that every cell has a different gene", "The same gene is being measured."], ["So that the cells stop making protein", "The count does not stop protein being made."], ["So that the mRNA turns into DNA", "mRNA is not turned into DNA here."]],
     "More cells would contain more mRNA anyway.", "What else could raise the total?");
-  C("e-protein", "1.2", "apply", MSG, "A gene's mRNA doubles in a sample of cells. What does this result alone not tell you?",
-    "How much active protein there is",
-    [["That there is more mRNA than before", "That is what was measured."], ["That the gene is being transcribed", "mRNA comes from transcription."], ["That the two samples differ", "A doubling is a difference."]],
-    "Measuring mRNA does not measure the amount or activity of the protein.", "What comes after mRNA?");
+  C("e-mrna", "1.2", "core", MSG, "A cell starts using a gene more. What would you expect more of?",
+    "mRNA copied from that gene",
+    [["Copies of that gene in its DNA", "Using a gene more does not add copies of it."], ["Chromosomes in its nucleus", "The number of chromosomes does not change."], ["Alleles of that gene", "Alleles are versions of a gene, and using one does not add more."]],
+    "When a gene is used more, more mRNA is copied from it.", "What is made first when a gene is used?");
   C("e-signal", "1.2", "apply", MSG, "Oxygen supply falls and cells that make erythropoietin respond. What happens to the gene for this hormone?",
     "Its expression increases",
     [["It is removed from the cells", "Genes are not removed in response."], ["It changes into another gene", "The base sequence is not changed by the signal."], ["It is copied into red blood cells", "The hormone acts on red blood cell production."]],
