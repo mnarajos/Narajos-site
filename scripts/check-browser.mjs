@@ -1098,6 +1098,19 @@ try{
  await navPage.getByLabel("Gap 3").selectOption("operator");await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
+ // OCR review: questions on the pressure graph for both boards, two question sets that do not interfere, and mutants to test.
+ for(const board of ["","&board=ocr"]){
+  await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?view=questions"+board);
+  await navPage.locator("#tasks .opt",{hasText:"atrioventricular valves close"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+  assert(await navPage.locator("#tasks .fb.good").isVisible(),"Point A is where the atrioventricular valves close");
+  await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-pressure-v1"));
+ }
+ for(const set of ["read","ask","read","ask"]) await navPage.locator(`.tab[data-scene="${set}"]`).click();
+ await navPage.locator('#tasks button[data-act="next"]').click();assert.match(await navPage.locator("#tasks .n").innerText(),/Question 2 of 6/);
+ await navPage.evaluate(()=>{localStorage.removeItem("nj-cardiac-pressure-v1");localStorage.removeItem("nj-cardiac-ecg-v1");});
+ await navPage.goto(base+"/teaching/simulations/lac-operon/");
+ const mutants=await navPage.evaluate(()=>["normal","op","lac"].map(m=>{S.mut=m;reset();const ran=()=>{let r=false;for(let i=0;i<6000;i++){step();if(S.pol.some(p=>p.st==="dna"))r=true;}return r;};const without=ran();addLactose();return [without,ran()];}));
+ assert.deepEqual(mutants,[[false,true],[true,true],[false,false]],"Each repressor must give the expected transcription without and with lactose");
  // Mitosis and apoptosis (OCR A 6.1.1(d)): apoptosis separates the digits; with less of it, webbing is left.
  await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/");
  const hands=await navPage.evaluate(()=>[["normal","normal"],["normal","less"],["less","normal"]].map(([m,a])=>{S.mit=m;S.apo=a;reset();const start=S.cells.length;while(!S.done&&S.t<9000)step();
