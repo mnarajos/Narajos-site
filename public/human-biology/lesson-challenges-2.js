@@ -102,13 +102,12 @@ w("f170-three-pulse-counts","2.2.3.tools","stretch","A man sits still. A nurse c
  "The counts give 56, 88 and 68 beats per minute. He was sitting still, so the different results suggest an irregular rhythm. The nurse should count for a full minute. The pulse gives only the rate and rhythm. It does not show the cause, so he needs another test, such as an ECG.",
  "A short count works well only when the rhythm is regular.","The mean of three short counts can hide an irregular rhythm.","There are four periods of 15 seconds in a minute. Are the three answers similar?",
  table("Beats counted in 15 seconds",["Count","Beats"],[["1","14"],["2","22"],["3","17"]])),
-w("f170-hormone-and-response","3.3.1.variation","stretch","Two people were born with similar variations in sex traits. The table shows what happened before birth.\n\nExplain how two different causes gave a similar result. Then predict whose cells could respond to testosterone at puberty.",
+w("f170-hormone-and-response","3.3.1.variation","stretch","Two people were born with similar variations in sex traits. The table shows what happened before birth.\n\nExplain why each person’s reproductive structures did not develop in the typical male pattern.",
  [["Person P had little testosterone, so the signal that directs development was weak.",["too little hormone to direct the structures"],["P’s testosterone was low (without the effect)"]],
   ["Person Q had the typical male level, but the cells could not respond to it.",["the signal was there, but it had no effect"],["Q had enough testosterone (without the effect)"]],
-  ["In both, testosterone had less effect, so the reproductive structures did not develop in the typical male pattern.",["the hormone did not direct development in the usual way"],["they are both different"]],
-  ["Person P’s cells could respond at puberty. Person Q’s cells could not.",["only P has cells that respond"],["both could respond"]]],
- "Person P had little testosterone, so the signal was weak. Person Q had the typical male level, but the cells could not respond. In both, testosterone had less effect on development, so the structures did not develop in the typical male pattern. At puberty, P’s cells could respond to testosterone, but Q’s could not.",
- "A hormone has an effect only if there is enough of it and the cells can respond.","A typical hormone level does not prove that the hormone has its typical effect.","What two things does a hormone need to have an effect? Which one is missing in each person?",
+  ["In both, testosterone had less effect, so the reproductive structures did not develop in the typical male pattern.",["the hormone did not direct development in the usual way"],["they are both different"]]],
+ "Person P had little testosterone, so the signal was weak. Person Q had the typical male level, but the cells could not respond. In both, testosterone had less effect on development, so the structures did not develop in the typical male pattern.",
+ "A hormone has an effect only if there is enough of it and the cells can respond.","A typical hormone level does not prove that the hormone has its typical effect.","A hormone needs two things to have an effect. Which one is missing in each person?",
  table("Before birth (example data)",["Person","Testosterone, compared with the typical male pattern","Can cells respond to it?"],[["P","Lower","Yes"],["Q","The same","No"]])),
 w("f170-before-birth-hormones","3.3.2.pregnancy","stretch","A student looks at the table and says, ‘Progesterone does not fall at the end of this pregnancy, so birth cannot start.’\n\nUse the table to explain why the student is wrong.",
  [["Between week 30 and week 39, oestrogen doubles (45 to 90), but progesterone stays at 450.",["oestrogen rises and progesterone does not"],["the hormones change (without values)"]],
@@ -127,6 +126,160 @@ w("f170-growing-cell","1.1.2.units","stretch","A round cell grows until its radi
  "When the radius doubles, the surface area increases 2 × 2 times and the volume 2 × 2 × 2 times.","The large cell has a larger surface area. It is the ratio that is smaller.","Divide the surface area by the volume. Which one increased more?",
  table("Sizes of the cell",["Cell","Radius (µm)","Surface area (µm²)","Volume (µm³)"],[["Small","3","113","113"],["Large","6","452","904"]],"one for each ratio, and one for each point in the explanation."))
 ];
-list.forEach(function(q){q.tariff=Math.min(q.markPoints.length,4);});
+/* Human Biology students get more support than A-level students (Dr Narajos, 30 December 2026). Every Challenge lists what to write about,
+   one line for each mark, and gives any fact that its lesson does not teach directly. [what to write about, facts given] */
+var support={
+ "lp-f170-dna-one-strand": [
+  [
+   "which bases pair in DNA with two strands",
+   "what this means for the percentages in samples 1 and 2",
+   "which sample is the virus, and how the table shows it"
+  ],
+  []
+ ],
+ "lp-f170-two-lung-sections": [
+  [
+   "how the change in patient X affects gas exchange",
+   "how the change in patient Y affects gas exchange",
+   "what happens to the oxygen that enters the blood",
+   "one thing that a section cannot show"
+  ],
+  [
+   "Gas exchange is fastest with a large surface area and a thin wall."
+  ]
+ ],
+ "lp-f170-same-stimulus": [
+  [
+   "the membrane potential that neurone P reaches",
+   "whether P starts an action potential",
+   "what happens in neurone Q",
+   "the name for Q’s state before the stimulus"
+  ],
+  [
+   "An action potential starts only if the membrane potential reaches the threshold."
+  ]
+ ],
+ "lp-f170-runner-blood-tests": [
+  [
+   "how her plasma concentration changed",
+   "what this shows about the water in her body",
+   "why her blood pressure stayed almost the same",
+   "what ADH does to her urine"
+  ],
+  []
+ ],
+ "lp-f170-two-swimmers": [
+  [
+   "which swimmer has hypothermia, with a temperature from the table",
+   "why the other swimmer does not",
+   "the heat that swimmer A produced and lost"
+  ],
+  [
+   "Hypothermia is a core temperature below 35 °C."
+  ]
+ ],
+ "lp-f170-two-diabetes-patients": [
+  [
+   "which patient needs sugar now, with a value from the table",
+   "why the brain needs glucose",
+   "why the other patient has glucose in the urine",
+   "how this causes thirst"
+  ],
+  []
+ ],
+ "lp-f170-oxygen-in-chambers": [
+  [
+   "where the oxygen in the child’s blood first rises",
+   "where this extra oxygen comes from",
+   "the name of the defect",
+   "why blood moves in this direction"
+  ],
+  [
+   "Blood from the lungs carries the most oxygen. It enters the left side of the heart.",
+   "In a healthy heart, blood on the right side carries less oxygen."
+  ]
+ ],
+ "lp-f170-operate-or-scan": [
+  [
+   "why an aneurysm is dangerous",
+   "man A: the risk from his aneurysm and the risk of the operation",
+   "man B: the risk from his aneurysm and the risk of the operation",
+   "what man A still needs"
+  ],
+  []
+ ],
+ "lp-f170-ulcers-and-mucus": [
+  [
+   "the effect of the painkiller, with values from the table",
+   "what mucus does for the lining",
+   "why the second drug helps",
+   "why 4% is still higher than 2%"
+  ],
+  []
+ ],
+ "lp-f170-water-in-the-colon": [
+  [
+   "the percentage that the healthy colon absorbs",
+   "the percentage that the patient’s colon absorbs",
+   "why the patient’s colon absorbs less",
+   "one effect on the patient"
+  ],
+  [
+   "Water absorbed = water that enters − water that leaves in the faeces."
+  ]
+ ],
+ "lp-f170-kidneys-or-marrow": [
+  [
+   "which patient has damaged kidneys, and how the EPO level shows it",
+   "what patient Y’s EPO level shows about the kidneys",
+   "what is damaged in patient Y",
+   "which patient synthetic EPO could help, and why"
+  ],
+  [
+   "The kidneys make EPO. EPO makes the bone marrow produce red blood cells.",
+   "EPO has an effect only if the bone marrow can respond to it."
+  ]
+ ],
+ "lp-f170-three-pulse-counts": [
+  [
+   "the three pulse rates",
+   "what the different results suggest",
+   "how long the nurse should count",
+   "why he needs another test"
+  ],
+  []
+ ],
+ "lp-f170-hormone-and-response": [
+  [
+   "what was different for person P",
+   "what was different for person Q",
+   "why the result was similar"
+  ],
+  [
+   "Testosterone is a signal. It has an effect only if cells can respond to it."
+  ]
+ ],
+ "lp-f170-before-birth-hormones": [
+  [
+   "how each hormone changes between week 30 and week 39",
+   "how many times higher progesterone is than oestrogen in each week",
+   "what this change does to the muscle of the uterus",
+   "what oxytocin does"
+  ],
+  []
+ ],
+ "lp-f170-growing-cell": [
+  [
+   "the ratio for the small cell",
+   "the ratio for the large cell",
+   "which increases more: the surface area or the volume",
+   "why this matters for oxygen"
+  ],
+  [
+   "Ratio = surface area ÷ volume."
+  ]
+ ]
+};
+list.forEach(function(q){var e=support[q.id];q.tariff=Math.min(q.markPoints.length,4);if(!e)return;q.writeAbout=e[0];if(e[1].length)q.caseNotes=e[1];});
 kit.add(list);
 })();
