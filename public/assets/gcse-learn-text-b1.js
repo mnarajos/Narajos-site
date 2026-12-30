@@ -36,9 +36,9 @@ export const gcseLearnTextB1 = {
  "b1-micro2": {
   idea: "You can work out the real size of a cell from its image by using the magnification equation.",
   parts: [
-   ["The equation", "Magnification compares image size with real size.\nmagnification = ⟦size of image|size of real object⟧\nRearrange the equation to find the quantity needed."],
+   ["The equation", "Magnification compares image size with real size.\n[[equation:magnification]]"],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. What is the real length of the cell?\nmagnification = ⟦size of image|size of real object⟧\nRearrange: size of real object = ⟦size of image|magnification⟧\nSize of image = 30 × 1000 = 30 000 µm\nSize of real object = ⟦30 000|600⟧\nSize of real object = 50 µm\nThe diagram below shows the measurement. The photo below shows why you need to know the magnification."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. What is the real length of the cell?\n[[recall:magnification]]\nRearrange: size of real object = ⟦size of image|magnification⟧\nsize of image = 30 × 1000 = 30 000 µm\nsize of real object = ⟦30 000|600⟧\nsize of real object = 50 µm\nThe diagram below shows the measurement. The photo below shows why you need to know the magnification."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
@@ -122,7 +122,7 @@ export const gcseLearnTextB1 = {
  "b1-sav": {
   idea: "Larger organisms need exchange surfaces and transport systems, because their surface area to volume ratio is small.",
   parts: [
-   ["Calculating the ratio", "Surface area to volume ratio = ⟦surface area|volume⟧. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller. The diagram below uses cubes of agar jelly to show why this matters."],
+   ["Calculating the ratio", "[[equation:sav]]\nA cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller. The diagram below uses cubes of agar jelly to show why this matters."],
    ["Why it matters", "A single-celled organism, such as the amoeba in the photo below, has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
    ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. The photo below shows villi, which give the small intestine a large surface area. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
   ],
@@ -137,7 +137,7 @@ export const gcseLearnTextB1 = {
   idea: "You can find the concentration inside plant tissue by measuring the percentage change in mass in solutions of different concentrations.",
   parts: [
    ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again. The photo below shows a piece of potato being weighed."],
-   ["The calculation", "Percentage change in mass = ⟦final mass − starting mass|starting mass⟧ × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
+   ["The calculation", "[[equation:masschange]]\nFor example, a piece starts at 5.0 g and ends at 5.5 g.\nchange in mass = final mass − starting mass\nchange in mass = 5.5 − 5.0 = 0.5 g\npercentage change = ⟦0.5|5.0⟧ × 100%\npercentage change = 10%\nA piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
    ["Reading the graph", "Plot the percentage change against the concentration of the solution. The line crosses zero where there is no change in mass. At that concentration, the solution has the same concentration as the inside of the potato cells, so there is no net movement of water. The graph below shows an example."],
    ["Variables", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]
   ],
@@ -187,7 +187,7 @@ export const gcseLearnTextB1 = {
    ["Dilute and concentrated", "A dilute solution has a lot of water and only a little solute. So it has a high concentration of water. A concentrated solution has less water. Water moves from where its concentration is higher to where it is lower. The diagram below shows this."],
    ["Plant tissue in solutions", "Put a piece of potato into a concentrated sugar solution. Water moves out of the potato cells by osmosis, so the mass of the potato decreases. In water or a very dilute solution, water moves into the cells, so the mass increases."],
    ["The practical", "Cut potato cylinders to the same size. Blot each one dry and measure its mass. Put each cylinder into a different concentration of sugar solution. After a fixed time, take the cylinders out. Blot them dry again and measure the mass again. The photo below shows a piece of potato on a balance."],
-   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one.\nPercentage change = ⟦change in mass|initial mass⟧ × 100%\nFor example, a cylinder starts at 2.50 g and ends at 2.30 g.\nChange = 2.30 − 2.50 = −0.20 g\nPercentage change = ⟦−0.20|2.50⟧ × 100% = −8%"]
+   ["Percentage change in mass", "The cylinders do not all start with the same mass. So calculate the percentage change in mass for each one.\n[[equation:masschange]]\nFor example, a cylinder starts at 2.50 g and ends at 2.30 g.\nchange in mass = 2.30 − 2.50 = −0.20 g\npercentage change = ⟦−0.20|2.50⟧ × 100%\npercentage change = −8%"]
   ],
   watch: "Write that water moves by osmosis. Do not write that sugar or salt moves. And divide by the mass at the start, not the mass at the end.",
   take: [
