@@ -648,7 +648,7 @@ export const curriculum = {
     lesson("earth-structure", "Earth Structure", "Could you tell how a rock formed just by looking at it closely?",
       { caption: "What a pupil sees in two rock samples", headers: ["Sample", "Visible clues"], rows: [["A", "Layers with grains stuck together"], ["B", "Interlocking mineral crystals"]] },
       "Look at both rock photos. Find grains in layers and crystals that fit together.",
-      ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock]. The photo below shows a sedimentary rock.",
+      ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock]. The photos below show a sedimentary rock and then an igneous rock.",
        "Existing rock can change under heat or pressure while staying solid. This can make [metamorphic rock]. Layers alone may be ambiguous. Use clues such as the grains or crystals and how they fit together. The photos below show two rocks."],
       [
         check("Which process could make the layered, cemented grains in the sandstone?", "Sediment settles and becomes compacted and cemented.", "Sediment layers can build up. Pressure and cementing turn them into rock.", [

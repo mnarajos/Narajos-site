@@ -115,6 +115,13 @@
       caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
       description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
     },
+    "own-view-across-upland-fields": {
+      own: true, file: "/assets/own-photos/video-bank/own-view-across-upland-fields.mp4", poster: "/assets/own-photos/video-bank/own-view-across-upland-fields-poster.webp",
+      width: 1280, height: 720,
+      title: "An ecosystem on a hillside",
+      caption: "The grasses, bracken and other living things here form a community. With the rocks, soil, water and weather around them, they make up an ecosystem.",
+      description: "The view turns slowly across a hillside of rough grass and brown bracken. Beyond it are green fields divided by walls, groups of trees, a few buildings and distant hills under a cloudy sky."
+    },
     "own-zip-wire-ride": {
       own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
       width: 720, height: 1280,
