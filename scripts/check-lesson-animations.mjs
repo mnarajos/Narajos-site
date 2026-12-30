@@ -29,6 +29,8 @@ const pages = [
   ["A-level Osmosis and water potential", "/alevel/#catchup-a2-osmosis", ["osmosis-utube-ks5"], "Net water movement across a membrane"],
   ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
+  ["A-level Active transport and co-transport", "/alevel/#catchup-a2-active", ["membrane-cotransport-ileum"], "Glucose absorption in the ileum"],
+  ["A-level Absorption in the ileum", "/alevel/#catchup-a3-absorption", ["membrane-cotransport-ileum"], "Sodium–glucose co-transport"],
   ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5"], "Compare the two movements"],
   ["Year 9 Ionic compounds", "/science-catch-up/lesson/?topic=ionic-conduction&year=9", ["ionic-solid", "ionic-molten"]],
   ["Year 9 Melting molecular substances", "/science-catch-up/lesson/?topic=molecular-melting&year=9", ["ice-melting"]],
