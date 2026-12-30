@@ -19,6 +19,8 @@
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
   // Above "Follow the osmosis chain".
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
+  // Above "Maintaining the resting potential".
+  "a6/resting/1": ["membrane-sodium-potassium-pump"],
   // Above "Induced fit at the active site".
   "a1/enzymes/1": ["enzyme-binding"],
   // The author's own clips (credit "Author's own video"). Tropisms: after the notes on IAA. Species: after the courtship notes.
