@@ -31,6 +31,29 @@ const pages = {
       assert.equal(row.indexOf(Math.max(...row)), i - 1, `${set}: rough ER, then Golgi, then vesicles`);
     }
   },
+  'treating-disease': (set, v, n) => {
+    assert.equal(n('rad') * 2, n('d')); assert.equal(n('area'), Math.round(3.14 * n('rad') ** 2));
+    assert.equal(n('wrong'), Math.round(3.14 * n('d') ** 2));
+    assert.equal(n('add'), n('m') * 3); assert.equal(n('y'), n('m') * 3 + n('c'));
+  },
+  'immune-response': (set, v, n) => {
+    assert.equal(n('times'), n('b1') / n('a1')); assert.ok(n('a2') < n('a1') && n('b2') < n('b1') && n('b2') > n('a1'));
+    assert.equal(n('fall'), n('c0') - n('c1')); assert.ok(Math.abs(n('pc') - n('fall') / n('c0') * 100) < 1e-9); assert.ok(n('v1') < n('v0'));
+  },
+  'diagnosis-monitoring': (set, v, n) => {
+    assert.ok(Math.abs(n('h2') - n('ht') ** 2) < 1e-9); assert.ok(Math.abs(n('bmi') - n('mass') / n('h2')) < 1e-6);
+    assert.ok(n('ox') < 95 && n('pulse') > 100 && n('temp') > 37.2, `${set}: outside the normal ranges`);
+    assert.equal(n('tp') + n('fp') + n('fn') + n('tn'), 1000); assert.equal(n('cond'), n('tp') + n('fn'));
+    assert.ok(Math.abs(n('pc') - n('tp') / n('cond') * 100) < 1e-9);
+    const sorted = [0, 1, 2, 3, 4, 5, 6].map(i => n('b' + i)).sort((a, b) => a - b);
+    assert.equal(v.order, sorted.join(', ')); assert.equal(n('med'), sorted[3]); assert.equal(n('big'), sorted[6]);
+  },
+  'using-evidence': (set, v, n) => {
+    const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${set}: ${a} is ${b}`);
+    near(n('pc'), n('n') / n('t') * 100); near(n('sr'), n('sc') / n('sn') * 100); near(n('ar'), n('ac') / n('an') * 100);
+    assert.ok(n('ac') > n('sc') && n('ar') < n('sr'), `${set}: more cases but a lower percentage in the active group`);
+    assert.equal(n('sum'), n('s0') + n('s1') + n('s2') + n('s3')); assert.equal(n('mean'), n('sum') / 4); near(n('wrong'), n('sum') / 5);
+  },
   'organs-systems': (set, v, n, sf3, html) => {
     const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${set}: ${a} is ${b}`);
     assert.equal((html.match(/l5 -56 l5 64/g) || []).length, 6, 'the ECG shows six beats');
