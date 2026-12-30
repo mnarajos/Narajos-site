@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (81)
+## Files (83)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -109,3 +109,5 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-sunset-over-bay-islands.mp4` | 1200 x 720 | 13.9 s | the sun setting behind cloud over a bay with islands, seen from a hill. Possible use: the Sun as the energy source, light. Added 29 December 2026. |
 | `own-view-across-upland-fields.mp4` | 1280 x 720 | 6.3 s | a slow turn across a hillside of grass and bracken, with fields and hills beyond. Sound removed. PLACED: GCSE Learn b7-communities. No place to be named unless Dr Narajos gives it. Added 30 December 2026. |
 | `own-waterfall-and-walker.mp4` | 960 x 540 | 11.0 s | a waterfall in Wales dropping over a rock ledge into a pool, with a person (Matt, who agreed; not named on the site) walking on the rocks beside it. Sound removed; trimmed to the part before other visitors appear. A still from it with height labels is PLACED: GCSE Learn p1-kegpe (`waterfall-with-height-labels`). Possible use: energy transfers in falling water, erosion. Added 30 December 2026. |
+| `own-fish-shoal-planted-tank.mp4` | 720 x 1280 | 5.5 s | small orange and yellow fish swimming among plants in a tank. Sound removed; trimmed. Possible use: speed from distance and time, community, abiotic factors of water. Added 30 December 2026. |
+| `own-orange-fish-resting-on-leaf.mp4` | 720 x 1280 | 9.8 s | an orange fish resting on a leaf in a tank, then a close view of its head, eye and gill cover. Sound removed. Possible use: gas exchange in fish, gill cover. Watch it to confirm whether the gill cover can be seen moving before the caption says so. Added 30 December 2026. |

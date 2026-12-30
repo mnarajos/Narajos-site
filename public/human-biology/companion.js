@@ -331,6 +331,8 @@ const focusedLessons={
  "f172/a1.mitosis":{area:"a1",section:"a1",title:"Comparing mitosis and meiosis",practice:"a1",lines:["Compare what the daughter cells receive."]},
  "f172/a1.dna":{area:"a1",section:"a1",title:"DNA and making proteins",practice:"a1",lines:["Copying DNA, making proteins and protecting chromosome ends."]},
  "f172/a1.expression":{area:"a1",section:"a1",title:"Gene expression",practice:"a1",lines:["Why cells with the same genes can differ."]},
+ "f172/a2.patterns":{area:"a2",section:"a2",title:"Codominance, sex linkage and pedigrees",practice:"a2",lines:["Predict X-linked outcomes and read a family tree."]},
+ "f172/a2.mutations":{area:"a2",section:"a2",title:"Mutations and chromosome changes",practice:"a2",lines:["Describe mutations and read a karyotype."]},
  "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},

@@ -1,13 +1,13 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { catalystProfile, chainLengthTrends, firstAlkanes, greenhouseEffect, polymerForces, potableSteps, rustingTubes, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
+import { alphaScattering, aluminiumCell, rfDistances, sodiumShells, strongWeakAcid, twoAtomModels, catalystProfile, chainLengthTrends, firstAlkanes, greenhouseEffect, polymerForces, potableSteps, rustingTubes, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
 import { antibodySpecific, outputOverTwoDays, phagocytosisStages, solarSystem } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
 import { chemistryStateChanges, ionBallStick, ionCountModel, agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
 import { glucoseIntoCells, alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
-import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { barMagnetField, solenoidField, wireField, addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
 import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
@@ -524,8 +524,12 @@ export const gcseLearnPhotos = {
     note: "The weight of the masses stretches this spring. The stretched spring has energy in its elastic potential energy store."},
   "p6-types": {after: 1, id: "transverse-wave-on-a-string", title: "A wave on a string",
     note: "This string vibrates up and down so quickly that it looks blurred. The vibrations are at right angles to the length of the string, so the wave is transverse."},
-  "c4-strong": {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
+  "c4-strong": [
+    {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
     note: "Hydrochloric acid is a strong acid because it ionises completely in water. The label has two hazard symbols. The one on the left means corrosive."},
+    {after: 4, id: "lake-with-ph-labels", title: "The pH of a lake",
+      note: "The labels show the pH of the water in 1990 and today. They are example values, not measurements of this lake."}
+  ],
   "c2-polymers": {after: 1, id: "broccoli-in-plastic-film", title: "A polymer we use every day",
     note: "The clear film around this broccoli is made of a polymer. Its very long molecules make it a solid at room temperature."},
   "c9-footprint": {after: 1, id: "household-recycling-boxes", title: "Recycling from a home",
@@ -852,7 +856,9 @@ export const gcseLearnPhotos = {
     {after: 0, build: heatingWaterAluminium},
     {after: 3, build: specificHeatApparatus},
     {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
-      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
+      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
+    {after: 4, id: "boulder-with-temperature-labels", title: "A boulder on a sunny day",
+      note: "Boulders at the Giant's Causeway. The mass and the temperatures are example values for these questions."}
   ],
   "p8-solar": [{after: 0, build: solarSystem}, {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
     note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."}],
@@ -903,7 +909,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
     {after: 2, id: "seedling-conditions-packet-and-bottle", title: "Controlling conditions for seedlings",
-    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."}
+    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."},
+    {after: 3, id: "fish-tank-with-water-labels", title: "Conditions in a fish tank",
+      note: "The labels show the temperature, the pH and the dissolved oxygen of the water. They are example values for these questions."}
   ],
   "b7-adapt": [
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
@@ -1030,6 +1038,11 @@ export const gcseLearnPhotos = {
 
 // Forces and waves drawings. Each goes before any photograph that follows the same part.
 const rateDrawings = {
+  "c1-model": [{after: 1, build: alphaScattering}, {after: 1, build: twoAtomModels}],
+  "c1-shells": [{after: 1, build: sodiumShells}],
+  "c4-strong": [{after: 2, build: strongWeakAcid}],
+  "c4-alu": [{after: 1, build: aluminiumCell}],
+  "c8-chroma": [{after: 3, build: rfDistances}],
   "c7-crude": [{after: 2, build: firstAlkanes}],
   "c7-props": [{after: 0, build: chainLengthTrends}],
   "c2-polymers": [{after: 1, build: polymerForces}],
@@ -1046,7 +1059,11 @@ const rateDrawings = {
   "c3-moles": [{after: 2, build: moleRoutes}],
   "c3-eqmoles": [{after: 2, build: massByRatio}],
   "c3-limiting": [{after: 2, build: limitingParticles}],
-  "c3-conc": [{after: 2, build: concentrationBeakers}],
+  "c3-conc": [
+    {after: 2, build: concentrationBeakers},
+    {after: 4, id: "pool-with-chlorine-labels", title: "A swimming pool",
+      note: "The labels show the volume of the water and the concentration of chlorine that is needed. The volume is an example value for these questions."}
+  ],
   "c6-rate": [{after: 2, build: rateGraph}],
   "c6-factors": [{after: 1, build: surfaceAreaCubes}],
   "c6-collision": [{after: 0, animation: "collision-energy"}, {after: 2, build: concentrationCollisions}],
@@ -1055,6 +1072,9 @@ const rateDrawings = {
   "c6-lechat": [{after: 3, build: pressureEquilibrium}]
 };
 const physicsDrawings = {
+  "p4-model": [{after: 2, build: alphaScattering}, {after: 2, build: twoAtomModels}],
+  "p7-fields": [{after: 0, build: barMagnetField}],
+  "p7-electro": [{after: 0, build: wireField}, {after: 1, build: solenoidField}],
   "p5-freebody": [{after: 0, build: carFreeBody}, {after: 2, build: resolveForce}],
   "p5-terminal": [{after: 1, build: fallingForces}, {after: 3, build: skydiverGraph}],
   "p5-springs": [{after: 3, build: springGraph}],
@@ -1073,11 +1093,19 @@ const physicsDrawings = {
   ],
   "p5-work": [{after: 2, build: workDoneBox}],
   "p6-infrared": [{after: 2, build: leslieCube}],
-  "p6-wavespeed": [{after: 1, build: waveSpeed}],
+  "p6-wavespeed": [
+    {after: 1, build: waveSpeed},
+    {after: 4, id: "bay-waves-with-wavelength-label", title: "Waves coming into a bay",
+      note: "The arrow goes from one wave to the next. This distance is the wavelength. The value is an example for these questions."}
+  ],
   "p5-accel": [{after: 4, build: accelerationGraph}],
   "p5-newton1": [{after: 0, build: balancedMotion}],
   "p5-newton": [{after: 2, build: forceAndMass}],
-  "p5-speed": [{after: 3, build: distanceTimeGraph}],
+  "p5-speed": [
+    {after: 3, build: distanceTimeGraph},
+    {after: 5, id: "hill-path-with-distance-labels", title: "A path up a hill",
+      note: "The labels show the distance along the path. The distances are example values for these questions."}
+  ],
   "p5-stopping": [{after: 2, build: rulerDrop}],
   "p5-vectors": [{after: 0, build: vectorArrows}],
   "p5-accelrp": [{after: 0, build: trolleySetup}],

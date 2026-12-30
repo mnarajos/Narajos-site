@@ -260,6 +260,32 @@ try {
     }
   }
 
+  // 6. The time-lapse of a single run plays for people who have not asked for reduced motion, and can be skipped.
+  {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = []; p.on('pageerror', e => errors.push(e.message));
+    await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await p.goto(site.base + PAGE);
+    await p.locator('#levels button[data-level="1"]').click();
+    await p.locator('#run').click();
+    await p.waitForFunction(() => /Year 2 of 10/.test(document.querySelector('#scenecap').textContent));
+    assert.equal(await p.locator('#headline').innerText(), '', 'the result waits until the years have played');
+    assert.equal(await p.locator('#after').isVisible(), false);
+    await p.locator('#run').click(); // pressing Run again while it plays does not start another run
+    await p.locator('#skip').click();
+    assert.match(await p.locator('#headline').innerText(), /Run 1: .*5\.75 pairs/s);
+    assert.match(await p.locator('#after').innerText(), /Run it 2 more times/);
+    await p.locator('#run').click();
+    await p.locator('button[data-step="1"]').click(); // leaving the step stops the time-lapse
+    await p.waitForTimeout(1500);
+    assert.match(await p.locator('#task-h').innerText(), /Run it 20 times/);
+    await p.locator('button[data-step="0"]').click();
+    await p.reload();
+    assert.equal(await p.locator('#compare .runs li').count(), 2, 'a run left part-way still counts and shows its result');
+    assert.deepEqual(errors, []);
+    await p.close();
+  }
+
   // 4. Saving failure is reported.
   {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });

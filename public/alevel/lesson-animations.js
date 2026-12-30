@@ -7,10 +7,12 @@
  "use strict";
  const placements = {
   // Above "Two routes down a concentration gradient" and "A carrier changes shape".
-  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein"],
+  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein", "membrane-glucose-carrier"],
   // Above "Glucose absorption in the ileum" in the Key idea of Active transport and co-transport
   // ("key": a step-by-step lesson's Key idea figure), and above "Sodium–glucose co-transport" (Absorption in the ileum).
   "a2/active/key": ["membrane-cotransport-ileum"],
+  // "step2": above the still figure in the lesson step "How the carrier works" (steps count from 0).
+  "a2/active/step2": ["membrane-active-transport"],
   "a3/absorption/0": ["membrane-cotransport-ileum"],
   // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).

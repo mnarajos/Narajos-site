@@ -1,5 +1,9 @@
 # Static scientific diagram audit
 
+## 30 December 2026: GCSE Chemistry and Physics, drawings a photograph cannot replace
+
+46 GCSE Chemistry and Physics Learn lessons had no drawing. Only those where the idea cannot be seen in a photograph were drawn: alpha scattering and the plum pudding and nuclear models (c1-model, p4-model), sodium's shells (c1-shells), strong and weak acids (c4-strong), the aluminium cell (c4-alu), measuring for Rf (c8-chroma), the field of a bar magnet (p7-fields), and the fields of a wire and a solenoid (p7-electro). Alpha paths are calculated from repulsion by a point nucleus; the nucleus is not to scale. The other lessons keep their photographs.
+
 ## 30 December 2026: glucose movement figure (A-level, Human Biology, GCSE)
 
 Changed at the owner's request: glucose and water now have different wavy arrows, each process is named, membrane sides are labelled and glucose is a hexagon. Placed on the A-level homeostasis page, the Human Biology lesson on low and high blood glucose, and (GCSE wording) the GCSE lesson on controlling blood glucose.
@@ -5885,6 +5889,8 @@ A new basename-only scan on main `ebb1b4a3`, before this entry, found **167 unma
 | `membrane-simple-diffusion` | A-level a2/diffusion/0; movement through the bilayer | Not reviewed — context/source verification remains. |
 | `membrane-channel-protein` | A-level a2/diffusion/0 and Human Biology membrane-transport teaching; channel-mediated diffusion | Not reviewed — context/source verification remains. |
 | `membrane-cotransport-ileum` | A-level a2/active Key idea and a3/absorption/0; sodium–glucose co-transport in the ileum (potassium omitted, one sodium ion per glucose shown; names and process labels are on the proteins, the numbered explanation is in the caption; blood flow carries glucose away; each step is shown alone with the rest blurred before all three run together) | Not reviewed — context/source verification remains. |
+| `membrane-glucose-carrier` | A-level a2/diffusion/0 and Human Biology f170/1.1.4; facilitated diffusion of glucose through carrier proteins (binding, then shape change, then release; only the net movement is shown until the concentrations are equal, then movement both ways; the owner accepted this simplification on 30 December 2026) | Not reviewed — context/source verification remains. |
+| `membrane-active-transport` | A-level a2/active (step "How the carrier works") and Human Biology f170/1.1.4; active transport of sodium ions out of a cell through carrier proteins (Na⁺ binds, ATP binds, ATP hydrolysed, shape change, release); potassium ions not shown and one Na⁺ per ATP, both simplifications | Not reviewed — context/source verification remains. |
 | `osmosis-utube-ks5` | A-level osmosis theory/Exam Skills/Learn movement and Human Biology membrane transport; water-potential terminology | Not reviewed — context/source verification remains. |
 | `osmosis-red-blood-cells-ks5` | A-level osmosis Learn cells and a2/osmosis/1 recap; animal-cell comparison | Not reviewed — context/source verification remains. |
 | `osmosis-plant-cells-ks5` | A-level osmosis Learn cells, a2/osmosis/1 recap and a2/osmchain/1; plant-cell comparison | Not reviewed — context/source verification remains. |
@@ -8750,3 +8756,9 @@ Dictionary pictures retaken: "oviduct" (now the anatomy figure) and "trachea (in
 - Replaced the drawn "two kinds of evidence" figure with a labelled, traced barium swallow and a separate symptom card. Added three labelled CT views of a large hiatus hernia as their own lesson step.
 - Removed the unused reflux daily-life drawing; the lesson already shows photographs.
 - Limit: the tracing was drawn by eye from the Radiopaedia images and has not been checked by a radiologist.
+
+## Hiatus hernia scans: less to read (30 December 2026)
+
+- Owner feedback: the labelling is good and the see-through colour coding is liked, but labels that explain (for example that gas is black), long or avoidable label lines and lines crossing structures add load.
+- The four scan figures now use one or two word labels placed on or beside the structure, with no label lines, and one colour per structure across all views.
+- Second round of owner feedback, same day: left and right shown as a circled R and L; the oesophagus, hernia and stomach drawn as one continuous tube with fading colours and no dividing lines, with dashed lines carrying the oesophagus up towards the neck; "R lung" and "L lung"; captions name the plane (axial, coronal, sagittal); aorta, pulmonary artery and vena cava shaded where each view shows them.
