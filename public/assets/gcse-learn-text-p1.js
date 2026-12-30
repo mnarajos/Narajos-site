@@ -52,7 +52,8 @@ export const gcseLearnTextP1 = {
    ["Rising", "When an object is thrown upwards, energy is transferred from its kinetic store to its gravitational potential store. So the object slows down as it gains height. In the video below, a person swings on a rope into a net. As they swing upwards, energy is transferred from their kinetic store to their gravitational potential store. When they swing back down, energy is transferred back to their kinetic store."],
    ["Conservation of energy", "Energy cannot be created or destroyed. It is only transferred. If we ignore air resistance, the energy lost from one store equals the energy gained by the other."],
    ["Worked example", "A 3 kg ball falls 20 m. How fast is it moving when it lands?\nEp = m g h\nEp = 3 × 10 × 20 = 600 J\nThis energy is transferred to the kinetic store.\nEk = ½ m v²\nRearrange: v² = ⟦2 × Ek|m⟧\nv² = ⟦2 × 600|3⟧ = 400\nv = 20 m/s"],
-   ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."]
+   ["Air resistance", "In real life, some energy is transferred to the thermal store of the air and the object. So the kinetic energy gained is a little less."],
+   ["Values from a photo", "The photo below shows a waterfall. The labels give the height of the top and of the pool. 2 kg of water falls from the top to the pool. How much energy is transferred to its kinetic store, if air resistance is ignored?\nEp = m g h\nHeight fallen = 10 − 0 = 10 m\nEp = 2 × 10 × 10\nEp = 200 J\nSo 200 J is transferred to the kinetic store."]
   ],
   watch: "Energy is not 'used up'. It is transferred to other stores, and the total stays the same.",
   take: [
@@ -661,7 +662,8 @@ export const gcseLearnTextP1 = {
    ["The unit of power", "Power is measured in watts (W). A power of 1 watt is an energy transfer of 1 joule per second. So a 40 W lamp transfers 40 J every second. 1 kW is 1000 W. The photo below shows the marking on another lamp."],
    ["Calculating power", "power = energy transferred ÷ time, or P = E ÷ t. Also power = work done ÷ time, or P = W ÷ t. Both equations are on the equation sheet. For example, a motor transfers 1200 J in 60 s.\nP = ⟦E|t⟧\nP = ⟦1200|60⟧\nP = 20 W"],
    ["Comparing two motors", "Two motors lift the same load to the same height. So they do the same work. The motor that takes less time has the greater power. The bar chart below shows two motors that each do 1000 J of work."],
-   ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P × t\nE = 2000 × 90\nE = 180 000 J"]
+   ["Calculating the energy", "You can also find the energy transferred. For example, a 2000 W kettle is switched on for 90 s. The time must be in seconds.\nP = ⟦E|t⟧\nRearrange: E = P × t\nE = 2000 × 90\nE = 180 000 J"],
+   ["Power to climb", "The photo below shows a bay. The labels give two heights above sea level. A walker of mass 50 kg climbs from the beach to the cliff-top path in 500 s. What is the useful power of the walker?\nHeight gained = 90 − 5 = 85 m\nEp = m g h\nEp = 50 × 10 × 85 = 42 500 J\nP = ⟦E|t⟧\nP = ⟦42 500|500⟧\nP = 85 W"]
   ],
   watch: "Change minutes to seconds, and kilowatts to watts, before you calculate. A motor with more power does not do more work. It does the work in less time.",
   take: [

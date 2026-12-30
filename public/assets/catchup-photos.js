@@ -94,6 +94,8 @@ const photos = {
   "person-on-stone-columns": ["", "", "author", 960, 1280, "A person with a backpack stands on top of a tall stack of stone columns, with a blue sky and a grassy cliff behind."],
   "basalt-columns-causeway": ["", "", "author", 1280, 960, "Rows of tall, straight stone columns with flat tops beside the sea."],
   "town-and-fields-from-above": ["", "", "author", 960, 1280, "A view from a high wall over roofs, a town among trees, mown fields crossed by paths, and mountains behind."],
+  "waterfall-with-height-labels": ["", "", "author", 1280, 960, "A waterfall drops over a rock ledge into a pool. A label at the top reads top: 10 m. A label at the pool reads pool: 0 m. A person walks on the rocks beside it."],
+  "bay-with-height-labels": ["", "", "author", 1280, 960, "A bay with a stony beach and a small house below a high grassy cliff. A label on the cliff reads cliff-top path: 90 m. A label on the beach reads beach: 5 m."],
   "shells-in-rock": ["", "", "author", 1024, 960, "A rough, pale brown rock with a ribbed shell and curved pieces of other shells set into it."],
   "seedlings-under-purple-lamp": ["", "", "author", 960, 1280, "Small green seedlings in a tray of dark compost, lit by purple light."],
   "intestine-stitched-practice": ["", "", "author", 1208, 832, "A loop of grey, see-through animal intestine pinned to a cork board. A small group of green stitches holds it together. Thin lines fan out across the pale tissue attached to it."],

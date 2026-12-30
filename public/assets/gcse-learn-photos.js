@@ -204,7 +204,9 @@ export const gcseLearnPhotos = {
   "p1-power": [
     {after: 1, id: "filament-lamp-60-watt", title: "The power of a lamp",
       note: "The marking on the glass includes 230 V and 60 W. So the power of this lamp is 60 W."},
-    {after: 3, build: powerTwoMotors}
+    {after: 3, build: powerTwoMotors},
+    {after: 5, id: "bay-with-height-labels", title: "Two heights above sea level",
+      note: "The labels show the height of the beach and of the cliff-top path. The heights are example values for these questions."}
   ],
   "p2-mains": [
     {after: 0, build: directAlternating},
@@ -917,7 +919,9 @@ export const gcseLearnPhotos = {
   ],
   "p1-kegpe": [
     {after: 0, animation: "own-zip-wire-ride"},
-    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"},
+    {after: 5, id: "waterfall-with-height-labels", title: "The height of a waterfall",
+      note: "A waterfall in Wales. The labels show the height of the top and of the pool. The heights are example values for these questions."}
   ],
   "p6-uses": [
     {after: 1, id: "goldstone-dish-antenna", title: "A dish that sends and receives microwaves",
