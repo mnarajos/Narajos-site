@@ -1,5 +1,9 @@
 # Static scientific diagram audit
 
+## 30 December 2026: glucose movement figure (A-level, Human Biology, GCSE)
+
+Changed at the owner's request: glucose and water now have different wavy arrows, each process is named, membrane sides are labelled and glucose is a hexagon. Placed on the A-level homeostasis page, the Human Biology lesson on low and high blood glucose, and (GCSE wording) the GCSE lesson on controlling blood glucose.
+
 ## 28 December 2026: rates and equilibrium drawings (GCSE Chemistry Learn)
 
 Six still drawings and one looping animation in six lessons (c6-rate, c6-factors, c6-collision, c6-catalysts, c6-reversible, c6-lechat): gas volume against time in three stages with the initial rate named; one 2 cm cube against eight 1 cm cubes; slow and fast collisions (animation, faster particles collide first and are then bonded); low and high concentration; reaction profile with and without a catalyst; forward and reverse rates meeting; pressure and the ammonia equilibrium. Viewed on phone-width screens and revised from the site owner's feedback. Graph data are made up and particle drawings are not to scale.
