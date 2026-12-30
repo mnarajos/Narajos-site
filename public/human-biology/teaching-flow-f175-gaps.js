@@ -61,7 +61,7 @@
     ]),
     ask("x-cortical", mc("x-cortical", "Link", "Why does the cortical reaction matter after one sperm fuses with the oocyte?", 0,
       "It blocks an additional sperm from contributing another set of chromosomes.",
-      [["It releases enzymes that let the first sperm in.", "That is the acrosome reaction, which happens before fusion."],
+      [["It releases the enzymes that let the first sperm get through the zona.", "That is the acrosome reaction, which happens before fusion."],
        ["It makes the zygote implant immediately.", "Implantation happens days later, as a blastocyst."],
        ["It doubles the chromosomes in the oocyte.", "It prevents extra chromosomes being added by more sperm."]],
       "A second sperm could add another set of chromosomes. Blocking that extra contribution helps maintain the usual number. It cannot correct a chromosome-number error already present in a gamete.",
