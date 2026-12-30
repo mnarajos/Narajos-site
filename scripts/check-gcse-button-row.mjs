@@ -44,7 +44,10 @@ try {
     assert(await page.locator('#hintbox').isVisible(), type + ': hint appears');
     assert((await page.locator('#hintbox').innerText()).length > 20, type + ': hint has text');
     // The hint opens under the help row, beside the button that was pressed (owner decision, 24 December 2026).
-    assert(await page.evaluate(() => document.querySelector('#hintbox').getBoundingClientRect().top >= document.querySelector('#qf .actions').getBoundingClientRect().bottom - 1), type + ': hint opens under the help row');
+    assert(await page.evaluate(() => document.querySelector('#hintbox').getBoundingClientRect().top >= document.querySelector('#hint').parentElement.getBoundingClientRect().bottom - 1), type + ': hint opens under the help row');
+    // Only Check stays in the bar at the bottom of the screen, so the bar covers little of a phone (docs/course-skin-standard.md).
+    assert.equal(await page.locator('#qf .actions .help-hint').count(), 0, type + ': Hint, Reteach and Show answer are not in the bar');
+    assert(await page.evaluate(() => document.querySelector('#qf > .actions').getBoundingClientRect().height) <= 90, type + ': the bar holds one button');
     assert.equal(await page.locator('#help-answer').isHidden(), true, type + ': Show answer not offered straight after Hint');
     await page.evaluate(two => { const cur = window.__k.L().cur; cur.hintAt = Date.now() - 11000; if (two) cur.wrongs = 2; window.__k.ev('offerAnswer(L.cur)'); }, TWO_WRONG.has(type));
     await page.locator('#help-answer').waitFor({state: 'visible', timeout: 4000});
