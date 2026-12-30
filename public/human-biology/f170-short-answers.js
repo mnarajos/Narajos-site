@@ -357,4 +357,85 @@ var physiologyShares = {
 if (byId["xp-f170-2-1-1"]) byId["xp-f170-2-1-1"].stem = "A healthy person's pulse rate is measured twice and the two results are different. State two reasons why this might happen.";
 /* This question asks for two features and lists three, so any two are enough. */
 if (byId["lp-f170-rod-features"]) Object.assign(byId["lp-f170-rod-features"], { tariff: 2, tariffNote: "any two of these features, each with how it helps." });
+
+/* Marks for the older written questions on control systems and microorganisms (topics 3 and 4), set in the same way.
+   [marks, how they are shared, points needed] is given where the question asks for fewer or more things than there are points. */
+var systemsShares = {
+ "xp-f170-4-1-3": [1, "any one limitation."],
+ "lp-f170-type2-lifestyle": [2, "any two of these changes, each with its reason."],
+ "lp-f170-capsule-infection": [2, "any two of these ways."]
+};
+[
+ "endo-closed-loop",
+ "endo-menopause",
+ "micro-aseptic",
+ "micro-fungus",
+ "micro-probiotics",
+ "f170-phage-entry-evidence",
+ "xp-f170-3-1-1",
+ "xp-f170-3-1-2",
+ "xp-f170-3-3-1",
+ "xp-f170-3-3-2",
+ "xp-f170-3-3-3",
+ "xp-f170-4-1-1",
+ "xp-f170-4-1-2",
+ "xp-f170-4-1-3",
+ "lp-f170-beta-blocker-run",
+ "lp-f170-gamete-patterns-evolved",
+ "lp-f170-type2-lifestyle",
+ "lp-f170-capsule-infection",
+ "lp-f170-semen-parts",
+ "lp-f170-plane-scan-choice",
+ "lp-f170-later-balanced",
+ "lp-f170-sensor-check",
+ "lp-f170-sensor-lag-graph",
+ "lp-f170-cord-virus",
+ "lp-f170-tumour-size",
+ "lp-f170-semen-two-men",
+ "lp-f170-miscarriage-claim",
+ "lp-f170-capsule-enzyme",
+ "lp-f170-old-man-cold",
+ "lp-f170-variation-answer",
+ "lp-f170-pregnant-no-egg",
+ "lp-f170-insulin-not-exercise",
+ "f170-fungal-pore-consequences",
+ "endo-ms-myelin-v2",
+ "endo-menopause-v2",
+ "micro-virus-v3",
+ "micro-aseptic-v2",
+ "micro-microbiota-v3",
+ "p-endo-insulin-loop-challenge",
+ "p-endo-type1-challenge",
+ "p-endo-reflex-arc-challenge",
+ "p-endo-brain-challenge",
+ "p-endo-gametes-challenge",
+ "p-endo-repro-hormones-challenge",
+ "p-endo-menopause-challenge",
+ "p-micro-gram-challenge",
+ "p-micro-hypha-challenge",
+ "p-micro-aseptic-challenge",
+ "p-micro-culture-phases-challenge",
+ "p-micro-virus-challenge",
+ "p-micro-microbiota-challenge",
+ "var-f170-microbiota-mechanism",
+ "var2-f170-type1-written",
+ "var2-f170-thyroxine-written",
+ "var2-f170-periodic-continuous",
+ "var3-f170-csf-written",
+ "f170-autonomic-exercise-case",
+ "f170-periodic-continuous-explain",
+ "f170-pill-hormone-case",
+ "f170-agar-broth-compare",
+ "f170-contaminated-plate-case"
+].forEach(function (id) {
+ var q = byId[id], e = systemsShares[id];
+ if (!q || q.tariff || q.marks) return;
+ q.unlisted = true;
+ q.tariff = e ? e[0] : q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = e ? e[1] : "one for each point.";
+ if (e && e[2]) q.needPoints = e[2];
+});
+if (byId["micro-aseptic"]) byId["micro-aseptic"].stem = "State TWO reasons aseptic technique is important during a bacterial culture investigation.";
+/* The two effects are asked for separately, so each has its own mark. */
+if (byId["var2-f170-thyroxine-written"]) byId["var2-f170-thyroxine-written"].stem = "A person's thyroid gland makes too little thyroxine. Predict the effect on their metabolic rate, and give one symptom.";
 })();
