@@ -32,6 +32,10 @@ export const gcseEquations = {
   momentum: {result: ["momentum", "p", "kilogram metres per second (kg m/s)"], terms: [["mass", "m", "kilograms (kg)"], ["velocity", "v", "metres per second (m/s)"]]},
   wave: {result: ["wave speed", "v", "metres per second (m/s)"], terms: [["frequency", "f", "hertz (Hz)"], ["wavelength", "λ", "metres (m)"]]},
   motor: {result: ["force", "F", "newtons (N)"], terms: [["magnetic flux density", "B", "tesla (T)"], ["current", "I", "amps (A)"], ["length", "l", "metres (m)"]]},
+  // KS3 equations are in words only.
+  ks3speed: {over: true, result: ["average speed", "", "metres per second (m/s)"], terms: [["total distance", "", "metres (m)"], ["total time", "", "seconds (s)"]]},
+  ks3work: {result: ["work done", "", "joules (J)"], terms: [["force", "", "newtons (N)"], ["distance moved", "", "metres (m)"]]},
+  ks3moment: {result: ["moment", "", "newton metres (N m)"], terms: [["force", "", "newtons (N)"], ["distance from the pivot", "", "metres (m)"]]},
   period: {over: true, result: ["period", "T", "seconds (s)"], terms: [["1", "1"], ["frequency", "f", "hertz (Hz)"]]},
   powertime: {over: true, result: ["power", "P", "watts (W)"], terms: [["energy transferred", "E", "joules (J)"], ["time", "t", "seconds (s)"]]},
   powerwork: {over: true, result: ["power", "P", "watts (W)"], terms: [["work done", "W", "joules (J)"], ["time", "t", "seconds (s)"]]},
