@@ -37,10 +37,11 @@ export const gcseLearnTextP6 = {
  "p6-wavespeed": {
   idea: "The wave speed is how fast the wave travels. It is the frequency multiplied by the wavelength.",
   parts: [
-   ["The equations", "wave speed = frequency × wavelength. In symbols, v = f λ. Wave speed is in m/s, frequency in Hz and wavelength in m. Wave speed can also be found from distance ÷ time."],
+   ["The equations", "wave speed = frequency × wavelength. In symbols:\nv = f λ\nv is wave speed, in metres per second (m/s)\nf is frequency, in hertz (Hz)\nλ is wavelength, in metres (m)\nWave speed can also be found from distance ÷ time."],
    ["Worked example", "A wave has a frequency of 4 Hz and a wavelength of 3 m. What is its speed?\nwave speed = frequency × wavelength\nwave speed = 4 × 3\nwave speed = 12 m/s\nIf the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
    ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
-   ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."]
+   ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."],
+   ["Values from a photo", "The photo below shows waves coming into a bay. The label gives the distance from one wave to the next. 12 waves pass a rock in 120 s. What is the wave speed?\nv = f λ\nf = ⟦number of waves|time⟧\nf = ⟦12|120⟧ = 0.1 Hz\nwavelength (λ) = 40 m\nv = 0.1 × 40\nv = 4 m/s"]
   ],
   watch: "Check the units. Change kilohertz or megahertz into hertz, and centimetres into metres.",
   take: [

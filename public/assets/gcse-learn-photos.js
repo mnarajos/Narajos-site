@@ -852,7 +852,9 @@ export const gcseLearnPhotos = {
     {after: 0, build: heatingWaterAluminium},
     {after: 3, build: specificHeatApparatus},
     {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
-      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
+      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
+    {after: 4, id: "boulder-with-temperature-labels", title: "A boulder on a sunny day",
+      note: "Boulders at the Giant's Causeway. The mass and the temperatures are example values for these questions."}
   ],
   "p8-solar": [{after: 0, build: solarSystem}, {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
     note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."}],
@@ -1073,11 +1075,19 @@ const physicsDrawings = {
   ],
   "p5-work": [{after: 2, build: workDoneBox}],
   "p6-infrared": [{after: 2, build: leslieCube}],
-  "p6-wavespeed": [{after: 1, build: waveSpeed}],
+  "p6-wavespeed": [
+    {after: 1, build: waveSpeed},
+    {after: 4, id: "bay-waves-with-wavelength-label", title: "Waves coming into a bay",
+      note: "The arrow goes from one wave to the next. This distance is the wavelength. The value is an example for these questions."}
+  ],
   "p5-accel": [{after: 4, build: accelerationGraph}],
   "p5-newton1": [{after: 0, build: balancedMotion}],
   "p5-newton": [{after: 2, build: forceAndMass}],
-  "p5-speed": [{after: 3, build: distanceTimeGraph}],
+  "p5-speed": [
+    {after: 3, build: distanceTimeGraph},
+    {after: 5, id: "hill-path-with-distance-labels", title: "A path up a hill",
+      note: "The labels show the distance along the path. The distances are example values for these questions."}
+  ],
   "p5-stopping": [{after: 2, build: rulerDrop}],
   "p5-vectors": [{after: 0, build: vectorArrows}],
   "p5-accelrp": [{after: 0, build: trolleySetup}],

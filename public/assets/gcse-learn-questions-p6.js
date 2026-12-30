@@ -60,7 +60,7 @@ export const gcseLearnQuestionsP6 = {
    ["Seconds", "Seconds measure time."],
    ["Newtons", "Newtons measure force."]],
   parts: [
-   ["What is the wave speed equation?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
+   ["What is the wave speed equation?", "v = f λ", "Wave speed is frequency multiplied by wavelength.",
     ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
     ["v = f + λ", "You multiply the frequency by the wavelength."],
     ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
@@ -69,13 +69,17 @@ export const gcseLearnQuestionsP6 = {
     ["7 m/s", "You added the numbers."],
     ["0.4 m/s", "You divided the wavelength by the frequency."]],
    ["How do you find wavelength from speed and frequency?", "λ = ⟦v|f⟧", "Rearrange v = f λ.",
-    ["λ = v × f", "That gives a speed."],
+    ["λ = v f", "That gives a speed."],
     ["λ = ⟦f|v⟧", "This is upside down."],
     ["λ = v − f", "You divide the speed by the frequency."]],
    ["What decides the speed of a wave in a medium?", "The medium", "The speed depends on the medium and not on the frequency.",
     ["The frequency", "The speed does not depend on the frequency."],
     ["The amplitude", "The speed does not depend on the amplitude."],
-    ["The colour", "The speed depends on the medium."]]
+    ["The colour", "The speed depends on the medium."]],
+   ["Use the wavelength on the photo of the bay. On another day the wavelength is the same, and 9 waves pass the rock in 60 s. What is the wave speed?", "6 m/s", "f = ⟦9|60⟧ = 0.15 Hz. v = f λ = 0.15 × 40 = 6 m/s.",
+    ["360 m/s", "This uses 9 as the frequency. Frequency is the number of waves in one second, so divide 9 by 60 first."],
+    ["267 m/s", "This uses 60 ÷ 9 as the frequency. Divide the number of waves by the time."],
+    ["4 m/s", "This is the speed when 12 waves pass in 120 s. Here the frequency is higher."]]
   ],
   apply: ["A sound wave of speed 330 m/s has a frequency of 660 Hz. What is the wavelength?", "0.5 m", "v = f λ, so λ = ⟦v|f⟧ = ⟦330|660⟧ = 0.5 m.",
    ["2 m", "You divided the frequency by the speed."],
@@ -83,7 +87,7 @@ export const gcseLearnQuestionsP6 = {
    ["990 m", "You added the numbers."]]
  },
  "p6-waverp": {
-  prior: ["What equation links wave speed, frequency and wavelength?", "v = f × λ", "Wave speed is frequency multiplied by wavelength.",
+  prior: ["What equation links wave speed, frequency and wavelength?", "v = f λ", "Wave speed is frequency multiplied by wavelength.",
    ["v = ⟦f|λ⟧", "You multiply the frequency by the wavelength."],
    ["v = f + λ", "You multiply the frequency by the wavelength."],
    ["v = ⟦λ|f⟧", "You multiply the frequency by the wavelength."]],
@@ -336,10 +340,10 @@ export const gcseLearnQuestionsP6 = {
     ["A wire heats up as current flows", "That is a heating effect."],
     ["A wire becomes shiny and smooth", "That is not the effect."],
     ["A wire stops conducting current", "That is not the effect."]],
-   ["Which equation gives the force on a wire in a field?", "F = B × I × l", "Force is flux density multiplied by current multiplied by length.",
-    ["F = ⟦B|I × l⟧", "You multiply the three quantities together."],
+   ["Which equation gives the force on a wire in a field?", "F = B I l", "Force is flux density multiplied by current multiplied by length.",
+    ["F = ⟦B|I l⟧", "You multiply the three quantities together."],
     ["F = B + I + l", "You multiply the three quantities together."],
-    ["F = m × a", "That is Newton's second law."]]
+    ["F = m a", "That is Newton's second law."]]
   ],
   apply: ["No current flows in a wire in a magnetic field. What is the force?", "Zero", "The motor effect needs a current.",
    ["Maximum", "Without current there is no force."],
@@ -373,10 +377,10 @@ export const gcseLearnQuestionsP6 = {
     ["1.5 N", "You left out the length."],
     ["30 N", "Check the length. It is 0.2 m, not 20 m."]]
   ],
-  apply: ["A wire of length 25 cm carries a current of 2 A at right angles to a magnetic field. The force on the wire is 0.1 N. What is the magnetic flux density?", "0.2 T", "F = B I l, so B = ⟦F|I × l⟧. Change 25 cm to 0.25 m. B = ⟦0.1|2 × 0.25⟧ = 0.2 T.",
+  apply: ["A wire of length 25 cm carries a current of 2 A at right angles to a magnetic field. The force on the wire is 0.1 N. What is the magnetic flux density?", "0.2 T", "F = B I l, so B = ⟦F|I l⟧. Change 25 cm to 0.25 m. B = ⟦0.1|2 × 0.25⟧ = 0.2 T.",
    ["0.002 T", "You did not change 25 cm to metres."],
-   ["0.05 T", "You multiplied the numbers. Divide the force by I × l."],
-   ["5 T", "You divided I × l by the force."]]
+   ["0.05 T", "You multiplied the numbers. Divide the force by I l."],
+   ["5 T", "You divided I l by the force."]]
  },
  "p7-motors": {
   prior: ["What is the motor effect?", "A force on a wire that carries a current in a magnetic field", "The magnet and the wire exert a force on each other.",
