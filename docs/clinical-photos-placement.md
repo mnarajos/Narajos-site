@@ -159,6 +159,7 @@ Photos left out, because the text they illustrated was replaced and no current s
 |---|---|---|
 | bp-good-practice, bp-two-mistakes | F171 `4.1.goodpractice`, step "Blood pressure, BMI and temperature" | Yes |
 | reception-overheard | F171 `5.3`, step "What could the recipient learn about a person?" | Yes |
+| lab-bench-hazards | F173 `4.2.skills`, step "Variables, contamination and safety" | Yes |
 | physiotherapy-parallel-bars | F171 `2.2.therapies`, step "What can exercise add?" | Yes |
 
 The two blood pressure images are cropped to the patient. In the full images the stethoscope joins the hand pump and has no chest piece, and there is no pressure gauge. Do not use the uncropped versions.
