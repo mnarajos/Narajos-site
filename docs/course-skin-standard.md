@@ -123,7 +123,7 @@ Text is `#e8ecef`, quieter text `#a9b4be`. Filled buttons use the light accent w
 | Borders | `#3f5866` | `#3a444c` | `#364345` | `#34455c` |
 | Main colour | `#f0b257` | Biology `#a9cf5c`, Chemistry `#b8a4f0`, Physics `#86b8f7` | `#5ccfc4` | `#9db8e8` |
 | Second colour | `#f3a27c` | Biology `#e0b487`, Chemistry `#7cc8e4`, Physics `#63cfda` | `#e6b450` | `#f39a72` |
-| Header | The light-mode main colour, white text | The same | The same | The same |
+| Header (white text) | `#8a4300` | Biology `#47640f`, Chemistry `#5b3f9e`, Physics `#0b4f9c` | `#28584a` (sampled from the turtle photograph) | `#263750` |
 
 ## Not yet decided
 

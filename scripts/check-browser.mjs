@@ -1044,6 +1044,22 @@ try{
  assert.equal(await inhibitionTable.locator("tbody tr").count(),12);
  await navPage.setViewportSize({width:390,height:844});
  assert((await inhibitionTable.boundingBox()).width<=390,"Enzyme Inhibition data table is wider than the phone");
+ // Questions tab: a still figure beside one question; both boards share the set.
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&view=questions");
+ assert.equal(await navPage.locator(".board-seg [aria-current]").innerText(),"OCR A");
+ assert(await navPage.locator("#ask-panel").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ await navPage.locator("#tasks .opt",{hasText:"It denatures the enzyme"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/does not denature the enzyme/);
+ assert(await navPage.locator('#tasks .rt-row button[data-act="teach"]').isVisible(),"Reteach is offered from the start");
+ await navPage.locator("#tasks .opt",{hasText:"It binds to the active site"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.locator('#tasks button[data-area="further"]').click();
+ await navPage.locator("#ask-sub").press("End");
+ assert.match(await navPage.locator("#ask-read").innerText(),/0\.98 AU.*0\.93 AU/);
+ await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-v1"));
+ await navPage.locator('.tab[data-view="model"]').click();
+ assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#btn-run").isVisible());
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
  // Exercise the terminal reaction independently of random particle timing.
