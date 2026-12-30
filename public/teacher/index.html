@@ -100,12 +100,15 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ans .points{margin:0;padding:0;list-style:none;font-weight:700}.ans .points li{padding-left:1.05em;position:relative;margin:.12em 0}.ans .points li::before{content:"";position:absolute;left:.15em;top:.55em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.55}
 .ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 h2 .course{font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);margin-left:.4em;vertical-align:middle;white-space:nowrap}
-#showans{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
+.btn.icon{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink)}
 .chip.flag{background:var(--gold);color:#1d1300;font-weight:700}
-.chip.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
+.chip.chip.triple{background:#fde7cf;border:1px solid #e8792b;color:#8a4a12;font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}}
+:root[data-theme="dark"] .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}
+.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
 .chip.fmt{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .chip svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
 .chip.c-need{background:var(--need-bg);color:var(--need);font-weight:700}
@@ -400,9 +403,9 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="total" id="total" role="status"></div>
       <div class="actions">
         <button type="button" class="btn" id="newset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg><span>New set</span></button>
-        <button type="button" class="btn" id="showans" aria-pressed="true" aria-label="Answers" title="Show or hide the answers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
-        <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
-        <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
+        <button type="button" class="btn icon" id="showans" aria-pressed="true" aria-label="Answers" title="Show or hide the answers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button type="button" class="btn icon" id="copyq" aria-label="Copy questions" title="Copy questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="M11.9 11.6a1.7 1.7 0 1 1 2.4 1.6c-.5.3-.8.6-.8 1.2M13.5 16.9v.1"/></svg></button>
+        <button type="button" class="btn icon" id="copyms" aria-label="Copy mark scheme" title="Copy mark scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="m10.9 13.8 1.9 1.9 3.4-3.9"/></svg></button>
         <details class="action-menu print-menu" id="print-menu">
           <summary>More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
           <div class="action-panel">
@@ -3532,6 +3535,8 @@ const ICON={
  ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function catOf(q){ if(q.gen) return "skill"; if(q.l===S.lesson) return "today"; if(isNeed(q)) return "need"; return q.slot==="older"?"older":"recent"; }
 function ansText(q){return q.f==="mcq"?"ABCD"[q.a]+" "+q.o[q.a]:q.a;}
+// A card's tag is its icon and the topic alone: the icon already says recent, older, today or skill, and the full wording is the tooltip.
+function shortReason(r){return r.replace(/^(Recent|Older|Skill|Today’s lesson): /,"").replace(/^Year \d+ /,"");}
 // The answer on a set-up card. Several points go on separate lines, so a mark scheme is never a block of prose.
 function cardAns(q){
   const parts=ansParts(q); if(!parts) return `<b>${esc(ansText(q))}</b>`;
@@ -3548,7 +3553,7 @@ function card(q,i){
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
     <div class="ans"><span class="vh">Answer: </span>${cardAns(q)}${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
-    <div class="meta">${q.reason?`<span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}${cat==="need"?" · aim 100%":""}</span>`:""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
+    <div class="meta">${q.reason?`<span class="chip c-${cat}" title="${esc(q.reason)}">${ICON[cat]}${esc(cat==="need"?q.reason:shortReason(q.reason))}${cat==="need"?" · aim 100%":""}</span>`:""}${q.triple||lessonOf(q.l).triple?'<span class="chip triple" title="Triple science only: not in Combined Science">Triple</span>':""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
   li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;

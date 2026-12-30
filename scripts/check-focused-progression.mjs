@@ -119,6 +119,10 @@ try{
  assert.equal(await page.evaluate(()=>FQ_SEQUENCES['fs-a-essay-grad'].length),17);
  await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','fq-essay-prot');
  assert.deepEqual(await page.evaluate(()=>sugg.filter(q=>q.on).map(q=>q.id)),['fq-essay-prot-0','fq-essay-prot-1','fq-essay-prot-2']);
+ // Copy buttons are icons with their names kept for screen readers; a card tagged triple shows the site's "Triple" chip; tags are the icon and topic alone.
+ assert.equal(await page.getByRole('button',{name:'Copy questions',exact:true}).innerText(),'');assert.equal(await page.getByRole('button',{name:'Copy mark scheme',exact:true}).innerText(),'');
+ assert.equal(await page.evaluate(()=>{sugg[0].triple=true;render();const c=document.querySelector('#qlist .chip.triple');const t=c&&c.textContent+' '+getComputedStyle(c).backgroundColor;delete sugg[0].triple;render();return t;}),'Triple rgb(253, 231, 207)');
+ assert.equal(await page.evaluate(()=>shortReason('Recent: Year 10 Energy changes')+'|'+shortReason('Skill: Beta decay')),'Energy changes|Beta decay');
  // The course shows beside "Year"; a long answer on a card is points on separate lines; Answers hides and shows every answer and is remembered.
  assert.equal(await page.locator('#course').innerText(),'AQA · Biology');
  assert.equal(await page.locator('#qlist .q').first().locator('.ans .points li').count(),9);
