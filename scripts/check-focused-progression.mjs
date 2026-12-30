@@ -36,7 +36,7 @@ try{
  await page.selectOption('#saved-set',saved);await page.click('#load-set');assert(await page.locator('#source-list input[value="c1"]').isChecked());
  await page.click('#start');assert.equal(await page.evaluate(()=>R.timer),null);await page.click('#close');
 
- await page.getByRole('button',{name:'Year 12 · A-level Biology',exact:true}).click();
+ await page.getByRole('button',{name:'Year 12',exact:true}).click();
  assert(await page.locator('#source-list input[value="fq-a1"]').count());assert(await page.locator('#source-list input[value="fq-a8"]').count());
  await page.locator('#source-list input[value="fq-a8"]').check();
  await page.reload();await page.locator('#quiz-sources summary').click();assert(await page.locator('#source-list input[value="fq-a8"]').isChecked());
@@ -60,7 +60,7 @@ try{
  // Teacher view lists answers; a board link opens on the board without showing the answer page; a settings link restores the choice.
  await page.click('#teacherview');assert.match(await page.locator('#where').textContent(),/Teacher view/);assert(await page.locator('.tv .tv-a').count()>0);await page.keyboard.press('Escape');
  // An A-level Do Now uses biology only; a Do Now link reopens with the same questions ticked.
- await page.getByRole('button',{name:'Year 12 · A-level Biology',exact:true}).click();assert(await page.evaluate(()=>sugg.every(q=>lessonOf(q.l).sci==='Biology')));
+ await page.getByRole('button',{name:'Year 12',exact:true}).click();assert(await page.evaluate(()=>sugg.every(q=>lessonOf(q.l).sci==='Biology')));
  await page.getByRole('button',{name:'Year 10',exact:true}).click();await page.selectOption('#lesson','el2');
  const ticked=await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q));const dn=await page.evaluate(()=>settingsLink(false));
  await page.goto(dn);assert.deepEqual(await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q)),ticked);
@@ -114,7 +114,7 @@ try{
  await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.getByRole('button',{name:'Step by step',exact:true}).isEnabled());
  assert.deepEqual(await page.evaluate(()=>[7,8,12,13].map(y=>{S.year=y;return stepKeys().join(',');})),['fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-a-wp,fs-a-hb','fs-a-ap,fs-a-bg,fs-a-essay-grad']);
  // Essay preparation (A-level Paper 3). The sequence is a Year 13 Step by step set; an Essay Do Now is one title's three questions, in order, in a Do Now and in an MWB quiz, and is never mixed into another set.
- await page.getByRole('button',{name:'Year 13 · A-level Biology',exact:true}).click();
+ await page.getByRole('button',{name:'Year 13',exact:true}).click();
  assert.equal(await page.evaluate(()=>{S.year=13;return stepKeys().join(',');}),'fs-a-ap,fs-a-bg,fs-a-essay-grad');
  assert.equal(await page.evaluate(()=>FQ_SEQUENCES['fs-a-essay-grad'].length),17);
  await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','fq-essay-prot');
@@ -124,7 +124,7 @@ try{
  assert.equal(await page.evaluate(()=>{sugg[0].triple=true;render();const c=document.querySelector('#qlist .chip.triple');const t=c&&c.textContent+' '+getComputedStyle(c).backgroundColor;delete sugg[0].triple;render();return t;}),'Triple rgb(253, 231, 207)');
  assert.equal(await page.evaluate(()=>shortReason('Recent: Year 10 Energy changes')+'|'+shortReason('Skill: Beta decay')),'Energy changes|Beta decay');
  // The course shows beside "Year"; a long answer on a card is points on separate lines; Answers hides and shows every answer and is remembered.
- assert.equal(await page.locator('#course').innerText(),'AQA · Biology');
+ assert.equal(await page.locator('#coursepick [aria-pressed=true]').innerText(),'A-level Biology');assert(await page.locator('#course').isHidden());
  assert.equal(await page.locator('#qlist .q').first().locator('.ans .points li').count(),9);
  await page.click('#showans');assert.equal(await page.locator('#qlist .ans:visible').count(),0);
  await page.reload();assert.equal(await page.locator('#showans').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('#qlist .ans:visible').count(),0);
@@ -143,12 +143,20 @@ try{
  assert.equal(await page.evaluate(()=>new Set(QS.map(q=>q.id)).size===QS.length),true);
  await page.getByRole('button',{name:'Year 11',exact:true}).click();await page.getByRole('button',{name:'Do Now',exact:true}).click();
  assert(await page.evaluate(()=>sugg.every(q=>!String(q.id).startsWith('fs-'))));
+ // Human Biology shares Years 12 and 13: every F170 and F171 lesson fills a Do Now and a quiz from Human Biology alone.
+ await page.getByRole('button',{name:'Year 12',exact:true}).click();await page.locator('#coursepick [data-v=hb]').click();
+ assert.equal(await page.locator('#lesson option').count(),46);
+ assert.deepEqual(await page.evaluate(()=>TODAY.hb.filter(k=>['donow','quiz'].some(mode=>{S.lesson=k;S.mode=mode;S.seq=mode==='quiz'?'build':'ind';const on=generate().filter(q=>q.on);return on.length<5||on.some(q=>!q.l.startsWith('hb-'+lessonOf(k).paper));}))),[]);
+ await page.getByRole('button',{name:'Do Now',exact:true}).click();await page.selectOption('#lesson','hb-f171-2.1');
+ await page.reload();assert.deepEqual(await page.evaluate(()=>[S.year,S.hb,S.lesson,heading().startsWith('Do Now – Year 12')]),[12,true,'hb-f171-2.1',true]);
+ await page.getByRole('button',{name:'Year 11',exact:true}).click();assert(await page.locator('#coursepick').isHidden());
+ assert(await page.evaluate(()=>sugg.every(q=>!q.l.startsWith('hb-'))));
  // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.
  // Every icon and short tag says what it means: on a phone by tapping it, or by holding an icon button without pressing it; with a mouse by hovering.
  const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),ph=await phone.newPage();ph.on('pageerror',e=>errors.push(e.message));
  await ph.goto(base+'/teacher/?y=13&t=fq-essay-prot&a=donow');
  const tip=ph.locator('#tip');await ph.tap('#showans');await tip.waitFor({state:'visible'});assert.equal(await tip.textContent(),'Answers hidden');
- await ph.tap('#course');await ph.waitForFunction(()=>document.querySelector('#tip').textContent==='AQA A-level Biology');
+ await ph.tap('#coursepick [data-v=al]');await ph.waitForFunction(()=>document.querySelector('#tip').textContent==='AQA A-level Biology');
  const spot=await ph.locator('#showans').boundingBox(),touch=await phone.newCDPSession(ph);
  await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:spot.x+spot.width/2,y:spot.y+spot.height/2}]});await ph.waitForTimeout(700);
  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await ph.waitForTimeout(150);
