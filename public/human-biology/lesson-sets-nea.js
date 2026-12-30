@@ -66,7 +66,7 @@ S("ls-f174-a1-challenge","f174",1,"a1","A fictional vegan teenager is tired and 
 S("ls-f174-a2-challenge","f174",2,"a2","A fictional adult is 1.80 m tall and has a mass of 97 kg. What is their BMI, and which category does it fall in (25–29.9 overweight; 30 or more obese)?",
  ["About 29.9 — overweight","About 53.9 — obese","About 18.5 — healthy","About 24.0 — healthy"],
  "BMI = mass ÷ height² = ⟦97|1.80 × 1.80⟧ = ⟦97|3.24⟧ ≈ 29.9, which is in the overweight range.",
- ["This divides by height, not height squared.","This is far too low for these values.","Check the square of 1.80."],
+ ["This estimate is much higher than expected for the measurements given.","This is far too low for these values.","This estimate is lower than expected for the measurements given."],
  "Square the height first.","What is 1.80 × 1.80?"),
 S("ls-f174-a3-challenge","f174",3,"a3","Several hours after a meal, a fictional person's blood glucose starts to fall. What does the body do to bring it back up?",
  ["The pancreas releases glucagon, so the liver converts glycogen to glucose.","The pancreas releases more insulin, so the liver converts glycogen to glucose.","The kidneys make glucose from urine and release it back into the blood plasma.","The muscles store more glycogen, so the blood glucose concentration rises again."],
@@ -76,7 +76,7 @@ S("ls-f174-a3-challenge","f174",3,"a3","Several hours after a meal, a fictional 
 S("ls-f174-a4-challenge","f174",4,"a4","A fictional person with type 2 diabetes is advised to lose weight and exercise more. Why can this help?",
  ["It can make body cells respond better to insulin, so blood glucose is controlled better.","It makes the pancreas grow extra islets, so more insulin is made to control blood glucose.","It stops the body needing glucose, so the blood glucose concentration falls without insulin.","It replaces the insulin-producing cells that were lost, so the pancreas works normally again."],
  "In type 2 diabetes cells respond poorly to insulin. Weight loss and exercise can improve this response and help control glucose.",
- ["Islets do not regrow this way.","Cells always need glucose.","Weight loss and exercise do not replace lost cells; in type 2 diabetes the cells respond less well to insulin."],
+ ["Islets do not regrow this way.","Cells still need fuel; activity does not remove the need to control blood glucose.","Weight loss and exercise do not replace insulin-producing cells."],
  "Type 2 involves poor response to insulin.","What is the main problem in type 2 diabetes?"),
 /* F175 Human reproduction */
 S("ls-f175-a1-challenge","f175",1,"a1","After fertilisation in the oviduct, why does the embryo usually implant several days later?",
