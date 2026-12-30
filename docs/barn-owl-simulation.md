@@ -48,6 +48,10 @@ Answer options in both levels are now shown in a fixed shuffled order for each q
 
 The owner asked for the model to feel more like a game and to look better. First sample: in Level 2, step 1, each run plays year by year before its result appears. The scene shows that year's voles (many, average, few), the nest sites in use, and a snow or rain frame after a hard or wet winter, with a caption giving the year's numbers. It has a "Skip to the result" button, does not play for anyone whose device asks for reduced motion, and stops if the student leaves the step. The pictures are drawn from the model's numbers; the page says they are not a film of real events.
 
+### Art pass on the scene (30 December 2026)
+
+Second piece of the owner's request for a more game-like, better-looking model. The dusk scene gained stars, a thin moon, drifting cloud, hedgerow trees on the skyline, ground mist, evening light with darker corners, and a little grain. The rough grass sways, the voles move, and when the land holds owls and no road is shown, one owl quarters the grass and drops onto a vole. The movement is decoration and carries no data; the page says so. It stops under reduced motion, and a "Pause movement" button by each task scene stops it for anyone and is remembered on the device.
+
 ## Vocabulary
 
 Each step explains its terms in the text when they first appear and lists them again under "Words in this step". Meanings follow `public/dictionary/data.json` where it has the term (population, species, carrying capacity, competition, intraspecific and interspecific competition, interdependence, producer, predator, prey, biotic factor, abiotic factor, conservation).
