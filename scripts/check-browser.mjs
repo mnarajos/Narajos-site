@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -975,7 +975,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','mitosis-apoptosis','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1098,6 +1098,20 @@ try{
  await navPage.getByLabel("Gap 3").selectOption("operator");await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
+ // Mitosis and apoptosis (OCR A 6.1.1(d)): apoptosis separates the digits; with less of it, webbing is left.
+ await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/");
+ const hands=await navPage.evaluate(()=>[["normal","normal"],["normal","less"],["less","normal"]].map(([m,a])=>{S.mit=m;S.apo=a;reset();const start=S.cells.length;while(!S.done&&S.t<9000)step();
+  return {done:S.done,web:S.cells.filter(c=>c.s.part==="web").length,digits:S.cells.filter(c=>c.s.part==="digit").length,all:SITES.filter(s=>s.part==="digit").length,sum:start+S.made-S.gone===S.cells.length,made:S.made,gone:S.gone,now:S.cells.length};}));
+ assert(hands.every(h=>h.done&&h.sum&&h.made>h.gone&&h.digits===h.all),"Each run must finish with whole digits, and the counts must agree");
+ assert.equal(hands[0].web,0,"Apoptosis must remove every cell between the digits");assert(hands[1].web>20,"Less apoptosis must leave webbing");
+ assert(hands[2].now<hands[0].now*.8&&hands[2].web===0&&hands[2].gone>0,"Less mitosis must give a smaller hand that still needs apoptosis");
+ await navPage.reload();await navPage.locator('[data-set="apo"][data-to="less"]').press("Enter");assert.equal(await navPage.evaluate(()=>S.apo),"less");
+ await navPage.locator('.tab[data-view="cell"]').click();await navPage.locator("#cell-next").press("Enter");
+ assert.match(await navPage.locator("#mit-msg").innerText(),/Step 1 of 4/);
+ await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/?view=questions");
+ await navPage.locator("#tasks .opt",{hasText:"die by apoptosis"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-mitosis-apoptosis-v1"));
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
  // Exercise the terminal reaction independently of random particle timing.
