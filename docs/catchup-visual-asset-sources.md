@@ -866,3 +866,11 @@ Dr Narajos's own photographs, in `public/assets/own-photos/banners/` at 900 and 
 | `sea-and-sky` | bank `own-543.webp` | GCSE Physics | None recorded beyond crop and colour |
 | `kayaker-at-sunset` | her photographs IMG_0018 and IMG_0012 | Human Biology | **Composite**: the kayaker from IMG_0018 placed into IMG_0012 |
 | `sea-urchins` | bank `own-532.webp` | KS3 Science | None recorded beyond crop and colour |
+
+### Human Biology lesson picture added 30 December 2026
+
+For the F170 1.2.2 tissue lesson, beside the drawing of the same lining. Downloaded with Dr Narajos's permission. The original letters were cropped out and word labels added; the labelled version is shared under the same licence. The uploader's name matches a histology professor at Montpellier; that they are the same person is not confirmed. Labels placed by Claude; no independent science review.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-trachea-lining-labelled.webp` | [Masson's trichrome staining of the Human trachea.jpg](https://commons.wikimedia.org/wiki/File:Masson%27s_trichrome_staining_of_the_Human_trachea.jpg) | John.devos | CC BY-SA 4.0, credit shown | Cropped, labelled, WebP | F170 epithelial tissue |
