@@ -58,6 +58,12 @@ for (const [topic, concept] of concepts) {
       }
       try{
         show();await look("question");
+        /* a right answer much longer than the rest gives itself away; picture questions are exempt */
+        if(q0.t==="mcq"&&q0.opts.length>2&&!q0.graphs&&!q0.dc){
+          var size=q0.opts.map(function(o){return String(o).replace(/<[^>]+>/g,"").length;});
+          var next=Math.max.apply(null,size.filter(function(_,i){return i!==q0.a;}));
+          if(size[q0.a]>next+8&&size[q0.a]>next*1.25)fault("the right answer stands out: "+size[q0.a]+" characters, next longest "+next);
+        }
         if(q0.t==="mcq")for(var v=0;v<q0.opts.length;v++){
           if(v!==q0.a&&!(q0.fb&&q0.fb[v]))fault("option "+(v+1)+": no reason written for this wrong answer");
           await pick([v],v===q0.a,"option "+(v+1));
