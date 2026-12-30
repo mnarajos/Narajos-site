@@ -78,11 +78,11 @@ function reminder(equation, note) {
   return el("div", "equation-card equation-reminder", symbolLine(equation, " "), text);
 }
 
-/* Text in which ⟦top|bottom⟧ becomes a stacked fraction, with any symbols of the equation in their colours. */
+/* Text in which ⟦top|bottom⟧ becomes a stacked fraction (its brackets are \\u27e6 and \\u27e7 in the patterns), with any symbols of the equation in their colours. */
 function withFractions(text, toneOf) {
   const coloured = part => part.split(/( × )/).map(piece => toneOf(piece) ? symbolNode(piece, toneOf(piece)) : piece);
-  return text.split(/(⟦[^⟧]+⟧)/).map(piece => {
-    const parts = /^⟦([^|]+)\|([^⟧]+)⟧$/.exec(piece);
+  return text.split(/(\u27e6[^\u27e7]+\u27e7)/).map(piece => {
+    const parts = /^\u27e6([^|]+)\|([^\u27e7]+)\u27e7$/.exec(piece);
     return parts ? fraction(coloured(parts[1]), coloured(parts[2]), parts[1] + " over " + parts[2]) : piece;
   });
 }
