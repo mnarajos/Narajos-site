@@ -236,6 +236,6 @@
   "vacuum": {"page": "/ks3/lesson/?topic=light-and-sound", "label": "Light crosses an evacuated chamber from the source to a detector. Sound cannot cross the empty space."},
   "work-done": {"page": "/ks3/lesson/?topic=work-done", "label": "A 10 newton force pushes a cart 2 metres along a straight track."},
   "reactivity-series": {"page": "/ks3/lesson/?topic=metals", "label": "From most to least reactive in this comparison: zinc, iron, copper."},
-  "in-vitro-fertilisation-ivf": {"file": "/human-biology/f175-ivf-bypass.svg", "crop": [0.0, 0.08, 1.0, 0.92], "sha1": "e123d16534b3"},
+  "in-vitro-fertilisation-ivf": {"file": "/human-biology/ivf-icsi.svg", "crop": [0.0, 0.13, 0.5, 1.0], "sha1": "bed85fd30d2b"},
   "reference-interval": {"file": "/human-biology/f173-reference-range.svg", "crop": [0.0, 0.1, 1.0, 0.755], "sha1": "325ea06646e5"}
 }

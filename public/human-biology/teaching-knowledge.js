@@ -288,9 +288,9 @@
     "f175/a4": {
       goal: "Distinguish IVF and ICSI by the biological step each method addresses.",
       explain: ["In vitro fertilisation (IVF) involves fertilisation outside the body and later embryo transfer. Intracytoplasmic sperm injection (ICSI) is a particular fertilisation method within an IVF cycle in which one sperm is injected into an oocyte."],
-      teachingDiagram: {src:"/human-biology/ivf-icsi.svg", width:280, height:300, compact:true,
-        alt:"Comparison of fertilisation methods outside the body: conventional IVF brings sperm and an oocyte together, while ICSI injects one sperm into an oocyte. Both can be followed by embryo transfer, then implantation may occur later.",
-        caption:"Compare how sperm reaches the oocyte. Transfer follows embryo development; implantation is a later event and is not guaranteed."},
+      teachingDiagram: {src:"/human-biology/ivf-icsi.svg", width:280, height:212, compact:true,
+        alt:"Comparison of fertilisation methods outside the body: in conventional IVF an oocyte sits in a dish with several sperm around it, while in ICSI a needle injects one sperm into an oocyte.",
+        caption:"Compare how sperm reaches the oocyte. In IVF they are mixed in a dish; in ICSI one sperm is injected. Transfer follows embryo development; implantation is a later event and is not guaranteed."},
       model: ["When fertilisation is attempted outside the body, the usual journey through the oviduct is bypassed.", "Transfer places an embryo in the uterus. Implantation is still a later process, and its occurrence is uncertain."],
       guided: choice("Which action distinguishes ICSI from conventional insemination of oocytes in IVF?", 2,
         [["Transferring an embryo.", "Both may involve a later transfer."], ["Preserving an embryo for later use.", "Storage does not distinguish how fertilisation was attempted."], ["Injecting an individual sperm into an oocyte.", ""]],
