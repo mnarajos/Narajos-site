@@ -108,7 +108,12 @@ try{
  await page.getByRole('button',{name:'Ask again',exact:true}).click();assert.match(await page.locator('#sbody').textContent(),/What is the charge on a proton\?/);
  await page.keyboard.press('Escape');await page.reload();
  assert.deepEqual(await page.evaluate(()=>[S.step,S.lesson,sugg.length]),[true,'fs-ions',17]);
- await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.getByRole('button',{name:'Step by step',exact:true}).isDisabled());assert.equal(await page.evaluate(()=>S.step),false);
+ // Every year has Step by step sets: four KS3 foundations for Years 7 and 8, two A-level sets for each of Years 12 and 13.
+ await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.getByRole('button',{name:'Step by step',exact:true}).isEnabled());
+ assert.deepEqual(await page.evaluate(()=>[7,8,12,13].map(y=>{S.year=y;return stepKeys().join(',');})),['fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-k-part,fs-k-cell,fs-k-force,fs-k-energy','fs-a-wp,fs-a-hb','fs-a-ap,fs-a-bg']);
+ // A-level Biology: sixteen questions a topic, enough for a Do Now that does not repeat.
+ assert.deepEqual(await page.evaluate(()=>[1,2,3,4,5,6,7,8].map(n=>QS.filter(q=>q.l==='fq-a'+n).length)),[16,16,16,16,16,16,16,16]);
+ assert.equal(await page.evaluate(()=>new Set(QS.map(q=>q.id)).size===QS.length),true);
  await page.getByRole('button',{name:'Year 11',exact:true}).click();await page.getByRole('button',{name:'Do Now',exact:true}).click();
  assert(await page.evaluate(()=>sugg.every(q=>!String(q.id).startsWith('fs-'))));
  // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.

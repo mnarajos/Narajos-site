@@ -75,3 +75,11 @@ Why these two first: the school's Year 11 November trial results (electrolysis 1
 - **Long sentence answers** in the lesson bank (over 90 characters, more than one sentence) are split one sentence to a point.
 - **Review of the lesson bank for clear instructions:** all 1,339 lesson-bank questions either ask a question or open with a command word; 10 answers are longer than 90 characters, 3 of which are now shown as points and 7 are a single sentence.
 - Wording follows the site rule for osmosis (water moves from a higher water concentration to a lower water concentration through a partially permeable membrane; never called diffusion).
+
+**KS3 and A-level Biology (29 December 2026).** The owner chose two of five options for teacher tools beyond GCSE: a fuller A-level Biology bank with Step by step sets, and KS3 Step by step sets for the foundations GCSE later assumes.
+
+- **KS3 Step by step (Years 7 and 8):** Particles: solids, liquids, gases and changes of state (13 steps); Cells: animal cells and plant cells (12); Forces: balanced, unbalanced and resultant (13); Energy: stores and transfers (12). Each targets a misconception that persists into GCSE: liquid particles drawn apart, particles that "get bigger", the cell wall controlling what enters, a moving car needing unbalanced forces, energy being "made" or "lost".
+- **A-level Biology Step by step:** Year 12: Water potential and osmosis (13); Haemoglobin and the oxygen dissociation curve (13). Year 13: The action potential (14); Control of blood glucose concentration (13).
+- **A-level Biology retrieval bank:** ten more questions for each of the eight topics (80 in all), so each topic has 16. They include a true-or-false with a correction in most topics and one calculation where the topic has one.
+- `addSteps` takes `y` for the year its lesson belongs to. Every year from 7 to 13 now has Step by step sets, so the button is never disabled.
+- A-level wording follows AQA's: "complementary" not "same shape"; "binding site" for haemoglobin, never "active site"; ions "diffuse" through channels and only the pump is active transport; energy is "released", not "produced"; "cell-surface membrane"; "partially permeable membrane"; water potential, not concentration, for osmosis.
