@@ -37,7 +37,7 @@ export const gcseLearnTextP6 = {
  "p6-wavespeed": {
   idea: "The wave speed is how fast the wave travels. It is the frequency multiplied by the wavelength.",
   parts: [
-   ["The equations", "[[equation:wave]]\nWave speed can also be found from distance ÷ time."],
+   ["The equations", "[[equation:wave]]\nYou can also find wave speed from distance and time.\nwave speed = ⟦distance|time⟧"],
    ["Worked example", "A wave has a frequency of 4 Hz and a wavelength of 3 m. What is its speed?\n[[reminder:wave]]\nv = 4 × 3\nv = 12 m/s\nIf the wavelength is not in metres, change it first. For example, 40 cm = 0.40 m. One nanometre (nm) is 1 × 10⁻⁹ m, so 600 nm = 6 × 10⁻⁷ m."],
    ["Rearranging", "Frequency = ⟦wave speed|wavelength⟧. Wavelength = ⟦wave speed|frequency⟧."],
    ["Speed of sound", "The speed of sound in air is about 330 m/s. The speed of a wave in a medium depends on the medium, not on the frequency."],

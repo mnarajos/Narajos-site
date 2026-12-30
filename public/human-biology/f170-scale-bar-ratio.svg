@@ -5,6 +5,6 @@
 <text x="140" y="27" font-weight="700">Measurements on the image</text>
 <text x="140" y="62">Cell width: 48 pixels</text><path d="M79 78h48" stroke="#23656c" stroke-width="7"/>
 <text x="140" y="119">Scale bar: 122 pixels</text><path d="M79 135h122" stroke="#98451e" stroke-width="7"/>
-<text x="140" y="170">Bar represents 20 µm</text><text x="140" y="207">48 ÷ 122 ≈ 0.39 bar</text><text x="140" y="240">0.39 × 20 µm ≈ 8 µm</text>
+<text x="140" y="170">Bar represents 20 µm</text><text x="95" y="199" font-size="15">48</text><path d="M75 202.5h40" stroke="#243e49" stroke-width="1.5"/><text x="95" y="217" font-size="15">122</text><text x="120" y="207" text-anchor="start">≈ 0.39 bar</text><text x="140" y="240">0.39 × 20 µm ≈ 8 µm</text>
 <text x="140" y="274">Drawing preserves the ratio</text>
 </g></svg>

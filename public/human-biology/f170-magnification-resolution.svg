@@ -7,5 +7,5 @@
 <rect x="163" y="50" width="92" height="90" fill="#fff" stroke="#a9bab9"/><g transform="translate(209 95) scale(2)"><circle r="10" fill="#69447f" filter="url(#blur)"/></g>
 <path d="M125 95h30m-7-6 7 6-7 6" fill="none" stroke="#23656c" stroke-width="2.5"/>
 <text x="140" y="173">Larger does not mean</text><text x="140" y="196">more detail resolved.</text>
-<text x="140" y="239">Magnification = image size</text><text x="140" y="262">÷ actual size</text><text x="140" y="293">Use the same units.</text>
+<text x="147" y="246" text-anchor="end">Magnification =</text><text x="195" y="238" font-size="15">image size</text><path d="M152 241.5h86" stroke="#243e49" stroke-width="1.5"/><text x="195" y="256" font-size="15">actual size</text><text x="140" y="293">Use the same units.</text>
 </g></svg>

@@ -1052,7 +1052,7 @@ function concentrationExample() {
     'A sample contains 3 grams of solute in 0.20 cubic decimetres of solution. Three divided by 0.20 equals 15 grams per cubic decimetre.',
     '<path d="M35 30 V135 H137 V30" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M37 62 H135 V133 H37 Z" fill="#dceef5"/>'+
     circle(59,86,4,rust,rust)+circle(85,105,4,rust,rust)+circle(111,81,4,rust,rust)+text(86,157,'0.20 dm³',ink,15)+
-    text(229,46,'3 g solute',ink,15)+text(229,77,'÷ 0.20 dm³',blue,15)+text(229,112,'= 15 g/dm³',teal,16)+text(160,189,'0.20 dm³ = 200 cm³',ink,15),
+    text(229,46,'Concentration =',ink,15)+text(229,80,'⟦3 g|0.20 dm³⟧',blue,15)+text(229,112,'= 15 g/dm³',teal,16)+text(160,189,'0.20 dm³ = 200 cm³',ink,15),
     'Divide the solute mass by the total solution volume in dm³. One dm³ is 1,000 cm³. The dots represent solute, not actual concentration.',205);
 }
 function methaneStructure() {

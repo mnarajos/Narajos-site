@@ -41,6 +41,9 @@ try {
     await page.getByRole('heading', {name:'Key idea'}).waitFor();
     assert.ok(await page.getByRole('heading', {name:'Key idea'}).count() === 1, k + ' key idea');
     assert.equal(await page.getByText('unfinished draft').count(), 0, k + ' still draft');
+    // The owner's rule: a division is a stacked fraction, never a division sign, in text and in drawings.
+    await page.waitForFunction(() => !document.querySelector('main').textContent.includes('÷'), null, {timeout: 3000}).catch(() => {});
+    assert.ok(!await page.evaluate(() => [...document.querySelectorAll('main *')].some(node => !/^(SCRIPT|STYLE)$/i.test(node.nodeName) && [...node.childNodes].some(child => child.nodeType === 3 && child.nodeValue.includes('÷')))), k + ' shows a division sign');
     assert.equal(await page.locator('.equation-card').count(), gcseLearnText[k].parts.reduce((sum, part) => sum + part[1].split('[[').length - 1, 0), k + ' equation cards');
     assert.ok(await page.locator('.context-vocabulary-term').count() >= 1, k + ' needs at least one glossary-linked key word');
     const wantsPhoto = Object.hasOwn(gcseLearnPhotos, k) && [].concat(gcseLearnPhotos[k]).some(entry => !entry.animation);
