@@ -379,7 +379,7 @@
     "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
   C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
     "Urethra",
-    [["Vas deferens", "The vas deferens leads towards the urethra."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
+    [["Vas deferens", "The vas deferens carries sperm away from the epididymis; it is not the final exit from the body."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
     "Semen leaves through the urethra.", "It is the last part of the route.");
   C("g-secretions", "1.2", "core", RO, "What adds secretions to form semen?",
     "Accessory glands",
@@ -395,7 +395,7 @@
     "Both routes can reach the ampulla of an oviduct.", "It is the wide part of the oviduct.");
   C("g-sides", "1.2", "apply", ME, "An oocyte is in the left oviduct and all the sperm are in the right oviduct. Why can fertilisation not happen then?",
     "The two gametes cannot meet",
-    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "This does not stop gametes meeting."]],
+    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "The location of the gametes is the important information here; the option does not address where they are."]],
     "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
   X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
     type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
@@ -418,11 +418,11 @@
     "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
   C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
     "Oestrogen",
-    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "The lining is rebuilt by oestrogen from the follicle."]],
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "Progesterone is a steroid hormone; this option does not identify a hormone from the growing follicle."]],
     "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
   C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
     "The first day of bleeding",
-    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "Counting starts when bleeding starts."]],
+    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "The last day of bleeding is a different point from its beginning."]],
     "Day 1 is the first day of menstrual bleeding.", "Counting starts with menstruation.");
   C("h-window", "1.1", "apply", CY, "Why can the fertile window start several days before ovulation?",
     "Sperm can survive for several days",
@@ -430,7 +430,7 @@
     "Sperm can stay able to fertilise for up to about five days.", "Which gamete can wait?");
   C("h-no-ovulation", "1.1", "apply", CY, "In one cycle there is no ovulation. What follows for fertilisation in that cycle?",
     "There is no released oocyte to fertilise",
-    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "No oocyte has been released."], ["It happens in the uterus instead", "Without an oocyte it cannot happen."]],
+    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "Fertilisation requires a sperm and a suitable egg cell; a month delay is not described here."], ["It happens in the uterus instead", "A change of location alone cannot provide a gamete that is not available."]],
     "No ovulation means no released oocyte.", "What does ovulation release?");
 
   // Fertilisation and early development
