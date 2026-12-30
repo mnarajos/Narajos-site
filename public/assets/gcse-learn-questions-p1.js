@@ -47,7 +47,7 @@ export const gcseLearnQuestionsP1 = {
     ["6 J", "You did not use the gravitational field strength of 10 N/kg."],
     ["15 J", "You added the numbers instead of multiplying."],
     ["30 J", "You used the mass and g but left out the height."]],
-   ["On Friday he climbed 13 flights. How much energy was transferred to his gravitational potential store by these climbs? Use a mass of 60 kg and 3 m for each flight.", "23 400 J", "Height = 13 × 3 = 39 m. Ep = m g h = 60 × 10 × 39 = 23 400 J.",
+   ["On Friday he climbed 13 flights. Use a mass of 60 kg and 3 m for each flight. How much energy was transferred to his gravitational potential store by these climbs?", "23 400 J", "Height = 13 × 3 = 39 m. Ep = m g h = 60 × 10 × 39 = 23 400 J.",
     ["7800 J", "This uses 13 m as the height. Each flight is 3 m, so the height is 39 m."],
     ["2340 J", "The gravitational field strength was left out. Multiply by 10 as well."],
     ["196 200 J", "This is the value for Saturday, when he climbed 109 flights."]]
