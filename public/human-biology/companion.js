@@ -342,6 +342,8 @@ const focusedLessons={
  "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
  "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
  "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
+ "f175/a1.cycle":{area:"a1",section:"a1",title:"The menstrual cycle and fertile window",practice:"a1",lines:["Link each hormone to what it does."]},
+ "f175/a1.fertilisation":{area:"a1",section:"a1",title:"Fertilisation and early development",practice:"a1",lines:["Follow the zygote to implantation."]},
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
  "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},

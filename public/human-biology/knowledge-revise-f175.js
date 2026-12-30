@@ -363,4 +363,104 @@
     "What is clomiphene used for in fertility treatment?",
     [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
     "Clomiphene is a medicine that brings about ovulation.", "What is missing when a woman is not ovulating?");
+
+  // ------------------------------------------------ Full sets for the three conception lessons (30 Dec)
+  // Each lesson's Revise needs at least ten questions on what that lesson teaches.
+  const C = (id, section, level, at, stem, right, wrong, explain, hintCue) =>
+    S(id, section, level, level === "apply" ? "produce" : "recognise", at,
+      level === "warmup" ? "C:L R:L A:L S:L" : level === "core" ? "C:M R:M A:L S:L" : "C:M R:M A:M S:M",
+      stem, [[right, ""]].concat(wrong), explain, hintCue);
+  const RO = "f175/a1#routes", ME = "f175/a1#meeting", HO = "f175/a1#hormones", CY = "f175/a1#cycle", FU = "f175/a1#fusion";
+
+  // Routes and meeting
+  C("g-sperm-path", "1.2", "warmup", RO, "Which tube carries sperm away from the epididymis?",
+    "Vas deferens",
+    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Fallopian tube", "This is another name for the oviduct."]],
+    "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
+  C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
+    "Urethra",
+    [["Vas deferens", "The vas deferens leads towards the urethra."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
+    "Semen leaves through the urethra.", "It is the last part of the route.");
+  C("g-secretions", "1.2", "core", RO, "What adds secretions to form semen?",
+    "Accessory glands",
+    [["The oviducts", "Oviducts are part of the female system."], ["The fimbriae", "Fimbriae help receive the oocyte."], ["The endometrium", "The endometrium lines the uterus."]],
+    "Secretions from accessory glands contribute to semen.", "These glands are not where sperm are made.");
+  C("g-cilia", "1.2", "apply", RO, "In a model, the cilia of an oviduct stop working. What is most directly affected?",
+    "Movement of the oocyte along the oviduct",
+    [["The release of LH into the blood", "LH is released from the pituitary."], ["The growth of a follicle in the ovary", "FSH supports follicle growth."], ["The movement of sperm from the testis", "The oviduct is in the female system."]],
+    "Cilia and muscular contractions move the oocyte along the oviduct.", "Where are these cilia?");
+  C("g-ampulla", "1.2", "core", ME, "In which part of an oviduct can the oocyte and sperm meet?",
+    "Ampulla",
+    [["Cervix", "The cervix is the neck of the uterus."], ["Endometrium", "This is the lining of the uterus."], ["Epididymis", "This is in the male."]],
+    "Both routes can reach the ampulla of an oviduct.", "It is the wide part of the oviduct.");
+  C("g-sides", "1.2", "apply", ME, "An oocyte is in the left oviduct and all the sperm are in the right oviduct. Why can fertilisation not happen then?",
+    "The two gametes cannot meet",
+    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "This does not stop gametes meeting."]],
+    "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
+  X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
+    type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
+    markPoints: ["Sperm cannot travel along the oviduct to the oocyte.", "The sperm and oocyte cannot meet, so they cannot fuse."],
+    model: "Sperm cannot pass the blockage to reach the oocyte, so the two gametes cannot meet and fuse.",
+    explain: "Link the blockage to the gametes not meeting.", misconception: "A blocked oviduct does not have to stop ovulation.", hintCue: "What has to get to what?" });
+
+  // Hormones and the cycle
+  C("h-fsh", "1.1", "warmup", HO, "What does FSH support?",
+    "Growth of a follicle",
+    [["Shedding of the uterine lining", "The lining is shed when progesterone falls."], ["Fusion of two gametes", "Fusion happens in the oviduct."], ["Implantation of a blastocyst", "Implantation is in the uterus lining."]],
+    "FSH helps a follicle to grow.", "F stands for follicle.");
+  C("h-lh", "1.1", "core", HO, "What does a surge of LH trigger?",
+    "Ovulation",
+    [["Menstruation", "Menstruation follows a fall in progesterone."], ["Fertilisation", "Fertilisation needs a sperm and an oocyte."], ["Implantation", "Implantation comes after fertilisation."]],
+    "The LH surge triggers the release of an oocyte.", "Something is released.");
+  C("h-corpus", "1.1", "core", HO, "What does the follicle form after it has released the oocyte?",
+    "Corpus luteum",
+    [["Blastocyst", "A blastocyst forms from a zygote."], ["Endometrium", "This is the uterine lining."], ["Zygote", "A zygote is a fertilised egg."]],
+    "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
+  C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
+    "Oestrogen",
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "The lining is rebuilt by oestrogen from the follicle."]],
+    "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
+  C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
+    "The first day of bleeding",
+    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "Counting starts when bleeding starts."]],
+    "Day 1 is the first day of menstrual bleeding.", "Counting starts with menstruation.");
+  C("h-window", "1.1", "apply", CY, "Why can the fertile window start several days before ovulation?",
+    "Sperm can survive for several days",
+    [["The oocyte can survive for several weeks", "A released oocyte lasts about a day."], ["Ovulation happens on several days", "One surge of LH triggers ovulation."], ["The oocyte is fertilised in the ovary", "Fertilisation is usually in an oviduct."]],
+    "Sperm can stay able to fertilise for up to about five days.", "Which gamete can wait?");
+  C("h-no-ovulation", "1.1", "apply", CY, "In one cycle there is no ovulation. What follows for fertilisation in that cycle?",
+    "There is no released oocyte to fertilise",
+    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "No oocyte has been released."], ["It happens in the uterus instead", "Without an oocyte it cannot happen."]],
+    "No ovulation means no released oocyte.", "What does ovulation release?");
+
+  // Fertilisation and early development
+  C("z-zona", "1.2", "core", FU, "What is the outer layer of an oocyte that sperm must get through?",
+    "Zona pellucida",
+    [["Endometrium", "This lines the uterus."], ["Corpus luteum", "This forms from the follicle."], ["Amnion", "This surrounds a developing baby."]],
+    "Enzymes from the acrosome digest a path through the zona pellucida.", "Its second word begins with p.");
+  C("z-cortical", "1.2", "core", FU, "What does the cortical reaction help to do?",
+    "Stop more sperm entering",
+    [["Release a second oocyte", "It acts on the oocyte already there."], ["Move the zygote to the testis", "The zygote travels to the uterus."], ["Halve the chromosome number", "Meiosis halves the number."]],
+    "It changes the outer coat of the oocyte and helps block other sperm.", "Only one sperm should get in.");
+  X("z-forty-six", "1.2", "apply", "produce", FU, "C:M R:M A:L S:L", {
+    type: "number", stem: "Each gamete normally carries 23 chromosomes. How many does the zygote have?",
+    correct: 46, tolerance: 0, answerUnit: "", model: "46",
+    explain: "23 + 23 = 46.", misconception: "23 is the number in one gamete.", hintCue: "Add the two gametes." });
+  C("z-cleavage", "1.2", "core", FU, "By which type of cell division does the zygote divide as it travels down the oviduct?",
+    "Mitosis",
+    [["Meiosis", "Meiosis makes gametes."], ["Fertilisation", "Fertilisation is the joining of gametes."], ["Implantation", "Implantation is attachment to the uterus."]],
+    "Cleavage is division by mitosis.", "The cells should all have 46 chromosomes.");
+  C("z-blastocyst", "1.3", "core", FU, "What is a blastocyst?",
+    "A hollow ball of cells",
+    [["A single fertilised cell", "That is the zygote."], ["A fully formed foetus", "A foetus comes much later."], ["The lining of the uterus", "That is the endometrium."]],
+    "The dividing zygote becomes a hollow ball of cells.", "Think about its shape.");
+  C("z-implant", "1.3", "core", FU, "Where does a blastocyst usually implant?",
+    "In the endometrium",
+    [["In the wall of the ovary", "The embryo travels away from the ovary."], ["In the vas deferens", "This is part of the male system."], ["In the fimbriae", "These help receive the oocyte."]],
+    "It implants in the lining of the uterus.", "The lining of which organ?");
+  X("z-written", "1.2", "apply", "produce", FU, "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain how a zygote gets the usual number of 46 chromosomes and why further sperm do not add more.",
+    markPoints: ["Each gamete contributes 23 chromosomes, giving 46.", "The cortical reaction changes the outer coat and helps block other sperm."],
+    model: "The sperm and the oocyte each give 23 chromosomes, making 46. After fusion the cortical reaction changes the oocyte’s outer coat, which helps to stop other sperm entering.",
+    explain: "Give the numbers, then name the reaction.", misconception: "A gamete does not carry 46.", hintCue: "Two parts: a sum and a reaction." });
 })();

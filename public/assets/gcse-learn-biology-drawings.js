@@ -275,7 +275,7 @@ export function skinTemperature() {
 // Triple only: dialysis. Blood and dialysis fluid on opposite sides of a partially permeable membrane.
 export function dialysisMembrane() {
   const urea = (x, y) => dot(x, y, 6, PURPLE);
-  const glucose = (x, y) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${ORANGE}"/>`;
+  const glucose = (x, y) => `<path d="M${x + 8} ${y}l-4 7h-8l-4-7 4-7h8Z" fill="${ORANGE}"/>`;
   return picture("Dialysis",
     diagram("Blood and dialysis fluid separated by a dashed partially permeable membrane. Many urea particles are in the blood and arrows show urea moving through the membrane into the fluid. Glucose is at the same concentration on both sides.",
       `<rect x="8" y="34" width="304" height="86" fill="#f6dcd8"/><rect x="8" y="120" width="304" height="86" fill="#e3f0f8"/>` +
