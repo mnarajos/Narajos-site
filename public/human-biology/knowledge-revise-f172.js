@@ -458,4 +458,242 @@
     "Which type of genetic test measures the activity of an enzyme made by a gene?",
     [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],
     "Biochemical tests measure the product of a gene, such as an enzyme's activity.", "Which test looks at the gene's product, not the DNA?");
+
+  // ------------------------------------------------ Full sets for the short F172 lessons (30 Dec)
+  // Each lesson's Revise needs at least ten questions on what that lesson teaches.
+  const C = (id, section, level, at, stem, right, wrong, explain, hintCue) =>
+    S(id, section, level, level === "apply" ? "produce" : "recognise", at,
+      level === "warmup" ? "C:L R:L A:L S:L" : level === "core" ? "C:M R:M A:M S:L" : "C:M R:M A:M S:M",
+      stem, [[right, ""]].concat(wrong), explain, hintCue);
+  const G = "f172/a1#gene", MEI = "f172/a1#meiosis", VAR = "f172/a1#variation", MIT = "f172/a1#mitosis",
+    DNA = "f172/a1#dna", TEL = "f172/a1#telomeres", EXP = "f172/a1#expression", MSG = "f172/a1#message-level";
+
+  // Genes and alleles
+  C("g-gene", "1.2", "warmup", G, "What is a gene?",
+    "A region of DNA with a functional product",
+    [["A version of a whole chromosome in a cell", "A chromosome carries many genes."], ["A protein in the cell membrane", "A protein can be a gene's product, but it is not the gene."], ["A pair of matching DNA bases", "A gene is a much longer stretch of DNA."]],
+    "A gene is a region of DNA that has a functional product.", "What is it made of, and what does it do?");
+  C("g-allele-gene", "1.2", "core", G, "A person has R on one chromosome and r on its partner. How many genes and how many alleles does this show?",
+    "One gene and two alleles",
+    [["Two genes and one allele", "R and r are two versions, not two genes."], ["Two genes and two alleles", "Both letters are at the same position, so they are one gene."], ["One gene and one allele", "R and r are different versions."]],
+    "R and r are two versions of one gene.", "Are R and r in the same position?");
+  C("g-position", "1.2", "core", G, "Where would you find the other allele of a gene carried on one chromosome?",
+    "At the same position on the partner chromosome",
+    [["At any position on any other chromosome", "Genes sit in corresponding positions."], ["At the other end of the same chromosome", "The partner is a separate chromosome."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
+    "Homologous chromosomes carry the same genes in corresponding positions.", "Think about a homologous pair.");
+  X("g-pairs", "1.2", "core", "complete", G, "C:M R:M A:M S:L", {
+    type: "short", stem: "Name the two chromosomes of a pair that carry the same genes in the same positions.",
+    accepted: ["homologous", "homologous chromosomes", "a homologous pair", "homologous pair"], model: "Homologous chromosomes",
+    explain: "A homologous pair carries the same genes, although the alleles can differ.",
+    misconception: "Sister chromatids are the two copies made by replication.", hintCue: "The word begins with h." });
+  C("g-inherit", "1.2", "apply", G, "A child has two copies of chromosome 7, forming a pair. Where did they come from?",
+    "One from each parent",
+    [["Both from the mother", "Usually one chromosome of each pair comes from each parent."], ["Both from the father", "Usually one chromosome of each pair comes from each parent."], ["One copied from the other after birth", "The pair is formed at fertilisation."]],
+    "Chromosomes in body cells are in pairs, one from each parent.", "What happens at fertilisation?");
+  C("g-differ", "1.2", "apply", G, "Two people both have the gene for a protein, but their proteins differ slightly. What is the most direct explanation?",
+    "They have different alleles of the gene",
+    [["One of them has no chromosomes", "Both have chromosomes."], ["The gene is at a random place in each person", "A gene has a set position."], ["Only one of them has genes made of DNA", "Genes are DNA in both."]],
+    "Alleles are different versions of the same gene, and can give slightly different products.", "Same gene, different what?");
+
+  // Meiosis and variation
+  C("m-replicate", "1.2", "warmup", MEI, "What has each chromosome become after DNA replication, before meiosis starts?",
+    "Two joined sister chromatids",
+    [["Two separate homologous chromosomes", "Replication copies a chromosome; it does not make its partner."], ["Half a chromosome", "Replication adds a copy."], ["A haploid nucleus", "A chromosome is not a nucleus."]],
+    "DNA replication copies each chromosome into a pair of sister chromatids.", "Replication makes a copy.");
+  C("m-first", "1.2", "core", MEI, "What separates in meiosis I?",
+    "Homologous chromosomes",
+    [["Sister chromatids", "Sister chromatids separate in meiosis II."], ["The two strands of each DNA molecule", "DNA strands separate during replication."], ["The bases in each gene", "Whole chromosomes move apart."]],
+    "Meiosis I moves homologous chromosomes apart.", "Think about the first division.");
+  C("m-second", "1.2", "core", MEI, "What separates in meiosis II?",
+    "Sister chromatids",
+    [["Homologous chromosomes", "They separated in meiosis I."], ["Pairs of parents", "Meiosis happens in one person's cells."], ["Alleles from mRNA", "mRNA is not involved in separating chromosomes."]],
+    "Meiosis II separates the sister chromatids.", "What is still joined after meiosis I?");
+  C("m-cross", "1.3.1", "core", VAR, "What is crossing over?",
+    "Homologous chromosomes exchanging sections",
+    [["Sister chromatids moving to opposite ends", "That is separation."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
+    "In meiosis I homologous chromosomes pair up and can exchange sections.", "It happens while the pair is together.");
+  X("m-independent", "1.3.1", "core", "complete", VAR, "C:M R:M A:M S:M", {
+    type: "short", stem: "Each homologous pair separates without depending on the other pairs. Name this process.",
+    accepted: ["independent assortment"], model: "Independent assortment",
+    explain: "Independent assortment gives gametes different mixtures of chromosomes.",
+    misconception: "Crossing over exchanges sections between partners; this is about how whole pairs line up.", hintCue: "Two words. The first means not depending." });
+  C("m-fertilise", "1.3.1", "apply", VAR, "Which adds further variation between siblings after meiosis has made the gametes?",
+    "Random fertilisation",
+    [["Mitosis of the fertilised egg", "Mitosis makes identical cells."], ["Replication of DNA in skin cells", "This does not change what a child inherits."], ["Transcription in the embryo", "Transcription does not change alleles."]],
+    "Any one sperm can join any one egg.", "Which step joins two gametes?");
+  C("m-gamete", "1.2", "apply", MEI, "A cell carries R and r, and the gene is not affected by crossing over. What can one gamete from it carry?",
+    "R or r, but not both",
+    [["Both R and r", "Homologous chromosomes separate, so a gamete gets one of them."], ["Neither R nor r", "Each gamete gets one chromosome of each pair."], ["Two copies of each", "Gametes get half the chromosomes."]],
+    "Meiosis I separates the homologous chromosomes that carry R and r.", "How many of each pair does a gamete get?");
+  X("m-number", "1.2", "apply", "produce", MEI, "C:M R:M A:L S:L", {
+    type: "number", stem: "A human body cell has 46 chromosomes. How many are in a gamete made by meiosis?",
+    correct: 23, tolerance: 0, answerUnit: "", model: "23",
+    explain: "Meiosis halves the chromosome number, from 46 to 23.", misconception: "46 is the number in a body cell.", hintCue: "Meiosis halves the number." });
+
+  // Mitosis compared with meiosis
+  C("t-separate", "1.2", "warmup", MIT, "What separates during mitosis?",
+    "Sister chromatids",
+    [["Homologous chromosomes", "They do not pair up and separate in mitosis."], ["Alleles from their genes", "An allele is part of a chromosome."], ["The two parents' cells", "Mitosis happens to one cell."]],
+    "In mitosis the sisters of each replicated chromosome separate.", "Think about the copies made by replication.");
+  C("t-identical", "1.2", "core", MIT, "Which process gives genetically identical daughter cells?",
+    "Mitosis",
+    [["Meiosis", "Meiosis makes gametes with different combinations of alleles."], ["Fertilisation", "Fertilisation joins two gametes."], ["Crossing over", "Crossing over makes new combinations."]],
+    "Mitosis keeps every allele, so the daughter cells match.", "Which one keeps all the alleles?");
+  X("t-number", "1.2", "core", "complete", MIT, "C:M R:M A:L S:L", {
+    type: "number", stem: "A cell with 46 chromosomes divides by mitosis. How many chromosomes are in each daughter nucleus?",
+    correct: 46, tolerance: 0, answerUnit: "", model: "46",
+    explain: "Mitosis keeps the full chromosome number.", misconception: "23 is the number after meiosis.", hintCue: "Mitosis does not halve the number." });
+  C("t-pairing", "1.2", "core", MIT, "Which happens to homologous chromosomes in mitosis?",
+    "They do not pair up and separate from each other",
+    [["They exchange sections and then separate", "That describes meiosis I."], ["One of each pair is destroyed", "Both are kept."], ["They fuse to form one longer chromosome", "They stay separate."]],
+    "Each daughter nucleus receives both chromosomes of the pair.", "Compare with meiosis I.");
+  C("t-repair", "1.2", "apply", MIT, "A cut in the skin heals as new skin cells are made. Which division makes them?",
+    "Mitosis",
+    [["Meiosis I", "Meiosis makes gametes."], ["Meiosis II", "Meiosis makes gametes."], ["Fertilisation", "Fertilisation is not a cell division."]],
+    "Tissues grow and repair by mitosis.", "Do the new cells need to match the old ones?");
+  C("t-gametes", "1.2", "apply", MIT, "Which division is used to make sperm and egg cells?",
+    "Meiosis",
+    [["Mitosis only", "Mitosis would keep 46 chromosomes."], ["Replication", "Replication copies DNA; it is not a cell division."], ["Translation", "Translation makes polypeptides."]],
+    "Meiosis halves the chromosome number to make gametes.", "Gametes need half the chromosomes.");
+  C("t-compare", "1.2", "apply", MIT, "Which statement correctly compares the two divisions?",
+    "Meiosis separates homologous chromosomes but mitosis does not",
+    [["Mitosis separates homologous chromosomes but meiosis does not", "This is the wrong way round."], ["Only meiosis separates sister chromatids", "Both separate sister chromatids."], ["Both halve the chromosome number", "Only meiosis halves it."]],
+    "The pair separates only in meiosis I.", "Which one puts R and r in different cells?");
+  X("t-written", "1.2", "apply", "produce", MIT, "C:M R:M A:M S:M", {
+    type: "written", stem: "A cell carries R on one chromosome and r on its partner. Explain why both daughter cells carry R and r after mitosis.",
+    markPoints: ["The homologous chromosomes do not separate from each other.", "The sister chromatids of each chromosome separate, so each daughter gets a copy of both."],
+    model: "The homologous chromosomes do not separate. The sister chromatids of each one separate, so each daughter nucleus receives a copy of the R chromosome and a copy of the r chromosome.",
+    explain: "Name what separates and what each daughter receives.", misconception: "Saying the alleles split up describes meiosis, not mitosis.", hintCue: "Which things separate?" });
+  X("t-order", "1.2", "core", "complete", MIT, "C:M R:M A:M S:L", {
+    type: "order", stem: "Put these events of one cell division by mitosis in order.",
+    items: ["DNA is replicated", "Each chromosome is made of two sister chromatids", "The sister chromatids separate", "Two daughter nuclei form with both chromosomes of each pair"],
+    model: "Replication → sister chromatids → chromatids separate → two matching nuclei",
+    explain: "Replication comes first, and the chromatids it makes are then separated.", misconception: "The chromatids cannot separate before they have been made.", hintCue: "Copy first, then share." });
+
+  // DNA and making proteins
+  C("d-pair", "1.1", "warmup", DNA, "Which base pairs with cytosine in DNA?",
+    "Guanine",
+    [["Adenine", "Adenine pairs with thymine."], ["Thymine", "Thymine pairs with adenine."], ["Uracil", "Uracil is in RNA."]],
+    "Cytosine pairs with guanine.", "A goes with T.");
+  C("d-uracil", "1.1", "core", DNA, "Which base does RNA use in place of thymine?",
+    "Uracil",
+    [["Guanine", "Guanine is in both DNA and RNA."], ["Cytosine", "Cytosine is in both."], ["Adenine", "Adenine is in both."]],
+    "RNA uses uracil (U) where DNA has thymine.", "Its letter is U.");
+  C("d-translate", "1.1", "core", DNA, "What happens during translation?",
+    "A ribosome reads mRNA and joins amino acids",
+    [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Ribosomes read mRNA and join amino acids."]],
+    "Translation makes a polypeptide using the mRNA.", "It happens at a ribosome.");
+  X("d-triplet", "1.1", "apply", "produce", DNA, "C:M R:M A:L S:M", {
+    type: "number", stem: "A ribosome reads mRNA three bases at a time. How many amino acids are coded by 12 bases?",
+    correct: 4, tolerance: 0, answerUnit: "", model: "4",
+    explain: "12 bases make four groups of three.", misconception: "One base does not code for one amino acid.", hintCue: "Divide into groups of three." });
+  C("d-telomere", "1.1", "core", TEL, "What is a telomere?",
+    "Repeated DNA with proteins at a chromosome end",
+    [["A gene that codes for a digestive enzyme", "Telomeres are protective repeats at the ends."], ["The point where two genes are copied", "A telomere is at the end of a chromosome."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
+    "Telomeres protect the ends of chromosomes.", "Where on the chromosome is it?");
+  C("d-shorten", "1.1", "apply", TEL, "What may a cell do if its telomeres become too short to protect the chromosome ends?",
+    "Stop dividing",
+    [["Divide much faster", "Very short telomeres limit division."], ["Grow a new chromosome", "Cells do not make new chromosomes this way."], ["Change A to pair with G", "Base pairing does not change."]],
+    "Very short telomeres can stop a cell dividing.", "Think about what the ends protect.");
+
+  C("d-template", "1.1", "apply", DNA, "Why can each strand of DNA act as a template when DNA is copied?",
+    "Each base pairs with only one partner",
+    [["Both strands have identical base sequences", "The strands are complementary, not identical."], ["Uracil replaces thymine in both strands", "Uracil is in RNA."], ["The ribosome copies one strand into the other", "Ribosomes make polypeptides."]],
+    "Complementary pairing, A with T and C with G, means one strand sets the order of the other.", "Think about which bases pair.");
+
+  // Gene expression
+  C("e-same", "1.2", "warmup", EXP, "What is true of the genes in most of the body cells of one person?",
+    "The cells contain the same genes",
+    [["Each cell type has its own set of genes", "Cell types switch on different genes."], ["Only nerve cells contain genes", "Body cells with a nucleus contain genes."], ["Cells keep only the genes they use", "Unused genes are kept."]],
+    "Almost every body cell contains the same genes.", "Same genes, different use.");
+  C("e-express", "1.2", "core", EXP, "What does gene expression mean?",
+    "Using a gene's information to make its product",
+    [["Copying every chromosome before division", "That is replication."], ["Passing a gene from parent to child", "That is inheritance."], ["Changing the order of bases in a gene", "That is a mutation."]],
+    "Expression uses the information in a gene to make its product.", "What is the gene used for?");
+  C("e-regulate", "1.2", "core", EXP, "What does gene regulation control?",
+    "When and how much product is made",
+    [["How many genes a cell was born with", "Regulation changes use, not the number of genes."], ["Which alleles a person inherits", "Alleles are inherited at fertilisation."], ["The pairing of the DNA bases", "Base pairing does not change."]],
+    "Regulation controls when and how much product is made.", "Think of a dimmer switch.");
+  C("e-rabbit", "1.3.1", "apply", EXP, "A Himalayan rabbit has darker fur on its cooler ears and nose. What does this show?",
+    "Temperature can affect the phenotype",
+    [["The ear cells have different alleles", "The cells of one rabbit carry the same alleles."], ["The cool cells have gained extra genes", "Cooling does not add genes."], ["Fur colour has no link to any gene", "A gene codes for the enzyme that makes pigment."]],
+    "A temperature-sensitive enzyme works more effectively in cooler skin, so more pigment is made.", "What differs between the ears and the body?");
+  X("e-fold", "1.2", "apply", "produce", MSG, "C:M R:H A:M S:M", {
+    type: "number", stem: "Equal numbers of cells give 5 units of a gene's mRNA before a signal and 20 units after it. How many times more mRNA is there after the signal?",
+    correct: 4, tolerance: 0, answerUnit: "", model: "4 times",
+    explain: "20 ÷ 5 = 4.", misconception: "15 is the increase, not the number of times.", hintCue: "Divide the later value by the earlier one." });
+  C("e-fair", "1.2", "core", MSG, "Why should equal numbers of cells be compared when measuring mRNA?",
+    "So a difference is not just due to more cells",
+    [["So that every cell has a different gene", "The same gene is being measured."], ["So that the cells stop making protein", "The count does not stop protein being made."], ["So that the mRNA turns into DNA", "mRNA is not turned into DNA here."]],
+    "More cells would contain more mRNA anyway.", "What else could raise the total?");
+  C("e-protein", "1.2", "apply", MSG, "A gene's mRNA doubles in a sample of cells. What does this result alone not tell you?",
+    "How much active protein there is",
+    [["That there is more mRNA than before", "That is what was measured."], ["That the gene is being transcribed", "mRNA comes from transcription."], ["That the two samples differ", "A doubling is a difference."]],
+    "Measuring mRNA does not measure the amount or activity of the protein.", "What comes after mRNA?");
+  C("e-signal", "1.2", "apply", MSG, "Oxygen supply falls and cells that make erythropoietin respond. What happens to the gene for this hormone?",
+    "Its expression increases",
+    [["It is removed from the cells", "Genes are not removed in response."], ["It changes into another gene", "The base sequence is not changed by the signal."], ["It is copied into red blood cells", "The hormone acts on red blood cell production."]],
+    "A fall in oxygen supply can increase expression, raising red blood cell production.", "More hormone is needed.");
+
+  // Genotype and Punnett squares
+  C("p-phenotype", "2.1.1", "warmup", "f172/a2#genotype", "What is a phenotype?",
+    "An observable characteristic",
+    [["The alleles a person carries", "That is the genotype."], ["A pair of chromosomes", "Chromosomes carry the genes."], ["One gamete from a parent", "A gamete is a sex cell."]],
+    "Phenotype is what can be observed.", "Think of what you could see or measure.");
+  C("p-carrier", "2.1.1", "core", "f172/a2#genotype", "R is dominant. What does it mean to say a person with Rr is a carrier?",
+    "They can pass on r but show the dominant phenotype",
+    [["They show the recessive phenotype themselves", "One R gives the dominant phenotype."], ["They can only pass the R allele to a child", "Half of their gametes carry r."], ["They have two copies of the recessive allele", "That is rr."]],
+    "A carrier has one recessive allele and does not show it.", "Look at both letters.");
+  X("p-dominant", "2.1.1", "apply", "produce", "f172/a2#square", "C:M R:M A:L S:M", {
+    type: "number", stem: "Two parents are both Rr. What percentage of offspring are expected to show the dominant phenotype?",
+    correct: 75, tolerance: 0, answerUnit: "%", model: "75%",
+    explain: "The boxes give RR, Rr, Rr and rr. Three of the four have at least one R.", misconception: "25% is the chance of the recessive phenotype.", hintCue: "Count the boxes with at least one R." });
+
+  // Codominance, sex linkage and pedigrees
+  C("c-codom", "2.1.1", "warmup", "f172/a2#patterns", "What happens in a heterozygote when two alleles are codominant?",
+    "Both alleles are expressed",
+    [["Neither allele is expressed", "Both show their effect."], ["Only one allele is expressed", "That is dominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
+    "Codominant alleles are both expressed.", "Think of blood group AB.");
+  C("c-xfemale", "2.1.1", "core", "f172/a2#patterns", "A female has one copy of a recessive X-linked allele. What is she usually?",
+    "An unaffected carrier",
+    [["An affected male", "Females are XX."], ["Affected in the same way as with two copies", "Her other X carries a dominant allele."], ["Unable to pass the allele to a child", "She can pass it on."]],
+    "Her other X chromosome usually has the dominant allele.", "She has two X chromosomes.");
+  C("c-dominant-clue", "2.3.1", "core", "f172/a2#pedigree", "Which pattern do affected people in every generation, each with an affected parent, most suggest?",
+    "Autosomal dominant",
+    [["Autosomal recessive", "Recessive conditions can skip generations."], ["A change in chromosome number", "A pedigree pattern like this is a single-gene clue."], ["No genetic cause at all", "A clear family pattern suggests inheritance."]],
+    "A dominant allele shows in everyone who inherits it in this simple model.", "Does it skip a generation?");
+  C("c-skip", "2.3.1", "apply", "f172/a2#pedigree", "Two unaffected parents have an affected child. There is no new mutation. What must the parents be, for an autosomal recessive condition?",
+    "Both carriers",
+    [["Both affected", "The parents are unaffected."], ["One affected and one unaffected", "Neither parent is affected."], ["Both without the allele", "The child needs one recessive allele from each."]],
+    "Each parent passes one recessive allele to the child.", "Where did the child's two alleles come from?");
+
+  // Mutations and chromosome changes
+  C("u-substitution", "2.2.1", "warmup", "f172/a2#mutation", "In a substitution mutation, what happens?",
+    "One base is replaced by another",
+    [["One base is removed", "That is a deletion."], ["One base is added", "That is an insertion."], ["A whole chromosome is added", "That changes chromosome number."]],
+    "A substitution swaps one base for another.", "Substitute means swap.");
+  C("u-inversion", "2.2.1", "core", "f172/a2#mutation", "A section of DNA is turned round, so its bases are in the reverse order. What is this called?",
+    "An inversion",
+    [["A duplication", "A duplication repeats a section."], ["A deletion", "A deletion removes bases."], ["A substitution", "A substitution swaps one base."]],
+    "Inversion reverses a section.", "Invert means turn round.");
+  C("u-karyotype", "2.3.2", "warmup", "f172/a2#chromosomes", "What is a karyotype?",
+    "Chromosomes arranged by size and banding",
+    [["The order of bases along a single gene", "That is a DNA sequence."], ["A family tree showing a condition", "That is a pedigree."], ["A table of possible offspring", "That is a Punnett square."]],
+    "A karyotype arranges one cell's chromosomes so they can be counted and compared.", "It is a picture of chromosomes.");
+  C("u-dividing", "2.3.2", "core", "f172/a2#chromosomes", "Why is a dividing cell used to make a karyotype?",
+    "Its chromosomes can be seen separately",
+    [["Its chromosomes have stopped existing", "They are at their most visible."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
+    "Chromosomes can be seen separately only in a dividing cell.", "When are chromosomes visible?");
+  X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
+    correct: 3, tolerance: 0, answerUnit: "", model: "3",
+    explain: "2 + 1 = 3, which is trisomy 21.", misconception: "Two copies is the usual number.", hintCue: "Add the two gametes." });
+  C("u-nondisjunction", "2.3.2", "apply", "f172/a2#chromosomes", "How can a gamete come to have two copies of chromosome 21?",
+    "The chromosomes fail to separate in meiosis",
+    [["One base in the chromosome is replaced", "That does not add a chromosome."], ["The chromosome is transcribed twice", "Transcription makes mRNA."], ["The gamete is made by translation", "Translation makes polypeptides."]],
+    "A failure to separate during meiosis leaves an extra copy in one gamete.", "What should meiosis do?");
+  C("u-translocation", "2.3.2", "apply", "f172/a2#chromosomes", "A cell has 46 chromosomes, but one copy of a chromosome is shorter than its partner. What does this suggest?",
+    "A segment has been lost or moved",
+    [["A whole chromosome has been gained", "The total is still 46."], ["One base has been substituted", "One base is too small to see."], ["The cell is a normal gamete", "A gamete has 23."]],
+    "Band patterns and length show changes in structure even when the number is 46.", "Compare the pair.");
 })();
