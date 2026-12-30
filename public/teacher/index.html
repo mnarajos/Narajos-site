@@ -101,6 +101,7 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .yearhead{display:flex;align-items:center;gap:.4em;margin:0 0 8px}.yearhead h2{margin:0}
 .course{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);white-space:nowrap}
+#year-step .yearhead{flex-wrap:wrap}.coursepick{display:inline-flex;flex-wrap:wrap;gap:4px}.coursepick[hidden]{display:none}.coursepick button{font-family:var(--display);font-size:.72rem;font-weight:700;min-height:26px;padding:3px 9px;border-radius:999px;border:1.5px solid var(--muted);background:transparent;color:var(--muted);white-space:nowrap;cursor:pointer}.coursepick button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 .btn.icon{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
@@ -339,7 +340,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span></div>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -3168,10 +3169,11 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 
 </script>
 <script src="/teacher/progression.js"></script>
+<script src="/teacher/human-biology.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={step:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={step:false,hb:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
@@ -3181,7 +3183,7 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  const c=d.config; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.hb=c.hb===true&&c.year>=12; S.lesson=TODAY[courseKey()].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -3190,10 +3192,12 @@ function restoreDraft(){
 const SECS={short:20,tf:35,mcq:30,error:30,who:40,explain:75,calc:60};
 const CLSF={basics:1.3,expected:1,high:.85};
 const CAPS={mcq:1,tf:2,error:2,who:2}; // at most this many of each format among the ticked five
-const seqOf=()=>SEQ[S.year]||[];
+// Years 12 and 13 have two courses. Lists of lessons are kept under the year, or under "hb" for Human Biology.
+const courseKey=()=>S.hb&&S.year>=12?"hb":S.year;
+const seqOf=()=>{const all=SEQ[courseKey()]||[];if(courseKey()!=="hb")return all;const paper=lessonOf(S.lesson).paper;return all.filter(k=>lessonOf(k).paper===paper);};
 const seqIndex=k=>seqOf().indexOf(k);
 const lessonOf=k=>LESSONS.find(l=>l.k===k);
-const lessonName=L=>L.name.replace(/^\d+\.\s*/,"");
+const lessonName=L=>L.name.replace(/^\d+\.\s+/,"");
 // NEEDS entries are "lesson" or "lesson:card" (only questions on that key idea), most important first
 const needSpec=()=> (NEEDS[S.lesson]||[]).map(x=>{const [l,card]=x.split(":");return {l,card};});
 const needsOf=()=> [...new Set(needSpec().map(n=>n.l))];
@@ -3204,22 +3208,22 @@ const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y);b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[courseKey()]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
-function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
+function suggestedLesson(){return TODAY[courseKey()][0];} // No assumption about another school’s current timetable
 // Step by step sets for the chosen year.
-function stepKeys(){return (TODAY[S.year]||[]).filter(k=>lessonOf(k).steps);}
+function stepKeys(){return (TODAY[courseKey()]||[]).filter(k=>lessonOf(k).steps);}
 function initLessons(){
-  const sel=$("#lesson"); const keys=S.step?stepKeys():TODAY[S.year];
+  const sel=$("#lesson"); const keys=S.step?stepKeys():TODAY[courseKey()];
   const sug=S.lesson&&keys.includes(S.lesson)?S.lesson:(S.step?keys[0]:suggestedLesson()); sel.innerHTML="";
   let og=null,unit=null;
   keys.forEach(k=>{const l=lessonOf(k);
     if(l.unit!==unit){unit=l.unit;og=document.createElement("optgroup");og.label="Year "+S.year+" · "+unit;sel.appendChild(og);}
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
-  sel.value=sug; S.lesson=sug; S.last[S.year]=sug;
-  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.last[S.year]=S.lesson;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
+  sel.value=sug; S.lesson=sug; S.last[courseKey()]=sug;
+  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.last[courseKey()]=S.lesson;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
 }
 function bindPills(id,key,after){
   document.querySelectorAll("#"+id+" [data-v]").forEach(b=>b.addEventListener("click",()=>{
@@ -3243,7 +3247,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function taughtKeys(){
   const t=seqIndex(S.lesson);
   const upto=S.mode==="quiz"?t:t-1; // a quiz can check today's lesson; a Do Now comes before it
-  return seqOf().slice(0,upto+1);
+  const taught=seqOf().slice(0,upto+1);
+  // The first topic of a Human Biology unit has nothing before it, so its Do Now asks about the topic itself.
+  return taught.length||courseKey()!=="hb"?taught:[S.lesson];
 }
 function partition(){
   const keys=taughtKeys(); const n=keys.length;
@@ -3275,7 +3281,7 @@ function pool(type,keys){
 function reasonFor(q,slot){
   const L=lessonOf(q.l);
   if(q.gen) return "Skill: "+(GENS.find(g=>g.id===q.gen)||{}).name;
-  const where=L.today?(L.y===S.year&&L.unit===lessonOf(S.lesson).unit?lessonName(L):`Year ${L.y} ${L.unit}: ${lessonName(L)}`):(L.y?`Year ${L.y} `:"")+L.unit;
+  const where=L.y==="hb"?lessonName(L):L.today?(L.y===S.year&&L.unit===lessonOf(S.lesson).unit?lessonName(L):`Year ${L.y} ${L.unit}: ${lessonName(L)}`):(L.y?`Year ${L.y} `:"")+L.unit;
   if(isNeed(q)) return "Prerequisite: "+where;
   if(q.l===S.lesson) return "Today’s lesson: "+lessonName(L);
   if(L.today) return (slot==="older"?"Older: ":"Recent: ")+where;
@@ -3578,7 +3584,10 @@ function cardAns(q){
 }
 // The course for the chosen year, as a short label beside "Year". Each year has one course in this tool at present.
 const COURSE_TAG={KS3:["KS3","Key Stage 3 science"],GCSE:["AQA · Combined","AQA GCSE Combined Science: Trilogy. Everyone is entered for Higher tier; HT marks Higher-tier-only questions."],"A-level Biology":["AQA · Biology","AQA A-level Biology"]};
-function syncCourse(){const el=$("#course"),c=COURSE_TAG[courseOf(S.year)];el.hidden=firstVisit||!c;if(c){el.textContent=c[0];el.dataset.tip=c[1];el.tabIndex=0;}}
+function syncCourse(){const el=$("#course"),pick=$("#coursepick"),two=S.year>=12,c=COURSE_TAG[courseOf(courseKey())];
+  pick.hidden=firstVisit||!two;el.hidden=firstVisit||two||!c;
+  pick.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="hb")===(courseKey()==="hb"))));
+  if(c){el.textContent=c[0];el.dataset.tip=c[1];el.tabIndex=0;}}
 function syncAnswers(){const on=S.showAns!==false;const eye=$("#showans");eye.setAttribute("aria-pressed",String(on));eye.dataset.tip=on?"Hide answers":"Show answers";eye.dataset.done=on?"Answers shown":"Answers hidden";document.querySelector(".results").classList.toggle("noans",!on);}
 function card(q,i){
   const cat=catOf(q); const li=document.createElement("li"); li.className="q c-"+cat+(q.on?" on":"");
@@ -3664,7 +3673,7 @@ function printSheet(kind){
 
 // ---------- copy ----------
 function dateStr(){return new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
-function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(S.year)+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
+function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(courseKey())+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
 function qText(){
   const c=chosen(); const L=[heading()];
   c.forEach((q,i)=>{L.push(`${i+1}. ${q.q}`); if(q.o) q.o.forEach((o,k)=>L.push(`${"ABCD"[k]} ${o}`));});
@@ -3766,7 +3775,7 @@ function teacherView(){
 // With board=1 it opens straight on the board, so the page of answers is never shown to the class.
 function settingsLink(board){
   const u=new URL(location.pathname,location.origin);
-  u.searchParams.set("y",S.year);u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
+  u.searchParams.set("y",S.year);if(courseKey()==="hb")u.searchParams.set("c","hb");u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
   if(S.mode==="quiz"){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
   if(S.types.length<4)u.searchParams.set("p",S.types.join(""));
   if(S.mode==="donow")u.searchParams.set("q",chosen().map(q=>q.gen?"g:"+q.gen:q.id).join("."));
@@ -3790,10 +3799,11 @@ function useLinkedQuestions(){
 }
 function applyLink(){
   const p=new URLSearchParams(location.search), y=Number(p.get("y")), t=p.get("t");
-  if(!TODAY[y]||!TODAY[y].includes(t)) return null;
-  S.year=y;S.lesson=t;S.last[y]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
+  const hb=p.get("c")==="hb"&&y>=12, key=hb?"hb":y;
+  if(!TODAY[y]||!TODAY[key].includes(t)) return null;
+  S.year=y;S.hb=hb;S.lesson=t;S.last[key]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
   S.count=[5,10,15,20].includes(Number(p.get("n")))?Number(p.get("n")):5;
-  const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(y)));S.sources=src.length?src:null;
+  const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(key)));S.sources=src.length?src:null;
   const ty=[...(p.get("p")||"")].filter(c=>"RPCA".includes(c));S.types=ty.length?[...new Set(ty)]:["R","P","C","A"];
   linkedQuestions=S.mode==="donow"?(p.get("q")||"").split(".").filter(Boolean).slice(0,12):[];
   try{history.replaceState(null,"",location.pathname);}catch(_){}
@@ -3976,6 +3986,13 @@ initYears(); initLessons(); bindTypes();
 setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
+document.querySelectorAll("#coursepick [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const hb=b.dataset.v==="hb";
+  if(hb===(courseKey()==="hb"))return;
+  S.hb=hb;S.lesson=S.last[courseKey()]||null;S.sources=null;S.related=false;$("#source-search").value="";
+  if(S.step&&!stepKeys().length){S.step=false;S.count=5;}
+  initLessons();regen();
+}));
 // Three activities; Step by step runs as an MWB quiz through one authored sequence.
 document.querySelectorAll("#modes [data-v]").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.v, step=v==="steps", mode=v==="donow"?"donow":"quiz";
