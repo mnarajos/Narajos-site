@@ -22,6 +22,13 @@ await page.goto(`${base}/human-biology/#challenge/f170/all`);
 await page.waitForFunction(() => window.__hb && window.__hb.ev('!!render && !!session'));
 
 const ids = await page.evaluate(() => window.__hb.ev('all.map(function(q){return q.id;})'));
+// Reasons already written but shown only after Help, because they may give the answer away. Counted by unit.
+const held = await page.evaluate(() => window.__hb.ev(`(function(){var o={};all.forEach(function(q){
+  if(!Array.isArray(q.options)||!q.optionFeedback)return;
+  var safe=q.safeOptionFeedback||[],right=[].concat(q.correct);
+  var n=q.options.filter(function(_,i){return right.indexOf(i)<0&&q.optionFeedback[i]&&safe.indexOf(i)<0;}).length;
+  if(n)o[q.unit]=(o[q.unit]||0)+n;
+});return o;})()`));
 const faults = [], totals = {questions: 0, answers: 0, unexplained: 0};
 for (const id of ids) {
   const result = await page.evaluate(id => window.__hb.ev(`(async function(id){
@@ -81,6 +88,7 @@ await report('Human Biology question check found faults', [
   `${totals.questions} questions and ${totals.answers} answers tried: ${faults.length} faults, ${errors.length} script errors.`,
   'Not covered: activities inside Learn lessons, skills questions with changing numbers, wrong answers to typed, matching and ordering questions, and whether the science is right.',
   ...(totals.unexplained ? [`${totals.unexplained} wrong options have no reason of their own. These are counted, not treated as faults.`] : []),
+  `Reasons shown only after Help: ${Object.keys(held).sort().map(unit => `${unit} ${held[unit]}`).join(', ') || 'none'}.`,
   ...(short ? ['Far fewer questions than expected were reached.'] : []),
   ...faults.map(line => `- ${line}`), ...[...new Set(errors)].map(line => `- Script error: ${line}`),
 ], failed);
