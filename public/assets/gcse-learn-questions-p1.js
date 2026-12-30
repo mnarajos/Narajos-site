@@ -46,7 +46,11 @@ export const gcseLearnQuestionsP1 = {
    ["A 3 kg book is lifted 2 m. What is the gain in gravitational potential energy?", "60 J", "Ep = m g h = 3 × 10 × 2 = 60 J.",
     ["6 J", "You did not use the gravitational field strength of 10 N/kg."],
     ["15 J", "You added the numbers instead of multiplying."],
-    ["30 J", "You used the mass and g but left out the height."]]
+    ["30 J", "You used the mass and g but left out the height."]],
+   ["On Friday he climbed 13 flights. How much energy was transferred to his gravitational potential store by these climbs? Use a mass of 60 kg and 3 m for each flight.", "23 400 J", "Height = 13 × 3 = 39 m. Ep = m g h = 60 × 10 × 39 = 23 400 J.",
+    ["7800 J", "This uses 13 m as the height. Each flight is 3 m, so the height is 39 m."],
+    ["2340 J", "The gravitational field strength was left out. Multiply by 10 as well."],
+    ["196 200 J", "This is the value for Saturday, when he climbed 109 flights."]]
   ],
   apply: ["A 5 kg box is lifted 4 m up a slope that is 10 m long. What is its gain in gravitational potential energy?", "200 J", "Use the height, which is 4 m. Ep = m g h = 5 × 10 × 4 = 200 J.",
    ["500 J", "You used the length of the slope instead of the height."],

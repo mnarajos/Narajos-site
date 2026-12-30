@@ -24,8 +24,10 @@
    "A mould stained blue. The thin threads are hyphae. The small round dots are spores."),
   label: own("pasta-label-reference-intake", 624, 755, "Part of the label on a bag of pasta. It lists energy and nutrients per 100 g, and percentages of the reference intake for a 180 g cooked portion. Energy is 14 percent.",
    "The label on a bag of pasta. %RI is the percentage of an adult's daily reference intake. One 180 g cooked portion supplies 14% of the reference intake for energy."),
-  stairs: own("stairs-climbed-in-a-week", 1280, 857, "A bar chart from a phone. It shows flights of stairs climbed each day for a week. Saturday is about 109. Every other day is 13 or fewer.",
+  stairs: own("stairs-climbed-in-a-week", 1234, 858, "A bar chart from a phone. It shows flights of stairs climbed each day for a week. Saturday is about 109. Every other day is 13 or fewer.",
    "The flights of stairs that one person climbed each day for a week, counted by a phone. His muscles used more energy for climbing on Saturday than on the other days. The chart does not show other activity, such as cycling."),
+  steps: own("steps-in-an-unfinished-week", 1234, 863, "A bar chart from a phone. It shows steps from Monday to Friday. Friday is highest, at about 12,000. There are no bars for Saturday and Sunday.",
+   "The steps that one person took, counted by a phone. There are no bars for Saturday and Sunday because the week had not finished. It does not mean that he took no steps. Check that a record is complete before you use it to judge a plan."),
   ecg: own("ecg-printout-two-traces", 1280, 295, "Two ECG traces printed on squared paper. Each repeats the same pattern at regular intervals. The lower trace has one tall upward peak in each heartbeat.",
    "Part of a real ECG printout, with two traces recorded at the same time. In the lower trace, each tall peak is one heartbeat. The peaks are evenly spaced, so the rhythm is regular."),
   tubes: own("blood-collection-tubes", 912, 512, "Two empty clear plastic tubes with yellow caps. One has a label with blank spaces for details such as the address and ward.",
@@ -41,6 +43,7 @@
  place('f170/4.1.2', 0, photos.mould);
  place('f174/2.1.2', 3, photos.label);
  place('f174/3.1.2', 3, photos.stairs);
+ place('f174/3.1.2', 5, photos.steps);
  place('f170/2.2.3.heartchecks', 2, photos.ecg);
  place('f173/2.3.haematology', 0, photos.tubes);
  place('f170/3.1.2.temperature', 0, photos.thermal);

@@ -371,8 +371,13 @@ export const gcseLearnPhotos = {
   ],
   "p5-newton3": {after: 1, id: "space-shuttle-lift-off", title: "A rocket lifting off",
     note: "The rocket engines push hot gases downwards. The gases push the rocket upwards with a force of the same size."},
-  "p1-gpe": {after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
+  "p1-gpe": [{after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
     note: "Water at the top of the waterfall is higher, so it has more gravitational potential energy than the same mass of water at the bottom."},
+    {after: 1, id: "staircase-from-above", title: "The height of a staircase",
+      note: "To find the energy gained by climbing these stairs, use the vertical height from the bottom to the top. Do not use the distance along the stairs."},
+    {after: 3, id: "stairs-climbed-in-a-week", title: "Flights of stairs climbed in one week",
+      note: "A phone counted these flights of stairs. The bar for Saturday shows 109 flights."}
+  ],
   "p6-infrared": [
     {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
     note: "The heating elements in this toaster are hot enough to glow. They also emit infrared radiation, which we cannot see. It heats the bread."},

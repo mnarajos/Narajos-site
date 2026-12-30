@@ -84,6 +84,8 @@ const photos = {
   "clinostat-with-cress-seedlings": ["", "", "author", 1080, 1079, "Cress seedlings growing on a round disc fixed to a small motor."],
   "stem-bent-upwards": ["", "", "author", 960, 1280, "A succulent in a pot with a stem that runs sideways and then turns upwards."],
   "passion-flower-labelled": ["", "", "author", 1138, 1280, "A passion flower seen from above, with letters marking a purple stigma (A), a yellow-green anther (B) and the green ovary at the centre (C)."],
+  "stairs-climbed-in-a-week": ["", "", "author", 1234, 858, "A bar chart from a phone showing flights of stairs climbed each day for a week. The scale goes from 0 to 150. Saturday is about 109. Every other day is 13 or fewer."],
+  "staircase-from-above": ["", "", "author", 1246, 1280, "A carpeted staircase seen from the top. The stairs turn a corner and then go down in a straight line."],
   "lead-thyroid-collar-ecmo": ["", "", "author", 621, 1280, "A doctor in a surgical cap, mask and blue gown, giving a thumbs up and wearing a brightly patterned lead collar around his neck. Tubes of dark red blood run to an ECMO machine in front of him."],
   "protein-lipid-carbohydrate-foods": ["", "", "author", 1230, 470, "Three foods in their packaging: chicken breast fillets (A), a block of butter (B) and pieces of mango (C)."],
   "vinegar-bottle": ["", "", "author", 389, 1028, "A plastic bottle of cloudy, pale liquid with a yellow cap. The green label says vinegar."],
