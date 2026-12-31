@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(section === "2.4" ? {catchup: "2.4.microbiology"} : {}),
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
@@ -743,6 +744,44 @@
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
     "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  X("findings-label", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "written", stem: "The specimen label says P14. Its report says P41. Explain why the finding cannot yet be assigned to P14.",
+    markPoints: ["The identifiers refer to different records.", "The link between the specimen and the result must be verified before attributing the result to a person."],
+    markNotes: [{accept: ["The codes differ."], notEnough: ["Something is wrong. State the mismatch."]}, {accept: ["The finding could belong to another specimen."], notEnough: ["It must be a typing error. That assumes the cause."]}],
+    model: "The codes differ. Until the laboratory verifies which specimen the report describes, the result cannot be attributed to P14.",
+    explain: "A result can be technically correct and still be attached to the wrong record.", misconception: "Similar-looking codes do not establish identity.", hintCue: "What link is missing?" });
+  X("findings-scope", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A report says “target not detected in this sample”. Explain why “the sample contains no microorganisms” goes beyond the evidence.",
+    markPoints: ["The report concerns one target.", "Other microorganisms could be present without being reported by this test."],
+    markNotes: [{accept: ["Only the stated target was tested for."], notEnough: ["The test could be wrong. Consider its scope."]}, {accept: ["The test gives no result for other organisms."], notEnough: ["The sample must contain others. Their presence is unknown."]}],
+    model: "The result concerns the named target. It gives no evidence about whether other microorganisms were present.",
+    explain: "Keep a negative conclusion within the scope of the test and specimen.", misconception: "A negative result for one target does not establish sterility.", hintCue: "What was the test designed to detect?" });
+  X("findings-cause", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A skin sample contains an organism also found on healthy skin. Explain why this finding alone cannot establish the cause of a rash.",
+    markPoints: ["The result establishes presence in the sample.", "Presence on healthy skin provides another explanation for the finding, independent of the rash."],
+    markNotes: [{accept: ["The organism was detected."], notEnough: ["The patient has an infection. This assumes causation."]}, {accept: ["It may have been present before the rash as part of the usual skin microbiota."], notEnough: ["It can never cause illness. The evidence does not show that either."]}],
+    model: "The organism was present, but it also occurs on healthy skin. It could have been there independently of the rash.",
+    explain: "Laboratory findings are interpreted alongside clinical evidence.", misconception: "Finding an organism does not by itself show that it caused the symptoms.", hintCue: "What could explain the same finding on healthy skin?" });
+  X("findings-coverage", "2.4", "apply", "produce", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "number", stem: "A batch contains 25 reports. Two are pending and three are invalid. Of the completed, valid reports, five are positive. Calculate the percentage positive among the completed, valid reports.",
+    correct: 25, tolerance: 0.001, answerUnit: "%", model: "25%.", explain: "25 − 2 − 3 = 20 valid reports. 5 ÷ 20 × 100% = 25%.", misconception: "Including pending or invalid reports treats an unknown outcome as negative.", hintCue: "Which reports have an interpretable outcome?" });
+  S("findings-observation", "2.4", "core", "complete", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M",
+    "A laboratory photograph shows two pale circular patches. Which entry records only what is visible?",
+    [["Two pale, roughly circular patches are visible", ""], ["Two different species are present", "Patch count does not establish species count."], ["Both patches contain the same species", "Similar appearance alone does not establish identity."], ["The sample is contaminated", "The picture alone does not explain how the patches arose."]],
+    "Record the number, shape and appearance separately from any interpretation.", "What can a reader check directly in the photograph?");
+  X("findings-invalid", "2.4", "core", "produce", "f173/2.4.microbiology#reports", "C:L R:M A:L S:L", {
+    type: "short", stem: "A laboratory reports that a test failed its quality check. Which status applies to its result: positive, negative or invalid?",
+    accepted: ["invalid", "invalid result", "invalid test", "inconclusive", "uninterpretable"], model: "Invalid.", explain: "A failed quality check prevents interpretation in either direction.", misconception: "A negative result requires a valid test.", hintCue: "Can the result be interpreted?" });
+  X("findings-disposal", "2.4", "apply", "produce", "f173/2.4.microbiology#safe", "C:M R:M A:L S:M", {
+    type: "written", stem: "A used laboratory container looks clean. Explain why appearance alone cannot establish that it is safe for ordinary waste.",
+    markPoints: ["Microorganisms can be present without being visible.", "Discarding contaminated material could expose people who handle the waste."],
+    markNotes: [{accept: ["The absence of visible residue does not establish sterility."], notEnough: ["It looks dirty. The question says it looks clean."]}, {accept: ["People handling waste could come into contact with microorganisms."], notEnough: ["It is unsafe. Explain who could be exposed."]}],
+    model: "Microorganisms can remain on a surface that looks clean. Ordinary disposal could expose waste handlers, so the laboratory's waste rules still apply.",
+    explain: "The disposal decision depends on the material’s use and hazard.", misconception: "Visual inspection cannot establish sterility.", hintCue: "What could be present but invisible?" });
+  S("findings-role", "2.4", "core", "complete", "f173/2.4.microbiology#safe", "C:M R:M A:L S:L",
+    "A sample is contaminated during handling. Which consequence concerns the validity of the report?",
+    [["The reported finding may come from outside the original sample", ""], ["The original sample must have contained the reported organism", "Contamination introduces another possible source."], ["Every result in the batch must be negative", "One contamination event does not establish other outcomes."], ["A result recorded twice becomes valid", "Copying the same result does not resolve its origin."]],
+    "Asepsis helps preserve the link between the specimen and the reported finding.", "Which answer concerns where the finding came from?");
   S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
     "Which plate is most suitable for testing antibiotic discs?",
     [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
