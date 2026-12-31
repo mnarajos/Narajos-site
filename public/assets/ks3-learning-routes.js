@@ -1,5 +1,19 @@
 import { createHintHelp } from "./school-catchup-revise-support.js";
+import { photo } from "./catchup-photos.js";
 import { challengeFor, hasChallenge } from "./ks3-challenges.js";
+
+// A photograph that a question is about. Its credit starts closed, because the title of a photograph can give the answer.
+function questionPhoto(id) {
+  const figure = photo(id, "", "");
+  const credit = figure.querySelector("figcaption small");
+  const details = document.createElement("details"), summary = document.createElement("summary");
+  summary.textContent = "Photo credit";
+  details.className = "ks3-question-credit";
+  details.append(summary, credit);
+  figure.querySelector("figcaption").replaceChildren(details);
+  figure.classList.add("ks3-question-photo");
+  return figure;
+}
 
 // Each entry corresponds to the authored, scaffolded question at that index.
 // Revise hints come from each question's own clue (see school-catchup-ks3.js).
@@ -194,8 +208,12 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     const q = {...steps[task - 1]}, state = states[task] ||= {};
     q.hint = q.clue || q.hint || q.guide;
     const panel = el("section", "", "school-check school-check-inline");
-    const heading = el("h2", q.prompt, "school-check-question"); heading.tabIndex = -1; panel.append(el("p", "Revise · Question " + task + " of " + steps.length), heading);
+    // A line break in the prompt separates the scene, in ordinary text, from the question.
+    const promptParts = q.prompt.split("\n");
+    const heading = el("h2", promptParts.at(-1), "school-check-question"); heading.tabIndex = -1;
+    panel.append(el("p", "Revise · Question " + task + " of " + steps.length), ...promptParts.slice(0, -1).map(part => el("p", part, "ks3-question-scene")), heading);
     if (q.image) { const img = el("img"); [img.src, img.alt] = q.image; panel.append(img); }
+    else if (q.photo) panel.append(questionPhoto(q.photo));
     else if (q.reference) panel.append(q.reference.render());
     const form = el("form"), choices = el("fieldset", "", "school-check-options"); choices.append(el("legend", "Choose your answer", "school-visually-hidden"));
     const options = [...q.options]; options.splice((task - 1) % (options.length + 1), 0, {label:q.answer});
