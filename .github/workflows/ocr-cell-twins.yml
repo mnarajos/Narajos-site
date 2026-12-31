@@ -86,10 +86,6 @@ jobs:
           node scripts/check-ocr-module2-term-bank.mjs
           node scripts/check-ocr-flashcard-content.mjs
           node scripts/check-ocr-ventilation-content.mjs
-          node scripts/check-ocr-ventilation-browser.mjs
-          node scripts/check-ocr-ventilation-revise.mjs
-          node scripts/check-ocr-ventilation-practice.mjs
-          node scripts/check-ocr-module-course-nav.mjs
           node scripts/check-ocr-dictionary-tags.mjs
           node scripts/build-ocr-module2-vocabulary-inventory.mjs --verify
           node scripts/check-ocr-water-lesson-working-copy.mjs
