@@ -159,7 +159,7 @@
       ] },
     { k: "f171/4.1.ranges", p: "a4", t: "How do you compare a test result with the normal range?",
       g: "Use a normal range to support a decision about a patient, and state the uncertainty of a reading.",
-      h: ["A normal range gives the values found in most healthy people.", "Compare: say ‘higher than’ or ‘lower than’, and give both numbers.", "The uncertainty of one reading is the smallest measurement that the instrument can make."],
+      h: ["A normal range gives the values found in most healthy people.", "Compare: say ‘higher than’ or ‘lower than’, and give both numbers.", "Resolution is the smallest change an instrument can show. Use the stated uncertainty when interpreting a reading."],
       s: [
         ["i", "range", "Compare, do not only describe", [
           "A normal range gives the values found in most healthy people. The table shows blood test results for two fictional women. One of them has anaemia. This means that her blood carries less oxygen than normal.",
@@ -184,12 +184,12 @@
           "A result outside the normal range does not prove that a person has a disease. Some healthy people have results just outside it. A doctor also uses symptoms and other tests.",
           "Patient B’s white blood cell count is higher than the normal range. This could be a sign of an infection, but the table does not show which one."]],
         ["i", "uncertainty", "The uncertainty of a reading", [
-          "No instrument is perfect. The uncertainty of a reading is the smallest measurement that the instrument can make.",
-          "A digital thermometer shows 37.2 °C, then 37.6 °C, then 37.3 °C. It measures to the nearest 0.1 °C, so the uncertainty of each reading is ± 0.1 °C.",
+          "A thermometer may display tenths of a degree. That is its resolution. Its uncertainty tells you how far a reading might be from the true temperature.",
+          "A digital thermometer shows 37.2 °C, then 37.6 °C, then 37.3 °C. The manufacturer gives an uncertainty of ± 0.2 °C under these conditions. A reading of 37.2 °C therefore indicates a temperature between 37.0 and 37.4 °C.",
           "The range is different. It is the highest reading minus the lowest reading: 37.6 − 37.2 = 0.4 °C. The range shows how much the readings vary."]],
-        ["c", "scale", "A digital scale shows 62.4 kg, 62.9 kg and 62.5 kg. What is the uncertainty of each reading?", "± 0.1 kg",
-          [["± 0.5 kg", "This is the range, 62.9 − 62.4. It is not the uncertainty of a reading."], ["± 62.6 kg", "This is the mean of the three readings."], ["± 1 kg", "The scale shows tenths of a kilogram, so it can measure less than 1 kg."]],
-          "The smallest measurement that the scale can make is 0.1 kg.", "Look at the last digit. What is the smallest change that the scale can show?"],
+        ["c", "scale", "A scale reads 62.4 kg. Its uncertainty is one display step in either direction. The display changes in 0.1 kg steps. What uncertainty should you record?", "± 0.1 kg",
+          [["± 0.5 kg", "This would be five display steps. The stated uncertainty is one step."], ["± 62.6 kg", "This is a mass close to the reading. The uncertainty is the possible difference from that reading."], ["± 1 kg", "One kilogram is ten display steps on this scale."]],
+          "The stated uncertainty is one step above or below the reading, giving ± 0.1 kg.", "How large is one display step?"],
         ["w", "range-written", "Use the table to explain which woman is more likely to have an infection. Give a comparison in your answer.",
           ["Patient B.", "Her white blood cell count is 13.8, which is higher than the normal range of 4.0 to 11.0.", "Patient A’s count of 6.2 is within the normal range."],
           "Patient B is more likely to have an infection. Her white blood cell count of 13.8 × 10⁹/L is higher than the normal range of 4.0 to 11.0. Patient A’s count of 6.2 is within the normal range.", "White blood cells help to fight infection. Whose count is outside the range?"]
