@@ -133,7 +133,7 @@
     kit.finish([
       { type: "input", key: "method", heading: "Running a titration", paragraphs: [
         lesson.explain[0],
-        "Swirl the flask as the solution is added. Near the endpoint add it drop by drop. Repeat until two or more titres agree closely, and use only those in the mean. A titre is the volume read from the burette.",
+        "Swirl the flask as the solution is added. Near the endpoint add it drop by drop. Repeat until two or more titres agree closely, and use only those in the mean. The titre is the volume delivered: subtract the initial burette reading from the final reading.",
         "Acids and alkalis can burn eyes and skin, so wear eye protection. Use a pipette filler, never your mouth. Reading the burette at the wrong eye level, or overshooting the endpoint, are common errors, and the burette reading itself has an uncertainty."
       ], photos: () => [
         meade("/assets/contributed-photos/titration-pipette-in-flask-with-reagent-bottles.webp", 720, 960,
@@ -150,7 +150,8 @@
       , ["21.0 cm³, because it is the lowest value.", "The lowest titre is not more correct than the others that agree."]], "Titres within a small range of each other are used. The mean of 21.1, 21.0 and 21.1 is about 21.1 cm³.", ["Which results agree closely with each other?"], "Revisit the paragraph on repeating titrations.") },
       { type: "input", key: "calc", heading: "Calculating the concentration", paragraphs: [
         lesson.explain[1],
-        "Worked example: 25.0 cm³ of sodium hydroxide of concentration 0.100 mol/dm³ needs 21.1 cm³ of hydrochloric acid, reacting 1 to 1. Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Moles of acid are the same, so concentration = ⟦0.00250|0.0211⟧ = 0.118 mol/dm³."
+        "Worked example: 25.0 cm³ of sodium hydroxide of concentration 0.100 mol/dm³ needs 21.1 cm³ of hydrochloric acid, reacting 1 to 1. Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Moles of acid are the same, so concentration = ⟦0.00250|0.0211⟧ = 0.118 mol/dm³.",
+        "For a different reaction, use its mole ratio. If two moles of alkali react with each mole of acid, divide the alkali moles by two to find the acid moles. An overshot titre counts excess alkali as if it reacted and overestimates the acid concentration."
       ] },
       { type: "ask", id: "calc-check", q: kit.choice("calc-check", "Calculate", "20.0 cm³ of acid is neutralised by 25.0 cm³ of 0.100 mol/dm³ alkali, reacting 1 to 1. What is the acid concentration?", 2, [
         ["0.0800 mol/dm³", "That swaps the two volumes. Moles of alkali are divided by the acid volume."],
@@ -159,7 +160,7 @@
       , ["0.250 mol/dm³", "This is double the answer. Divide the moles of alkali by the volume of acid in dm³."]], "Moles of alkali = ⟦25.0|1000⟧ × 0.100 = 0.00250. Concentration of acid = ⟦0.00250|0.0200⟧ = 0.125 mol/dm³.", ["Find the moles of the known solution first."], "Revisit the worked example.") },
       { type: "input", key: "endpoint", heading: "Choosing an indicator or an instrument", paragraphs: [
         "An indicator is chosen so that it changes colour at the pH of the endpoint. A weak acid reacting with a strong alkali has an endpoint above pH 7, so an indicator that changes above pH 7, such as phenolphthalein, is suitable. One that changes colour well below pH 7 would change too early.",
-        "A pH meter records pH as the solution is added and does not rely on judging a colour. A thermometer can follow the small temperature rise in neutralisation. An autotitrator adds the solution automatically and finds the endpoint. These are useful for coloured or cloudy samples, but cost more and need calibration."
+        "A pH meter records pH as titrant is added. Look for the steepest change in pH and use smaller additions there to narrow the endpoint interval. A thermometer can track the heat released during neutralisation. When the temperature rises then falls, the peak indicates the endpoint region. An autotitrator adds the solution automatically and finds the endpoint. These are useful for coloured or cloudy samples, but cost more and need calibration."
       ] },
       { type: "ask", id: "instrument", heading: "Try it yourself", q: T.written(
         "A cloudy, coloured sample is to be titrated. Explain why a pH meter may suit it better than an indicator.",
