@@ -8,25 +8,26 @@
   if (!window.KeystoneGapLessons) return;
   const F = window.KeystoneGapFigure, C = window.KeystoneGapCommonsPhoto, R = window.KeystoneGapRadiopaedia, mic = "/assets/micrographs/", bank = "/assets/diagram-bank/";
   window.KeystoneGapLessons([
-    { k: "f172/2.1.1.incomplete", p: "a2", t: "What happens when neither allele is dominant?",
-      g: "Distinguish incomplete dominance from codominance and predict the offspring of a cross.",
-      h: ["Incomplete dominance: the heterozygote has an in-between phenotype.", "Codominance: both alleles show fully in the heterozygote.", "A cross of two heterozygotes gives a 1 : 2 : 1 ratio of phenotypes."],
+    { k: "f172/2.1.1.incomplete", p: false, t: "What happens when neither allele is dominant?",
+      g: "Use the heterozygote’s phenotype to distinguish inheritance patterns and predict a single-gene cross.",
+      h: ["In incomplete dominance the heterozygote is intermediate between the two homozygotes.", "In codominance both allele effects can be distinguished in the heterozygote.", "With incomplete dominance, two heterozygotes have an expected phenotype ratio of 1 : 2 : 1."],
       s: [
-        ["i", "blend", "An in-between phenotype", [
-          "With a dominant and a recessive allele, a heterozygote looks the same as a person with two dominant alleles. In incomplete dominance, neither allele is dominant, and the heterozygote has a phenotype in between the two homozygotes.",
-          "An example is hair shape in some families: two alleles for curly hair give curly hair, two alleles for straight hair give straight hair, and one of each gives wavy hair. This differs from codominance, where both alleles show fully, as in blood group AB."]],
-        ["c", "wavy", "In this example, what phenotype does a person with one curly allele and one straight allele have?", "Wavy hair, in between the two.",
-          [["Curly hair, as curly is dominant.", "Neither allele is dominant in incomplete dominance."], ["Straight hair, as it is recessive.", "Neither allele is recessive in incomplete dominance."], ["Patches of curly and straight hair.", "Both phenotypes showing fully would be codominance."]],
-          "The heterozygote is intermediate between the two homozygotes.", "Is either allele dominant here?"],
-        ["i", "cross", "Predicting a cross", [
-          "Write the alleles with two different capital letters, such as C for curly and S for straight, because neither is recessive. A cross between two wavy-haired parents is CS × CS. The Punnett square gives 1 CC, 2 CS and 1 SS.",
-          "So the expected ratio of phenotypes is 1 curly : 2 wavy : 1 straight. With incomplete dominance, the genotype can be read directly from the phenotype."]],
-        ["c", "ratio", "Two parents with wavy hair (CS) have a child. What is the chance that the child has straight hair?", "1 in 4.",
-          [["1 in 2.", "1 in 2 is the chance of wavy hair (CS)."], ["3 in 4.", "The 3 : 1 ratio applies when one allele is dominant."], ["0 in 4.", "Each parent can pass on S, so SS is possible."]],
-          "CS × CS gives 1 CC, 2 CS and 1 SS, so 1 in 4 are SS.", "Draw the Punnett square for CS × CS."],
-        ["w", "incomplete-written", "Explain how incomplete dominance differs from codominance.",
-          ["Incomplete dominance: the heterozygote has an intermediate phenotype.", "Codominance: both alleles are fully expressed in the heterozygote, such as blood group AB."],
-          "In incomplete dominance the heterozygote has a phenotype in between the two homozygotes. In codominance both alleles are fully expressed, so both characteristics show, as in blood group AB.", "Compare what the heterozygote looks like."]
+        ["i", "blend", "What does the heterozygote look like?", [
+          "Consider a single flower-colour gene in snapdragons. In this cross, RR flowers are red and WW flowers are white. RW flowers are pink. This intermediate phenotype is called incomplete dominance. An intermediate value lies between the two extremes and need not be exactly halfway.",
+          "The alleles remain distinct. An RW plant can pass on R or W. Compare this with human blood group AB: red cells carry both A and B antigens. The two distinguishable products show codominance."]],
+        ["c", "wavy", "A red RR plant is crossed with a white WW plant. Which flower colour is expected in their offspring?", "All offspring have pink flowers.",
+          [["Red, because R is written first.", "Letter order does not set dominance."], ["Half red and half white.", "Each offspring receives one allele from each parent."], ["Separate red and white patches.", "The heterozygote in this example has one intermediate colour."]],
+          "Every offspring is RW and has the intermediate phenotype.", "Which allele can each parent pass on?"],
+        ["i", "cross", "What changes when two pink plants are crossed?", [
+          "For RW × RW, put one parent’s possible gametes across the top and the other’s down the side. Combine the row and column letters in each box.",
+          "Two boxes are RW because either parent can supply R. The four equally likely outcomes predict one red to two pink to one white over many offspring. A small group can depart from this ratio by chance."], null,
+          {caption:"Expected offspring of two RW plants",head:["Gamete from second parent","R from first parent","W from first parent"],rows:[["R","RR · red","RW · pink"],["W","RW · pink","WW · white"]]}],
+        ["c", "ratio", "Two pink RW plants are crossed. What is the probability that one offspring has white flowers?", "1 in 4.",
+          [["1 in 2.", "Two boxes give pink flowers. Only WW gives white."], ["3 in 4.", "Count only boxes with two W alleles."], ["0 in 4.", "Both parents can supply W."]],
+          "WW occurs in one of four equally likely boxes.", "Which genotype gives white flowers?"],
+        ["w", "incomplete-written", "A pink flower is described as a permanent blend of two alleles. Use the cross to explain why this is misleading.",
+          ["RW gives an intermediate phenotype.", "Each gamete receives R or W, so RR and WW can appear again in the offspring."],
+          "The colour is intermediate, but R and W remain separate alleles. Two pink parents can produce red or white offspring when both gametes supply the same allele.", "What goes into each gamete?"]
       ] },
     { k: "f173/2.3.haematology", p: "a2", t: "What can blood tests in haematology show?",
       g: "Describe blood cell counts, blood films, iron levels and blood typing, and choose a test for a question.",
