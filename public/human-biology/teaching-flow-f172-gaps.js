@@ -70,7 +70,7 @@
       "Environment can also affect a protein already made. In Himalayan rabbits, a temperature-sensitive enzyme works more effectively in cooler skin. Darker fur shows a difference in pigment production. Fur colour alone cannot tell us how much of the enzyme’s mRNA was present."
     ]),
     input("message-level", "How can we measure expression?", [
-      "A cell can respond to a signal by changing the amount of mRNA for a particular protein. For example, in cells that make the hormone erythropoietin, a fall in oxygen supply can increase expression of its gene. The hormone helps increase red blood cell production.",
+      "A cell can respond to a signal by changing the amount of mRNA for a particular protein. For example, in cells that make the hormone erythropoietin, a fall in oxygen supply can increase expression of its gene. The kidneys release this hormone into the blood. It stimulates the bone marrow to make more red blood cells, increasing the blood’s capacity to carry oxygen.",
       "To compare expression, measure the amount of the gene’s mRNA in comparable samples. Suppose equal numbers of the same type of cell give 4 units of mRNA before a signal and 12 units afterwards. The later sample has three times as much message per cell on average."
     ]),
     ask("message-evidence", mc("message-evidence", "Interpret", "Equal numbers of cells from one tissue give 8 units of a gene’s mRNA in sample A and 4 units in B. Which conclusion follows from these measurements?", 1,

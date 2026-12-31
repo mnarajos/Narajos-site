@@ -718,7 +718,32 @@
     [["Both strands have identical base sequences", "The strands are complementary, not identical."], ["Uracil replaces thymine in both strands", "Uracil is in RNA."], ["The ribosome copies one strand into the other", "Ribosomes make polypeptides."]],
     "Complementary pairing, A with T and C with G, means one strand sets the order of the other.", "Think about which bases pair.");
 
+  X("d-telomere-evidence", "1.1", "apply", "transfer", TEL, "C:M R:M A:M S:M", {
+    type: "written", stem: "A skin sample has shorter average telomeres than a blood sample from another adult. A student concludes that the skin donor is older. Explain why these measurements cannot establish that.",
+    markPoints: ["Telomeres can shorten over successive divisions in many body cells.", "The samples are from different tissues with different division histories, so their averages cannot rank the donors by age."],
+    markNotes: [{accept:["chromosome ends can lose repeats as cells divide"],notEnough:["DNA gets old"]},{accept:["the tissues may have divided different numbers of times"],notEnough:["the skin donor must be younger"]}],
+    model: "Telomeres can shorten as cells divide. Skin and blood cells can have different division histories, even in people of the same age. The two averages cannot tell us which donor is older.",
+    explain: "Separate the cells’ division histories from the ages of the donors.", misconception: "Telomere length does not act as an exact clock for a person’s age.", hintCue: "What else differs between the two samples?" });
+
   // Gene expression
+  X("e-oxygen-response", "1.2", "apply", "transfer", MSG, "C:M R:M A:M S:M", {
+    type: "written", stem: "A person moves to high altitude, where less oxygen is available. Explain how increasing expression of the erythropoietin gene in the kidneys can help the body adjust over time.",
+    markPoints: ["The kidney cells can make more erythropoietin, a hormone that stimulates red blood cell production.", "More red blood cells increase the blood’s capacity to carry oxygen."],
+    markNotes: [{accept:["more hormone signals the bone marrow to make red blood cells"],notEnough:["the kidneys make red blood cells"]},{accept:["more haemoglobin is available to transport oxygen"],notEnough:["the air contains more oxygen"]}],
+    model: "Increased expression lets the kidney cells make more erythropoietin. This hormone stimulates the production of red blood cells. Over time, more red blood cells can carry more oxygen to the tissues.",
+    explain: "Link the change in gene expression to the hormone, the responding cells and the benefit.", misconception: "The response changes the blood’s carrying capacity. It cannot change the oxygen available in the air.", hintCue: "What does the product of this gene stimulate?" });
+  X("e-product-activity", "1.2", "apply", "transfer", EXP, "C:M R:M A:M S:M", {
+    type: "written", stem: "Cooler skin produces more pigment in a rabbit. Its pigment enzyme works faster when cool. Explain why darker fur alone cannot show that the skin cells made more of the enzyme.",
+    markPoints: ["At the cooler temperature the existing enzyme can produce more pigment.", "The colour measures the effect of the enzyme. It does not measure how much enzyme the cells made."],
+    markNotes: [{accept:["existing enzyme can be more active"],notEnough:["temperature changed the gene"]},{accept:["measure the enzyme itself to investigate its amount"],notEnough:["the darker skin has more copies of the gene"]}],
+    model: "The same amount of enzyme can make more pigment when it works faster. Darker fur shows the effect on pigment. It gives no separate measurement of the amount of enzyme made.",
+    explain: "Distinguish how much protein is present from how active that protein is.", misconception: "A changed phenotype alone cannot identify which step changed.", hintCue: "Could the enzyme already present produce the colour change?" });
+  X("e-relative-message", "1.2", "apply", "transfer", MSG, "C:M R:M A:M S:M", {
+    type: "written", stem: "Two samples from one person contain equal numbers of cells. Sample A contains twice as much mRNA for an enzyme as sample B. Explain what this supports and why it cannot establish that every cell in A makes twice as much enzyme.",
+    markPoints: ["The average amount of this message per cell is twice as high in A. Individual cells can differ.", "mRNA is measured. The amount of enzyme also depends on production of the protein, which the measurements do not show."],
+    markNotes: [{accept:["the total divided by the same number of cells gives a higher mean"],notEnough:["every cell in A has twice as much mRNA"]},{accept:["protein levels were not measured"],notEnough:["each cell has twice as many genes"]}],
+    model: "The higher total from the same number of cells means the average mRNA level is twice as high. A few cells could account for much of that message. Measuring mRNA alone does not show how much protein each cell makes.",
+    explain: "Distinguish the group average, the individual cell and the product measured.", misconception: "A higher message level cannot establish a change in gene copy number.", hintCue: "Which molecule was measured, and were the cells measured individually?" });
   C("e-same", "1.2", "warmup", EXP, "What is true of the genes in most of the body cells of one person?",
     "The cells contain the same genes",
     [["Each cell type has its own set of genes", "Cell types switch on different genes."], ["Only nerve cells contain genes", "Body cells with a nucleus contain genes."], ["Cells keep only the genes they use", "Unused genes are kept."]],
