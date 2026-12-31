@@ -295,12 +295,12 @@
     misconception: "IUI does not involve an embryo transfer.",
     hintCue: "Where do the gametes meet in each method?" });
   S("a4-stages", "4.1", "apply", "produce", "f175/a4#transfer", "C:M R:M A:H S:M",
-    "In an IVF cycle, embryos form in the dish but no pregnancy follows transfer. Which step failed?",
+    "An embryo forms in a dish and is transferred to the uterus. Which step must still happen for a pregnancy to begin?",
     [["Implantation", ""],
      ["Fertilisation", "Embryos formed, so fertilisation succeeded."],
      ["Ovulation", "Oocytes were collected, so ovulation was not needed."],
      ["Egg collection", "Oocytes were collected to make the embryos."]],
-    "Fertilisation and transfer happened; implantation is a separate later step that may not occur.", "Which step comes after transfer?");
+    "Transfer places the embryo in the uterus. For implantation, it must attach to the uterine lining.", "Which step comes after transfer?");
   // OCR F175 §4.2: interpret the outcome, group and denominator in a report.
   X("outcome-transfer", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
     catchup: "4.2", type: "number", stem: "In a fictional service, 80 cycles started. Of these, 60 reached one transfer each and 15 resulted in a live birth. What percentage of cycles reaching transfer resulted in a live birth?",
