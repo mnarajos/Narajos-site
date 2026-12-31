@@ -280,9 +280,13 @@ try {
     assert.equal(cols.length, 10);
     assert(cols.every(([faces, n]) => faces === n), 'the number under each stack counts its owl faces');
     assert(cols.every(([, , below, h]) => below >= 0 && h >= 14), 'each number is written under its stack, clear of the goal line');
-    const line = await p.locator('.ytab .prow td').nth(9).evaluate(td => { const f = [...td.querySelectorAll('.stk svg')].map(x => x.getBoundingClientRect()), goal = td.getBoundingClientRect().bottom - 75.5;
-      return [goal - f[2].top, f[3].top - goal]; }); // the faces are stacked from the base line, so f[2] is the third pair and f[3] the fourth
-    assert(line[0] <= 0.5 && line[0] > -4 && line[1] < 0, 'the goal line runs along the top of the third pair: a stack that reaches it has met the goal');
+    // the two lines are borders, one piece in each column, so they are the same thickness in every column
+    const line = await p.locator('.ytab .prow td').nth(9).evaluate(td => { const stk = td.querySelector('.stk'), f = [...stk.querySelectorAll('svg')].map(x => x.getBoundingClientRect());
+      const before = getComputedStyle(stk, '::before'), floor = stk.getBoundingClientRect().bottom - parseFloat(getComputedStyle(stk).borderBottomWidth), goal = floor - parseFloat(before.bottom);
+      return { gap: f[2].top - goal, fourth: f[3].bottom - goal }; }); // the faces are stacked from the base line, so f[2] is the third pair and f[3] the fourth; goal is the lower edge of the goal line
+    assert(line.gap >= 0 && line.gap <= 2 && Math.abs(line.fourth) <= 1, 'the goal line runs along the top of the third pair: a stack that reaches it has met the goal');
+    const pieces = await p.locator('.ytab .prow td .stk').evaluateAll(all => all.map(k => { const b = getComputedStyle(k, '::before'); return [getComputedStyle(k).borderBottomWidth, getComputedStyle(k).borderBottomStyle, b.borderTopWidth, b.borderTopStyle, b.bottom].join(' '); }));
+    assert.deepEqual([pieces.length, [...new Set(pieces)]], [10, ['2px solid 2px solid 51px']], 'every column carries the same piece of the base line and of the goal line');
     const voles = await p.locator('.ytab .vrow td').evaluateAll(tds => tds.map(td => [td.querySelectorAll('.vm').length, td.querySelector('.sr-only').textContent]));
     assert(voles.every(([n, w]) => ['few', 'average', 'many'][n - 1] === w), 'each vole year is drawn as one, two or three voles, with its word for a screen reader');
     assert.equal(await p.locator('.ytab .vb').count(), 0, 'no bars to decode');
@@ -584,7 +588,8 @@ try {
     assert.equal(await p.locator('#pev').innerText(), '', 'nothing has to be read while the years play');
     assert.equal(await p.locator('#pgrid').evaluate(g => g.classList.contains('playing')), true);
     assert.deepEqual(await p.locator('#pbottom').evaluate(e => { const s = getComputedStyle(e); return [s.filter, s.opacity]; }), ['none', '1'], 'the graph is not blurred or faded while the years play');
-    assert(await p.evaluate(() => +document.querySelector('#pbadge').textContent.match(/^Year (\d+)/)[1] === document.querySelectorAll('.ytab .prow td b').length), 'the graph gains one column for each year played');
+    assert(await p.evaluate(() => +document.querySelector('#pbadge').textContent.match(/^Year (\d+)/)[1] === document.querySelectorAll('.ytab .prow td b:not(:empty)').length), 'the graph gains one column for each year played');
+    assert.equal(await p.locator('.ytab .prow td .stk').count(), 10, 'the years still to come keep their piece of the base line and the goal line');
     assert.equal(await p.locator('#pslots, .goalrow .slots').count(), 0, 'the goal row does not change while the years play');
     const bar = await p.locator('#runbar').boundingBox();
     assert(bar.y + bar.height <= 845, 'the film controls stay in view');

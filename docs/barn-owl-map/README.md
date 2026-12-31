@@ -371,7 +371,7 @@ The principles are the six points of `docs/visual-learning-guidance.md` and the 
 ### 14.3 What changed in the prototype
 
 1. **No blur.** The record is sharp while the years play and while they wait.
-2. **The graph.** Its heading says what is plotted: "Pairs of owls, year by year". The goal line carries its label in its own colour, "Goal: 2" in round 1 and "Goal: 4" in round 2. Each stack of pairs has its number under it, below a base line. Voles are drawn as one, two or three small voles. A run with a hard or wet winter has a row for the winter from its first year, so the graph does not change shape part-way. The key has gone, apart from a line of words for a hard or a wet winter the first time each happens.
+2. **The graph.** Its heading says what is plotted: "Pairs of owls, year by year". The goal line carries its label in its own colour, "Goal: 2" in round 1 and "Goal: 4" in round 2. Each stack of pairs has its number under it, below a base line. Voles are drawn as one, two or three small voles. A run with a hard or wet winter has a row for the winter from its first year, so the graph does not change shape part-way. The key has gone, apart from a line of words for a hard or a wet winter the first time each happens. The base line and the goal line are borders, one piece in each column, because a line painted as a background came out uneven on some screens.
 3. **The five pictures** of 14.4, in the list of a year's gains and losses and on the map: the chick in its shell stands beside the number of chicks under a nest, and an owl lost from a nest is the face with crosses for eyes, where a dashed outline was.
 4. **The notes under a stepped year have gone.** They explained the marks on the map ("+2 under a nest: 2 chicks raised there." and "Dashed outline: an owl lost from that nest."). The marks are now the same pictures as in the list under the map, where each has its words.
 5. **A year keeps its place.** The space kept for the year's line and its list is set from a measurement: 13,274 different years, from 150 random boards run 100 times each, laid out at 23 widths from 320 to 1,280 pixels. The list is set in the same size as on the live page.
@@ -451,6 +451,7 @@ The three choices in 13.6 are still open.
 - The prototype's model against the live page's model: 500 runs, 0 differences. `board-numbers.mjs --land-b` gives the same figures as before (7%, 81%, 170 of 400, 29%, 77%).
 - The prototype played through by script at 390 by 844, 360 by 640 and 320 by 640 (dark), both rounds, and round 1 by touch at 390 by 844: no errors, no sideways scrolling. While the years play the record's filter is "none" and its opacity is 1.
 - The graph keeps its place from year to year, and after three misses the verdict is at the top of the screen whether the years are skipped, played or stepped.
+- The base line and the goal line, measured on screenshots of the prototype and of the live page at 22 combinations of screen width and pixel ratio (0.75 to 3.5): the same thickness in every column.
 - By keyboard: 4 Tab stops from the top of the page to Run; each stepped year and the verdict are announced.
 - The live page: `scripts/check-barn-owls.mjs`, updated for the graph, the pictures and the removal of the blur, passes.
 

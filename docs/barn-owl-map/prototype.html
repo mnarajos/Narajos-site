@@ -90,9 +90,10 @@ table{border-collapse:collapse}
 .ytab th,.ytab td{border:0;padding:3px 0;vertical-align:bottom;text-align:center;font-weight:400}
 .ytab thead{display:table-footer-group}.ytab th[scope="row"]{width:3.6rem;text-align:left;font-weight:700;position:relative}.ytab .now{background-color:var(--soft)}
 .ytab .prow th,.ytab .prow td{padding:0}
-.ytab .prow td{background-image:linear-gradient(to top,transparent 22px,var(--ink) 22px,var(--ink) 23.5px,transparent 23.5px),linear-gradient(to top,transparent calc(23.5px + var(--goal)),var(--good) calc(23.5px + var(--goal)),var(--good) calc(25.5px + var(--goal)),transparent calc(25.5px + var(--goal)))} /* the base line, and the goal line above it */
-.ytab .prow th{vertical-align:bottom;line-height:22px}.ytab .gl{position:absolute;left:0;bottom:calc(15px + var(--goal));font-weight:700;color:var(--good);white-space:nowrap;line-height:1.2}
-.ytab .stk{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 8px);padding-bottom:1.5px;box-sizing:border-box}
+.ytab .prow th{vertical-align:bottom;line-height:22px}.ytab .gl{position:absolute;left:0;bottom:calc(16.5px + var(--goal));font-weight:700;color:var(--good);white-space:nowrap;line-height:1.2}
+/* Both lines are borders, one piece for each column: a border is the same thickness in every column on every screen, which a line painted as a background was not. */
+.ytab .stk{position:relative;z-index:0;display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 8px);box-sizing:border-box;border-bottom:2px solid var(--ink)} /* the base line */
+.ytab .stk::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:var(--goal);border-top:2px solid var(--good)} /* the goal line, behind any pair above it */
 .ytab .stk svg{width:22px;max-width:100%;height:12px;flex:none}.ytab .prow b{display:block;height:22px;line-height:22px}
 .ytab .vst{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;color:var(--muted)}.ytab .vm{width:16px;height:9px;display:block}
 .ytab .vrow td{height:38px;padding:5px 0 3px;vertical-align:bottom}.ytab .vrow th{vertical-align:bottom}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
@@ -324,7 +325,7 @@ function yearTable(run, now, phase, goal){ const env = chanceEnv(run.seed), full
   return `<table class="ytab" style="--pm:${pm};--goal:${goal * 13}px" aria-label="Pairs of owls after each year. The line marks the goal: ${goal} pairs.">
     <thead><tr class="yrow"><th scope="row">Year</th>${ys.map((y) => `<th scope="col"${y === now ? ` class="now"` : ""}>${y + 1}</th>`).join("")}</tr></thead><tbody>
     <tr class="prow"><th scope="row"><span class="gl">Goal: ${goal}</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
-      return td(y, y > full ? "" : `<span class="stk">${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
+      return td(y, y > full ? `<span class="stk"></span><b></b>` : `<span class="stk">${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
     <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = voleLevel(env[y].v); return td(y, y > now ? "" : `<span class="vst">${VOLE.repeat(lv)}</span><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>` +
     (winters ? `<tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr>` : "") + `</tbody></table>`; }
 function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w); // words only for what the graph cannot say by itself
