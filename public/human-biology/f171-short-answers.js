@@ -20,8 +20,8 @@ written("hypertension-harm", "1.2.1.aorta", "apply", 2, "outline", "The effects 
  [["The walls of the arteries become thicker and harder.", ["the artery walls are damaged", "atherosclerosis"], ["it damages the body"]],
   ["A weak part of an artery wall can widen and form an aneurysm.", ["an aneurysm may burst"], ["the artery gets bigger"]],
   ["The heart has to work harder, so it can become larger.", ["the heart muscle thickens", "the heart may fail"], ["the heart beats"]],
-  ["A blood vessel can block or burst, which can cause a heart attack or a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
- "any two of these effects.", "The walls of the arteries become thicker and harder. The heart also has to work harder to pump blood, so it can become larger.",
+  ["Damage to a coronary artery can contribute to a blockage and heart attack. A blockage or bleed in the brain can cause a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
+ "any two of these effects.", "Artery walls can become thicker and less elastic. The left ventricle also has to pump against greater pressure, so its muscular wall may thicken.",
  "The question asks about the heart and the blood vessels, so kidney damage earns nothing here.", "Causes of hypertension, such as too much salt, do not answer this question. It asks for the effects.", "What does high pressure do to the walls of an artery? What does it do to the heart?");
 written("toxoplasmosis-risk", "1.3.1.protozoa", "apply", 3, "outline", "Reducing the risk of toxoplasmosis", "Priya is pregnant. She has a cat, and she grows vegetables in her garden. Outline three ways for her to reduce her risk of toxoplasmosis.",
  [["Ask another person to empty the cat litter tray, or wear gloves to do it.", ["avoid contact with cat faeces"], ["avoid cats"]],

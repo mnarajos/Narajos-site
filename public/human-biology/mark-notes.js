@@ -6,6 +6,10 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f171-hearing-study-design":[
+ [["Form a cohort from the staff records. Group workers by their earlier noise exposure, then trace their hearing outcomes."],["Use a cohort because the factory kept records."]],
+ [["For each noise group, divide new cases by the number initially at risk in that group. Compare the two risks as fractions, percentages, a difference or a ratio."],["Compare the numbers who lost hearing. The two groups may have different sizes."]],
+ [["Ear protection may reduce the noise reaching workers in louder jobs.","If workers with hearing problems left before their final check, the records could underestimate risk in their group."],["The records may be biased. Explain how that would affect this comparison."]]],
 "f170-phage-entry-evidence":[
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
@@ -405,7 +409,7 @@ var notes={
 "f171-malaria-anaemia-v2":[[["fewer red cells, so less haemoglobin"],["blood is damaged"]],
  [["less oxygen carried to tissues"],["tired"]]],
 "f171-wearable-records-v3":[[["frequent readings show trends between clinic visits"],["it is convenient"]],
- [["accuracy, fit, missing data or irregular use limit what it shows"],["it might be wrong (no reason)"]]],
+ [["The three gaps leave pulse unknown on those nights. A clear explanation of fit or sensor accuracy is also acceptable."],["The pulse was normal on the blank nights. No reading was recorded."]]],
 "f171-chronic-asthma-monitor-v3":[[["results can be compared over time"],["to check them"]],
  [["shows whether control or treatment response is changing"],["to see if they are better"]]],
 "phys-peakflow-technique-v2":[[["full breath in lets a maximal breath out"],["breathe in"]],
