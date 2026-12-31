@@ -134,7 +134,7 @@ var additions=[
 {
  id:"var2-f170-artificial-heart",unit:"f170",area:2,section:"2.1.4",type:"written",level:"stretch",
  register:"2.1.4-r04",cras:"Strategy: weigh a benefit against a limitation without a structure being given.",
- stem:"Give one benefit and one limitation of a mechanical heart pump compared with a donor heart.",
+ stem:"Outline one benefit and one limitation of a mechanical heart pump compared with a donor heart.",
  markPoints:["Benefit: it does not depend on a donor becoming available, or there is no immune rejection.","Limitation: there is a risk of blood clots or infection, or it needs a power supply and has a limited lifespan."],
  model:"Benefit: no need to wait for a donor, and no immune rejection. Limitation: a risk of blood clots and infection, and it needs a power supply.",
  explain:"Comparing benefits and limitations means using the same comparison for both: the pump against the donor heart.",
@@ -246,7 +246,7 @@ var additions=[
 {
  id:"var2-f170-type1-written",unit:"f170",area:3,section:"3.1.2",type:"written",level:"apply",
  register:"3.1.2-r03",cras:"Complexity: predict an outcome by linking cause, effect and consequence.",
- stem:"A person's beta cells stop making insulin. Predict what happens to their blood glucose after a meal and explain why.",
+ stem:"A person's beta cells stop making insulin. Describe what happens to their blood glucose after a meal and explain why.",
  markPoints:["Blood glucose rises higher than normal and stays high.","Without insulin, cells (such as liver and muscle) do not take up glucose from the blood.","Glucose is not converted to glycogen for storage."],
  model:"Blood glucose rises and stays high because, without insulin, liver and muscle cells do not take up glucose and it is not stored as glycogen.",
  explain:"Insulin signals cells to take up glucose and store it. Without it, glucose stays in the blood.",

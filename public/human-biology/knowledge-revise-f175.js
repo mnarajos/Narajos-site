@@ -518,4 +518,50 @@
     "It does not remove the blockage",
     [["It stops the ovary releasing any oocytes", "It helps ovulation."], ["It lowers the number of sperm that are made", "It acts on the person with anovulation."], ["It causes the lining of the uterus to be lost", "That is not how it works here."]],
     "The sperm and oocyte still cannot meet.", "What is the problem in the oviduct?");
+
+  // ------------------------------------------------ Assisted reproduction, split into two lessons (31 Dec)
+  C("t4-vitro", "4.1", "warmup", "f175/a4#methods", "Where does fertilisation happen in IVF?",
+    "Outside the body",
+    [["In an oviduct", "This is the usual place, but not in IVF."], ["In the ovary", "The oocytes are collected from the ovaries."], ["In the uterus", "The embryo is placed here later."]],
+    "In vitro fertilisation happens outside the body.", "In vitro means in glass.");
+  C("t4-inject", "4.1", "core", "f175/a4#methods", "What is injected into the oocyte in ICSI?",
+    "One sperm",
+    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones are not injected into the oocyte."]],
+    "In ICSI one sperm is injected into an oocyte.", "The S in ICSI stands for this.");
+  C("t4-form", "4.1", "core", "f175/a4#methods", "How are IVF and ICSI related?",
+    "ICSI is a form of IVF",
+    [["ICSI happens in an oviduct", "ICSI happens outside the body."], ["IVF does not need sperm", "Both need sperm."], ["ICSI does not need an oocyte", "Both need an oocyte."]],
+    "ICSI is a fertilisation method used in an IVF cycle.", "Where does each take place?");
+  C("t4-transfer", "4.1", "core", "f175/a4#transfer", "What is embryo transfer?",
+    "Placing an embryo in the uterus",
+    [["Injecting a sperm into an oocyte", "That is ICSI."], ["Collecting oocytes from an ovary", "This happens before fertilisation."], ["Mixing sperm and oocytes in a dish", "That is fertilisation in IVF."]],
+    "Transfer places an embryo in the uterus.", "Where must the embryo go?");
+  C("t4-after", "4.1", "core", "f175/a4#transfer", "What must happen after transfer for a pregnancy to begin?",
+    "The embryo must implant",
+    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "This is not needed."]],
+    "The embryo must implant in the lining of the uterus.", "What does the embryo attach to?");
+  C("t4-sequence", "4.1", "apply", "f175/a4#transfer", "Which order is correct for an IVF cycle?",
+    "Collection, fertilisation, transfer",
+    [["Transfer, collection, fertilisation", "Oocytes are collected first."], ["Fertilisation, transfer, collection", "Oocytes are collected first."], ["Transfer, fertilisation, collection", "Transfer comes last."]],
+    "Oocytes are collected and fertilised, then an embryo is transferred.", "What is needed before fertilisation?");
+  C("t4-lining", "4.1", "apply", "f175/a4#transfer", "An embryo is transferred, but the lining of the uterus is very thin. Which step may fail?",
+    "Implantation",
+    [["Fertilisation", "This has already happened."], ["Ovulation", "The oocytes were already collected."], ["Injection", "This takes place before transfer."]],
+    "The embryo implants in the lining of the uterus.", "What happens at the lining?");
+  C("t4-iui", "4.1", "warmup", "f175/a4#compare", "What is placed in the uterus in IUI?",
+    "Prepared sperm",
+    [["An embryo", "This is done after IVF."], ["An oocyte", "The oocyte is released from the ovary."], ["A blastocyst", "This is an early embryo."]],
+    "In IUI prepared sperm are placed in the uterus.", "The first I and the U tell you where.");
+  C("t4-open", "4.1", "core", "f175/a4#compare", "What must be open for IUI to work?",
+    "At least one oviduct",
+    [["Both of the ureters", "Ureters carry urine."], ["The bile duct", "This is part of the digestive system."], ["The urethra only", "The oocyte does not travel through the urethra."]],
+    "Fertilisation after IUI happens in an oviduct.", "Where do the sperm and oocyte meet?");
+  C("t4-dish", "4.1", "core", "f175/a4#compare", "Which two methods use fertilisation outside the body?",
+    "IVF and ICSI",
+    [["IUI and IVF", "In IUI, fertilisation happens in an oviduct."], ["IUI and ICSI", "In IUI, fertilisation happens in an oviduct."], ["IUI only", "In IUI, fertilisation happens in an oviduct."]],
+    "In IVF and ICSI, fertilisation happens outside the body.", "Which one happens inside?");
+  C("t4-hormones", "4.1", "core", "f175/a4#compare", "Why are hormones given before oocytes are collected for IVF?",
+    "To help follicles to mature",
+    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "Hormones are not given for this."], ["To remove the uterus lining", "The lining is needed for implantation."]],
+    "Hormones stimulate the ovaries so that oocytes can be collected.", "Where does an oocyte grow?");
 })();
