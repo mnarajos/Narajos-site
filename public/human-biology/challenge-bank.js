@@ -302,7 +302,7 @@ window.KeystoneHumanChallenges={
       "section": "1.2.3",
       "type": "written",
       "level": "stretch",
-      "stem": "A medicine appears effective in a miniature human liver organoid. Give TWO reasons this alone does not prove it is safe in patients.",
+      "stem": "A medicine appears effective in a miniature human liver organoid. Outline two reasons why this alone does not prove it is safe in patients.",
       "markPoints": [
         "An organoid lacks some physiological interactions of a whole body or other organs.",
         "Its metabolism, immune interactions, vascular supply or exposure may differ from a patient."
@@ -424,7 +424,7 @@ window.KeystoneHumanChallenges={
       "section": "2.1.3",
       "type": "written",
       "level": "apply",
-      "stem": "A child has a sizeable ventricular septal defect. Explain ONE possible physiological consequence.",
+      "stem": "A child has a sizeable ventricular septal defect. Explain one possible physiological consequence.",
       "markPoints": [
         "A left-to-right shunt may increase pulmonary blood flow and load.",
         "This can cause breathlessness, fatigue, or cardiac strain."
@@ -523,7 +523,7 @@ window.KeystoneHumanChallenges={
       "section": "2.2.3",
       "type": "written",
       "level": "apply",
-      "stem": "A doctor suspects an abnormal electrical rhythm in the heart. Explain why an ECG is an appropriate investigation.",
+      "stem": "A doctor suspects an abnormal electrical rhythm in the heart. Outline why an ECG is an appropriate investigation.",
       "markPoints": [
         "It records electrical potential changes associated with cardiac activity.",
         "An abnormal rhythm or timing pattern can be recognised from the trace."
@@ -690,7 +690,7 @@ window.KeystoneHumanChallenges={
       "section": "3.1.2",
       "type": "written",
       "level": "stretch",
-      "stem": "Give ONE advantage and ONE limitation of a closed-loop insulin delivery system for diabetes management.",
+      "stem": "Outline one advantage and one limitation of a closed-loop insulin delivery system for diabetes management.",
       "markPoints": [
         "Advantage: frequent sensor measurements can support timely insulin adjustments.",
         "Limitation: sensor delay/error, cannula issues or user input may still affect control."
@@ -1070,7 +1070,7 @@ window.KeystoneHumanChallenges={
       "section": "4.2",
       "type": "written",
       "level": "stretch",
-      "stem": "A supplement advertises that it will permanently cure obesity by replacing intestinal bacteria. Explain TWO reasons to question that claim.",
+      "stem": "A supplement advertises that it will permanently cure obesity by replacing intestinal bacteria. Outline two reasons to question that claim.",
       "markPoints": [
         "Changes to the microbiota are complex, variable, and may not persist.",
         "Evidence for treating obesity is not sufficient for a guaranteed cure; safety and clinical trials matter."
