@@ -532,15 +532,15 @@
     misconception: "A recommendation is not an individual decision.",
     hintCue: "Who makes the decision about accepting the check?"
   });
-  X("antenatal-law", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+  X("antenatal-roles", "2.5", "core", "produce", "f175/2.5.regulators#nice", "C:M R:M A:M S:L", {
     type: "written",
-    stem: "A student says the NICE antenatal guideline created England’s integrated care boards. Explain how legislation and clinical guidance have different roles here.",
-    markPoints: ["Legislation established the legal framework for ICBs.", "Clinical guidance sets out evidence-based recommendations for care."],
-    markNotes: [{"accept": ["The Health and Care Act 2022 provided for ICBs."], "notEnough": ["The guidance created local boards."]}, {"accept": ["NICE guidance helps staff decide which checks to offer."], "notEnough": ["NICE pays maternity providers directly."]}],
-    model: "Legislation provides the legal basis for ICBs. NICE guidance gives recommendations that maternity teams use when discussing and delivering care.",
-    explain: "Distinguish the legal basis of an organisation from clinical recommendations.",
-    misconception: "The organisation writing a guideline does not thereby create local NHS bodies.",
-    hintCue: "Which source establishes the organisation?"
+    stem: "Describe one role of NICE and one role of an integrated care board (ICB) in antenatal care.",
+    markPoints: ["NICE publishes guidance, based on evidence, about the care to offer.", "An ICB plans and pays for local NHS maternity services."],
+    markNotes: [{"accept": ["NICE makes national recommendations for antenatal care."], "notEnough": ["NICE carries out the checks."]}, {"accept": ["The ICB decides how local maternity services are provided, or monitors their quality."], "notEnough": ["The ICB writes the national guideline."]}],
+    model: "NICE publishes evidence-based guidance about antenatal care. An integrated care board plans and pays for maternity services in its local area.",
+    explain: "NICE gives national guidance. An integrated care board arranges local services.",
+    misconception: "NICE and integrated care boards do different jobs: guidance and local planning.",
+    hintCue: "Which one is national, and which one is local?"
   });
   X("antenatal-offer-rate", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
     type: "number",
