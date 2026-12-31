@@ -516,7 +516,10 @@ function makeSession(unit,scope,route,origin){
  if(shortAnswerPages[unit]&&scope==="short-answers")return showShortAnswers(unit);
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
- var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
+ var selected=filter(unit,scope);
+ const lessonQuestions=unit==="f170"&&origin?.split("/").slice(0,3).join("/")==="catchup/f170/"+scope&&ladders?.tissueRoutes?.[scope]?.reviseQuestions;
+ if(lessonQuestions)selected=selected.filter(q=>lessonQuestions.includes(q.id)||lessonQuestions.includes(q.family));
+ if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
  var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:reviseLessonId(scope)?20:challengeLessonId(scope)?8:10;
  // Mixed sessions deliberately span question formats; the sample-informed mode

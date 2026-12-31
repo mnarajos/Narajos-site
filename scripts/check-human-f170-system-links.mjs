@@ -64,6 +64,13 @@ try {
       assert.equal(session.scope,section);
       assert.equal(session.returnTo,'catchup/f170/'+section);
       assert.equal(session.queue.length,10);
+      if(section==='2.2.3'){
+        const respiratory=await page.evaluate(ids=>{
+          const allowed=window.KeystoneHumanProgressions.tissueRoutes['2.2.3'].reviseQuestions;
+          return ids.every(id=>allowed.includes(id)||allowed.includes(window.KeystoneHumanChallenges.questions.find(q=>q.id===id)?.family));
+        },session.queue);
+        assert(respiratory,'the breathing lesson opens only respiratory measurements and interpretations');
+      }
       await page.reload();await page.locator('.k-question-view').waitFor();
       assert.deepEqual((await read()).queue,session.queue);
     }finally{await page.close();}
