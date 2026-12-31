@@ -7,8 +7,8 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var w=kit.w,hb="/human-biology/";
 function table(caption,columns,rows){return {evidenceTable:{caption:caption,columns:columns,rows:rows}};}
-kit.add([
-w("f170-chloroplast-origin","1.1.1.endosymbiosis","stretch","Plant cells contain chloroplasts. Use the table to explain whether chloroplasts could also have come from bacteria. Then explain why a chloroplast cannot live alone today.",
+var list=[
+w("f170-chloroplast-origin","1.1.1.endosymbiosis","stretch","Plant cells contain chloroplasts.\n\nUse the table to explain whether chloroplasts could also have come from bacteria. Then explain why a chloroplast cannot live alone today.",
  [["The evidence supports the idea: chloroplasts have a small loop of DNA, like bacteria.",["their DNA is like bacterial DNA"],["they have DNA"]],
   ["Their ribosomes are the same size as bacterial ribosomes, or they divide from existing chloroplasts.",["70S ribosomes, as in bacteria"],["they have ribosomes"]],
   ["Most of the instructions for their proteins are in the nucleus, so a chloroplast depends on the cell.",["about 95% of their proteins are coded for by DNA in the nucleus"],["they need the cell (without a reason)"]]],
@@ -43,7 +43,7 @@ w("f170-semen-two-men","3.3.1.male","stretch","Two men have no sperm in their se
   ["The volume of his semen is normal, because the seminal vesicles and the prostate still add fluid.",["most of semen is fluid from the glands"],["his volume is 3.4 cm³ (without what it means)"]]],
  "Man X may have a blocked vas deferens. His testosterone is normal, so his testes probably still make sperm, but the sperm cannot pass the block. The volume of his semen is normal, because the seminal vesicles and the prostate still add fluid.",
  "Two problems can give the same result, no sperm. The other results separate them.","No sperm in the semen does not prove that the testes have stopped making them.","Whose testes seem to work? Where does the fluid in semen come from?",
- table("Test results (example data)",["Test","Man X","Man Y","Normal range"],[["Volume of semen (cm³)","3.4","3.1","1.5 to 5.0"],["Testosterone (nmol/L)","18","4","9 to 30"]])),
+ table("Test results (example data)",["Test","Man X","Man Y","Normal range"],[["Volume of semen (cm³)","3.4","3.1","1.5–5.0"],["Testosterone (nmol/L)","18","4","9–30"]])),
 w("f170-miscarriage-claim","3.3.3.pregnancy","stretch","A student looks at the table and says, ‘Miscarriage is more likely in the younger group, because there were more miscarriages.’\n\nUse calculations to explain why the student is wrong.",
  [["Younger group: 96 out of 800 is 12%.",["96 ÷ 800 × 100% = 12%"],["96 is a small part of 800"]],
   ["Older group: 21 out of 60 is 35%.",["21 ÷ 60 × 100% = 35%"],["21 is fewer than 96"]],
@@ -66,14 +66,14 @@ w("f171-diet-claim","2.1.diet","stretch","Forty patients with iron-deficiency an
   ["A limit: the two groups may differ in other ways, or there is no control group.",["some patients may also have taken iron tablets"],["there are only 40 patients (without the effect)"]]],
  "The claim is not supported. Patients who followed the programme had a rise of 18 g/L, but the others had a rise of only 3 g/L. The mean of all 40 patients hides this difference. The two groups may also differ in other ways, so the table does not prove that the diet caused the rise.",
  "Use the evidence on both sides, and then reach a conclusion.","A mean for everyone can hide what happens in each group.","Calculate the rise in each group. What is different about these patients?",
- table("Mean haemoglobin in g/L (example data)",["Group","Start","After ten weeks"],[["Followed the programme (16 patients)","106","124"],["Did not follow it fully (24 patients)","107","110"]])),
+ table("Mean haemoglobin (example data)",["Group","Start (g/L)","After ten weeks (g/L)"],[["Followed the programme (16 patients)","106","124"],["Did not follow it fully (24 patients)","107","110"]])),
 w("f171-exercise-claim","2.2.therapies","stretch","Two groups of patients with Parkinson’s disease take the same medicine. One group also has exercise classes. A newspaper writes, ‘Exercise slows down Parkinson’s disease.’\n\nUse the table to explain whether this claim is supported.",
  [["With exercise, the time to walk 10 m fell by 2.6 s. Without exercise, it fell by only 0.3 s.",["14.3 to 11.7, compared with 14.1 to 13.8"],["exercise is better (without values)"]],
   ["Both groups took the same medicine, so the exercise probably caused the extra improvement.",["the only difference was the exercise"],["the medicine worked"]],
   ["The study measured walking, not the disease, so it does not show that the disease slowed down.",["the patients still have Parkinson’s disease"],["the newspaper is wrong (without a reason)"]]],
  "With exercise, the time to walk 10 m fell by 2.6 s, but without it the time fell by only 0.3 s. Both groups took the same medicine, so exercise probably improved their walking. The study did not measure the disease itself, so it does not support the claim that exercise slows it down.",
  "Exercise can manage the effects of a disease without changing the disease.","A better score in a test of movement is not the same as a slower disease.","What did the study measure? What does the newspaper say?",
- table("Mean time to walk 10 m, in seconds (example data)",["Group","Start","After 12 weeks"],[["Medicine only","14.1","13.8"],["Medicine and exercise","14.3","11.7"]])),
+ table("Mean time to walk 10 m (example data)",["Group","Start (s)","After 12 weeks (s)"],[["Medicine only","14.1","13.8"],["Medicine and exercise","14.3","11.7"]])),
 w("f171-two-antibodies","3.1.antibodies","stretch","Scientists make two antibodies, P and Q, against the same virus. Test 1 mixes the virus with body cells. Test 2 mixes it with macrophages.\n\nUse the table to compare what P and Q do. Explain your answer.",
  [["Both P and Q cause opsonisation.",["both help macrophages take in the virus"],["both antibodies work (without saying what they do)"]],
   ["With P or Q, macrophages engulf far more virus (76% and 74%, compared with 9%), because they bind to the antibodies on the virus.",["the antibodies mark the virus for macrophages"],["more virus is engulfed (without what it means)"]],
@@ -81,7 +81,7 @@ w("f171-two-antibodies","3.1.antibodies","stretch","Scientists make two antibodi
   ["Q does not neutralise the virus (78% of cells are infected), so it must bind to a part that the virus does not use to attach to cells.",["Q leaves the attachment site free"],["Q does not work"]]],
  "Both antibodies cause opsonisation: macrophages bind to the antibodies and engulf far more virus. Only P also neutralises the virus. With P, only 7% of body cells are infected, because the virus cannot bind to them. With Q, 78% are infected, about the same as with no antibody, so Q must bind to a part of the virus that is not used to attach to cells.",
  "Compare each antibody with the row that has no antibody, one test at a time.","One antibody can do two jobs. Where on the virus an antibody binds decides whether it can block attachment.","Which test shows the same result for P and Q? Which shows a difference?",
- table("Results (example data)",["Antibody","Test 1: body cells infected","Test 2: virus engulfed"],[["None","81%","9%"],["P","7%","76%"],["Q","78%","74%"]])),
+ table("Results (example data)",["Antibody","Test 1: body cells infected (%)","Test 2: virus engulfed (%)"],[["None","81","9"],["P","7","76"],["Q","78","74"]])),
 w("f171-drugs-and-cancer","3.2.1.cancer","stretch","After a transplant, patients take drugs that weaken the immune system. The table shows new cases of one skin cancer.\n\nCompare the groups, and use the immune system to explain the pattern. Then state one reason to be careful with this conclusion.",
  [["Patients who take the drugs have the highest rate: 60 cases, which is five times the rate in people who have never taken them.",["60 compared with 12"],["they get more cancer (without values)"]],
   ["The drugs weaken the immune system, so it destroys fewer abnormal cells.",["more abnormal cells survive and divide"],["the drugs cause cancer (without the immune system)"]],
@@ -106,5 +106,23 @@ w("f171-choose-plan","5.2.method","stretch","A hospital wants to know why some p
  "Plan A is best. Patients who left can give their own reasons, and it needs only one nurse, four weeks and £300. Plan B is feasible, but it shows only how many patients leave, not why. Plan C could show the reasons, but it needs 26 weeks and £18,000, which the hospital does not have.",
  "A good plan must answer the question and be feasible. Check both for every plan.","The largest study is not always the best one.","Which plans answer the question ‘why’? Which of these can the hospital afford?",
  table("Three plans",["Plan","A","B","C"],[["Method","Phone 30 people who left","Count who leaves each hour","Visit 500 people at home"],["Weeks","4","2","26"],["Nurses","1","1","6"],["Cost","£300","£100","£18,000"]]))
-]);
+];
+/* Human Biology students get more support than A-level students: what to write about, and any fact the lesson does not teach directly. */
+var support={
+ "lp-f170-chloroplast-origin": [["one way chloroplast DNA is like bacterial DNA", "one other row that is also true of bacteria", "why a chloroplast depends on the rest of the cell"], []],
+ "lp-f170-sensor-lag-graph": [["her blood glucose at 40 minutes", "the sensor reading at 40 minutes", "why the two readings are different", "why this could put her in danger"], []],
+ "lp-f170-cord-virus": [["which region is damaged, and why", "how movement changes, and why", "what happens to the sense of touch, and why"], []],
+ "lp-f170-tumour-size": [["what a transverse section shows", "what this image does not show", "which other image is needed, and why"], []],
+ "lp-f170-semen-two-men": [["which man may have a blocked vas deferens", "what his testosterone level shows", "why sperm are not in his semen", "why the volume of his semen is normal"], []],
+ "lp-f170-miscarriage-claim": [["the percentage for the younger group", "the percentage for the older group", "why the student is wrong"], []],
+ "lp-f170-capsule-enzyme": [["the results without white blood cells", "what these show about removing the capsule", "the results with white blood cells", "what the capsule does"], []],
+ "lp-f171-diet-claim": [["the change for patients who followed the programme", "the change for patients who did not", "whether the manager’s claim is supported", "one limit of this evidence"], []],
+ "lp-f171-exercise-claim": [["the change in each group, with values", "what probably caused the difference", "whether the study shows that the disease slowed down"], []],
+ "lp-f171-two-antibodies": [["what both antibodies do", "the evidence for this from test 2", "what only P does, with evidence from test 1", "why Q does not do this"], ["An antibody stops a virus entering cells only if it blocks the part that attaches to cells."]],
+ "lp-f171-drugs-and-cancer": [["which group has the highest rate, with values", "how the drugs cause this pattern", "why the rate is lower after patients stop", "one reason to be careful with the conclusion"], []],
+ "lp-f171-same-weight-now": [["how child A grew", "how child B grew, with ages", "which record is a concern, and why", "one possible reason"], []],
+ "lp-f171-choose-plan": [["which plan answers the question ‘why’", "why that plan is possible here", "why you reject each of the other two plans"], ["A feasible plan fits the staff, time and money that are available."]]
+};
+list.forEach(function(q){var e=support[q.id];if(!e)return;q.writeAbout=e[0];if(e[1].length)q.caseNotes=e[1];});
+kit.add(list);
 })();
