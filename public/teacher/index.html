@@ -345,7 +345,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="sciencepick" role="group" aria-label="Combined or Triple" hidden><button type="button" data-v="C" aria-pressed="true" data-tip="AQA GCSE Combined Science: Trilogy">Combined</button><button type="button" data-v="T" aria-pressed="false" data-tip="Adds Triple-only Biology topics at the end of the topic list. Chemistry and Physics are not ready yet.">Triple</button></span><span class="coursepick" id="tierpick" role="group" aria-label="Tier" hidden><button type="button" data-v="H" aria-pressed="true" data-tip="Every question, including Higher tier only">Higher</button><button type="button" data-v="F" aria-pressed="false" data-tip="Leaves out Higher-tier-only questions">Foundation</button></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="sciencepick" role="group" aria-label="Combined or Triple" hidden><button type="button" data-v="C" aria-pressed="true" data-tip="AQA GCSE Combined Science: Trilogy">Combined</button><button type="button" data-v="T" aria-pressed="false" data-tip="Adds Triple-only Biology, Chemistry and Physics topics at the end of the topic list">Triple</button></span><span class="coursepick" id="tierpick" role="group" aria-label="Tier" hidden><button type="button" data-v="H" aria-pressed="true" data-tip="Every question, including Higher tier only">Higher</button><button type="button" data-v="F" aria-pressed="false" data-tip="Leaves out Higher-tier-only questions">Foundation</button></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -3176,7 +3176,10 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 </script>
 <script src="/teacher/progression.js"></script>
 <script src="/teacher/human-biology.js"></script>
+<script src="/teacher/triple-bank.js"></script>
 <script src="/teacher/triple-biology.js"></script>
+<script src="/teacher/triple-chemistry.js"></script>
+<script src="/teacher/triple-physics.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -3210,7 +3213,7 @@ const inCourse=k=>!lessonOf(k).triple||tripleOn();
 const topicKeys=()=>(TODAY[courseKey()]||[]).filter(inCourse).filter(k=>!foundation()||QS.some(q=>q.l===k&&inTier(q))); // a Higher-only topic is not listed
 const seqOf=()=>{const all=SEQ[courseKey()]||[];
   // A Triple topic follows on from its Combined topic: earlier topics in the same science, then the Triple topics before it in the same unit.
-  const L=lessonOf(S.lesson);if(L&&L.triple&&tripleOn())return [...all.slice(0,all.indexOf(L.after)+1).filter(k=>lessonOf(k).sci===L.sci),...topicKeys().filter(k=>lessonOf(k).triple&&lessonOf(k).unit===L.unit)];
+  const L=lessonOf(S.lesson);if(L&&L.triple&&tripleOn())return [...all.slice(0,Math.max(...[...L.after,...(NEEDS[L.k]||[])].map(k=>all.indexOf(k)))+1).filter(k=>lessonOf(k).sci===L.sci),...topicKeys().filter(k=>lessonOf(k).triple&&lessonOf(k).unit===L.unit)];
   if(courseKey()!=="hb")return all;const paper=lessonOf(S.lesson).paper;return all.filter(k=>lessonOf(k).paper===paper);};
 const seqIndex=k=>seqOf().indexOf(k);
 const lessonOf=k=>LESSONS.find(l=>l.k===k);
