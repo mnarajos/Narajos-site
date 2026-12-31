@@ -502,6 +502,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/lesson-animation.css">
 <link rel="stylesheet" href="/assets/topic-finder.css">
 <link rel="stylesheet" href="/alevel/exam-skills.css">
+<link rel="stylesheet" href="/alevel/lesson-checks.css">
 <link rel="stylesheet" href="/assets/exam-traps.css">
 <link rel="stylesheet" href="/alevel/plan-investigation.css">
 <link rel="stylesheet" href="/assets/stretch.css">
@@ -4907,6 +4908,15 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   render(h,focus);
   return;
  }
+ /* Sample: these lessons are one page of short sections with question cards, in place of the step screens. */
+ if(window.ALevelCardLessons&&window.ALevelCardLessons[t+'-'+c.id]){
+  var cardKey=t+'-'+c.id,cardNotes=document.createElement('div');
+  cardNotes.innerHTML=catchupChunks(notes,false,t,c.id)+(window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'');
+  render(h+'<div class="al-catchup-journey al-card-lesson"></div>'+takeHomeBox(t,c.id)+'<p class="al-card-after"><button type="button" class="btn" data-card-traps>Exam traps</button> <a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a></p>',focus);
+  window.ALevelLessonChecks.page(main.querySelector('.al-card-lesson'),cardKey,cardNotes);
+  main.querySelector('[data-card-traps]').addEventListener('click',function(){window.ALevelExamTrapPanel.open();});
+  return;
+ }
  if(exam&&exam.hasCatchup(t,c.id)){
   render(h+'<div class="al-catchup-journey"></div>'+takeHomeBox(t,c.id),focus);
   var recap=document.createElement('details');
@@ -6716,6 +6726,8 @@ route(false);
 <script type="text/plain" data-stage="3" src="/alevel/plan-investigation-progression.js"></script>
 <script type="text/plain" data-stage="3" data-for="other exam" src="/alevel/plan-investigation.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/exam-skills.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/lesson-checks.js"></script>
+<script type="text/plain" data-stage="3" data-for="a2" src="/alevel/lesson-cards-data.js"></script>
 <script>
 /* Fetches the files above: first what the open page needs, then the rest a topic at a time, so that a student who moves
    on is never waiting for every file. */
