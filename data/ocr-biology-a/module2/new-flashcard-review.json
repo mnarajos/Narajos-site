@@ -1,0 +1,938 @@
+{
+  "course": "ocr-biology-a-h420",
+  "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+  "cards": [
+    {
+      "lessonId": "amylopectin",
+      "topic": "biological-molecules",
+      "clue": "The part of starch made of branched chains of α-glucose.",
+      "answer": "amylopectin",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "amylose",
+      "topic": "biological-molecules",
+      "clue": "The part of starch made mostly of long, unbranched chains of α-glucose.",
+      "answer": "amylose",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "microfibril",
+      "topic": "biological-molecules",
+      "clue": "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+      "answer": "microfibril",
+      "acceptedAlternatives": [
+        "microfibrils"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "centromere",
+      "topic": "genes-and-cell-division",
+      "clue": "The region of a chromosome where sister chromatids stay joined before they separate.",
+      "answer": "centromere",
+      "acceptedAlternatives": [
+        "centromeres"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "cytokinesis",
+      "topic": "genes-and-cell-division",
+      "clue": "Division of the cell’s contents to form separate daughter cells after nuclear division.",
+      "answer": "cytokinesis",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "diploid",
+      "topic": "genes-and-cell-division",
+      "clue": "Having two complete sets of chromosomes.",
+      "answer": "diploid",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(f,g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "spindle-fibre",
+      "topic": "genes-and-cell-division",
+      "clue": "Part of the temporary network of protein tubes that helps move chromosomes during cell division.",
+      "answer": "spindle fibre",
+      "acceptedAlternatives": [
+        "spindle fibres",
+        "spindle fiber",
+        "spindle fibers"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "template-strand",
+      "topic": "genes-and-cell-division",
+      "clue": "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.",
+      "answer": "template strand",
+      "acceptedAlternatives": [
+        "template strands"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(e,g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "tonoplast",
+      "topic": "cells-and-membranes",
+      "clue": "The membrane that surrounds a plant cell’s vacuole.",
+      "answer": "tonoplast",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "exchange-surface",
+      "topic": "cells-and-membranes",
+      "clue": "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.",
+      "answer": "exchange surface",
+      "acceptedAlternatives": [
+        "exchange surfaces"
+      ],
+      "evidence": "OCR H420 specification 3.1.1(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "eyepiece-graticule",
+      "topic": "cells-and-membranes",
+      "clue": "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+      "answer": "eyepiece graticule",
+      "acceptedAlternatives": [
+        "eyepiece scale"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "stage-micrometer",
+      "topic": "cells-and-membranes",
+      "clue": "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+      "answer": "stage micrometer",
+      "acceptedAlternatives": [
+        "stage micrometre"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "flagellum",
+      "topic": "cells-and-membranes",
+      "clue": "A long structure extending from a cell’s surface that can move the cell.",
+      "answer": "flagellum",
+      "acceptedAlternatives": [
+        "flagella"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g,k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hexose",
+      "topic": "biological-molecules",
+      "clue": "A sugar with six carbon atoms.",
+      "answer": "hexose",
+      "acceptedAlternatives": [
+        "hexose sugar"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "pentose",
+      "topic": "biological-molecules",
+      "clue": "A sugar with five carbon atoms.",
+      "answer": "pentose",
+      "acceptedAlternatives": [
+        "pentose sugar"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "meristem",
+      "topic": "genes-and-cell-division",
+      "clue": "Plant tissue containing cells that divide to allow growth.",
+      "answer": "meristem",
+      "acceptedAlternatives": [
+        "meristems"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(l); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "nucleolus",
+      "topic": "cells-and-membranes",
+      "clue": "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+      "answer": "nucleolus",
+      "acceptedAlternatives": [
+        "nucleoli"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "turgid",
+      "topic": "cells-and-membranes",
+      "clue": "Firm because water inside a cell pushes out against its wall.",
+      "answer": "turgid",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "turgor-pressure",
+      "topic": "cells-and-membranes",
+      "clue": "Pressure exerted when the water-filled contents of a cell push against its wall.",
+      "answer": "turgor pressure",
+      "acceptedAlternatives": [
+        "turgor"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "unipotent",
+      "topic": "genes-and-cell-division",
+      "clue": "Able to produce one type of specialised cell.",
+      "answer": "unipotent",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(j,m); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "multipotent",
+      "topic": "genes-and-cell-division",
+      "clue": "Able to produce several related types of specialised cell.",
+      "answer": "multipotent",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.6(j,m); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "vesicle",
+      "topic": "cells-and-membranes",
+      "clue": "A small membrane-bound organelle that carries substances around the cell",
+      "answer": "vesicle",
+      "acceptedAlternatives": [
+        "vesicles"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g,i); clue uses existing OCR lesson wording",
+      "ownerClue": "A small membrane-bound organelle that carries substances around the cell"
+    },
+    {
+      "lessonId": "micrograph",
+      "topic": "cells-and-membranes",
+      "clue": "A picture made using a microscope.",
+      "answer": "micrograph",
+      "acceptedAlternatives": [
+        "micrographs"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chromatogram",
+      "topic": "biological-molecules",
+      "clue": "The pattern of spots or bands produced when chromatography separates a mixture.",
+      "answer": "chromatogram",
+      "acceptedAlternatives": [
+        "chromatograms"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "origin-line",
+      "topic": "biological-molecules",
+      "clue": "The line where samples are first placed for chromatography.",
+      "answer": "origin line",
+      "acceptedAlternatives": [
+        "starting line",
+        "baseline"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "co-transporter",
+      "topic": "cells-and-membranes",
+      "clue": "A membrane protein that links the movement of two substances across the membrane.",
+      "answer": "co-transporter",
+      "acceptedAlternatives": [
+        "cotransporter",
+        "co-transporter protein",
+        "cotransporter protein"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hydrophilic",
+      "topic": "biological-molecules",
+      "clue": "Able to interact readily with water.",
+      "answer": "hydrophilic",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "hydrophobic",
+      "topic": "biological-molecules",
+      "clue": "Having little tendency to interact with or mix with water.",
+      "answer": "hydrophobic",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "fatty-acid",
+      "topic": "biological-molecules",
+      "clue": "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+      "answer": "fatty acid",
+      "acceptedAlternatives": [
+        "fatty acids"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(h); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "partially-permeable",
+      "topic": "cells-and-membranes",
+      "clue": "A boundary that lets some substances pass through more easily than others.",
+      "answer": "partially permeable membrane",
+      "acceptedAlternatives": [
+        "partially permeable",
+        "selectively permeable membrane",
+        "semipermeable membrane"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "r-group",
+      "topic": "biological-molecules",
+      "clue": "The part of an amino acid that varies between different amino acids.",
+      "answer": "R group",
+      "acceptedAlternatives": [
+        "R-group",
+        "side chain"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "disaccharide",
+      "topic": "biological-molecules",
+      "clue": "A sugar formed by the condensation of two monosaccharides.",
+      "answer": "disaccharide",
+      "acceptedAlternatives": [
+        "disaccharides"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "gamete",
+      "topic": "genes-and-cell-division",
+      "clue": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+      "answer": "gamete",
+      "acceptedAlternatives": [
+        "gametes",
+        "sex cell"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "homologous-chromosomes",
+      "topic": "genes-and-cell-division",
+      "clue": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+      "answer": "homologous chromosomes",
+      "acceptedAlternatives": [
+        "homologous chromosome pair",
+        "homologous chromosome pairs"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "cell-cycle",
+      "topic": "genes-and-cell-division",
+      "clue": "The sequence in which a cell grows, copies its DNA and divides.",
+      "answer": "cell cycle",
+      "acceptedAlternatives": [
+        "the cell cycle"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "organelle",
+      "topic": "cells-and-membranes",
+      "clue": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
+      "answer": "organelle",
+      "acceptedAlternatives": [
+        "organelles",
+        "cell organelle"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "differentiation",
+      "topic": "genes-and-cell-division",
+      "clue": "The process by which an unspecialised cell develops specialised structures and functions.",
+      "answer": "cell differentiation",
+      "acceptedAlternatives": [
+        "differentiation",
+        "cell specialisation",
+        "cell specialization"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "diffusion",
+      "topic": "cells-and-membranes",
+      "clue": "The net movement of particles from higher to lower concentration due to their random motion.",
+      "answer": "diffusion",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chromatography",
+      "topic": "biological-molecules",
+      "clue": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+      "answer": "chromatography",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "antiparallel",
+      "topic": "biological-molecules",
+      "clue": "Side by side and running in opposite directions.",
+      "answer": "antiparallel",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.3(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "artefact",
+      "topic": "cells-and-membranes",
+      "clue": "A feature created by how a sample was prepared or observed, rather than by the original sample itself.",
+      "answer": "artefact",
+      "acceptedAlternatives": [
+        "artifact",
+        "artefacts",
+        "artifacts"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "catalyst",
+      "topic": "biological-molecules",
+      "clue": "A substance that increases the rate of a reaction without being used up.",
+      "answer": "catalyst",
+      "acceptedAlternatives": [
+        "catalysts"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chitin",
+      "topic": "cells-and-membranes",
+      "clue": "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.",
+      "answer": "chitin",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.1(k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "chloroplast",
+      "topic": "cells-and-membranes",
+      "clue": "A structure in plants and algae where photosynthesis takes place.",
+      "answer": "chloroplast",
+      "acceptedAlternatives": [
+        "chloroplasts"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "concentration-gradient",
+      "topic": "cells-and-membranes",
+      "clue": "A difference in concentration between two places.",
+      "answer": "concentration gradient",
+      "acceptedAlternatives": [
+        "concentration gradients"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(d); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "emulsion",
+      "topic": "biological-molecules",
+      "clue": "A mixture containing tiny droplets of one liquid spread through another liquid.",
+      "answer": "emulsion",
+      "acceptedAlternatives": [
+        "emulsions"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "enzyme",
+      "topic": "biological-molecules",
+      "clue": "A biological catalyst that speeds up a reaction without being used up.",
+      "answer": "enzyme",
+      "acceptedAlternatives": [
+        "enzymes"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "enzyme-substrate",
+      "topic": "biological-molecules",
+      "clue": "The substance an enzyme binds and acts on in a reaction.",
+      "answer": "substrate",
+      "acceptedAlternatives": [
+        "substrates",
+        "enzyme substrate"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "eukaryotic-cell",
+      "topic": "cells-and-membranes",
+      "clue": "A cell with its main store of DNA enclosed inside a nucleus.",
+      "answer": "eukaryotic cell",
+      "acceptedAlternatives": [
+        "eukaryote",
+        "eukaryotes",
+        "eukaryotic cells"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(g); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "ion",
+      "topic": "biological-molecules",
+      "clue": "A charged particle formed when an atom or group of atoms gains or loses electrons.",
+      "answer": "ion",
+      "acceptedAlternatives": [
+        "ions"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(p); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "metabolism",
+      "topic": "biological-molecules",
+      "clue": "All the chemical reactions occurring in a cell or organism.",
+      "answer": "metabolism",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.4(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "mobile-phase",
+      "topic": "biological-molecules",
+      "clue": "The liquid or gas that moves and carries sample components in chromatography.",
+      "answer": "mobile phase",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "non-overlapping-genetic-code",
+      "topic": "genes-and-cell-division",
+      "clue": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
+      "answer": "non-overlapping genetic code",
+      "acceptedAlternatives": [
+        "non-overlapping",
+        "non overlapping",
+        "non-overlapping code"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(f); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "precipitate",
+      "topic": "biological-molecules",
+      "clue": "A solid that forms in a solution during a reaction.",
+      "answer": "precipitate",
+      "acceptedAlternatives": [
+        "precipitates"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "prokaryotic-cell",
+      "topic": "cells-and-membranes",
+      "clue": "A cell without a membrane-enclosed nucleus.",
+      "answer": "prokaryotic cell",
+      "acceptedAlternatives": [
+        "prokaryote",
+        "prokaryotes",
+        "prokaryotic cells"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(k); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "reagent",
+      "topic": "biological-molecules",
+      "clue": "A substance added to make a chemical reaction happen or to test for another substance.",
+      "answer": "reagent",
+      "acceptedAlternatives": [
+        "reagents"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "rna",
+      "topic": "genes-and-cell-division",
+      "clue": "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.",
+      "answer": "RNA",
+      "acceptedAlternatives": [
+        "ribonucleic acid"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "rna-splicing",
+      "topic": "genes-and-cell-division",
+      "clue": "Removing introns from an RNA copy and joining the remaining sections together.",
+      "answer": "RNA splicing",
+      "acceptedAlternatives": [
+        "splicing"
+      ],
+      "evidence": "OCR H420 specification 6.1.1(b); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "scale-bar",
+      "topic": "cells-and-membranes",
+      "clue": "A line on an image that shows how long that distance is in the real object.",
+      "answer": "scale bar",
+      "acceptedAlternatives": [
+        "scale bars"
+      ],
+      "evidence": "OCR H420 specification 2.1.1(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "sister-chromatid",
+      "topic": "genes-and-cell-division",
+      "clue": "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.",
+      "answer": "sister chromatid",
+      "acceptedAlternatives": [
+        "sister chromatids"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(c); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "solute",
+      "topic": "cells-and-membranes",
+      "clue": "A substance dissolved in a liquid.",
+      "answer": "solute",
+      "acceptedAlternatives": [
+        "solutes"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "solvent-front",
+      "topic": "biological-molecules",
+      "clue": "The furthest position reached by the solvent during paper chromatography.",
+      "answer": "solvent front",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "specific-heat-capacity",
+      "topic": "biological-molecules",
+      "clue": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+      "answer": "specific heat capacity",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(a); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "stationary-phase",
+      "topic": "biological-molecules",
+      "clue": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
+      "answer": "stationary phase",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "stem-cell",
+      "topic": "genes-and-cell-division",
+      "clue": "A cell that can make more cells like itself and produce cells that develop into specialised types.",
+      "answer": "stem cell",
+      "acceptedAlternatives": [
+        "stem cells"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(j); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "tissue",
+      "topic": "cells-and-membranes",
+      "clue": "A group of similar cells working together to perform a function.",
+      "answer": "tissue",
+      "acceptedAlternatives": [
+        "tissues"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(i); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "plasmolysis",
+      "topic": "cells-and-membranes",
+      "clue": "The separation of a plant cell membrane from its wall after water is lost.",
+      "answer": "plasmolysis",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording"
+    },
+    {
+      "lessonId": "atp",
+      "topic": "biological-molecules",
+      "clue": "A molecule used for transferring small amounts of energy to cellular processes.",
+      "answer": "ATP",
+      "acceptedAlternatives": [
+        "adenosine triphosphate"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "covalent-bond",
+      "topic": "biological-molecules",
+      "clue": "A strong bond formed when atoms share one or more pairs of electrons.",
+      "answer": "covalent bond",
+      "acceptedAlternatives": [
+        "covalent bonds"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(b); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "inorganic-phosphate",
+      "topic": "biological-molecules",
+      "clue": "Phosphate present as a free ion. ATP hydrolysis can release it.",
+      "answer": "inorganic phosphate",
+      "acceptedAlternatives": [
+        "inorganic phosphate ion",
+        "inorganic phosphate ions",
+        "Pi"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "lipid",
+      "topic": "biological-molecules",
+      "clue": "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+      "answer": "lipid",
+      "acceptedAlternatives": [
+        "lipids"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(h); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "neutralise",
+      "topic": "biological-molecules",
+      "clue": "A reaction between an acid and base that produces a salt and usually water.",
+      "answer": "neutralisation",
+      "acceptedAlternatives": [
+        "neutralization"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "nitrogenous-base",
+      "topic": "biological-molecules",
+      "clue": "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+      "answer": "nitrogenous base",
+      "acceptedAlternatives": [
+        "nitrogenous bases"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(a); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "non-reducing-sugar",
+      "topic": "biological-molecules",
+      "clue": "A sugar that gives a negative Benedict’s test under the usual test conditions.",
+      "answer": "non-reducing sugar",
+      "acceptedAlternatives": [
+        "nonreducing sugar",
+        "non-reducing sugars",
+        "nonreducing sugars"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "reducing-sugar",
+      "topic": "biological-molecules",
+      "clue": "A sugar that gives electrons to another substance in a reaction.",
+      "answer": "reducing sugar",
+      "acceptedAlternatives": [
+        "reducing sugars"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(q); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "rf-value",
+      "topic": "biological-molecules",
+      "clue": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
+      "answer": "Rf value",
+      "acceptedAlternatives": [
+        "Rf",
+        "retention factor"
+      ],
+      "evidence": "OCR H420 specification 2.1.2(s); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "permeability",
+      "topic": "cells-and-membranes",
+      "clue": "How easily a substance can pass through a barrier.",
+      "answer": "permeability",
+      "acceptedAlternatives": [],
+      "evidence": "OCR H420 specification 2.1.5(c); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "phospholipid-bilayer",
+      "topic": "cells-and-membranes",
+      "clue": "Two layers of phospholipids with water-facing heads and inward-facing tails.",
+      "answer": "phospholipid bilayer",
+      "acceptedAlternatives": [
+        "phospholipid bilayers"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(b); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "water-potential",
+      "topic": "cells-and-membranes",
+      "clue": "A measure of the tendency of water to move from one region to another.",
+      "answer": "water potential",
+      "acceptedAlternatives": [
+        "water potentials"
+      ],
+      "evidence": "OCR H420 specification 2.1.5(e); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage",
+      "sourceExcerpt": "first-clause"
+    },
+    {
+      "lessonId": "surface-area-to-volume-ratio",
+      "topic": "cells-and-membranes",
+      "clue": "The surface area of an object divided by its volume.",
+      "answer": "surface area to volume ratio",
+      "acceptedAlternatives": [
+        "surface-area-to-volume ratio",
+        "surface area : volume ratio",
+        "SA:V",
+        "SA : V"
+      ],
+      "evidence": "OCR H420 specification 3.1.1(a); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "crossing-over",
+      "topic": "genes-and-cell-division",
+      "clue": "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
+      "answer": "crossing over",
+      "acceptedAlternatives": [
+        "crossing-over"
+      ],
+      "evidence": "OCR H420 specification 2.1.6(f); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "triplet",
+      "topic": "genes-and-cell-division",
+      "clue": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+      "answer": "triplet",
+      "acceptedAlternatives": [
+        "triplets",
+        "base triplet",
+        "DNA triplet"
+      ],
+      "evidence": "OCR H420 specification 2.1.3(f); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    },
+    {
+      "lessonId": "denature",
+      "topic": "biological-molecules",
+      "clue": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
+      "answer": "denaturation",
+      "acceptedAlternatives": [
+        "denature",
+        "denatured",
+        "protein denaturation"
+      ],
+      "evidence": "OCR H420 specification 2.1.4(d); clue uses existing OCR lesson wording",
+      "reviewBatch": "module2-core-coverage"
+    }
+  ],
+  "copiedExtras": [
+    {
+      "lessonId": "acellular",
+      "sourceCard": "a2-7",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 4.1.1(a); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "capsid",
+      "sourceCard": "a2-6",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 4.1.1(a); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "atp-synthase",
+      "sourceCard": "enzymes-9",
+      "topic": "biological-molecules",
+      "evidence": "OCR H420 specification 2.1.3(c), 5.2.2; existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "carrier-protein",
+      "sourceCard": "proteins-9",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 2.1.5(d); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "dna-helicase",
+      "sourceCard": "enzymes-6",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.3(e); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "meiosis",
+      "sourceCard": "confused-2",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.6(f,g); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "mitosis",
+      "sourceCard": "confused-1",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.6(c,e); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "peptidoglycan",
+      "sourceCard": "msw-16",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 2.1.1(k); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "pluripotent",
+      "sourceCard": "confused-52",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.6(j,m); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "ribosome",
+      "sourceCard": "where-10",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 2.1.1(g), 2.1.3(g); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "rna-polymerase",
+      "sourceCard": "enzymes-8",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.3(g); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "smooth-endoplasmic-reticulum",
+      "sourceCard": "where-12",
+      "topic": "cells-and-membranes",
+      "evidence": "OCR H420 specification 2.1.1(g); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "translation",
+      "sourceCard": "a4-12",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.3(g); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "ips-cell",
+      "sourceCard": "a8-3",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.6(j,m); existing OCR lesson covers the term"
+    },
+    {
+      "lessonId": "degenerate-genetic-code",
+      "sourceCard": "a4-5",
+      "topic": "genes-and-cell-division",
+      "evidence": "OCR H420 specification 2.1.3(f); existing OCR lesson covers the term"
+    }
+  ]
+}
