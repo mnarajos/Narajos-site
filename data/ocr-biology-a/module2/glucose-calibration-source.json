@@ -1,0 +1,42 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/glucose-calibration/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/index.html",
+      "sha256": "7661fa8c55510f0818004cbe7762550fb90c8177017a3c69ab8da535e55ba4a2"
+    },
+    "public/alevel/glucose-calibration/investigation.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/investigation.css",
+      "sha256": "097770069558a7f01a6847cb2779138a74cffa76725440e4e3e8c480ba55b0a5"
+    },
+    "public/alevel/glucose-calibration/investigation.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/investigation.js",
+      "sha256": "24b1833dcc9cf545ee3c07bb5b7a82bda963a2af658e8f5ad9ae5c3f20642c40"
+    },
+    "public/alevel/practical-route-shell.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/practical-route-shell.css",
+      "sha256": "c084d38d8251859ab200b109e687044fe436306651dc5af2a21e2a3545a5f034"
+    },
+    "public/assets/fractions.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/fractions.js",
+      "sha256": "9e15f67a8eab5f2baf369f60e5d5629df2c98a605b592586ed54caa276064f70"
+    },
+    "public/assets/sim-help.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.js",
+      "sha256": "5821ea45930928475db9fc165fa7b20a06e047a6f0ab847cbc89fa182b866caf"
+    },
+    "public/assets/sim-help.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/sim-help.css",
+      "sha256": "00af4048bd4343eda78480ff1628fc9462913b721d78839c94727956e36eacfd"
+    },
+    "public/assets/learning-feedback.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.js",
+      "sha256": "fb65644fb4cb92701ca77f8fc552ba3217ecbe6452de25e53e21f33ccda610a7"
+    },
+    "public/assets/learning-feedback.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/glucose-calibration/assets/learning-feedback.css",
+      "sha256": "5a6030e7ae52256376ed91020859f4a39780c1bc123b08b60cd31e8c2d6d8013"
+    }
+  }
+}

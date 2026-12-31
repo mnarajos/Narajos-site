@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import {readFileSync,writeFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import vm from 'node:vm';
+const base='data/ocr-biology-a/module2/',source=JSON.parse(readFileSync(base+'mitindex-source.json','utf8')),rev=source.sourceCommit;
+const get=path=>execFileSync('git',['show',`${rev}:${path}`],{encoding:'utf8'});const html=get('public/alevel/index.html'),start=html.indexOf('GEN.mitidx=function(h){'),end=html.indexOf('\n};',start);assert(start>=0&&end>start);const generator=html.slice(start,end+3);
+const c={window:{}};vm.runInNewContext(get('public/alevel/vocabulary-topics-1-4.js'),c);const entries=JSON.parse(JSON.stringify(c.window.ALevelVocabularyData.filter(e=>['#catchup-a2-mitosis','#catchup-a2-mitindex'].includes(e.catchup))));assert.equal(entries.length,9);
+const output={status:'source-copy-not-for-learner-display',sourceCommit:rev,generator,entries};const path=base+'mitosis-support-source.json';
+if(process.argv.includes('--verify')){assert.deepEqual(JSON.parse(readFileSync(path,'utf8')),output);console.log('Original mitotic-index generator and nine word-help entries verified.');}else{writeFileSync(path,JSON.stringify(output,null,2)+'\n');console.log('Copied original mitotic-index generator and nine word-help entries.');}

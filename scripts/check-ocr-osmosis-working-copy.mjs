@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const base='data/ocr-biology-a/module2/',source=JSON.parse(readFileSync(base+'osmosis-source.json','utf8')),draft=JSON.parse(readFileSync(base+'osmosis-review.json','utf8'));
+assert.equal(draft.status,'working-copy-not-for-learner-display');assert.equal(draft.sourceCommit,source.sourceCommit);
+const original=[...source.revise,...source.photoQuestions];
+assert.deepEqual(draft.questions.slice(0,original.length).map(q=>q.t),original.map(q=>q.t));
+assert.equal(draft.questions.length,original.length+3);
+assert.match(draft.questions[original.length].q,/resolution/i);
+assert.match(draft.questions[original.length+1].q,/zero-change/i);
+assert.match(draft.questions[original.length+2].q,/zero-change/i);
+assert.deepEqual(Object.keys(draft.pilot.tasks),[...Object.keys(source.challenge.tasks),'challenge-animal-investigation']);assert.deepEqual(draft.pilot.routeInfo,source.challenge.routeInfo);
+assert.deepEqual(draft.sourceExamTraps,source.examTraps);assert(draft.remaining.length);assert.equal(draft.questionEvidence.length,draft.questions.length);
+const c={window:{}};for(const file of ['pilot.js','exam-tips.js'])vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/osmosis/'+file,'utf8'),c,{filename:file});
+const copy=JSON.parse(JSON.stringify(c.window.OcrOsmosisCopy));assert.deepEqual(copy.pilot,draft.pilot);assert.deepEqual(copy.concept,draft.concept);assert.deepEqual(copy.takeHome,draft.takeHome);
+assert.deepEqual(JSON.parse(JSON.stringify(c.window.OcrExamTraps['module2-osmosis'][0])),draft.examTrap);
+const html=readFileSync('public/ocr-biology-a/module2/osmosis/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Topic questions'));
+console.log('Osmosis working copy retains all 26 source question positions, the generator reference and all 14 pilot tasks.');

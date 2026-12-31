@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {readFileSync,writeFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';
+const s=JSON.parse(readFileSync('data/ocr-biology-a/module2/mitindex-source.json','utf8'));const contents=execFileSync('git',['show',`${s.sourceCommit}:public/alevel/root-tip-mitosis/index.html`],{encoding:'utf8'});const path='data/ocr-biology-a/module2/source-code/root-tip-mitosis.html';
+if(process.argv.includes('--verify')){assert.equal(readFileSync(path,'utf8'),contents);console.log('Complete AQA root-tip simulation source verified.');}else{writeFileSync(path,contents);console.log('Copied complete AQA root-tip simulation source; not served to learners.');}

@@ -1,0 +1,641 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.2(e–g)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "polysac",
+    "title": "Starch, glycogen, and cellulose",
+    "spec": "3.1.2",
+    "needs": [
+      "sugars"
+    ],
+    "key": [
+      "<b>Starch</b> and <b>glycogen</b> contain α-glucose units connected by glycosidic bonds. <b>Cellulose</b> contains β-glucose units joined together.",
+      "Starch (plants) and glycogen (animals) are energy stores: insoluble, so they do not affect water potential; compact; easily hydrolysed to glucose.",
+      "Glycogen is more highly branched than starch, so there are more ends where enzymes can hydrolyse it, releasing glucose rapidly.",
+      "In cellulose, alternate β-glucose molecules are inverted, giving long straight chains. Hydrogen bonds between parallel chains form <b>microfibrils</b>, which give strength to plant cell walls."
+    ],
+    "gate": "Relating structure to function is the core skill of A-level Biology. Polysaccharides are the first place it is examined.",
+    "st": 2,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: which carbohydrate do plants store in their cells?",
+      "opts": [
+        "Starch",
+        "Glycogen",
+        "Protein",
+        "Lactose"
+      ],
+      "a": 0,
+      "why": "Plants store starch. Animals store glycogen. Plant cell walls are made of cellulose.",
+      "hintPrompt": "Recall the substance detected by iodine in a leaf tested after photosynthesis.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which monomer is cellulose made from?",
+      "opts": [
+        "β-glucose",
+        "α-glucose",
+        "Fructose",
+        "Galactose"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "α-glucose forms starch and glycogen.",
+        "Fructose is found in sucrose, not in polysaccharides on this course.",
+        "Galactose is found in lactose."
+      ],
+      "why": "Cellulose is assembled from β-glucose units joined through condensation reactions.",
+      "hintPrompt": "Recall the repeating orientation of glucose units in cellulose. Distinguish the two glucose forms rather than choosing just any sugar.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each feature to the polysaccharide it describes.",
+      "cats": [
+        "Starch",
+        "Glycogen",
+        "Cellulose"
+      ],
+      "items": [
+        [
+          "Energy store in plant cells",
+          0
+        ],
+        [
+          "Energy store in animal cells",
+          1
+        ],
+        [
+          "Made from β-glucose",
+          2
+        ],
+        [
+          "Forms microfibrils",
+          2
+        ],
+        [
+          "The most highly branched",
+          1
+        ],
+        [
+          "A mixture of amylose and amylopectin",
+          0
+        ]
+      ],
+      "why": "Starch stores energy in plants; glycogen in animals; cellulose is structural.",
+      "alt": "a1-polysac-2",
+      "hintPrompt": "Compare where each polymer is found, its job and how its chains are arranged. Use the relevant comparison for each feature.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is starch well suited to storing energy?",
+      "opts": [
+        "It is insoluble, so it does not affect the water potential of cells",
+        "It is soluble, so it moves easily around the plant to where it is needed",
+        "It forms microfibrils that strengthen the cell",
+        "It is made of β-glucose, which is hard to hydrolyse"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "A soluble store would make the water potential more negative and draw water in by osmosis.",
+        "Microfibrils are a feature of cellulose.",
+        "Starch is made of α-glucose and is easily hydrolysed."
+      ],
+      "why": "Being insoluble means starch does not affect water potential. Starch is also compact and easily hydrolysed.",
+      "hintPrompt": "Consider how storing a large amount of dissolved solute would affect a cell's water balance. Relate that risk to a useful storage property.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "How does the branching of glycogen compare with starch?",
+      "opts": [
+        "Glycogen is more branched",
+        "Glycogen is less branched",
+        "Neither is branched"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "More ends for enzymes to act on, so glucose is released rapidly for respiration",
+        "Fewer ends, so glucose is released slowly and steadily over a long period of time",
+        "Branches make glycogen soluble in the cytoplasm",
+        "Branches allow hydrogen bonds to form microfibrils"
+      ],
+      "a2": 0,
+      "why": "Frequent branching provides many ends at which enzymes can act. This supports rapid glucose release when respiration requires it.",
+      "hintPrompt": "Compare how branching changes the number of chain ends available to enzymes. Link that structural difference to the rate at which units could be released.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about cellulose.",
+      "text": "Cellulose is formed by the {condensation} of β-glucose. Alternate glucose molecules are {inverted}, so the chains are long and {straight}. Many chains are held together by {hydrogen} bonds to form microfibrils.",
+      "extra": [
+        "hydrolysis",
+        "branched"
+      ],
+      "why": "Straight chains lie side by side and are linked by many hydrogen bonds, forming strong microfibrils.",
+      "hintPrompt": "Distinguish joining monomers within a chain from linking separate chains. Then connect monomer orientation with overall chain shape.",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "H",
+      "q": "Put the levels of cellulose structure in order, smallest first.",
+      "items": [
+        "β-glucose molecule",
+        "Long, straight cellulose chain",
+        "Microfibril of many parallel chains",
+        "Plant cell wall"
+      ],
+      "why": "β-glucose → chains (glycosidic bonds) → microfibrils (hydrogen bonds between chains) → cell wall.",
+      "hintPrompt": "Ask what each larger structure is made from. Build the sequence by grouping smaller units into the next level.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain how the structure of cellulose is related to its function.” (3 marks) Which answer would score more marks?",
+      "cards": [
+        "Cellulose is made of β-glucose. Its long, straight chains are held together by glycosidic bonds to form microfibrils, which give the wall strength.",
+        "Cellulose is made of β-glucose, forming long, straight chains. Hydrogen bonds link many chains to form microfibrils, which give strength to the cell wall."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A has the wrong bonds linking the chains together",
+        "A does not mention β-glucose",
+        "B is longer, so it has more marking points",
+        "B mentions the cell wall, which earns the extra mark"
+      ],
+      "a2": 0,
+      "why": "Glycosidic bonds join glucose within a chain. Hydrogen bonds link neighbouring chains into microfibrils.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Humans make amylase but are unable to digest cellulose. What is the best explanation?",
+      "opts": [
+        "Its active site is not complementary to cellulose",
+        "Cellulose contains no glycosidic bonds to hydrolyse",
+        "Cellulose is a protein, so amylase cannot act on it",
+        "Cellulose is soluble, so it is absorbed into the blood before amylase can digest it"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Cellulose has glycosidic bonds – but between β-glucose molecules.",
+        "Cellulose is a polysaccharide.",
+        "Cellulose is insoluble."
+      ],
+      "why": "Amylase hydrolyses glycosidic bonds between α-glucose molecules. The different shape of chains of β-glucose is not complementary to its active site.",
+      "hintPrompt": "Think about the first step in an enzyme-catalysed reaction. Compare how the arrangement of the glucose units could affect that step.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "six": true,
+      "tier": "F",
+      "q": "Compare and contrast the structure and function of starch and cellulose.",
+      "text": "Both are polysaccharides made of {glucose|fructose|amino acid} monomers, joined by {glycosidic|peptide|ester} bonds formed in {condensation|hydrolysis|oxidation} reactions.¶Starch is made of {α-glucose|β-glucose|galactose}. It is coiled and branched, so it is compact. It is {insoluble|soluble|charged}, so it does not affect water potential, and it is a store of energy in plants.¶Cellulose is made of β-glucose. It forms long, straight chains held together by {hydrogen|ionic|disulfide} bonds into microfibrils, which give strength to cell walls.",
+      "why": "Similarities: both glucose polymers joined by glycosidic bonds. Differences: α- vs β-glucose, coiled/branched vs straight, storage vs structural.",
+      "hintPrompt": "Work through the comparison using the same headings: starting unit, bond and reaction, chain arrangement and biological role. Keep links within a chain separate from links between chains.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain how the structure of glycogen is related to its function as an energy store in animals.",
+      "marks": [
+        "It is made of α-glucose, which can be released for respiration",
+        "It is highly branched, so there are many ends for enzymes to act on",
+        "So glucose can be released rapidly",
+        "It is insoluble, so it does not affect water potential",
+        "It is compact, so a lot can be stored in a small space"
+      ],
+      "hintPrompt": "Link each feature to a consequence for storage or glucose release. Consider access for enzymes, packing into a cell and the effect on water movement.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Amylose",
+          "Unbranched chain of α-glucose that coils into a helix"
+        ],
+        [
+          "Amylopectin",
+          "Branched chain of α-glucose found in starch"
+        ],
+        [
+          "Glycogen",
+          "Highly branched chain of α-glucose found in animals"
+        ],
+        [
+          "Cellulose",
+          "Straight chains of β-glucose held together in microfibrils"
+        ]
+      ],
+      "decoys": [
+        "Branched chains of β-glucose found in plants"
+      ],
+      "why": "Starch = amylose + amylopectin (α-glucose, plants). Glycogen = more branched α-glucose (animals). Cellulose = β-glucose, straight chains, hydrogen bonds between chains form microfibrils.",
+      "hintPrompt": "Compare the number of branches, chain shape and where each polymer is found. Separate the two components of starch before matching the whole storage polymers.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about digestion. Tap the word that is wrong.",
+      "text": "Amylase hydrolyses the glycosidic bonds in starch. The product of this reaction is glucose.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "glucose"
+        ]
+      ],
+      "why": "Amylase hydrolyses starch to maltose. A second enzyme, membrane-bound maltase, then hydrolyses maltose to glucose.",
+      "hintPrompt": "Track the enzyme actually named and its immediate product. Keep the first stage of starch digestion separate from the final absorbable products.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Chitin is a polysaccharide in insect exoskeletons. Like cellulose, every other monomer in its chain is rotated by 180°. Which structure would you predict for chitin?",
+      "opts": [
+        "Straight chains held together in strong fibres by hydrogen bonds",
+        "Highly branched chains with many ends, so they are hydrolysed rapidly",
+        "A compact coiled helix, so many monomers fit into a small space",
+        "Soluble chains that make the water potential of the cells more negative"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That describes glycogen, a storage molecule. The rotation of monomers gives straight chains, not branches.",
+        "That describes amylose. A helix forms when the monomers are not rotated.",
+        "Structural polysaccharides are insoluble, so they do not affect water potential."
+      ],
+      "why": "Apply what you know about cellulose: rotating alternate monomers gives straight, unbranched chains. Hydrogen bonds between chains form strong fibres – ideal for support.",
+      "hintPrompt": "Use the structural feature given to make an analogy with cellulose. Trace how repeated changes in monomer orientation could affect the chain and interactions between chains.",
+      "nomnem": true
+    },
+    {
+      "t": "tick",
+      "tier": "F",
+      "q": "Tick every polysaccharide that each statement describes.",
+      "cols": [
+        "Starch",
+        "Glycogen",
+        "Cellulose"
+      ],
+      "rows": [
+        [
+          "Made of α-glucose",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Made of β-glucose",
+          [
+            2
+          ]
+        ],
+        [
+          "Has branched molecules",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Insoluble",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "Energy store in animals",
+          [
+            1
+          ]
+        ],
+        [
+          "Forms microfibrils",
+          [
+            2
+          ]
+        ]
+      ],
+      "why": "Starch and glycogen are α-glucose energy stores (amylopectin and glycogen are branched); cellulose is β-glucose and forms microfibrils. All three are insoluble.",
+      "alt": "a1-polysac-2",
+      "hintPrompt": "Judge each column independently. Separate the unit's structure, chain branching, solubility and biological role; a property may apply to more than one polymer.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain how the structure of cellulose is related to its function in plant cell walls.",
+      "marks": [
+        "It is made of β-glucose, with alternate molecules turned through 180°, joined by glycosidic bonds",
+        "So the chains are long, straight and unbranched",
+        "Many chains are held together by hydrogen bonds to form microfibrils, which give strength"
+      ],
+      "why": "Name the monomer as β-glucose, not just a molecule."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Compare and contrast the structures of starch and cellulose.",
+      "marks": [
+        "Both are polymers of glucose",
+        "Both have glucose units joined by glycosidic bonds",
+        "Starch contains α-glucose, whereas cellulose contains β-glucose",
+        "Starch is coiled and can be branched, whereas cellulose is straight and unbranched",
+        "Cellulose chains are linked into microfibrils, whereas starch chains are not"
+      ],
+      "why": "Every difference must be a comparison: say what one has and what the other has. Two separate lists score nothing."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "two",
+      "tier": "F",
+      "fig": "photo:leaf-starch-iodine",
+      "q": "A student removed the green colour from a leaf and then added iodine solution. The photograph shows the result. Some parts of the leaf are blue-black. Other parts are yellow-brown. The student writes: “The yellow-brown parts contain no carbohydrate.”\nIs the student correct?",
+      "opts": [
+        "No",
+        "Yes"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Why?",
+      "opts2": [
+        "The test detects starch, but it does not detect other carbohydrates",
+        "The test detects every carbohydrate that is found in a leaf",
+        "The test detects glucose, but it does not detect starch",
+        "The test only works in the parts of a leaf that are still green"
+      ],
+      "a2": 0,
+      "hint": "What does iodine solution detect? What are plant cell walls made of?",
+      "why": "Iodine solution turns blue-black with starch. The yellow-brown parts could still contain other carbohydrates, such as glucose, sucrose and the cellulose in the cell walls."
+    }
+  ],
+  "photos": {
+    "leaf-starch-iodine": {
+      "src": "/assets/own-photos/leaf-starch-iodine.webp",
+      "w": 720,
+      "h": 672,
+      "alt": "A leaf on a white tile after the starch test. Iodine has stained some parts of the leaf blue-black, while other parts have stayed yellow-brown.",
+      "credit": [
+        [
+          "Author’s own photograph",
+          "/terms/"
+        ]
+      ]
+    }
+  },
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Compare and contrast the structure of starch and the structure of cellulose.",
+      "marks": 6,
+      "ask": "Which sentence gains a mark?",
+      "opts": [
+        "Starch is a coiled molecule, so it is compact and easy to store",
+        "Cellulose forms microfibrils, which give strength to the cell wall",
+        "Starch is a store of energy in plant cells, and it is insoluble",
+        "Starch contains α-glucose, whereas cellulose contains β-glucose"
+      ],
+      "a": 3,
+      "fb": [
+        "This describes starch only, and explains a function.",
+        "This describes cellulose only, and explains a function.",
+        "This is a function of starch. The question asks about structure.",
+        null
+      ],
+      "hint": "Look for one feature that is stated for both molecules.",
+      "why": "Lists of facts about each molecule gain no marks. Use words such as ‘both’ and ‘whereas’.",
+      "write": "Both are polysaccharides with glycosidic bonds. Starch contains α-glucose, whereas cellulose contains β-glucose. Starch is coiled, whereas cellulose is straight.",
+      "from": "AQA report, June 2022, Paper 1: lists of structures with no comparison earned no marks."
+    }
+  ],
+  "takeHome": [
+    "Starch and glycogen are made of α-glucose units and store energy: they are insoluble, so they do not affect water potential, they are compact and they are easily hydrolysed to glucose.",
+    "Glycogen is more highly branched than starch, so there are more ends for enzymes to hydrolyse and glucose is released rapidly.",
+    "Cellulose is made of β-glucose, with alternate molecules inverted to give long straight chains; hydrogen bonds between parallel chains form microfibrils that strengthen plant cell walls.",
+    "Glycogen has more branches, so enzymes act at more ends and release glucose faster."
+  ],
+  "vocabulary": [
+    {
+      "id": "polysaccharide",
+      "term": "Polysaccharide",
+      "meaning": "A large carbohydrate made of many monosaccharide units joined together.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac",
+      "variants": [
+        "polysaccharides"
+      ],
+      "example": "Poly- means many."
+    },
+    {
+      "id": "glycogen",
+      "term": "Glycogen",
+      "meaning": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
+      "topics": [
+        1,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac"
+    },
+    {
+      "id": "starch",
+      "term": "Starch",
+      "meaning": "A storage polysaccharide in plants, made of many α-glucose units.",
+      "topics": [
+        1,
+        3,
+        5
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac"
+    },
+    {
+      "id": "cellulose",
+      "term": "Cellulose",
+      "meaning": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac"
+    },
+    {
+      "id": "amylose",
+      "term": "Amylose",
+      "meaning": "The part of starch made mostly of long, unbranched chains of α-glucose.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac"
+    },
+    {
+      "id": "amylopectin",
+      "term": "Amylopectin",
+      "meaning": "The part of starch made of branched chains of α-glucose.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac"
+    },
+    {
+      "id": "microfibril",
+      "term": "Microfibril",
+      "meaning": "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly",
+        "sugars"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+      ],
+      "catchup": "#catchup-a1-polysac",
+      "variants": [
+        "microfibrils"
+      ]
+    }
+  ],
+  "inlineFigureNames": [],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7",
+    "public/assets/own-photos/leaf-starch-iodine.webp": "35fd5b52991596eccc3c5613abde80a5fc49891576e36d8145c7b85268e45f6f"
+  }
+}

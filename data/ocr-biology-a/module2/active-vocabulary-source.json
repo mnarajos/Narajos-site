@@ -1,0 +1,89 @@
+{
+  "status": "source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "entries": [
+    {
+      "id": "active-transport",
+      "term": "Active transport",
+      "meaning": "Movement of a substance across a membrane against its concentration or charge gradient, using energy.",
+      "topics": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "diffusion",
+        "atp"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+      ],
+      "catchup": "#catchup-a2-active",
+      "here": "Energy from ATP is used.",
+      "synonyms": [
+        "active uptake"
+      ]
+    },
+    {
+      "id": "co-transport",
+      "term": "Co-transport",
+      "meaning": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "topics": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "diffusion",
+        "atp"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+      ],
+      "catchup": "#catchup-a2-active",
+      "variants": [
+        "cotransport"
+      ]
+    },
+    {
+      "id": "co-transporter",
+      "term": "Co-transporter",
+      "meaning": "A membrane protein that links the movement of two substances across the membrane.",
+      "topics": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "diffusion",
+        "atp"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+      ],
+      "catchup": "#catchup-a2-active",
+      "variants": [
+        "co-transporters",
+        "cotransporter",
+        "co-transporter protein",
+        "co-transporter proteins"
+      ]
+    }
+  ]
+}

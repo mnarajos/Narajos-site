@@ -1,0 +1,698 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.5 (bulk transport supporting example)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "phago",
+    "title": "Antigens and phagocytosis",
+    "spec": "3.2.4",
+    "needs": [
+      "membrane"
+    ],
+    "key": [
+      "Surface molecules, including proteins, help the immune system recognise <b>pathogens</b>, <b>cells from other organisms</b> of the same species and <b>abnormal body cells</b>. The immune system can also recognise soluble <b>toxins</b>.",
+      "An <b>antigen</b> is a molecule or part of a molecule that the immune system can recognise specifically. Foreign antigens can trigger an immune response.",
+      "<b>Antigen variability</b>: if pathogen antigens change enough, existing memory cells may recognise them less effectively.",
+      "<b>Phagocytosis</b>: a phagocyte engulfs a pathogen in a <b>phagosome</b>. A <b>lysosome</b> fuses with it and supplies enzymes that break down the pathogen."
+    ],
+    "gate": "‘Complementary shape’ links enzymes, receptors, and antibodies: the same idea, in a new context.",
+    "st": 2,
+    "qs": []
+  },
+  "teachingFamily": {
+    "id": "a2phago",
+    "title": "Antigens and phagocytosis",
+    "topics": [
+      "a2"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins. A phagocyte engulfs a pathogen and lysosome enzymes break it down.",
+    "keyFigure": "ALevelImmunityFigures:phago/1",
+    "stepFigures": [
+      null,
+      "ALevelCellReuseFigures:phago/0",
+      null,
+      "ALevelContextReuse:phago/1",
+      "ALevelImmunityFigures:phago/1",
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Antigens",
+      "What is recognised",
+      "Antigen variability",
+      "Phagocytosis",
+      "After phagocytosis"
+    ],
+    "model": [
+      "",
+      "An antigen is a molecule, often a protein on a cell surface, that the immune system recognises. Foreign antigens trigger an immune response.",
+      "The immune system can recognise pathogens, cells from other people (such as transplants), abnormal body cells such as cancer cells, and toxins.",
+      "If a pathogen's antigens change, for example by mutation, memory cells may not recognise it. So a person can catch a new strain of flu.",
+      "A phagocyte recognises a pathogen and engulfs it in a vesicle called a phagosome. A lysosome fuses with the phagosome, and its hydrolytic enzymes break the pathogen down.",
+      "The phagocyte puts the pathogen's antigens on its own surface. It becomes an antigen-presenting cell, which starts the specific immune response."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "choice",
+        "prompt": "What do lysosomes contain?",
+        "options": [
+          [
+            "Digestive (hydrolytic) enzymes",
+            ""
+          ],
+          [
+            "DNA",
+            "DNA is in the nucleus."
+          ],
+          [
+            "Chlorophyll",
+            "Chlorophyll is in chloroplasts."
+          ]
+        ],
+        "answer": 0,
+        "why": "Lysosomes hold hydrolytic enzymes that break down materials.",
+        "hints": [
+          "Think back to cell structure."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What is an antigen?",
+        "options": [
+          [
+            "A molecule that the immune system recognises",
+            ""
+          ],
+          [
+            "A protein made by plasma cells",
+            "That is an antibody."
+          ],
+          [
+            "A white blood cell",
+            "Antigens are molecules, not cells."
+          ]
+        ],
+        "answer": 0,
+        "why": "Antigens are recognised by the immune system.",
+        "hints": [
+          "Often found on cell surfaces."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why can a transplanted organ be rejected?",
+        "options": [
+          [
+            "Its cells have antigens the recipient recognises as foreign",
+            ""
+          ],
+          [
+            "It has no antigens",
+            "All cells have surface antigens."
+          ],
+          [
+            "It is a pathogen",
+            "It is not a pathogen, but its antigens are foreign."
+          ]
+        ],
+        "answer": 0,
+        "why": "Different people have different antigens.",
+        "hints": [
+          "Whose antigens are they?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why can people catch a new strain of flu?",
+        "options": [
+          [
+            "Its antigens have changed, so memory cells do not recognise it",
+            ""
+          ],
+          [
+            "Flu has no antigens",
+            "All viruses have antigens."
+          ],
+          [
+            "Memory cells die after one year",
+            "The issue is the changed antigen."
+          ]
+        ],
+        "answer": 0,
+        "why": "Changed antigens mean memory cells are no longer complementary.",
+        "hints": [
+          "How does a memory cell recognise a matching antigen?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What fuses with the phagosome?",
+        "options": [
+          [
+            "A lysosome",
+            ""
+          ],
+          [
+            "A ribosome",
+            "Ribosomes make proteins."
+          ],
+          [
+            "An antibody",
+            "Antibodies are not organelles."
+          ]
+        ],
+        "answer": 0,
+        "why": "The lysosome supplies hydrolytic enzymes.",
+        "hints": [
+          "What must reach the phagosome to digest the engulfed pathogen?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What does the phagocyte do with the pathogen's antigens?",
+        "options": [
+          [
+            "Displays them on its surface",
+            ""
+          ],
+          [
+            "Makes antibodies against them",
+            "Plasma cells make antibodies."
+          ],
+          [
+            "Destroys all of them",
+            "Some are presented to T cells."
+          ]
+        ],
+        "answer": 0,
+        "why": "It presents the antigens to helper T cells.",
+        "hints": [
+          "How could other immune cells encounter evidence of the engulfed pathogen?"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "guided": true,
+        "prompt": "Put phagocytosis in order. What happens straight after the pathogen is engulfed?",
+        "options": [
+          "A lysosome fuses with the phagosome",
+          "The phagocyte recognises the pathogen",
+          "The phagocyte presents antigens"
+        ],
+        "answer": 0,
+        "hints": [
+          "Think about how the engulfed pathogen is broken down inside the phagocyte."
+        ],
+        "why": "Engulf → lysosome fuses → enzymes digest → antigens presented."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Which can the immune system recognise as foreign?",
+        "options": [
+          "Cells from another person",
+          "The person's own healthy cells",
+          "Water molecules"
+        ],
+        "answer": 0,
+        "hints": [
+          "Whose antigens are they?"
+        ],
+        "why": "Another person's cells have different antigens."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Describe phagocytosis.",
+        "hints": [
+          "What happens to the pathogen after it is engulfed, and what can the phagocyte display afterwards?"
+        ],
+        "points": [
+          "The phagocyte recognises the pathogen's antigens.",
+          "It engulfs the pathogen, forming a phagosome.",
+          "A lysosome fuses with the phagosome.",
+          "Hydrolytic enzymes (lysozymes) break down the pathogen.",
+          "The phagocyte presents the pathogen's antigens on its surface."
+        ]
+      }
+    ],
+    "catchup": "a2-phago",
+    "misconception": "Saying antibodies digest pathogens, or confusing antigens and antibodies.",
+    "specification": "3.2.4",
+    "schemaVersion": 1
+  },
+  "stepPhotos": {},
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: which cells defend the body against pathogens?",
+      "hintPrompt": "Think about the different jobs of blood cells: gas transport, clotting and defence.",
+      "opts": [
+        "White blood cells",
+        "Red blood cells",
+        "Platelets",
+        "Nerve cells"
+      ],
+      "a": 0,
+      "why": "White blood cells defend the body. Some engulf pathogens – this is phagocytosis."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of phagocytosis in order.",
+      "hintPrompt": "For each step, ask what must already have happened. Where must the pathogen be before the digestive enzymes can reach it?",
+      "items": [
+        "The phagocyte is attracted to the pathogen",
+        "The phagocyte engulfs the pathogen",
+        "The pathogen is enclosed in a phagosome",
+        "A lysosome fuses with the phagosome",
+        "Lysozymes hydrolyse the pathogen"
+      ],
+      "why": "Attract, engulf, phagosome, lysosome fuses, hydrolysis by lysozymes. The phagocyte may then present the antigens."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is an antigen?",
+      "hintPrompt": "Think about the relationship between a pathogen’s surface and an antibody’s binding site.",
+      "opts": [
+        "A molecule that can be specifically recognised by the immune system",
+        "A protein made by B cells that binds specifically to an antigen",
+        "An enzyme in tears and saliva that hydrolyses the walls of bacteria",
+        "A white blood cell that engulfs and digests pathogens"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is an antibody.",
+        "That is a lysozyme.",
+        "That is a phagocyte."
+      ],
+      "why": "Antigens can be proteins or other molecules, such as polysaccharides; they can be on surfaces or soluble. Foreign antigens can trigger an immune response."
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which four can be targets of an immune response?",
+      "hintPrompt": "Consider cells and soluble molecules separately. What could allow the immune system to recognise each as a target?",
+      "n": 4,
+      "opts": [
+        "Pathogens",
+        "Cells from other organisms of the same species",
+        "Abnormal body cells",
+        "Toxins",
+        "The organism’s own healthy cells"
+      ],
+      "a": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "why": "The immune system can respond to pathogens, cells from other individuals, abnormal cells and soluble toxins. Normally it tolerates healthy self cells."
+    },
+    {
+      "t": "pick",
+      "tier": "F",
+      "q": "Read the text about phagocytosis.",
+      "hintPrompt": "Identify whether the prompt asks about a whole cell, a vesicle or an enzyme. Find the sentence describing that role, then choose the term.",
+      "text": "A phagocyte engulfs a bacterium, enclosing it in a phagosome. Lysosomes fuse with the phagosome and release lysozymes. Antigens from the bacterium are then presented on the surface of the phagocyte.",
+      "asks": [
+        [
+          "Tap the type of cell that engulfs pathogens.",
+          "phagocyte"
+        ],
+        [
+          "Tap the word for the vesicle that encloses the pathogen.",
+          "phagosome"
+        ],
+        [
+          "Tap the enzymes that hydrolyse the pathogen.",
+          "lysozymes"
+        ]
+      ],
+      "why": "Phagocyte, phagosome, lysosome, lysozymes – four similar words with different meanings."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about phagocytosis.",
+      "hintPrompt": "Distinguish the compartment containing the pathogen from the one supplying enzymes. Then identify the reaction those enzymes catalyse.",
+      "text": "A phagocyte engulfs the pathogen, forming a/an {phagosome}. A/An {lysosome} fuses with it and releases {lysozymes}. These {hydrolyse} the pathogen.",
+      "extra": [
+        "antibodies",
+        "condense"
+      ],
+      "why": "The lysosome is the vesicle; lysozymes are the enzymes inside the lysosome."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Describe what happens during phagocytosis.” (3 marks) Which answer would score more marks?",
+      "cards": [
+        "The phagocyte engulfs the bacterium into a phagosome. A lysosome fuses with it, and lysozymes hydrolyse the bacterium.",
+        "The bacterium is engulfed and enclosed in a phagosome. Lysosomes fuse with the phagosome and release enzymes that hydrolyse it."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Both give engulfing, phagosome, lysosome fusion, and hydrolysis",
+        "Neither names the phagocyte’s receptor, so both lose a mark",
+        "Neither mentions antigen presentation, so both lose a mark",
+        "Both are three sentences, so they score three marks each"
+      ],
+      "a2": 0,
+      "why": "Different words, same marking points.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Why can seasonal influenza vaccination need updating?",
+      "hintPrompt": "How might changes to viral surface antigens affect recognition after an earlier vaccination?",
+      "nomnem": true,
+      "opts": [
+        "Antigen variability",
+        "The vaccine is broken down by lysozymes",
+        "Memory cells only last for about one month after vaccination"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Changes to its antigens can reduce recognition",
+        "The virus becomes resistant to antibodies by making a capsule",
+        "Each vaccine contains antibiotics that bacteria become resistant to",
+        "The body makes antibodies against last year’s vaccine, which then destroy any new vaccine given"
+      ],
+      "a2": 0,
+      "why": "Antigen variability means antigens can change, so existing memory cells and antibodies may bind less effectively.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which is the odd one out?",
+      "hintPrompt": "Classify each term by the kind of biological entity it names, rather than by whether it participates in immunity.",
+      "opts": [
+        "Lysozyme",
+        "Phagocyte",
+        "Lymphocyte",
+        "Plasma cell"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is an enzyme, not a cell",
+        "It is the only one that is a white blood cell",
+        "It is the only one involved in the immune response",
+        "It is the only one made in the bone marrow"
+      ],
+      "a2": 0,
+      "why": "Phagocytes, lymphocytes and plasma cells are all cells. A lysozyme is an enzyme that hydrolyses pathogens."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about phagocytosis. Tap the word that is wrong.",
+      "hintPrompt": "Track where the pathogen is enclosed. Does the stated digestion site keep the enzymes and pathogen together?",
+      "text": "The phagocyte engulfs the pathogen. Lysosomes then release hydrolytic enzymes into the cytoplasm, where the pathogen is digested.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "cytoplasm"
+        ]
+      ],
+      "why": "Lysosomes fuse with the phagosome and release their enzymes into the phagosome. The pathogen is digested inside the phagosome."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how a phagocyte destroys a pathogen after recognising it.",
+      "marks": [
+        "The phagocyte engulfs the pathogen, forming a phagosome",
+        "A lysosome fuses with the phagosome and releases lysozymes",
+        "The lysozymes hydrolyse the pathogen"
+      ],
+      "why": "Keep the words apart: a lysosome is the organelle, lysozymes are the enzymes."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:phagocytosis-tem",
+      "q": "The electron micrograph shows a phagocyte. It has taken in the large, dark, round cell at the lower right.\nWhat happens next to the dark cell?",
+      "opts": [
+        "A lysosome fuses with the vesicle, and its enzymes hydrolyse the cell",
+        "The phagocyte releases antibodies, which bind to the cell in the vesicle",
+        "The vesicle moves into the nucleus, and the cell’s DNA is replicated",
+        "The cell leaves by exocytosis, before any enzymes can hydrolyse it"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Plasma cells release antibodies. Phagocytes do not.",
+        "The vesicle stays in the cytoplasm. It does not enter the nucleus.",
+        "The phagocyte first digests the cell. Lysozymes hydrolyse it inside the vesicle."
+      ],
+      "hint": "Which organelle contains hydrolytic enzymes?",
+      "why": "The dark cell is now inside a vesicle called a phagosome. A lysosome fuses with the phagosome and releases lysozymes, which hydrolyse the contents."
+    }
+  ],
+  "photos": {
+    "phagocytosis-tem": {
+      "src": "/assets/catchup-photos/phagocytosis-tem.webp",
+      "w": 640,
+      "h": 589,
+      "alt": "A black and white electron micrograph of a large white blood cell. A round, dark cell sits inside a pocket at the lower right of its cytoplasm, where it is being digested.",
+      "credit": [
+        [
+          "TEM of cell performing phagocytosis, Wellcome Collection",
+          "https://wellcomecollection.org/works/tkvkaupc"
+        ],
+        [
+          "Dr Jeremy Skepper"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>Surface molecules, especially proteins, let the immune system recognise pathogens, cells from other organisms of the same species, abnormal body cells and toxins. An antigen is a molecule, often a protein, that the immune system recognises as foreign and that stimulates an immune response. If a pathogen’s antigens change, existing memory cells may recognise it less well (antigen variability). In phagocytosis, a phagocyte engulfs a pathogen into a phagosome; a lysosome fuses with it and its enzymes break the pathogen down.</p>",
+    "tasks": {
+      "ph-antigen": {
+        "route": "challenge",
+        "title": "What is an antigen?",
+        "intro": "<p>A doctor says a bacterium has “antigens on its surface”.</p>",
+        "prompt": "What is an antigen?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "A molecule, often a protein, that stimulates an immune response"
+          ],
+          [
+            "antibody",
+            "A protein made by white blood cells to destroy pathogens"
+          ],
+          [
+            "toxin",
+            "Any poison made by a bacterium"
+          ],
+          [
+            "cell",
+            "A type of white blood cell"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Antigens stimulate the response; antibodies are made in response to them."
+        ],
+        "correct": "An antigen is a molecule (often a protein) that stimulates an immune response, such as the production of antibodies.",
+        "retry": "Antibodies are proteins made in response to antigens.",
+        "model": "A molecule that stimulates an immune response.",
+        "next": "ph-order"
+      },
+      "ph-order": {
+        "route": "challenge",
+        "title": "Phagocytosis in order",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:22rem\"><img src=\"/assets/catchup-photos/phagocytosis-tem.webp\" width=\"640\" height=\"589\" alt=\"Transmission electron micrograph of a white blood cell. A large, dark, rounded cell sits inside its cytoplasm, surrounded by a membrane.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Dr Jeremy Skepper, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The electron micrograph shows a phagocyte that has engulfed another cell. Four events: (P) a lysosome fuses with the phagosome; (Q) the phagocyte engulfs the bacterium; (R) enzymes hydrolyse the bacterium; (S) the bacterium is enclosed in a phagosome.</p>",
+        "prompt": "What is the correct order?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Q, S, P, R"
+          ],
+          [
+            "w1",
+            "S, Q, R, P"
+          ],
+          [
+            "w2",
+            "Q, P, S, R"
+          ],
+          [
+            "w3",
+            "P, Q, S, R"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Engulf first; enzymes act last."
+        ],
+        "correct": "Engulf, enclose in a phagosome, lysosome fuses, enzymes hydrolyse the bacterium.",
+        "retry": "The lysosome fuses with the phagosome after the bacterium is enclosed.",
+        "model": "Q, S, P, R.",
+        "next": "ph-rate"
+      },
+      "ph-rate": {
+        "route": "challenge",
+        "title": "How many bacteria?",
+        "intro": "<p>In a simulated experiment, one phagocyte engulfed 6 bacteria in 15 minutes.</p>",
+        "prompt": "At this rate, how many bacteria would 50 phagocytes engulf in one hour?",
+        "kind": "number",
+        "answer": 1200,
+        "tolerance": 0,
+        "unitLabel": "bacteria",
+        "hints": [
+          "One phagocyte: 6 × 4 per hour."
+        ],
+        "correct": "6 × 4 = 24 per hour; 24 × 50 = 1,200 bacteria.",
+        "retry": "Find the rate per hour for one phagocyte first.",
+        "model": "1,200.",
+        "next": "ph-transplant"
+      },
+      "ph-transplant": {
+        "route": "challenge",
+        "title": "Transplant rejection",
+        "intro": "<p>A patient receives a kidney from an unrelated donor. Their immune system attacks the kidney.</p>",
+        "prompt": "Explain why the patient’s immune system recognises the donated kidney as foreign. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What is on the surface of the donor’s cells?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The donor’s cells have different (surface) proteins / antigens from the patient’s.</li><li>The immune system recognises these as non-self / foreign antigens, triggering a response.</li></ul>",
+        "model": "The donor’s cells carry surface proteins that differ from the patient’s own. The immune system recognises these as foreign (non-self) antigens and responds against the kidney.",
+        "next": "ph-flu"
+      },
+      "ph-flu": {
+        "route": "challenge",
+        "title": "A new flu strain",
+        "intro": "<p>Every year, the influenza virus changes some of its surface antigens.</p>",
+        "prompt": "Explain why someone who had flu last year can catch flu again this year. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Use the idea of antigen variability."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The virus’s antigens have changed (antigen variability).</li><li>Memory cells from last year no longer recognise the new antigens well, so there is no rapid response.</li></ul>",
+        "model": "The virus’s surface antigens have changed, so memory cells from last year’s infection no longer recognise them well. There is no rapid secondary response, so the person can become ill again.",
+        "next": "ph-lysosome"
+      },
+      "ph-lysosome": {
+        "route": "challenge",
+        "title": "Lysosome enzymes",
+        "intro": "<p>In one rare condition, phagocytes engulf bacteria normally, but their lysosomes lack working enzymes.</p>",
+        "prompt": "Which outcome is most likely?",
+        "kind": "choice",
+        "choices": [
+          [
+            "survive",
+            "Engulfed bacteria are not broken down, so infections persist"
+          ],
+          [
+            "none",
+            "Phagocytes cannot engulf bacteria"
+          ],
+          [
+            "more",
+            "Bacteria are destroyed faster"
+          ],
+          [
+            "antigen",
+            "Bacteria lose their antigens"
+          ]
+        ],
+        "answer": "survive",
+        "hints": [
+          "Which step needs lysosome enzymes?"
+        ],
+        "correct": "Lysosome enzymes hydrolyse the bacterium in the phagosome. Without them, engulfed bacteria survive.",
+        "retry": "Engulfing still happens.",
+        "model": "Bacteria are not broken down.",
+        "next": "ph-evaluate"
+      },
+      "ph-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>Researchers counted live bacteria in two samples of blood (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Bacteria in blood samples\"><table><caption>Live bacteria per cm³</caption><thead><tr><th scope=\"col\">Time / min</th><th scope=\"col\">With phagocytes</th><th scope=\"col\">Phagocytes removed</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>1,000</td><td>1,000</td></tr><tr><th scope=\"row\">60</th><td>200</td><td>950</td></tr></tbody></table></div>",
+        "prompt": "A student concludes: “Phagocytes kill 80% of bacteria in an hour in every person.” Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Calculate the percentage, then think about what the data cover."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: with phagocytes, bacteria fell from 1,000 to 200, an 80% fall.</li><li>The sample without phagocytes barely fell (1,000 to 950), so phagocytes caused most of the fall.</li><li>Only one sample / one person / simulated data / other cells may also act, so “every person” is not supported.</li></ul><p>Any three.</p>",
+        "model": "With phagocytes the count fell from 1,000 to 200, an 80% fall, and without them it barely changed, so phagocytes caused most of the fall. But this is one sample, so it cannot show the same happens in every person.",
+        "next": null
+      }
+    },
+    "ids": [
+      "ph-antigen",
+      "ph-order",
+      "ph-rate",
+      "ph-transplant",
+      "ph-flu",
+      "ph-lysosome",
+      "ph-evaluate"
+    ],
+    "previousTask": {
+      "ph-order": "ph-antigen",
+      "ph-rate": "ph-order",
+      "ph-transplant": "ph-rate",
+      "ph-flu": "ph-transplant",
+      "ph-lysosome": "ph-flu",
+      "ph-evaluate": "ph-lysosome"
+    }
+  },
+  "examNotes": [],
+  "examTraps": [],
+  "takeHome": [
+    "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
+    "A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
+    "The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen."
+  ],
+  "figures": {},
+  "attachments": {
+    "public/alevel/catchup-cell-reuse-figures.js": "d640264690f5371c751b9d1bfd6534ca166d77112ef0770d75e546cdffb2c8fe",
+    "public/alevel/catchup-context-reuse.js": "4f09071e0378907759faf66d82489f65b95dfbfe70b9bfec4a2ef16443b9c92c",
+    "public/alevel/catchup-immunity-figures.js": "8385373d9a43cfe3ac134d81b78ca8117dc23e183bc3e2a1d4cb1cc60508d0e4",
+    "public/assets/catchup-photos/phagocytosis-tem.webp": "e5c0586f3aa32f6d87c954fa1025329ddf0f2f155cc1136bc90ecb15dbd551ea"
+  }
+}

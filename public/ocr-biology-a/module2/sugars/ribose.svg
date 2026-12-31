@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-labelledby="title desc">
+<title id="title">Open-chain D-ribose</title><desc id="desc">A Fischer projection: CHO at the top, followed by three carbon atoms, each with H on the left and OH on the right, followed by CH2OH at the bottom.</desc>
+<rect width="300" height="330" fill="white"/><g stroke="#233e4c" stroke-width="2" fill="none"><path d="M150 41v33 M150 104v30 M150 164v30 M150 224v30 M95 89h35 M170 89h35 M95 149h35 M170 149h35 M95 209h35 M170 209h35"/></g>
+<g fill="#233e4c" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle"><text x="150" y="34">CHO</text><text x="75" y="97">H</text><text x="150" y="97">C</text><text x="229" y="97">OH</text><text x="75" y="157">H</text><text x="150" y="157">C</text><text x="229" y="157">OH</text><text x="75" y="217">H</text><text x="150" y="217">C</text><text x="229" y="217">OH</text><text x="150" y="280">CH₂OH</text></g></svg>
