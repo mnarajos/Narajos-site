@@ -333,6 +333,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-graft-antigens":{"frame": ["The donor cells have …", "The patient’s immune system …", "It then …"], "hints": ["What is on the surface of every cell?", "What does the immune system do to something foreign?"]},
  "lp-f170-plasma-carry":{"frame": ["Plasma carries …, … and …", "… must be transported to …, because …"], "hints": ["Name exact substances, not groups.", "Where does one of these substances go, and why?"]},
  "lp-f170-colonoscopy-choice":{"frame": ["A benefit is that …, so …", "A limitation is that …"], "hints": ["What can the camera show?", "What could go wrong, or feel unpleasant?"]},
+ "lp-f170-diabetes-mechanisms":{"frame":["In type 1 diabetes …","In type 2 diabetes …"],"hints":["Consider the cells that release the hormone and the cells that receive its signal."]},
  "lp-f170-insulin-not-exercise":{"frame": ["In type 1 diabetes, the body …", "Exercise can …, but it cannot …", "Without insulin, …"], "hints": ["What does his pancreas not make?", "Can exercise replace a hormone?"]},
  "lp-f170-dialysis-wait":{"frame": ["… builds up in her blood.", "Water …"], "hints": ["Which waste do the kidneys remove?", "What happens to the water that she drinks?"]},
  "lp-f170-living-liver":{"frame": ["This is possible because liver tissue …", "A risk is …, because …"], "hints": ["What can liver tissue do that most organs cannot?", "How may the immune system respond?"]},
