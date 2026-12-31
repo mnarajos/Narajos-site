@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="240" viewBox="0 0 340 240" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative strip key and sample reading</title>
+  <desc id="desc">The pH row pairs amber with 5, olive with 7 and teal with 9. The ketone row pairs cream with negative, rose with trace and plum with positive. The sample pH pad is olive and its ketone pad is rose.</desc>
+  <rect width="340" height="240" rx="10" fill="#fafafa"/>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#17252b">
+    <text x="15" y="24" font-weight="bold">Teaching key</text>
+    <text x="15" y="60">pH</text><text x="15" y="122">Ketones</text>
+    <g stroke="#526169">
+      <rect x="88" y="39" width="67" height="24" fill="#e8ae43"/><rect x="169" y="39" width="67" height="24" fill="#858340"/><rect x="250" y="39" width="67" height="24" fill="#3f8580"/>
+      <rect x="88" y="101" width="67" height="24" fill="#fff0ca"/><rect x="169" y="101" width="67" height="24" fill="#e39ba7"/><rect x="250" y="101" width="67" height="24" fill="#844679"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="121" y="80">Amber · 5</text><text x="202" y="80">Olive · 7</text><text x="283" y="80">Teal · 9</text>
+      <text x="121" y="143">Cream</text><text x="202" y="143">Rose</text><text x="283" y="143">Plum</text>
+      <text x="121" y="161">Negative</text><text x="202" y="161">Trace</text><text x="283" y="161">Positive</text>
+    </g>
+    <path d="M15 178H325" stroke="#a8b1b5"/>
+    <text x="15" y="200" font-weight="bold">Sample at the specified reading time</text>
+    <rect x="15" y="210" width="17" height="17" fill="#858340" stroke="#526169"/><text x="39" y="224">pH pad: olive</text><rect x="169" y="210" width="17" height="17" fill="#e39ba7" stroke="#526169"/><text x="193" y="224">Ketone pad: rose</text>
+  </g>
+</svg>

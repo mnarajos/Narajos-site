@@ -39,15 +39,15 @@
     const key = "f173/3.1.strips";
     const l = lesson(key, "What do reagent test strips tell us, and how far can we trust them?",
       "Say what a strip measures, how it is used and read, its advantages and limits, and what a result can point to.",
-      ["A reagent strip has small pads, each holding a reagent that changes colour in the presence of one substance. The strip is dipped in the sample, then the pad colours are compared with a chart after a set time. Urine strips can test for pH, glucose, protein, ketones, blood, leukocytes and nitrite.",
+      ["A reagent strip has small pads, each designed to respond to a particular analyte or property, such as glucose or acidity. The strip is dipped in the sample, then the pad colours are compared with a chart after a set time. Urine strips can test for pH, glucose, protein, ketones, blood, leukocytes and nitrite.",
        "Strips give a quick, cheap, semi-quantitative answer without a laboratory. Their limits are sensitivity, colour judged by eye, and results that depend on correct timing and storage."],
-      ["A strip pad changes colour with one substance; the colour is matched to a chart after a fixed time.",
+      ["Match each pad to its own chart row at the specified time.",
        "Strips are quick and cheap but only semi-quantitative, and small amounts may be missed.",
-       "A result flags a possible problem. Laboratory tests and other evidence confirm it."]);
+       "A result can flag a possible problem. Other tests and clinical findings help establish the cause."]);
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "use", heading: "How a strip is used and read", paragraphs: [l.explain[0],
-        "Dip the strip briefly, remove the excess, then read each pad at the time on the chart. Reading too early or too late gives a wrong colour. Wear gloves, treat the sample as a biological hazard and put the used strip in the waste the setting requires, such as clinical waste."],
+        "Dip the strip briefly, remove the excess, then read each pad at the time on the chart. Each pad has its own scale. A pH pad gives a pH value; a ketone pad might give a category such as trace. Colours and reading times depend on the product. Wear gloves, treat the sample as a biological hazard and put the used strip in the waste the setting requires, such as clinical waste."],
         photos: () => [own("/assets/clinical-photos/urine-test-strip.webp", 640, 640,
           "A gloved hand holds a strip with coloured pads over a clear cup of urine. A tub with a colour chart stands in the background.",
           "A urine strip. The pad colours are compared with the chart on the tub.", "Used at 640 px")] },
@@ -64,15 +64,15 @@
         ["Strips can only test one sample a week.", "Strips are quick, and the number of tests is not restricted this way."]
       , ["Strips cannot detect glucose in any urine sample.", "Urine strips do have a pad that detects glucose."]], "Comparing colours by eye is subjective and gives a range, not a precise concentration. Sensitivity may also be lower.", ["Who reads the colour, and how?"], "Revisit the paragraph on what a result can point to.") },
       { type: "input", key: "other", heading: "Strips for hormones and antibodies", paragraphs: [
-        "Some strips detect large molecules. A rapid test cassette uses antibodies that bind a target such as a hormone, and a coloured line shows the result. A line at the control mark shows the test worked. A line at the test mark shows the target was detected.",
-        "These tests are quick, but a faint line can be hard to judge and a very low amount may be missed."],
+        "Some strips detect large molecules. A rapid test cassette uses antibodies that bind a target such as a hormone, and a coloured line shows the result. For the cassette shown, a control line is required for a valid reading. A line at the test mark shows the target was detected.",
+        "Check what the strip detects. A pregnancy strip uses antibodies to detect the hormone hCG. On an antibody test the target is an antibody in the sample. A valid negative result can occur if the target is below the detection limit."],
         photos: () => [own(a + "rapid-test-cassette-control-line-only.webp", 720, 960,
           "A white plastic test cassette on a wooden surface, with a sample well at the bottom and a window above. One dark line is at the control mark and nothing is at the test mark.",
           "A rapid test cassette with a line at the control mark only. The test worked and the target was not detected.", "Resized")] },
       { type: "ask", id: "strip-written", heading: "Try it yourself", q: T.written(
         "A urine strip shows glucose. Explain why a clinic sends a blood test before diagnosing diabetes.",
-        ["The strip only roughly measures glucose.", "Other conditions can also put glucose in urine.", "A blood test gives a more accurate measure and confirms the diagnosis."],
-        "The strip is only a rough, screening result and other conditions can cause glucose in urine. A blood test measures glucose more accurately, so it confirms or rules out diabetes.",
+        ["The strip only roughly measures glucose.", "Other conditions can also put glucose in urine.", "An appropriate blood test gives evidence about blood glucose control."],
+        "The strip is only a rough, screening result and other conditions can cause glucose in urine. A suitable blood test assesses blood glucose control. The result is interpreted using diagnostic criteria.",
         ["Is a strip a screen or a confirmation?"]) }
     ]);
   })();

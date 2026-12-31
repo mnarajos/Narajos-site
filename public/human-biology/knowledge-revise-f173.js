@@ -15,6 +15,7 @@
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f173/3.5.2.colorimetry#") ? {catchup: "3.5.2.colorimetry"} : {}),
     ...(source.startsWith("f173/3.5.3.biosensors#") ? {catchup: "3.5.3.biosensors"} : {}),
+    ...(id === "a3-strip" || source.startsWith("f173/3.1.strips#") ? {catchup: "3.1.strips"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -224,11 +225,11 @@
     hintCue: "Biuret detects the peptide bonds in protein." });
   S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
-    [["A strip is a quick screen, and a laboratory method confirms it", ""],
+    [["To assess blood glucose control after a positive urine screen", ""],
      ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
      ["Urine glucose proves diabetes on its own, so no other test is needed", "A screen result needs confirming before diagnosis."],
      ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
-    "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
+    "The strip detected glucose in urine. An appropriate blood test provides different evidence about blood glucose control.", "How precise is a strip?");
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
     type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",
     correct: 0.4, tolerance: 0.005, answerUnit: "", model: "0.40",
@@ -335,6 +336,47 @@
      ["Nitrate ions, which give ammonia", "Nitrate is tested with sodium hydroxide and aluminium foil."],
      ["Hydroxide ions, which make it alkaline", "Hydroxide is shown by a high pH, not a barium precipitate."]],
     "Barium sulfate is insoluble and white. The acid first removes carbonate, which would also give a white precipitate.", "Which ion does barium test for?");
+  X("strip-key", "3.1", "apply", "transfer", "f173/3.1.strips#use", "C:M R:M A:M S:M", {
+    type:"written",stem:"Use the teaching key to report both sample readings. Explain why the ketone reading cannot give an exact concentration.",
+    figure:{src:"/human-biology/f173-strip-key.svg",width:340,height:240,alt:"Key: pH amber 5, olive 7, teal 9. Ketones cream negative, rose trace, plum positive. Sample: pH olive; ketones rose."},
+    markPoints:["The pH is approximately 7.", "The ketone category is trace.", "The ketone scale reports categories with no exact concentration."],
+    markNotes:[{accept:["pH 7"],notEnough:["olive without interpreting the key"]},{accept:["trace ketones"],notEnough:["rose without interpreting the key"]},{accept:["semi-quantitative or categorical result"],notEnough:["trace equals a particular concentration without a numerical scale"]}],
+    model:"The olive pH pad matches 7. The rose ketone pad matches trace. The ketone key gives categories, so it cannot supply an exact concentration.",
+    explain:"Read each pad against the row for its analyte.",misconception:"The pH numbers do not apply to the ketone row.",hintCue:"Which row belongs to each sample pad?" });
+  X("strip-time-error", "3.1", "apply", "transfer", "f173/3.1.strips#use", "C:M R:M A:M S:M", {
+    type:"written",stem:"A pad should be read at 60 seconds. It is first compared with the chart at three minutes. Explain why a close match to a chart colour does not make this reading reliable.",
+    markPoints:["The pad colour may have continued changing.", "The key was designed for the specified time, so the late match may represent the wrong category."],
+    markNotes:[{accept:["the reaction can continue"],notEnough:["the colour looks clear"]},{accept:["repeat with a fresh strip at the correct time"],notEnough:["subtract a fixed amount from the reading"]}],
+    model:"The colour can continue developing after 60 seconds. A strong match at three minutes may therefore give a different category from the intended reading.",
+    explain:"The reading time is part of the measurement.",misconception:"An easy colour match is not evidence of correct timing.",hintCue:"When do the reference colours apply?" });
+  X("strip-ph", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:L R:L A:L S:L", {
+    type:"short",stem:"A pH pad reads 5. Is this sample acidic, neutral or alkaline?",
+    accepted:["acidic","acid","an acid","acidic urine"],model:"Acidic",
+    explain:"A pH below 7 is acidic.",misconception:"A pH value does not identify which acid is present.",hintCue:"Compare 5 with neutral pH 7." });
+  X("strip-ketone-context", "3.1", "apply", "transfer", "f173/3.1.strips#meaning", "C:M R:M A:M S:M", {
+    type:"written",stem:"A urine strip detects ketones after a period of fasting. Explain why this result alone cannot establish that the person has diabetes.",
+    markPoints:["Fasting can increase ketone production when fat supplies more energy.", "The strip detects ketones without identifying why they were produced."],
+    markNotes:[{accept:["ketones may be made during fat breakdown"],notEnough:["the person missed a meal without linking it to ketones"]},{accept:["fasting and poorly controlled diabetes can both produce ketones"],notEnough:["the strip rules out diabetes"]}],
+    model:"During fasting the body may use more fat for energy and produce ketones. The pad detects their presence; it cannot distinguish fasting from diabetes as their cause.",
+    explain:"A result can have more than one biological explanation.",misconception:"A positive result for a metabolite is not itself a diagnosis.",hintCue:"Which other condition in the question could affect fuel use?" });
+  X("strip-control-missing", "3.1", "apply", "transfer", "f173/3.1.strips#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A cassette requires a control line. A line appears at the test mark only. Explain how this result should be reported.",
+    markPoints:["The result is invalid because the required control line is absent.", "The test mark cannot be interpreted as a valid positive or negative result."],
+    markNotes:[{accept:["report an invalid test"],notEnough:["report positive"]},{accept:["repeat using a new cassette according to its instructions"],notEnough:["the missing control means the target is absent"]}],
+    model:"Report the test as invalid. Without the required control there is insufficient evidence that the test ran correctly. A new cassette is needed before reporting the target result.",
+    explain:"The test and control marks answer different questions.",misconception:"A visible test line cannot replace a missing procedural control.",hintCue:"Which mark must appear for any valid reading?" });
+  X("strip-target", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:L A:M S:M", {
+    type:"written",stem:"Compare what is detected by a pregnancy strip and by a strip designed to detect antibodies in a sample.",
+    markPoints:["The pregnancy strip detects the hormone hCG.", "The antibody test detects the target antibody in the sample."],
+    markNotes:[{accept:["human chorionic gonadotrophin"],notEnough:["the strip detects pregnancy without naming the analyte"]},{accept:["antibodies made by the person"],notEnough:["both detect a hormone"]}],
+    model:"The pregnancy strip detects hCG. The antibody strip detects a particular antibody in the sample. Antibodies used as reagents on a pregnancy strip do not make antibodies its target.",
+    explain:"Distinguish the detection reagent from the molecule being tested for.",misconception:"Not all strip tests detect the same type of molecule.",hintCue:"What is present in the person's sample?" });
+  X("strip-low-level", "3.1", "apply", "transfer", "f173/3.1.strips#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A valid screening strip reads negative. A more sensitive laboratory method detects a small amount of the target in the same sample. Explain how both findings can be consistent.",
+    markPoints:["The amount may be below the strip's detection threshold.", "The laboratory method can detect a lower amount and therefore register the target."],
+    markNotes:[{accept:["too little to generate the strip signal"],notEnough:["the strip must be broken"]},{accept:["the methods have different detection limits"],notEnough:["the laboratory created the substance"]}],
+    model:"There may be too little target to give a detectable strip response, but enough for the more sensitive method. A valid negative screen does not establish zero concentration.",
+    explain:"A detection limit affects the meaning of a negative result.",misconception:"Two methods can respond differently to the same low concentration.",hintCue:"Which method can detect a smaller amount?" });
   S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
     "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
     [["It flags possible kidney damage that needs follow-up", ""],
@@ -499,7 +541,7 @@
   S("a3-strip-limit-other", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:M A:M S:M",
     "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
     [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
-    "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+    "Leukocytes can occur with inflammation or infection. Symptoms and other findings help establish the cause.", "Is a strip a screening test or a diagnosis?");
   S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
     "Which sample is most suitable for gas chromatography?",
     [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
