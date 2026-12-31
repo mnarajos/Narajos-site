@@ -1,6 +1,8 @@
-/* Examiner's report notes for A-level Learn pages. Each key is topic-lesson (for example a1-nucleic).
+/* Learner-facing exam guidance. Evidence retained in docs/review-evidence/alevel-exam-notes-source.txt.
+   Examiner's report notes for A-level Learn pages. Each key is topic-lesson (for example a1-nucleic).
    Each entry is [note text, phrase]: the note is shown straight after the Learn paragraph that contains the phrase
-   (a regular expression, case-insensitive). Placed by take-home.js. */
+   (a regular expression, case-insensitive). An optional third item replaces the heading “Examiner’s report”, for a
+   warning that does not come from an examiners’ report. Placed by take-home.js. */
 (function () {
   "use strict";
   window.ALevelExamNotes = {
@@ -13,8 +15,63 @@
     "a1-atp": [
       ["Energy is released or transferred, never ‘made’ or ‘produced’.", "Hydrolysis of ATP"]
     ],
-    "p3e-controls": [
-      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "@"]
+    "p3s-practical": [
+      ["A control provides a comparison to help assess the effect of the factor being tested. A control variable is kept the same across conditions.", "is a separate test in which the factor"],
+      ["Explain what the control shows, such as whether the factor being tested caused the change. When asked for variables other than those stated, do not repeat the ones in the question.", "A good control changes"],
+      ["AQA defines valid, repeatable and reproducible. It does not define \u2018reliable\u2019, so say repeatable or reproducible, whichever you mean.", "a different person, or different equipment"]
+    ],
+    "p3s-graphstats": [
+      ["Use a linear scale and plot each standard deviation bar against the correct data point.", "Choose a linear scale"],
+      ["State whether the difference is significant at the given threshold and explain what that means for the null hypothesis.", "At the stated threshold"],
+      ["Use the test result given in the question. Read the P value carefully and name the difference between the groups.", "The P value is the probability"],
+      ["Use every relevant number when working back from a colony count and show each step.", "multiply the colonies counted"]
+    ],
+    "p3s-stats": [
+      ["State whether the difference is significant at the given threshold and explain what that means for the null hypothesis.", "At the stated threshold"],
+      ["Name the difference or correlation and state whether it is significant at the specified level.", "The P value is the probability"]
+    ],
+    "p3s-logscale": [
+      ["To recover a value from its base-10 logarithm, use the 10ˣ function. Convert a value read from a logarithmic axis when needed.", "log₁₀ scale"]
+    ],
+    "p3e-evidence": [
+      ["Quote relevant figures when using data to justify a decision, and explain how they support it.", "Quote values from the table"],
+      ["Check that a limitation applies to the investigation described. Follow any restrictions in the question and do not assume an error without evidence.", "apply to the data in the question"],
+      ["Check that sample size is a limitation and explain why it matters, for example because the sample may not be representative.", "representative sample"],
+      ["Use the information given to suggest a specific alternative explanation for a correlation, and check the time scale before drawing a conclusion.", "Do not extend a conclusion beyond the data"]
+    ],
+    "p3e-graphread": [
+      ["Standard deviation bars describe spread. A claim about statistical significance needs an appropriate test.", "When a question explicitly asks you to interpret"]
+    ],
+    "p3e-wordp3": [
+      ["Follow every part of the command: for example, give both a suggestion and an explanation when asked for both. Check phrases such as “other than those stated”.", "Evaluation marks depend on precise words"]
+    ],
+    "p3w-drills": [
+      ["Explain the biological importance of each example at A-level depth.", "How the mark is decided"],
+      ["Use the available time to develop relevant biological points; an introduction or conclusion does not earn marks on its own.", "No introduction or conclusion"],
+      ["Choose accurate verbs: water moves by osmosis, while active transport moves substances against their concentration gradient.", "One vague word"],
+      ["Reduced NADP and ATP have different roles. Describe how electron transfer establishes the proton gradient and how ATP is made.", "Every fix names"],
+      ["Develop an idea only while it helps answer the essay title.", "does this help answer the title"],
+      ["Explain a specific biological consequence at A-level depth rather than making a broad statement.", "Longer is not deeper"],
+      ["Hydrogen bonds can be broken; water is used in hydrolysis. Myosin heads bind to actin, not by condensation.", "AQA examiners report seeing"]
+    ],
+    "p3w-paragraph": [
+      ["Develop the biology and link the mechanism to the essay title throughout the paragraph.", "must develop the biology"],
+      ["Make the link back to the title, then stop before unrelated detail.", "Stop when the consequence"],
+      ["Match the scale of the explanation to the title, such as the function of a cell rather than the whole organism.", "only answer half the title"],
+      ["Select the detail that supports a precise claim linked to the title.", "help because a precise claim"],
+      ["Read the whole title and choose a suitable range of relevant examples.", "Read the title word by word"]
+    ],
+    "p3w-planning": [
+      ["Choose distinct areas of the course rather than counting closely related examples as separate areas.", "one section count as one area"],
+      ["Choose examples that you can explain at A-level depth.", "Choose ideas you know securely"],
+      ["Select the part of a process that directly answers the title.", "Choose between two titles"],
+      ["Brief notes can help select relevant detail and keep the essay focused.", "Three or four brief notes"]
+    ],
+    "p3w-writing": [
+      ["State the specific step of muscle contraction for which ATP is needed.", "whole paragraph"],
+      ["Link each area to the essay title; do not force links between unrelated examples.", "both answering the same title"],
+      ["Include a paragraph only when it adds accurate, relevant biology.", "deserves a place"],
+      ["Develop a suitable range of relevant areas at A-level depth.", "four developed areas beat six"]
     ],
     "a2-prok": [
       ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
@@ -96,6 +153,9 @@
     ],
     "a6-heartrate": [
       ["The SAN starts the beat; the AVN delays it.", "A layer of non-conducting"]
+    ],
+    "a6-glucal": [
+      ["The two Benedict’s reagents look different. Ordinary (qualitative) Benedict’s gives a brick-red precipitate: this is the result to expect in most questions. Quantitative Benedict’s gives a white precipitate. Check which reagent the question uses.", "gives a white precipitate|Let the (white )?precipitate settle", "Be careful: brick-red or white?"]
     ],
     "a6-eye": [
       ["Cones are sensitive to different wavelengths of light.", "There are three types of cone"]

@@ -260,7 +260,8 @@ place('f171/4.2.2', 0, photos.daily);
  // Second batch.
  place('f171/4.1', 1, photos.bp);
  placeAboveComparison('f171/4.2.1', photos.colon);
- place('f171/1.2.1.hiatus', 0, photos.hiatus);
+ // photos.hiatus (side view) is kept but no longer placed: the lesson already compares the usual position with a sliding hiatus hernia.
+ void photos.hiatus;
  place('f171/1.3.1.fungi', 0, photos.candida);
  // F170 Tissue cultures and organoids: cultures are kept at a controlled temperature; organoids in a culture plate.
  place('f170/2.2.1', 1, photos.kidneyCut);
@@ -290,4 +291,6 @@ place('f171/4.2.2', 0, photos.daily);
  place('f175/a4',0,photos.icsi);
  place('f174/a1',0,photos.ironPlate);
  place('f174/3.1.2',1,photos.treadmill);
+ // own-photo-teaching-figures.js uses this after the later lesson files have loaded.
+ window.KeystoneHumanPlacePhoto = place;
 }());

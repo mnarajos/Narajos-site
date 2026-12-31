@@ -6,9 +6,9 @@
     title: "How do contraceptive methods differ?",
     practice: "a1",
     takeHome: [
-      "Condoms form a physical barrier. They also reduce the risk of sexually transmitted infections.",
-      "A copper IUD impairs sperm function. A hormonal IUS releases progestogen and thickens cervical mucus.",
-      "Medicines that speed up hormone breakdown can reduce the effectiveness of some hormonal methods. A condom works independently of hormone levels."
+      "Barrier methods stop sperm reaching the oocyte. Condoms also reduce the risk of sexually transmitted infections.",
+      "The combined pill and patch mainly stop ovulation. A hormonal IUS thickens cervical mucus, and a copper IUD affects how sperm move and work.",
+      "Some medicines speed up the breakdown of hormones, so a pill or patch may work less well. This does not affect condoms or a copper IUD."
     ],
     revision: 1,
     goal: "Compare where methods act, how they affect the chance of conception and what can change their effectiveness.",

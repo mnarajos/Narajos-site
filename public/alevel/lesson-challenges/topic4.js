@@ -5,10 +5,10 @@
   const C = window.ALevelLessonChallenges;
   if (!C) return;
   const {marks, table} = C;
-  const shellBars = id => C.bars(id, 'Bar chart of mean limpet shell length on two shores, with error bars of one standard deviation. Sheltered shore: mean 32 mm, error bar from 30 to 34 mm. Exposed shore: mean 27 mm, error bar from 21 to 33 mm.', {
-    y: {label: 'Mean shell length / mm', min: 0, max: 40, step: 5}, x: {label: 'Shore'},
-    bars: [{label: 'Sheltered', value: 32, err: 2}, {label: 'Exposed', value: 27, err: 6}]
-  }, 'Simulated data, 50 limpets per shore. Error bars show ±1 standard deviation.');
+  const shellBars = id => C.bars(id, 'Bar chart of mean limpet shell length on two shores, with error bars of two standard deviations. Sheltered shore: mean 32 mm, error bar from 26 to 38 mm. Exposed shore: mean 31 mm, error bar from 21 to 41 mm.', {
+    y: {label: 'Mean shell length / mm', min: 0, max: 45, step: 5}, x: {label: 'Shore'},
+    bars: [{label: 'Sheltered', value: 32, err: 6}, {label: 'Exposed', value: 31, err: 10}]
+  }, 'Simulated data, 50 limpets per shore. Error bars show ±2 standard deviations.');
 
   /* DNA, genes and chromosomes */
   C.add('a4', 'dnachrom', {
@@ -24,13 +24,13 @@
         choices: [['bact', 'Mitochondria may have evolved from bacteria-like cells'], ['nuc', 'Mitochondria were once nuclei'], ['virus', 'Mitochondria are viruses'], ['none', 'Mitochondria contain no genes']], answer: 'bact',
         hints: ['Which cells have similar DNA?'], correct: 'Its DNA resembles typical bacterial DNA, which supports the idea that mitochondria evolved from bacteria-like cells.', retry: 'Compare with the features of bacterial DNA.', model: 'They may have evolved from bacteria-like cells.'},
       {id: 'dc-length', title: 'Packing DNA', intro: '<p>The DNA in one human chromosome is about 5 cm long. The chromosome itself, at metaphase, is about 5 µm long. (1 cm = 10,000 µm)</p>', prompt: 'By what factor is the DNA shortened by packing?', kind: 'number', answer: 10000, tolerance: 0, unitLabel: 'times',
-        hints: ['Convert 5 cm to µm, then divide by 5 µm.'], correct: '5 cm = 50,000 µm; 50,000 ÷ 5 = 10,000 times.', retry: 'Use the same units for both lengths.', model: '10,000 times.'},
+        hints: ['Convert 5 cm to µm, then divide by 5 µm.'], correct: '5 cm = 50,000 µm; ⟦50,000|5⟧ = 10,000 times.', retry: 'Use the same units for both lengths.', model: '10,000 times.'},
       {id: 'dc-rrna', title: 'Not every gene makes a protein', intro: '<p>Some genes code for ribosomal RNA and tRNA rather than for polypeptides.</p>', prompt: 'Explain why these are still called genes. (2 marks)', kind: 'written',
         hints: ['Use the full definition of a gene.'],
         criteria: marks(['A gene is a base sequence of DNA that codes for a polypeptide or for a functional RNA.', 'rRNA and tRNA are functional RNAs, so the DNA sequences coding for them are genes.']),
         model: 'A gene is a base sequence of DNA coding either for the amino acid sequence of a polypeptide or for a functional RNA. rRNA and tRNA are functional RNA molecules, so the sequences coding for them are genes.'},
       {id: 'dc-genes', title: 'How many genes?', intro: '<p>A bacterial chromosome contains 4,600,000 base pairs. On average, one gene occupies 1,000 base pairs, and 88% of the chromosome is made of genes.</p>', prompt: 'Estimate the number of genes on the chromosome.', kind: 'number', answer: 4048, tolerance: 0, unitLabel: 'genes',
-        hints: ['0.88 × 4,600,000 ÷ 1,000.'], correct: '0.88 × 4,600,000 = 4,048,000 base pairs; ÷ 1,000 = 4,048 genes.', retry: 'Find the base pairs that are genes, then divide by the size of one gene.', model: '4,048 genes.'},
+        hints: ['0.88 × ⟦4,600,000|1,000⟧.'], correct: '0.88 × 4,600,000 = 4,048,000 base pairs; ÷ 1,000 = 4,048 genes.', retry: 'Find the base pairs that are genes, then divide by the size of one gene.', model: '4,048 genes.'},
       {id: 'dc-evaluate', title: 'Evaluate the claim', intro: `${table('DNA in three organisms', 'Simulated values', ['Organism', 'DNA / million base pairs', 'Number of genes'], [['Bacterium', '4.6', '4,300'], ['Yeast', '12', '6,000'], ['Human', '3,100', '20,000']])}`, prompt: 'A student concludes: “Organisms with more DNA always have proportionally more genes.” Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['Compare DNA per gene.'],
         criteria: marks(['For: the organism with most DNA (human) has the most genes.', 'Against: not proportional: human has about 670 times the DNA of the bacterium but only about 5 times the genes.', 'Much eukaryotic DNA is non-coding (e.g. introns, repeats between genes); only three organisms compared.'], 'Any three.'),
@@ -49,7 +49,7 @@
         choices: [['hyd', 'Hydrogen bonds between base pairs'], ['pep', 'Peptide bonds'], ['dis', 'Disulfide bridges'], ['glyc', 'Glycosidic bonds']], answer: 'hyd',
         hints: ['Folded parts of the strand pair up.'], correct: 'Parts of the strand fold and pair, held by hydrogen bonds between complementary bases.', retry: 'Peptide bonds join amino acids.', model: 'Hydrogen bonds between base pairs.'},
       {id: 'rn-codons', title: 'Count the codons', intro: '<p>A mature mRNA molecule has 1,470 bases from the start codon to the end of the stop codon.</p>', prompt: 'How many amino acids are in the polypeptide?', kind: 'number', answer: 489, tolerance: 0, unitLabel: 'amino acids',
-        hints: ['1,470 ÷ 3 codons; the stop codon adds no amino acid.'], correct: '1,470 ÷ 3 = 490 codons; minus the stop codon = 489 amino acids.', retry: 'Remember the stop codon.', model: '489.'},
+        hints: ['⟦1,470|3⟧ codons; the stop codon adds no amino acid.'], correct: '⟦1,470|3⟧ = 490 codons; minus the stop codon = 489 amino acids.', retry: 'Remember the stop codon.', model: '489.'},
       {id: 'rn-compare', title: 'Compare mRNA and tRNA', intro: '<p>Both mRNA and tRNA are made of RNA nucleotides.</p>', prompt: 'Give two differences between mRNA and tRNA. (2 marks)', kind: 'written',
         hints: ['Shape, base pairing and what each carries.'],
         criteria: marks(['mRNA is linear; tRNA is folded into a clover-leaf shape.', 'tRNA has hydrogen bonds between base pairs; mRNA has none.', 'tRNA has an anticodon and an amino acid binding site; mRNA has codons / is longer.'], 'Any two.'),
@@ -80,7 +80,7 @@
         choices: [['right', 'Two with 24 and two with 22'], ['w1', 'All four with 23'], ['w2', 'One with 24, one with 22 and two with 23'], ['w3', 'Two with 46 and two with 0']], answer: 'right',
         hints: ['If a pair fails to separate in the first division, both products of that cell are affected.'], correct: 'Both chromosomes go to one cell in division 1, so its two gametes have 24 and the other cell’s two have 22.', retry: 'Error in the first division affects all four gametes.', model: 'Two with 24, two with 22.'},
       {id: 'cm-age', title: 'Maternal age', intro: `${table('Down syndrome and maternal age', 'Approximate babies born with Down syndrome per 1,000 births', ['Age of mother / years', 'Rate'], [['25', '0.8'], ['35', '2.9'], ['45', '33']])}`, prompt: 'How many times higher is the rate at 45 than at 25? Give your answer to the nearest whole number.', kind: 'number', answer: 41, tolerance: 0.5, unitLabel: 'times',
-        hints: ['33 ÷ 0.8.'], correct: '33 ÷ 0.8 = 41.25, so about 41 times higher.', retry: 'Divide the 45 value by the 25 value.', model: 'About 41 times.'},
+        hints: ['⟦33|0.8⟧.'], correct: '⟦33|0.8⟧ = 41.25, so about 41 times higher.', retry: 'Divide the 45 value by the 25 value.', model: 'About 41 times.'},
       {id: 'cm-explain', title: 'Explain Down syndrome', intro: '<p>A child has three copies of chromosome 21.</p>', prompt: 'Explain how non-disjunction can lead to this. (3 marks)', kind: 'written',
         hints: ['Start in meiosis in a parent.'],
         criteria: marks(['During meiosis, chromosome 21s (homologous chromosomes or sister chromatids) fail to separate.', 'A gamete receives two copies of chromosome 21.', 'This gamete is fertilised by a normal gamete with one copy, so the zygote has three.']),
@@ -95,6 +95,9 @@
     ]
   });
 
+  const meiosisFig = C.figure('me-meta-fig', 'Diagram of a cell during meiosis. Four X-shaped chromosomes are lined up across the middle of an oval cell, in two matching pairs: a longer orange-brown chromosome beside a longer blue one, and a shorter orange-brown chromosome beside a shorter blue one. Each pair sits side by side, one chromosome on each side of the middle line. Spindle fibres run from a point at each end of the cell and are attached to the centre of each chromosome: from the left end to the orange-brown chromosomes and from the right end to the blue ones.', '0 0 600 360',
+    '<ellipse cx="300" cy="182" rx="268" ry="150" fill="#e8f3f1" stroke="#23656c" stroke-width="4"/><g fill="none" stroke="#6fa3a8" stroke-width="2.4" stroke-linecap="round"><path d="M46 182L266 118M46 182L266 250M554 182L334 118M554 182L334 250"/></g><g fill="none" stroke="#c0623a" stroke-width="14" stroke-linecap="round"><path d="M257 72L275 164M275 72L257 164"/></g><circle cx="266" cy="118" r="7.5" fill="#7a3318"/><g fill="none" stroke="#4d7fb5" stroke-width="14" stroke-linecap="round"><path d="M325 72L343 164M343 72L325 164"/></g><circle cx="334" cy="118" r="7.5" fill="#26486d"/><g fill="none" stroke="#c0623a" stroke-width="14" stroke-linecap="round"><path d="M257 220L275 280M275 220L257 280"/></g><circle cx="266" cy="250" r="7.5" fill="#7a3318"/><g fill="none" stroke="#4d7fb5" stroke-width="14" stroke-linecap="round"><path d="M325 220L343 280M343 220L325 280"/></g><circle cx="334" cy="250" r="7.5" fill="#26486d"/>',
+    'Simplified. Not to scale.', '20rem');
   /* Meiosis */
   C.add('a4', 'meiosis', {
     teaching: '<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells in two nuclear divisions. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment produce genetic variation. Mitosis has one division, producing two genetically identical cells with the same chromosome number as the parent.</p>',
@@ -103,10 +106,13 @@
         choices: [['4', 'Four haploid cells'], ['2d', 'Two diploid cells'], ['2h', 'Two haploid cells'], ['4d', 'Four diploid cells']], answer: '4',
         hints: ['Meiosis has two divisions.'], correct: 'Two nuclear divisions give four haploid cells.', retry: 'Mitosis gives two diploid cells.', model: 'Four haploid cells.'},
       {id: 'me2-dog', title: 'Chromosome number', intro: '<p>A dog’s body cells have 78 chromosomes.</p>', prompt: 'How many chromosomes are in a dog’s sperm cell?', kind: 'number', answer: 39, tolerance: 0, unitLabel: 'chromosomes',
-        hints: ['Gametes are haploid.'], correct: '78 ÷ 2 = 39.', retry: 'Halve the diploid number.', model: '39.'},
+        hints: ['Gametes are haploid.'], correct: '⟦78|2⟧ = 39.', retry: 'Halve the diploid number.', model: '39.'},
       {id: 'me2-which', title: 'Which division?', intro: '<p>In one division, homologous chromosomes are pulled to opposite poles.</p>', prompt: 'Which division is this?', kind: 'choice',
         choices: [['m1', 'Meiosis I'], ['m2', 'Meiosis II'], ['mit', 'Mitosis'], ['both', 'Both meiosis I and II']], answer: 'm1',
         hints: ['In meiosis II, chromatids separate.'], correct: 'Homologous chromosomes separate in meiosis I.', retry: 'Sister chromatids separate in meiosis II.', model: 'Meiosis I.'},
+      {id: 'me2-lined-up', title: 'Meiosis I or meiosis II?', intro: `<p>The diagram shows a cell during meiosis. The chromosomes are lined up across the middle of the cell.</p>${meiosisFig}`, prompt: 'Which observation shows that this cell is in meiosis I and not meiosis II?', kind: 'choice',
+        choices: [['pairs', 'Homologous chromosomes are lined up in pairs'], ['middle', 'The chromosomes are lined up across the middle of the cell'], ['fibres', 'Spindle fibres are attached to the chromosomes'], ['chromatids', 'Each chromosome is made of two chromatids']], answer: 'pairs',
+        hints: ['Look at how the chromosomes are arranged. Is each one on its own, or beside its match?'], correct: 'In meiosis I, homologous chromosomes line up as pairs. In meiosis II there is only one chromosome from each pair, so they line up singly.', retry: 'Check which features also happen in meiosis II.', model: 'Homologous chromosomes are lined up in pairs.'},
       {id: 'me2-dna', title: 'DNA content', intro: '<p>A diploid cell in early interphase contains 6.0 pg of DNA. It replicates its DNA and undergoes meiosis.</p>', prompt: 'How much DNA is in each cell at the end of meiosis?', kind: 'number', answer: 3, tolerance: 0.001, unitLabel: 'pg',
         hints: ['12 pg after replication, then halved twice.'], correct: '6.0 → 12.0 after replication → 6.0 after meiosis I → 3.0 after meiosis II.', retry: 'DNA doubles once and halves twice.', model: '3.0 pg.'},
       {id: 'me2-compare', title: 'Compare with mitosis', intro: '<p>A student is comparing mitosis and meiosis.</p>', prompt: 'Give three differences between mitosis and meiosis. (3 marks)', kind: 'written',
@@ -211,7 +217,7 @@
         choices: [['recog', 'To recognise members of the same species'], ['food', 'To find food'], ['warm', 'To keep warm'], ['predator', 'To scare predators']], answer: 'recog',
         hints: ['Females respond only to their own species.'], correct: 'Species-specific signals let individuals recognise members of their own species.', retry: 'Think about why the pattern is species-specific.', model: 'Species recognition.'},
       {id: 'sp-percent', title: 'Responses to signals', intro: `${table('Female responses to male flash patterns', 'Females responding out of 40 tested (simulated)', ['Flash pattern played', 'Females responding'], [['Own species', '34'], ['Other species', '2']])}`, prompt: 'What percentage of females responded to their own species’ pattern?', kind: 'number', answer: 85, tolerance: 0.01, unitLabel: '%',
-        hints: ['34 ÷ 40 × 100.'], correct: '34 ÷ 40 × 100 = 85%.', retry: 'Divide by 40, then multiply by 100.', model: '85%.'},
+        hints: ['⟦34|40⟧ × 100.'], correct: '⟦34|40⟧ × 100% = 85%.', retry: 'Divide by 40, then multiply by 100.', model: '85%.'},
       {id: 'sp-explain', title: 'Why courtship matters', intro: '<p>Many birds perform long courtship displays before mating.</p>', prompt: 'Explain two ways courtship behaviour increases the chance of successful mating. (2 marks)', kind: 'written',
         hints: ['Use the functions in the key points.'],
         criteria: marks(['Recognise a member of the same species (so offspring are fertile).', 'Identify a mate capable of breeding / sexually mature.', 'Synchronise mating so gametes are released at the same time.'], 'Any two.'),
@@ -239,7 +245,7 @@
         choices: [['chimp', 'Chimpanzee'], ['dog', 'Dog'], ['chicken', 'Chicken'], ['yeast', 'Yeast']], answer: 'chimp',
         hints: ['Fewer differences means more closely related.'], correct: 'Chimpanzee cytochrome c has no differences from the human sequence.', retry: 'Look for the fewest differences.', model: 'Chimpanzee.'},
       {id: 'id-percent', title: 'Percentage similarity', intro: seq, prompt: 'What percentage of amino acids in dog cytochrome c are the same as in human? Give your answer to one decimal place.', kind: 'number', answer: 89.4, tolerance: 0.05, unitLabel: '%',
-        hints: ['(104 − 11) ÷ 104 × 100.'], correct: '93 ÷ 104 × 100 = 89.4%.', retry: 'Find the number that are the same first.', model: '89.4%.'},
+        hints: ['⟦104 − 11|104⟧ × 100.'], correct: '⟦93|104⟧ × 100% = 89.4%.', retry: 'Find the number that are the same first.', model: '89.4%.'},
       {id: 'id-why', title: 'Why compare DNA?', intro: '<p>Two species of warbler look almost identical.</p>', prompt: 'Why might comparing DNA base sequences be better than comparing appearance?', kind: 'choice',
         choices: [['direct', 'DNA differences are measured directly and are not affected by the environment'], ['quick', 'DNA never mutates'], ['look', 'Appearance always shows the exact number of different alleles'], ['same', 'There is no difference between the methods']], answer: 'direct',
         hints: ['What else affects appearance?'], correct: 'Observable characteristics can be affected by the environment and by many genes; DNA sequences compare the genetic material directly.', retry: 'Appearance is affected by the environment.', model: 'DNA is measured directly and is not affected by the environment.'},
@@ -248,7 +254,7 @@
         criteria: marks(['The genetic code is degenerate: more than one triplet codes for most amino acids.', 'So base changes can occur without changing the amino acid sequence / DNA comparison is more detailed.']),
         model: 'The genetic code is degenerate, so several triplets code for the same amino acid. The 6 base differences change triplets without changing the amino acids, so comparing DNA reveals differences that comparing proteins misses.'},
       {id: 'id-ratio', title: 'Compare differences', intro: seq, prompt: 'How many times more amino acid differences are there between yeast and human than between dog and human? Give your answer to one decimal place.', kind: 'number', answer: 4, tolerance: 0.05, unitLabel: 'times',
-        hints: ['44 ÷ 11.'], correct: '44 ÷ 11 = 4.0 times.', retry: 'Divide the yeast value by the dog value.', model: '4.0 times.'},
+        hints: ['⟦44|11⟧.'], correct: '⟦44|11⟧ = 4.0 times.', retry: 'Divide the yeast value by the dog value.', model: '4.0 times.'},
       {id: 'id-mrna', title: 'Using mRNA', intro: '<p>A scientist compares the base sequences of the mRNA for one protein in two species.</p>', prompt: 'What does this comparison show that comparing the DNA of the whole gene might not?', kind: 'choice',
         choices: [['exons', 'Only the expressed sequences (exons), without introns'], ['more', 'More introns'], ['none', 'Nothing: mRNA contains exactly the same sequence as the gene'], ['protein', 'The protein’s tertiary structure']], answer: 'exons',
         hints: ['Is pre-mRNA spliced?'], correct: 'Mature mRNA contains only exons, so it compares the sequences that code for the protein.', retry: 'Splicing removes introns.', model: 'The exon (coding) sequences only.'},
@@ -260,31 +266,31 @@
   });
 
   /* Sampling and standard deviation */
-  const shells = table('Shell lengths of limpets', 'Simulated data from two shores', ['Shore', 'Mean length / mm', 'Standard deviation / mm', 'Sample size'], [['Sheltered', '32', '2', '50'], ['Exposed', '27', '6', '50']]);
+  const shells = table('Shell lengths of limpets', 'Simulated data from two shores', ['Shore', 'Mean length / mm', 'Standard deviation / mm', 'Sample size'], [['Sheltered', '32', '3', '50'], ['Exposed', '31', '5', '50']]);
   C.add('a4', 'sampling', {
-    teaching: '<p>Investigations of variation within a species need random sampling and a large enough sample, to avoid bias and reduce the effect of chance. The mean is the average value; the standard deviation (SD) measures the spread of values around the mean. Compare the difference between means with the spread of the data. Overlap alone does not settle statistical significance or biological importance.</p>',
+    teaching: '<p>Investigations of variation within a species need random sampling and a large enough sample, to avoid bias and reduce the effect of chance. The mean is the average value; the standard deviation (SD) measures the spread of values around the mean. The mean ± 2 SD includes over 95% of the data. If the mean ± 2 SD ranges of two samples overlap, the difference between the means is likely to be due to chance (no significant difference). If they do not overlap, the difference is unlikely to be due to chance. Write about the difference between the means, not about “the results”.</p>',
     tasks: [
       {id: 'sa2-random', title: 'Random sampling', intro: '<p>A student wants to measure limpet shells on a shore.</p>', prompt: 'Why should the limpets be chosen at random?', kind: 'choice',
         choices: [['bias', 'To avoid bias, such as choosing only large or easy-to-reach limpets'], ['more', 'To get more limpets'], ['mean', 'To make the mean bigger'], ['sd', 'To make the SD zero']], answer: 'bias',
-        hints: ['What might the student do without a random method?'], correct: 'Random sampling avoids bias, such as unconsciously choosing larger limpets.', retry: 'Random sampling is about fairness, not size.', model: 'To avoid bias.'},
+        hints: ['What might the student do without a random method?'], correct: 'Random sampling avoids bias, such as unconsciously choosing larger limpets.', retry: 'Random sampling is about avoiding bias, not size.', model: 'To avoid bias.'},
       {id: 'sa2-mean', title: 'Calculate the mean', intro: '<p>Five limpets measure 30, 34, 31, 33 and 32 mm.</p>', prompt: 'Calculate the mean length.', kind: 'number', answer: 32, tolerance: 0, unitLabel: 'mm',
-        hints: ['Add them and divide by 5.'], correct: '160 ÷ 5 = 32 mm.', retry: 'Total ÷ number of limpets.', model: '32 mm.'},
+        hints: ['Add them and divide by 5.'], correct: '⟦160|5⟧ = 32 mm.', retry: 'Total ÷ number of limpets.', model: '32 mm.'},
       {id: 'sa2-sd', title: 'What does SD show?', intro: shells, prompt: 'What does the larger SD on the exposed shore show?', kind: 'choice',
         choices: [['spread', 'The lengths are more spread out around the mean'], ['larger', 'The limpets are larger'], ['more', 'More limpets were sampled'], ['wrong', 'The measurements were less accurate']], answer: 'spread',
         hints: ['SD measures spread.'], correct: 'A larger SD means lengths vary more around the mean.', retry: 'SD does not show size or sample number.', model: 'More spread around the mean.'},
-      {id: 'sa2-range', title: 'Using SD', intro: shells, prompt: 'About 68% of values lie within one SD of the mean. Calculate the upper limit of this range for the exposed shore.', kind: 'number', answer: 33, tolerance: 0, unitLabel: 'mm',
-        hints: ['Mean + 1 SD.'], correct: '27 + 6 = 33 mm (range 21–33 mm).', retry: 'Add one SD to the mean.', model: '33 mm.'},
-      {id: 'sa2-overlap', title: 'Do the ranges overlap?', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±1 standard deviation.</p>${shellBars('sa2-overlap-fig')}`, prompt: 'Explain what comparing mean ± 1 SD for the two shores suggests. (2 marks)', kind: 'written',
+      {id: 'sa2-range', title: 'Using SD', intro: shells, prompt: 'Over 95% of values lie within two SD of the mean. Calculate the upper limit of this range for the exposed shore.', kind: 'number', answer: 41, tolerance: 0, unitLabel: 'mm',
+        hints: ['Mean + (2 × SD).'], correct: '31 + (2 × 5) = 41 mm (range 21–41 mm).', retry: 'Add two SD to the mean.', model: '41 mm.'},
+      {id: 'sa2-overlap', title: 'Do the ranges overlap?', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±2 standard deviations.</p>${shellBars('sa2-overlap-fig')}`, prompt: 'Explain what comparing mean ± 2 SD for the two shores suggests. (2 marks)', kind: 'written',
         hints: ['Read the top and bottom of each error bar.'],
-        criteria: marks(['Sheltered 30–34 mm and exposed 21–33 mm overlap (30–33 mm).', 'So many individuals have similar lengths on both shores; the difference in means may not be significant / a statistical test is needed.']),
-        model: 'Sheltered limpets are 30–34 mm and exposed 21–33 mm within one SD, so the ranges overlap between 30 and 33 mm. Many limpets are similar in length on both shores, so a statistical test would be needed to decide whether the difference in means is significant.'},
+        criteria: marks(['The mean ± 2 SD ranges overlap (sheltered 26–38 mm, exposed 21–41 mm).', 'So the difference between the means is likely to be due to chance / there is no significant difference.']),
+        model: 'The mean ± 2 SD range is 26–38 mm on the sheltered shore and 21–41 mm on the exposed shore. These ranges overlap, so the difference between the mean lengths is likely to be due to chance: there is no significant difference.'},
       {id: 'sa2-size', title: 'Sample size', intro: '<p>A second student measured only 5 limpets on each shore.</p>', prompt: 'Why is a sample of 50 better than 5?', kind: 'choice',
         choices: [['chance', 'It reduces the effect of chance, so the mean is more likely to represent the population'], ['bias', 'It removes all bias'], ['sd', 'It always gives a smaller SD'], ['same', 'It makes no difference']], answer: 'chance',
         hints: ['Small samples are affected more by unusual individuals.'], correct: 'A larger sample reduces the effect of chance, so the mean is more representative.', retry: 'Sample size does not remove bias from a non-random method.', model: 'Reduces the effect of chance.'},
-      {id: 'sa2-evaluate', title: 'Evaluate the conclusion', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±1 standard deviation.</p>${shellBars('sa2-evaluate-fig')}`, prompt: 'A student concludes: “Waves on the exposed shore cause limpets to grow smaller shells.” Evaluate this conclusion. (3 marks)', kind: 'written',
+      {id: 'sa2-evaluate', title: 'Evaluate the conclusion', intro: `<p>The bar chart shows the mean shell length of limpets on two shores, with error bars of ±2 standard deviations.</p>${shellBars('sa2-evaluate-fig')}`, prompt: 'A student concludes: “Waves on the exposed shore cause limpets to grow smaller shells.” Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['What do the data show, and what can they not show?'],
-        criteria: marks(['For: the mean is smaller on the exposed shore (27 vs 32 mm) with a good sample size (50).', 'The ranges (mean ± SD) overlap, and no statistical test was done.', 'This is a correlation between shore and size; other factors (age, food, predators) may differ, so waves are not shown to be the cause.'], 'Any three.'),
-        model: 'Exposed-shore limpets have a smaller mean length (27 compared with 32 mm) from samples of 50. But the ranges overlap, no statistical test was done, and only shore type was compared: age, food or predators might differ too. The data show a difference, not that waves cause it.'}
+        criteria: marks(['For: the mean is smaller on the exposed shore (31 compared with 32 mm), from a sample of 50 on each shore.', 'Against: the mean ± 2 SD ranges overlap, so the difference between the means is likely to be due to chance.', 'Against: only shore type was compared; other factors (age, food, predators) may differ, so waves are not shown to be the cause.']),
+        model: 'Exposed-shore limpets have a slightly smaller mean length (31 compared with 32 mm), from samples of 50. But the mean ± 2 SD ranges overlap, so the difference between the means is likely to be due to chance. Only shore type was compared: age, food or predators might differ too. The data do not show that waves cause smaller shells.'}
     ]
   });
 })();

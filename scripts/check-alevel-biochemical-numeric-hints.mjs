@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { pressHint, waitForHint } from './alevel-test-waits.mjs';
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium')
@@ -62,7 +63,8 @@ try {
     const hints = [];
     for (let i = 0; i < 8 && await p.locator('#hint').isVisible(); i++) {
       await p.clock.fastForward(10001);
-      await p.locator('#hint').press('Enter');
+      await pressHint(p);
+      await waitForHint(p);
       hints.push(await p.locator('#hintbox').innerText());
       assert.equal(await p.locator('#numin').inputValue(), '11');
     }

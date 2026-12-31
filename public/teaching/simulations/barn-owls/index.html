@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barn owls of Hugglescote – Narajos</title>
+<link rel="canonical" href="https://narajos.com/teaching/simulations/barn-owls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Barn owls of Hugglescote – Narajos">
+<meta property="og:description" content="Change rough grass, nest boxes and road screening, run ten years, and find out what limits a population of barn owls.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/barn-owls/">
+<meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Narajos logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Barn owls of Hugglescote – Narajos">
+<meta name="twitter:description" content="Change rough grass, nest boxes and road screening, run ten years, and find out what limits a population of barn owls.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta name="twitter:image:alt" content="Narajos logo">
+<meta name="description" content="Change rough grass, nest boxes and road screening, run ten years, and find out what limits a population of barn owls. Level 1 of an ecology model for Key Stage 3, GCSE and A-level Biology.">
+<style>
+/* One narrow column that suits a phone. The site's warm light palette, with hedge green for actions and owl buff for key ideas.
+   The scene and the map keep their own colours in both themes. */
+:root{--bg:#faf9f6;--surface:#ffffff;--ink:#24323e;--muted:#51606b;--line:#d5d9d4;--accent:#1f6b4a;--accent-ink:#ffffff;
+  --owl:#96590f;--grass:#3F8A4E;--road:#5F6670;--low:#7f8b94;--high:#a86a1c;--good:#1c7046;--warn:#8a5200;--soft:#eef1ea;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141C20;--surface:#1D282D;--ink:#EAF0EE;--muted:#A6B6B8;--line:#34444A;--accent:#6FC39A;--accent-ink:#0F1A16;
+  --owl:#E2AE66;--grass:#5FAE6E;--road:#9AA3AD;--low:#7C8B95;--high:#E2AE66;--good:#7AD3A4;--warn:#F0B45C;--soft:#25343A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141C20;--surface:#1D282D;--ink:#EAF0EE;--muted:#A6B6B8;--line:#34444A;--accent:#6FC39A;--accent-ink:#0F1A16;
+  --owl:#E2AE66;--grass:#5FAE6E;--road:#9AA3AD;--low:#7C8B95;--high:#E2AE66;--good:#7AD3A4;--warn:#F0B45C;--soft:#25343A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:660px;margin:0 auto;padding:12px 16px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+button,input,select{font:inherit;color:inherit}
+main :focus-visible{outline:3px solid #dc772c;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bo-top h1{font-size:1.6rem}
+.bo-top p{margin:4px 0 0}
+.bo-top .spec{color:var(--muted);font-size:.875rem}
+.bo-top .lead{font-size:1.0625rem}
+</style>
+<link rel="stylesheet" href="/assets/simulation-shell.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<link rel="stylesheet" href="/assets/learning-feedback.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body>
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+<main id="main">
+
+<header class="bo-top">
+  <p class="spec">Ecology · Key Stage 3 · AQA GCSE Biology 4.7.1 · AQA A-level Biology 3.7.4</p>
+  <h1>Barn owls of Hugglescote</h1>
+  <p class="lead" id="lead">Level 1: what decides how many barn owls the land can support?</p>
+  <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+</header>
+<p id="say" class="sr-only" role="status"></p>
+
+<style>
+[hidden]{display:none!important}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;cursor:pointer}
+.steps button[aria-current="step"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.steps button.done::after{content:" ✓"}
+</style>
+<div class="seg levels" id="levels" role="group" aria-label="Levels"></div>
+<nav class="steps" id="steps" aria-label="Steps in this level"></nav>
+
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.875rem;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:1.25rem}
+.card p{margin:0}
+.count{color:var(--muted);font-size:.875rem}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+legend{font-weight:700;padding:0;margin-bottom:4px}
+.bo-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:.55rem;cursor:pointer}
+.bo-opt input{margin-top:4px;accent-color:var(--accent)}
+.bo-opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.controls{display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--soft);border-radius:.55rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.lab{font-weight:700;margin-bottom:4px}
+.fixed{color:var(--muted);font-size:.9375rem}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:48px;padding:0 18px;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.fb{padding:10px 12px;border-radius:.55rem;border-left:5px solid var(--good);background:var(--soft)}
+.fb.no{border-left-color:var(--warn)}
+.idea{padding:12px;border:2px solid var(--owl);border-radius:.55rem}
+.idea b{display:block;color:var(--owl);margin-bottom:2px}
+</style>
+<section class="card" id="task" aria-labelledby="task-h"></section>
+
+<style>
+.big{font-size:1.0625rem}
+.big strong{font-size:1.75rem;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.875rem;font-weight:700;border:1px solid currentColor;margin-left:6px;vertical-align:middle}
+.pill.yes{color:var(--good)}.pill.not{color:var(--warn)}
+.note{color:var(--muted);font-size:.875rem}
+.cmp{padding:8px 12px;border-radius:.55rem;background:var(--soft);font-variant-numeric:tabular-nums}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.875rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--soft);font-weight:700}
+td.hot{outline:3px solid var(--owl);outline-offset:-3px;font-weight:700}
+details summary{cursor:pointer;color:var(--accent);font-weight:700}
+.scene svg{border-radius:10px}
+.scene{position:relative}
+.scene svg.wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wx .fall{animation:bo-fall 1.1s linear infinite}
+@keyframes bo-fall{to{transform:translateY(24px)}}
+/* movement in the scene: grass, voles, stars, clouds and a hunting owl. It stops for reduced motion and for the Pause movement button. */
+.scene .sway{transform-box:fill-box;transform-origin:50% 100%;animation:bo-sway 5.2s ease-in-out infinite alternate}
+.scene .scurry{animation:bo-scurry 3.4s ease-in-out infinite alternate}
+.scene .tw{animation:bo-tw 3.2s ease-in-out infinite alternate}
+.scene .drift{animation:bo-drift 34s ease-in-out infinite alternate}
+.scene .fly{animation:bo-hunt 17s ease-in-out infinite}
+.scene .flap{transform-box:fill-box;transform-origin:50% 50%;animation:bo-flap .85s ease-in-out infinite alternate}
+.scene .d1{animation-delay:-.7s}.scene .d2{animation-delay:-1.5s}.scene .d3{animation-delay:-2.3s}.scene .d4{animation-delay:-3.1s}
+@keyframes bo-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.7deg)}}
+@keyframes bo-scurry{0%,35%{transform:translateX(0)}65%,100%{transform:translateX(8px)}}
+@keyframes bo-tw{from{opacity:.25}to{opacity:1}}
+@keyframes bo-drift{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
+@keyframes bo-flap{from{transform:scaleY(1)}to{transform:scaleY(.74)}}
+@keyframes bo-hunt{0%{transform:translate(-50px,118px)}28%{transform:translate(140px,130px)}44%{transform:translate(214px,124px)}50%{transform:translate(226px,188px)}56%{transform:translate(236px,150px)}100%{transform:translate(420px,92px)}}
+.still .scene *{animation-play-state:paused!important}
+.points{margin:10px 0 4px;font-size:1.05rem}
+.seg button[aria-disabled="true"]{opacity:.55}
+.who{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.95rem}
+.res{margin:6px 0;padding-left:20px}.aw-h{font-size:1rem;margin:12px 0 4px}
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.awards li{padding:8px 10px;border:1px solid var(--line);border-radius:.55rem}
+.awards li.got{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
+.motionrow{margin:6px 0 0}.motionrow .btn{min-height:44px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.motionrow{display:none}.scene .sway,.scene .scurry,.scene .tw,.scene .drift,.scene .flap{animation:none}.scene .fly{display:none}}
+#mapbox svg{border-radius:.55rem;margin:8px 0}
+.help{padding:10px 12px;border-radius:.55rem;border:1px dashed var(--line)}
+.levels button{text-align:left}
+.runs{margin:0;padding-left:20px;font-variant-numeric:tabular-nums}
+</style>
+<section class="card" id="result" aria-labelledby="result-h" hidden>
+  <h2 id="result-h" tabindex="-1">What happened in ten years</h2>
+  <p class="big" id="headline"></p>
+  <div id="compare"></div>
+  <div class="scene" id="scene"></div>
+  <p class="note" id="scenecap"></p>
+  <div id="chart"></div>
+  <div class="legend" id="chartlegend"></div>
+  <details id="mapbox"><summary>Map of the land</summary><div id="map"></div><div class="legend" id="maplegend"></div></details>
+  <details id="worked"><summary>How this is worked out</summary>
+    <p class="note">You see the typical result: the average of 300 runs through the same ten years of voles and weather. Chance comes in at Level 2.</p>
+    <div class="wide" id="table" tabindex="0" role="region" aria-label="Numbers for each of the ten years"></div></details>
+</section>
+
+<section class="card" id="after" aria-label="Questions" hidden></section>
+
+<style>
+.words dt{font-weight:700;margin-top:6px}.words dd{margin:0}
+.limits p,.limits li{margin:6px 0}.limits ul{padding-left:20px;margin:0}
+.again{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.learning-feedback{font-weight:700}
+</style>
+<p class="note">Progress is saved on this device.</p>
+<details class="limits"><summary>What this model shows and leaves out</summary>
+  <p>This is a simplified model. Its numbers are simulated. They are not counts from real farms.</p>
+  <ul>
+    <li>The map shows real places in roughly their real positions. The fields, woods and strips of rough grass are drawn to illustrate the idea. The fast road is made up.</li>
+    <li>One food supply stands for all the small mammals that barn owls eat: field voles, shrews and mice.</li>
+    <li>In Level 1 every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance.</li>
+    <li>Play: the points are a game device, not real costs, and the awards are for fun. Each attempt shows the same 20 possible futures, so a better result comes from a better choice, not from luck.</li>
+    <li>The scene is an illustration. The grass, voles, stars and hunting owl move to make it feel alive; the movement carries no data. “Pause movement” stops it.</li>
+    <li>In Level 2, step 1, each run plays as a short time-lapse. The pictures show the model's numbers for each year: more or fewer voles, the nest sites in use, and wet or hard winters. They are not a film of real events.</li>
+    <li>Level 2 switches chance on. Each run has its own years of many and few voles, its own winters and its own luck in which owls live or die. The runs come in the same order for everyone, so that the questions match what you see. About one young owl a year arrives from outside the map. That number is an estimate.</li>
+    <li>Survival and breeding are based on figures from the British Trust for Ornithology, the Barn Owl Trust and the Mammal Society. Some values are estimates: how much food owls find away from rough grass, how the danger falls with distance from a road, and how much screening helps.</li>
+    <li>Barn owls are protected by law. It is an offence to disturb them at the nest.</li>
+  </ul>
+</details>
+<div class="again" id="again"><button type="button" class="btn ghost" id="restart">Start this level again</button></div>
+
+</main>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<script src="/assets/fractions.js"></script>
+<script src="/assets/learning-feedback.js"></script>
+
+<script>
+"use strict";
+/* ============================== the model ==============================
+   A square 5 km by 5 km, as 25 squares of 1 square kilometre. Row 0 is the north edge, where the road runs.
+   One step is one year: breeding, then winter. Figures: claude/barn-owl-fact-sheet.md. Guesses are marked GUESS. */
+const N = 5, PER_PAIR = 20, BASE = 0.30 /* GUESS: food found away from rough grass */;
+const ENV = [ // the same ten years for everyone: vole level (1 = average) and the winter that follows
+  {v:1.0,w:"ordinary"},{v:3.2,w:"ordinary"},{v:1.0,w:"wet"},{v:0.32,w:"hard"},{v:1.0,w:"ordinary"},
+  {v:3.2,w:"ordinary"},{v:1.0,w:"ordinary"},{v:0.32,w:"wet"},{v:1.0,w:"ordinary"},{v:3.2,w:"ordinary"}];
+const WINTER = {ordinary:1, wet:0.9, hard:0.75};                 // GUESS
+const ROAD_RISK = [0.50, 0.30, 0.15, 0.03, 0.03];               // GUESS: by distance band from the road
+const SCREEN_LEFT = 0.20;                                       // GUESS: share of road deaths left after screening
+const idx = (r, c) => r * N + c;
+const RANGE = [];
+for (let a = 0; a < N * N; a++) { RANGE[a] = [];
+  for (let b = 0; b < N * N; b++) if (Math.hypot(Math.floor(a / N) - Math.floor(b / N), a % N - b % N) <= 2) RANGE[a].push(b); }
+const BARNS = [idx(2,1), idx(3,3)];
+const BOX_FAR = [idx(4,0), idx(4,4), idx(2,3), idx(3,1), idx(4,2), idx(2,4)];
+const BOX_NEAR = [idx(0,0), idx(0,2), idx(0,4), idx(1,1), idx(1,3), idx(1,4)];
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+function rngFrom(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function poisson(rng, lam){const L=Math.exp(-lam);let k=0,p=1;for(;;){p*=rng();if(p<=L)return k;k++}}
+function roadRisk(site, sc){ if(!sc.road) return 0; return ROAD_RISK[Math.floor(site / N)] * (sc.screened ? SCREEN_LEFT : 1); }
+
+function runOnce(sc, seed){
+  const rng = rngFrom(seed), adults = new Map();
+  sc.sites.forEach(s => adults.set(s, 0)); BARNS.forEach(s => adults.set(s, 2));
+  const out = {pairs:[], chicks:[], road:[], young:[], occ:new Map(sc.sites.map(s => [s, 0]))};
+  for (let y = 0; y < 10; y++) {
+    const env = sc.env || ENV, voles = env[y].v, wf = WINTER[env[y].w];
+    const food = (s, n, u) => { const w = n / 2; let share = 0;
+      for (const c of RANGE[s]) if (u[c] > 0) share += sc.rough[c] * (w / u[c]);
+      return BASE + (1 - BASE) * (share / (PER_PAIR * w)) * voles; };
+    const usersNow = () => { const u = new Float64Array(N * N);
+      for (const [s, n] of adults) if (n > 0) for (const c of RANGE[s]) u[c] += n / 2; return u; };
+    const users = usersNow(), F = new Map();
+    for (const [s, n] of adults) if (n > 0) F.set(s, food(s, n, users));
+    // breeding: a pair breeds if there is enough food, and food sets how many chicks fledge
+    const fledged = new Map();
+    for (const [s, n] of adults) if (n === 2) { const f = F.get(s);
+      if (rng() < clamp((f - 0.45) / 0.35, 0, 1)) { const mean = clamp(6 * (1 - Math.exp(-0.8 * (f - 0.3))), 0, 6);
+        let k = 0; for (let i = 0; i < 6; i++) if (rng() < mean / 6) k++; fledged.set(s, k); } }
+    let chicks = 0; for (const k of fledged.values()) chicks += k;
+    // winter: survival depends on food and weather; the road kills mostly young owls
+    let rd = 0, ry = 0;
+    for (const [s, n] of adults) { if (!n) continue; const f = Math.min(F.get(s), 1.5);
+      const sv = clamp(0.48 + 0.27 * f, 0, 0.85) * wf, rr = 0.3 * roadRisk(s, sc); let alive = 0;
+      for (let i = 0; i < n; i++) { if (rng() < rr) rd++; else if (rng() < sv) alive++; } adults.set(s, alive); }
+    let floaters = 0;
+    for (const [s, k] of fledged) { const f = Math.min(F.get(s), 1.5);
+      const sv = clamp(0.20 + 0.22 * f, 0, 0.55) * wf, rr = roadRisk(s, sc);
+      for (let i = 0; i < k; i++) { if (rng() < rr) { rd++; ry++; } else if (rng() < sv) { if (rng() < 0.5) floaters++; } } }
+    floaters += poisson(rng, sc.imm === undefined ? 0.8 : sc.imm);                               // GUESS: arrivals from neighbouring parishes
+    // two widowed owls pair up
+    const singles = [...adults].filter(e => e[1] === 1).map(e => e[0]).sort((a, b) => (F.get(a) || 0) - (F.get(b) || 0));
+    while (singles.length >= 2) { const lose = singles.shift(), keep = singles.pop(); adults.set(keep, 2); adults.set(lose, 0); }
+    // young owls look for a mate or an empty nest site with enough food
+    for (let i = 0; i < floaters; i++) { const u = usersNow(); let best = -1, bestF = 0.5;
+      for (const [s, n] of adults) { if (n >= 2) continue; const u2 = Float64Array.from(u);
+        for (const c of RANGE[s]) u2[c] += 0.5; let f = food(s, n + 1, u2); if (n === 1) f += 0.2;
+        if (f > bestF) { best = s; bestF = f; } }
+      if (best >= 0) adults.set(best, adults.get(best) + 1); }
+    let pairs = 0; for (const [s, n] of adults) if (n === 2) { pairs++; if (y >= 6) out.occ.set(s, out.occ.get(s) + 1); }
+    out.pairs.push(pairs); out.chicks.push(chicks); out.road.push(rd); out.young.push(ry);
+  }
+  return out;
+}
+function simulate(sc, runs = 300){
+  const R = {pairs:Array(10).fill(0), chicks:Array(10).fill(0), road:Array(10).fill(0), youngTotal:0, occ:new Map(sc.sites.map(s => [s, 0]))};
+  for (let i = 0; i < runs; i++) { const o = runOnce(sc, 1000 + i);
+    for (let y = 0; y < 10; y++) { R.pairs[y] += o.pairs[y] / runs; R.chicks[y] += o.chicks[y] / runs; R.road[y] += o.road[y] / runs; R.youngTotal += o.young[y] / runs; }
+    for (const [s, k] of o.occ) R.occ.set(s, R.occ.get(s) + k / (4 * runs)); }
+  R.avg = (R.pairs[6] + R.pairs[7] + R.pairs[8] + R.pairs[9]) / 4;
+  R.roadTotal = R.road.reduce((a, b) => a + b, 0);
+  return R;
+}
+function scenario(o){ // o: {grass, boxes, place, road, screened}
+  const boxes = (o.place === "near" ? BOX_NEAR : BOX_FAR).slice(0, o.boxes);
+  return {rough: Array(N * N).fill(o.grass / (N * N)), sites: BARNS.concat(boxes), road: !!o.road, screened: !!o.screened, boxes};
+}
+function diagnose(o, base){ // what would help most? try more food, more nest sites, and no road deaths
+  const more = (ch) => simulate(scenario(Object.assign({}, o, ch)), 150).avg - base.avg;
+  const gains = [["food", more({grass: o.grass * 2})], ["nest sites", more({boxes: 6})]];
+  if (o.road && !o.screened) gains.push(["the road", more({screened: true})]);
+  gains.sort((a, b) => b[1] - a[1]);
+  return gains[0][1] > 0.3 ? gains[0][0] : null;
+}
+/* Level 2: chance. Each run has its own vole years and winters, as well as its own luck in births and deaths.
+   Seeds are fixed, so every student meets the same runs in the same order and the questions match what they see. */
+function chanceEnv(seed){ const r = rngFrom(seed * 7919 + 17), start = Math.floor(r() * 4), cyc = [1.0, 3.2, 1.0, 0.32];
+  return Array.from({length:10}, (_, y) => { const u = r(); return {v: cyc[(start + y) % 4], w: u < 0.74 ? "ordinary" : u < 0.92 ? "wet" : "hard"}; }); }
+function chanceRun(o, seed){ const sc = scenario(o); sc.env = chanceEnv(seed); sc.imm = o.imm === false ? 0 : 0.8;
+  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9], road:out.road.reduce((x, y) => x + y, 0)}; }
+function chanceSet(o, base, n = 20){ const runs = []; for (let i = 0; i < n; i++) runs.push(chanceRun(o, base + i));
+  const a = runs.map((r) => r.avg);
+  return {runs, avgs:a, n, mean:a.reduce((x, y) => x + y, 0) / n, min:Math.min(...a), max:Math.max(...a), met:a.filter((v) => v >= 3).length, lost:runs.filter((r) => r.last === 0).length, road:runs.reduce((x, r) => x + r.road, 0) / n}; }
+window.__sim = (o) => simulate(scenario(o));
+window.__chance = {run:chanceRun, set:chanceSet};
+
+/* ============================== artwork ==============================
+   Everything here is drawn in code. No outside images. The scene and the map keep their own colours in light and dark themes.
+   Map positions come from Ordnance Survey grid references: the square runs from easting 439.5 to 444.5 km and northing 309.7 to 314.7 km. */
+function blade(x, base, h, lean, w, col, op){
+  const tx = x + lean, ty = base - h, cx = x + lean * 0.15, cy = base - h * 0.55;
+  return `<path d="M${(x - w / 2).toFixed(1)},${base.toFixed(1)} Q${(cx - w / 2).toFixed(1)},${cy.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${(cx + w / 2).toFixed(1)},${cy.toFixed(1)} ${(x + w / 2).toFixed(1)},${base.toFixed(1)} Z" fill="${col}"${op < 1 ? ` opacity="${op}"` : ""}/>`;
+}
+function gauss(r){ return (r() + r() + r() + r() - 2) * 0.9; }
+function tussock(r, cx, base, n, hmin, hmax, spread, cols, wmin, wmax, op = 1){
+  const parts = [];
+  for (let i = 0; i < n; i++) { const off = gauss(r) * spread / 1.6, h = (hmin + r() * (hmax - hmin)) * (1 - Math.min(Math.abs(off) / (spread * 1.6), 0.45));
+    parts.push([h, blade(cx + off * 0.45, base + r() * 4 - 2, h, off * 0.9 + r() * 12 - 6, wmin + r() * (wmax - wmin), cols[Math.floor(r() * cols.length)], op)]); }
+  return parts.sort((a, b) => b[0] - a[0]).map((p) => p[1]).join("");
+}
+function owlFace(x, y, r){ // a small barn owl face: one of these marks a nest site used by a pair
+  const k = r / 10;
+  return `<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="0" rx="11" ry="10" fill="#C98F45"/>
+    <path d="M0,-6 C-3.5,-10 -10,-8 -9,-1 C-8.5,4 -3.5,6 0,9 C3.5,6 8.5,4 9,-1 C10,-8 3.5,-10 0,-6 Z" fill="#FFF9EE"/>
+    <circle cx="-3.6" cy="-1.5" r="1.7" fill="#14100E"/><circle cx="3.6" cy="-1.5" r="1.7" fill="#14100E"/><path d="M0,0 L-1,3 L0,5 L1,3 Z" fill="#E2C2A4"/></g>`;
+}
+function owlBig(tx, ty, s){ // perched barn owl, style B
+  let g = `<g transform="translate(${tx},${ty}) scale(${s})"><ellipse cx="0" cy="20" rx="43" ry="63" fill="url(#gBody)"/>`;
+  [[-14,2],[9,10],[-4,24],[15,30],[-18,38],[3,46],[-9,58],[12,62],[20,12],[-22,18],[0,-6],[8,-2]].forEach(([x, y]) => { g += `<path d="M${x},${y} l0.9,3.4 l-1.8,0 Z" fill="#8E7A66" opacity="0.75"/>`; });
+  for (const sg of [-1, 1]) {
+    g += `<path d="M${sg * 34},-32 C${sg * 68},-4 ${sg * 64},62 ${sg * 28},96 C${sg * 38},54 ${sg * 34},8 ${sg * 20},-26 Z" fill="url(#gWing)"/>`;
+    [[40,-4],[46,12],[50,30],[46,48],[40,66],[36,80],[44,-16],[52,20],[42,36]].forEach(([x, y], i) => {
+      g += `<ellipse cx="${sg * x}" cy="${y}" rx="3.2" ry="2.3" fill="#8F8E93" opacity="0.8"/><circle cx="${sg * x}" cy="${y + 0.6}" r="1" fill="#FFF8E8"/>`;
+      if (i < 5) g += `<path d="M${sg * x - 6},${y + 8} q5,7 10,0" stroke="#8E6A3A" stroke-width="1.2" fill="none" opacity="0.7"/>`; });
+  }
+  g += `<ellipse cx="0" cy="-62" rx="50" ry="45" fill="url(#gWing)"/>`;
+  [[-40,-80],[-30,-96],[-12,-104],[10,-104],[28,-97],[40,-82],[-46,-66],[46,-66],[0,-106],[-22,-101],[22,-101]].forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="1.7" fill="#8F8E93" opacity="0.8"/>`; });
+  g += `<path d="M0,-93 C-16,-113 -50,-105 -46,-72 C-44,-45 -18,-35 0,-20 C18,-35 44,-45 46,-72 C50,-105 16,-113 0,-93 Z" fill="url(#gDisc)" stroke="#B98848" stroke-width="2.6"/>
+    <path d="M-18,-66 C-12,-56 -6,-50 -2,-44 M18,-66 C12,-56 6,-50 2,-44" stroke="#C9A77C" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.5"/>`;
+  for (const sg of [-1, 1]) g += `<ellipse cx="${sg * 18}" cy="-72" rx="8.2" ry="8.6" fill="#14100E"/><circle cx="${sg * 18 - 2.6}" cy="-75" r="2.4" fill="#fff"/>`;
+  g += `<path d="M0,-66 C-5,-58 -5,-50 0,-41 C5,-50 5,-58 0,-66 Z" fill="#EBD2B8" stroke="#C9A77C" stroke-width="0.8"/>
+    <path d="M-16,76 q3,8 1,13 M-7,76 q-2,8 0,13 M7,76 q2,8 0,13 M16,76 q-3,8 -1,13" stroke="#EFE4CE" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M-20,89 l-4,5 M-12,89 l0,6 M-6,89 l4,5 M6,89 l-4,5 M12,89 l0,6 M20,89 l4,5" stroke="#6B5A4E" stroke-width="2.6" stroke-linecap="round"/></g>`;
+  return g;
+}
+function owlFlying(x, y, s){ // seen from the side, gliding
+  return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-30,-4 C-18,-16 -6,-14 0,-4 C8,-16 22,-18 34,-8 C22,-8 12,-2 4,6 C-2,2 -14,0 -30,-4 Z" fill="#E6C48E" stroke="#8E6A3A" stroke-width="1"/>
+    <ellipse cx="2" cy="4" rx="9" ry="6" fill="#FFF9EE" stroke="#B98848" stroke-width="0.8"/><circle cx="8" cy="3" r="1.3" fill="#14100E"/></g>`;
+}
+function voleArt(x, y, s, flip){
+  return `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})"><path d="M-38,12 Q-56,12 -62,4" stroke="#6B5340" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M-42,4 C-42,-18 -14,-24 8,-20 C24,-22 44,-12 50,2 C52,10 44,16 30,18 L-28,19 C-38,18 -42,12 -42,4 Z" fill="url(#gVole)"/>
+    <path d="M-30,16 C-10,10 20,10 40,14 L30,19 L-26,19 Z" fill="#C9B59A" opacity="0.9"/>
+    <ellipse cx="20" cy="-13" rx="7" ry="6" fill="#6B5340"/><ellipse cx="20.5" cy="-12.5" rx="4" ry="3.4" fill="#B08C7A"/>
+    <circle cx="35" cy="-4" r="3" fill="#14100E"/><circle cx="34.2" cy="-4.9" r="0.9" fill="#fff"/><ellipse cx="50" cy="3" rx="2.6" ry="2.2" fill="#C98A86"/></g>`;
+}
+const SCENE_DEFS = `<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34466B"/><stop offset="0.45" stop-color="#8E7FA0"/><stop offset="0.8" stop-color="#F0B48A"/><stop offset="1" stop-color="#F8DDA8"/></linearGradient>
+<radialGradient id="gSun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3C8" stop-opacity="0.95"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
+<linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C9A5C"/><stop offset="1" stop-color="#46663A"/></linearGradient>
+<linearGradient id="gPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E4630"/><stop offset="0.45" stop-color="#8C6C4C"/><stop offset="1" stop-color="#4A3524"/></linearGradient>
+<radialGradient id="gBody" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#FFFDF6"/><stop offset="0.7" stop-color="#F3E9D6"/><stop offset="1" stop-color="#D9C7A8"/></radialGradient>
+<linearGradient id="gWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B062"/><stop offset="0.6" stop-color="#C98F45"/><stop offset="1" stop-color="#9C7A52"/></linearGradient>
+<radialGradient id="gDisc" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.75" stop-color="#F6EEDF"/><stop offset="1" stop-color="#E2CFAE"/></radialGradient>
+<radialGradient id="gVole" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#A88A6A"/><stop offset="0.7" stop-color="#7C6149"/><stop offset="1" stop-color="#55402E"/></radialGradient>
+<linearGradient id="gLitter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B274"/><stop offset="1" stop-color="#8E7A4A"/></linearGradient>
+<linearGradient id="gBarn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E7460"/><stop offset="1" stop-color="#6A5546"/></linearGradient>
+<linearGradient id="gMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E0" stop-opacity="0"/><stop offset="0.5" stop-color="#FFF4E0" stop-opacity="0.38"/><stop offset="1" stop-color="#FFF4E0" stop-opacity="0"/></linearGradient>
+<linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18223F" stop-opacity="0.3"/><stop offset="0.55" stop-color="#18223F" stop-opacity="0"/><stop offset="1" stop-color="#FFD39A" stop-opacity="0.2"/></linearGradient>
+<radialGradient id="gVig" cx="0.72" cy="0.45" r="0.85"><stop offset="0.55" stop-color="#101728" stop-opacity="0"/><stop offset="1" stop-color="#101728" stop-opacity="0.5"/></radialGradient>
+<mask id="mMoon"><rect width="360" height="224" fill="#fff"/><circle cx="60.5" cy="27.5" r="8" fill="#000"/></mask>
+<filter id="fGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 0.09 0"/></filter>
+</defs>`;
+/* The side view. o: the settings. pairs: how many nest sites are in use (whole number). */
+function sceneSVG(o, pairs, voleYear){
+  const W = 360, H = 224, r = rngFrom(77);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Side view of the farmland at dusk: ${o.grass} hectares of rough grass, ${2 + o.boxes} nest sites, ${pairs} in use by barn owls${o.road ? ", and a fast road" + (o.screened ? " screened by tall hedges" : "") : ""}">${SCENE_DEFS}`;
+  s += `<rect width="${W}" height="${H}" fill="url(#gSky)"/>`;
+  const sr = rngFrom(31); // stars and a thin moon in the darker part of the sky, away from the glow
+  for (let i = 0; i < 16; i++) s += `<circle class="tw d${i % 5}" cx="${(6 + sr() * 200).toFixed(0)}" cy="${(5 + sr() * 52).toFixed(0)}" r="${(0.5 + sr() * 0.6).toFixed(1)}" fill="#FFF8E4"/>`;
+  s += `<circle cx="56" cy="30" r="8.5" fill="#FDF4D8" opacity="0.92" mask="url(#mMoon)"/>`;
+  s += `<circle cx="285" cy="112" r="95" fill="url(#gSun)"/><g class="drift"><ellipse cx="120" cy="74" rx="62" ry="4.5" fill="#F8C9A4" opacity="0.38"/><ellipse cx="238" cy="62" rx="48" ry="3.5" fill="#F3B9A0" opacity="0.32"/><ellipse cx="318" cy="84" rx="54" ry="4" fill="#FFE2B4" opacity="0.4"/></g>`;
+  s += `<path d="M0,104 C30,96 50,102 80,98 C110,90 135,102 170,97 C205,91 225,101 262,98 C300,92 330,100 360,96 L360,122 L0,122 Z" fill="#3D4F55" opacity="0.8"/>`;
+  for (const [x, w, h] of [[10,9,10],[24,7,8],[62,10,12],[74,7,9],[120,8,10],[188,10,12],[203,7,8],[244,9,11],[300,8,9],[346,10,12]]) s += `<ellipse cx="${x}" cy="${112 - h * 0.5}" rx="${w}" ry="${h}" fill="#2B3C3B"/>`; // hedgerow trees on the skyline
+  s += `<rect y="114" width="${W}" height="${H - 114}" fill="url(#gField)"/><rect y="102" width="${W}" height="34" fill="url(#gMist)"/>`;
+  const hedge = (y, h) => { let p = `M0,${y + h} L0,${y + 4}`; for (let x = 0; x <= W; x += 12) p += ` Q${x + 6},${y - 3 + (x % 24 ? 2 : -1)} ${x + 12},${y + 4}`; return `<path d="${p} L${W},${y + h} Z" fill="#2C5433"/><path d="${p}" fill="none" stroke="#4E7A4A" stroke-width="1.2"/>`; };
+  if (o.road) {
+    if (o.screened) s += hedge(92, 28);
+    s += `<rect y="116" width="${W}" height="13" fill="#5B6068"/><path d="M0,122.5 H${W}" stroke="#E9E4D4" stroke-width="1.2" stroke-dasharray="12 9"/>`;
+    s += `<g transform="translate(272,0)"><rect x="0" y="102" width="34" height="20" rx="2" fill="#C8CED6"/><rect x="34" y="108" width="13" height="14" rx="2" fill="#8A3B34"/><rect x="38" y="110" width="7" height="5" fill="#CFE3F0"/><circle cx="8" cy="124" r="4" fill="#1D2226"/><circle cx="26" cy="124" r="4" fill="#1D2226"/><circle cx="41" cy="124" r="4" fill="#1D2226"/><path d="M47,117 L88,107 L88,129 Z" fill="#FFE9A8" opacity="0.32"/><circle cx="46.5" cy="118" r="1.6" fill="#FFF6D0"/><rect x="0" y="116" width="1.6" height="3.5" fill="#E2574C"/></g>`;
+    if (o.screened) { s += hedge(121, 16); s += `<path d="M130,118 C154,70 184,62 214,64 C246,66 274,80 296,104" fill="none" stroke="#FFF3C8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.9"/>` + owlFlying(210, 62, 0.62); }
+    else { s += `<path d="M150,134 C180,120 210,112 262,106" fill="none" stroke="#FFF3C8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.9"/>` + owlFlying(246, 103, 0.62); }
+  }
+  // back grass, soft
+  for (let x = -6; x < W + 10; x += 17) s += tussock(r, x, 150 + r() * 6, 7, 10, 24, 9, ["#56704A", "#4C6644", "#637C50"], 1.6, 2.6, 0.8);
+  // nest sites in a row: barn, boxes, barn. Pairs fill the barns first.
+  const base = 168, sites = [{x: 104, barn: true}];
+  const near = o.road && o.place === "near";
+  for (let i = 0; i < o.boxes; i++) sites.push({x: 146 + i * (112 / Math.max(o.boxes - 1, 1)), barn: false});
+  sites.push({x: 326, barn: true});
+  const order = sites.filter((t) => t.barn).concat(sites.filter((t) => !t.barn));
+  order.forEach((t, i) => { t.used = i < pairs; });
+  for (const t of sites) {
+    if (t.barn) { const x = t.x, y = base;
+      s += `<ellipse cx="${x}" cy="${y + 1}" rx="31" ry="3.2" fill="#16241A" opacity="0.38"/><path d="M${x - 24},${y} V${y - 24} L${x},${y - 42} L${x + 24},${y - 24} V${y} Z" fill="url(#gBarn)"/><path d="M${x - 28},${y - 22} L${x},${y - 45} L${x + 28},${y - 22}" fill="none" stroke="#4A3A30" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="${x - 8}" y="${y - 16}" width="16" height="16" fill="#2A211C"/><circle cx="${x}" cy="${y - 29}" r="6.2" fill="#1B1512"/>` + (t.used ? owlFace(x, y - 29, 5.6) : "");
+    } else { const x = t.x, y = near ? base - 20 : base, k = near ? 0.72 : 1;
+      s += `<rect x="${x - 1.5 * k}" y="${y - 30 * k}" width="${3 * k}" height="${30 * k}" fill="url(#gPost)"/><rect x="${x - 9 * k}" y="${y - 48 * k}" width="${18 * k}" height="${20 * k}" rx="1.5" fill="#B08A5E" stroke="#5E4630" stroke-width="1"/>
+        <path d="M${x - 11 * k},${y - 48 * k} L${x},${y - 54 * k} L${x + 11 * k},${y - 48 * k} Z" fill="#6E5238"/><circle cx="${x}" cy="${y - 39 * k}" r="${5.4 * k}" fill="#1B1512"/>` + (t.used ? owlFace(x, y - 39 * k, 5 * k) : "");
+    }
+  }
+  // the perched owl in front, when the land holds any
+  s += `<rect x="20" y="150" width="17" height="80" rx="3" fill="url(#gPost)"/><ellipse cx="28.5" cy="151" rx="8.5" ry="2.8" fill="#A58566"/>`;
+  if (pairs > 0 && !o.road) s += `<g class="fly"><g class="flap">${owlFlying(0, 0, 0.5)}</g></g>`; // an owl quartering the rough grass, and dropping onto a vole
+  if (pairs > 0) s += owlBig(28.5, 113, 0.4);
+  // rough grass in front: more hectares, more tussocks and more voles
+  const n = {25: 3, 50: 6, 100: 11, 150: 16}[o.grass] || 3, vol = Math.round(({25: 1, 50: 2, 100: 4, 150: 6}[o.grass] || 1) * (voleYear === undefined ? 1 : voleYear));
+  const xs = []; for (let i = 0; i < n; i++) xs.push(64 + (i + 0.5) * (286 / n) + (r() * 10 - 5));
+  s += `<path d="M48,214 Q70,${200 - n} 120,${198 - n * 0.4} T230,${197 - n * 0.4} T360,${196 - n * 0.4} L360,224 L48,224 Z" fill="url(#gLitter)" opacity="${(0.35 + n * 0.04).toFixed(2)}"/>`;
+  const greens = ["#6E9648", "#5C8640", "#86A85A", "#4C7638", "#9DB868"], straw = ["#D3BC78", "#BFA65E", "#E0CB8C"];
+  for (let i = 0; i < vol; i++) { const vx = 86 + (i + 0.5) * (250 / vol) + (r() * 16 - 8); s += `<g class="scurry d${i % 5}">${voleArt(vx, 207, 0.3, i % 2 === 1)}</g>`; }
+  let sw = 0;
+  for (const x of xs) { const b = 212 + r() * 4;
+    s += `<g class="sway d${sw++ % 5}">` + tussock(r, x, b, 9, 22, 44, 13, straw, 1.4, 2.4, 0.95) + tussock(r, x, b, 16, 30, 62, 12, greens, 1.4, 2.6);
+    for (let k = 0; k < 2; k++) { const x0 = x + r() * 10 - 5, h = 58 + r() * 16, lean = r() * 16 - 8;
+      s += `<path d="M${x0.toFixed(1)},${b.toFixed(1)} Q${(x0 + lean * 0.2).toFixed(1)},${(b - h * 0.6).toFixed(1)} ${(x0 + lean).toFixed(1)},${(b - h).toFixed(1)}" stroke="#B9A868" stroke-width="0.9" fill="none"/>`;
+      for (let j = 0; j < 4; j++) s += `<ellipse cx="${(x0 + lean + (j % 2 ? 1.6 : -1.6)).toFixed(1)}" cy="${(b - h + j * 3).toFixed(1)}" rx="1.6" ry="0.9" fill="#D9C88A"/>`; }
+    s += `</g>`; }
+  s += `<rect y="218" width="${W}" height="6" fill="#2E4226"/>`;
+  for (let x = 44; x < W + 8; x += 13) s += tussock(r, x, 224, 5, 6, 15, 6, ["#3E5A34", "#4C6644", "#345030"], 1.6, 2.6);
+  s += `<rect width="${W}" height="${H}" fill="url(#gGlow)"/><rect width="${W}" height="${H}" fill="url(#gVig)"/><rect width="${W}" height="${H}" filter="url(#fGrain)"/>`; // evening light, darker corners, a little grain
+  return s + `</svg>`;
+}
+/* ---- the map ---- */
+const PLACES = [ // x east, y south, in kilometres from the top left corner of the square
+  {n:"Coalville", x:3.0, y:0.55, size:1.25, town:true}, {n:"Ravenstone", x:0.85, y:1.0, size:0.5}, {n:"Hugglescote", x:3.1, y:1.8, size:0.7},
+  {n:"Donington le Heath", x:2.0, y:2.2, size:0.42, above:true}, {n:"Ellistown", x:3.5, y:3.75, size:0.5}, {n:"Ibstock", x:1.0, y:4.25, size:0.75}];
+const RIVER = [[5,2.45],[4.3,2.3],[3.6,2.5],[2.9,2.42],[2.3,2.5],[1.8,2.55],[1.4,2.95],[1.05,3.3],[0.7,3.6],[0.3,3.85],[0,4.05]];
+const SITE_AT = {}; // where each nest site is drawn (x, y in km)
+[[idx(2,1),1.1,2.5],[idx(3,3),3.2,3.3],[idx(4,0),0.35,4.55],[idx(4,4),4.5,4.5],[idx(2,3),3.75,2.75],[idx(3,1),1.75,3.55],[idx(4,2),2.5,4.45],[idx(2,4),4.55,2.85],
+ [idx(0,0),0.45,0.42],[idx(0,2),2.05,0.4],[idx(0,4),4.5,0.42],[idx(1,1),1.6,1.45],[idx(1,3),3.95,1.3],[idx(1,4),4.6,1.6]].forEach(([k, x, y]) => { SITE_AT[k] = [x, y]; });
+function mapSVG(o, sc, R){
+  const K = 68, top = o.road ? 22 : 0, W = 5 * K, H = 5 * K + top + 22, MB = 5 * K + top, r = rngFrom(5), X = (x) => x * K, Y = (y) => top + y * K;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Simplified map, 5 kilometres by 5 kilometres, of the land around Hugglescote, with ${sc.sites.length} nest sites${o.road ? " and a fast road along the north edge" : ""}">`;
+  const shades = ["#CFE0B0", "#C4D9A4", "#D8E4B6", "#D9D6A4", "#BFD39C"];
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) s += `<rect x="${X(i / 2)}" y="${Y(j / 2)}" width="${K / 2}" height="${K / 2}" fill="${shades[Math.floor(r() * shades.length)]}"/>`;
+  for (let i = 1; i < 10; i++) s += `<path d="M${X(i / 2)},${Y(0)} V${Y(5)} M0,${Y(i / 2)} H${W}" stroke="#7FA070" stroke-width="0.7" opacity="0.7"/>`;
+  // rough grass along field edges: more hectares, more edges
+  const edges = []; for (let i = 0; i <= 10; i++) for (let j = 0; j < 10; j++) { if (i > 0 && i < 10) edges.push([i / 2, j / 2, i / 2, j / 2 + 0.5]); if (i < 10 && j > 0) edges.push([i / 2, j / 2, i / 2 + 0.5, j / 2]); }
+  for (let i = edges.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [edges[i], edges[j]] = [edges[j], edges[i]]; }
+  edges.slice(0, Math.round(o.grass * 0.62)).forEach(([a, b, c, d]) => { s += `<path d="M${X(a)},${Y(b)} L${X(c)},${Y(d)}" stroke="#2F6B2A" stroke-width="4.6" stroke-linecap="round"/><path d="M${X(a)},${Y(b)} L${X(c)},${Y(d)}" stroke="#9BD64E" stroke-width="2.8" stroke-linecap="round"/>`; });
+  // Sence Valley Forest Park and a few young woods of the National Forest
+  [[0.75,3.42,0.5,0.36,true],[4.2,3.6,0.22,0.16],[1.3,0.5,0.2,0.14],[3.0,4.5,0.2,0.14]].forEach(([x, y, a, b, big]) => {
+    s += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${a * K}" ry="${b * K}" fill="#4F8A4B" stroke="#2F6B34" stroke-width="1"/>`;
+    for (let i = 0; i < (big ? 14 : 4); i++) s += `<circle cx="${X(x) + (r() - 0.5) * a * K * 1.4}" cy="${Y(y) + (r() - 0.5) * b * K * 1.3}" r="3.2" fill="#3A733C"/>`; });
+  const rp = RIVER.map(([x, y], i) => `${i ? "L" : "M"}${X(x)},${Y(y)}`).join(" ");
+  s += `<path d="${rp}" fill="none" stroke="#F7FBFF" stroke-width="5" stroke-linejoin="round"/><path d="${rp}" fill="none" stroke="#4E8FCB" stroke-width="2.6" stroke-linejoin="round"/>`;
+  for (const p of PLACES) { const m = Math.round(p.size * p.size * 46);
+    for (let i = 0; i < m; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * p.size * K * 0.62, x = X(p.x) + Math.cos(a) * d, y = Y(p.y) + Math.sin(a) * d * 0.8;
+      if (x < 3 || x > W - 8 || y < top + 3 || y > MB - 8) continue;
+      s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="5.5" height="4.5" fill="${i % 3 ? "#B8A090" : "#A68672"}" stroke="#7A6456" stroke-width="0.4"/>`; } }
+  if (o.road) { s += `<rect x="0" y="5" width="${W}" height="13" fill="#5B6068"/><path d="M0,11.5 H${W}" stroke="#F1ECDC" stroke-width="1.2" stroke-dasharray="10 8"/>`;
+    if (o.screened) s += `<rect x="0" y="0.5" width="${W}" height="4.5" fill="#2C5433"/><rect x="0" y="18" width="${W}" height="4.5" fill="#2C5433"/>`; }
+  const label = (t, x, y, size, weight, col) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" text-anchor="middle" stroke="#F7FAF2" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" style="fill:${col}">${t}</text>`;
+  for (const p of PLACES) s += label(p.n, X(p.x), Y(p.y) + (p.town ? 4 : p.above ? -p.size * K * 0.62 - 5 : p.size * K * 0.62 + 11), p.town ? 13 : 11, 700, "#2B2623");
+  s += label("River Sence", X(4.25), Y(2.1), 9.5, 400, "#1F5C99") + label("Sence Valley", X(0.78), Y(3.42) + 3, 9, 700, "#1F4A24");
+  for (const site of sc.sites) { const [px, py] = SITE_AT[site], x = X(px), y = Y(py), barn = BARNS.includes(site), occ = R ? (R.occ.get(site) || 0) : (barn ? 1 : 0);
+    s += barn ? `<path d="M${x - 9},${y + 8} V${y - 2} L${x},${y - 10} L${x + 9},${y - 2} V${y + 8} Z" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="2"/>`
+              : `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="2"/><circle cx="${x}" cy="${y - 1}" r="2.6" fill="#1D2A2E"/>`;
+    if (occ >= 0.5) s += `<circle cx="${x + 12}" cy="${y - 11}" r="8.4" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="1"/>` + owlFace(x + 12, y - 11, 6.6); }
+  s += `<rect x="0" y="${MB}" width="${W}" height="22" fill="#F7FAF2"/><path d="M${W - 76},${MB + 15} h${K} M${W - 76},${MB + 11} v8 M${W - 76 + K},${MB + 11} v8" stroke="#1D2A2E" stroke-width="1.5" fill="none"/>` + label("1 km", W - 100, MB + 18, 10, 700, "#1D2A2E");
+  s += `<path d="M10,${MB + 19} l5,-15 l5,15 l-5,-4 Z" fill="#1D2A2E"/>` + label("north", 42, MB + 18, 10, 700, "#1D2A2E");
+  // a printed-map finish: soft shading towards the edges and a little paper grain
+  s += `<defs><radialGradient id="gMapEdge" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#3A4A2E" stop-opacity="0"/><stop offset="1" stop-color="#3A4A2E" stop-opacity="0.22"/></radialGradient><filter id="fPaper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.08 0"/></filter></defs><rect y="${top}" width="${W}" height="${5 * K}" fill="url(#gMapEdge)" pointer-events="none"/><rect y="${top}" width="${W}" height="${5 * K}" filter="url(#fPaper)" pointer-events="none"/>`;
+  return s + `</svg>`;
+}
+
+/* ============================== the steps ==============================
+   Each step has one prediction, one thing to do, and one or two questions asked one at a time.
+   Every wrong option has its own feedback. Hint and Reteach are always there; Show answer comes 10 seconds after Hint. */
+const f1 = (v) => v.toFixed(1), pr = (v) => `${f1(v)} ${Math.abs(v - 1) < 0.05 ? "pair" : "pairs"}`;
+const STEPS1 = [
+ {key:"today", title:"The land today", words:["field vole","rough grass","hectare","pair","population","species","carrying capacity","competition","intraspecific competition"], controls:[], fixed:{grass:25, boxes:0},
+  brief:["Barn owls eat mostly <b>field voles</b>, small mammals that live in <b>rough grass</b>: long grass that is not mown or grazed. This land has 25 hectares of it and two old barns, with a <b>pair</b> of owls nesting in each. Run ten years to see how many pairs the land supports."],
+  qs:[{id:"t1", q:(c) => `Two pairs started here. After ten years the land supported about ${pr(c.now)}. What is the most likely reason?`,
+       opts:[["There were too few voles to feed two pairs", true, "Only 25 hectares of rough grass means few voles, so the two pairs compete for food."],
+             ["There were too few places to nest", false, "Count the barns on the map. There are two, enough for two pairs, so nest sites were not short."],
+             ["Barn owls breed too slowly", false, "When food is plentiful a pair can raise several chicks a year. Breeding is not what held them back."],
+               ["The hard winter killed them", false, "Winters matter, and you will meet them in step 4. But the land ended with about one pair after mild winters too. In most years there were too few voles to feed two pairs."]],
+       hint:"What do barn owls eat, and where does that food live?",
+       reteach:"Every animal needs food, space and somewhere to breed. A pond with little weed has few snails, so it can feed only a few fish, however large the pond is."}],
+  idea:["Carrying capacity","All the barn owls living on this land are a population. The maximum population size that the land can support is its carrying capacity: here, about one pair. The owls compete with each other for voles. Competition among members of the same species is called intraspecific competition."]},
+ {key:"boxes", title:"Put up nest boxes", words:["nest box","limiting factor"], controls:["boxes"], fixed:{grass:25},
+  brief:["A wildlife group offers <b>nest boxes</b>: wooden boxes for owls to nest in. The rough grass stays at 25 hectares."],
+  predict:{q:"You add six nest boxes. The number of pairs will…", opts:["rise to about 6","rise a little or not at all","fall"], right:1, setOk:true},
+  need:(o) => o.boxes > 0 ? "" : "Add some nest boxes, then run again.",
+  qs:[{id:"b1", q:(c) => `Nest sites went from 2 to ${2 + c.o.boxes}. Pairs went from ${f1(c.base)} to ${f1(c.now)}. What does this show?`,
+       opts:[["Nest sites were not what was holding the owls back", true, "Adding more of something that is not in short supply changes very little."],
+             ["Barn owls do not use nest boxes", false, "They do, and later you will see the boxes fill. Here something else is in short supply."],
+             ["Ten years is too short for nest boxes to work", false, "Ten years is long enough for owls to breed many times. Time is not the problem."],
+               ["Six nest boxes are too few; more are needed", false, "The owls already have more nest sites than they use. More boxes would stand empty too."]],
+       hint:"Compare the two numbers of pairs. Did adding nest sites change much?",
+       reteach:"A plant in a dark cupboard will not grow faster if you give it more water. Light is what it lacks. Only adding the thing in shortest supply makes a difference."},
+      {id:"b2", q:() => "What is in shortest supply for these owls?",
+       opts:[["Food", true, "Food is in shortest supply on this land."],
+             ["Places to nest", false, "You have just added nest boxes, and the number of pairs barely changed."],
+             ["Space", false, "The map covers 25 square kilometres and holds about one pair. Space is not short."],
+               ["Mates", false, "Two pairs began here, so every owl had a mate. One pair was lost because food ran short."]],
+       hint:"In step 1, what ran short when two pairs shared 25 hectares of rough grass?",
+       reteach:"The resource that runs out first sets the size of the population. A fish tank with plenty of space but little food holds only as many fish as the food allows."}],
+  idea:["Limiting factor","The resource in shortest supply is called the limiting factor. It limits the size of the population. Adding more of anything else changes very little."]},
+ {key:"grass", title:"Grow rough grass", words:["interdependence","food chain","producer","limiting factor"], controls:["grass","boxes"], goal:(R) => R.avg >= 3,
+  goalText:"Goal: an average of 3 pairs or more over the last four years.",
+  brief:["Farmers can leave strips of rough grass along field edges. More rough grass means more voles."],
+  predict:{q:"What will it take to reach three pairs?", opts:["More rough grass only","More nest boxes only","More rough grass and more nest boxes"], right:2, setOk:true},
+  table:"grass",
+  qs:[{id:"g1", q:() => "Look at the table. With 150 hectares of rough grass and only the two barns, what limits the owls?",
+       opts:[["Food", false, (c) => `Rough grass rose from 25 to 150 hectares, six times as much, yet pairs only went from ${f1(c.t[0])} to ${f1(c.t[2])}. Food is no longer short.`],
+             ["Places to nest", true, (c) => `With plenty of food, nest sites become the limiting factor. Add boxes and pairs rise from ${f1(c.t[2])} to ${f1(c.t[3])}.`],
+             ["Nothing limits them", false, (c) => `If nothing limited them, adding nest boxes would change nothing. It takes pairs from ${f1(c.t[2])} to ${f1(c.t[3])}.`],
+               ["Food and places to nest, equally", false, (c) => `If food were still short, nest boxes would change little, as in step 2. Here they take pairs from ${f1(c.t[2])} to ${f1(c.t[3])}, so nest sites are what is short.`]],
+       hint:"Read along the 150 hectare row. What happens when nest boxes are added?",
+       reteach:"Remove one limiting factor and another takes its place. Give the cupboard plant light and it grows until it runs short of water."},
+      {id:"g2", q:() => "Which food chain is correct?",
+       opts:[["rough grass → field vole → barn owl", true, "Each arrow shows food passing from one organism to the next."],
+             ["barn owl → field vole → rough grass", false, "The arrow points from the food to the animal that eats it, so the chain starts with the plant."],
+             ["field vole → rough grass → barn owl", false, "Voles eat grass, so the grass comes first."],
+               ["rough grass → barn owl → field vole", false, "Barn owls eat voles, not grass, and voles do not eat owls."]],
+       hint:"A food chain starts with a producer: a plant, which makes its own food.",
+       reteach:"A food chain shows who eats whom. It starts with a plant. Example: oak leaf → caterpillar → blue tit."}],
+  idea:["Interdependence","Owls depend on voles for food, and voles depend on rough grass. Living things relying on each other like this is called interdependence. Remove one limiting factor and another takes its place."]},
+ {key:"years", title:"Good years and bad years", words:["fledge","biotic factor","abiotic factor","predator","prey"], controls:[], chicks:true,
+  brief:["Field vole numbers rise and fall about every four years. Living things that affect a population, such as its food, are <b>biotic factors</b>. Non-living things, such as the weather, are <b>abiotic factors</b>.",
+         "Run your set-up again. A new graph shows the chicks that <b>fledged</b> (left the nest able to fly) each year."],
+  predict:{q:"In which years will most chicks fledge?", opts:["Years with many voles","Years with few voles","Every year about the same"], right:0, setOk:true},
+  qs:[{id:"y1", q:() => "Compare years with many voles and years with few. When did more chicks fledge?",
+       opts:[["Far more in years with many voles", true, (c) => `About ${c.hi.toFixed(0)} chicks in a year with many voles, and about ${c.lo.toFixed(0)} in a year with few.`],
+             ["About the same in both", false, "Find the tallest bar and the shortest bar, then read the vole label under each."],
+             ["More in years with few voles", false, "Read the labels under the shortest bars."]], setOk:true,
+       hint:"Find the tallest bar. What is written under it?",
+       reteach:"To compare groups on a bar chart, read the label under each bar first, then compare the heights."},
+      {id:"y2", q:() => "Which statement fits the graphs?",
+       opts:[["Vole numbers change first, and the owls follow", true, "Here the number of voles controls the number of owls. A few pairs of owls take only a small share of the voles."],
+             ["Owls eat so many voles that the voles crash", false, "In this model the voles rise and fall on their own four-year cycle, whether there is one pair of owls or five."],
+             ["Voles and owls are not linked", false, "The tall bars sit over “many” and the short bars over “few”. The two are linked."],
+               ["Hard winters, not voles, decide how many chicks fledge", false, "The tallest bars sit over the years with many voles. Winter comes after the chicks have fledged. It changes how many owls survive."]],
+       hint:"The vole years are the same in every run, whatever you do for the owls.",
+       reteach:"A cause comes before its effect and does not depend on it. Days shorten first and leaves fall afterwards, never the other way round."},
+      {id:"y3", q:() => "The hard winter after year 4 is…",
+       opts:[["an abiotic factor", true, "Abiotic means non-living: weather, temperature, light."],
+             ["a biotic factor", false, "Biotic factors are living things, such as voles (food) or other owls (competition). Weather is non-living."],
+             ["intraspecific competition", false, "That is competition between members of the same species. Weather is not an organism."],
+               ["both biotic and abiotic, because it kills living owls", false, "A factor is named for what it is, not for what it affects. Cold weather is non-living, so it is abiotic, even though it affects living things."]],
+       hint:"Is the weather living or non-living?",
+       reteach:"Biotic factors are living: food, predators, competitors, disease. Abiotic factors are non-living: temperature, rainfall, light, soil pH."}],
+  idea:["Carrying capacity is not fixed","It changes with biotic factors, such as the number of voles, and abiotic factors, such as a hard winter. Owls are predators: they hunt other animals. Voles are their prey. Here the number of prey controls the number of predators."]},
+ {key:"road", title:"A fast road opens", words:["verge","screening","territory","dispersal","conservation"], controls:["screened","place"], road:true,
+  goal:(R) => R.avg >= 3 && R.roadTotal < 6,
+  goalText:"Goal: an average of 3 pairs or more, and fewer than 6 owls killed on the road in ten years.",
+  brief:["A new fast road now runs along the north edge of the map. (The road is made up for this story.) Barn owls hunt low over road <b>verges</b>, the strips of grass beside a road, so traffic hits them.",
+         "<b>Screening</b> means tall hedges or trees along both sides of the road. Owls then fly up and over the traffic. Switch it on below and watch the picture."],
+  predict:{q:"Which owls will the road kill most often?", opts:["Young owls in their first year","Old owls","Owls of every age equally"], right:0, setOk:true, late:true},
+  table:"road",
+  qs:[{id:"r1", q:() => "Look at the table. Which change cut road deaths the most?",
+       opts:[["Screening both sides of the road", true, (c) => `From ${c.t[0].toFixed(0)} deaths to ${c.t[2].toFixed(0)}, with the boxes away from the road.`],
+             ["Moving nest boxes away from the road", false, (c) => `That helps, from ${c.t[1].toFixed(0)} deaths to ${c.t[0].toFixed(0)}, but screening cuts deaths much further.`],
+             ["Putting nest boxes beside the road", false, (c) => `That raises deaths, from ${c.t[0].toFixed(0)} to ${c.t[1].toFixed(0)}. Boxes beside a fast road draw owls towards it.`],
+               ["Both changes cut deaths by the same amount", false, (c) => `Moving the boxes away takes deaths from ${c.t[1].toFixed(0)} to ${c.t[0].toFixed(0)}. Screening takes them from ${c.t[0].toFixed(0)} to ${c.t[2].toFixed(0)}, a bigger cut.`]],
+       hint:"Compare the two rows first, then the two columns.",
+       reteach:"To see what one change does, compare two set-ups that differ in only that one thing."},
+      {id:"r2", q:(c) => `With no screening, about ${c.young.toFixed(0)} of every 10 owls killed were in their first year. Why are young owls most at risk?`,
+       opts:[["They leave to find a territory of their own, an area to live and hunt in, so they cross more roads", true, "Moving away from the place of birth is called dispersal. It is a risky time for many animals."],
+             ["They cannot fly well enough", false, "They fly well by the time they leave. The risk comes from where they go."],
+             ["Adult owls drive them onto the road", false, "Young owls move away on their own to find a territory."],
+               ["There are more young owls than adults, so more are hit by chance", false, "Numbers alone do not explain it. In this model a young owl is about three times as likely to be killed as an adult, because it travels further."]],
+       hint:"What do young owls do in their first autumn?",
+       reteach:"Young animals of many kinds move away from the place they were born to find space and a mate. This is called dispersal."}],
+  idea:["Human impact and conservation","Human activity changes populations. Conservation means protecting living things and the places they live. It works by changing the factor that is limiting or killing the species."]},
+ {key:"apply", title:"Apply the ideas", quiz:true, words:["limiting factor","carrying capacity","biotic factor","abiotic factor","interspecific competition"],
+  brief:["Four questions about other animals. The ideas are the same ones you met with the owls."],
+  qs:[{id:"c1", q:() => "A wood has plenty of caterpillars but few old trees with holes. Bird boxes go up and the number of blue tits rises. What was the limiting factor?",
+       opts:[["Places to nest", true, "Food was plentiful, so adding nest sites raised the population."],
+             ["Food", false, "There were plenty of caterpillars, and numbers rose without any extra food."],
+             ["Predators", false, "Nothing in the question changes the predators."],
+               ["Space", false, "The wood stayed the same size and the number of blue tits still rose, so space was not short."]],
+       hint:"Which resource was added, and what happened next?", reteach:"The limiting factor is the resource in shortest supply. Adding more of it lets the population grow."},
+      {id:"c2", q:() => "A pond supports about 200 frogs, year after year. The 200 is the pond’s…",
+       opts:[["carrying capacity", true, "It is the maximum population size that the pond can support."],
+             ["limiting factor", false, "A limiting factor is the resource in shortest supply. The 200 is a population size."],
+             ["food chain", false, "A food chain shows who eats whom. The 200 is a population size."],
+               ["intraspecific competition", false, "That is competition among members of the same species. It helps to hold the number near 200, but the 200 itself is a population size."]],
+       hint:"It is the maximum population size the pond can support.", reteach:"A population is all the members of one species in an area. The maximum population size that the area can support has its own name. You met it in step 1."},
+      {id:"c3", q:() => "Kestrels also eat field voles. In a year with few voles, kestrels will probably raise…",
+       opts:[["fewer chicks", true, "Predators that depend on voles follow the vole years."],
+             ["more chicks", false, "With less food, fewer chicks can be fed."],
+             ["the same number of chicks", false, "Barn owl chicks fell sharply in poor vole years. A bird with the same food would too."]], setOk:true,
+       hint:"What happened to barn owl chicks in those years?", reteach:"A predator that depends on one kind of prey can only raise as many young as that prey can feed."},
+      {id:"c4", q:() => "Which is an abiotic factor for barn owls?",
+       opts:[["Heavy rain", true, "Rain is non-living. Barn owls hunt badly in rain."],
+             ["The number of field voles", false, "Voles are living things. Food supply is a biotic factor."],
+             ["Kestrels hunting the same voles", false, "Kestrels are living things, so this is a biotic factor. Competition between members of different species is called interspecific competition."],
+               ["A disease spreading among the owls", false, "Diseases are caused by living things, such as bacteria and viruses, so disease is a biotic factor."]],
+       hint:"Abiotic means non-living.", reteach:"Biotic factors are living: food, predators, competitors, disease. Abiotic factors are non-living: temperature, rainfall, light."}]},
+ {key:"explore", title:"Explore", controls:["grass","boxes","road","screened","place"], free:true, chicks:true,
+  brief:["Every control is open here. Change one thing at a time. Compare each run with the last."]}
+];
+/* Meanings follow the site dictionary (public/dictionary/data.json) where it has the term. */
+const WORDS = {
+  "field vole":"A small mammal, like a mouse with a short tail, that lives in long grass.",
+  "rough grass":"Long grass that grows in clumps and is not mown or grazed.",
+  "hectare":"An area of land equal to a square 100 m by 100 m.",
+  "pair":"A male and a female that nest together.",
+  "population":"All members of one species living in the same area at the same time.",
+  "species":"A group of living things that can breed together to produce fertile offspring.",
+  "carrying capacity":"The maximum population size that an environment can support.",
+  "competition":"When living things try to get the same limited resources, such as food or space.",
+  "intraspecific competition":"Competition among members of the same species.",
+  "interspecific competition":"Competition between members of different species.",
+  "nest box":"A wooden box put up for birds to nest in.",
+  "limiting factor":"The resource in shortest supply. It limits the size of the population.",
+  "interdependence":"All organisms rely on other living things for food, shelter or other needs.",
+  "food chain":"A sequence showing who eats whom.",
+  "producer":"An organism that makes its own food, usually by photosynthesis. Plants are producers.",
+  "fledge":"To leave the nest able to fly.",
+  "biotic factor":"A living factor that can affect a population, such as food, predators, competitors and disease.",
+  "abiotic factor":"A non-living factor that affects organisms, such as light, temperature or water.",
+  "predator":"An animal that kills and eats other animals.",
+  "prey":"An animal hunted and eaten by another animal.",
+  "verge":"The strip of grass beside a road.",
+  "screening":"Tall hedges or trees along both sides of a road.",
+  "territory":"The area an animal lives and hunts in.",
+  "dispersal":"Moving away from the place of birth.",
+  "conservation":"Protecting living things and their habitats (the places they live).",
+  "chance":"An event happens by chance when it cannot be predicted exactly, like the roll of a dice.",
+  "mean":"The sum of the values divided by the number of values.",
+  "range":"The largest value minus the smallest value.",
+  "probability":"A measure of how likely an event is, from 0 (impossible) to 1 (certain).",
+  "immigration":"Movement of organisms into an area from somewhere else.",
+  "wildlife corridor":"A strip of habitat, such as a hedge or rough grass, that links two areas so that animals can move between them."
+};
+/* ============================== Level 2: chance ============================== */
+const L2 = {grass:100, boxes:6, place:"far", road:false, screened:false};
+const SINGLE_SEEDS = [5, 4, 16, 9, 11, 15, 8, 6];   // chosen so that the first three runs show the spread
+const SETS = { a:{o:L2, base:400}, a2:{o:L2, base:300}, big:{o:Object.assign({}, L2, {grass:150}), base:600},
+  small:{o:Object.assign({}, L2, {grass:50}), base:400}, cut:{o:Object.assign({}, L2, {imm:false}), base:400} };
+const setMemo = {};
+const setOf = (k) => setMemo[k] || (setMemo[k] = chanceSet(SETS[k].o, SETS[k].base));
+const q2 = (v) => String(+v.toFixed(2)), pct = (k, n) => Math.round(100 * k / n), r1 = (v) => +v.toFixed(1);
+const STEPS2 = [
+ {key:"again", chance:"single", minRuns:3, runLabel:"Run 10 years", title:"Run it again", words:["chance"],
+  brief:["In Level 1 you saw the typical result: the average of 300 runs through the same ten years. Real land gets one run. Here each run has its own luck: which years have many voles, how hard each winter is, and which owls live or die. Events like these happen by <b>chance</b>: they cannot be predicted exactly.",
+         "This is the land that met the goal in Level 1: 100 hectares of rough grass, the two old barns and six nest boxes. Nothing about the land changes between runs. Run it at least three times."],
+  predict:{q:"You run the same land three times. The three results will be…", opts:["exactly the same","close together","spread out, from many pairs to few"], right:2, setOk:true},
+  qs:[{id:"na1", q:(c) => `The land was the same in every run. Yet the results went from ${q2(Math.min(...c.runs))} to ${q2(Math.max(...c.runs))} pairs. Why?`,
+       opts:[["Chance events were different in each run", true, "Which years had many voles, how hard the winters were and which owls died all differed by chance."],
+             ["The land changed between runs", false, "Every run had 100 hectares of rough grass, two barns and six nest boxes."],
+             ["Each run started with the owls left from the run before", false, "Every run starts afresh with a pair in each barn. One run does not affect the next."],
+             ["The model made mistakes in some runs", false, "The differences are not mistakes. The model follows the same rules every time, and the rules include chance, as real life does."]],
+       hint:"What was the same in every run? What could be different?",
+       reteach:"Toss ten coins and count the heads. Toss them again. The coins are the same, yet the count changes. Chance makes results vary even when nothing else differs."},
+      {id:"na2", q:() => "A farmer wants to know how many pairs this land supports. Which is the best evidence?",
+       opts:[["Many runs, looked at together", true, "One run can be lucky or unlucky. Many runs show what usually happens and how much it varies."],
+             ["The first run", false, (c) => `The first run gave ${q2(c.runs[0])} pairs and the second gave ${q2(c.runs[1])}. No single run can be trusted alone.`],
+             ["The run with the most pairs", false, "That is the luckiest run, not the usual one."],
+             ["The most recent run", false, "The order of the runs means nothing. One run does not affect the next."]],
+       hint:"Could one run have been unusually lucky or unlucky?",
+       reteach:"One throw of a dice tells you little about the dice. Sixty throws show that each number comes up about ten times."}],
+  idea:["Chance","Some events cannot be predicted: which years the voles are few, how hard a winter is, which owl meets a lorry. So the same land can give different results, and one result alone tells you little."]},
+ {key:"twenty", chance:"sets", sets:[["a","100 hectares"]], scene:true, runLabel:"Run 20 times", title:"Run it 20 times", words:["mean","range","probability"],
+  brief:["One run tells you little, so scientists repeat. Here the same land is run 20 times. Each dot on the graph is one run: its average number of pairs over the last four years.",
+         "The <b>mean</b> is the sum of the values divided by the number of values. The <b>range</b> is the largest value minus the smallest value."],
+  predict:{q:"In how many of the 20 runs will the goal of three pairs be met?", opts:["All 20","About 15","About 5","None"], right:1},
+  head:(c) => `The goal was met in <strong>${c.a.met} of 20</strong> runs (${pct(c.a.met, 20)}%)`,
+  qs:[{id:"nt1", q:(c) => `The 20 results went from ${q2(c.a.min)} to ${q2(c.a.max)} pairs, with a mean of ${f1(c.a.mean)}. What is the best estimate of the number of pairs this land supports?`,
+       opts:[[(c) => `About ${f1(c.a.mean)} pairs, the mean`, true, "The mean uses every run, so one lucky or unlucky run changes it little."],
+             [(c) => `${q2(c.a.max)} pairs, the highest result`, false, "That was the luckiest of the 20 runs. Most runs gave fewer."],
+             [(c) => `${q2(c.a.min)} pairs, the lowest result`, false, "That was the unluckiest of the 20 runs. Most runs gave more."],
+             ["It cannot be estimated, because the results vary", false, "Results that vary can still be summarised. The mean gives the best estimate and the range shows the spread."]],
+       hint:"Which value takes every run into account?",
+       reteach:"Five students time the same swing of a pendulum and get slightly different times. The mean of the five is a better estimate than any one of them."},
+      {id:"nt2", q:(c) => `The goal was met in ${c.a.met} of 20 runs (${pct(c.a.met, 20)}%). What does this tell a farmer with land like this?`,
+       opts:[["The goal is likely to be met, but it is not certain", true, (c) => `${c.a.met} in 20 is a probability of ${q2(c.a.met / 20)}. A probability of 1 would be certain.`],
+             ["The goal is certain to be met", false, (c) => `In ${20 - c.a.met} of the 20 runs the same land missed the goal.`],
+             [(c) => `The goal will be met in ${c.a.met} years out of every 20`, false, "Each dot is a whole run of ten years, not one year. The figure shows how often a run meets the goal."],
+             [(c) => `${pct(c.a.met, 20)}% of the owls survive`, false, "The figure counts runs that met the goal. It does not count owls."]],
+       hint:"A probability is a measure of how likely an event is, from 0 (impossible) to 1 (certain).",
+       reteach:"A forecast of an 80% chance of rain means rain is likely, not certain. On about 2 days in 10 like this, it stays dry."},
+      {id:"nt3", q:() => "Why are 20 runs better than 3?",
+       opts:[["With more runs, one unusual result changes the mean less", true, "So the mean is a better estimate of what usually happens."],
+             ["More runs remove chance from the model", false, "Chance still affects every run. More runs let you see its effect and average it out."],
+             ["More runs give the owls longer to breed", false, "Every run lasts ten years and starts afresh. Runs do not add together."],
+             ["More runs always make the range smaller", false, "More runs often make the range larger, because there are more opportunities for an unusually high or low result."]],
+       hint:"Think what one very unlucky run does to a mean of 3 results, and to a mean of 20.",
+       reteach:"One score of 0 pulls the mean of three test scores down a long way. It hardly moves the mean of twenty."}],
+  idea:["Repeats, mean and range","Repeat, then find the mean and the range. The mean is the best estimate. The range shows how far chance can push a result. How often an outcome happens, out of all the runs, estimates its probability."]},
+ {key:"real", chance:"sets", cols:["mean","lohi"], sets:[["a","100 hectares: first 20 runs"],["a2","100 hectares: another 20 runs"],["big","150 hectares: 20 runs"]], runLabel:"Run the sets", title:"Chance, or a real difference?", words:["mean","chance"],
+  brief:["Two results are different. Was that chance, or did something really change? To decide, first find out how much difference chance makes when nothing changes.",
+         "So the same land is run for another 20 runs. Then land with 150 hectares of rough grass is run 20 times."],
+  predict:{q:"The same land is run for another 20 runs. The new mean will be…", opts:["exactly the same as the first mean","close to the first mean, but not the same","very different from the first mean"], right:1, setOk:true},
+  head:() => "Each dot is one run of ten years. Compare the three means.",
+  qs:[{id:"nr1", q:(c) => `The same land gave a mean of ${f1(c.a.mean)} pairs, then ${f1(c.a2.mean)}. What caused this difference of ${c.d1}?`,
+       opts:[["Chance alone", true, "Nothing about the land changed, so only chance can explain it."],
+             ["The second set of runs was done less carefully", false, "The model follows the same rules in every run. Nothing was done differently."],
+             ["The first 20 runs used up some of the voles", false, "Every run starts afresh with the same land."],
+             ["One of the two means must be wrong", false, "Both are correct. Two sets of results from the same set-up rarely give exactly the same mean."]],
+       hint:"Did anything about the land change between the two sets?",
+       reteach:"Two classes each toss a coin 20 times. One gets 9 heads and the other 12. The coins are the same. The difference is chance."},
+      {id:"nr2", q:(c) => `With 150 hectares the mean was ${f1(c.big.mean)}. That is ${c.d2} more than the ${f1(c.a.mean)} from 100 hectares. Chance alone made a difference of ${c.d1}. What is the best conclusion?`,
+       opts:[["The extra rough grass probably made a real difference", true, (c) => `A difference of ${c.d2} is far bigger than the ${c.d1} that chance alone made.`],
+             ["The difference is probably due to chance", false, (c) => `Chance alone moved the mean by ${c.d1}. This difference is ${c.d2}.`],
+             ["Land with 150 hectares gives more pairs than land with 100 hectares in every run", false, (c) => `Look at the dots. The lowest run with 150 hectares gave ${q2(c.big.min)} pairs, and the highest with 100 hectares gave ${q2(c.a.max)}. The mean is higher with 150 hectares, but not every run is.`],
+             ["Nothing can be concluded, because chance affects every run", false, "Chance affects every run, but repeats show how big its effect is. A difference much bigger than that is unlikely to be chance."]],
+       hint:"Compare the two differences: the one from chance alone, and the one between 100 and 150 hectares.",
+       reteach:"If two classes tossing the same coin differ by 3 heads, a coin that gives 19 heads in 20 is doing something chance does not explain."}],
+  idea:["Chance, or a real difference","Results differ a little by chance alone. A difference is likely to be real when it is much bigger than the difference chance alone makes. Repeats are how you find out."],
+  extra:`<details><summary>A-level: statistical tests</summary><p>A statistical test puts a number on this idea. It starts from a null hypothesis: that there is no difference between the two means. It then gives the probability that a difference as big as the one found is due to chance.</p><p>If that probability is less than 0.05 (5%), the null hypothesis is rejected. The difference is then called significant. The test for comparing two means is the t-test.</p><p>For these runs, a t-test gives a probability of less than 0.05 for 100 hectares against 150 hectares. For the two sets from the same land it gives a probability of more than 0.05.</p></details>`},
+ {key:"small", chance:"sets", cols:["mean","met","lost"], sets:[["small","50 hectares"],["big","150 hectares"]], runLabel:"Run the sets", title:"Small populations", words:["population","chance"],
+  brief:["Land with less rough grass supports fewer pairs. A small population faces an extra danger. Each land below is run 20 times.",
+         "Look at the last column of the table: runs that ended with no pairs at all."],
+  predict:{q:"Which land is more likely to end a run with no pairs left?", opts:["50 hectares","150 hectares","Both equally"], right:0, setOk:true},
+  head:(c) => `Runs that ended with no pairs: <strong>${c.small.lost} of 20</strong> with 50 hectares, <strong>${c.big.lost} of 20</strong> with 150 hectares`,
+  qs:[{id:"ns1", q:(c) => `With 50 hectares, ${c.small.lost} of 20 runs ended with no pairs. With 150 hectares, ${c.big.lost} did. Why is the small population at greater risk?`,
+       opts:[["With only one or two pairs, a few chance deaths can remove them all", true, "A hard winter that a large population survives can finish a small one."],
+             ["Hard winters come more often to land with less rough grass", false, "Winters come by chance. They are no more frequent on one land than on the other."],
+             ["A small population stops breeding", false, "Pairs still breed. With few pairs there are few chicks, so losses are replaced slowly."],
+             ["The small population has reached its carrying capacity", false, "Reaching carrying capacity does not make a population die out. The risk comes from having so few owls that chance can remove them all."]],
+       hint:"How many owls must die for one pair to be lost? For five pairs?",
+       reteach:"A team of two cannot play if one player is ill. A squad of twenty hardly notices one absence."},
+      {id:"ns2", q:(c) => `With 50 hectares, the other ${20 - c.small.lost} runs still had pairs in year 10. What does this show?`,
+       opts:[["Dying out is a risk, not a certainty", true, "Chance decides which small populations are lost. The smaller the population, the higher the probability."],
+             ["50 hectares is enough for a safe population", false, (c) => `${c.small.lost} of 20 runs ended with no pairs. That is a serious risk.`],
+             ["Those runs must have had more rough grass", false, "Every run in the set had 50 hectares."],
+             ["The model does not work for small populations", false, "The variation is the point. Real small populations vary in the same way, which is why they are at risk."]],
+       hint:"The land was the same in all 20 runs. What differed?",
+       reteach:"Crossing a busy road without looking does not always end in an accident. It is still a serious risk."}],
+  idea:["Small populations","A small population can be wiped out by a run of bad luck that a large one would survive. This is one reason conservation aims for large populations, not a few survivors."]},
+ {key:"cut", chance:"sets", cols:["mean","met","lost"], sets:[["a","Young owls arrive from outside"],["cut","No owls arrive"]], runLabel:"Run the sets", title:"Cut off", words:["immigration","wildlife corridor"],
+  brief:["Until now, about one young owl a year has arrived from neighbouring land. Movement of organisms into an area is called <b>immigration</b>.",
+         "Now imagine new building all round the map, so that no owls arrive. The land itself is unchanged: 100 hectares of rough grass, two barns and six nest boxes."],
+  predict:{q:"With no owls arriving, the goal will be met…", opts:["as often as before","less often","more often, because there is less competition"], right:1, setOk:true},
+  head:(c) => `Goal met in <strong>${c.a.met} of 20</strong> runs with owls arriving, and <strong>${c.cut.met} of 20</strong> with none`,
+  qs:[{id:"nk1", q:(c) => `With owls arriving, the goal was met in ${c.a.met} of 20 runs. With none arriving, it was met in ${c.cut.met} of 20. The land was the same. Why did the arrivals matter?`,
+       opts:[["They replace owls lost by chance, so empty nest sites fill again", true, "An owl that has lost its mate can pair with a newcomer, and an empty nest site can be used again."],
+             ["Arriving owls bring extra food", false, "No food arrives with them. The rough grass and voles were the same in both sets."],
+             ["Arriving owls take food from the residents, so they do harm", false, (c) => `If they did harm, the land would do better without them. It did worse: the goal was met in ${c.cut.met} of 20 runs, down from ${c.a.met}.`],
+             ["They did not matter. The difference is due to chance", false, (c) => `In step 3, chance alone moved the mean by ${c.d1}. Here the mean fell from ${f1(c.a.mean)} to ${f1(c.cut.mean)}.`]],
+       hint:"What happens to a nest site when one owl of a pair dies, and no new owl can arrive?",
+       reteach:"A football team that loses players through the season can carry on if new players join. With no new players, each loss is permanent."},
+      {id:"nk2", q:() => "Which action would best protect a small population that has been cut off?",
+       opts:[["Link it to other populations with strips of rough grass and hedges", true, "A strip of habitat that links two areas is called a wildlife corridor. Animals can move along it and replace losses."],
+             ["Fence the land so that no owls leave", false, "Owls fly over fences, and keeping animals in does not replace those that die."],
+             ["Add more nest boxes", false, "This land already has more nest sites than pairs. Nest sites are not in short supply."],
+             ["Nothing is needed, because the carrying capacity has not changed", false, "The land can still support the same number. But with no arrivals, a chance loss is not made good."]],
+       hint:"What did the land lose when it was cut off?",
+       reteach:"A pond joined to a stream is restocked by fish swimming in. A pond with no stream keeps only the fish it has."}],
+  idea:["Linked populations","Animals arriving from elsewhere can rescue a small population after bad luck. A population that is cut off is at much greater risk, even when its habitat is good. This is why conservation links habitats together."]},
+ {key:"apply2", title:"Apply the ideas", quiz:true, words:["chance","mean","probability","immigration"],
+  brief:["Four questions about other animals. The ideas are the same ones you met with the owls."],
+  qs:[{id:"np1", q:() => "Four dormice are released into a wood that suits dormice well. Three years later there are none. What is the most likely explanation?",
+       opts:[["With so few animals, chance deaths removed them all", true, "Good habitat does not protect a very small population from bad luck."],
+             ["The wood must have been unsuitable", false, "The question says the wood suits dormice well."],
+             ["The carrying capacity of the wood was four", false, "Carrying capacity is the maximum population size the wood can support. It does not explain a fall to none."],
+             ["Animals that have been moved cannot breed", false, "Released animals do breed. The number released was very small."]],
+       hint:"How many deaths would it take to lose a population of four?", reteach:"A small population can be wiped out by a run of bad luck that a large one would survive."},
+      {id:"np2", q:() => "A model of a fish population is run once, and the fish survive. What should be done before trusting this result?",
+       opts:[["Run it many times, then look at the mean and the range", true, "One run can be lucky. Repeats show what usually happens and how much it varies."],
+             ["Nothing. The model has given its answer", false, "One run is one possible outcome. Another run could end differently."],
+             ["Run it once more and keep the higher result", false, "Keeping the higher result keeps the luckier run. Use all the runs."],
+             ["Change the starting number of fish until the result repeats", false, "Changing the set-up answers a different question. Repeat the same set-up to see the effect of chance."]],
+       hint:"What did three runs of the same land show in step 1?", reteach:"Repeat, then find the mean and the range. The mean is the best estimate."},
+      {id:"np3", q:() => "Two sets of 20 runs on the same pond gave means of 41 frogs and 44 frogs. A third set, for a pond with more weed, gave a mean of 43 frogs. What can be concluded?",
+       opts:[["There is no evidence that more weed made a difference", true, "A mean of 43 lies within the difference that chance alone made, from 41 to 44."],
+             ["More weed raised the number of frogs", false, "43 is more than 41, but the same pond gave 44 by chance alone."],
+             ["More weed lowered the number of frogs", false, "43 is less than 44, but the same pond gave 41 by chance alone."],
+             ["The third set must contain a mistake", false, "Nothing suggests a mistake. Its mean is close to the others."]],
+       hint:"How much did the mean change when nothing about the pond changed?", reteach:"A difference is likely to be real only when it is much bigger than the difference chance alone makes."},
+      {id:"np4", q:() => "Red squirrels live in a wood on an island. Others live in a mainland wood of the same size, linked to other woods by hedges. Which population is more likely to die out?",
+       opts:[["The island population, because no squirrels can arrive to replace losses", true, "With no immigration, a chance loss is not made good."],
+             ["The mainland population, because squirrels can leave", false, "Some leave, but others arrive. Arrivals replace losses after a bad year."],
+             ["Both equally, because the woods are the same size", false, "The same size means a similar carrying capacity. But the island gets no immigration."],
+             ["Neither, because a population at its carrying capacity is safe", false, "Chance can remove a small population whatever the carrying capacity."]],
+       hint:"Which wood is cut off?", reteach:"Animals arriving from elsewhere can rescue a small population after bad luck."}]}
+];
+/* ============================== Play: be the warden ==============================
+   The owner decided on 30 December 2026 that this simulation is the one place on the site with awards.
+   Each round: spend points, watch one possible future, then see how the land did in 20 possible futures. */
+const COST = {grass:{25:0, 50:1, 100:2, 150:4}, boxes:{0:0, 4:1, 6:2}, screened:{false:0, true:2}, link:{false:0, true:2}, place:{far:0, near:0}};
+const AWARDS = {
+  meadow:{name:"Vole meadow", how:"100 hectares or more of rough grass", why:"Rough grass is where field voles live, and voles are the owls' food.", test:(set, c) => c.grass >= 100,
+    who:["Charles Elton", "1900 to 1991, English ecologist", "He studied why the numbers of voles and other small mammals rise and crash. In 1932 he set up the Bureau of Animal Population at Oxford, and in 1942 he published the book Voles, Mice and Lemmings."]},
+  full:{name:"Full house", how:"three pairs or more in at least 15 of 20 futures", why:"The land now has enough food and enough places to nest.", test:(set) => set.met >= 15},
+  safe:{name:"Safe hands", how:"no more than 1 of 20 futures ends with no pairs", why:"A larger population is rarely wiped out by bad luck.", test:(set) => set.lost <= 1,
+    who:["Georgina Mace", "1953 to 2020, British conservation scientist", "She studied what makes small populations likely to die out. She then led the work that gave the Red List of Threatened Species its rules for judging how close a species is to extinction."]},
+  thrifty:{name:"Thrifty warden", how:"earn Full house with points left over", why:"You spent only on what the owls were short of.", test:(set, c, left) => set.met >= 15 && left > 0},
+  crossing:{name:"Safe crossing", how:"fewer than 5 owls killed on the road in ten years", why:"Tall hedges make owls fly up and over the traffic.", test:(set) => set.road < 5},
+  neighbour:{name:"Good neighbour", how:"link the land, and no more than 1 of 20 futures ends with no pairs", why:"Owls arriving from linked land replace those lost by chance.", test:(set, c) => c.link && set.lost <= 1}
+};
+const STEPS0 = [
+ {key:"p1", play:true, budget:4, controls:["grass","boxes"], awards:["meadow","full","safe","thrifty"], title:"Round 1: a home for owls",
+  brief:"Two pairs of barn owls nest in old barns near Hugglescote. Barn owls eat field voles, and field voles live in rough grass. Spend your points, then run ten years."},
+ {key:"p2", play:true, road:true, budget:5, controls:["grass","boxes","place","screened"], awards:["meadow","full","safe","crossing"], title:"Round 2: the fast road",
+  brief:"A fast road now crosses the land. Lorries kill owls that fly low across it. Tall hedges along the road make owls fly up and over. Different choices win different awards."},
+ {key:"p3", play:true, cut:true, budget:6, controls:["grass","boxes","link"], awards:["meadow","full","safe","thrifty","neighbour"], title:"Round 3: cut off",
+  brief:"New houses surround the land, so young owls no longer arrive from outside. A strip of rough grass and hedges could link the land to its neighbours."}
+];
+const playChoice = (st) => S.play[st.key] || (S.play[st.key] = {grass:25, boxes:0, place:"far", screened:false, link:false});
+const playO = (st) => { const c = playChoice(st); return {grass:c.grass, boxes:c.boxes, place:c.place, road:!!st.road, screened:!!st.road && c.screened, imm:st.cut ? c.link : true}; };
+const spent = (st, c) => st.controls.reduce((t, k) => t + COST[k][c[k]], 0);
+const LEVELS = [
+ {name:"Level 1", short:"What limits a population", lead:"Level 1: what decides how many barn owls the land can support?", steps:null,
+  end:`<strong>You have reached the end of Level 1.</strong> Level 2 switches chance on: the same land no longer gives the same result every time.`, next:1},
+ {name:"Level 2", short:"Chance", lead:"Level 2: the same land, run again. How much does chance matter?", steps:STEPS2,
+  end:`<strong>You have reached the end of Level 2.</strong> More levels are planned: counting voles, then competition and energy transfer. They are not built yet.`},
+ {name:"Play", short:"Be the warden", lead:"Can you fill the land around Hugglescote with barn owls?", steps:STEPS0}
+];
+const LEVEL_ORDER = [2, 0, 1]; // Play is shown first and is where a new visitor starts
+LEVELS[0].steps = STEPS1;
+let STEPS = STEPS1;
+const LABELS = {
+  grass:{lab:"Rough grass on the map", help:"1 hectare is a square 100 m by 100 m.", choices:[[25,"25 hectares"],[50,"50 hectares"],[100,"100 hectares"],[150,"150 hectares"]]},
+  boxes:{lab:"Nest boxes", choices:[[0,"None"],[4,"4"],[6,"6"]]},
+  place:{lab:"Where the nest boxes are", choices:[["far","2 km or more from the road"],["near","Beside the road"]]},
+  road:{lab:"The fast road", choices:[[false,"Not built"],[true,"Open"]]},
+  screened:{lab:"Screening: tall hedges or trees along the road", choices:[[false,"None"],[true,"Both sides"]]},
+  link:{lab:"Link to neighbouring land: a strip of rough grass and hedges", choices:[[false,"None"],[true,"Linked"]]}
+};
+const STORE = "narajos-barn-owls-v1";
+const FRESH = () => ({level:2, at:[0, 0, 0], play:{}, tries:{}, pran:{}, awards:{}, step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
+let S = FRESH();
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); $("save-warning").hidden = true; } catch (e) { $("save-warning").hidden = false; } }
+function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textContent = t; }, 30); }
+let cur = null, timer = null;
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const memo = new Map();
+function sim(o, runs = 300){ const k = JSON.stringify([o.grass, o.boxes, o.place, !!o.road, !!o.screened, runs]);
+  if (!memo.has(k)) memo.set(k, simulate(scenario(o), runs)); return memo.get(k); }
+function describe(o){ return `${o.grass} hectares, ${o.boxes ? o.boxes + " boxes" : "no boxes"}` + (o.road ? (o.screened ? ", road screened" : ", road open") + (o.boxes ? (o.place === "near" ? ", boxes beside it" : "") : "") : ""); }
+function settingsFor(st){
+  const o = {grass:S.grass, boxes:S.boxes, place:S.place, road:st.free ? S.road : !!st.road, screened:S.screened};
+  if (st.fixed) Object.assign(o, st.fixed);
+  if (!o.road) { o.screened = false; o.place = "far"; }
+  return o;
+}
+const qDone = (q) => { const a = S.qa[q.id]; return !!(a && (a.right || a.shown)); };
+const stepDone = (st) => st.play ? !!S.pran[st.key] : st.qs && st.qs.every(qDone);
+
+function renderSteps(){
+  $("levels").innerHTML = LEVEL_ORDER.map((i) => [LEVELS[i], i]).map(([L, i]) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}">${L.name}: ${L.short}</button>`).join("");
+  $("lead").textContent = LEVELS[S.level].lead;
+  $("steps").innerHTML = STEPS.map((st, i) => `<button type="button" data-step="${i}" class="${stepDone(st) ? "done" : ""}" ${i === S.step ? 'aria-current="step"' : ""}>${st.free ? "Explore" : st.quiz ? "Apply" : i + 1}</button>`).join("");
+}
+function orderFor(id, n){ // a fixed shuffle for each question, so the correct answer is not always in the same place
+  let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const r = rngFrom(h), a = Array.from({length:n}, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const ot = (x, c) => typeof x[0] === "function" ? x[0](c) : x[0];
+function radios(name, q, opts, chosen, order){
+  return `<fieldset><legend>${esc(q)}</legend>${(order || opts.map((_, i) => i)).map((i) => `<label class="bo-opt"><input type="radio" id="${name}-${i}" name="${name}" value="${i}" ${chosen === i ? "checked" : ""}><span>${esc(opts[i])}</span></label>`).join("")}</fieldset>`;
+}
+function renderPlay(st){
+  const c = playChoice(st), o = playO(st), left = st.budget - spent(st, c);
+  let h = `<h2 id="task-h" tabindex="-1">${st.title}</h2><p>${st.brief}</p><p class="goal"><strong>Goal:</strong> three pairs or more.</p>`;
+  h += `<div class="scene">${sceneSVG(o, 2)}</div>${motionBtn()}`;
+  h += `<p class="points" id="points"><strong>Points left: ${left}</strong> of ${st.budget}</p><div class="controls">`;
+  for (const k of st.controls) { const L = LABELS[k];
+    h += `<div class="ctl"><span class="lab" id="pl-${k}">${L.lab}</span><div class="seg" role="group" aria-labelledby="pl-${k}">` + L.choices.map(([v, t]) => { const cost = COST[k][v], extra = cost - COST[k][c[k]];
+      return `<button type="button" data-pset="${k}" data-val="${v}" aria-pressed="${c[k] === v}"${extra > left ? ` aria-disabled="true"` : ""}>${t}${k === "place" ? "" : ` · ${cost} ${cost === 1 ? "point" : "points"}`}</button>`; }).join("") + `</div></div>`; }
+  h += `</div><div class="row"><button type="button" class="btn" id="run">Run 10 years</button></div>`;
+  $("task").innerHTML = h;
+}
+function runPlay(quiet){
+  if (playing) return;
+  const st = STEPS[S.step], c = playChoice(st), o = playO(st), fresh = quiet !== true && quiet !== "shown";
+  if (fresh) S.tries[st.key] = (S.tries[st.key] || 0) + 1;
+  S.pran[st.key] = true; cur = {o, R:null};
+  if (fresh && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(o, 400, "One possible future: ten years on your land", () => runPlay("shown")); }
+  const set = chanceSet(o, 400), left = st.budget - spent(st, c), had = Object.assign({}, S.awards);
+  const won = st.awards.filter((id) => AWARDS[id].test(set, c, left)); if (quiet !== true) won.forEach((id) => { S.awards[id] = true; });
+  for (const id of ["scene", "scenecap"]) $(id).hidden = false; $("mapbox").hidden = true; $("worked").hidden = true;
+  const used = Math.min(set.runs[0].last, 2 + o.boxes);
+  $("scene").innerHTML = sceneSVG(o, used); $("scenecap").textContent = `Year 10 of the first future: ${used} of ${2 + o.boxes} nest sites in use.`;
+  $("result-h").textContent = `Attempt ${S.tries[st.key] || 1}: your land in 20 possible futures`;
+  $("headline").innerHTML = `Three pairs or more in <strong>${set.met} of 20</strong> futures (${pct(set.met, 20)}%)`;
+  let h = `<ul class="res"><li>Ended with no pairs: <strong>${set.lost} of 20</strong> futures (${pct(set.lost, 20)}%)</li>` + (st.road ? `<li>Owls killed on the road in ten years: <strong>about ${Math.round(set.road)}</strong></li>` : "") + `<li>Mean: <strong>${f1(set.mean)}</strong> pairs</li></ul>`;
+  h += `<h3 class="aw-h">Awards this round: ${won.length} of ${st.awards.length}</h3><ul class="awards">` + st.awards.map((id) => { const A = AWARDS[id], got = won.includes(id);
+    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span> <strong>${A.name}</strong>${got ? (had[id] ? "" : ` <span class="pill yes">New</span>`) + `<br>${A.why}` + (A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : "") : `<br>To earn it: ${A.how}.`}</li>`; }).join("") + `</ul>`;
+  const all = Object.keys(AWARDS), mine = all.filter((id) => S.awards[id]);
+  h += `<p class="note">Your collection: ${mine.length} of ${all.length} awards${mine.length ? " (" + mine.map((id) => AWARDS[id].name).join(", ") + ")" : ""}. Change your spending and run again to try for others.</p>`;
+  h += `<div class="row">` + (S.step < STEPS.length - 1 ? `<button type="button" class="btn" data-step="${S.step + 1}">Next round</button>` : `<button type="button" class="btn" data-level="0">Level 1: find out why it works</button>`) + `</div>`;
+  $("compare").innerHTML = h;
+  $("chart").innerHTML = dotPlot([Object.assign({lab:"Each dot is one possible future"}, set)]);
+  $("chartlegend").innerHTML = `<span>● one future</span><span>▲ mean</span><span>dashed line: the goal, 3 pairs</span>`;
+  $("result").hidden = false; renderSteps(); renderAfter();
+  if (quiet === true) return;
+  save(); say(`Results ready. Three pairs or more in ${set.met} of 20 futures. Awards this round: ${won.length ? won.map((id) => AWARDS[id].name).join(", ") : "none yet"}.`);
+  $("result-h").focus({preventScroll:true});
+  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+/* The scene moves gently. Anyone can stop it; it is already still for reduced motion. */
+const motionBtn = () => `<div class="row motionrow"><button type="button" class="btn ghost" id="motion" aria-pressed="${!!S.still}">${S.still ? "Play movement" : "Pause movement"}</button></div>`;
+function renderTask(){
+  if (STEPS[S.step].play) return renderPlay(STEPS[S.step]);
+  const st = STEPS[S.step], o = settingsFor(st);
+  let h = `<span class="count">${st.free ? "Every control is open" : st.quiz ? "After the five steps" : `Step ${S.step + 1} of 5`}</span><h2 id="task-h" tabindex="-1">${esc(st.title)}</h2>`;
+  h += st.brief.map((p) => `<p>${p}</p>`).join("");
+  const words = st.words ? `<details class="words"><summary>Words in this step</summary><dl>${st.words.map((w) => `<dt>${esc(w)}</dt><dd>${esc(WORDS[w])}</dd>`).join("")}</dl></details>` : "";
+  if (st.quiz) { $("task").innerHTML = h + words; return; }
+  if (st.goalText) h += `<p><strong>${esc(st.goalText)}</strong></p>`;
+  h += words;
+  if (st.predict) h += radios("pred", "Predict: " + st.predict.q + ` Then press “${st.runLabel || "Run 10 years"}” to check.`, st.predict.opts, S.pred[st.key]);
+  if (st.chance) {
+    if (st.chance === "single" || st.scene) h += `<div class="scene">${sceneSVG(L2, 2)}</div>${motionBtn()}<p class="note">Before each run: a pair of owls in each barn, and 6 empty nest boxes.</p>`;
+    h += `<div class="controls"><div class="fixed">${st.chance === "single" ? "Set-up for every run: 100 hectares, 6 boxes, plus the two old barns." : "Each set is 20 runs of ten years. " + (st.sets.length > 1 ? "Sets: " + st.sets.map((t) => esc(t[1])).join("; ") + "." : "Set-up: 100 hectares, 6 boxes, plus the two old barns.")}</div></div>`;
+    h += `<div class="row"><button type="button" class="btn" id="run">${st.runLabel}</button></div><div id="hintout"></div>`;
+    $("task").innerHTML = h; return;
+  }
+  h += `<div class="scene">${sceneSVG(o, 2)}</div>${motionBtn()}<p class="note">Before: a pair of owls in each barn${o.boxes ? `, and ${o.boxes} empty nest boxes` : ""}.${o.road ? (o.screened ? " The road is screened by tall hedges." : " The road is open.") : ""}</p>`;
+  let ctl = "";
+  for (const c of st.controls) {
+    if ((c === "place" || c === "screened") && !o.road) continue;
+    if (c === "place" && !o.boxes) continue;
+    ctl += `<div><div class="lab" id="lab-${c}">${LABELS[c].lab}</div><div class="seg" role="group" aria-labelledby="lab-${c}">` +
+      LABELS[c].choices.map(([v, t]) => `<button type="button" data-set="${c}" data-val="${v}" aria-pressed="${String(o[c]) === String(v)}">${t}</button>`).join("") + `</div>` +
+      (LABELS[c].help ? `<div class="note">${LABELS[c].help}</div>` : "") + `</div>`;
+  }
+  if (!st.controls.includes("grass") || !st.controls.includes("boxes")) ctl = `<div class="fixed">Set-up: ${esc(describe(Object.assign({}, o, {road:false})))}, plus the two old barns.</div>` + ctl;
+  h += `<div class="controls">${ctl}</div><div class="row"><button type="button" class="btn" id="run">Run 10 years</button>`;
+  if (st.goal) h += `<button type="button" class="btn ghost" id="hint">Hint</button>`;
+  h += `</div><div id="hintout"></div>`;
+  $("task").innerHTML = h;
+}
+
+/* ---- questions: one at a time, with feedback written for each option ---- */
+function context(st){
+  if (S.level === 1) { const c = {a:setOf("a"), a2:setOf("a2"), big:setOf("big"), small:setOf("small"), cut:setOf("cut")};
+    c.runs = SINGLE_SEEDS.slice(0, S.runs.again || 0).map((sd) => chanceRun(L2, sd).avg);
+    c.d1 = Math.abs(r1(c.a.mean) - r1(c.a2.mean)).toFixed(1); c.d2 = (r1(c.big.mean) - r1(c.a.mean)).toFixed(1); return c; }
+  const c = {o: cur ? cur.o : settingsFor(st), now: cur ? cur.R.avg : 0, base: sim({grass:25, boxes:0, place:"far"}).avg};
+  if (st.table === "grass") c.t = [[25,0],[25,6],[150,0],[150,6]].map(([g, b]) => sim({grass:g, boxes:b, place:"far"}).avg);
+  if (st.table === "road") { const g = c.o.grass, b = c.o.boxes || 6;
+    c.t = [["far",false],["near",false],["far",true],["near",true]].map(([p, s]) => sim({grass:g, boxes:b, place:p, road:true, screened:s}).roadTotal);
+    c.tp = [["far",false],["near",false],["far",true],["near",true]].map(([p, s]) => sim({grass:g, boxes:b, place:p, road:true, screened:s}).avg);
+    const open = sim({grass:g, boxes:b, place:"far", road:true, screened:false}); c.young = 10 * open.youngTotal / Math.max(open.roadTotal, 0.01); }
+  if (cur) { const hi = [], lo = []; ENV.forEach((e, i) => { if (e.v > 2) hi.push(cur.R.chicks[i]); if (e.v < 0.5) lo.push(cur.R.chicks[i]); });
+    c.hi = hi.reduce((a, b) => a + b, 0) / hi.length; c.lo = lo.reduce((a, b) => a + b, 0) / lo.length; }
+  return c;
+}
+function tableFor(st, c){
+  if (st.table === "grass") return `<p><strong>Four set-ups compared</strong> (average pairs over the last four years)</p><div class="wide" tabindex="0" role="region" aria-label="Four set-ups compared"><table>
+    <tr><th>Rough grass</th><th>Two barns only</th><th>Barns and 6 boxes</th></tr>
+    <tr><th>25 hectares</th><td>${f1(c.t[0])}</td><td>${f1(c.t[1])}</td></tr>
+    <tr><th>150 hectares</th><td class="hot">${f1(c.t[2])}</td><td>${f1(c.t[3])}</td></tr></table></div>`;
+  if (st.table === "road") return `<p><strong>Four set-ups compared</strong> (owls killed on the road in ten years)</p><div class="wide" tabindex="0" role="region" aria-label="Four set-ups compared"><table>
+    <tr><th>Screening</th><th>Boxes 2 km or more away</th><th>Boxes beside the road</th></tr>
+    <tr><th>None</th><td>${c.t[0].toFixed(0)}</td><td>${c.t[1].toFixed(0)}</td></tr>
+    <tr><th>Both sides</th><td>${c.t[2].toFixed(0)}</td><td>${c.t[3].toFixed(0)}</td></tr></table></div>`;
+  return "";
+}
+function renderAfter(){
+  const st = STEPS[S.step], box = $("after"); clearTimeout(timer);
+  if (st.play) { box.innerHTML = ""; box.hidden = true; return; }
+  box.hidden = false;
+  if (st.free || (!st.quiz && !S.ran[st.key])) { box.hidden = true; return; }
+  const left = st.minRuns ? st.minRuns - (S.runs[st.key] || 0) : 0;
+  const need = left > 0 ? `Run it ${left} more ${left === 1 ? "time" : "times"}. Each run is different.` : st.need && cur ? st.need(cur.o) : "";
+  if (need) { box.innerHTML = `<div class="fb no">${esc(need)}</div>`; box.hidden = false; return; }
+  const c = context(st), i = st.qs.findIndex((q) => !qDone(q));
+  let h = "";
+  if (i >= 0) {
+    const q = st.qs[i], a = S.qa[q.id] || {};
+    h += (i === 0 ? tableFor(st, c) : "") + `<span class="count"><strong>Question ${i + 1} of ${st.qs.length}</strong></span>`;
+    h += radios("q", q.q(c), q.opts.map((x) => ot(x, c)), a.pick, orderFor(q.id, q.opts.length));
+    h += `<div class="row"><button type="button" class="btn" id="check">Check</button><button type="button" class="btn ghost" id="qhint">Hint</button><button type="button" class="btn ghost" id="reteach">Reteach</button>`;
+    const ready = !!a.hintAt && Date.now() - a.hintAt >= 10000;   // Show answer comes 10 seconds after Hint is opened, with no countdown
+    h += `<button type="button" class="btn ghost" id="show"${ready ? "" : " hidden"}>Show answer</button>`;
+    if (a.hintAt && !ready) timer = setTimeout(() => { const b = $("show"); if (b && b.hidden) { b.hidden = false; say("Show answer is available."); } }, 10000 - (Date.now() - a.hintAt) + 50);
+    h += `</div>`;
+    if (a.checked && a.pick !== undefined && !q.opts[a.pick][1]) { const fb = q.opts[a.pick][2];
+      h += `<div class="fb no" id="fb" tabindex="-1"><strong>Not yet.</strong> ${esc(typeof fb === "function" ? fb(c) : fb)} Try again: choose another answer.</div>`; }
+    if (a.hintAt) h += `<div class="help"><strong>Hint.</strong> ${esc(q.hint)}</div>`;
+    if (a.reteach) h += `<div class="help"><strong>Reteach.</strong> ${esc(q.reteach)}</div>`;
+  } else {
+    const q = st.qs[st.qs.length - 1];
+    h += `<span class="count">Answers checked: ${st.qs.length} of ${st.qs.length}</span>`;
+    if (st.idea) h += `<div class="idea"><b>Key idea: ${esc(st.idea[0])}</b>${esc(st.idea[1])}</div>`;
+    if (st.extra) h += st.extra;
+    if (st.quiz) h += `<div class="fb">${LEVELS[S.level].end}</div>` + (LEVELS[S.level].next ? `<div class="row"><button type="button" class="btn" data-level="${LEVELS[S.level].next}">Go to ${LEVELS[LEVELS[S.level].next].name}</button></div>` : "");
+    else h += `<div class="row"><button type="button" class="btn" id="next">${S.step === 4 ? "Continue to Apply the ideas" : "Continue to step " + (S.step + 2)}</button></div>`;
+  }
+  const lastQ = i > 0 ? st.qs[i - 1] : (i < 0 ? st.qs[st.qs.length - 1] : null), la = lastQ && S.qa[lastQ.id];
+  if (la && S.justDone === lastQ.id) { const r = lastQ.opts.find((x) => x[1]), fb = typeof r[2] === "function" ? r[2](c) : r[2];
+    const praise = la.shown ? "<strong>Answer shown.</strong>" : (window.KeystoneFeedback ? KeystoneFeedback.markup("correct", {key: lastQ.id, animate: S.fresh === lastQ.id}) : "<strong>Correct!</strong>");
+    h = `<div class="fb" id="fb" tabindex="-1">${praise} ${esc(ot(r, c))}. ${esc(fb)}</div>` + h; S.fresh = null; }
+  box.innerHTML = h; box.hidden = false;
+}
+
+/* ============================== drawing ============================== */
+function drawMap(o, sc, R){
+  $("map").innerHTML = mapSVG(o, sc, R);
+  $("maplegend").innerHTML = `<span><svg width="22" height="18" viewBox="0 0 22 18"><path d="M3,16 V8 L11,2 L19,8 V16 Z" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="2"/></svg>old barn</span>` +
+    (sc.boxes.length ? `<span><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="2" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="2"/><circle cx="9" cy="8" r="2.5" fill="#1D2A2E"/></svg>nest box</span>` : "") +
+    `<span><svg width="20" height="20" viewBox="0 0 20 20">${owlFace(10, 10, 8)}</svg>a pair nests here in most years</span>` +
+    `<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="#2F6B2A" stroke-width="5" stroke-linecap="round"/><line x1="2" y1="5" x2="24" y2="5" stroke="#9BD64E" stroke-width="3" stroke-linecap="round"/></svg>rough grass along field edges</span>` +
+    `<span>Simplified map. Places are in roughly their real positions.</span>`;
+}
+function drawChart(R, showChicks, showGoal, prev){
+  const W = 340, L = 34, Rt = 8, pw = (W - L - Rt) / 10, x = (i) => L + pw * (i + 0.5);
+  const pmax = Math.max(4, Math.ceil(Math.max(...R.pairs, ...(prev || [0])))), cmax = Math.max(6, Math.ceil(Math.max(...R.chicks) / 5) * 5);
+  const h1 = 96, y1 = 22, h2 = 80, y2 = y1 + h1 + 62, H = showChicks ? y2 + h2 + 58 : y1 + h1 + 30;
+  const py = (v) => y1 + h1 - (v / pmax) * h1, cy = (v) => y2 + h2 - (v / cmax) * h2;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of pairs of owls in each of ten years${showChicks ? ", and chicks fledged each year" : ""}">`;
+  s += `<text x="0" y="12" font-size="12" font-weight="700">Pairs of owls each year</text>`;
+  for (let v = 0; v <= pmax; v += pmax > 5 ? 2 : 1) s += `<line x1="${L}" x2="${W - Rt}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${py(v) + 4}" font-size="10" text-anchor="end">${v}</text>`;
+  s += `<rect x="${x(6) - pw / 2}" y="${y1}" width="${pw * 4}" height="${h1}" fill="var(--owl)" opacity="0.10"/><text x="${x(7.5)}" y="${y1 + 11}" font-size="9" text-anchor="middle">last four years</text>`;
+  if (showGoal) s += `<line x1="${L}" x2="${W - Rt}" y1="${py(3)}" y2="${py(3)}" stroke="var(--good)" stroke-dasharray="5 4"/>`;
+  if (prev) s += `<polyline fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4" points="${prev.map((v, i) => `${x(i)},${py(v)}`).join(" ")}"/>`;
+  s += `<polyline fill="none" stroke="var(--owl)" stroke-width="3" stroke-linejoin="round" points="${R.pairs.map((v, i) => `${x(i)},${py(v)}`).join(" ")}"/>`;
+  R.pairs.forEach((v, i) => { s += `<circle cx="${x(i)}" cy="${py(v)}" r="${i === 9 ? 5 : 3.5}" fill="var(--owl)" stroke="var(--surface)" stroke-width="1.5"/><text x="${x(i)}" y="${y1 + h1 + 14}" font-size="10" text-anchor="middle">${i + 1}</text>`; });
+  s += `<text x="0" y="${y1 + h1 + 14}" font-size="9">year</text>`;
+  if (showChicks) {
+    s += `<text x="0" y="${y2 - 10}" font-size="12" font-weight="700">Chicks fledged each year</text>`;
+    for (let v = 0; v <= cmax; v += cmax > 15 ? 10 : 5) s += `<line x1="${L}" x2="${W - Rt}" y1="${cy(v)}" y2="${cy(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${cy(v) + 4}" font-size="10" text-anchor="end">${v}</text>`;
+    R.chicks.forEach((v, i) => { const lv = ENV[i].v > 2 ? "high" : ENV[i].v < 0.5 ? "low" : "avg";
+      const col = lv === "high" ? "var(--high)" : lv === "low" ? "var(--low)" : "var(--muted)";
+      s += `<rect x="${x(i) - pw * 0.32}" y="${cy(v)}" width="${pw * 0.64}" height="${Math.max(0, y2 + h2 - cy(v))}" rx="2" fill="${col}" opacity="${lv === "low" ? 0.5 : 1}"/>`;
+      s += `<text x="${x(i)}" y="${y2 + h2 + 14}" font-size="10" text-anchor="middle">${i + 1}</text>`;
+      s += `<text x="${x(i)}" y="${y2 + h2 + 28}" font-size="9" text-anchor="middle" font-weight="${lv === "avg" ? 400 : 700}">${lv === "high" ? "many" : lv === "low" ? "few" : "avg"}</text>`;
+      if (ENV[i].w !== "ordinary") s += `<text x="${x(i)}" y="${y2 + h2 + 41}" font-size="9" text-anchor="middle">${ENV[i].w}</text>`; });
+    s += `<text x="0" y="${y2 + h2 + 14}" font-size="9">year</text><text x="0" y="${y2 + h2 + 28}" font-size="9">voles</text><text x="0" y="${y2 + h2 + 41}" font-size="9">winter</text>`;
+  }
+  $("chart").innerHTML = s + `</svg>`;
+  $("chartlegend").innerHTML = (prev ? `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/></svg>your last run</span>` : "") +
+    (showGoal ? `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="var(--good)" stroke-width="2" stroke-dasharray="5 4"/></svg>goal: 3 pairs</span>` : "") +
+    (showChicks ? `<span><i class="sw" style="background:var(--high)"></i>many voles</span><span><i class="sw" style="background:var(--muted)"></i>average</span><span><i class="sw" style="background:var(--low);opacity:.5"></i>few voles</span>` : "");
+  $("table").innerHTML = `<table><tr><th>Year</th>${R.pairs.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr>` +
+    `<tr><th>Voles</th>${ENV.map((e) => `<td>${e.v > 2 ? "many" : e.v < 0.5 ? "few" : "avg"}</td>`).join("")}</tr>` +
+    `<tr><th>Winter</th>${ENV.map((e) => `<td>${e.w}</td>`).join("")}</tr>` +
+    `<tr><th>Pairs</th>${R.pairs.map((v) => `<td>${v.toFixed(1)}</td>`).join("")}</tr>` +
+    `<tr><th>Chicks</th>${R.chicks.map((v) => `<td>${v.toFixed(1)}</td>`).join("")}</tr>` +
+    `<tr><th>Road deaths</th>${R.road.map((v) => `<td>${v.toFixed(1)}</td>`).join("")}</tr></table>`;
+}
+function dotPlot(sets){ // one row for each set; each dot is one run
+  const W = 340, L = 12, Rt = 12, rowH = 78, x = (v) => L + (W - L - Rt) * v / 8, H = sets.length * rowH + 30;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plots. ${sets.map((t) => `${t.lab}: mean ${f1(t.mean)} pairs, lowest ${q2(t.min)}, highest ${q2(t.max)}`).join(". ")}.">`;
+  sets.forEach((t, k) => { const y0 = k * rowH, base = y0 + rowH - 14, count = {};
+    let tall = 1; t.avgs.forEach((v) => { count[v] = (count[v] || 0) + 1; tall = Math.max(tall, count[v]); });
+    const gap = Math.min(9, 40 / tall), seen = {};
+    s += `<text x="${L}" y="${y0 + 13}" font-size="11" font-weight="700">${esc(t.lab)}</text>`;
+    s += `<line x1="${x(3)}" x2="${x(3)}" y1="${y0 + 20}" y2="${base}" stroke="var(--good)" stroke-dasharray="5 4"/><line x1="${L}" x2="${W - Rt}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+    t.avgs.forEach((v) => { seen[v] = (seen[v] || 0) + 1; s += `<circle cx="${x(v)}" cy="${base - 5 - (seen[v] - 1) * gap}" r="4" fill="var(--owl)" stroke="var(--surface)" stroke-width="1"/>`; });
+    s += `<path d="M${x(t.mean)},${base + 2} l-5,9 h10 z" fill="var(--ink)"/>`; });
+  const ay = sets.length * rowH;
+  for (let v = 0; v <= 8; v++) s += `<text x="${x(v)}" y="${ay + 10}" font-size="10" text-anchor="middle">${v}</text>`;
+  return s + `<text x="${W / 2}" y="${ay + 25}" font-size="10" text-anchor="middle">pairs (average over the last four years of a run)</text></svg>`;
+}
+/* Level 2, single runs: the ten years play as a short time-lapse before the result is shown.
+   It is skipped for anyone who asks their device for reduced motion, and has a Skip button. */
+let playing = null;
+function stopPlay(){ if (playing) { clearTimeout(playing.t); playing = null; $("after").hidden = false; } }
+function weatherSVG(w){
+  if (w !== "hard" && w !== "wet") return "";
+  const r = rngFrom(w === "hard" ? 5 : 9); let s = `<svg class="wx" viewBox="0 0 360 224" aria-hidden="true"><defs><linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8EA"/></linearGradient></defs>`;
+  if (w === "hard") { // blue cold light, drifts of snow over the grass, snow on the far hills, and falling flakes of different sizes
+    s += `<rect width="360" height="224" fill="#B7CCE6" opacity="0.26"/><path d="M0,114 C70,108 150,116 230,110 C290,106 330,112 360,109 L360,124 L0,124 Z" fill="#F2F6FB" opacity="0.6"/>`;
+    s += `<path d="M0,176 C40,166 90,172 140,168 C200,163 250,174 300,167 C330,163 348,168 360,166 L360,224 L0,224 Z" fill="url(#gSnow)" opacity="0.9"/><path d="M0,198 C60,188 110,196 170,191 C230,186 290,197 360,189 L360,224 L0,224 Z" fill="#FFFFFF" opacity="0.92"/><g class="fall">`;
+    for (let i = 0; i < 70; i++) s += `<circle cx="${(r() * 360).toFixed(0)}" cy="${(r() * 230 - 24).toFixed(0)}" r="${(0.7 + r() * 1.9).toFixed(1)}" fill="#fff" opacity="${(0.55 + r() * 0.4).toFixed(2)}"/>`; }
+  else { // a dark wet evening: heavy sky, slanting rain, and puddles catching the last light
+    s += `<rect width="360" height="224" fill="#141D28" opacity="0.36"/><rect width="360" height="70" fill="#0E151D" opacity="0.25"/>`;
+    for (const [x, y, w2] of [[70, 208, 26], [190, 214, 34], [296, 206, 22]]) s += `<ellipse cx="${x}" cy="${y}" rx="${w2}" ry="3.2" fill="#8FA9C4" opacity="0.5"/><ellipse cx="${x - 4}" cy="${y - 0.6}" rx="${w2 * 0.45}" ry="1" fill="#E6EEF6" opacity="0.6"/>`;
+    s += `<g class="fall">`;
+    for (let i = 0; i < 90; i++) { const x = r() * 390, y = r() * 230 - 24, len = 10 + r() * 8; s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - len * 0.32).toFixed(0)}" y2="${(y + len).toFixed(0)}" stroke="#D5E6F2" stroke-width="${(0.7 + r() * 0.6).toFixed(1)}" opacity="${(0.35 + r() * 0.4).toFixed(2)}"/>`; } }
+  return s + `</g></svg>`;
+}
+function playRun(o, seed, heading, done){
+  const r = chanceRun(o, seed), env = chanceEnv(seed), beats = [], sitesN = 2 + o.boxes;
+  env.forEach((e, y) => { beats.push({y, winter:false}); if (e.w !== "ordinary") beats.push({y, winter:true}); });
+  for (const id of ["scene", "scenecap"]) $(id).hidden = false; $("mapbox").hidden = true; $("worked").hidden = true;
+  $("result-h").textContent = heading;
+  $("headline").innerHTML = ""; $("chart").innerHTML = ""; $("chartlegend").innerHTML = ""; $("after").hidden = true;
+  $("compare").innerHTML = `<div class="row"><button type="button" class="btn ghost" id="skip">Skip to the result</button></div>`;
+  $("result").hidden = false; playing = {done}; let i = 0;
+  const frame = () => { if (!playing) return;
+    if (i >= beats.length) { playing = null; $("after").hidden = false; return done(); }
+    const b = beats[i++], e = env[b.y], lv = e.v > 2 ? "many" : e.v < 0.5 ? "few" : "an average number of", pr = r.pairs[b.y], ch = r.chicks[b.y];
+    $("scene").innerHTML = sceneSVG(o, Math.min(pr, sitesN), b.winter ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (b.winter ? weatherSVG(e.w) : "");
+    $("scenecap").textContent = b.winter ? `Winter after year ${b.y + 1}: ${e.w === "hard" ? "hard. Snow hides the voles." : "wet. Owls cannot hunt well in rain."}`
+      : `Year ${b.y + 1} of 10: ${lv} voles. ${pr} ${pr === 1 ? "pair" : "pairs"}, ${ch} ${ch === 1 ? "chick" : "chicks"} fledged.`;
+    playing.t = setTimeout(frame, b.winter ? 1000 : 1150); };
+  frame(); say(`${heading}. Playing year by year. Skip to the result is available.`);
+  $("result").scrollIntoView({block:"start", behavior:"smooth"});
+}
+function runChance(quiet){
+  if (playing) return;
+  const st = STEPS[S.step], single = st.chance === "single";
+  if (single && quiet !== true && quiet !== "shown") { if ((S.runs[st.key] || 0) >= SINGLE_SEEDS.length) { say("You have used all eight runs."); return; } S.runs[st.key] = (S.runs[st.key] || 0) + 1; }
+  cur = {o:L2, R:null}; S.ran[st.key] = true; S.justDone = null;
+  if (single && quiet !== true && quiet !== "shown" && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(L2, SINGLE_SEEDS[S.runs[st.key] - 1], `Run ${S.runs[st.key]}: ten years on this land`, () => runChance("shown")); }
+  const c = context(st), n = S.runs[st.key] || 0; let cmp = "", spoken = "";
+  const shown = (!single || n >= st.minRuns) && st.predict && S.pred[st.key] !== undefined;
+  if (shown) cmp += `<p class="cmp">You predicted: ${esc(st.predict.opts[S.pred[st.key]])}. ${S.pred[st.key] === st.predict.right ? "That matches the result." : "The result is different. The questions below help you work out why."}</p>`;
+  for (const id of ["scene", "scenecap"]) $(id).hidden = !single; $("mapbox").hidden = true; $("worked").hidden = true;
+  if (single) { const r = chanceRun(L2, SINGLE_SEEDS[n - 1]), before = n > 1 ? chanceRun(L2, SINGLE_SEEDS[n - 2]) : null;
+    $("result-h").textContent = "What happened in ten years";
+    $("headline").innerHTML = `Run ${n}: this land supported about <strong>${q2(r.avg)}</strong> ${r.avg === 1 ? "pair" : "pairs"}` + (r.avg >= 3 ? `<span class="pill yes">Goal met</span>` : `<span class="pill not">Goal not met</span>`);
+    cmp += `<p><strong>Your runs so far</strong> (average pairs over the last four years)</p><ol class="runs">${c.runs.map((v) => `<li>${q2(v)}</li>`).join("")}</ol>`;
+    const used = Math.min(r.last, 8);
+    $("scene").innerHTML = sceneSVG(L2, used); $("scenecap").textContent = `Year 10 of run ${n}: ${used} of 8 nest sites in use. Each owl face marks a nest site used by a pair.`;
+    drawChart({pairs:r.pairs, chicks:r.chicks, road:Array(10).fill(0)}, false, true, before ? before.pairs : null);
+    spoken = `Run ${n} ready. About ${q2(r.avg)} pairs.`;
+  } else { const sets = st.sets.map(([k, lab]) => Object.assign({lab}, setOf(k)));
+    $("result-h").textContent = sets.length > 1 ? "What happened in each set of 20 runs" : "What happened in 20 runs";
+    $("headline").innerHTML = st.head(c);
+    const COL = {mean:["Mean pairs", (t) => f1(t.mean)], lohi:["Lowest and highest", (t) => `${q2(t.min)} and ${q2(t.max)}`], range:["Range", (t) => q2(t.max - t.min)],
+      met:["Goal met", (t) => `${t.met} of 20 (${pct(t.met, 20)}%)`], lost:["Ended with no pairs", (t) => `${t.lost} of 20 (${pct(t.lost, 20)}%)`]}, cols = st.cols || ["mean", "lohi", "range", "met"];
+    cmp += `<div class="wide" tabindex="0" role="region" aria-label="Results for each set of 20 runs"><table><tr><th>Set of 20 runs</th>${cols.map((k) => `<th>${COL[k][0]}</th>`).join("")}</tr>` +
+      sets.map((t) => `<tr><th>${esc(t.lab)}</th>${cols.map((k) => `<td>${COL[k][1](t)}</td>`).join("")}</tr>`).join("") + `</table></div>`;
+    $("chart").innerHTML = dotPlot(sets);
+    $("chartlegend").innerHTML = `<span>● one run</span><span>▲ mean</span><span>dashed line: the goal, 3 pairs</span>`;
+    spoken = "Results ready. " + $("headline").textContent;
+  }
+  $("compare").innerHTML = cmp; $("result").hidden = false; renderAfter(); $("hintout").innerHTML = "";
+  if (quiet === true) return;
+  save(); say(spoken); $("result-h").focus({preventScroll:true});
+  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+function runNow(quiet){
+  if (STEPS[S.step].play) return runPlay(quiet);
+  if (STEPS[S.step].chance) return runChance(quiet);
+  for (const id of ["scene", "scenecap", "mapbox", "worked"]) $(id).hidden = false; $("result-h").textContent = "What happened in ten years";
+  const st = STEPS[S.step], o = settingsFor(st), sc = scenario(o), R = sim(o), prev = quiet === true ? null : S.prev;
+  cur = {o, R}; S.ran[st.key] = true; S.justDone = null;
+  let h = `This land supported about <strong>${f1(R.avg)}</strong> ${Math.abs(R.avg - 1) < 0.05 ? "pair" : "pairs"}`;
+  if (st.goal) h += st.goal(R) ? `<span class="pill yes">Goal met</span>` : `<span class="pill not">Not yet</span>`;
+  if (o.road) h += `<br>Owls killed on the road in ten years: <strong>${R.roadTotal.toFixed(0)}</strong>`;
+  $("headline").innerHTML = h;
+  let c = "";
+  if (st.predict && S.pred[st.key] !== undefined && !st.free) { const ok = S.pred[st.key] === st.predict.right;
+    c += `<p class="cmp">You predicted: ${esc(st.predict.opts[S.pred[st.key]])}. ${st.predict.late ? "You can check this in question 2 below." : ok ? "That matches the result." : "The result is different. The questions below help you work out why."}</p>`; }
+  const same = prev && prev.desc === describe(o);
+  if (prev && !same) c += `<p class="cmp">Last run (${esc(prev.desc)}): ${f1(prev.avg)} pairs. This run: <strong>${f1(R.avg)}</strong> pairs.</p>`;
+  $("compare").innerHTML = c;
+  const used = Math.min(Math.round(R.avg), sc.sites.length);
+  $("scene").innerHTML = sceneSVG(o, used);
+  $("scenecap").textContent = `After ten years: ${used} of ${sc.sites.length} nest sites in use. Each owl face marks a nest site used by a pair.`;
+  drawMap(o, sc, R); $("mapbox").open = !!o.road || !!st.free;
+  drawChart(R, !!st.chicks, !!st.goal, prev && !same ? prev.pairs : null);
+  $("result").hidden = false; renderAfter(); $("hintout").innerHTML = "";
+  if (quiet === true) return;
+  S.prev = {avg:R.avg, pairs:R.pairs.slice(), desc:describe(o)}; save();
+  say(`Result ready. This land supported about ${f1(R.avg)} pairs.`);
+  $("result-h").focus({preventScroll:true});
+  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+function hint(){
+  const st = STEPS[S.step], o = settingsFor(st), base = sim(o), d = st.goal(base) ? "met" : diagnose(o, base);
+  const msg = d === "met" ? "This set-up should meet the goal. Run it and see."
+    : d === "food" ? "Food is in shortest supply. Voles live in rough grass."
+    : d === "nest sites" ? "There is enough food now. The owls are short of places to nest."
+    : d === "the road" ? "The road is killing more owls than anything else. Look at the screening control."
+    : "Nothing is holding the owls back much with this set-up. Run it and check the goal.";
+  $("hintout").innerHTML = `<div class="help"><strong>Hint.</strong> ${msg}</div>`;
+}
+
+/* ============================== events ============================== */
+function go(i){ stopPlay(); S.step = clamp(i, 0, STEPS.length - 1); S.at[S.level] = S.step; if (STEPS[S.step].key === "road") S.road = true;
+  cur = null; S.justDone = null; $("result").hidden = true; renderSteps(); renderTask(); renderAfter(); save();
+  $("task").scrollIntoView({block:"start"}); const h = $("task-h"); if (h) h.focus({preventScroll:true}); }
+function currentQ(){ const st = STEPS[S.step]; return st.qs ? st.qs.find((q) => !qDone(q)) : null; }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.step !== undefined) return go(+b.dataset.step);
+  if (b.dataset.level !== undefined) { S.at[S.level] = S.step; S.level = +b.dataset.level; STEPS = LEVELS[S.level].steps; go(S.at[S.level] || 0);
+    const on = document.querySelector(`#levels button[data-level="${S.level}"]`); if (b.closest("#levels") && on) on.focus({preventScroll:true}); return; }
+  if (b.dataset.set) { let v = b.dataset.val; v = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v; S[b.dataset.set] = v; renderTask(); save();
+    const again = document.querySelector(`button[data-set="${b.dataset.set}"][data-val="${b.dataset.val}"]`); if (again) again.focus({preventScroll:true}); return; }
+  if (b.id === "restart") { $("again").innerHTML = `<span>This clears your answers for this level on this device.</span><button type="button" class="btn" id="restart-yes">Clear and start again</button><button type="button" class="btn ghost" id="restart-no">Cancel</button>`; $("restart-yes").focus(); return; }
+  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; delete S.play[st.key]; delete S.tries[st.key]; delete S.pran[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
+      if (S.level === 0) Object.assign(S, {grass:25, boxes:0, place:"far", road:false, screened:false, prev:null}); save(); go(0); }
+    $("again").innerHTML = `<button type="button" class="btn ghost" id="restart">Start this level again</button>`; return; }
+  if (b.dataset.pset) { const st = STEPS[S.step], c = playChoice(st), k = b.dataset.pset, raw = b.dataset.val, v = raw === "true" ? true : raw === "false" ? false : isNaN(+raw) ? raw : +raw;
+    if (b.getAttribute("aria-disabled") === "true") { say("Not enough points for that. Spend less on something else first."); return; }
+    c[k] = v; save(); renderPlay(st); const again = document.querySelector(`[data-pset="${k}"][data-val="${raw}"]`); if (again) again.focus({preventScroll:true});
+    say(`Points left: ${st.budget - spent(st, c)} of ${st.budget}.`); return; }
+  if (b.id === "motion") { S.still = !S.still; document.body.classList.toggle("still", S.still); b.setAttribute("aria-pressed", S.still); b.textContent = S.still ? "Play movement" : "Pause movement"; save(); return; }
+  if (b.id === "skip") { const d = playing && playing.done; stopPlay(); if (d) d(); return; }
+  if (b.id === "run") return runNow();
+  if (b.id === "hint") return hint();
+  if (b.id === "next") return go(S.step + 1);
+  const q = currentQ(); if (!q) return;
+  const a = S.qa[q.id] = S.qa[q.id] || {};
+  if (b.id === "check") { if (a.pick === undefined) { say("Choose an answer first."); return; } a.checked = true; S.justDone = null; if (q.opts[a.pick][1]) { a.right = true; S.justDone = q.id; S.fresh = q.id; } }
+  if (b.id === "qhint") a.hintAt = a.hintAt || Date.now();
+  if (b.id === "reteach") a.reteach = true;
+  if (b.id === "show") { a.shown = true; S.justDone = q.id; }
+  renderSteps(); renderAfter(); save();
+  const fb = $("fb"); if (fb && (b.id === "check" || b.id === "show")) fb.focus({preventScroll:true});
+  else { const same = $(b.id); if (same) same.focus({preventScroll:true}); }
+});
+document.addEventListener("change", (e) => { const t = e.target, st = STEPS[S.step];
+  if (t.name === "pred") { S.pred[st.key] = +t.value; save(); }
+  if (t.name === "q") { const q = currentQ(); if (q) { const a = S.qa[q.id] = S.qa[q.id] || {}; a.pick = +t.value; a.checked = false; } } });
+function start(){
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (saved && typeof saved.step === "number") { const lv = [0, 1, 2].includes(saved.level) ? saved.level : 0;
+      if (saved.step < LEVELS[lv].steps.length) { S = Object.assign(FRESH(), saved, {level:lv, justDone:null, fresh:null}); STEPS = LEVELS[lv].steps; } } } catch (e) { $("save-warning").hidden = false; }
+  STEPS = LEVELS[S.level].steps;
+  document.body.classList.toggle("still", !!S.still);
+  renderSteps(); renderTask();
+  const st = STEPS[S.step]; if (st.play ? S.pran[st.key] : !st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
+}
+start();
+</script>
+</body>
+</html>

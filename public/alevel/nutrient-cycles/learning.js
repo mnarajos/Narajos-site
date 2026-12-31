@@ -212,8 +212,8 @@
       route: "challenge", concept: "phosphorus", title: "How much more?",
       intro: fungi,
       prompt: "Calculate the percentage increase in labelled phosphorus when hyphae can pass. Give your answer to the nearest whole number.", unitLabel: "%", kind: "number", answer: 67, tolerance: 0.5,
-      hints: ["(2.0 − 1.2) ÷ 1.2 × 100."],
-      correct: "(2.0 − 1.2) ÷ 1.2 × 100 = 67%.", retry: "Divide the increase by the value without hyphae, then multiply by 100.",
+      hints: ["⟦2.0 − 1.2|1.2⟧ × 100."],
+      correct: "⟦2.0 − 1.2|1.2⟧ × 100% = 67%.", retry: "Divide the increase by the value without hyphae, then multiply by 100.",
       model: "67%.", next: "challenge-p-explain"
     },
     "challenge-p-explain": {
@@ -237,8 +237,8 @@
       route: "challenge", concept: "fertil", title: "Calculate the gain",
       intro: yieldTable,
       prompt: "Calculate the percentage increase in yield with nitrate fertiliser.", unitLabel: "%", kind: "number", answer: 40, tolerance: 0.05,
-      hints: ["(8.4 − 6.0) ÷ 6.0 × 100."],
-      correct: "(8.4 − 6.0) ÷ 6.0 × 100 = 40%.", retry: "Divide the increase by the yield without fertiliser, then multiply by 100.",
+      hints: ["⟦8.4 − 6.0|6.0⟧ × 100."],
+      correct: "⟦8.4 − 6.0|6.0⟧ × 100% = 40%.", retry: "Divide the increase by the yield without fertiliser, then multiply by 100.",
       model: "40%.", next: "challenge-f-leach"
     },
     "challenge-f-leach": {

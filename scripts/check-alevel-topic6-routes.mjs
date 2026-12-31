@@ -6,7 +6,7 @@ import {servePublic} from './browser-test-site.mjs';
 const ids = 'tropisms taxes reflex pacinian eye heartrate hrcontrol resting actionpot speed synapse summation muscle sliding sliding2 fibres homeo glucose secondmsg diabetes glucal kidney loop adh'.split(' ');
 const {server, base} = await servePublic();
 const course = base + '/alevel/';
-const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const errors = [];
 async function openPage(width) {
   const page = await browser.newPage({viewport:{width, height:850}, reducedMotion:'reduce'});
@@ -73,7 +73,7 @@ try {
   assert.match(await page.locator('#psg').textContent(), /0\.1 seconds as the lobes snap/, 'flytrap timing remains and the passage describes the snap');
   for (const [hash, evidence] of [
     ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
-    ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],
+    ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock =\s*final volume\s*dilution factor/i],
     ['#practice-nerve', /speed and frequency/i], ['#practical-10', /choice chamber/i], ['#practical-11', /calibration/i],
     ['#exam-passages', /passage/i]
   ]) {
@@ -129,12 +129,12 @@ try {
     const assignment='independent-practice/glucose-evidence/#liver';
     await p.locator('.lesson-more a[href="/alevel/'+assignment+'"]').press('Enter');
     await p.waitForURL(course+assignment);
-    const signalling=p.locator('section[aria-labelledby="liver"]');
-    const review=signalling.getByLabel('Review answer to question 5',{exact:true});
-    assert.equal(await review.evaluate(node=>node.parentElement.open),false);
-    await review.press('Enter');
-    assert(await review.evaluate(node=>node.parentElement.open));
-    assert.match(await signalling.innerText(),/do not prove.*blocks the glucagon receptor/i);
+    const signalling=p.locator('#liver');
+    // The link opens the section's first question; the next opens once that one is marked.
+    const write=async q=>signalling.locator(q).getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
+    await write('#q2');
+    assert.equal(await p.locator('#q3').isVisible(),false);
+    assert.match(await signalling.innerText(),/How to read the question.*converts ATP to cyclic AMP/is);
     await signalling.getByRole('link',{name:'The second messenger model',exact:true}).press('Enter');
     await p.waitForURL(course+'#catchup-a6-secondmsg');
 
@@ -174,7 +174,7 @@ try {
       assert.equal(new URL(p.url()).hash, '#practical-11');
       if (viaTeaching) {
         await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
-        assert.equal(new URL(p.url()).hash, '#catchup-p3s-dilutions');
+        assert.equal(new URL(p.url()).hash, '#catchup-p3s-graphstats');
         await p.getByRole('link',{name:'Return to your question', exact:true}).press('Enter');
       } else {
         await p.getByRole('link',{name:'Return to your topic question', exact:true}).press('Enter');
@@ -190,7 +190,7 @@ try {
     const original = await legend.innerText();
     await input.fill('47');
     await nerve.click();
-    await p.getByText(/Speed = distance ÷ time/).first().waitFor();
+    await p.getByText(/Speed =\s*distance\s*time/).first().waitFor();
     await p.getByRole('link',{name:'Return to your topic question', exact:true}).click();
     assert.equal(await legend.innerText(), original);
     assert.equal(await input.inputValue(), '47');
@@ -211,9 +211,12 @@ try {
       await p.getByRole('heading',{name:next,exact:true}).waitFor();
     }
     await p.goto(base+'/alevel/independent-practice/receptor-evidence/');
-    await p.getByRole('table',{name:'Response to brief pressure'}).waitFor();
-    await p.getByLabel('Review answer to question 4').press('Enter');
-    await p.locator('.model-answer').filter({hasText:/Percentage rise[\s\S]*25%/}).first().waitFor();
+    await p.getByRole('table',{name:'Table 1'}).waitFor();
+    for(const n of [1,2,3]){
+      await p.locator('#q'+n).getByRole('button',{name:"I've written my answers",exact:true}).press('Enter');
+      if(n<3)await p.getByRole('button',{name:'Continue to Q'+(n+1),exact:true}).press('Enter');
+    }
+    await p.locator('.model-answer').filter({hasText:/25%[\s\S]*sympathetic neurones/}).first().waitFor();
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
     await p.close();
   }

@@ -10,8 +10,9 @@
   "use strict";
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
+  // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
-    id: "f173-r-" + id, unit: "f173", area: Number(section[0]), section, level, support, source, cras,
+    id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -181,7 +182,7 @@
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
     type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",
     correct: 0.4, tolerance: 0.005, answerUnit: "", model: "0.40",
-    explain: "Rf = distance moved by spot ÷ distance moved by solvent front = 3.6 ÷ 9.0 = 0.40.",
+    explain: "Rf = ⟦distance moved by spot|distance moved by solvent front⟧ = ⟦3.6|9.0⟧ = 0.40.",
     misconception: "Dividing the solvent front by the spot distance gives 2.5, which is upside down.",
     hintCue: "Divide the smaller distance by the larger." });
   S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",
@@ -198,4 +199,214 @@
     explain: "Electrophoresis separates by size. A match is evidence of a source, not of an action.",
     misconception: "Do not credit 'larger fragments move further' — smaller fragments move further.",
     hintCue: "Which fragments travel furthest, and what does a match actually show?" });
+
+  // ---- NEA gap fixes (21 Dec): chemical tests, blotting and titration (specification 3.3.1, 3.4, 3.5.1)
+  S("a3-benedict-negative", "3.3.1", "core", "produce", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M",
+    "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
+    [["No reducing sugar was detected at the sensitivity of this test", ""],
+     ["There is definitely no sugar of any kind in the urine", "The test only detects reducing sugars, and only above a certain concentration."],
+     ["The reagent has turned positive for protein", "Biuret detects protein; Benedict's does not."],
+     ["The sample must be starch, so it needs iodine", "A blue result does not identify starch. It means no reducing sugar was detected."]],
+    "Benedict's turns from blue to green, yellow, orange or brick-red as reducing sugar increases. Blue means none detected, not none present.", "What does the test detect, and how sensitive is it?");
+  S("a3-fehling-aldehyde", "3.3.1", "core", "recognise", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:L",
+    "Fehling's test on a sample gives a brick-red precipitate. What does this show?",
+    [["A reducing sugar or aldehyde is present", ""],
+     ["A lipid is present", "Lipids are detected by the emulsion test or Sudan III."],
+     ["A protein is present", "Protein turns biuret reagent purple."],
+     ["Starch is present", "Starch turns iodine blue-black."]],
+    "Fehling's and Benedict's reagents are reduced by aldehydes and reducing sugars, forming a brick-red copper(I) oxide precipitate.", "Which compounds reduce copper(II) ions?");
+  S("a3-lipid-tests", "3.3.1", "core", "produce", "f173/3.3.1.tests#lipids", "C:M R:M A:M S:M",
+    "A sample is shaken with ethanol, then water is added. A cloudy white layer forms. A Sudan III test on another portion would show what?",
+    [["Red-stained lipid droplets", ""],
+     ["A blue-black colour", "Blue-black is iodine with starch."],
+     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble stain for lipids, not sugars."],
+     ["A purple solution", "Purple is the biuret test for protein."]],
+    "A cloudy emulsion shows lipid. Sudan III dissolves in lipid and stains it red, so both tests point to the same compound.", "What does Sudan III dissolve in?");
+  S("a3-blot-choice", "3.4", "apply", "produce", "f173/3.4.blots#which", "C:H R:M A:H S:M",
+    "A laboratory wants to know whether a gene is being transcribed in liver cells. Which blot detects the molecule that shows this?",
+    [["Northern blot, which detects RNA", ""],
+     ["Southern blot, which detects DNA", "Southern blots show the gene is present, not that it is being transcribed."],
+     ["Western blot, which detects protein", "A Western blot shows the protein product, not transcription itself."],
+     ["Any of the three, because they all detect the same molecule", "Each blot detects a different molecule: DNA, RNA or protein."]],
+    "Transcription makes mRNA, so a Northern blot is used. Southern detects DNA and Western detects protein.", "Which molecule is made when a gene is transcribed?");
+  S("a3-titration-indicator", "3.5.1", "apply", "produce", "f173/3.5.1.titration#endpoint", "C:M R:M A:H S:M",
+    "A weak acid is titrated with a strong base. The endpoint is above pH 7. Which choice of indicator is best?",
+    [["One that changes colour above pH 7, such as phenolphthalein", ""],
+     ["One that changes colour below pH 4, such as methyl orange", "That would change colour well before the equivalence point."],
+     ["Any indicator, because the colour change is the same", "The indicator must change colour over the pH range at the endpoint."],
+     ["Universal indicator, because it covers every pH", "Its gradual colour change makes the endpoint hard to judge."]],
+    "The indicator should change colour sharply over the pH range that includes the endpoint. A pH meter can replace an indicator.", "Where does the colour change need to happen?");
+  X("a3-titration-calc", "3.5.1", "apply", "produce", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "number", stem: "A 25.0 cm³ sample of acid is neutralised by 20.0 cm³ of 0.100 mol/dm³ sodium hydroxide, reacting 1 to 1. Calculate the acid concentration in mol/dm³.",
+    correct: 0.08, tolerance: 0.0005, answerUnit: "", model: "0.0800",
+    explain: "Moles of alkali = ⟦20.0|1000⟧ × 0.100 = 0.00200. Moles of acid are the same, so concentration = ⟦0.00200|0.0250⟧ = 0.0800 mol/dm³.",
+    misconception: "Using 25.0 cm³ for the alkali and 20.0 cm³ for the acid gives 0.125.",
+    hintCue: "Find moles of alkali first, then divide by the acid volume in dm³." });
+
+  // ---- Ions, strips and colorimetry (specification 3.1, 3.2.1, 3.5.2); taught in the four lessons added 21 Dec
+  S("a3-cation-ammonium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M",
+    "A sample is warmed with sodium hydroxide solution. The gas given off turns damp red litmus paper blue. Which ion is present?",
+    [["NH\u2084\u207a, which releases ammonia gas", ""],
+     ["Na\u207a, which makes the litmus alkaline", "Sodium ions form no gas; they are found by their yellow flame."],
+     ["Ca\u00b2\u207a, which makes a white solid", "Calcium gives a white precipitate with sodium hydroxide, not a gas."],
+     ["H\u207a, which makes the litmus acidic", "Acidic conditions would not turn red litmus blue."]],
+    "Warming ammonium ions with sodium hydroxide gives ammonia, an alkaline gas that turns damp red litmus blue.", "Which alkaline gas is released?");
+  S("a3-cation-copper", "3.2.1", "core", "produce", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M",
+    "Sodium hydroxide gives a pale blue precipitate that stays when more is added. Which ion fits best?",
+    [["Cu\u00b2\u207a, which forms a blue hydroxide", ""],
+     ["Al\u00b3\u207a, which forms a white hydroxide", "Aluminium gives a white precipitate that dissolves in excess."],
+     ["Fe\u00b3\u207a, which forms a brown hydroxide", "Iron(III) gives a red-brown precipitate."],
+     ["Mg\u00b2\u207a, which forms a clear solution", "Magnesium gives a white precipitate, not a clear solution."]],
+    "A pale blue precipitate of copper(II) hydroxide does not dissolve in excess sodium hydroxide.", "What colour is the precipitate?");
+  S("a3-anion-chloride", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M",
+    "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
+    [["Chloride, which forms silver chloride", ""],
+     ["Iodide, which forms silver iodide", "Silver iodide is pale yellow."],
+     ["Sulfate, which forms silver sulfate", "Sulfate is tested with barium chloride."],
+     ["Carbonate, which forms silver carbonate", "Acid removes carbonate before silver nitrate is added."]],
+    "Silver chloride is white. Silver iodide is pale yellow. Acid is added first to remove carbonate.", "Which silver halide is white?");
+  S("a3-anion-sulfate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M",
+    "A sample is acidified with hydrochloric acid and barium chloride is added. A white precipitate forms. What is present?",
+    [["Sulfate ions", ""],
+     ["Chloride ions, from the acid", "The acid supplies chloride ions, but they do not precipitate with barium."],
+     ["Nitrate ions, which give ammonia", "Nitrate is tested with sodium hydroxide and aluminium foil."],
+     ["Hydroxide ions, which make it alkaline", "Hydroxide is shown by a high pH, not a barium precipitate."]],
+    "Barium sulfate is insoluble and white. The acid first removes carbonate, which would also give a white precipitate.", "Which ion does barium test for?");
+  S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
+    "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
+    [["It flags possible kidney damage that needs follow-up", ""],
+     ["It proves the person has diabetes mellitus", "Glucose, not protein, is the strip marker linked to diabetes."],
+     ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
+     ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
+    "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
+  S("a3-colorimeter-wavelength", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#how", "C:M R:M A:H S:M",
+    "A red solution is measured in a colorimeter. Which light should be chosen?",
+    [["Blue-green, which the solution absorbs most", ""],
+     ["Red, because the solution looks red", "A red solution transmits red light, so little would be absorbed."],
+     ["Any colour, because all are absorbed equally", "Absorption depends strongly on the wavelength."],
+     ["No light, because the blank sets the reading", "Light must pass through the sample to measure absorbance."]],
+    "The best wavelength is the one the solution absorbs most. A red solution absorbs blue-green light.", "Which colour does a red solution absorb?");
+  X("a3-calibration-read", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
+    type: "number", stem: "Standards of 10 and 20 mg/dm\u00b3 give absorbances of 0.20 and 0.40, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
+    correct: 25, tolerance: 0.5, answerUnit: "", model: "25",
+    explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. Read across to the line, then down.",
+    misconception: "Reading the absorbance as the concentration gives 0.5.",
+    hintCue: "How many mg/dm\u00b3 does each 0.10 of absorbance represent?" });
+  S("a3-serial-dilution", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:H S:M",
+    "5 cm\u00b3 of an 80 mmol/dm\u00b3 solution is mixed with 5 cm\u00b3 of water. Then 5 cm\u00b3 of that is mixed with another 5 cm\u00b3 of water. What is the final concentration?",
+    [["20 mmol/dm\u00b3, halved twice", ""],
+     ["40 mmol/dm\u00b3, halved once", "There are two dilution steps, so it is halved twice."],
+     ["10 mmol/dm\u00b3, divided by eight", "Each step halves it; two steps divide by four, not eight."],
+     ["80 mmol/dm\u00b3, unchanged", "Adding water lowers the concentration."]],
+    "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
+
+  // ---- Instruments, separation and biosensors (3.2.2, 3.4, 3.5.3), added 21 Dec
+  S("a3-aas", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M",
+    "In atomic emission spectroscopy, what identifies the element?",
+    [["The wavelengths of light it gives out", ""], ["The mass of the pellet it forms", "A pellet belongs to centrifugation."], ["The time it takes to leave a column", "That is retention time, used in chromatography."], ["The colour of a reagent pad", "Reagent pads belong to test strips."]],
+    "Each element's hot atoms give out its own wavelengths.", "What do hot atoms give out?");
+  S("a3-icpms", "3.2.2", "core", "produce", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M",
+    "What is one disadvantage of ICP-MS for routine diagnosis?",
+    [["It is expensive and needs trained staff", ""], ["It can only measure one element", "ICP-MS measures many elements in one run."], ["It cannot detect very small amounts", "It is very sensitive."], ["It works only on gas samples", "Liquid samples are used."]],
+    "ICP-MS is powerful but costly to buy and run.", "Think about cost.");
+  S("a3-centrifuge", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M",
+    "In differential centrifugation, what is in the first, low speed pellet?",
+    [["Mainly nuclei, the largest parts", ""], ["Mainly ribosomes, the smallest", "The smallest parts need the fastest spins."], ["Only water and dissolved ions", "Dissolved substances stay in the liquid."], ["Mainly mitochondria alone", "Mitochondria need a faster spin."]],
+    "The largest, densest parts come down first.", "Which parts are largest?");
+  S("a3-flow", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M",
+    "In flow cytometry, what does forward scatter show?",
+    [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
+    "Light scattered forwards relates to cell size.", "What property affects how light passes round a cell?");
+  S("a3-hplc", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:M R:M A:M S:M",
+    "What does a larger peak area on an HPLC trace suggest?",
+    [["More of that substance", ""], ["A longer retention time", "Retention time is read along the horizontal axis."], ["A stronger hold on the column", "How strongly it is held affects time, not area."], ["A different substance", "Identity is judged from retention time against a standard."]],
+    "Peak area relates to the amount of substance.", "What does a bigger signal mean?");
+  S("a3-electro", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M",
+    "Which way does DNA move during electrophoresis, and why?",
+    [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
+    "Opposite charges attract.", "What is the charge on DNA?");
+  S("a3-biosensor", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M",
+    "What does the transducer in a biosensor do?",
+    [["Turns the change into a signal", ""], ["Recognises the target molecule", "The enzyme or antibody does the recognising."], ["Stores the sample until later", "It does not store samples."], ["Destroys any other molecules", "It does not remove other molecules."]],
+    "The transducer converts a chemical change into a measurable signal.", "What is produced for the display?");
+  S("a3-transmission", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M",
+    "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
+    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
+    "100% minus 80% is 20%.", "What is left after the transmitted light?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
+    "A patient has anaemia. Why is the iron level in the blood measured?",
+    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+  S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
+    "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
+    [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
+    "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
+    "Which plate is most suitable for testing antibiotic discs?",
+    [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
+    "Even growth over the surface lets clear zones around the discs be compared.", "Which plate has bacteria all over the surface?");
+  S("a2-qual-quant", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Which statement describes a qualitative result?",
+    [["It shows whether a substance is present", ""], ["It gives a concentration with a unit", "That is a quantitative result."], ["It is always more accurate", "Qualitative results are not always more accurate."], ["It needs no control to be valid", "Controls are still needed."]],
+    "Qualitative results say present or absent. Quantitative results say how much.", "Which kind of result has no number?");
+  S("a2-assay-false-negative", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
+    "Why can a pregnancy test taken very early give a false negative?",
+    [["The hCG concentration is still too low", ""], ["The antibodies bind every hormone", "The antibodies are specific to hCG."], ["The control line always fails early", "The control line does not depend on the stage of pregnancy."], ["Urine contains no hormones at all", "Urine does contain hormones."]],
+    "Every test has a lowest concentration that it can detect.", "How much hCG is there very early on?");
+  S("a3-strip-limit-other", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:M A:M S:M",
+    "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
+    [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
+    "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+  S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
+    "Which sample is most suitable for gas chromatography?",
+    [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
+    "GC suits small molecules that turn into a gas without breaking down.", "What must happen to a sample in GC?");
+  S("a3-lcms-order", "3.3.2", "core", "produce", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M",
+    "In LC-MS, what happens first?",
+    [["Chromatography separates the mixture", ""], ["The mass spectrometer sorts ions", "That happens after separation."], ["A stain is added to the column", "No stain is used."], ["The sample is spun in a centrifuge", "Centrifugation is a different technique."]],
+    "The mixture is separated first, then each substance is identified by mass.", "Which part comes first in the name?");
+
+  // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
+  S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
+    "A student predicts that caffeine raises heart rate. What is the null hypothesis?",
+    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "That is the hypothesis itself."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
+    "A null hypothesis states that there is no difference or no effect.", "Which statement predicts no effect?");
+  S("a1-support-not-proof", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
+    "A result agrees with a student's hypothesis. Which wording is best?",
+    [["The result supports the hypothesis", ""], ["The result proves the hypothesis", "One investigation has limits, so it cannot prove it."], ["The result rejects the hypothesis", "The result agrees with the hypothesis."], ["The result replaces the hypothesis", "The hypothesis is what the result is judged against."]],
+    "Evidence supports a hypothesis. More evidence increases confidence.", "Can one test prove something?");
+  S("a1-contamination-false", "4.2.3", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "A pipette used for a glucose solution is reused for a water sample. What could this cause?",
+    [["A false positive result for glucose", ""], ["A false negative result for glucose", "Carried-over glucose makes a positive more likely."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "Carried-over glucose would be detected."]],
+    "Glucose carried over on the pipette would be detected in the water sample.", "What is left on the pipette?");
+  S("a1-hazard-risk", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "Which statement names a hazard?",
+    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "That describes a risk."], ["Wear gloves and eye protection", "That is a control measure."], ["Rinse the skin with water", "That is an emergency measure."]],
+    "A hazard is the thing that could cause harm.", "Which statement names the harmful thing?");
+  S("a1-hazard-symbol", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
+    "A bottle carries a hazard symbol showing a flame. What does it mean?",
+    [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
+    "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  S("a1-data-continuous", "4.3", "core", "produce", "f173/4.3.recording#types", "C:M R:M A:M S:M",
+    "Which is an example of continuous data?",
+    [["The absorbance of a solution", ""], ["The number of colonies", "A count is discrete."], ["The colour of a precipitate", "Colour is qualitative."], ["The blood group of a sample", "Blood group is a category."]],
+    "Continuous data can take any value in a range.", "Which is measured on a scale?");
+  S("a1-table-precision", "4.3", "core", "produce", "f173/4.3.recording#tables", "C:M R:M A:M S:M",
+    "A burette is read to the nearest 0.05 cm\u00b3. Which set of readings is recorded correctly?",
+    [["12.40, 12.55 and 12.50", ""], ["12.4, 12.55 and 12.5", "The number of decimal places should be the same."], ["12, 13 and 13", "This loses the precision of the burette."], ["12.400, 12.550 and 12.500", "This claims more precision than the burette has."]],
+    "Record every reading to the same number of decimal places, matching the instrument.", "How many decimal places does the burette give?");
+  S("a1-graph-choice", "5.1.1", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
+    "Absorbance was measured for five known concentrations. Which graph is most suitable?",
+    [["A line graph with a line of best fit", ""], ["A pie chart of the five readings", "A pie chart shows parts of a whole."], ["A bar chart of categories", "Both variables here are continuous."], ["A tally chart of the readings", "A tally chart counts items."]],
+    "Two continuous variables are shown on a line graph.", "Are both variables continuous?");
+  S("a1-anomaly-treat", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
+    "Repeat readings are 0.41, 0.42, 0.40 and 0.67. How should the mean be found?",
+    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "0.67 does not fit and would distort the mean."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
+    "0.67 is anomalous. It stays in the table but is left out of the mean.", "Which reading does not fit the others?");
+  S("a1-valid-repeatable", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:M R:M A:M S:M",
+    "Three repeats give almost the same value, but the balance was not zeroed. How are the results described?",
+    [["Repeatable, but not accurate", ""], ["Accurate, but not repeatable", "The repeats agree, so they are repeatable."], ["Both repeatable and accurate", "The balance error shifts every reading."], ["Neither repeatable nor accurate", "The repeats agree closely."]],
+    "Close repeats are repeatable. A systematic error still makes them inaccurate.", "Do the repeats agree? Is the balance right?");
 })();

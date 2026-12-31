@@ -94,10 +94,11 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     assert.equal((await read("completed")).answers, undefined);
     assert.deepEqual((await read("session")).queue, main.queue);
     await page.goto(root + "?reset#home");
+    await page.locator("footer details summary").click();
     page.once("dialog", dialog => dialog.accept());
     await Promise.all([
       page.waitForEvent("load"),
-      page.getByRole("button", { name: "Clear progress on this device" }).press("Enter")
+      page.getByRole("button", { name: "Clear browser data for this course" }).press("Enter")
     ]);
     assert.equal(await read("session"), null);
     assert.equal(await read("completed"), null);

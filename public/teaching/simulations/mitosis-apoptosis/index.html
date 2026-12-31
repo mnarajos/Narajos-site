@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitosis and apoptosis — OCR A-level Biology A</title>
+<link rel="canonical" href="https://narajos.com/teaching/simulations/mitosis-apoptosis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Mitosis and apoptosis — OCR A-level Biology A">
+<meta property="og:description" content="Watch cells divide and die as a flat paddle becomes a hand with separate digits.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/mitosis-apoptosis/">
+<meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Narajos logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mitosis and apoptosis — OCR A-level Biology A">
+<meta name="twitter:description" content="Watch cells divide and die as a flat paddle becomes a hand with separate digits.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta name="twitter:image:alt" content="Narajos logo">
+<meta name="description" content="Watch cells divide and die as a flat paddle becomes a hand with separate digits.">
+<style>
+  :root{--bg:#e9edf2;--card:#ffffff;--ink:#101f2e;--muted:#526575;--line:#d2dbe4;--accent:#2f7fd6;--accent-deep:#1d5b9e;--radius:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{padding:9px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand .t{font-weight:800;font-size:17px;letter-spacing:-.02em;margin:0}
+  .brand .s{font-size:12px;color:var(--muted);font-weight:600}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:#f5f8f9;color:var(--ink);padding:8px 14px;border-radius:10px;font:700 13px system-ui;cursor:pointer;min-height:36px}
+  .tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  :is(.tab,button.act,summary):focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  main{flex:1;display:flex;min-height:0}
+  #mit-canvas{display:block;width:100%;aspect-ratio:640/500;border-radius:12px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px}
+  .btn-row{display:flex;gap:8px}
+  button.act{flex:1;border:0;border-radius:10px;padding:11px;font:700 14px system-ui;cursor:pointer;min-height:44px}
+  button.act.primary{background:var(--accent-deep);color:#fff}
+  button.act.ghost{background:#eef2f6;color:var(--ink);border:1px solid var(--line)}
+  button.act.add{flex:none;background:#fff;color:var(--accent-deep);border:2px solid var(--accent-deep)}
+  #mit-msg{margin:0;background:#eef6ff;border:1px solid #c2ddf5;color:#1c4f7c;border-radius:11px;padding:9px 12px;font-size:14px;font-weight:600;line-height:1.45;min-height:122px}
+  .reads{margin:0;display:grid;gap:6px;font-size:13.5px}
+  .reads div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:5px}
+  .reads dt{color:var(--muted);font-weight:600}.reads dd{margin:0;font-weight:700;text-align:right}
+  details.notes summary{font-size:13.5px;font-weight:700;cursor:pointer;color:var(--accent-deep);min-height:28px}
+  details.notes p{font-size:13.5px;line-height:1.45;margin:.4rem 0}
+  .side>div{display:flex;flex-direction:column;gap:10px}.side>div[hidden]{display:none}
+  .pick{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px}.pick legend{float:left;flex:1;font-size:13.5px;font-weight:700;padding:0}
+  .pick button{border:1.5px solid var(--accent-deep);background:#fff;color:var(--accent-deep);border-radius:10px;min-height:44px;padding:6px 14px;font:700 13.5px system-ui;cursor:pointer}
+  .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  .key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}.key li{display:flex;align-items:center;gap:6px}.key i{width:13px;height:13px;border-radius:50%;border:1px solid #526575}
+  button.act:disabled{opacity:.45;cursor:default}
+  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  .read-fig{border-radius:10px}
+  @media(min-width:1001px){ #model-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} #mit-msg{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
+    #ask-canvas{height:290px} }
+  @media(max-width:1000px){ main{flex-direction:column;overflow-y:auto} #ask-canvas{height:178px} }
+  @media(max-width:600px){ #mit-canvas{aspect-ratio:400/480} #mit-msg{font-size:13.5px;min-height:98px} [data-view="cell"] #mit-msg{min-height:118px} }
+  @media(max-width:360px){ #mit-msg{min-height:118px} [data-view="cell"] #mit-msg{min-height:138px} }
+</style>
+<link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
+<link rel="stylesheet" href="/assets/simulation-shell.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body class="sim-fullscreen" data-view="hand">
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+
+<header>
+  <div class="brand">
+    <h1 class="t">Mitosis and apoptosis</h1>
+    <div class="s">How cells shape the body · OCR A 6.1.1(c), (d)</div>
+  </div>
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button class="tab" data-view="hand" aria-pressed="true">Hand</button>
+    <button class="tab" data-view="cell" aria-pressed="false">One cell</button>
+    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
+  </div>
+</header>
+
+<main>
+  <section id="model-panel" class="read" aria-label="Model of a developing hand">
+    <p id="mit-msg"></p>
+    <div class="view"><canvas id="mit-canvas" role="img"></canvas></div>
+    <div class="side">
+      <div id="hand-side">
+        <div class="btn-row"><button class="act primary" id="mit-run">▶ Start</button><button class="act ghost" id="mit-reset">↻ Restart</button></div>
+        <ul class="key" aria-label="Key"><li><i style="background:#7fd1f2"></i>dividing cell</li><li><i style="background:#ffb02e"></i>dying cell</li><li><i style="background:#a78bfa"></i>phagocyte</li></ul>
+        <fieldset class="pick"><legend>Apoptosis between the digits</legend><button data-set="apo" data-to="normal" aria-pressed="true">Normal</button><button data-set="apo" data-to="less" aria-pressed="false">Less</button></fieldset>
+        <fieldset class="pick"><legend>Mitosis</legend><button data-set="mit" data-to="normal" aria-pressed="true">Normal</button><button data-set="mit" data-to="less" aria-pressed="false">Less</button></fieldset>
+        <dl class="reads">
+          <div><dt>Age of the embryo</dt><dd id="n-age"></dd></div>
+          <div><dt>Cells made by mitosis</dt><dd id="n-made"></dd></div>
+          <div><dt>Cells removed by apoptosis</dt><dd id="n-gone"></dd></div>
+          <div><dt>Cells in the hand now</dt><dd id="n-now"></dd></div>
+        </dl>
+        <details class="notes"><summary>Key words</summary>
+          <p><b>Digit:</b> a finger, thumb, or toe.</p>
+          <p><b>Mitosis:</b> nuclear division that gives two genetically identical nuclei. The cell then splits into two.</p>
+          <p><b>Apoptosis:</b> programmed cell death. You can say it “ay-pop-TOE-sis”.</p>
+          <p><b>Phagocyte:</b> a white blood cell that takes in and digests cells and fragments.</p>
+          <p><b>Stimulus:</b> a change that a cell responds to, such as a signal from another cell.</p></details>
+        <details class="notes"><summary>What controls this</summary>
+          <p><b>Homeobox genes</b> code for transcription factors, which switch other genes on or off. <b>Hox genes</b> are homeobox genes that control body plan in animals.</p>
+          <p>Some of the genes they control regulate the cell cycle and apoptosis. These genes respond to internal and external stimuli.</p></details>
+        <details class="notes"><summary>What is simplified</summary>
+          <p>A real hand has many more cells, in many layers. Each cell here stands for a large number of cells.</p>
+          <p>Bone, blood vessels, and skin are not shown. Movement of the skin between the digits also helps to separate them.</p>
+          <p>The ages are approximate. Phagocytes are drawn larger than they should be.</p></details>
+      </div>
+      <div id="cell-side" hidden>
+        <div class="btn-row"><button class="act ghost" id="cell-back">Back</button><button class="act primary" id="cell-next">Next step</button></div>
+        <details class="notes"><summary>What is simplified</summary>
+          <p>Many enzymes take part, and other changes happen inside the cell. You only need these four steps.</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
+    <div class="read-trace">
+      <h2 id="ask-title">The hand before and after</h2>
+      <canvas id="ask-canvas" class="read-fig" role="img"></canvas>
+    </div>
+    <div class="read-q">
+      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section>
+    </div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   MITOSIS AND APOPTOSIS — OCR A-level Biology A 6.1.1(c) and (d), the development of body form.
+   The hand is a sheet of cells. Every cell comes from the division of another cell, and every cell that goes is taken in by
+   a phagocyte that has touched it. The outline of the tissue and the time of the signal are set; the order of events is not.
+   Signals start at the tips and spread towards the palm, as they do in a mouse paw.
+   ============================================================ */
+const $=id=>document.getElementById(id);
+/* ---------- the hand: a sheet of cells on a grid of places ----------
+   A cell that divides pushes its neighbours along to the nearest empty place inside the tissue. Cells between the digits
+   can be signalled to die; a dead cell stays as fragments until a phagocyte touches it. */
+const C={x:200,y:335},GAP=15.5,PALM=118,END=2100,SIGNAL=900;
+const DIG=[[-70,175],[-30,245],[-5,262],[20,245],[47,205]].map(([a,l])=>({a:a*Math.PI/180,l}));
+const PAD=.8;                                             // how much of each digit is inside the early paddle
+let SITES=[];
+function rayLen(th){                                      // digit length, blended between neighbouring digits
+  for(let i=0;i<4;i++) if(th>=DIG[i].a&&th<=DIG[i+1].a){const f=(th-DIG[i].a)/(DIG[i+1].a-DIG[i].a);return DIG[i].l*(1-f)+DIG[i+1].l*f;}
+  return 0;
+}
+function build(z){                                         // z is the size of the hand: fewer cells make a smaller one
+  const SITES=[],AT=new Map(),cy=470-(470-C.y)*z;
+  const h=GAP*Math.sqrt(3)/2;
+  for(let r=0;r<40;r++) for(let q=0;q<30;q++){
+    const x=q*GAP+(r%2?GAP/2:0)-5,y=r*h+8,dx=(x-C.x)/z,dy=(y-cy)/z,R=Math.hypot(dx,dy),th=Math.atan2(dx,-dy);
+    let part=null,full=1e9,digit=-1;
+    DIG.forEach((d,i)=>{const along=dx*Math.sin(d.a)-dy*Math.cos(d.a),off=Math.hypot(dx-Math.sin(d.a)*Math.max(0,Math.min(d.l,along)),dy+Math.cos(d.a)*Math.max(0,Math.min(d.l,along)));if(off<21){digit=i;}});
+    if((dx/96)**2+(dy/92)**2<1||(R<PALM&&th>=DIG[0].a&&th<=DIG[4].a)) part="palm";
+    else if(Math.abs(dx)<54&&dy>0&&y<474) part="arm";
+    else if(digit>=0) part="digit";
+    else if(R<rayLen(th)*PAD) part="web";
+    if(part){const s={x,y,R,part,k:SITES.length,r,q,pad:digit>=0?DIG[digit].l*PAD:rayLen(th)*PAD,len:digit>=0?DIG[digit].l+21:0,n:[]};SITES.push(s);AT.set(r+","+q,s);}
+  }
+  for(const s of SITES){const o=s.r%2?[[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]:[[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];
+    s.n=o.map(([a,b])=>AT.get((s.r+a)+","+(s.q+b))).filter(Boolean);}
+  return SITES;
+}
+const SIZE={normal:build(1),less:build(.8)};SITES=SIZE.normal;
+const S={run:false,t:0,cells:[],occ:[],ph:[],made:0,gone:0,due:0,mit:"normal",apo:"normal",done:false,lay:null,lastMsg:"",msgT:0};
+const rand=(a,b)=>a+Math.random()*(b-a);
+function put(s,x=s.x,y=s.y){const c={s,x,y,st:"ok",k:0,flash:0,a:rand(0,6.3)};S.occ[s.k]=c;S.cells.push(c);return c;}
+function reset(){
+  SITES=SIZE[S.mit];S.t=0;S.cells=[];S.occ=new Array(SITES.length).fill(null);S.made=0;S.gone=0;S.due=0;S.done=false;S.lastMsg="";S.msgT=0;
+  for(const s of SITES) if((s.part==="arm"||s.part==="palm")&&((s.x-C.x)/72)**2+((s.y-440)/88)**2<1) put(s);
+  S.ph=[0,1,2,3].map(i=>({x:rand(150,250),y:rand(380,450),vx:0,vy:0,eat:null}));
+}
+function open(s){                                         // may a cell move into this place now?
+  if(s.part==="arm"||s.part==="palm") return true;
+  if(s.part==="web") return S.t<SIGNAL||(S.apo==="less"&&s.R<s.pad*.9);
+  return s.R<=s.pad||(S.t>SIGNAL&&s.R<=s.pad+(s.len-s.pad)*Math.min(1,(S.t-SIGNAL)/1000));
+}
+function divide(c){
+  const seen=new Map([[c.s,null]]);let q=[c.s],hit=null;
+  while(q.length&&!hit){const next=[];for(const s of q){for(const n of s.n){if(seen.has(n))continue;const o=S.occ[n.k];
+      if(!o){if(open(n)){seen.set(n,s);hit=n;break;}continue;}
+      if(o.st!=="ok"||o.when)continue;seen.set(n,s);next.push(n);}if(hit)break;}q=next;}
+  if(!hit) return false;
+  let s=hit,p=seen.get(s);while(p&&p!==c.s){const m=S.occ[p.k];m.s=s;S.occ[s.k]=m;s=p;p=seen.get(s);}   // neighbours move along by one place
+  S.occ[s.k]=null;const d=put(s,c.x+rand(-1,1),c.y+rand(-1,1));d.flash=c.flash=70;S.made++;return true;
+}
+function step(){
+  S.t++;
+  if(S.t<END){S.due+=S.cells.length*(S.mit==="less"?.0016:.0021);while(S.due>=1){S.due--;for(let i=0;i<12;i++){const c=S.cells[Math.floor(Math.random()*S.cells.length)];if(c.st==="ok"&&!c.when&&c.flash<5&&divide(c))break;}}}
+  if(S.t===SIGNAL) for(const c of S.cells) if(c.s.part==="web"&&(S.apo==="normal"||c.s.R>c.s.pad*.9)) c.when=SIGNAL+40+Math.max(0,1-(c.s.R-PALM)/110)*480+rand(0,170);
+  for(const c of S.cells){c.x+=(c.s.x-c.x)*.07;c.y+=(c.s.y-c.y)*.07;if(c.flash>0)c.flash--;
+    if(c.when&&c.st==="ok"&&S.t>c.when){c.st="signal";c.k=0;}
+    else if(c.st==="signal"){if(++c.k>45){c.st="shrink";c.k=0;}}
+    else if(c.st==="shrink"){if(++c.k>60){c.st="bits";c.k=0;}}
+    else if(c.st==="bits") c.k++;}
+  for(const p of S.ph){
+    if(p.eat){if(++p.eat.k2>22){S.occ[p.eat.s.k]=null;S.cells.splice(S.cells.indexOf(p.eat),1);S.gone++;p.eat=null;}continue;}
+    let b=null,d=1e9;for(const c of S.cells) if(c.st==="bits"&&!c.by){const e=Math.hypot(c.x-p.x,c.y-p.y);if(e<d){d=e;b=c;}}
+    if(b&&d<12){b.by=p;b.k2=0;p.eat=b;p.vx=p.vy=0;continue;}
+    const tx=b?(b.x-p.x)/d:(C.x-p.x)/300,ty=b?(b.y-p.y)/d:(C.y+40-p.y)/300;
+    p.vx=p.vx*.9+tx*.24+rand(-.16,.16);p.vy=p.vy*.9+ty*.24+rand(-.16,.16);p.x+=p.vx;p.y+=p.vy;}
+  if(S.t>=END&&!S.cells.some(c=>c.st!=="ok"||c.when)){S.done=true;S.run=false;}
+}
+/* ---------- drawing ---------- */
+const BG="#12324d",COL={ok:"#e8b7a0",okN:"#b9785f",mit:"#7fd1f2",mitN:"#2f7fae",die:"#ffb02e",dieN:"#8a4b00",ph:"#a78bfa",phN:"#5b3fc4",sig:"#ffe066",enz:"#ff7a59"};
+const LAY={wide:{W:640,H:500,ox:120,oy:14},tall:{small:true,W:400,H:480,ox:0,oy:4}};
+function fit(cv){
+  const b=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.round(b.width*d),h=Math.round(b.height*d);
+  if(b.width<40) return null;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  return {c:cv.getContext("2d"),d,w:b.width,h:b.height};
+}
+const dots=(c,list,fill)=>{c.fillStyle=fill;c.beginPath();for(const [x,y,r] of list){c.moveTo(x+r,y);c.arc(x,y,r,0,7);}c.fill();};
+function drawCells(c,cells,t=0){
+  const g={skin:[],ok:[],okN:[],mit:[],mitN:[],die:[],dieN:[]};
+  for(const m of cells){
+    if(m.st==="ok"||m.st==="signal"){g.skin.push([m.x,m.y,11]);const a=m.st==="signal"?"die":m.flash>0?"mit":"ok";g[a].push([m.x,m.y,7]);g[a+"N"].push([m.x,m.y,2.6]);}
+    else if(m.st==="shrink"){const r=7-2.6*m.k/60;g.die.push([m.x,m.y,r]);g.dieN.push([m.x,m.y,2.6*(1-m.k/75)]);}
+    else{const f=m.by?1-m.k2/22:1,o=Math.min(1,m.k/20)*4.2*f;for(let i=0;i<4;i++){const a=m.a+i*1.57+Math.sin((t+i*40)/50)*.2;g.die.push([(m.by?m.by.x+(m.x-m.by.x)*f:m.x)+Math.cos(a)*o,(m.by?m.by.y+(m.y-m.by.y)*f:m.y)+Math.sin(a)*o,2.3]);}}
+  }
+  dots(c,g.skin,"#8d5f55");dots(c,g.ok,COL.ok);dots(c,g.okN,COL.okN);dots(c,g.mit,COL.mit);dots(c,g.mitN,COL.mitN);dots(c,g.die,COL.die);dots(c,g.dieN,COL.dieN);
+}
+function blob(c,x,y,r,t,fill,n){c.fillStyle=fill;c.beginPath();for(let i=0;i<=24;i++){const a=i/24*Math.PI*2,q=r*(1+.13*Math.sin(a*3+t/30)+.07*Math.sin(a*5-t/22));c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.fill();c.fillStyle=n;c.beginPath();c.ellipse(x+r*.2,y-r*.1,r*.42,r*.3,.5,0,7);c.fill();}
+function pill(c,x,y,t,W,size=13){c.font="650 "+size+"px system-ui,sans-serif";const w=c.measureText(t).width+12;x=Math.max(w/2+4,Math.min(W-w/2-4,x));
+  c.fillStyle="rgba(6,20,32,.86)";c.beginPath();c.roundRect(x-w/2,y-size*.8,w,size*1.6,5);c.fill();c.fillStyle="#e9f3ff";c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y+.5);}
+function draw(){
+  const f=fit($("mit-canvas"));if(!f)return;const L=S.lay,k=f.w/L.W,c=f.c;c.setTransform(f.d*k,0,0,f.d*k,0,0);c.fillStyle=BG;c.fillRect(0,0,L.W,L.H);
+  if(view==="cell"){drawDeath(c,D.u,L.W,L.H,1);return;}
+  c.translate(L.ox,L.oy);drawCells(c,S.cells,S.t);for(const p of S.ph)blob(c,p.x,p.y,12,S.t+p.x,COL.ph,COL.phN);
+}
+/* ---------- one cell: every frame is worked out from u, which runs from 0 to 4 (one unit for each step) ---------- */
+const D={u:0,to:0};
+const BITS=[[-20,-16],[14,-24],[27,6],[-4,8],[-26,17],[12,27]];
+const NB=[[-60,-118],[62,-120],[134,-22],[128,106],[10,150]];
+const part01=(u,a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a))),ease=x=>x*x*(3-2*x);
+function drawDeath(c,u,W,H,labels){
+  const x=W/2+(W>500?0:14),y=H/2-4,s1=ease(part01(u,0,1)),s2=ease(part01(u,1.05,2)),s3=ease(part01(u,2,2.9)),s4=ease(part01(u,3.05,4)),lab=[];
+  for(const [a,b] of NB){dots(c,[[x+a,y+b,58]],"#c99a86");dots(c,[[x+a,y+b,19]],"#9a6350");}
+  const r=60-16*s2,whole=1-s3;
+  if(whole>0){c.globalAlpha=Math.min(1,whole*2.5);dots(c,[[x,y,r+3]],"#a0660a");dots(c,[[x,y,r]],u>=1?COL.die:COL.ok);
+    const n=u<1.05?0:s2;if(n<1){c.globalAlpha=(1-n)*Math.min(1,whole*2);dots(c,[[x-6,y+4,20-3*n]],u>=1?COL.dieN:COL.okN);}
+    c.globalAlpha=Math.min(1,whole*2.5);if(n>0)dots(c,BITS.map(([a,b],i)=>[x+a*(.45+.45*n)+Math.sin(u*9+i)*2,y+b*(.45+.45*n)+Math.cos(u*8+i)*2,5*n]),COL.dieN);
+    if(u>1.05)dots(c,Array.from({length:9},(_,i)=>{const a=i*2.4+u*2.2,q=(r-9)*(.35+.6*((i*37%10)/10));return[x+Math.cos(a)*q,y+Math.sin(a)*q,3.4];}),COL.enz);
+    c.globalAlpha=1;}
+  const px=x-W*.62*(1-s4),py=y+70*(1-s4);
+  if(u>3)blob(c,px,py,64,u*60,COL.ph,"rgba(91,63,196,.55)");
+  if(s3>0){const fade=1;BITS.forEach(([a,b],i)=>{const g=1+.42*s3,bx=x+a*g*(.6+.4*s3),by=y+b*g*(.6+.4*s3),q=14*s3;c.globalAlpha=fade;dots(c,[[bx,by,q+2]],"#a0660a");dots(c,[[bx,by,q]],COL.die);dots(c,[[bx+2,by-2,4.6*s3]],COL.dieN);dots(c,[[bx-5,by+4,2.8*s3]],COL.enz);});c.globalAlpha=1;}
+  if(u<=1.02){const wob=(1-s1)*14,sx=x+44+(W/2-70)*(1-s1)+Math.sin(u*17)*wob,sy=y-46-40*(1-s1)+Math.cos(u*13)*wob;dots(c,[[sx,sy,8]],COL.sig);lab.push([sx+4,sy-20,"signal"]);}
+  if(labels){if(u<.02)lab.push([x,y+36,"cell between two digits"]);if(u>=1.9&&u<=2.05)lab.push([x,y+r+15,"enzymes"]);if(u>=2.9&&u<=3.05)lab.push([x+4,y+64,"fragments"]);if(u>=3.95)lab.push([x-6,y+80,"phagocyte"]);
+    for(const [a,b,t] of lab)pill(c,a,b,t,W,W>500?14:13);}
+}
+/* ---------- messages, controls, and views ---------- */
+let view="hand";
+const STEPS=[
+  ["One cell between two digits","The hand is still a flat paddle. Press Next step to follow one cell as it dies by apoptosis."],
+  ["Step 1 of 4: a signal","A signal tells the cell to die. It can come from outside the cell, such as from other cells, or from inside it, such as damaged DNA."],
+  ["Step 2 of 4: enzymes","Enzymes break down the contents of the cell. The cell shrinks away from the cells around it."],
+  ["Step 3 of 4: fragments","The cell breaks up into small fragments. Each has a membrane around it, so the enzymes do not leak out."],
+  ["Step 4 of 4: phagocytosis","A phagocyte takes in the fragments and digests them. The cells nearby are not harmed."]];
+function message(){
+  const less=S.apo==="less",few=S.mit==="less";
+  if(S.done){
+    if(few) return "Mitosis made fewer cells, so the hand is small."+(less?" Too few cells between the digits died by apoptosis, so webbing is left.":" Apoptosis still removed the cells between the digits.");
+    return less?"The digits are joined by webbing. Mitosis made the hand, but too few cells between the digits died by apoptosis."
+      :"The digits are separate. Mitosis made the cells of the hand. Apoptosis removed the cells between the digits.";}
+  if(!S.t) return "A hand starts as a small bud. It has no digits (fingers and thumb). Press Start to see how it gets them.";
+  if(S.t<SIGNAL) return "Mitosis makes more genetically identical cells, so the bud grows into a flat paddle.";
+  if(S.cells.some(c=>c.st==="bits")) return "Phagocytes take in the fragments of dead cells. In the digits, mitosis is still making new cells.";
+  if(S.cells.some(c=>c.st!=="ok"||c.when)) return "Some cells between the digits have been signalled to die. This is apoptosis: programmed cell death.";
+  return "Mitosis is still making new cells, so the digits get longer.";
+}
+function ui(force){
+  if(view==="cell"){const i=Math.round(D.to),[h,t]=STEPS[i];$("mit-msg").innerHTML=`<b>${h}</b><br>${t}`;$("cell-back").disabled=i===0;$("cell-next").textContent=i===4?"↻ Start again":"Next step";return;}
+  const m=message();
+  if(force||S.done||(m!==S.lastMsg&&performance.now()-S.msgT>2600)){if(m!==S.lastMsg||force)$("mit-msg").textContent=m;if(m!==S.lastMsg)S.msgT=performance.now();S.lastMsg=m;}
+  $("n-age").textContent="about "+Math.floor(5+3*Math.min(1,S.t/END))+" weeks";
+  $("n-made").textContent=S.made;$("n-gone").textContent=S.gone;$("n-now").textContent=S.cells.length-S.cells.filter(c=>c.st==="bits").length;
+}
+function setRun(on){S.run=on;$("mit-run").textContent=on?"⏸ Pause":"▶ Start";}
+function layout(){
+  S.lay=matchMedia("(max-width:600px)").matches?LAY.tall:LAY.wide;$("mit-canvas").style.aspectRatio=S.lay.W+"/"+S.lay.H;
+  if(view==="ask") drawAsk(); else {draw();ui(true);}
+}
+let last=0;
+function frame(now){
+  if(now-last>14){const dt=Math.min(50,now-last);last=now;
+    if(view==="hand"&&S.run){step();draw();if(S.t%6===0||S.done)ui();if(S.done)setRun(false);}
+    else if(view==="cell"&&D.u<D.to){D.u=matchMedia("(prefers-reduced-motion:reduce)").matches?D.to:Math.min(D.to,D.u+dt/3200);draw();}}
+  requestAnimationFrame(frame);
+}
+function setView(v){
+  view=v;document.body.dataset.view=v;$("model-panel").hidden=v==="ask";$("ask-panel").hidden=v!=="ask";$("hand-side").hidden=v!=="hand";$("cell-side").hidden=v!=="cell";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setRun(false);
+  $("mit-canvas").setAttribute("aria-label",v==="cell"?"One cell between two digits, with other cells around it. The message beside it describes each step of apoptosis.":"A model of a hand made of cells. It grows from a bud to a paddle, and then the digits separate. The message and the counts beside it describe what is happening.");
+  if(v==="ask") drawAsk(); else {draw();ui(true);}
+}
+/* ---------- questions ----------
+   OCR 6.1.1(c) and (d). Core: what each process does, the short sequence of apoptosis, and what controls both. Apply: new
+   settings, which can only be answered by comparing the two rates or by working out what is left if cells do not die. */
+let ASK=null;
+const stillCells=keep=>SIZE.normal.filter(keep).map(s=>({x:s.x,y:s.y,st:"ok",flash:0}));
+const HANDS={paddle:s=>s.part!=="digit"||s.R<=s.pad,hand:s=>s.part!=="web",web:s=>s.part!=="web"||s.R<=s.pad*.9};
+const FIG={
+  grow:{t:"The hand before and after",say:"Two model hands. Before: a flat paddle with no separate digits. After: a hand with five separate digits.",two:[["paddle","before"],["hand","after"]]},
+  less:{t:"Two finished hands",say:"Two model hands. With normal apoptosis, the five digits are separate. With less apoptosis, tissue joins the digits.",two:[["hand","normal apoptosis"],["web","less apoptosis"]]},
+  bits:{t:"A cell near the end of apoptosis",say:"One cell has broken up into six small fragments. The cells around it are whole.",u:2.95}
+};
+function drawAsk(){
+  const f=fit($("ask-canvas"));if(!f)return;const F=FIG[((ASK&&ASK.cur())||{fig:"grow"}).fig],c=f.c;
+  $("ask-title").textContent=F.t;$("ask-canvas").setAttribute("aria-label",F.say);
+  c.setTransform(f.d,0,0,f.d,0,0);c.fillStyle=BG;c.fillRect(0,0,f.w,f.h);
+  if(F.two) F.two.forEach(([h,l],i)=>{const k=Math.min((f.w/2-12)/400,(f.h-34)/470);c.setTransform(f.d*k,0,0,f.d*k,f.d*(f.w*(i+.5)/2-200*k),f.d*2);drawCells(c,stillCells(HANDS[h]));c.setTransform(f.d,0,0,f.d,0,0);pill(c,f.w*(i+.5)/2,f.h-14,l,f.w,12.5);});
+  else {const k=f.h/330;c.setTransform(f.d*k,0,0,f.d*k,0,0);c.translate(0,-85);drawDeath(c,F.u,f.w/k,500,0);}
+}
+const TASKS=[
+  {id:"c1",area:"core",type:"mcq",fig:"grow",short:"Cells between the digits die by apoptosis, which separates the digits",
+    q:"The hand starts as a flat paddle. What makes the digits separate?",
+    opts:[{t:"The cells between the digits die by apoptosis",ok:true},{t:"The cells between the digits move into the digits",fb:"In the model, what happens to the orange cells? Do they move into the digits?"},
+      {t:"The cells between the digits divide by mitosis",fb:"Mitosis makes more cells. Would more cells between the digits separate them?"},
+      {t:"The cells between the digits shrink but stay alive",fb:"These cells do shrink, but that is not the end. Look at what the phagocytes take in."}],
+    hint:"Compare the two hands. What is missing from the second one?",
+    why:"Apoptosis removes the cells between the digits. This leaves five separate digits."},
+  {id:"c2",area:"core",type:"mcq",fig:"grow",short:"Mitosis makes genetically identical cells, so the hand has more cells",
+    q:"What does mitosis do as the hand develops?",
+    opts:[{t:"It makes more genetically identical cells",ok:true},{t:"It makes the cells in the hand larger",fb:"Mitosis changes the number of cells. In the model, are the cells in the finished hand bigger, or are there more of them?"},
+      {t:"It makes different genes for each of the digits",fb:"Mitosis copies the same genes into every new cell. Different digits form because different genes are switched on."},
+      {t:"It removes the cells that are not needed",fb:"That is the job of apoptosis. Mitosis is cell division."}],
+    hint:"Is the finished hand made of bigger cells or more cells?",
+    why:"Mitosis produces genetically identical cells. More cells means that tissues and organs can grow."},
+  {id:"c3",area:"core",type:"mcq",fig:"bits",short:"Apoptosis is programmed cell death",
+    q:"What is apoptosis?",
+    opts:[{t:"Programmed cell death, which is controlled by genes",ok:true},{t:"Accidental cell death, which is caused by an injury",fb:"In a developing hand, no injury happens. The same cells die in every embryo at about the same time."},
+      {t:"Cell division that makes genetically identical cells",fb:"That is mitosis followed by the cell splitting in two. Apoptosis removes cells."},
+      {t:"The killing of healthy cells by phagocytes in the blood",fb:"The phagocyte arrives last. It takes in fragments of a cell that is already dead."}],
+    hint:"The body controls when and where it happens.",
+    why:"“Programmed” means that genes control when and where it happens. It removes cells that are damaged or not needed."},
+  {id:"c4",area:"core",type:"gaps",fig:"bits",short:"Apoptosis: a stimulus, then enzymes, then fragments, then phagocytosis",
+    q:"Choose a word for each gap.",
+    text:["Apoptosis starts when a cell responds to an internal or external {0}.","Next, {1} break down the contents of the cell. The cell {2} and breaks up into fragments.","Each fragment has a {3} around it. Last, the fragments are removed by {4}."],
+    gaps:[{o:["fragment","mutation","stimulus"],a:"stimulus"},{o:["antibodies","enzymes","hormones"],a:"enzymes"},{o:["divides","shrinks","swells"],a:"shrinks"},{o:["cell wall","membrane","nucleus"],a:"membrane"},{o:["exocytosis","mitosis","phagocytosis"],a:"phagocytosis"}],
+    hint:"Go through the four steps in One cell, then come back.",
+    why:"The contents stay inside membranes from start to finish, so the cells nearby are not harmed."},
+  {id:"c5",area:"core",type:"mcq",fig:"grow",short:"The hand grows because mitosis is faster than apoptosis",
+    q:"The table shows one run of a model hand. Cells were dying, but the hand still grew. Why?",
+    data:["Event","Number of cells",[["Made by mitosis","302"],["Removed by apoptosis","47"]]],
+    opts:[{t:"Mitosis made cells faster than apoptosis removed them",ok:true},{t:"Apoptosis made cells faster than mitosis removed them",fb:"Check which process makes cells and which one removes them."},
+      {t:"Mitosis and apoptosis happened at the same rate",fb:"Compare the two numbers. If the rates were equal, what would happen to the total?"},
+      {t:"The cells that died were replaced by larger cells",fb:"The table counts cells. It says nothing about their size."}],
+    hint:"Work out how the total number of cells changed.",
+    why:"302 − 47 = 255 more cells at the end than at the start. As a fetus develops, the rate of mitosis is higher than the rate of apoptosis."},
+  {id:"c6",area:"core",type:"mcq",fig:"grow",short:"Homeobox genes code for transcription factors that control both processes",
+    q:"Homeobox genes, such as Hox genes, control body plan. How do they affect mitosis and apoptosis?",
+    opts:[{t:"They code for transcription factors, which switch other genes on or off",ok:true},{t:"They code for phagocytes, which take in the cells that are not needed",fb:"Genes code for proteins (or RNA). A phagocyte is a whole cell."},
+      {t:"They code for enzymes, which digest the contents of the dying cells",fb:"Enzymes do digest the contents, but they are not what homeobox genes code for. Think about control."},
+      {t:"They break apart, which is the signal for the cell to divide or to die",fb:"The genes do not break apart. They are expressed, and the proteins made have an effect."}],
+    hint:"A few genes can control many others. What kind of protein does that?",
+    why:"The transcription factors bind to DNA and switch other genes on or off. Some of these genes control where and when cells divide or die."},
+
+  {id:"f1",area:"further",type:"mcq",fig:"bits",short:"Fragments keep their membranes, so nearby cells are not harmed",
+    q:"Why is it important that the fragments have membranes and are taken in by phagocytes?",
+    opts:[{t:"The enzymes inside do not leak out and damage the cells nearby",ok:true},{t:"The fragments can divide by mitosis to replace the dead cell",fb:"The contents have been broken down. A fragment cannot divide."},
+      {t:"The fragments can join together to form a new cell in a digit",fb:"The contents have been broken down. What do phagocytes do with the fragments?"},
+      {t:"The DNA inside can be passed on to the cells nearby",fb:"The DNA has been broken down, and it stays inside the fragments."}],
+    hint:"What was breaking down the contents of the cell?",
+    why:"Apoptosis removes a cell without damaging the tissue around it. In contrast, a cell that bursts after an injury releases its enzymes."},
+  {id:"f2",area:"further",type:"mcq",fig:"grow",short:"DNA damage is an internal stimulus",
+    q:"Genes that control the cell cycle and apoptosis respond to stimuli. Which of these is an internal stimulus?",
+    opts:[{t:"Damage to the DNA of the cell",ok:true},{t:"A signal protein from another cell",fb:"This comes from another cell, so it starts outside. It is an external stimulus."},
+      {t:"A hormone carried in the blood",fb:"This reaches the cell from the blood, so it is an external stimulus."},{t:"A change in the temperature around it",fb:"This is a change in the surroundings, so it is an external stimulus."}],
+    hint:"Internal means inside the cell.",
+    why:"DNA damage happens inside the cell. If it cannot be repaired, the cell may die by apoptosis. This helps to prevent tumours."},
+  {id:"f4",area:"further",type:"num",fig:"grow",ans:60,unit:"amino acids",short:"A homeobox of 180 base pairs codes for 60 amino acids",
+    q:"A homeobox is a sequence of 180 base pairs found in every homeobox gene. How many amino acids does it code for?",
+    hint:"How many bases on mRNA code for one amino acid?",near:v=>Math.abs(v-90)<.1?"You divided by 2. Each amino acid is coded for by a triplet of bases.":Math.abs(v-540)<.1?"You multiplied by 3. Each amino acid needs three bases, so there are fewer amino acids than bases.":"Each amino acid is coded for by three bases on one strand. Divide 180 by that number.",
+    why:()=>"180 ÷ 3 = 60 amino acids. This part of the transcription factor is the part that binds to DNA."},
+  {id:"f3",area:"further",type:"mcq",fig:"grow",short:"Homeobox sequences are conserved because most changes to them are harmful",
+    q:"Homeobox sequences are very similar in animals, plants, and fungi. What is the best explanation?",
+    opts:[{t:"Most mutations in them are harmful, so few are passed on",ok:true},{t:"Mutations never happen in the base sequence of these genes",fb:"Mutations are random, so they can happen in any gene. What happens to an embryo with a changed body plan?"},
+      {t:"Animals, plants, and fungi all have the same body plan",fb:"Their body plans are very different. The sequence is shared, but it controls different genes."},
+      {t:"These genes move between animals, plants, and fungi",fb:"These sequences were inherited from a common ancestor long ago. What has kept them similar since?"}],
+    hint:"What might happen to an embryo if a gene for its body plan changed?",
+    why:"A change can badly affect the body plan, so the organism is less likely to survive and reproduce. The sequence has stayed almost the same: it is highly conserved."},
+
+  {id:"a1",area:"apply",type:"mcq",fig:"less",short:"Duck feet are webbed because fewer cells between the digits die",
+    q:"Duck and chicken embryos both have tissue between the digits of their feet. An adult duck has webbed feet, but an adult chicken does not. What explains the duck’s feet?",
+    opts:[{t:"Less apoptosis between the digits than in the chicken",ok:true},{t:"More apoptosis between the digits than in the chicken",fb:"Apoptosis removes cells. Would removing more cells leave more tissue or less?"},
+      {t:"Less mitosis in the digits than in the chicken",fb:"This would affect the digits. Is the webbing in the digits or between them?"},
+      {t:"New webbing grows after the digits have separated",fb:"The question says that both embryos already have tissue between the digits. What happens to it in the chicken?"}],
+    hint:"Which hand in the figure is like the duck’s foot?",
+    why:"In the chicken, the cells between the digits die by apoptosis. In the duck, most of them survive, so the webbing stays."},
+  {id:"a2",area:"apply",type:"mcq",fig:"less",short:"Without the enzymes, cells between the digits do not die, so webbing is left",
+    q:"The figure shows results from the model. A scientist gives a developing mouse paw a substance that inhibits the enzymes used in apoptosis. What would you expect to see?",
+    opts:[{t:"Digits joined by tissue",ok:true},{t:"Digits that are separate but shorter",fb:"The length of the digits depends on how many cells are made. Which process has been inhibited?"},
+      {t:"More digits than normal",fb:"The substance does not start new digits. What happens to the cells that should have died?"},
+      {t:"A paw with no digits at all",fb:"Mitosis can still happen, so the digits still form. What is left between them?"}],
+    hint:"What do these enzymes do to the cells between the digits?",
+    why:"If the enzymes cannot break down the contents, the cells do not complete apoptosis. The tissue between the digits is left."},
+  {id:"a3",area:"apply",type:"mcq",fig:"bits",short:"A tadpole’s tail gets shorter when apoptosis is faster than mitosis",
+    q:"A tadpole loses its tail as it becomes a frog. The table shows model data for cells in the tail. What is happening to the tail?",
+    data:["Rate in the tail","Cells per hour",[["Made by mitosis","20"],["Removed by apoptosis","180"]]],
+    opts:[{t:"It is getting shorter, as more cells are removed than are made",ok:true},{t:"It is getting longer, as cells are still being made by mitosis",fb:"Cells are being made, but compare both rates before you decide."},
+      {t:"It is staying the same length, as both processes are happening",fb:"The length stays the same only if the two rates are equal."},
+      {t:"It is getting shorter, as mitosis is making the cells smaller",fb:"You are right that it gets shorter. Use the numbers of cells to say why."}],
+    hint:"Compare the two rates.",
+    why:"Each hour the tail loses 180 cells and gains 20, so it has 160 fewer cells. Body form depends on the balance between the two processes."},
+  {id:"a4",area:"apply",type:"written",fig:"grow",short:"Explaining how a flat paddle becomes a hand",
+    q:"A hand starts as a flat paddle and ends with five separate digits. Explain the roles of mitosis and apoptosis in this change, and how they are controlled. (6&nbsp;marks)",
+    pts:["Mitosis makes genetically identical cells","Mitosis increases the number of cells, so the hand and digits grow","Apoptosis is programmed cell death","Apoptosis removes the cells between the digits, so the digits separate","The contents are broken down by enzymes, and the fragments are removed by phagocytosis","Both processes are controlled by genes, such as homeobox genes, which respond to internal and external stimuli"],
+    model:"<b>Mitosis:</b> this makes genetically identical cells. The number of cells increases, so the paddle and then the digits grow.<br><b>Apoptosis:</b> this is programmed cell death. Cells between the digits die, so the digits separate. Enzymes break down the contents of each cell, and phagocytes take in the fragments.<br><b>Control:</b> both processes are controlled by genes, such as homeobox genes. The genes that regulate them respond to internal and external stimuli."}
+];
+const TWO=["What each process does",["Mitosis makes genetically identical cells. The number of cells goes up.","Apoptosis is programmed cell death. The number of cells goes down.","If mitosis is faster, the tissue grows. If apoptosis is faster, the tissue gets smaller."],"To explain a change in body form, say which process happened, where it happened, and what it did.",true];
+const DIE=["The steps of apoptosis",["The cell responds to an internal or external stimulus.","Enzymes break down the contents, and the cell shrinks.","The cell breaks up into fragments, each with a membrane.","Phagocytes take in the fragments."],"You do not need more detail than this. The names of the enzymes are not needed.",false];
+const CTRL=["What controls the two processes",["Homeobox genes code for transcription factors. Hox genes are homeobox genes that control body plan in animals.","Transcription factors bind to DNA and switch other genes on or off.","Some of those genes regulate the cell cycle and apoptosis. They respond to internal and external stimuli."],"The homeobox sequence is 180 base pairs long and is very similar in animals, plants, and fungi.",true];
+/* ---------- start ---------- */
+$("mit-run").addEventListener("click",()=>{if(S.done)reset();setRun(!S.run);draw();ui(true);});
+$("mit-reset").addEventListener("click",()=>{setRun(false);reset();draw();ui(true);});
+document.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.set;if(S[k]===b.dataset.to)return;const on=S.run;S[k]=b.dataset.to;
+  document.querySelectorAll(`[data-set="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));reset();setRun(on);draw();ui(true);}));
+$("cell-next").addEventListener("click",()=>{if(D.to>=4){D.u=D.to=0;}else{D.u=D.to;D.to++;}draw();ui(true);});
+$("cell-back").addEventListener("click",()=>{D.to=Math.max(0,D.to-1);D.u=D.to;draw();ui(true);});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+window.addEventListener("resize",layout);
+reset();layout();
+ASK=simQuestions({tasks:TASKS,teach:{c1:TWO,c2:TWO,c3:DIE,c4:DIE,c5:TWO,c6:CTRL,f1:DIE,f2:CTRL,f3:CTRL,f4:["From bases to amino acids",["Three bases, a triplet, code for one amino acid.","Suppose a sequence has 120 base pairs. Only one strand is used as the template, so count 120 bases.","120 ÷ 3 = 40 amino acids."],"Use the same steps with the number in the question."],a1:TWO,a2:DIE,a3:TWO,a4:TWO},key:"nj-mitosis-apoptosis-v1",changed:drawAsk});
+{const v=new URLSearchParams(location.search).get("view");if(v==="questions")setView("ask");else if(v==="cell")setView("cell");}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

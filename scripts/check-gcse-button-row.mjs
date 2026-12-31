@@ -17,6 +17,7 @@ try {
   const found = await page.evaluate(types => window.__k.ev(`(function(types){
     var out={};
     Object.keys(DATA).forEach(function(t){var T=DATA[t];if(!T||!T.byId)return;Object.keys(T.byId).forEach(function(id){
+      if(T.byId[id].triple)return; /* the default course is Combined, which does not open Triple lessons */
       (T.byId[id].qs||[]).forEach(function(q){
         if(types.indexOf(q.t)<0||(q.t==="match"&&q.tp))return;
         var list=out[q.t]=out[q.t]||[];
@@ -42,9 +43,18 @@ try {
     await page.locator('#hint').click();
     assert(await page.locator('#hintbox').isVisible(), type + ': hint appears');
     assert((await page.locator('#hintbox').innerText()).length > 20, type + ': hint has text');
+    // The hint opens under the help row, beside the button that was pressed (owner decision, 24 December 2026).
+    assert(await page.evaluate(() => document.querySelector('#hintbox').getBoundingClientRect().top >= document.querySelector('#hint').parentElement.getBoundingClientRect().bottom - 1), type + ': hint opens under the help row');
+    // Only Check stays in the bar at the bottom of the screen, so the bar covers little of a phone (docs/course-skin-standard.md).
+    assert.equal(await page.locator('#qf .actions .help-hint').count(), 0, type + ': Hint, Reteach and Show answer are not in the bar');
+    assert(await page.evaluate(() => document.querySelector('#qf > .actions').getBoundingClientRect().height) <= 90, type + ': the bar holds one button');
     assert.equal(await page.locator('#help-answer').isHidden(), true, type + ': Show answer not offered straight after Hint');
     await page.evaluate(two => { const cur = window.__k.L().cur; cur.hintAt = Date.now() - 11000; if (two) cur.wrongs = 2; window.__k.ev('offerAnswer(L.cur)'); }, TWO_WRONG.has(type));
     await page.locator('#help-answer').waitFor({state: 'visible', timeout: 4000});
+    // Show answer arrives later than the other help, so it takes its own line under it (owner decision, 23 December 2026).
+    const line = await page.evaluate(() => { const box = el => el && !el.hidden && el.offsetParent ? el.getBoundingClientRect().toJSON() : null; const row = document.querySelector('#help-answer').parentElement; return {row: row.getBoundingClientRect().toJSON(), answer: box(document.querySelector('#help-answer')), others: [...row.querySelectorAll('.help-hint')].filter(b => b.id !== 'help-answer').map(box).filter(Boolean)}; });
+    assert(line.others.every(b => line.answer.y >= b.y + b.height - 1), type + ': Show answer sits on its own line under the other help');
+    assert(line.answer.width >= line.row.width - 2, type + ': Show answer spans the row');
     await page.locator('#help-answer').click();
     assert(await page.locator('#helpbox').isVisible(), type + ': answer and explanation shown');
     assert(await page.locator('#continue-help').isVisible(), type + ': Continue shown after Show answer');

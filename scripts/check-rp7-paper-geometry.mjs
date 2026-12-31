@@ -33,7 +33,7 @@ try {
   'B has a stronger chlorophyll b spot in these model specimens.',
   "In this model, poor solubility limits the red pigment's movement."
  ]) {
-  await page.getByText(answer,{exact:true}).click();
+  await page.locator('.otext').getByText(answer,{exact:true}).click();
   await page.getByRole('button',{name:'Check',exact:true}).click();
   await page.getByRole('button',{name:'Next task'}).click();
  }

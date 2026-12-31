@@ -1,12 +1,13 @@
 // Punnett-square, flow-diagram and complete-the-table questions: every one in the A-level bank marks a
 // right answer correct and a wrong answer wrong at phone width, with no axe violations or sideways scroll.
-import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {alevelSource} from './alevel-source.mjs';
+import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
 
-const html=readFileSync('public/alevel/index.html','utf8');
+const html=alevelSource();
 const found=[];let topic=null,concept=null;
 for(const line of html.split('\n')){
  const t=line.match(/^DATA\.(\w+)=\{/);if(t)topic=t[1];
@@ -21,15 +22,19 @@ for(const {q} of found){
  if(q.t==='flow')assert(gaps(q.steps).length>=3,'flow has 3+ gaps');
  if(q.t==='table')q.rows.forEach(r=>assert.equal(r.length,q.cols.length,'row length'));
 }
-const inject=f=>`;(function(){var c=DATA[${JSON.stringify(f.topic)}].concepts.find(function(x){return x.id===${JSON.stringify(f.concept)}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});})();\n`;
-function served(f){const at=html.search(/\nDATA\.p3w=\{/)+1,rest=html.slice(at),m=/\n(function |var |const |let |\(function|window|document)/.exec(rest),pos=at+m.index+1;return html.slice(0,pos)+inject(f)+html.slice(pos);}
+const P3G={controls:'practical',methods:'practical',investwords:'practical',measwords:'practical',uncert:'practical',graphs:'graphstats',bstats:'graphstats',dilutions:'graphstats',usedata:'evidence',stock:'evidence',evidwords:'evidence',conclude:'evidence',echecks:'drills',efix1:'drills',efix2:'drills',erel:'drills',edepth:'drills',eacc:'drills',ewhw:'paragraph',ewhy:'paragraph',elink:'paragraph',etopic:'paragraph',etitle:'paragraph',eareas:'planning',eplan:'planning',eplan2:'planning',espo:'planning',epara:'writing',emini2:'writing',epick:'writing',efull:'writing'};
+const lessonOf=f=>(f.topic==='p3s'||f.topic==='p3e'||f.topic==='p3w')&&P3G[f.concept]?P3G[f.concept]:f.concept;
+// The questions arrive in their own file, so leave only the one under test once they have been added.
+const inject=f=>`;(function(){var add=window.ALevelAddQuestions;window.ALevelAddQuestions=function(t,sets){add(t,sets);if(t!==${JSON.stringify(f.topic)})return;var c=DATA[t].concepts.find(function(x){return x.id===${JSON.stringify(lessonOf(f))}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});};})();\n`;
+const pageSource=readFileSync('public/alevel/index.html','utf8');
+function served(f){const pos=pageSource.indexOf('/* ---------- Prepare data ---------- */');assert(pos>0,'prepare-data marker');return pageSource.slice(0,pos)+inject(f)+pageSource.slice(pos);}
 const {server,base}=await servePublic();
 const browser=await chromium.launch();
 try{
  for(const f of found)for(const wrong of [false,true]){
   const page=await browser.newPage({viewport:{width:375,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/alevel/',r=>r.fulfill({body:served(f),contentType:'text/html'}));
-  await page.goto(`${base}/alevel/#lesson-${f.topic}-${f.concept}`);
+  await page.goto(`${base}/alevel/#lesson-${f.topic}-${lessonOf(f)}`);
   await page.locator('#qf, #go').first().waitFor();if(!await page.locator('#qf').count())await page.locator('#go').click();
   await page.locator('#qf').waitFor();
   const q=f.q;

@@ -22,7 +22,9 @@ The aim is a diagram a pupil can read in a few seconds, at phone size, without b
 ## 3. Labels and label lines
 
 - **Labels and label lines are black.** Coloured parts belong to the drawing; black text and black lines belong to the labels. This is how a pupil tells them apart.
-- **Label lines are thin and straight**, with at most one elbow, used rarely.
+- **Label lines are thin and straight.** About 1 unit thick on a 280 to 300 unit canvas, and at most half as thick as the thinnest line of the drawing they touch. Use an elbow only when a straight line truly cannot work: one bend, at an angle greater than 90 degrees.
+- **Give the labels their own space.** Draw the picture smaller and leave a clear margin or column for labels. Labels do not lie across the drawing, and a label line does not cross one vessel, cell or tube to reach another of the same kind.
+- **Do not squash things together.** Fewer parts, with space between them. Simplify or split a figure that has too much going on.
 - **No dot, circle or arrowhead at the end.** The line simply ends on the part it names. This applies to practice diagrams too: the label lines drawn by `diagram-practice.js` no longer end in a dot.
 - **End the line clearly on the part.** It should touch the part named, not stop short and not run past it into the next part.
 - **Choose an angle that cannot be mistaken for the drawing.** A label line must not run parallel to, along, or continue a membrane, bond, wall or edge. Cross structures at a clear angle, or approach from a direction where nothing else runs.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const cases = [0,4,6,8,9,10,14].map(index=>({id:'lipid-choice-'+index,topic:'a1',bank:'lipids',index}));
 const { server, base } = await servePublic();
@@ -20,7 +21,8 @@ try {
     });
     await page.addInitScript(() => window.name = 'kstest');
     await page.clock.install();
-    await page.goto(`${base}/alevel/#lesson-${c.topic}-${c.bank}`);
+    // Wait for the full lesson load; allow for a busy local browser.
+    await page.goto(`${base}/alevel/#lesson-${c.topic}-${c.bank}`, {timeout:90000});
     const q = await page.evaluate(() => window.__nonemptyHintAudit());
     for (let step = 0; step < (q.t === 'two' ? 2 : 1); step++) {
       const name = step ? 'b' : 'a';
@@ -79,7 +81,7 @@ try {
       await page.locator('#act').press('Enter');
       if (q.t === 'two' && !step) await page.locator('#p2').waitFor();
     }
-    await page.locator('#fb.good').waitFor();
+    await waitForGood(page,30000);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

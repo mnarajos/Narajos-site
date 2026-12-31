@@ -17,6 +17,20 @@
       caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
       description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
     },
+    "own-tardigrade-under-microscope": {
+      own: true, file: "/assets/own-photos/video-bank/own-tardigrade-under-microscope.mp4", poster: "/assets/own-photos/video-bank/own-tardigrade-under-microscope-poster.webp",
+      width: 720, height: 960,
+      title: "A tardigrade under a light microscope",
+      caption: "A living tardigrade, or water bear, seen through a light microscope. This tiny animal has short, stubby legs with claws. A light microscope can be used to watch living things move. The dark pointed line is not part of the animal.",
+      description: "A see-through animal with a rounded, plump body and short legs moves across a bright circle of light. Part of its body is yellow-green. It bends and turns over about eleven seconds, and goes in and out of focus."
+    },
+    "own-aphids-and-ants-on-stem": {
+      own: true, file: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem.mp4", poster: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem-poster.webp",
+      width: 720, height: 1280,
+      title: "Aphids feeding on a stem",
+      caption: "Aphids are small insects that push their mouthparts into phloem and feed on the sugary sap. The ants among them collect a sweet liquid that the aphids give out.",
+      description: "A plant stem densely covered in small dark aphids, with ants moving over them. The camera moves closer and then back."
+    },
     "own-thermal-imaging-camera": {
       own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
       width: 720, height: 1280,
@@ -59,6 +73,13 @@
       caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
       description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
     },
+    "own-cartesian-diver-bottle": {
+      own: true, file: "/assets/own-photos/video-bank/own-cartesian-diver-bottle.mp4", poster: "/assets/own-photos/video-bank/own-cartesian-diver-bottle-poster.webp",
+      width: 720, height: 1280,
+      title: "A sauce sachet that sinks when a bottle is squeezed",
+      caption: "A hand squeezes a bottle of water. The sauce sachet with a bubble of air in it sinks, then rises again when the hand lets go.",
+      description: "A full plastic bottle of water with a small sauce sachet floating near the top. When a hand squeezes the bottle the sachet sinks to the bottom. When the hand lets go the sachet rises again."
+    },
     "own-marmore-falls-rainbow-valley": {
       own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
       width: 960, height: 540,
@@ -72,6 +93,82 @@
       title: "A Slinky let go from a balcony",
       caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
       description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
+    "own-car-slowing-with-speed-shown": {
+      own: true, file: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown.mp4", poster: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown-poster.webp",
+      width: 960, height: 540,
+      title: "A car slowing down",
+      caption: "The view from a car. The speed in the corner falls from about 50 mph to 30 mph (about 22 m/s to 13 m/s), so the car is decelerating.",
+      description: "A car drives along a country road between trees and hedges. The speed shown in the corner stays near 50 miles per hour, then falls to 44, 33 and 30 miles per hour. A white car passes in the other direction."
+    },
+    "own-snowy-road-at-dusk": {
+      own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
+      width: 720, height: 1280,
+      title: "Snow falling on a road at dusk",
+      caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
+      description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
+    },
+    "own-paper-recycling-bin": {
+      own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
+      width: 720, height: 1280,
+      title: "A paper recycling bin",
+      caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
+      description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
+    },
+    "own-view-across-upland-fields": {
+      own: true, file: "/assets/own-photos/video-bank/own-view-across-upland-fields.mp4", poster: "/assets/own-photos/video-bank/own-view-across-upland-fields-poster.webp",
+      width: 1280, height: 720,
+      title: "An ecosystem on a hillside",
+      caption: "The grasses, bracken and other living things here form a community. With the rocks, soil, water and weather around them, they make up an ecosystem.",
+      description: "The view turns slowly across a hillside of rough grass and brown bracken. Beyond it are green fields divided by walls, groups of trees, a few buildings and distant hills under a cloudy sky."
+    },
+    "own-zip-wire-ride": {
+      own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
+      width: 720, height: 1280,
+      title: "A person riding a zip wire",
+      caption: "A person sets off from a high platform on a zip wire. They speed up as they lose height, then slow down near the end of the wire.",
+      description: "In a forest, a person in a harness leaves a tree platform and slides down a steel cable. They move faster as they go down and are close to the ground, slowing, as they reach the end of the cable."
+    },
+    "own-rope-lift-and-swing-by-net": {
+      own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
+      width: 720, height: 1280,
+      title: "A person swinging on a rope into a net",
+      caption: "A person swings on a rope into a net. They slow down as they swing upwards, because energy is transferred from their kinetic store to their gravitational potential store. The net also helps to stop them.",
+      description: "In a forest, a person holds on to a long rope and swings away from the camera, upwards into a large rope net with a yellow flag. The net bulges as they reach it. They swing back down towards the camera and then forwards and upwards again, a little less high each time."
+    },
+    "own-fireworks-display": {
+      own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
+      width: 720, height: 1280,
+      title: "Fireworks going off close by",
+      caption: "Fireworks give out light and sound. The video starts silent; press the speaker button to hear the bangs.",
+      description: "Fireworks burst in the dark above a garden table, with bright sparks, red and white flashes and smoke. The bangs can be heard if the sound is turned on."
+    },
+    "own-uv-torch-fluorescence-in-tub": {
+      own: true, file: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub.mp4", poster: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub-poster.webp",
+      width: 720, height: 1280,
+      title: "A small animal glowing under an ultraviolet torch",
+      caption: "A UV torch is shone into a clear tub. A small animal that looks like a scorpion glows blue-green, although the torch light itself is invisible. Some materials absorb ultraviolet and give out visible light. This is fluorescence.",
+      description: "A child's hand holds a black torch above a clear plastic tub held by an adult. The tub is lit purple. A small pale animal and some objects in it glow blue-green while the torch is shone on them."
+    },
+    "own-crowd-shadows-stage-lights": {
+      own: true, file: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights.mp4", poster: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights-poster.webp",
+      width: 960, height: 540,
+      title: "Shadows of a crowd from several lights",
+      caption: "Many people stand in front of bright lights. Each person blocks the light, so each makes a dark shadow behind them. Light travels in straight lines, so the shadows are the same shape as the people.",
+      description: "A dim, misty hall seen from above and behind. A large crowd stands on a floor lit by bright lamps. Long dark shadows of the people stretch across the floor in several directions, overlapping each other."
+    },
+    "own-fish-tank-surface-reflection": {
+      own: true, file: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection.mp4", poster: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection-poster.webp",
+      width: 720, height: 1280,
+      title: "The underside of the water surface in a fish tank",
+      caption: "Seen from the side through the glass, the underside of the water surface in a fish tank acts like a mirror and shows an upside-down reflection of the room. Light travelling in water reflects back from the surface at a shallow angle. This is total internal reflection.",
+      description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
+    },
+    "collision-energy": {
+      width: 640, height: 650,
+      title: "Not every collision causes a reaction",
+      caption: "Particles with too little energy bounce apart. Particles with at least the activation energy move faster, collide and react, and a new bond joins them.",
+      description: "Two collisions, one above the other. In the top one, two slow particles meet and bounce apart. In the bottom one, two faster particles meet, there is a flash, and they stay together joined by a bond."
     },
     "diffusion-gas": {
       width: 800, height: 450,
@@ -194,6 +291,42 @@
       caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
       description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
     },
+    "membrane-glucose-carrier": {
+      width: 640, height: 420,
+      title: "Facilitated diffusion of glucose through carrier proteins",
+      caption: "Glucose (g) binds to a specific binding site on the carrier protein. The protein then changes shape and releases the glucose on the other side of the membrane. The net movement of glucose is down its concentration gradient, from outside to inside the cell, until the concentrations are equal. Glucose then moves both ways at the same rate, so there is no net movement. No ATP is needed.",
+      description: "A cell-surface membrane contains two identical green glucose carrier proteins. Glucose molecules are purple hexagons marked g. At first there are twelve outside the cell, labelled high glucose concentration, and two inside the cell, labelled low glucose concentration. A glucose molecule enters a carrier that is open to the outside and fits into a binding site of the same shape; a label on the carrier says glucose binds. After a pause the label says carrier changes shape: the carrier closes to the outside and then opens to the inside. The label then says glucose released and the glucose moves into the cell. The empty carrier changes back. This repeats until there are seven glucose molecules on each side and both labels say equal glucose concentration. After that, one carrier moves a glucose molecule in while the other moves a different one out, so the concentrations stay equal. No glucose molecule crosses the membrane more than once and no ATP is shown."
+    },
+    "membrane-active-transport": {
+      width: 680, height: 420,
+      title: "Active transport of sodium ions through carrier proteins",
+      caption: "Sodium ions (Na⁺) are moved out of the cell, against their concentration gradient, by carrier proteins. A sodium ion binds to the carrier protein and ATP binds to its own binding site. ATP is hydrolysed to ADP and inorganic phosphate (Pᵢ), which releases energy. The carrier protein changes shape and releases the sodium ion outside the cell, where the concentration is already higher. Potassium ions are not shown.",
+      description: "A cell-surface membrane contains two identical green sodium ion carrier proteins. Sodium ions are teal circles marked Na⁺. There are seven inside the cell, labelled low Na⁺ concentration, and ten outside the cell, labelled high Na⁺ concentration. Orange ATP molecules drift through the cell. Labels on the carrier name each step in turn: Na⁺ binds; ATP binds, at a separate site facing into the cell; ATP hydrolysed, releases energy, as Pᵢ splits off and leaves ADP; carrier changes shape, closing to the inside and then opening to the outside; Na⁺ released. ADP leaves and the empty carrier changes back. The first cycle runs on its own, then both carriers work. By the end there are two sodium ions inside and fifteen outside, so the difference in concentration has become larger."
+    },
+    "membrane-sodium-potassium-pump": {
+      width: 760, height: 420,
+      title: "The sodium–potassium pump (Na⁺/K⁺ ATPase)",
+      caption: "For each ATP hydrolysed, the sodium–potassium pump moves 3 Na⁺ out of the cell and 2 K⁺ in. This is active transport, because both ions move against their concentration gradients. The pump creates these two gradients: more Na⁺ outside the cell and more K⁺ inside. Ions slowly diffuse back across the membrane, so the pump must keep working to maintain both gradients. The resting potential of an axon depends on them.",
+      description: "A cell-surface membrane contains one large green protein labelled Na⁺/K⁺ ATPase, sodium–potassium pump. Sodium ions are teal circles marked Na⁺ and potassium ions are pink circles marked K⁺. Inside the cell is labelled low Na⁺ concentration and high K⁺ concentration. Outside the cell is labelled high Na⁺ concentration and low K⁺ concentration. Labels on the pump name each step: 3 Na⁺ bind, from inside the cell; ATP binds; ATP hydrolysed, releases energy, as ADP leaves and Pᵢ stays attached to the pump; pump changes shape, closing to the inside and opening to the outside; 3 Na⁺ released outside the cell; 2 K⁺ bind, from outside the cell; Pᵢ released; pump changes back; 2 K⁺ released inside the cell. This happens twice. Sodium ions inside fall from eight to two, and potassium ions inside rise from ten to fourteen, so both concentration gradients become steeper."
+    },
+    "axon-voltage-gated-channels": {
+      width: 720, height: 752,
+      title: "Voltage-gated sodium and potassium ion channels in an axon membrane",
+      caption: "Sodium ions diffusing along the inside of the axon make the membrane potential less negative. At the threshold, voltage-gated sodium ion channels open and sodium ions diffuse in. The threshold also triggers the voltage-gated potassium ion channels, but they open later (the hourglass shows the delay). Potassium ions then diffuse out and the sodium ion channels close. The animation stops when the potassium ion channels close.",
+      description: "The top half shows an axon membrane with the outside of the axon above it, labelled high Na⁺ concentration, and the inside below it, labelled high K⁺ concentration. A teal voltage-gated Na⁺ channel is on the left and a pink voltage-gated K⁺ channel is on the right. Each is drawn as two blocks with a narrow pore, closed by a long yellow gate lying across the top. The bottom half is a graph of membrane potential against time, which is drawn as the animation plays. At first both channels are closed and the graph is at the resting potential, minus 70 millivolts. Sodium ions then arrive from the left along the inside of the axon and spread past both channels, and the graph rises to the threshold, minus 55 millivolts. At the threshold the gate of the Na⁺ channel lifts, a label on the graph says Na⁺ channels open, and many sodium ions diffuse in through the pore and spread out inside the axon. A small hourglass beside the K⁺ channel turns over at the same moment. The graph rises to plus 40 millivolts. When the sand in the hourglass has run out, the Na⁺ channel closes and the K⁺ channel opens; labels on the graph say K⁺ channels open and Na⁺ channels close. Many potassium ions diffuse out and the graph falls to below minus 70 millivolts. The K⁺ channel then closes and the animation ends."
+    },
+    "synapse-calcium-channels": {
+      width: 720, height: 684,
+      title: "Voltage-gated calcium ion channels at a cholinergic synapse",
+      caption: "An action potential arrives and depolarises the presynaptic membrane. Voltage-gated calcium ion channels open and calcium ions diffuse into the synaptic knob. The calcium ions cause vesicles to fuse with the presynaptic membrane and release acetylcholine. Acetylcholine diffuses across the synaptic cleft and binds to receptors on the postsynaptic membrane.",
+      description: "A synaptic knob at the end of an axon sits above a synaptic cleft and a postsynaptic neurone with four green receptors. Inside the knob are four vesicles of acetylcholine, each holding blue molecules that move about at random; two of the vesicles are docked at the presynaptic membrane. Two teal voltage-gated Ca²⁺ channels sit in the presynaptic membrane, each closed by a long yellow gate on the cleft side. Calcium ions are small green diamonds: there are many in the cleft, labelled high Ca²⁺, and almost none in the knob, labelled low Ca²⁺ inside. A red band moves down the membrane of the axon and knob to show the action potential arriving. The gates swing open, the label says open, and many calcium ions flood into the knob through the two channels. Some reach the two docked vesicles. These vesicles then fuse with the presynaptic membrane and release their acetylcholine into the cleft, while the channels close. The acetylcholine molecules diffuse across the cleft and four of them bind to the receptors."
+    },
+    "membrane-cotransport-ileum": {
+      width: 800, height: 420,
+      title: "Co-transport of sodium ions and glucose in the ileum",
+      caption: "1. The Na\u207a/K\u207a ATPase uses ATP to actively transport sodium ions (Na\u207a) out of the cell into the blood, so the Na\u207a concentration inside the cell stays low. 2. Na\u207a moves from the lumen into the cell through the Na\u207a/glucose co-transporter, down its concentration gradient, and glucose (g) enters with it against its concentration gradient. 3. Glucose moves into the blood through the glucose carrier by facilitated diffusion. The blood is flowing, so it carries glucose away and the glucose concentration in the blood stays low. Potassium ions are not shown.",
+      description: "Three compartments are shown from left to right, each labelled inside the picture: the lumen of the ileum, the intracellular space of an epithelial cell and the blood, separated by two cell-surface membranes. Sodium ions are teal circles marked Na+ and glucose molecules are purple hexagons marked g. The lumen has many sodium ions and a few glucose molecules. Three green carrier proteins carry their number and name: 1 the sodium–potassium ATPase and 3 the glucose carrier in the membrane next to the blood, and 2 the sodium–glucose co-transporter in the membrane next to the lumen. The ATPase has a separate ATP binding site on its side facing the cell. Orange ATP rises from the bottom edge of the cell; pale ADP and Pᵢ, and any ATP not used, drift up and leave at the top edge. The blood flows upwards: sodium ions arrive from below, and sodium ions and glucose are carried away at the top, so there is always little glucose in the blood. Each step is first shown on its own, with the rest of the picture blurred, and then all three run together; the three compartment labels stay sharp throughout. Step 1, labelled active transport: a sodium ion from the cell binds to the ATPase, ATP binds at its binding site and is hydrolysed, and Pᵢ is seen splitting off to leave ADP, the protein changes shape and the sodium ion is released into the blood. A label says low sodium ion concentration in the cell. Step 2, labelled co-transport: a sodium ion and a glucose molecule bind to the co-transporter, one after the other and in either order; only when both are bound does the protein change shape, and both are released into the cell together. Step 3, labelled facilitated diffusion: a glucose molecule from the cell binds to the glucose carrier, which changes shape and releases it into the blood. No ATP is used in steps 2 and 3. By the end most of the glucose has left the lumen."
+    },
     "osmosis-utube-ks5": {
       width: 800, height: 450,
       title: "Osmosis across a partially permeable membrane",
@@ -271,7 +404,30 @@
         credit.append(" ", link);
         caption.append(credit);
       }
-      figure.append(picture, description, caption);
+      // A clip with info.sound has an audio track. It starts muted. A speaker button sits on the
+      // corner of the picture, as on an ordinary video player, and switches the sound on or off.
+      if (info.sound) {
+        const stage = make("div", "lesson-animation-stage");
+        const sound = make("button", "lesson-animation-sound");
+        sound.type = "button";
+        const speaker = (on) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>' +
+          (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+        const showSound = () => {
+          sound.innerHTML = speaker(!video.muted);
+          sound.setAttribute("aria-label", video.muted ? "Sound on" : "Sound off");
+          sound.setAttribute("aria-pressed", String(!video.muted));
+        };
+        sound.addEventListener("click", () => {
+          video.muted = !video.muted;
+          showSound();
+        });
+        showSound();
+        stage.append(picture, sound);
+        figure.append(stage, description, caption);
+      } else {
+        figure.append(picture, description, caption);
+      }
       this.append(figure);
 
       let failed = false;

@@ -16,7 +16,7 @@ Four Challenge tasks—`challenge-change`, `challenge-control`, `challenge-vacci
 
 Three existing indirect-ELISA questions retain their content and keys and offer the targeted `learn-elisa` explanation. The original HIV recap and its now visibly named **Sandwich ELISA: antigen detection** remain available. The in-session question and checked feedback are intended to survive the teaching detour and return.
 
-`/alevel/independent-practice/immunity-evidence/` provides ten original book-work questions with individually concealed, question-specific criteria and models. The estimated 25–45 minutes is not measured. Its fresh simulated data give 36/12 = 3 times and infection figures of 7/80 = 8.75% and 12/80 = 15%, a difference of 6.25 percentage points. A stronger ELISA signal supports greater binding under the stated conditions; it does not give an exact concentration without appropriate calibration or establish illness or transmission. The assignment links to the existing phage passage and logarithm practice.
+`/alevel/independent-practice/immunity-evidence/`, "Immune responses and vaccines", was rewritten for the Independent Practice model (25 December 2026): 20 marks in four questions on phagocytosis, the specific response, vaccination and protection, with three problem sets. The ELISA questions moved to `/alevel/independent-practice/hiv-evidence/`. See `docs/independent-practice.md`.
 
 Written responses use self-review rather than automatic marking. Assay controls and assumptions are specified; an unexpected negative-control signal limits interpretation. The package does not assert that any vaccine guarantees protection or that all immune recognition disappears after an antigen changes.
 

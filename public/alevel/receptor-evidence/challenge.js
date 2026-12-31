@@ -52,7 +52,7 @@
           prompt: 'Calculate the percentage fall in pulse rate. Explain why the result is consistent with the claim and what it cannot establish.',
           hints: ['Divide the difference by the starting pulse rate. Distinguish a recorded response from a measurement of the pathway.'],
           criteria: 'Calculate a 15% fall. Give a plausible alternative and identify unmeasured evidence.',
-          model: 'The pulse falls by 12 beats min⁻¹, so the percentage fall is 12 ÷ 80 × 100 = 15%. Increased parasympathetic signalling could slow the SAN, but the pulse does not directly measure nerve activity. Reduced sympathetic signalling could also contribute. A separate record of the relevant autonomic impulses and the timing of the pressure change would strengthen the interpretation.',
+          model: 'The pulse falls by 12 beats min⁻¹, so the percentage fall is ⟦12|80⟧ × 100% = 15%. Increased parasympathetic signalling could slow the SAN, but the pulse does not directly measure nerve activity. Reduced sympathetic signalling could also contribute. A separate record of the relevant autonomic impulses and the timing of the pressure change would strengthen the interpretation.',
           next: null
         }
       },

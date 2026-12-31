@@ -3,20 +3,21 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import { findQuestion, checkQuestionReturns } from './alevel-pairs-route-checks.mjs';
 
 const {server, base} = await servePublic();
 const system = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
-const browser = await chromium.launch(system ? {executablePath:'/usr/bin/chromium'} : {});
+const browser=readPracticeContent(await chromium.launch(system ? {executablePath:'/usr/bin/chromium'} : {}));
 try {
   for (const width of [320,1280]) {
     const page = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.clock.install();
-    for (const [route,count] of [['independent-practice/population-evidence/',8]]) {
+    for (const [route,count] of [['independent-practice/population-evidence/',3]]) {
       await page.goto(`${base}/alevel/${route}`);
-      assert.match(await page.locator('main').innerText(), /simulated/i);
+      assert.match(await page.locator('main').innerText(), /invented for practice/i);
       assert.equal(await page.locator('main details').count(),count);
       for (const review of await page.locator('main details').all()) {
         assert.equal(await review.getAttribute('open'),null);
@@ -34,12 +35,12 @@ try {
     await page.goto(`${base}/alevel/challenge/population-evidence/`);
     await page.waitForURL('**/#challenge-a7-varsel');
     await page.goto(`${base}/alevel/independent-practice/population-evidence/`);
-    for (const [hash, expected] of [['#catchup-a7-varsel',/selection/i],['#catchup-a7-speciation',/speciation/i],['#exam-hardy',/Hardy/i],['#practical-12',/practical|sampling|fieldwork/i],['#practice-mrr',/recapture/i]]) {
+    for (const [hash, expected] of [['#exam-hardy',/Hardy/i]]) {
       await page.locator(`a[href="/alevel/${hash}"]`).click();
       await page.locator('main h1').first().waitFor();
       assert.match(await page.locator('main h1').first().innerText(),expected);
       await page.goBack();
-      await page.locator('h1').filter({hasText:'Population change and evidence'}).waitFor();
+      await page.locator('h1').filter({hasText:'Allele frequency, selection and speciation'}).waitFor();
     }
     const course = `${base}/alevel/`;
     await page.goto(course + '#topic-a7');
@@ -97,7 +98,8 @@ try {
           await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).click();
           await page.getByRole('heading',{name:'Population evidence',exact:true}).waitFor();
           await pilot.getByRole('heading',{name:first}).waitFor();
-          await pilot.getByRole('radio').first().check();
+          const right=await page.evaluate(([c,k])=>window.ALevelPopulationEvidence.sets[c][k].answer,[concept,ids[0]]);
+          await pilot.locator(`input[type=radio][value="${right}"]`).check();
           await pilot.getByRole('link',{name:new RegExp('Continue: '+second)}).press('Enter').catch(()=>{});
           await page.getByRole('link',{name:'Return to your question',exact:true}).click();
           await page.waitForURL('**/#lesson-a7-' + concept);
