@@ -10,6 +10,16 @@ var notes={
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
  [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
+/* ---------- Six- and nine-mark questions ---------- */
+"health-care-records":[
+ [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
+ [["fewer repeated tests","fewer mistakes when information is passed on"],["it saves time"]],
+ [["expensive to set up","staff need time to learn the system and may be slower at first"],["it is difficult"]],
+ [["hackers or unauthorised people could see patient data","a data breach would break confidentiality"],["it is not safe"]],
+ [["staff cannot open records if the system is down","no internet means no access to results"],["it might break"]],
+ [["patients without digital access or skills may be left out"],[]],
+ [["only staff who need records can open them","backup copies","a log of who has viewed each record"],["make it secure"]],
+ [["recommends adopting with stated conditions and gives reasons","recommends waiting until risks can be managed and gives reasons"],["it depends"]]],
 /* F170 short written responses. */
 "f170-cheek-organelle-evidence":[
  [["The prominent region is the cell nucleus."], ["DNA names the material that took up the stain. Name the structure."]],
@@ -67,16 +77,6 @@ var notes={
 "xp-f170-4-1-3":[
  [["The two swabs may have sampled different areas, so their counts may represent different amounts of surface."], ["They got different counts. Give a possible sampling limitation."]],
  [["A swab may collect only some of the organisms present, so its count is an estimate. One valid limitation is sufficient."], ["Human error. Identify the limitation."]]],
-/* ---------- Six- and nine-mark questions ---------- */
-"health-care-records":[
- [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
- [["fewer repeated tests","fewer mistakes when information is passed on"],["it saves time"]],
- [["expensive to set up","staff need time to learn the system and may be slower at first"],["it is difficult"]],
- [["hackers or unauthorised people could see patient data","a data breach would break confidentiality"],["it is not safe"]],
- [["staff cannot open records if the system is down","no internet means no access to results"],["it might break"]],
- [["patients without digital access or skills may be left out"],[]],
- [["only staff who need records can open them","backup copies","a log of who has viewed each record"],["make it secure"]],
- [["recommends adopting with stated conditions and gives reasons","recommends waiting until risks can be managed and gives reasons"],["it depends"]]],
 "health-parkinsons-therapy":[
  [["levodopa or another dopamine-replacing drug reduces tremor, stiffness or slowness"],["medicine helps"]],
  [["people respond differently, so the benefit is not certain"],["it works for everyone"]],
