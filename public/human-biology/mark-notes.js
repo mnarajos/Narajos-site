@@ -10,6 +10,38 @@ var notes={
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
  [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
+/* Coursework underpinning knowledge: written self-review. */
+"f172-r-t-written":[
+ [["The R and r homologues are not sorted to opposite poles as a pair."],["The chromosomes stay together. Specify which chromosomes you mean."]],
+ [["The sister chromatids separate. Each daughter receives a copy of the chromosome carrying R and a copy of the one carrying r."],["DNA is copied. Explain how the copies are distributed."]]],
+"f175-r-g-written":[
+ [["The blockage prevents sperm from reaching the egg in the oviduct."],["Ovulation stops. The blockage concerns the route the gametes take."]],
+ [["The gametes remain apart, so their membranes cannot fuse."],["Pregnancy cannot happen. Explain the effect on fertilisation."]]],
+"f175-r-z-written":[
+ [["The sperm contributes one set of 23 chromosomes and the egg contributes another set of 23."],["The zygote is diploid. Explain where its two sets came from."]],
+ [["The cortical reaction changes the zona pellucida and helps prevent another sperm from entering.","Granules release their contents and change the egg’s outer coat, blocking further sperm."],["Sperm stop entering. What change prevents entry?"]]],
+"f172-r-a2-family-models":[
+ [["Either autosomal pattern could explain this family."],["It runs in the family."]],
+ [["For a dominant condition, a heterozygous mother can pass on either allele. The unaffected father has two recessive alleles."],["The mother has the dominant allele. Which allele could she give the unaffected child?"]],
+ [["For a recessive condition, the mother passes a recessive allele to both children. A carrier father can pass either allele."],["The father is unaffected. What must he pass on to the affected child?"]]],
+"f172-r-a2-family-exclusion":[
+ [["An autosomal recessive condition is excluded under the stated assumptions."],["It is unlikely. Identify the pattern."]],
+ [["Two affected recessive parents can each pass on only the recessive allele, so all their children would be affected.","aa × aa gives only aa offspring, where aa means affected."],["Both parents are affected. Explain what alleles their child would receive."]]],
+"f173-r-a3-overlapping-standards":[
+ [["The two reference spots have the same Rf in this solvent.","Both references stopped at the same height from the baseline."],["There is one spot in the sample. Compare the reference lanes too."]],
+ [["One dye alone would give one spot, and the two dyes together could also give one spot because they overlap."],["The sample contains both dyes. The result also fits a single dye."]]],
+"f175-r-booking-pressure":[
+ [["Use readings from separate visits taken under similar conditions."],["Take another reading. Say when and under what conditions."]],
+ [["A higher value at a later visit would support a rise since booking."],["The booking value is high compared with a usual value. That comparison says nothing about change over time."]]],
+"f175-r-booking-urine":[
+ [["Several causes can give protein in urine, so this finding alone cannot identify the cause."],["There is protein in the urine. Explain what is still uncertain."]],
+ [["A repeat sample could show whether the finding persists.","The team could interpret the urine result alongside the blood pressure reading."],["Do more checks. Give an example of a useful check."]]],
+"f175-r-booking-family":[
+ [["The father could pass an allele associated with the condition to the baby."],["The disorder runs in families. Explain how the father’s history matters here."]],
+ [["The history can guide a discussion of risk or testing. It cannot tell the team which alleles the baby inherited."],["The baby will have the disorder. Family history alone cannot establish this."]]],
+"f175-r-booking-privacy":[
+ [["Time alone can make it easier to discuss a worry the patient would hesitate to raise in front of a partner."],["It is confidential. Explain how privacy can help this patient speak."]],
+ [["If the patient describes feeling unsafe, the midwife can discuss safe support options.","If the patient discloses anxiety, the midwife can discuss mental health support."],["The team can help. Link an offer of support to the concern raised."]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
@@ -20,6 +52,63 @@ var notes={
  [["patients without digital access or skills may be left out"],[]],
  [["only staff who need records can open them","backup copies","a log of who has viewed each record"],["make it secure"]],
  [["recommends adopting with stated conditions and gives reasons","recommends waiting until risks can be managed and gives reasons"],["it depends"]]],
+/* F170 short written responses. */
+"f170-cheek-organelle-evidence":[
+ [["The prominent region is the cell nucleus."], ["DNA names the material that took up the stain. Name the structure."]],
+ [["One large patch inside the cell took up much more DNA-binding stain than the surrounding cytoplasm."], ["It contains DNA. Describe the stained region you can see."]]],
+"xp-f170-1-1-1":[
+ [["Ribosomes attached to the rough ER join amino acids to make the protein."], ["The rough ER has ribosomes. What do they do?"]],
+ [["The Golgi processes the protein and encloses it in vesicles for secretion."], ["The protein travels to the Golgi. Explain what happens there."]]],
+"xp-f170-1-1-4":[
+ [["Active transport."], ["Transport across a membrane. Give the specific process."]],
+ [["Ions enter from a lower concentration outside to a higher concentration inside."], ["Ions move into the cell. Compare the concentrations."]],
+ [["A membrane pump uses energy from ATP to carry the ions across."], ["ATP is present. Identify what uses its energy to move the ions."]]],
+"xp-f170-1-1-5":[
+ [["Each parent has one copy of the recessive allele and one of the other allele."], ["They both have the allele. Show both genotypes."]],
+ [["Aa × Aa gives AA, Aa, Aa and aa. Only aa is affected, so the probability is one quarter."], ["Half the offspring are carriers. The question asks about affected offspring."]]],
+"xp-f170-1-2-1":[
+ [["An organ contains several tissue types."], ["There are lots of cells. A single tissue can also contain many cells."]],
+ [["For example, muscle churns the stomach contents while glandular tissue releases digestive secretions."], ["It contains muscle. Give another tissue and say how their roles contribute."]]],
+"xp-f170-1-2-2":[
+ [["The flat cells form a thin barrier, so gases travel only a short distance."], ["It is thin. Explain what this changes about the diffusion path."]],
+ [["Oxygen can diffuse rapidly into the blood and carbon dioxide can diffuse out."], ["Gas exchange happens. Explain the advantage of the short path."]]],
+"xp-f170-2-1-1":[
+ [["A reading just after exercise could be higher than a resting one. Two other distinct valid reasons can also earn both points."], ["Running and cycling are two examples of the same factor."]],
+ [["The person was anxious at one measurement and relaxed at the other. A difference in posture or temperature is also valid."], ["The heart beat faster. That describes the result."]]],
+"xp-f170-2-1-2":[
+ [["Blood in the hepatic artery supplies oxygen for aerobic respiration in liver cells."], ["The artery brings blood. Identify what the cells use."]],
+ [["Portal blood carries substances absorbed from the intestine, such as glucose that the liver can store as glycogen."], ["The portal vein carries deoxygenated blood. Explain what the liver receives from the gut."]]],
+"xp-f170-2-1-4":[
+ [["Matching reduces the differences, but some antigens on the donor cells may still differ."], ["The organ is from somebody else. Identify what may differ on its cells."]],
+ [["The recipient’s immune cells recognise the donor antigens as foreign and can damage the transplanted tissue."], ["The organ is rejected. Explain who responds and what they recognise."]]],
+"xp-f170-2-2-1":[
+ [["Digestion breaks large molecules into absorbable products such as glucose or amino acids."], ["Food is broken into pieces. Describe a change that allows absorption."]],
+ [["After absorption, the blood delivers these molecules to cells elsewhere in the body."], ["Blood circulates. Identify what it carries and where."]]],
+"xp-f170-3-1-1":[
+ [["ADH increases the permeability of the collecting duct walls to water."], ["The kidney needs water. Identify the change in the ducts."]],
+ [["More water passes from the ducts back into the blood, leaving a smaller volume of urine."], ["Water moves. Give its direction and the effect on urine volume."]]],
+"xp-f170-3-1-2":[
+ [["The kidney filters more glucose than the tubules can take back, so some remains in the fluid."], ["Blood glucose is high. Explain how glucose remains in the tubule."]],
+ [["Water stays with the glucose in the tubule, so more water leaves in urine."], ["More glucose leaves. Link this to water loss."]],
+ [["The extra water loss dehydrates the person and stimulates thirst."], ["They drink a lot. Explain why they feel thirsty."]]],
+"xp-f170-3-3-1":[
+ [["The follicle contains a developing egg cell surrounded by supporting cells."], ["It is round. Describe the cells making up the structure."]],
+ [["Egg cells develop in ovarian follicles. The uterine lining lacks follicles."], ["The uterus is a different organ. Identify the relevant difference."]]],
+"xp-f170-3-3-2":[
+ [["With less FSH, fewer ovarian follicles mature, so an egg may not be ready for ovulation."], ["FSH releases the egg. Distinguish follicle development from the LH surge."]],
+ [["In the testes, reduced FSH can impair sperm production and lower the chance of fertilisation."], ["Hormones change. State the effect on sperm."]]],
+"xp-f170-3-3-3":[
+ [["The urethra passes through the prostate as it leaves the bladder."], ["The prostate is near the bladder. Explain its position relative to the urine passage."]],
+ [["Enlargement narrows the urethra, so the urine stream may slow or become obstructed."], ["Less urine is made. The question concerns urine leaving the bladder."]]],
+"xp-f170-4-1-1":[
+ [["Preparing specimens for microscopy can produce membrane folds that resemble mesosomes."], ["They were seen in an electron micrograph. Explain how preparation could affect the appearance."]],
+ [["A preparation artefact does not establish a structure in a living bacterium or show that respiration occurs there."], ["They look like organelles. Appearance alone does not establish function."]]],
+"xp-f170-4-1-2":[
+ [["Enzymes released outside the fungus break large organic molecules into smaller molecules."], ["The fungus digests food. State where digestion happens."]],
+ [["Small soluble products can pass into the fungal cells."], ["The fungus absorbs food. Explain which products it can take up."]]],
+"xp-f170-4-1-3":[
+ [["The two swabs may have sampled different areas, so their counts may represent different amounts of surface."], ["They got different counts. Give a possible sampling limitation."]],
+ [["A swab may collect only some of the organisms present, so its count is an estimate. One valid limitation is sufficient."], ["Human error. Identify the limitation."]]],
 "health-parkinsons-therapy":[
  [["levodopa or another dopamine-replacing drug reduces tremor, stiffness or slowness"],["medicine helps"]],
  [["people respond differently, so the benefit is not certain"],["it works for everyone"]],
