@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="242" viewBox="0 0 320 242" role="img" aria-labelledby="title desc">
+  <title id="title">Membrane potential at one point on an axon</title>
+  <desc id="desc">An illustrative trace over four milliseconds. Starting at minus 70 millivolts, it rises to plus 30, falls through zero and below resting potential to minus 80, then returns to minus 70. A dashed horizontal line marks the resting level.</desc>
+  <rect width="320" height="242" rx="10" fill="#f5faf9"/>
+  <g font-family="system-ui,sans-serif" font-size="13" fill="#203b48">
+    <text x="16" y="21">Membrane potential (mV)</text>
+    <g stroke="#bdc9c9" fill="none">
+      <path d="M50 45H302 M50 81H302 M50 177H302"/>
+      <path d="M50 165H302" stroke="#586c78" stroke-dasharray="4 4"/>
+    </g>
+    <path d="M50 33V193H302" stroke="#203b48" fill="none" stroke-width="1.6"/>
+    <g text-anchor="end"><text x="44" y="50">+30</text><text x="44" y="85">0</text><text x="44" y="164">−70</text><text x="44" y="183">−80</text></g>
+    <g stroke="#203b48"><path d="M50 193v4 M112 193v4 M174 193v4 M236 193v4 M298 193v4"/></g>
+    <g text-anchor="middle"><text x="50" y="212">0</text><text x="112" y="212">1</text><text x="174" y="212">2</text><text x="236" y="212">3</text><text x="298" y="212">4</text><text x="174" y="233">Time (ms)</text></g>
+    <path d="M50 165H81 C94 165 99 161 104 150 C112 127 118 45 133 45 C148 45 151 98 171 137 S198 177 211 177 C229 177 240 165 260 165H298" fill="none" stroke="#156d66" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

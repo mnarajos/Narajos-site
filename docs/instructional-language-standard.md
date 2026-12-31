@@ -68,7 +68,7 @@ Procedural and operational text stays accessible on every course, however hard t
 - Bridge in this order: everyday description, then the term, then use the term again in a check.
 - Bracketed glossary links (`[term]` in KS3 data) support the text. They do not replace an explanation in the text.
 - Keep one name for one object or concept within a topic (for example trolley, not trolley and cart; letters X and Y, not colours, when the lesson uses letters).
-- Avoid non-target sophisticated words in instructions (for example "intermediate", "insufficient", "omitted", "magnitude"). Keep them where they are the learning target.
+- Avoid non-target sophisticated words in instructions (for example "intermediate", "insufficient", "omitted", "magnitude", "attribute"; say "caused by", "put down to" or "assume ... caused" instead). Keep them where they are the learning target.
 
 ## 6. What not to do
 

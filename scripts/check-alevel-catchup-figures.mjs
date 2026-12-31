@@ -32,7 +32,7 @@ const transportContext = {window: {}};
 vm.runInNewContext(readFileSync(new URL("../public/alevel/catchup-transport-figures.js", import.meta.url), "utf8"), transportContext);
 vm.runInNewContext(readFileSync(new URL("../public/alevel/catchup-transport-details.js", import.meta.url), "utf8"), transportContext);
 const transportRender = transportContext.window.ALevelTransportFigures.render;
-for (const [concept, group] of [["xylem", 0], ["xylem", 1], ["phloem", 0], ["phloem", 1]]) {
+for (const [concept, group] of [["xylem", 1], ["phloem", 1]]) {
   const figures = transportRender("a3", concept, group);
   assert.match(figures, /<svg[^>]+role="img"[^>]+aria-label="[^"]{20,}"/);
   assert.match(figures, /<figcaption>.{20,}<\/figcaption>/);

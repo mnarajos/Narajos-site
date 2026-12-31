@@ -113,7 +113,7 @@
       ], { review: [1], figures: [RECAP.iron] }),
       ask("anaemia", anaemia),
       { type: "set", id: "deficiency", heading: "Link a deficiency to its signs", reteachInput: "deficiency", qs: deficiency },
-      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [fig("f174-coeliac-villi", 340, "Healthy small intestine has tall villi with a large surface. In coeliac disease the villi are flattened, leaving a small surface.", "Schematic, not to scale: flattened villi absorb fewer nutrients.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
+      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [Object.assign(fig("f174-coeliac-villi", 530, "Two sections of small intestine lining. The healthy lining has tall, narrow villi. In coeliac disease the villi are short and wide, with many immune cells in the tissue.", "In coeliac disease the villi are short and wide, so there is less surface to absorb nutrients."), { width: 320 })], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
       { type: "set", id: "handling", heading: "Tell the conditions apart", reteachInput: "handling", qs: handling },
       input("excess", "Excess, PKU and dehydration", [lesson.explain[2]], { review: [3], figures: [RECAP.water, RECAP.body] }),
       ask("recap", recap, "Check the lesson"),
@@ -157,15 +157,23 @@
 
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
-      "The small intestine is lined with villi, finger-like folds covered in epithelial cells with microvilli. They give a large surface area, a thin barrier and a good blood supply. Glucose and amino acids enter the blood capillaries. Fatty acids and glycerol enter a lacteal, a lymph vessel in each villus. Assimilation is the use of absorbed molecules by cells, for example to build proteins."
-    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium, whose outer surface is covered in short microvilli, with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary. Wavy arrows show fatty acids and glycerol passing from the epithelium into the lacteal.", "Simplified: microvilli are drawn far larger than they really are, and the wavy arrows show the route of fatty acids and glycerol.")] }),
-    ask("x-lacteal", mc("x-lacteal", "Link", "Into which vessel are the products of fat digestion mostly absorbed?", 3,
+      "A villus is a projection of the small-intestine lining. Its surface is one cell thick. Microvilli on the exposed surface of the epithelial cells add still more area for absorption. Capillaries carry absorbed glucose and amino acids away in the blood.",
+      "Fat takes a different route. Fats are digested to fatty acids and glycerol. These are absorbed into a lacteal, the lymph vessel in the centre of the villus. Lymph later carries the fat to the blood.",
+      "Absorption moves nutrients across the intestinal lining into the body. Assimilation happens when cells incorporate or use absorbed nutrients. An amino acid entering the blood has been absorbed. Incorporating it into a new muscle protein is assimilation."
+    ], { figures: [Object.assign(fig("f174-villus-lacteal", 366, "One villus has an outer epithelium covered in microvilli, a lacteal in the centre and a blood capillary running round it. Wavy arrows labelled glucose and amino acids start outside the villus and end in the capillary. Wavy arrows labelled fatty acids and glycerol start outside the villus and end in the lacteal.", "Trace the two routes. Glucose and amino acids pass into the capillary. Fatty acids and glycerol pass into the lacteal. The microvilli are drawn larger than they are."), { width: 408 })] }),
+    ask("x-lacteal", mc("x-lacteal", "Link", "Which vessel in a villus do fatty acids and glycerol pass into?", 3,
       "The lacteal, a lymph vessel in the villus.",
-      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter capillaries; fats enter the lacteal."],
-       ["The hepatic portal vein directly from the stomach.", "Fat products are absorbed in the small intestine, into lymph."],
-       ["The large intestine, which absorbs most fats.", "The large intestine mainly absorbs water."]],
-      "Fatty acids and glycerol pass into the lacteal and travel in the lymph before reaching the blood.",
+      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter the capillaries. Fatty acids and glycerol enter the lacteal."],
+       ["The hepatic portal vein directly from the stomach.", "Fatty acids and glycerol are absorbed in the small intestine and first enter lymph."],
+       ["The large intestine, which absorbs most fats.", "The large intestine is an organ. The question asks for a vessel inside a villus."]],
+      "Fatty acids and glycerol pass into the lacteal. They travel in lymph before reaching the bloodstream.",
       ["Which vessel in a villus carries lymph?"], "Read the paragraph on villi.")),
+    ask("absorb-or-use", window.KeystoneHumanTeaching.written(
+      "After a meal, glucose from the intestine appears in the blood. Later, liver cells incorporate some of that glucose into glycogen. Identify where absorption ends in this example and explain which observation demonstrates assimilation.",
+      ["Link absorption to glucose crossing the intestinal lining and entering the blood.", "Explain that incorporation into glycogen shows the liver cells using absorbed glucose."],
+      "Glucose has been absorbed by the time it has crossed the intestinal lining into the blood. Transport to the liver moves that glucose around the body. Its incorporation into glycogen shows assimilation because the cells have used it to build a storage molecule.",
+      ["Which observation shows transport? Which shows the nutrient becoming part of a different molecule?"]
+    )),
     input("liver", "The liver in metabolism", [
       "The liver stores glucose as glycogen. When blood glucose falls, glucagon from the pancreas makes the liver break glycogen down and release glucose; insulin has the opposite effect. It stores fat-soluble vitamins (A, D, E and K) and iron. Excess amino acids are deaminated: the amino group is removed and turned into ammonia, then into urea, which the kidneys excrete. The liver makes bile, which is stored in the gall bladder and emulsifies fats in the small intestine. It also breaks down alcohol and many drugs.",
       "Hormones help control intake and balance. Ghrelin from the stomach increases hunger; leptin from fat tissue reduces appetite. When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."

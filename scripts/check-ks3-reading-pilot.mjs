@@ -30,7 +30,15 @@ try {
           const expectedFeedback = await wrong.getAttribute('data-feedback');
           assert(expectedFeedback?.trim(), `${path}: each distractor has feedback`);
           await wrong.click(); await card.getByRole('button', {name: 'Check', exact: true}).click();
-          assert.equal((await card.locator('.ks3-feedback').innerText()).trim(), expectedFeedback.trim(), `${path}: feedback explains the selected distractor`);
+          // A wrong answer is named in words and colour, then explained (question box layout, 23 December 2026).
+          const said = expectedFeedback.trim().replace(/^Not quite[.!:,]?\s*/i, '');
+          assert.equal((await card.locator('.ks3-feedback').innerText()).trim().replace(/\s+/g, ' '), `Not quite. ${said}`.replace(/\s+/g, ' '), `${path}: feedback names the wrong answer and explains the selected distractor`);
+          assert.equal(await card.locator('.ks3-feedback').getAttribute('data-checked'), 'wrong', `${path}: wrong feedback is marked`);
+          assert.equal(await wrong.getAttribute('data-checked'), 'wrong', `${path}: the chosen option is marked wrong`);
+          const row = await card.evaluate(el => { const box = s => { const e = el.querySelector(s); return e && e.offsetParent ? e.getBoundingClientRect().toJSON() : null; }; return {card: el.getBoundingClientRect().width, check: box('.ks3-check-button'), hint: box('.catchup-help > details > summary'), reteach: box('.catchup-help > a')}; });
+          assert(row.check.width >= row.card * .8, `${path}: Check spans the question box`);
+          if (row.hint && row.reteach) assert(Math.abs(row.hint.y - row.reteach.y) < 4 && Math.abs(row.hint.height - row.reteach.height) < 4, `${path}: Hint and Reteach share one row`);
+          if (row.hint) assert(row.hint.height >= 44, `${path}: Hint is at least 44 px to touch`);
         }
       }
       if (width === 390) {

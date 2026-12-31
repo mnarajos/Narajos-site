@@ -16,7 +16,7 @@ try {
       body=body.replace(marker,`if(window.name==="kstest")window.__auditEB=(i)=>{var c=DATA.p3e.concepts.find(c=>c.qs.some(q=>q.fig==='ebEnzyme'));var qs=c.qs.filter(q=>q.fig==='ebEnzyme');startLesson('p3e',c);L.queue=[qs[i],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
-    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     for(let i=0;i<5;i++){
       const q=await page.evaluate(i=>window.__auditEB(i),i);assert.equal(q.fig,'ebEnzyme');
       const svg=page.locator('#qf figure svg');

@@ -1,11 +1,17 @@
 import { arrow, blue, circle, compare, diagram, ink, line, node, picture, rust, steps, teal, text, violet } from "./catchup-models.js";
 
-function curve([title, xLabel, yLabel, series, note]) {
+// A smooth line through every point that never rises above or falls below the points around it.
+function smoothPath(points) {
+  const n = points.length, slope = points.slice(1).map(([x, y], i) => (y - points[i][1]) / (x - points[i][0]));
+  const m = points.map((_, i) => i === 0 || i === n - 1 || slope[i - 1] * slope[i] <= 0 ? 0 : 2 * slope[i - 1] * slope[i] / (slope[i - 1] + slope[i]));
+  return points.slice(1).reduce((d, [x, y], i) => { const [a, b] = points[i], h = (x - a) / 3; return d + `C${(a + h).toFixed(1)} ${(b + m[i] * h).toFixed(1)} ${(x - h).toFixed(1)} ${(y - m[i + 1] * h).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }, `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`);
+}
+function curve([title, xLabel, yLabel, series, note, smooth]) {
   const maxX = Math.max(...series.flatMap(([, values]) => values.map(([x]) => x)));
   const maxY = Math.max(...series.flatMap(([, values]) => values.map(([, y]) => y)));
   const keys = [blue, rust];
   const plot = series.map(([, values], index) =>
-    `<polyline points="${values.map(([x, y]) => `${49 + 237 * x / maxX},${148 - 112 * y / maxY}`).join(" ")}"
+    `<${smooth ? `path d="${smoothPath(values.map(([x, y]) => [49 + 237 * x / maxX, 148 - 112 * y / maxY]))}"` : `polyline points="${values.map(([x, y]) => `${49 + 237 * x / maxX},${148 - 112 * y / maxY}`).join(" ")}"`}
      fill="none" stroke="${keys[index]}" stroke-width="3.8" stroke-linejoin="round"
      ${index ? 'stroke-dasharray="7 5"' : ""}/>`).join("");
   return picture(title, diagram(title + ". " + note + " Horizontal axis: " + xLabel + ". Vertical axis: " + yLabel + ".",

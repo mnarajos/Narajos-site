@@ -21,6 +21,8 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 
 - **Model answers are purple (owner decision, 17 December 2026).** Every model answer a learner compares their own writing with, in every course, uses the shared `model-answer` panel: light purple fill `#efe6fa`, border `#b79ad8`, near-black text `#1b1b1f` and a purple "Model answer" label `#4a2a70`. This is a defining visual feature of the site. Model sentences and paragraphs in the Science writing practice tools use the same fill and text colours (class `model`), inside that tool's blue worked-example step. Keep this fill for model answers only. The rule and what goes inside the panel are in the [learning and UI standard](learning-and-ui-standards.md#marking-points-and-model-answers-for-written-self-review-decided-17-december-2026).
 
+- **The situation above a Human Biology question is as large as the question (owner request, 20 December 2026).** The shaded box that holds the situation or evidence a Human Biology question starts from (`.k-reading-context`) uses the same text size as the question heading beneath it, medium weight, the page ink colour and a 5px bar in the course accent on its edge. The question stays bold, so the situation is read first and the task is still the strongest line. Scope: the Human Biology question screen only. Other courses keep their own layouts until the owner asks for the same.
+
 ## Numbers and units
 
 **Agreed requirement (owner decision, 19 December 2026).** A number and its unit never split across two lines, anywhere on the site: `190 µmol/L`, `60–110 µmol/L`, `37 °C`, `120/80 mmHg`, `2 hours`. A value on one line and its unit on the next makes a learner reread, which is avoidable reading load.
@@ -30,6 +32,7 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 - Safety valve: if a pair would make the whole page scroll sideways (a very narrow screen, or text enlarged a long way), the script lets that pair wrap, and joins it again when the layout allows. A sideways-scrolling page is worse than a split value.
 - A number and a unit in different elements cannot be joined, with one exception: an exponent drawn as a `<sup>` element (`mol dm^-3` becomes `mol dm<sup>−3</sup>`, `10^-9 m` becomes `10<sup>−9</sup> m`) is joined with the number and units around it, except inside a flex or grid box. Otherwise keep a number and unit in one text node, or set `white-space: nowrap` on both together.
 - What is joined (updated 19 December 2026 after an audit of all four courses): a number, then a symbol or spelled-out unit. This includes compound units written with a slash (`m/s²`, `N/kg`, `kJ/mol`, `g/cm³`, `mL/min/1.73 m²`), units with exponents (`mol dm⁻³`, `cm³ s⁻¹`, `µL g⁻¹ min⁻¹`, `U mg⁻¹`), spelled-out units (`24 centimetres`, `0 degrees Celsius`, `75 beats per minute`, `50 percentage points`, `20 arbitrary units`), "per" forms (`1 mm per hour`), values with `±` and `× 10⁶`. The pattern is built from short lists inside `buildPattern()` in the script.
+- A short value given for a symbol is also held together (owner feedback, 24 December 2026): `O = 16`, `Cl = 35.5`, `Aᵣ = 24`, `v = 5 m/s`.
 - A unit that is not on those lists is not joined. Add it to the list in `buildPattern()` and add a case to the check.
 - Opt a block out with `data-units-together="off"`. Text areas, code, dropdown lists and SVG text are left alone.
 - Every page must load the script, including generated pages: put it in the generator's template. `scripts/check-site.mjs` fails a page without it, and `scripts/check-units-together.mjs` tests the joining, content added later, narrow widths against a control, and two real Human Biology questions.
@@ -56,3 +59,11 @@ Figures checked on 10 December 2026:
 - The Human Biology circulation figure (`f170-circulation-path.svg`) shaded the right side of the heart purple and the left side orange. It has been recoloured to blue and red to follow the blood convention.
 - The KS3 and GCSE photosynthesis and respiration figures, the KS3 photosynthesis diagram (`ks3-diagrams/photosynthesis.svg`) and the two combustion and fossil fuel carbon dioxide labels have been brought in line: oxygen red, carbon dioxide dark ink, water blue.
 - Some figures use colour for a role, not for a substance, and were left alone. Examples are blue for reactants and teal for products in the respiration equations, and blue for every carbon dioxide arrow in the carbon cycle, where the black arrows already show the movement of carbon in food. The blood figures that draw oxygen entering red blood or red capillaries keep a blue oxygen arrow, so it stays visible against the red.
+
+## Site footer
+
+Owner request, 21 December 2026. Every public page uses the shared footer layout in
+`public/assets/site-footer.css`, with the copyright followed by About, Feedback, Privacy, and Terms of Use. Keep these as underlined text links with
+44px touch targets, wrapping at narrow widths. Put page-specific settings and
+progress information above the shared row. Include the links in the HTML so they
+work without JavaScript. Generated pages use the same markup in their source.

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
-import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
+import { returnToHumanQuestion, waitWithReturnState } from "./human-learning-route-checks.mjs";
 
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
@@ -55,7 +55,7 @@ try{
           assert.equal(await figure.locator('img[src="/assets/micrographs/hb-endometrium.webp"]').count(),0);
         }
         await returnToHumanQuestion(page,returnPath);
-        await page.locator('.k-feedback.incorrect').waitFor();
+        await waitWithReturnState(page, '.k-feedback.incorrect');
         const after=await saved(page,item.scope);assert.equal(after.index,state.index);assert.equal(after.phase,'feedback');assert.equal(after.returnTo,item.origin);assert.deepEqual(after.answers[id],before.answers[id]);
         assert.equal(await page.locator('.k-question-paper h1').innerText(),prompt);assert.equal(await page.locator('.k-feedback').innerText(),feedback);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'phone width has no horizontal overflow');

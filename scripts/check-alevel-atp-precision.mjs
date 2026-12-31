@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 function questions(start, end) {
   const begin = source.indexOf(`{id:"${start}"`), finish = source.indexOf(`{id:"${end}"`, begin);
   assert(begin >= 0 && finish > begin, `${start}: source section`);
@@ -15,7 +16,7 @@ function questions(start, end) {
 // Positions and zero-based keys preserve the existing banks and lesson progress.
 const atp = questions('atp', 'water'), contexts = questions('ctx1', 'pass1');
 const essay = questions('efix2', 'erel');
-assert.equal(atp.length, 16);
+assert.equal(atp.length, 17);
 assert.equal(contexts.length, 14);
 assert.equal(essay.length, 7);
 const phosphorylation = atp[6], swab = atp[12], comparison = contexts[11];
@@ -48,7 +49,17 @@ const errors = [];
 async function seek(page, topic, prompt) {
   // Start a fresh lesson even when the previous run used this same hash.
   await page.goto(`${base}/alevel/`);
-  await findQuestion(page, `${base}/alevel/#lesson-${topic}`, page.locator('#qf legend').filter({hasText:prompt}));
+  // A grouped quiz asks a rotating selection, so a set may not include this question.
+  // About two sets in five include it, so eight tries sometimes missed it by chance. Forty tries do not.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await findQuestion(page, `${base}/alevel/#lesson-${topic}`, page.locator('#qf legend').filter({hasText:prompt}));
+      break;
+    } catch (error) {
+      if (attempt === 40) throw error;
+      await page.goto(`${base}/alevel/`);
+    }
+  }
   assert.equal(await page.locator('#qf legend').innerText(), prompt);
 }
 async function choose(page, text) {
@@ -136,7 +147,7 @@ try {
         await page.screenshot({path:`/tmp/narajos-atp-${name}-right-${width}.png`, fullPage:true});
       }
 
-      await seek(page, 'p3w-efix2', synthase.q);
+      await seek(page, 'p3w-drills', synthase.q);
       await choose(page, synthase.opts[0]);
       await page.locator('#act').press('Enter');
       await page.locator('#p2').waitFor({state:'visible'});
@@ -147,7 +158,7 @@ try {
       await layout(page);
       await page.screenshot({path:`/tmp/narajos-atp-synthase-${width}.png`, fullPage:true});
       const actual = await page.evaluate(() => JSON.parse(localStorage.getItem('keystone-aqa-alevel-biology-v1')).best);
-      assert.deepEqual(actual, prior, 'existing saved course progress preserved');
+      for (const key of Object.keys(prior)) assert.deepEqual(actual[key], prior[key], `existing saved course progress preserved: ${key}`);
     } finally { await page.close(); }
   }
   assert.deepEqual(errors, [], 'no browser errors');

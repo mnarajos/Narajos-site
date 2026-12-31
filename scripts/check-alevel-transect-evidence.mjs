@@ -3,8 +3,9 @@ import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 const {server,base}=await servePublic();
-const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const browser=readPracticeContent(await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{}));
 try {
  for (const width of [320,1280]) {
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.clock.install();
@@ -25,10 +26,10 @@ try {
    await pilot.getByRole('link',{name:/Back: Describe the evidence/}).press('Enter');await pilot.getByRole('heading',{name:'Describe the evidence'}).waitFor();assert.match(await answer.inputValue(),/33 percentage points/);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
    await page.addScriptTag({content:axe.source});assert.deepEqual(await page.evaluate(async()=> (await window.axe.run('#transect-evidence-pilot',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)),[]);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:`/tmp/transect-challenge-${width}.png`,fullPage:true});
-   await page.goto(`${base}/alevel/independent-practice/transect-evidence/`);assert.match(await page.locator('main').innerText(),/simulated/i);assert.equal(await page.locator('main details').count(),7);
+   await page.goto(`${base}/alevel/independent-practice/transect-evidence/`);assert.match(await page.locator('main').innerText(),/invented for practice/i);assert.equal(await page.locator('main details').count(),3);
    for(const item of await page.locator('main details').all()){const summary=item.locator('summary');await summary.press('Enter');assert(await item.evaluate(el=>el.open));assert((await item.innerText()).length>40);await summary.press('Enter');}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:`/tmp/transect-practice-${width}.png`,fullPage:true});
-   for(const [hash,expected] of [['#catchup-a7-fieldwork',/quadrat|transect/i],['#practical-12',/fieldwork|sampling|investigation/i],['#catchup-a7-conserve',/conservation/i]]){await page.locator(`a[href="/alevel/${hash}"]`).click();await page.locator('main h1').first().waitFor();assert.match(await page.locator('main h1').first().innerText(),expected);await page.goBack();await page.getByRole('heading',{name:'Disturbance and plant cover'}).waitFor();}
+   for(const [hash,expected] of [['#practical-12',/fieldwork|sampling|investigation/i]]){await page.locator(`a[href="/alevel/${hash}"]`).click();await page.locator('main h1').first().waitFor();assert.match(await page.locator('main h1').first().innerText(),expected);await page.goBack();await page.getByRole('heading',{name:'Sampling plants with quadrats and transects'}).waitFor();}
    assert.deepEqual(errors,[]);
   } finally {await page.close();}
  }

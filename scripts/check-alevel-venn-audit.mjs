@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const cases = [{"topic":"a1","concept":"nucleic","index":15},{"topic":"a2","concept":"prok","index":15},{"topic":"a4","concept":"meiosis","index":16},{"topic":"a5","concept":"chemios","index":11},{"topic":"a6","concept":"eye","index":12},{"topic":"a6","concept":"fibres","index":9},{"topic":"a7","concept":"speciation","index":10},{"topic":"a7","concept":"speciation","index":11},{"topic":"a7","concept":"mrrc","index":10},{"topic":"a8","concept":"invivo","index":9},{"topic":"p3s","concept":"controls","index":6}];
+const cases = [{"topic":"a1","concept":"nucleic","index":15},{"topic":"a2","concept":"prok","index":15},{"topic":"a4","concept":"meiosis","index":16},{"topic":"a5","concept":"chemios","index":11},{"topic":"a6","concept":"eye","index":12},{"topic":"a6","concept":"fibres","index":9},{"topic":"a7","concept":"speciation","index":10},{"topic":"a7","concept":"speciation","index":11},{"topic":"a7","concept":"mrrc","index":10},{"topic":"a8","concept":"invivo","index":9},{"topic":"p3s","concept":"practical","index":6}];
 const {server,base}=await servePublic();
 let browser;
 try {
@@ -20,7 +20,7 @@ try {
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
-    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     for (const entry of cases) {
       const q=await page.evaluate(x=>window.__auditShow(x.topic,x.concept,x.index),entry);
       async function checkHeadings() {

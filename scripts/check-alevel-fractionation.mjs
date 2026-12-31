@@ -22,9 +22,9 @@ try {
   await host.getByRole('button',{name:'Next step'}).press('Enter');
   assert.match(await host.innerText(),/do not establish that it contains only mitochondria/);
   await host.getByRole('button',{name:'Next step'}).press('Enter');
-  assert.match(await host.innerText(),/24 U.*40%/);
+  assert.match(await host.innerText(),/24 U.*40%/s);
   await host.getByRole('button',{name:'Next step'}).press('Enter');
-  assert.match(await host.innerText(),/4 times.*neither calculation proves purity or intactness/i);
+  assert.match(await host.innerText(),/four times.*neither calculation proves purity or intactness/i);
   await host.getByRole('button',{name:'Try with support'}).press('Enter');
   await host.getByRole('radio',{name:'The liquid above the pellet after spinning'}).check();
   await host.getByRole('button',{name:'Check',exact:true}).press('Enter');

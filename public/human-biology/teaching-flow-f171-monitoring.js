@@ -52,7 +52,7 @@
         [["60 kg/m²; found without squaring the height.", "Height must be squared before dividing."],
          ["40 kg/m²; it shows that the person has a disease.", "BMI does not diagnose disease."],
          ["135 kg/m²; found by multiplying mass by height.", "BMI divides mass by height squared."]],
-        "BMI is 90 ÷ 1.5² = 40 kg/m². It puts mass in context of height but does not distinguish fat from muscle or diagnose disease.",
+        "BMI is ⟦90|1⟧.5² = 40 kg/m². It puts mass in context of height but does not distinguish fat from muscle or diagnose disease.",
         ["Square the height first, then divide."], "Go back to the BMI example."),
       mc("temperature", "Evaluate", "A thermometer reads high. Which statement is supported?", 1,
         "The reading is objective but does not show why the person is feverish.",

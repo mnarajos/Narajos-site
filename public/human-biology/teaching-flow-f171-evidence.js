@@ -8,6 +8,50 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // OCR F171 §5.2. Choose evidence and resources before selecting a study design.
+  (function () {
+    const key = "f171/5.2.method";
+    const lesson = {
+      title: "Choosing a feasible research method",
+      goal: "Choose evidence that answers a healthcare question and explain what the team can realistically collect.",
+      revision: 1,
+      takeHome: [
+        "Qualitative evidence describes experiences and meanings. Quantitative evidence measures amounts, frequencies or differences.",
+        "Clinical research concerns patient care. Epidemiology studies patterns in populations. Experiments deliberately change a factor and compare outcomes.",
+        "A feasible plan fits the funding, staff skills and time available, and collects evidence relevant to the scientific question."
+      ],
+      explain: [
+        "A clinic asks why patients find a new wrist splint difficult to wear. In an interview, someone might describe a strap pressing on their thumb while they write. This is qualitative evidence. It reveals a problem the team might never have thought to put in a tick box.",
+        "A different question asks how often people remove the splint early. If 12 of 40 people who returned a diary did so, the proportion among respondents is ⟦12|40⟧ = 30%. This is quantitative evidence. The number alone cannot tell the team why the splints came off."
+      ]
+    };
+    window.KeystoneHumanLessons[key] = lesson;
+    const k = kit.begin(key);
+    const apply = window.KeystoneHumanTeaching.written(
+      "A clinic has six weeks, one nurse and funding for ten short interviews. Why might patients with limited hand movement struggle to monitor blood pressure at home? Choose a research method, explain how to use the nurse’s time and state one conclusion it could support.",
+      ["Choose a method that lets patients describe a specific difficulty.", "Explain a practical choice linked to staff, funding or the time available.", "Use the evidence to identify a reported barrier and qualify how widely the finding applies."],
+      "The nurse could interview up to ten patients who have tried home monitoring, using the same opening question and asking for examples. Scheduling short calls leaves time to compare accounts within six weeks. Repeated descriptions of difficulty fastening the cuff could identify a barrier worth investigating. Ten interviews would not establish how common the barrier is across all patients. Other feasible methods can work if they capture patients’ experiences.",
+      ["What could someone tell the nurse that a blood-pressure reading would never show?"]
+    );
+    k.finish([
+      {type: "input", key: "evidence", heading: "What sort of evidence would answer the question?", paragraphs: lesson.explain},
+      {type: "input", key: "approach", heading: "What makes an approach clinical, epidemiological or experimental?", paragraphs: [
+        "A clinical study could examine pain and hand function in patients receiving care for a wrist injury. An epidemiological study could compare the frequency of wrist injuries across age groups in a town. Its focus is the distribution of a health problem and factors associated with it.",
+        "An experimental study deliberately changes a factor. For example, researchers could allocate patients to two suitable splint designs and compare their grip strength after the same recovery period. This study is both clinical and experimental. Simply recording the splints people already use would be observational."
+      ]},
+      {type: "input", key: "worked", heading: "Which plan could this team carry out?", paragraphs: [
+        "A team wants to know whether larger strap tabs make a splint easier to fasten. The scientific basis is a testable idea: a larger tab may be easier to grip. Timing the same fastening task with each design directly tests that idea. Counting all hand injuries in town would answer a different question.",
+        "The budget pays for two prototype designs. One trained therapist can time short trials during existing visits. A year of home visits would need travel funding and more staff time. The short comparison is feasible, but it cannot show whether either design stays comfortable over months."
+      ]},
+      {type: "ask", id: "feasible-evidence", q: k.choice("feasible-evidence", "Interpret", "A service counts the missed appointments on each weekday. What additional evidence would best explain patients’ reasons for missing them?", 1, [
+        ["Counts for the same weekdays in the previous month.", "More counts can show whether the pattern repeats. They do not reveal why a person missed a visit."],
+        ["Patients’ accounts of what happened before their visit.", ""],
+        ["The proportion of appointments missed on each weekday.", "A proportion allows for different numbers of available appointments. It still cannot explain patients’ experiences."]
+      ], "Accounts can reveal barriers such as transport or work. Compare several accounts before deciding which explanations deserve further investigation.", ["What information is missing from the appointment record?"], "Revisit the splint diary and interview examples.")},
+      {type: "ask", id: "choose-method", heading: "Try it yourself", q: apply}
+    ]);
+  })();
+
   // OCR F171 §5.2. The area overview develops trial interpretation and analytics.
   (function () {
     const key = "f171/5.2";
@@ -38,7 +82,7 @@
       {type: "input", key: "designs", heading: "How did people enter the groups?", paragraphs: lesson.explain},
       {type: "input", key: "worked-risk", heading: "Worked comparison: risk during follow-up", paragraphs: [
         "A fictional cohort starts with 100 night workers and 200 day workers who all have normal blood pressure. Over the same two years, 12 night workers and 18 day workers develop high blood pressure. Everyone completes follow-up. The day group has more new cases, but it also started with twice as many people.",
-        "Compare proportions: 12 ÷ 100 = 12% and 18 ÷ 200 = 9%. The observed two-year risk was three percentage points higher among night workers. If night workers were older on average, age might explain part of the difference. The study can examine an association without establishing that changing shifts caused the outcome."
+        "Compare proportions: ⟦12|100⟧ = 12% and ⟦18|200⟧ = 9%. The observed two-year risk was three percentage points higher among night workers. If night workers were older on average, age might explain part of the difference. The study can examine an association without establishing that changing shifts caused the outcome."
       ]},
       {type: "ask", id: "sample-denominator", q: k.choice("sample-denominator", "Interpret", "Another team deliberately recruits 30 cases and 30 controls. Why would 30 divided by 60 give a misleading estimate of the population risk?", 1, [
         ["The observation period should be doubled.", "Changing the time period does not undo selection by outcome."],
@@ -109,15 +153,22 @@
         [["As zero attendances.", "A blank is unknown, not zero."],
          ["As a confirmed attendance.", "A blank does not confirm anything."],
          ["As evidence that the record is wrong.", "A blank is unknown, and the record may be incomplete."]],
-        "Check units and missing values during preparation. A blank is unknown, not zero.",
-        ["Is a blank the same as a recorded zero?"], "Go back to the analytics workflow."),
-      mc("stage", "Apply", "Staff calculate the proportion of people confirmed to have attended. Which workflow stage is this?", 2,
-        "Analyse.",
-        [["Extract.", "Extracting selects the records for the period."],
-         ["Transform.", "Transforming puts categories in a consistent form."],
-         ["Report.", "Reporting communicates the finding and its limits."]],
-        "Calculating the proportion confirmed to have attended is the analyse stage. Interpretation then explains what it can and cannot show.",
-        ["Which stage calculates a value?"], "Go back to the workflow table."),
+        "People must work out what each entry means before the analysis. A blank is unknown, not zero.",
+        ["Is a blank the same as a recorded zero?"], "Go back to the six stages."),
+      mc("next", "Recall", "Data have been collected. Which stage of the process of analytics comes next?", 3,
+        "Interpretation.",
+        [["Extraction.", "Extraction is the fourth stage. The data are interpreted and reported first."],
+         ["Transformation.", "Transformation is the fifth stage. It comes after extraction."],
+         ["Analysis.", "Analysis is the last stage."]],
+        "The order is data collection, interpretation, reporting, extraction, transformation, analysis.",
+        ["People must know what the raw data mean before they can use them."], "Go back to the six stages."),
+      mc("stage", "Apply", "Staff calculate the proportion of people who came to their appointments. Which stage of the process is this?", 2,
+        "Analysis.",
+        [["Extraction.", "Extraction takes out the records that are needed."],
+         ["Transformation.", "Transformation puts the records into the same format."],
+         ["Reporting.", "Reporting sets out the data clearly, for example in a table."]],
+        "Calculating a proportion helps to find a pattern in the data. This is analysis, the last of the six stages.",
+        ["Which stage finds patterns?"], "Go back to the six stages."),
       mc("types", "Link", "A team looks for possible reasons why attendance fell. Which kind of analytics is this?", 0,
         "Diagnostic analytics, which investigates possible reasons.",
         [["Descriptive analytics, which summarises what happened.", "Descriptive analytics summarise, and do not investigate reasons."],
@@ -156,10 +207,10 @@
       { type: "set", id: "compare", heading: "Use the comparison", reteachInput: "compare", qs: compare },
       { type: "input", key: "health-data-sources", heading: "Where health data comes from", paragraphs: ["Health professionals may gather clinical-trial results and survey responses, enter records on paper or electronically, and use national databases or disease registries. Each source has a purpose and may include different people. Research can help services describe needs, compare outcomes and plan care, provided the data is appropriate for the question.", "People can contribute through apps, screening or dietary records, wearable devices and social-media posts. A wearable may send readings to an app for display and storage. Regular readings can reveal patterns, but a device can be inaccurate or unworn and a post represents only what someone chose to share. Screening flags people who may need further assessment; it does not confirm a diagnosis. Dietary records can omit or misreport intake. Privacy and appropriate permission or another lawful basis matter when identifiable information is handled.", "Paper records can be used without a device but handwriting, storage and searching may be difficult. Electronic records can be shared or searched when appropriately authorised, but access controls, outages and inconsistent entries matter. Climate and air-pollution monitoring provides wider information: comparing environmental changes with health records can help identify patterns for public-health investigation, but cannot by itself prove what caused a person's illness. Social media can influence attitudes to health information without making a claim reliable."] },
       { type: "ask", id: "data-source-choice", q: sourceChoice },
-      { type: "input", key: "workflow", heading: "From records to a reported finding", paragraphs: [lesson.explain[1]], table: true },
-      { type: "set", id: "workflow", heading: "Follow the workflow", reteachInput: "workflow", qs: workflow.slice(0, 2) },
+      { type: "input", key: "workflow", heading: "The six stages of analytics", paragraphs: [lesson.explain[1]], table: true },
+      { type: "set", id: "workflow", heading: "Use the six stages", reteachInput: "workflow", qs: workflow.slice(0, 3) },
       { type: "input", key: "analytics", heading: "Four kinds of analytics", paragraphs: [lesson.explain[2]] },
-      { type: "set", id: "analytics", heading: "Name the kind of analytics", reteachInput: "analytics", qs: workflow.slice(2) },
+      { type: "set", id: "analytics", heading: "Name the kind of analytics", reteachInput: "analytics", qs: workflow.slice(3) },
       { type: "input", key: "worked", heading: "Worked example: an optional sleep workshop", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: [lesson.writing.prompt].concat(lesson.writing.responses.map(r => r[0] + ": " + r[1]), lesson.writing.compare || []) },

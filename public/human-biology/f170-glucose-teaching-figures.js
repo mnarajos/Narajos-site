@@ -12,8 +12,8 @@
   const response = figure('f170-glucose-response',330,
     'A conceptual graph shows blood glucose concentration rising after a meal and then moving back towards a usual range. The axes show concentration against time without numerical values.',
     'Compare the initial rise with the later fall towards the usual range. The curve illustrates the idea and is not a measured data set.');
-  const beta = figure('f170-beta-insulin',330,
-    'A rise in blood glucose stimulates pancreatic beta cells to release more insulin into blood. Insulin is carried in blood as a signal to target cells.',
+  const beta = figure('f170-beta-insulin',754,
+    'A rise in blood glucose stimulates pancreatic beta cells to release more insulin into blood. Insulin is carried in the blood, moves into tissue fluid and binds to receptors on target cells, which then take up more glucose so blood glucose falls.',
     'Follow the signal from pancreatic beta cells into blood. Insulin is a hormone, not glucose or a digestive enzyme.');
   const targets = figure('f170-insulin-targets',475,
     'Insulin signals muscle and fat cells to take up more glucose. It promotes glycogen synthesis in liver and muscle and reduces glucose output by the liver.',

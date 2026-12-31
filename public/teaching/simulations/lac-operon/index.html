@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The lac operon — OCR A-level Biology A</title>
+<link rel="canonical" href="https://narajos.com/teaching/simulations/lac-operon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="The lac operon — OCR A-level Biology A">
+<meta property="og:description" content="Add lactose to a model bacterium and see how the lac operon switches genes on and off.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/lac-operon/">
+<meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Narajos logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The lac operon — OCR A-level Biology A">
+<meta name="twitter:description" content="Add lactose to a model bacterium and see how the lac operon switches genes on and off.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta name="twitter:image:alt" content="Narajos logo">
+<meta name="description" content="Add lactose to a model bacterium and see how the lac operon switches genes on and off.">
+<style>
+  :root{--bg:#e9edf2;--card:#ffffff;--ink:#101f2e;--muted:#526575;--line:#d2dbe4;--accent:#2f7fd6;--accent-deep:#1d5b9e;--radius:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{padding:9px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand .t{font-weight:800;font-size:17px;letter-spacing:-.02em;margin:0}
+  .brand .s{font-size:12px;color:var(--muted);font-weight:600}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:#f5f8f9;color:var(--ink);padding:8px 14px;border-radius:10px;font:700 13px system-ui;cursor:pointer;min-height:36px}
+  .tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  :is(.tab,button.act,summary):focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  main{flex:1;display:flex;min-height:0}
+  #lac-canvas{display:block;width:100%;aspect-ratio:900/470;border-radius:12px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px}
+  .btn-row{display:flex;gap:8px}
+  button.act{flex:1;border:0;border-radius:10px;padding:11px;font:700 14px system-ui;cursor:pointer;min-height:44px}
+  button.act.primary{background:var(--accent-deep);color:#fff}
+  button.act.ghost{background:#eef2f6;color:var(--ink);border:1px solid var(--line)}
+  button.act.add{flex:none;background:#fff;color:var(--accent-deep);border:2px solid var(--accent-deep)}
+  #lac-msg{margin:0;background:#eef6ff;border:1px solid #c2ddf5;color:#1c4f7c;border-radius:11px;padding:9px 12px;font-size:14px;font-weight:600;line-height:1.45;min-height:102px}
+  .reads{margin:0;display:grid;gap:6px;font-size:13.5px}
+  .reads div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:5px}
+  .reads dt{color:var(--muted);font-weight:600}.reads dd{margin:0;font-weight:700;text-align:right}
+  details.notes summary{font-size:13.5px;font-weight:700;cursor:pointer;color:var(--accent-deep);min-height:28px}
+  details.notes p{font-size:13.5px;line-height:1.45;margin:.4rem 0}
+  .pick{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pick legend{font-size:13.5px;font-weight:700;padding:0 0 5px}
+  .pick button{flex:1 1 0;min-width:0;border:1.5px solid var(--accent-deep);background:#fff;color:var(--accent-deep);border-radius:10px;min-height:44px;padding:5px 6px;font:700 13px/1.2 system-ui;cursor:pointer}
+  .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  .read-fig{border-radius:10px}
+  @media(min-width:1001px){ #model-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.9fr) minmax(0,1fr)} #lac-msg{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
+    #ask-canvas{height:290px} }
+  @media(max-width:1000px){ main{flex-direction:column;overflow-y:auto} #ask-canvas{height:178px} }
+  @media(max-width:600px){ #lac-canvas{aspect-ratio:400/520} #lac-msg{font-size:13.5px;min-height:98px} }
+  @media(max-width:360px){ #lac-msg{min-height:118px} }
+</style>
+<link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
+<link rel="stylesheet" href="/assets/simulation-shell.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body class="sim-fullscreen" data-view="model">
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+
+<header>
+  <div class="brand">
+    <h1 class="t">The lac operon</h1>
+    <div class="s">How bacteria switch genes on and off · OCR A 6.1.1(b)</div>
+  </div>
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button class="tab" data-view="model" aria-pressed="true">Model</button>
+    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
+  </div>
+</header>
+
+<main>
+  <section id="model-panel" class="read" aria-label="Model of the lac operon">
+    <p id="lac-msg"></p>
+    <div class="view"><canvas id="lac-canvas" role="img" aria-label="A bacterial cell. The DNA has a regulator gene, a promoter, an operator, and three structural genes. A repressor protein, RNA polymerase, ribosomes, and lactose move about. The message beside the model describes what is happening."></canvas></div>
+    <div class="side">
+      <div class="btn-row"><button class="act primary" id="lac-run">▶ Start</button><button class="act ghost" id="lac-reset">↻ Restart</button></div>
+      <button class="act add" id="lac-add">＋ Add lactose</button>
+      <fieldset class="pick"><legend>Repressor protein</legend><button data-mut="normal" aria-pressed="true">Normal</button><button data-mut="op" aria-pressed="false">Cannot fit operator</button><button data-mut="lac" aria-pressed="false">Cannot bind lactose</button></fieldset>
+      <dl class="reads">
+        <div><dt>Lactose molecules in the cell</dt><dd id="lac-n">0</dd></div>
+        <div><dt>Operator</dt><dd id="lac-op">repressor bound</dd></div>
+        <div><dt>Structural genes</dt><dd id="lac-on">not being transcribed</dd></div>
+      </dl>
+      <details class="notes"><summary>Key words</summary>
+        <p><b>Transcription:</b> making mRNA from the base sequence of a gene. RNA polymerase is the enzyme that joins the mRNA nucleotides together.</p>
+        <p><b>Translation:</b> making a protein from the base sequence of mRNA, at a ribosome.</p>
+        <p><b>Repressor:</b> a protein that stops a gene from being transcribed.</p>
+        <p><b>β-galactosidase:</b> “β” is the Greek letter beta.</p></details>
+      <details class="notes"><summary>What the parts do</summary>
+        <p><b>Lac operon:</b> “lac” is short for lactose. An operon is a group of genes that are switched on and off together, by one operator.</p>
+        <p><b>Regulator gene:</b> codes for the repressor protein. It is near the operon but not part of it.</p>
+        <p><b>Promoter:</b> the length of DNA where RNA polymerase binds.</p>
+        <p><b>Operator:</b> the length of DNA where the repressor binds.</p>
+        <p><b>Structural genes:</b> <i>lacZ</i> codes for β-galactosidase, a lactase. This enzyme breaks lactose down into glucose and galactose. <i>lacY</i> codes for lactose permease, which carries lactose into the cell. <i>lacA</i> codes for a third protein, which is not shown.</p></details>
+      <details class="notes"><summary>What is simplified</summary>
+        <p>There is no glucose outside the cell in this model. In a real cell, plenty of glucose keeps transcription of these genes low, even when there is lactose.</p>
+        <p>There is always a little lactose permease in the membrane, so some lactose can enter before the genes are switched on.</p>
+        <p>In a real cell, a molecule made from lactose binds to the repressor. Exam answers say that lactose binds.</p>
+        <p>The proteins disappear slowly here. In a real cell, they are shared out as the bacterium divides.</p></details>
+    </div>
+  </section>
+  <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
+    <div class="read-trace">
+      <h2 id="ask-title">The operon with no lactose</h2>
+      <canvas id="ask-canvas" class="read-fig" role="img" aria-label="The lac operon"></canvas>
+    </div>
+    <div class="read-q">
+      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section>
+    </div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   THE LAC OPERON — OCR A-level Biology A 6.1.1(b), control at the transcriptional level.
+   Nothing here is scripted. Every molecule moves at random until it touches something it fits, so transcription starts
+   because lactose reached the repressor, and stops because the enzymes used the lactose up.
+   Simplified: lactose itself is shown binding to the repressor (in the cell, a molecule made from lactose does this), and
+   only two of the three proteins are shown.
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rand=(a,b)=>a+Math.random()*(b-a);
+const BG="#12324d", COL={rep:"#c9507a",rnap:"#5fa8e6",perm:"#e59a2c",gal:"#3fa35a",ribo:"#8fa3b5",glu:"#7cc4ff",gala:"#ffd166",
+  reg:"#c9507a",pro:"#5fa8e6",op:"#ef7d57",Z:"#3fa35a",Y:"#e59a2c",A:"#8fa3b5"};
+/* gene positions along the DNA, by layout: [start, end] */
+const LAY={
+  wide:{W:900,H:470,mem:92,dna:372,sc:1,g:{reg:[30,175],pro:[235,325],op:[325,415],Z:[415,600],Y:[600,745],A:[745,860]}},
+  tall:{small:true,W:400,H:520,mem:80,dna:422,sc:.8,g:{reg:[6,82],pro:[104,166],op:[166,228],Z:[228,298],Y:[298,352],A:[352,396]}}
+};
+/* a changed repressor: "op" cannot fit the operator, "lac" cannot bind lactose */
+const S={mut:"normal",run:false,lay:null,t:0,lac:[],sug:[],rep:null,pol:[],rib:[],rna:[],pro:[],added:false,lastMsg:"",msgT:0,used:false,on:false};
+const mid=k=>{const g=S.lay.g[k];return(g[0]+g[1])/2;};
+const mover=(x,y,o={})=>({x,y,vx:rand(-2,2),vy:rand(-2,2),st:"free",cool:0,fade:1,...o});
+const cyt=()=>[rand(30,S.lay.W-30),rand(S.lay.mem+50,S.lay.dna-80)];
+function reset(){
+  const L=S.lay;S.t=0;S.lac=[];S.sug=[];S.rna=[];S.added=false;S.used=false;S.lastMsg="";S.msgT=0;
+  S.rep=S.mut==="op"?mover(L.W*.5,L.mem+110,{lac:null,dwell:0,morph:0}):mover(mid("op"),L.dna-26,{st:"bound",lac:null,dwell:0,morph:0});
+  S.pol=[0,1].map(()=>mover(...cyt(),{prog:0}));S.rib=[0,1,2].map(()=>mover(...cyt(),{prog:0}));
+  S.pro=[{k:"perm",x:L.W*.3,y:L.mem,st:"seated",life:Infinity,fade:1,busy:0}];
+}
+function addLactose(){
+  S.added=true;S.used=false;
+  for(let i=0;i<8;i++) S.lac.push(mover(rand(20,S.lay.W-20),rand(16,S.lay.mem-36),{out:true}));
+}
+/* random movement inside a box; heavier molecules move more slowly */
+function drift(m,x0,y0,x1,y1,v=3){
+  if(m.cool>0) m.cool--;
+  m.vx=clamp(m.vx+rand(-.35,.35)*v/3,-v,v);m.vy=clamp(m.vy+rand(-.35,.35)*v/3,-v,v);m.x+=m.vx;m.y+=m.vy;
+  if(m.x<x0){m.x=x0;m.vx=Math.abs(m.vx);} if(m.x>x1){m.x=x1;m.vx=-Math.abs(m.vx);}
+  if(m.y<y0){m.y=y0;m.vy=Math.abs(m.vy);} if(m.y>y1){m.y=y1;m.vy=-Math.abs(m.vy);}
+}
+const ease=(m,x,y,k=.15)=>{m.x+=(x-m.x)*k;m.y+=(y-m.y)*k;};
+const near=(a,x,y,r)=>Math.hypot(a.x-x,a.y-y)<r;
+const operatorBlocked=()=>S.rep.st==="bound";
+function step(){
+  const L=S.lay,x1=L.W-20,yT=L.mem+30,yB=L.dna-34;S.t++;
+  /* lactose: outside the cell, through a permease, then in the cytoplasm */
+  for(const m of S.lac){
+    if(m.st==="cross"){m.y+=1.6;ease(m,m.p.x,m.y,.2);if(m.y>L.mem+34){m.st="free";m.out=false;m.p.busy=0;m.vy=2;}continue;}
+    if(m.st!=="free") continue;
+    if(m.out){drift(m,14,14,L.W-14,L.mem-20);
+      for(const p of S.pro) if(p.k==="perm"&&p.st==="seated"&&!p.busy&&near(m,p.x,p.y-14,30)){p.busy=1;m.st="cross";m.p=p;break;}
+    } else drift(m,18,yT,x1,yB);
+  }
+  /* repressor */
+  const r=S.rep;
+  r.morph+=((r.lac?1:0)-r.morph)*.07;
+  if(!r.lac){
+    if(S.mut!=="lac") for(const m of S.lac) if(m.st==="free"&&!m.out&&!m.cool&&near(m,r.x,r.y-20,42*L.sc+6)){m.st="rep";r.lac=m;r.dwell=Math.round(rand(420,640));break;}
+  } else {
+    ease(r.lac,r.x,r.y-23*L.sc,.25);
+    if(--r.dwell<=0){const m=r.lac;m.st="free";m.cool=60;m.vy=-2.6;r.lac=null;}
+  }
+  if(r.st==="bound"){
+    if(r.lac&&r.morph>.7){r.st="free";r.cool=40;r.vy=-2.6;} else ease(r,mid("op"),L.dna-26*L.sc,.12);
+  } else {
+    drift(r,40,yT+20,L.W-40,L.dna-26*L.sc,2.8);
+    const busy=S.pol.some(p=>p.st==="dna"&&p.x>L.g.pro[0]-60&&p.x<L.g.op[1]+42*L.sc);
+    if(!r.lac&&!r.cool&&r.morph<.25&&!busy&&S.mut!=="op"&&near(r,mid("op"),L.dna-26,46)) r.st="bound";
+  }
+  /* RNA polymerase: binds to the promoter only when the operator is clear, then transcribes all three genes */
+  for(const p of S.pol){
+    if(p.st==="free"){
+      drift(p,40,yT+10,L.W-40,L.dna-24*L.sc,2.8);
+      const taken=S.pol.some(q=>q!==p&&q.st==="dna"&&q.x<L.g.Z[0]+70*L.sc);
+      if(!p.cool&&near(p,mid("pro"),L.dna-20,50)){
+        if(operatorBlocked()){p.cool=50;p.vy=-2.4;p.vx=rand(-2,-.5);p.turned=30;}
+        else if(!taken&&!near(S.rep,mid("op"),L.dna-26,50)){p.st="dna";p.wait=40;p.rna=null;}
+      }
+    } else {
+      ease(p,p.x,L.dna-8,.2);
+      if(p.wait>0){p.wait--;ease(p,mid("pro"),L.dna-8,.15);}
+      else {p.x+=1.7*(L.W/900+.15);
+        if(p.x>=L.g.Z[0]&&!p.rna){p.rna={len:0,x:p.x,y:L.dna-40,st:"grow",fade:1,pol:p,vx:rand(-.3,.3)};S.rna.push(p.rna);}
+        if(p.rna) p.rna.len=clamp((p.x-L.g.Z[0])/(L.g.A[1]-L.g.Z[0]),0,1);
+        if(p.x>=L.g.A[1]){if(p.rna)p.rna.st="free";p.st="free";p.cool=120;p.vy=-2.6;p.vx=-2;p.rna=null;}}
+    }
+    if(p.turned>0) p.turned--;
+  }
+  /* mRNA drifts away, one ribosome translates it, then it is broken down */
+  const RL=rnaLen();
+  for(const m of S.rna){
+    if(m.st==="grow"){m.x=m.pol.x-RL*m.len;m.y=L.dna-46*L.sc;continue;}
+    m.y+=((L.mem+L.dna)/2+10-m.y)*.012;m.x=clamp(m.x+m.vx,16,L.W-RL-16);
+    if(m.st==="done"){m.fade-=.012;}
+  }
+  S.rna=S.rna.filter(m=>m.fade>0);
+  for(const b of S.rib){
+    if(b.st==="free"){
+      drift(b,24,yT,L.W-24,yB-10,2.4);
+      if(!b.cool) for(const m of S.rna) if(m.st==="free"&&!m.rib&&near(b,m.x,m.y,46)){b.st="rna";b.m=m;b.prog=0;m.rib=b;break;}
+    } else {
+      b.prog+=1/300;ease(b,b.m.x+RL*b.prog,b.m.y-4,.2);
+      if(b.prog>=.42&&!b.a){b.a=1;makeProtein("gal",b);} if(b.prog>=.76&&!b.b){b.b=1;makeProtein("perm",b);}
+      if(b.prog>=1){b.m.st="done";b.st="free";b.cool=80;b.vy=-2;b.a=b.b=0;b.m=null;}
+    }
+  }
+  /* proteins */
+  for(const p of S.pro){
+    if(p.k==="perm"){
+      if(p.st==="free"){drift(p,40,yT-6,L.W-40,yB,2.6);if(p.y<L.mem+34&&S.pro.every(q=>q===p||q.k!=="perm"||q.st!=="seated"||Math.abs(q.x-p.x)>44)){p.st="seated";}}
+      else ease(p,p.x,L.mem,.12);
+    } else {
+      drift(p,40,yT+10,L.W-40,yB-6,2.4);
+      if(p.sub){ease(p.sub,p.x,p.y-19*L.sc,.3);if(--p.time<=0){split(p.sub);p.sub=null;p.cool=20;}}
+      else if(!p.cool) for(const m of S.lac) if(m.st==="free"&&!m.out&&!m.cool&&near(m,p.x,p.y-14,34)){m.st="gal";p.sub=m;p.time=55;break;}
+    }
+    if(--p.life<0&&!p.busy&&!p.sub) p.fade-=.01;
+  }
+  S.pro=S.pro.filter(p=>p.fade>0);
+  for(const s of S.sug){drift(s,18,yT,x1,yB);if(--s.life<0)s.fade-=.02;}
+  S.sug=S.sug.filter(s=>s.fade>0);
+  if(S.added&&!S.lac.length) S.used=true;
+}
+function makeProtein(k,b){
+  if(S.pro.filter(p=>p.k===k).length>=(k==="gal"?3:4)) return;
+  S.pro.push(mover(b.x,b.y-26,{k,life:3400,busy:0,vy:-1.5}));
+}
+function split(m){
+  S.lac.splice(S.lac.indexOf(m),1);
+  for(const k of ["glu","gala"]) S.sug.push(mover(m.x+(k==="glu"?-8:8),m.y,{k,life:300,vx:k==="glu"?-2:2}));
+}
+const rnaLen=()=>(S.lay.g.A[1]-S.lay.g.Z[0])*(S.lay.small?.85:.5);
+
+/* ---------- drawing ---------- */
+let placed=[];                                         // labels already drawn; a "quiet" label that would cover one is left out
+function pill(c,x,y,t,size=12,quiet=false){
+  c.font="650 "+size+"px system-ui,sans-serif";const w=c.measureText(t).width+12,W=S.lay.W;x=clamp(x,w/2+4,W-w/2-4);
+  if(quiet&&placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+3&&Math.abs(p.y-y)<size*1.6+2)) return;
+  placed.push({x,y,w});
+  c.fillStyle="rgba(6,20,32,.86)";c.beginPath();c.roundRect(x-w/2,y-size*.8,w,size*1.6,5);c.fill();
+  c.fillStyle="#e9f3ff";c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y+.5);
+}
+function hex(c,x,y,r,fill){c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=1.8;c.strokeStyle="#0b2236";c.stroke();}
+function drawLactose(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);c.strokeStyle="#e9f3ff";c.lineWidth=3;c.beginPath();c.moveTo(-6,0);c.lineTo(6,0);c.stroke();hex(c,-9,0,8,COL.glu);hex(c,9,0,8,COL.gala);c.restore();}
+/* The repressor: a pocket for lactose on top, and two feet that fit the operator. With lactose bound the feet swing apart. */
+function drawRepressor(c,x,y,morph,z=1){
+  c.save();c.translate(x,y);c.scale(z,z);c.fillStyle=COL.rep;c.strokeStyle="#7d2445";c.lineWidth=2.4;
+  for(const s of [-1,1]){c.save();c.translate(s*17,8);c.rotate(-s*morph*.75);c.beginPath();c.roundRect(-9,-4,18,25,6);c.fill();c.stroke();c.restore();}
+  c.beginPath();c.ellipse(0,-3,36,19,0,0,6.29);c.fill();c.stroke();
+  c.beginPath();c.ellipse(0,-22,20,9,0,0,6.29);c.fillStyle=BG;c.fill();c.restore();
+}
+function drawPol(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);c.beginPath();c.ellipse(0,0,40,24,0,0,6.29);c.fillStyle="rgba(95,168,230,.92)";c.fill();c.lineWidth=2.4;c.strokeStyle="#1d5b9e";c.stroke();c.restore();}
+function drawGal(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);c.beginPath();c.arc(0,0,21,0,6.29);c.fillStyle=COL.gal;c.fill();c.lineWidth=2.4;c.strokeStyle="#1f5c33";c.stroke();c.beginPath();c.ellipse(0,-20,19,9,0,0,6.29);c.fillStyle=BG;c.fill();c.restore();}
+function drawPerm(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);c.fillStyle=COL.perm;c.strokeStyle="#8a5710";c.lineWidth=2.2;for(const s of [-1,1]){c.beginPath();c.roundRect(s===1?9:-21,-21,12,42,5);c.fill();c.stroke();}c.restore();}
+function drawRibo(c,x,y,z=1){c.save();c.translate(x,y);c.scale(z,z);c.fillStyle=COL.ribo;c.strokeStyle="#4b5f72";c.lineWidth=2;c.beginPath();c.ellipse(0,-9,17,11,0,0,6.29);c.fill();c.stroke();c.beginPath();c.ellipse(0,6,13,6,0,0,6.29);c.fill();c.stroke();c.restore();}
+function drawRNA(c,m){
+  const g=S.lay.g,T=g.A[1]-g.Z[0],RL=rnaLen(),cut=[["Z",0,(g.Z[1]-g.Z[0])/T],["Y",(g.Z[1]-g.Z[0])/T,(g.Y[1]-g.Z[0])/T],["A",(g.Y[1]-g.Z[0])/T,1]];
+  c.save();c.globalAlpha=Math.max(0,m.fade);c.lineWidth=4;c.lineCap="round";
+  for(const [k,a,b] of cut){const e=Math.min(b,m.len);if(e<=a)continue;c.beginPath();
+    for(let u=a;u<=e+.001;u+=.01){const x=m.x+RL*u,y=m.y+Math.sin(u*RL/9)*4;u===a?c.moveTo(x,y):c.lineTo(x,y);}c.strokeStyle=COL[k];c.stroke();}
+  c.restore();
+}
+function drawDNA(c){
+  const L=S.lay,y=L.dna,names={reg:"regulator gene",pro:"promoter",op:"operator",Z:"lacZ",Y:"lacY",A:"lacA"},tall=L.small;
+  c.strokeStyle="#c9d6e2";c.lineWidth=3;for(const d of [0,18]){c.beginPath();c.moveTo(0,y+d);c.lineTo(L.W,y+d);c.stroke();}
+  for(const k in L.g){const [a,b]=L.g[k];c.fillStyle=COL[k];c.fillRect(a+1,y-1,b-a-2,20);
+    c.fillStyle="#06131f";c.font=(k==="Z"||k==="Y"||k==="A"?"italic ":"")+"750 "+(tall?11.5:13)+"px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+    if(k==="reg"&&tall){c.fillText("regulator",(a+b)/2,y+9.5);} else c.fillText(names[k],(a+b)/2,y+9.5);}
+  const br=(a,b,yy,t)=>{c.strokeStyle="#b9cadb";c.lineWidth=1.6;c.beginPath();c.moveTo(a+2,yy-6);c.lineTo(a+2,yy);c.lineTo(b-2,yy);c.lineTo(b-2,yy-6);c.stroke();
+    c.fillStyle="#dceeff";c.font="650 12.5px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(t,(a+b)/2,yy+12);};
+  br(L.g.Z[0],L.g.A[1],y+30,"structural genes");br(L.g.pro[0],L.g.A[1],y+58,"lac operon");
+  if(tall){c.fillStyle="#dceeff";c.fillText("gene",(L.g.reg[0]+L.g.reg[1])/2,y+32);}
+}
+function drawScene(c,k,labels=true){                       // k: canvas pixels for each unit of the model
+  const L=S.lay,z=L.sc;c.fillStyle=BG;c.fillRect(0,0,L.W,L.H);
+  c.fillStyle="#0c2438";c.fillRect(0,0,L.W,L.mem-10);
+  c.fillStyle="#6d8aa3";c.fillRect(0,L.mem-10,L.W,20);c.fillStyle="#3b566d";c.fillRect(0,L.mem-3,L.W,6);
+  drawDNA(c);
+  for(const m of S.rna) drawRNA(c,m);
+  for(const s of S.sug){c.save();c.globalAlpha=Math.max(0,s.fade);hex(c,s.x,s.y,8,COL[s.k]);c.restore();}
+  for(const b of S.rib) drawRibo(c,b.x,b.y,z);
+  for(const p of S.pro){c.save();c.globalAlpha=Math.max(0,p.fade);p.k==="perm"?drawPerm(c,p.x,p.y,z):drawGal(c,p.x,p.y,z);c.restore();}
+  for(const p of S.pol){drawPol(c,p.x,p.y,z);
+    if(p.turned>0){c.strokeStyle="#ff7a5c";c.lineWidth=4;c.lineCap="round";const x=mid("pro"),y=L.dna-34;c.beginPath();c.moveTo(x-8,y-8);c.lineTo(x+8,y+8);c.moveTo(x+8,y-8);c.lineTo(x-8,y+8);c.stroke();}}
+  drawRepressor(c,S.rep.x,S.rep.y,S.rep.morph,z);
+  for(const m of S.lac) drawLactose(c,m.x,m.y,m.st==="free"||m.st==="cross"?1:.95);
+  if(!labels) return;
+  /* one label for each kind of molecule, most important first, so the picture stays clear */
+  placed=[];
+  pill(c,S.rep.x,S.rep.y-(S.rep.lac?44:36)*z,"repressor");
+  const pol=S.pol.find(p=>p.st==="dna")||S.pol[0];pill(c,pol.x,pol.y-1,"RNA polymerase",11);
+  const rna=S.rna.find(m=>m.st!=="done");if(rna&&rna.len>.3)pill(c,rna.x+rnaLen()*rna.len*.5,rna.y-18,"mRNA",11,true);
+  const gal=S.pro.find(p=>p.k==="gal");if(gal)pill(c,gal.x,gal.y+30*z,"β-galactosidase",11,true);
+  pill(c,L.W-60,L.mem,"membrane",11);pill(c,58,L.mem-28,"outside the cell",11);
+  const perm=S.pro.find(p=>p.k==="perm"&&p.st==="seated");if(perm)pill(c,perm.x+58,perm.y+24,"lactose permease",11,true);
+  const rib=S.rib.find(b=>b.st==="rna")||S.rib[0];pill(c,rib.x,rib.y-30*z,"ribosome",11,true);
+  const lac=S.lac.find(m=>!m.out&&m.st==="free")||S.lac.find(m=>m.st==="free");if(lac)pill(c,lac.x,lac.y+19,"lactose",11,true);
+  for(const [k,t] of [["glu","glucose"],["gala","galactose"]]){const s=S.sug.find(s=>s.k===k&&s.fade===1);if(s)pill(c,s.x,s.y+18,t,11,true);}
+}
+function fit(cv){
+  const b=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.round(b.width*d),h=Math.round(b.height*d);
+  if(b.width<40) return null;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  return {c:cv.getContext("2d"),d,w:b.width,h:b.height};
+}
+function draw(){const f=fit($("lac-canvas"));if(!f)return;const k=f.w/S.lay.W;f.c.setTransform(f.d*k,0,0,f.d*k,0,0);drawScene(f.c,k);}
+
+/* ---------- message and readouts ---------- */
+function message(){
+  const inside=S.lac.filter(m=>!m.out).length,trans=S.pol.some(p=>p.st==="dna"),read=S.rib.some(b=>b.st==="rna"),dig=S.pro.some(p=>p.sub);
+  if(S.mut==="op"&&!S.t) return "This repressor has changed, so it cannot fit the operator. There is no lactose. Predict what will happen to the genes, then press Start.";
+  if(S.mut==="lac"&&!S.t&&!S.added) return "This repressor has changed, so lactose cannot bind to it. Predict what will happen when you add lactose. Then press Start and test it.";
+  if(S.mut==="op"&&(!S.added||S.used)) return "There is no lactose, but the repressor cannot fit the operator. RNA polymerase can always bind to the promoter, so the genes are transcribed all the time.";
+  if(S.mut==="lac"&&inside) return "Lactose is in the cell, but it cannot bind to this repressor. The repressor stays on the operator, so the genes are not transcribed.";
+  if(!S.added) return S.run||S.t?"There is no lactose. The repressor is bound to the operator, so RNA polymerase cannot bind to the promoter. The structural genes are not transcribed."
+    :"This bacterium usually respires glucose. Here there is no glucose. To use lactose instead, the cell needs a way to take it in and an enzyme to break it down. Press Start, then add lactose.";
+  if(S.used&&operatorBlocked()) return "The lactose has been used up. The repressor is bound to the operator again, so transcription has stopped.";
+  if(S.used) return "The lactose has been used up. With no lactose bound, the repressor can bind to the operator again.";
+  if(operatorBlocked()&&S.rep.lac) return "Lactose has bound to the repressor. The repressor is changing shape.";
+  if(operatorBlocked()) return inside?"Lactose is in the cell. Watch for lactose reaching the repressor.":"Lactose enters the cell through lactose permease, a protein in the membrane.";
+  if(read) return "A ribosome is translating the mRNA. It makes β-galactosidase and lactose permease.";
+  if(trans) return "The operator is clear. RNA polymerase is transcribing the structural genes. All three genes are copied into one mRNA molecule.";
+  if(dig) return "β-galactosidase, a lactase, breaks lactose down into glucose and galactose.";
+  if(S.rep.lac) return "Lactose is bound to the repressor. The repressor has changed shape, so it cannot bind to the operator.";
+  return "The operator is clear, so RNA polymerase can bind to the promoter.";
+}
+function ui(force){
+  const m=message();
+  if(force||(m!==S.lastMsg&&performance.now()-S.msgT>2600)){S.lastMsg=m;S.msgT=performance.now();$("lac-msg").textContent=m;}
+  $("lac-n").textContent=S.lac.filter(x=>!x.out).length;
+  $("lac-op").textContent=operatorBlocked()?"repressor bound":"clear";
+  $("lac-on").textContent=S.pol.some(p=>p.st==="dna"&&!(p.wait>0))?"being transcribed":"not being transcribed";
+}
+function setRun(on){S.run=on;$("lac-run").textContent=on?"⏸ Pause":"▶ Start";}
+function layout(){
+  const next=matchMedia("(max-width:600px)").matches?LAY.tall:LAY.wide;
+  if(S.lay!==next){S.lay=next;$("lac-canvas").style.aspectRatio=next.W+"/"+next.H;setRun(false);reset();}
+  if(document.body.dataset.view==="model"){draw();ui(true);} else drawAsk();
+}
+let last=0;
+function frame(now){if(S.run&&now-last>14){last=now;step();draw();if(S.t%6===0)ui();}requestAnimationFrame(frame);}
+function setView(v){
+  document.body.dataset.view=v;$("model-panel").hidden=v!=="model";$("ask-panel").hidden=v!=="ask";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
+  if(v==="ask"){setRun(false);drawAsk();} else {draw();ui(true);}
+}
+
+/* ---------- questions ----------
+   Core checks the parts and the two states, then sums them up in one gap-fill. Apply uses mutations and a new setting,
+   which can only be answered from how the parts work. */
+let ASK=null;
+function figState(on,small){                                        // a still picture of the operon, using the same drawings
+  const keep={...S};
+  S.lay=small?{small:true,W:372,H:200,mem:-40,dna:122,sc:.8,g:{reg:[3,69],pro:[78,136],op:[136,194],Z:[194,264],Y:[264,320],A:[320,369]}}
+    :{W:560,H:250,mem:-40,dna:150,sc:1,g:{reg:[8,112],pro:[140,216],op:[216,292],Z:[292,400],Y:[400,480],A:[480,552]}};
+  const L=S.lay,y=L.dna,r=small?52:80,top=small?50:60;
+  S.lac=[];S.sug=[];S.rib=[];S.pro=[];S.rna=[];
+  S.rep=on?{x:r,y:top,morph:1,lac:{}}:{x:mid("op"),y:y-26*L.sc,morph:0,lac:null};
+  S.pol=on?[{x:mid("Y"),y:y-8}]:[{x:small?58:110,y:small?46:62}];
+  if(on){S.lac=[{x:r,y:top-23*L.sc}];S.rna=[{x:L.g.Z[0]+(small?-32:18),y:y-56,len:.62,fade:1}];}
+  return ()=>Object.assign(S,keep);
+}
+const FIG={
+  off:{on:false,title:"The operon with no lactose",say:"No lactose. The repressor protein is attached to the operator, next to the promoter. RNA polymerase is not attached to the DNA. No mRNA is being made."},
+  on:{on:true,title:"The operon with lactose",say:"With lactose. Lactose is attached to the repressor, which has changed shape and is not on the DNA. RNA polymerase is moving along the structural genes, making mRNA."}
+};
+function drawAsk(){
+  const f=fit($("ask-canvas"));if(!f)return;
+  const t=(ASK&&ASK.cur())||{fig:"off"},F=FIG[t.fig];$("ask-title").textContent=F.title;$("ask-canvas").setAttribute("aria-label",F.say);
+  const back=figState(F.on,f.w<480),L=S.lay,k=Math.min(f.w/L.W,f.h/L.H),c=f.c;
+  c.setTransform(f.d,0,0,f.d,0,0);c.fillStyle=BG;c.fillRect(0,0,f.w,f.h);
+  c.setTransform(f.d*k,0,0,f.d*k,f.d*(f.w-L.W*k)/2,f.d*(f.h-L.H*k)/2);
+  const z=L.sc,r=S.rep,p=S.pol[0];
+  drawDNA(c);for(const m of S.rna)drawRNA(c,m);drawPol(c,p.x,p.y,z);drawRepressor(c,r.x,r.y,r.morph,z);for(const m of S.lac)drawLactose(c,m.x,m.y);
+  placed=[];pill(c,r.x,F.on?r.y+42*z:r.y-40*z,"repressor");pill(c,p.x,p.y-36*z,"RNA polymerase");
+  if(F.on){pill(c,r.x,S.lac[0].y-19,"lactose");const m=S.rna[0];pill(c,m.x+rnaLen()*.2,m.y-18,"mRNA");}
+  back();
+}
+const TASKS=[
+  {id:"c1",area:"core",type:"mcq",fig:"off",short:"With no lactose, the repressor is bound to the operator",
+    q:"There is no lactose. Where is the repressor bound?",
+    opts:[{t:"The operator",ok:true},{t:"The promoter",fb:"The promoter is where RNA polymerase binds. Read the label on the DNA under the repressor."},
+      {t:"The regulator gene",fb:"The regulator gene codes for the repressor. The repressor binds somewhere else on the DNA."},
+      {t:"RNA polymerase",fb:"The repressor is attached to the DNA, not to RNA polymerase."}],
+    hint:"Read the label on the part of the DNA under the repressor.",
+    why:"The repressor is a protein. When there is no lactose, it binds to the operator."},
+  {id:"c2",area:"core",type:"mcq",fig:"off",short:"The bound repressor stops RNA polymerase binding to the promoter",
+    q:"With no lactose, the structural genes are not transcribed. Why?",
+    opts:[{t:"The repressor stops RNA polymerase binding to the promoter",ok:true},
+      {t:"The repressor stops ribosomes binding to the structural genes",fb:"Ribosomes bind to mRNA, not to genes. Here no mRNA is made at all."},
+      {t:"The repressor breaks down the mRNA as soon as it is made",fb:"No mRNA is made. The repressor acts before transcription starts."},
+      {t:"The repressor changes the base sequence of the promoter",fb:"The base sequence of the DNA does not change. The repressor is only bound to it."}],
+    hint:"What must bind to the promoter before transcription can start?",
+    why:"RNA polymerase must bind to the promoter to start transcription. The repressor on the operator blocks this, so no mRNA is made."},
+  {id:"c3",area:"core",type:"mcq",fig:"on",short:"Lactose binds to the repressor and changes its shape",
+    q:"Lactose is now in the cell. What does it do?",
+    opts:[{t:"It binds to the repressor, which changes shape and cannot bind to the operator",ok:true},
+      {t:"It binds to the operator, so there is no space on the DNA for the repressor",fb:"Look at where lactose is in the figure. It is bound to a protein, not to the DNA."},
+      {t:"It binds to RNA polymerase, which changes shape and can now bind to the promoter",fb:"Look at where lactose is in the figure. RNA polymerase could always fit the promoter, but it was blocked."},
+      {t:"It binds to the regulator gene, so that no more of the repressor can be made",fb:"Look at where lactose is in the figure. The repressor is still in the cell, but it has changed shape."}],
+    hint:"Find lactose in the figure. What is it attached to?",
+    why:"Lactose binds to the repressor. The repressor changes shape and leaves the operator, so RNA polymerase can bind to the promoter."},
+  {id:"c4",area:"core",type:"mcq",fig:"off",short:"The repressor is a protein; the other parts are lengths of DNA",
+    q:"Which of these is a protein, and not a length of DNA?",
+    opts:[{t:"The repressor",ok:true},{t:"The operator",fb:"The operator is a length of DNA. The repressor binds to it."},{t:"The promoter",fb:"The promoter is a length of DNA. RNA polymerase binds to it."},
+      {t:"The regulator gene",fb:"A gene is a length of DNA. This gene codes for the repressor."}],
+    hint:"Three of these are labelled on the DNA.",
+    why:"The repressor is a protein coded for by the regulator gene. The operator, promoter, and regulator gene are all lengths of DNA."},
+  {id:"c5",area:"core",type:"mcq",fig:"on",short:"An operon is a group of genes under the control of one promoter",
+    q:"What is an operon?",
+    opts:[{t:"A group of genes under the control of one promoter",ok:true},{t:"A length of DNA to which a repressor protein binds",fb:"That is the operator. The names are similar, so check them carefully."},
+      {t:"A gene that codes for a repressor protein",fb:"That is a regulator gene."},{t:"A group of enzymes that break down lactose",fb:"An operon is made of DNA. Some of its genes code for proteins that the cell uses to take in and break down lactose."}],
+    hint:"One RNA polymerase copies all three structural genes in one go.",
+    why:"The structural genes lacZ, lacY, and lacA share one promoter, so they are transcribed together. Operons are found in prokaryotes, such as the bacterium E. coli."},
+  {id:"c6",area:"core",type:"gaps",fig:"off",short:"Lactose inactivates the repressor, so the genes can be transcribed",
+    q:"Choose a word for each gap.",
+    text:["<b>No lactose:</b> the repressor is {0}, so it can {1} the {2}.",
+      "<b>Lactose present:</b> lactose {3} the repressor, so it cannot bind to the DNA. Now {4} of the three genes can take place. This induces (switches on) their {5}."],
+    gaps:[{o:["active","inactive"],a:"active"},{o:["bind to","break down","transcribe"],a:"bind to"},{o:["operator","promoter","regulator gene"],a:"operator"},
+      {o:["activates","inactivates","makes"],a:"inactivates"},{o:["replication","transcription","translation"],a:"transcription"},{o:["expression","mutation","replication"],a:"expression"}],
+    hint:"Start with the figure. With no lactose, is the repressor doing its job?",
+    why:"To induce means to make something happen. Lactose induces these genes because it stops the repressor from blocking them."},
+
+  {id:"f1",area:"further",type:"mcq",fig:"off",short:"The lac operon is control at the transcriptional level",
+    q:"At which level does the lac operon control gene expression?",
+    opts:[{t:"Transcriptional, because it controls whether mRNA is made",ok:true},{t:"Post-transcriptional, because it controls how mRNA is edited",fb:"Post-transcriptional control acts on RNA that has already been made. Here RNA polymerase is blocked."},
+      {t:"Post-translational, because it controls how proteins are activated",fb:"Post-translational control acts on proteins that have already been made. Here the genes are not even transcribed."},
+      {t:"Translational, because it controls whether ribosomes bind to mRNA",fb:"With the repressor on the operator there is no mRNA for a ribosome to bind to."}],
+    hint:"Which process does the repressor block?",
+    why:"The repressor stops RNA polymerase from transcribing the genes. Removing introns is post-transcriptional control. Activating proteins with cyclic AMP is post-translational control."},
+  {id:"f2",area:"further",type:"mcq",fig:"off",short:"Making enzymes only when they are needed saves energy and amino acids",
+    q:"Why is it useful to a bacterium that these proteins are made only when lactose is present?",
+    opts:[{t:"It does not waste energy and amino acids on proteins it cannot use",ok:true},{t:"It does not break down lactose that it needs to build its own DNA",fb:"Lactose is a sugar that the bacterium can respire. It is not used to build DNA."},
+      {t:"It does not lose the structural genes when there is no lactose",fb:"The genes stay in the DNA all the time. Only their transcription changes."},
+      {t:"It does not need a regulator gene when there is no lactose",fb:"With no lactose, the repressor made from the regulator gene is what keeps the genes switched off."}],
+    hint:"What does a cell need in order to make a protein?",
+    why:"Making proteins needs ATP and amino acids. With no lactose to break down, β-galactosidase would have nothing to do."},
+  {id:"f3",area:"further",type:"mcq",fig:"on",short:"When lactose runs out, the repressor binds to the operator again",
+    q:"The bacterium breaks down all the lactose. What happens next?",
+    opts:[{t:"The repressor returns to its first shape and binds to the operator",ok:true},{t:"The repressor is broken down, and a new one must be made from mRNA",fb:"The repressor is not used up. What was keeping it in its changed shape?"},
+      {t:"RNA polymerase stays on the DNA and keeps transcribing the genes",fb:"With no lactose, the repressor can bind to the operator again. What does that do to RNA polymerase?"},
+      {t:"The structural genes are removed from the DNA until lactose returns",fb:"The DNA does not change. Only transcription of the genes changes."}],
+    hint:"Run the model until all the lactose has gone, and watch the repressor.",
+    why:"With no lactose bound, the repressor has the right shape to fit the operator. It binds there, and transcription stops."},
+
+  {id:"a1",area:"apply",type:"mcq",fig:"off",short:"A repressor that cannot bind leaves the genes switched on all the time",
+    q:"The figure shows a normal bacterium. In a mutant, the regulator gene is changed, so the repressor cannot fit the operator. What happens in the mutant when there is no lactose?",
+    opts:[{t:"The structural genes are transcribed",ok:true},{t:"The structural genes are not transcribed",fb:"In a normal bacterium, what stops transcription when there is no lactose? Can that still happen in the mutant?"},
+      {t:"Only the regulator gene is transcribed",fb:"The regulator gene is transcribed, but look at the operator too. It is always clear in this mutant."},
+      {t:"Lactose is made by the structural genes",fb:"Genes code for proteins. Lactose is a sugar, and these genes code for proteins that take it in and break it down."}],
+    hint:"In this mutant, can anything block RNA polymerase?",
+    why:"The operator is always clear, so RNA polymerase can always bind to the promoter. The proteins are made even when there is no lactose. To test this, set the repressor to “Cannot fit operator” in the model."},
+  {id:"a2",area:"apply",type:"mcq",fig:"on",short:"A repressor that cannot bind lactose keeps the genes switched off",
+    q:"The figure shows a normal bacterium. In a different mutant, lactose cannot bind to the repressor, but the repressor still fits the operator. What happens in the mutant when lactose is present?",
+    opts:[{t:"The repressor stays on the operator, so the genes are not transcribed",ok:true},{t:"The repressor leaves the operator, so the genes are transcribed",fb:"In a normal bacterium, what makes the repressor change shape and leave? Can that happen here?"},
+      {t:"The repressor stays on the operator, but the genes are transcribed",fb:"You are right that the repressor stays. What does it do to RNA polymerase?"},
+      {t:"The repressor leaves the operator, but the genes are not transcribed",fb:"If the repressor left, RNA polymerase could bind. But would the repressor leave in this mutant?"}],
+    hint:"What normally makes the repressor leave the operator?",
+    why:"Without lactose bound, the repressor does not change shape. It stays on the operator, so RNA polymerase cannot bind, even when there is plenty of lactose. To test this, set the repressor to “Cannot bind lactose” in the model."},
+  {id:"a3",area:"apply",type:"written",fig:"on",short:"Explaining how lactose switches the genes on",
+    q:"Explain how the presence of lactose leads to the production of β-galactosidase. (5 marks)",
+    pts:["Lactose binds to the repressor","The repressor changes shape, so it cannot bind to the operator","RNA polymerase can bind to the promoter","The structural genes are transcribed, which makes mRNA","The mRNA is translated at a ribosome to make β-galactosidase"],
+    model:"Lactose binds to the repressor protein. The repressor changes shape, so it can no longer bind to the operator. RNA polymerase can now bind to the promoter. It transcribes the structural genes, making mRNA. Ribosomes translate the mRNA, which makes β-galactosidase."},
+  {id:"a4",area:"apply",type:"written",fig:"on",short:"Explaining why bacteria in a calf make more lactose permease",
+    q:"A young calf drinks milk. An adult cow eats grass. <i>E. coli</i> live in the gut of both. Explain why the <i>E. coli</i> in the calf are likely to have more lactose permease. (3&nbsp;marks)",
+    pts:["Milk contains lactose, so there is more lactose around the bacteria in the calf","Lactose binds to the repressor, so the repressor cannot bind to the operator","The gene for lactose permease (<i>lacY</i>) is transcribed, so more of the protein is made"],
+    model:"Milk contains lactose, so the bacteria in the calf have more lactose around them. Lactose binds to the repressor, so the repressor cannot bind to the operator. RNA polymerase transcribes the structural genes. One of these, <i>lacY</i>, codes for lactose permease, so more of it is made."}
+];
+const PARTS=["The parts of the lac operon",["Regulator gene: codes for the repressor protein. It is near the operon but not part of it.","Promoter: the length of DNA where RNA polymerase binds.","Operator: the length of DNA where the repressor binds.","Structural genes: code for the proteins that take in and break down lactose."],"The operon is the promoter, the operator, and the structural genes.",true];
+const STATES=["With and without lactose",["No lactose: the repressor is bound to the operator. RNA polymerase cannot bind to the promoter. The structural genes are not transcribed.","Lactose present: lactose binds to the repressor. The repressor changes shape and leaves the operator. RNA polymerase binds to the promoter and transcribes the structural genes."],"To answer a question about a mutation, ask one thing first: is the repressor on the operator?",true];
+const LEVELS=["Three levels of control",["Transcriptional: controls whether mRNA is made. Examples are the lac operon and transcription factors.","Post-transcriptional: changes RNA after it is made. An example is the removal of introns.","Post-translational: changes a protein after it is made. An example is activation by cyclic AMP."],"“Post” means after.",true];
+
+/* ---------- start ---------- */
+document.querySelectorAll("[data-mut]").forEach(b=>b.addEventListener("click",()=>{if(S.mut===b.dataset.mut)return;S.mut=b.dataset.mut;document.querySelectorAll("[data-mut]").forEach(x=>x.setAttribute("aria-pressed",x===b));setRun(false);reset();draw();ui(true);}));
+$("lac-run").addEventListener("click",()=>{setRun(!S.run);ui(true);});
+$("lac-add").addEventListener("click",()=>{if(S.lac.length>24)return;addLactose();setRun(true);ui(true);});
+$("lac-reset").addEventListener("click",()=>{setRun(false);reset();draw();ui(true);});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+window.addEventListener("resize",layout);
+layout();
+ASK=simQuestions({tasks:TASKS,teach:{c1:PARTS,c2:STATES,c3:STATES,c4:PARTS,c5:PARTS,c6:STATES,f1:LEVELS,f2:STATES,f3:STATES,a1:STATES,a2:STATES,a3:STATES,a4:STATES},key:"nj-lac-operon-v1",changed:drawAsk});
+if(new URLSearchParams(location.search).get("view")==="questions") setView("ask");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

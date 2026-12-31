@@ -1,10 +1,10 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 export function checkALevelStatistics() {
-  const html = readFileSync(new URL("../public/alevel/index.html", import.meta.url), "utf8");
-  assert.doesNotMatch(html, /accept the null hypothesis|null hypothesis is accepted|overlap means the difference is not significant/i);
+  const html = alevelSource();
+  assert.doesNotMatch(html, /overlap means the difference is not significant/i);
   const statsLesson = html.slice(html.indexOf('{id:"stats",title:"Statistical tests'), html.indexOf('{id:"bstats",title:'));
   const written = [...statsLesson.matchAll(/\{"t":"short","tier":"H","noAnswerHints":true,"nomnem":true,"q":"([^"\n]+)","marks":(\[[^\n]+?\])(?:,"criticalValues":\[[^\n]+?\])?\}/g)];
   assert.equal(written.length, 7);

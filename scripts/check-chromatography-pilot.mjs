@@ -90,6 +90,9 @@ export async function checkChromatographyPilot(browser, base) {
     assert(await pilot.locator(".osm-hints p").first().isVisible());
     assert.equal(await pilot.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
+    /* The jump lands exactly on the 10-second wait. On a slow runner it can fall a few milliseconds short, so step the
+       clock on until the button has appeared before pressing it. */
+    for (let k = 0; k < 20 && !(await pilot.getByRole("button", { name: "Show answer", exact: true }).count()); k++) await page.clock.runFor(250);
     await pilot.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
@@ -102,7 +105,7 @@ export async function checkChromatographyPilot(browser, base) {
     await answer.fill("0.6");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer gets shared praise");
-    assert.match(await feedback.innerText(), /36\s*÷\s*60\s*=\s*0\.60/i, "Feedback explains the Rf calculation");
+    assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Feedback explains the Rf calculation");
     assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success feedback does not duplicate Reteach");
     assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
     assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/);
@@ -111,7 +114,7 @@ export async function checkChromatographyPilot(browser, base) {
     await pilot.getByRole("link", { name: "Back: Calculate an Rf value" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate an Rf value" }).waitFor();
     assert.equal(await answer.inputValue(), "0.6");
-    assert.match(await feedback.innerText(), /36\s*÷\s*60\s*=\s*0\.60/i, "Back restores scientific feedback");
+    assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Back does not replay praise");
     await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "0.6");

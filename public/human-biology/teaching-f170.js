@@ -307,17 +307,19 @@ window.KeystoneHumanLessons = {
       revision: 1,
       goal: "Read a supplied microbial population graph and explain net change from the direction of the curve.",
       activate: ["What does a viable count estimate?", "The number of living cells in the sample represented by the count."],
-      explain: ["Binary fission produces two daughter cells. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death."],
-      graph: {times: [0, 1, 2, 3, 4, 5, 6], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
-        xLabel: "Time (intervals)", yLabel: "Log₁₀ viable count", caption: "Illustrative microbial population graph"},
+      explain: ["Binary fission produces two daughter cells. It is asexual, so the daughter cells are identical to the parent unless a mutation occurs. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death.",
+        "Natality is the rate at which new cells are formed. Mortality is the rate at which cells die. In exponential growth, natality is higher than mortality. In the stationary phase, they are about equal. In the death phase, mortality is higher.",
+        "Some bacteria also have sex pili. A sex pilus is a thin tube that joins two bacterial cells so that DNA can pass from one to the other. This is not reproduction, because no new cell is made."],
+      graph: {times: [0, 2, 4, 6, 8, 10, 12], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
+        xLabel: "Time (hours)", yLabel: "Log₁₀ viable count of bacteria", yLines: ["Log₁₀ viable count", "of bacteria"], caption: "Illustrative microbial population graph"},
       nodes: ["Read the axes", "Identify each phase", "Explain the balance"],
       model: [
         "This teaching graph uses a logarithmic vertical axis. A rise from 2 to 4 means a rise from 100 to 10,000, not an increase of two cells.",
         "The first period shows little net increase (lag). The straight rising part represents exponential growth on a logarithmic scale. The later plateau is stationary phase. Then the viable count falls.",
-        "From intervals 3 to 5 the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 5 and 6 the net loss exceeds any new additions."
+        "From 6 to 10 hours the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 10 and 12 hours the net loss exceeds any new additions."
       ],
       skills: ["growth", "graph"],
-      guided: choice("At interval 5, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
+      guided: choice("At 10 hours, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
         [["No new cells were produced.", "Net count does not measure division separately from death."], ["The viable count stayed roughly constant over the plateau.", ""], ["No cells died during the plateau.", "Cells may be lost even if the total remains steady."]],
         "A horizontal line establishes little net change. It gives no separate count of divisions and deaths.", ["What does the vertical axis measure?"]),
       apply: {...written("A second dataset shows a fall from 7 to 5 on the log scale and then a plateau at 5. Explain what happened to the viable count and what the plateau cannot establish.",
@@ -356,20 +358,20 @@ window.KeystoneHumanLessons = {
       nodes: ["Identify the two lengths", "Compare like with like", "Calculate actual size", "Check the result and magnification"],
       model: [
         "Measure the marked width of one cell and the length of the bar on the same image. Here they are 48 pixels and 122 pixels. The 20 µm label describes the actual length represented by the bar.",
-        "Both image readings use pixels. Divide the cell width by the bar width: 48 ÷ 122 ≈ 0.39. This number is a fraction of one bar and has no units.",
+        "Both image readings use pixels. Divide the cell width by the bar width: ⟦48|122⟧ ≈ 0.39. This number is a fraction of one bar and has no units.",
         "Multiply the ratio by 20 µm: 0.39 × 20 µm ≈ 8 µm. The cell is less than half a bar wide, so the result should be below 10 µm.",
-        "If the 20 µm bar is 30 mm in print, convert 30 mm to 30,000 µm. Printed magnification is 30,000 ÷ 20 = ×1,500. Reprinting at another size changes this number, but no additional detail becomes resolvable."
+        "If the 20 µm bar is 30 mm in print, convert 30 mm to 30,000 µm. Printed magnification is ⟦30,000|20⟧ = ×1,500. Reprinting at another size changes this number, but no additional detail becomes resolvable."
       ],
       skills: ["magnification", "units"],
       guided: choice("A second cell spans 60 pixels. The 20 µm bar is 122 pixels. The cell spans about 0.49 of a bar. Use this ratio to estimate actual width.",
         1, [["41 µm", "You divided by the fraction. A cell shorter than one bar must be smaller than 20 µm."], ["10 µm", ""], ["0.49 µm", "0.49 describes a fraction of the bar. Multiply it by the actual length one bar represents."]],
         "0.49 × 20 µm ≈ 10 µm. The marked cell is just under half as wide as the bar.", ["Convert the fraction of one bar into a physical length."]),
       apply: choice("A printed image of a nucleus is 12 mm wide at ×2,000. Two structures merge into one blur. Which gives its actual width and the effect of enlarging this print?",
-        0, [["6 µm; the structures remain unresolved.", ""], ["0.006 µm; enlargement reveals the two structures.", "12 ÷ 2,000 gives 0.006 mm, which is 6 µm. Enlarging the print does not resolve the original detail."], ["24,000 µm; the structures remain unresolved.", "Actual size is image size divided by magnification. Multiply only when finding image size."]],
-        "12 mm ÷ 2,000 = 0.006 mm = 6 µm. The same blurred detail stays unresolved in a larger print.", ["Rearrange magnification = image size ÷ actual size. Check what units the division leaves."]),
+        0, [["6 µm; the structures remain unresolved.", ""], ["0.006 µm; enlargement reveals the two structures.", "⟦12|2,000⟧ gives 0.006 mm, which is 6 µm. Enlarging the print does not resolve the original detail."], ["24,000 µm; the structures remain unresolved.", "Actual size is image size divided by magnification. Multiply only when finding image size."]],
+        "⟦12 mm|2,000⟧ = 0.006 mm = 6 µm. The same blurred detail stays unresolved in a larger print.", ["Rearrange magnification = ⟦image size|actual size⟧. Check what units the division leaves."]),
       followup: choice("A printed 2 µm bar is 8 mm long. What is the magnification of that print?",
         2, [["×4", "The ratio uses one unit. Convert the 8 mm to µm before dividing."], ["×0.00025", "That reverses image size and actual size."], ["×4,000", ""]],
-        "8 mm = 8,000 µm. The image is 8,000 ÷ 2 = 4,000 times its actual size.")
+        "8 mm = 8,000 µm. The image is ⟦8,000|2⟧ = 4,000 times its actual size.")
     },
     "f170/1.1.4": {
       commonSupportPilot: true,
@@ -448,6 +450,7 @@ window.KeystoneHumanLessons = {
     },
     "f170/2.1.3": {
       further: [
+        ["catchup/f170/1.1.1.muscle", "Explain weakness after muscle deterioration"],
         ["catchup/f170/2.1.3.cirrhosis", "Complete the missing links in cirrhosis"],
         ["challenge/f170/f170-lung-diffusion-compare", "Compare emphysema with pulmonary fibrosis"],
         ["challenge/f170/f170-septal-openings", "Identify heart defects from diagrams"]
@@ -589,7 +592,7 @@ window.KeystoneHumanLessons = {
       ],
       prior: ["f170/3.1.1", "Review the insulin feedback loop"],
       graph: { times: [0, 30, 60, 90, 120], values: [5, 8.8, 7.6, 6.1, 5.3], scaleMax: 12,
-        xLabel: "Time (min)", yLabel: "Glucose (mmol/L)", caption: "Fictional glucose data" },
+        xLabel: "Time (min)", yLabel: "Blood glucose (mmol/L)", caption: "Fictional glucose data" },
       nodes: ["Read the baseline", "Locate the highest reading", "Compare the late value with the baseline"],
       model: [
         "The x-axis shows time from the glucose load. The y-axis is blood glucose concentration in mmol/L. At time 0 the reading is 5.0 mmol/L.",
@@ -740,7 +743,7 @@ window.KeystoneHumanLessons = {
         ["Particles can still be taken inside.", "Less digestive enzyme reaches the enclosed material.", "Engulfed material may remain visible for longer or be broken down more slowly."],
         "Entry could look normal. Once inside, particles would receive fewer digestive enzymes, so their breakdown could be slower. Counting only how many particles enter could miss the defect.",
         ["Separate the evidence for entry from the evidence for breakdown."]),
-      practice: "f170-blood-cell-evidence",
+      practice: "1.1.1",
       further: [
         ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],
@@ -854,7 +857,7 @@ window.KeystoneHumanLessons = {
         ["Compare the outer faces of the membranes, then consider what each product is made of."]),
         illustration: {src:"/human-biology/er-profiles.svg", width:360,height:186,alt:"P shows flattened sacs with small dots along the outside. Q shows branching tubules with no surface dots. Same-scale schematics."}
       },
-      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Which conclusion is supported by the closely spaced membranes outside the large central region?", 2,
+      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Small dark particles line the closely spaced membranes outside the large central region. They are hard to see at this size. Which conclusion do these membranes support?", 2,
         [["The cell is releasing twice as much digestive enzyme as a resting cell.", "A single section shows structures. To compare release rates, measure product leaving comparable cells over time."], ["The dark particles show that the digestive enzymes are already active in the cytoplasm.", "Small particles along membrane surfaces are consistent with ribosomes. Their appearance cannot establish digestive enzyme activity."], ["Membranes with particles along their surfaces support a capacity to make proteins on rough ER.", ""]],
         "The membrane profiles and attached particles support an interpretation of rough ER in a secretory cell. The image gives structural evidence and cannot measure secretion rate.",
         ["Find the stacks outside the large pale region. What kind of evidence can a still section provide?"], {
@@ -1018,8 +1021,8 @@ window.KeystoneHumanLessons = {
 (function () {
   const lesson = window.KeystoneHumanLessons["f170/3.2.1"];
   const myelin = lesson.explanationDiagram;
-  const reflex = {src:"/human-biology/reflex-pathway.svg",width:220,height:320,compact:true,
-    alt:"A simplified pathway runs from a receptor along a sensory neurone to synapses and a relay neurone in the spinal cord, then along a motor neurone to a muscle effector.",
+  const reflex = {src:"/human-biology/reflex-pathway.svg",width:300,height:330,compact:true,
+    alt:"A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord and meets a relay neurone at a synapse; the relay neurone meets a motor neurone at a second synapse; the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.",
     caption:"Follow sensory input to the spinal cord and motor output to the muscle. At each indicated synapse, a neurotransmitter carries the signal across the gap."};
   lesson.myelinDiagram = myelin;
   lesson.explanationDiagram = null;
