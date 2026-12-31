@@ -2249,7 +2249,6 @@ window.ALevelCardLessons = {
   ]
  },
  "a2-fract": {
-  "practice": "Practise with data: marker enzymes and purity",
   "big": {
    "ask": "A scientist wants a sample of mitochondria from liver tissue. Describe how she could obtain it, and explain the conditions she should use.",
    "model": "Homogenise the liver in a cold, isotonic, buffered solution to break open the cells, then filter to remove whole cells and large debris. Cold reduces enzyme activity, so organelles are not broken down. Isotonic means no net movement of water by osmosis, so organelles do not burst or shrivel. Buffered keeps the pH constant, so proteins do not denature. Spin the filtrate at a low speed to form a pellet containing nuclei. Pour off the supernatant and spin it at a higher speed. The pellet now formed is enriched in mitochondria."
