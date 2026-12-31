@@ -19,6 +19,8 @@ A repeat browser check on 31 December followed 218 question-engine links and the
 
 On 31 December, with main at `32f8d7c2`, Chromium followed the Revise link on all 88 live F172–F175 Learn pages. Every opening queue contained 10–20 distinct question IDs. Of the numbered lessons, 51 still opened broad topic practice: nine in F172, 23 in F173, ten in F174 and nine in F175. These routes still need an objective-by-objective relevance check. The F172 evolution and F173 cation and anion lessons now open focused sets of ten. The released bank check also enforces OCR assignment command words for written questions in F172–F175 (#1940).
 
+At `e3da10d7`, Chromium followed the eight short examined-unit routes on production and on each PR merged locally with that main. #1884 and #1892 each bring their affected sessions to ten. The seven question-engine sessions restored the same IDs after reload; the standalone membrane activity exposed ten distinct numbered prompts. Release verification is still due. All 48 numbered coursework routes opening broad practice on that live build have narrower destinations in the combined candidate build (10–12 opening items for these routes). Two use existing section routes: F172 1.1 covers DNA and gene expression; F175 4.2 covers outcome denominators and eligibility. Check each batch against the live lesson as it lands.
+
 | Release owner | Lesson IDs | Counts before fix, in order | Tested branch commit |
 | --- | --- | --- | --- |
 | F170, #1884 | 1.1.4.surface | 4 | `6f5bcfdb` |
@@ -68,7 +70,7 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 | F173 investigation skills | #1939 | 5+5 | Select a control and justify instrument resolution. Identify the outcome, convert a timed count to a rate and construct a null hypothesis (4.2.1–4.2.4). |
 | F173 chemical tests | #1936 | 3+7 | Interpret sugar, lipid and protein tests and distinguish a failed positive control from a failed blank. Biuret results and control interpretation now have independent evidence (3.3.1-r03–r04). |
 | F174 liver functions; nutritional management | #1919, #1916 | 5+7; 5+6 | Connect organ functions and drug metabolism; compare nutritional management and the dietitian’s role. |
-| F175 imaging; preconception | #1900 | 5+5; 3+7 | Use visible evidence and judge screening and outcome claims. The credited images and dye X-ray are familiar from Learn; unseen-image transfer remains open. |
+| F175 imaging; preconception | #1900 | 5+5; 3+7 | Use visible evidence and judge screening and outcome claims. The credited images and dye X-ray are familiar from Learn; unseen-image transfer remains open. For row 3.2-r06 the coordinator has requested [a second ovarian ultrasound](https://commons.wikimedia.org/wiki/File:Haemorrhagic_ovarian_cyst_ultrasound.jpg), photographed by Mme Mim, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). The Commons description identifies a haemorrhagic cyst. Inspect the supplied image for labels and identifiers before use. Assess visible evidence and its limits without requiring the subtype. Record any crop or other adaptation in the public credit. |
 | F175 contraception; fertility investigations and professional roles | #1932, #1933 | 4+7; 1+9 | Compare mechanisms and one-year rates, distinguish referral from diagnosis, and recognise the limits of investigations. Assessed plan production stays centre-led. |
 
 | Next batch and owner | Practice to check first |
