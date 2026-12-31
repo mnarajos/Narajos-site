@@ -10,6 +10,38 @@ var notes={
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
  [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
+/* Coursework underpinning knowledge: written self-review. */
+"f172-r-t-written":[
+ [["The R and r homologues are not sorted to opposite poles as a pair."],["The chromosomes stay together. Specify which chromosomes you mean."]],
+ [["The sister chromatids separate. Each daughter receives a copy of the chromosome carrying R and a copy of the one carrying r."],["DNA is copied. Explain how the copies are distributed."]]],
+"f175-r-g-written":[
+ [["The blockage prevents sperm from reaching the egg in the oviduct."],["Ovulation stops. The blockage concerns the route the gametes take."]],
+ [["The gametes remain apart, so their membranes cannot fuse."],["Pregnancy cannot happen. Explain the effect on fertilisation."]]],
+"f175-r-z-written":[
+ [["The sperm contributes one set of 23 chromosomes and the egg contributes another set of 23."],["The zygote is diploid. Explain where its two sets came from."]],
+ [["The cortical reaction changes the zona pellucida and helps prevent another sperm from entering.","Granules release their contents and change the egg’s outer coat, blocking further sperm."],["Sperm stop entering. What change prevents entry?"]]],
+"f172-r-a2-family-models":[
+ [["Either autosomal pattern could explain this family."],["It runs in the family."]],
+ [["For a dominant condition, a heterozygous mother can pass on either allele. The unaffected father has two recessive alleles."],["The mother has the dominant allele. Which allele could she give the unaffected child?"]],
+ [["For a recessive condition, the mother passes a recessive allele to both children. A carrier father can pass either allele."],["The father is unaffected. What must he pass on to the affected child?"]]],
+"f172-r-a2-family-exclusion":[
+ [["An autosomal recessive condition is excluded under the stated assumptions."],["It is unlikely. Identify the pattern."]],
+ [["Two affected recessive parents can each pass on only the recessive allele, so all their children would be affected.","aa × aa gives only aa offspring, where aa means affected."],["Both parents are affected. Explain what alleles their child would receive."]]],
+"f173-r-a3-overlapping-standards":[
+ [["The two reference spots have the same Rf in this solvent.","Both references stopped at the same height from the baseline."],["There is one spot in the sample. Compare the reference lanes too."]],
+ [["One dye alone would give one spot, and the two dyes together could also give one spot because they overlap."],["The sample contains both dyes. The result also fits a single dye."]]],
+"f175-r-booking-pressure":[
+ [["Use readings from separate visits taken under similar conditions."],["Take another reading. Say when and under what conditions."]],
+ [["A higher value at a later visit would support a rise since booking."],["The booking value is high compared with a usual value. That comparison says nothing about change over time."]]],
+"f175-r-booking-urine":[
+ [["Several causes can give protein in urine, so this finding alone cannot identify the cause."],["There is protein in the urine. Explain what is still uncertain."]],
+ [["A repeat sample could show whether the finding persists.","The team could interpret the urine result alongside the blood pressure reading."],["Do more checks. Give an example of a useful check."]]],
+"f175-r-booking-family":[
+ [["The father could pass an allele associated with the condition to the baby."],["The disorder runs in families. Explain how the father’s history matters here."]],
+ [["The history can guide a discussion of risk or testing. It cannot tell the team which alleles the baby inherited."],["The baby will have the disorder. Family history alone cannot establish this."]]],
+"f175-r-booking-privacy":[
+ [["Time alone can make it easier to discuss a worry the patient would hesitate to raise in front of a partner."],["It is confidential. Explain how privacy can help this patient speak."]],
+ [["If the patient describes feeling unsafe, the midwife can discuss safe support options.","If the patient discloses anxiety, the midwife can discuss mental health support."],["The team can help. Link an offer of support to the concern raised."]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
