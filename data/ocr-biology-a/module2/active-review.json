@@ -442,7 +442,13 @@
       "a": 0,
       "why": "An ATP-driven pump uses energy from ATP hydrolysis to move substances against a gradient.",
       "hintPrompt": "Compare the direction of net movement with the concentration gradient. Could random particle movement alone sustain that direction?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Temperature affects reaction rates; an ATP-driven pump does not require a higher temperature than diffusion.",
+        "Light provides energy for photosynthesis; an ATP-driven pump does not require light.",
+        "A cell wall supports some cells; animal cells carry out active transport without one."
+      ]
     },
     {
       "t": "sort",

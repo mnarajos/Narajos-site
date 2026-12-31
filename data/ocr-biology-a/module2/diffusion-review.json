@@ -335,7 +335,13 @@
       "a": 0,
       "why": "Diffusion is the net movement of particles from a higher to a lower concentration.",
       "hintPrompt": "Imagine particles moving randomly across a boundary with unequal numbers on the two sides. Compare how many would cross in each direction.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Movement from lower to higher concentration is against a concentration gradient; it is not net diffusion.",
+        "Heat can transfer from hot to cold; diffusion can also occur when the temperature is the same.",
+        "Particles can cross a cell membrane in either direction; diffusion is not limited to movement out of cells."
+      ]
     },
     {
       "t": "sort",

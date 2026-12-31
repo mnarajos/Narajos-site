@@ -38,7 +38,13 @@
       "a": 0,
       "why": "Its two strands wind into a double helix.",
       "hintPrompt": "Think about how the two strands are arranged in three dimensions, rather than the shape of a single building unit.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "A single chain would not have two strands.",
+        "DNA is made from nucleotides, not amino acids.",
+        "The polynucleotide chains are coiled, not arranged as a flat sheet."
+      ]
     },
     {
       "t": "tap",

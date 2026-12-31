@@ -41,7 +41,13 @@
       "a": 0,
       "why": "Mitosis followed by cytokinesis normally produces two genetically identical daughter cells.",
       "nomnem": true,
-      "hintPrompt": "Sketch the separated chromosome groups, then divide the cytoplasm so each new cell contains a group."
+      "hintPrompt": "Sketch the separated chromosome groups, then divide the cytoplasm so each new cell contains a group.",
+      "fb": [
+        null,
+        "One cell would mean there had been no increase in cell number.",
+        "Four cells can result after two rounds of cell division, rather than one.",
+        "Eight cells can result after three rounds of cell division, rather than one."
+      ]
     },
     {
       "t": "mcq",

@@ -321,7 +321,13 @@
         "Glucose"
       ],
       "a": 0,
-      "why": "Enzymes are biological catalysts."
+      "why": "Enzymes are biological catalysts.",
+      "fb": [
+        null,
+        "Water acts as a solvent in cells.",
+        "Lipids can act as energy stores.",
+        "Glucose can be used as a respiratory substrate."
+      ]
     },
     {
       "t": "sort",

@@ -37,7 +37,13 @@
         "Fat"
       ],
       "a": 0,
-      "why": "Most of a typical cell is water, which is why its properties matter in biology."
+      "why": "Most of a typical cell is water, which is why its properties matter in biology.",
+      "fb": [
+        null,
+        "Proteins perform many functions but make up less of a typical cell’s mass.",
+        "DNA carries genetic information and makes up a small part of a typical cell’s mass.",
+        "Lipids are cell components but usually make up less of a cell’s mass."
+      ]
     },
     {
       "t": "match",
