@@ -4,7 +4,7 @@
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the published lesson sessions following #1890.
+A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. A repeat production audit after main advanced to `df508fac` returned the same counts for all six units.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
@@ -21,7 +21,7 @@ The coordinator tested the 21 release batches together. All 219 lesson routes op
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
-| F170 and coordinator | #1884, #1886 | Four lessons gain longer Revise sets. For oxygen delivery, twelve focused questions cover pulmonary transport, gas exchange, ventilation and working-muscle blood supply. Liver circulation and valve function gain independent written application. |
+| F170 and coordinator | #1884, #1886 | Four lessons gain longer Revise sets. For oxygen delivery, twelve focused questions cover pulmonary transport, gas exchange, ventilation and working-muscle blood supply. Liver circulation and valve function gain independent written application. The gut session opens 13 questions, including independent recall of large-intestine anatomy and a water-reabsorption explanation (2.1.2-r16). The kidney session opens 11, including recall of the urine drainage route (2.1.2-r18). Identification on an unfamiliar kidney section remains open. |
 | F171 and coordinator | #1888, #1892 | More independent questions on clinical measurements, confidentiality and disease mechanisms. |
 | F172 | #1896, #1901 | DNA copying and expression opens ten questions from fifteen section items. The DNA lesson opens eleven and gene expression opens thirteen. Four new written objectives cover limits to age inference from telomeres, the oxygen response, enzyme amount versus activity and interpretation of mean mRNA levels. Incomplete dominance, two-trait crosses, risk and genetic mapping have focused sets. The ten incomplete-dominance questions assess phenotype, genotype, crosses and evidence using an explicit single-gene model. Students interpret probabilities and distinguish a linked marker from a cause. |
 | F173 | #1882, #1893, #1898, #1904, #1905 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. Cytology adds eight questions, reuses two and covers the explicit disposal requirement as a fourth ledger row. Laboratory disciplines reuse three questions and add seven to assess four rows, including the interpretation of complementary findings. |
