@@ -5,7 +5,7 @@
   const lesson = {
     title: "What does a percentage on a food label mean?",
     goal: "Compare foods, portions and daily reference amounts by choosing the denominator that answers the question.",
-    practice: "a2", revision: 1,
+    practice: false, revision: 1,
     takeHome: [
       "Per 100 g values let you compare foods on the same basis. The amount eaten depends on portion mass.",
       "For percentage by mass, divide nutrient mass by food mass. For a percentage of a daily reference amount, divide nutrient mass by that reference amount.",

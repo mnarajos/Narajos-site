@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(["a2-drv", "a2-label-calc"].includes(id) ? {catchup: "2.1.2"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -46,6 +47,103 @@
 
 
   // ------------------------------------------------------------ Area 1 nutrients and health
+  // OCR F174 §§1.1–1.2: changes in the portion eaten during preparation and storage.
+  X("processing-drippings", "1.1", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Before grilling, a portion of meat contains 12 g of fat. The discarded drippings contain 5 g of fat. How many grams of fat remain if no other fat is lost?",
+    correct: 7, tolerance: 0, answerUnit: "g", model: "7 g",
+    explain: "12 − 5 = 7 g. Only the fat left in the portion is eaten.", misconception: "Cooking does not necessarily remove all the fat.", hintCue: "Which fat leaves the portion?" });
+  X("processing-water", "1.1", "apply", "produce", "f174/1.2.processing#portion", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Dry noodles contain 9 g of protein. After cooking they weigh 180 g. No protein was lost. How many grams of protein are there per 100 g of cooked noodles?",
+    correct: 5, tolerance: 0, answerUnit: "g", model: "5 g",
+    explain: "9 ÷ 180 × 100 = 5 g per 100 g. The whole cooked portion still contains 9 g.", misconception: "Using the dry mass would give the concentration before cooking.", hintCue: "Which mass does the question ask you to use?" });
+  X("processing-thaw", "1.1", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Frozen berries contain 14 g of sugars. On thawing, 30 g of juice drains away. It contains 10 g of sugars per 100 g. How many grams of sugars remain in the berries?",
+    correct: 11, tolerance: 0, answerUnit: "g", model: "11 g",
+    explain: "The juice carries away 30 ÷ 100 × 10 = 3 g of sugars. The berries retain 14 − 3 = 11 g.", misconception: "The entire 30 g of juice is not sugar.", hintCue: "Find the sugar in the discarded juice first." });
+  X("processing-sodium", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "A drained serving of canned beans contains 90 mg of sodium. The packing liquid served with it contains another 35 mg. How much sodium does eating both provide, in mg?",
+    correct: 125, tolerance: 0, answerUnit: "mg", model: "125 mg",
+    explain: "90 + 35 = 125 mg. Both values describe the amounts actually eaten.", misconception: "Using only the drained serving misses the sodium in the liquid.", hintCue: "Which parts of the serving are eaten?" });
+  X("processing-peel", "1.1", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "An apple's mass falls after peeling. Why is the change in mass alone insufficient to calculate the grams of fibre removed?",
+    markPoints: ["Peel contains fibre along with water and other substances.", "The mass of peel and its fibre content are needed to find the fibre lost."],
+    markNotes: [{accept: ["discarded peel is a mixture"], notEnough: ["peel weighs less"]},
+      {accept: ["fibre per gram of peel"], notEnough: ["the apple is smaller"]}],
+    model: "The lost mass includes the entire peel. Only part of it is fibre, so the fibre content of the removed peel must also be known.", explain: "Grams of peel and grams of fibre measure different quantities.",
+    misconception: "Weighing the peel alone gives its total mass, including water.", hintCue: "What else was in the material that was removed?" });
+  X("processing-mineral", "1.2", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "After potatoes are boiled and drained, less potassium remains in them. Suggest where the missing potassium could be found and explain why.",
+    markPoints: ["Some potassium can move out of the potatoes into the cooking water.", "Discarding that water removes dissolved potassium from the serving."],
+    markNotes: [{accept: ["potassium dissolves in the water"], notEnough: ["it disappears"]},
+      {accept: ["potassium leaves in the drained liquid"], notEnough: ["heat destroys potassium"]}],
+    model: "Potassium can pass into the water. Draining the potatoes discards that potassium even though cooking heat does not destroy the mineral.", explain: "Identify the destination as well as the change in the serving.",
+    misconception: "Heat does not destroy potassium during cooking.", hintCue: "What was discarded after boiling?" });
+  X("processing-can-heat", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "A sealed can contains fruit and all its packing liquid. Why might it still contain less vitamin C after heat treatment than before?",
+    markPoints: ["Some vitamin C can be destroyed by heat.", "Eating the liquid recovers dissolved vitamin C that survives, but cannot restore what was destroyed."],
+    markNotes: [{accept: ["heat can degrade the vitamin"], notEnough: ["the fruit changes"]},
+      {accept: ["lost vitamin cannot be recovered merely by drinking the liquid"], notEnough: ["all the vitamin is in the liquid"]}],
+    model: "Heating can break down vitamin C. Keeping all the liquid retains vitamin C that moved into it only if the vitamin survived heating.", explain: "Transfer and destruction affect retention differently.",
+    misconception: "Retaining the liquid cannot reverse heat damage.", hintCue: "Consider what heat can do to vitamin C." });
+  X("processing-frozen", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "Two equal portions of the same frozen fruit thaw. One is served with the released juice and the other without it. Explain a possible difference in the vitamin intake.",
+    markPoints: ["Some water-soluble vitamin can move into the juice.", "Eating the juice can provide vitamin that would be lost on draining."],
+    markNotes: [{accept: ["vitamin can be dissolved in the juice"], notEnough: ["the fruit becomes soft"]},
+      {accept: ["discarded juice takes some vitamin with it"], notEnough: ["all vitamins are lost on freezing"]}],
+    model: "If a water-soluble vitamin enters the juice, the serving that includes it retains more of that vitamin. The amounts cannot be calculated from the description alone.", explain: "Freezing alone does not remove all the vitamins.",
+    misconception: "Freezing does not remove all vitamins.", hintCue: "Which nutrient-containing part is served in just one portion?" });
+  X("processing-canned-protein", "1.1", "core", "produce", "f174/1.2.processing#storage", "C:L R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Canned lentils supply 6 g protein per 100 g drained. How many grams of protein are in 150 g of drained lentils?",
+    correct: 9, tolerance: 0, answerUnit: "g", model: "9 g",
+    explain: "150 g is 1.5 times the reference mass, so it supplies 1.5 × 6 = 9 g.", misconception: "Use the drained mass because the label refers to drained lentils.", hintCue: "How many 100 g portions will be eaten?" });
+  X("processing-leaf", "1.2", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Before trimming, a portion of vegetables contains 18 mg of vitamin C. The discarded outer leaves contain 4 mg. What percentage of the original vitamin C remains? Round to the nearest whole percent.",
+    correct: 78, tolerance: 0, answerUnit: "%", model: "78%",
+    explain: "14 mg remains. Divide by the original 18 mg and multiply by 100 to get 77.8%, or 78%.", misconception: "4 ÷ 18 × 100 gives the percentage discarded.", hintCue: "Which amount remains, and what was the starting amount?" });
+
+  X("label-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "A 150 g can of fruit contains 12 g of sugars in total. What percentage of the contents by mass is sugar?",
+    correct: 8, tolerance: 0, answerUnit: "%", model: "8%",
+    explain: "12 ÷ 150 × 100 = 8%. The whole can is the reference mass.", misconception: "12 g per can is not 12 g per 100 g.", hintCue: "Which mass is the whole?" });
+  X("label-daily", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "A roll supplies 0.72 g of salt. What percentage of a 6 g daily reference intake for salt does the roll supply?",
+    correct: 12, tolerance: 0, answerUnit: "%", model: "12%",
+    explain: "0.72 ÷ 6 × 100 = 12%. The denominator is the daily reference.", misconception: "The mass of the roll would be needed for percentage by mass, a different comparison.", hintCue: "What does 100% represent here?" });
+  X("label-change", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "In a fictional reference table, group A needs 8 mg of a mineral per day and group B needs 10 mg. By what percentage is the value for group A lower than that for group B?",
+    correct: 20, tolerance: 0, answerUnit: "%", model: "20%",
+    explain: "The difference is 2 mg. Divide by the starting value for group B: 2 ÷ 10 × 100 = 20%.", misconception: "Dividing by 8 mg gives the increase in the opposite direction.", hintCue: "Which group provides the starting value?" });
+  X("label-safe", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "How does a safe intake for a mineral differ from a recommended maximum?",
+    markPoints: ["A safe intake is an amount judged sufficient for almost everyone in a group with little risk of harm.", "A maximum gives an upper limit. Reaching that limit is not a dietary target."],
+    markNotes: [{accept: ["adequate for almost everyone"], notEnough: ["highest possible dose"]}, {accept: ["limit intake to this amount or less"], notEnough: ["everyone needs the maximum"]}],
+    model: "A safe intake guides adequacy where evidence is limited. A maximum indicates how much to stay at or below.", explain: "A maximum gives an upper limit. Reaching that limit is not a dietary target.",
+    misconception: "An upper limit cannot establish how much someone needs.", hintCue: "What question does each value answer?" });
+  X("label-lactation", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "Two adults have similar activity levels. One is producing breast milk. Why might their energy requirements differ?",
+    markPoints: ["Producing milk uses energy and transfers nutrients to the milk.", "An adult producing milk may therefore need more dietary energy even at a similar activity level."],
+    markNotes: [{accept: ["making milk costs energy"], notEnough: ["the baby is hungry"]}, {accept: ["additional energy may be needed during lactation"], notEnough: ["everyone needs the same increase"]}],
+    model: "Milk production uses energy and exports nutrients, so equal physical activity need not mean equal energy requirements.", explain: "An adult producing milk may therefore need more dietary energy even at a similar activity level.",
+    misconception: "A population reference cannot specify an exact extra amount for an individual.", hintCue: "Think about energy use beyond physical activity." });
+  X("label-traffic", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "A label rates salt as high and sugars as low. Which rating matters for someone comparing salt intake, and what else must they check to find the salt they will eat?",
+    markPoints: ["Use the salt rating. Each rating describes a particular nutrient.", "Use the salt quantity and the mass actually eaten to find the intake."],
+    markNotes: [{accept: ["use the salt category"], notEnough: ["the food is unhealthy"]}, {accept: ["salt per portion and how many portions are eaten"], notEnough: ["look only at the colour"]}],
+    model: "The high salt rating is relevant. Read the grams of salt per 100 g and scale by the portion, or use grams per portion if the portions match.", explain: "Use the salt quantity and the mass actually eaten to find the intake.",
+    misconception: "A high rating does not give a precise mass per serving.", hintCue: "Which quantity would let you turn a rating into grams?" });
+  X("label-equal-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "One pot of soup contains 1.0 g of salt and another contains 0.8 g. Why are the pot masses needed to decide which soup is more concentrated?",
+    markPoints: ["Salt per pot depends on portion size as well as concentration.", "Compare salt in equal masses, for example grams per 100 g."],
+    markNotes: [{accept: ["the portions may differ"], notEnough: ["the larger salt number must mean saltier soup"]}, {accept: ["divide each salt mass by its pot mass"], notEnough: ["compare the two salt masses directly"]}],
+    model: "A larger pot could contain more salt even at a lower concentration. Convert both values to grams per 100 g before comparing.", explain: "Compare salt in equal masses, for example grams per 100 g.",
+    misconception: "The pot with the smaller total does not necessarily have the lower concentration.", hintCue: "Would doubling a portion change the recipe?" });
+  X("label-menstrual", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "Why can regular menstrual blood loss affect the amount of dietary iron needed?",
+    markPoints: ["Blood lost contains haemoglobin, which contains iron.", "Dietary iron helps replace the iron lost so more haemoglobin can be made."],
+    markNotes: [{accept: ["iron is lost in red blood cells"], notEnough: ["blood contains vitamins"]}, {accept: ["replacement supports new haemoglobin formation"], notEnough: ["iron supplies energy"]}],
+    model: "Iron leaves the body in the haemoglobin of lost red cells. Replacing it supports continued haemoglobin production.", explain: "Dietary iron helps replace the iron lost so more haemoglobin can be made.",
+    misconception: "A difference in a group reference does not diagnose iron deficiency.", hintCue: "Which iron-containing molecule is lost with the blood?" });
+
   S("a1-protein", "1.1", "warmup", "recognise", "f174/a1#macro", "C:L R:M A:L S:L",
     "What are proteins made of?",
     [["Chains of amino acids", ""],
