@@ -144,7 +144,9 @@
       "Fat releases about 37 kJ/g and carbohydrate about 17 kJ/g, so 10 g of fat gives about twice as much energy.",
       ["Multiply each mass by its energy per gram."], "Read the energy values in the paragraph.")),
     input("micro", "Vitamins and minerals", [
-      "Vitamins are organic compounds needed in small amounts. Vitamin A helps vision in dim light, the B vitamins help release energy and B12 helps make red blood cells, vitamin C helps make collagen, and vitamin D helps absorb calcium. Minerals are inorganic elements: calcium for bones, teeth and clotting; iron for haemoglobin; iodine for the hormone thyroxine."
+      "Vitamins are organic molecules with complex structures. The body needs small amounts. Carrots supply a pigment the body can turn into vitamin A for vision in dim light. Peppers supply vitamin C for making collagen. Oily fish provides vitamin D, which helps the intestine absorb calcium.",
+      "B vitamins help the body use nutrients. For example, vitamin B12 from eggs or fish helps the body make red blood cells.",
+      "Minerals are chemical elements. Milk supplies calcium for bones, teeth and blood clotting. Lentils supply iron for haemoglobin. White fish supplies iodine for making the thyroid hormone thyroxine. The body cannot make these elements, so the diet must supply them."
     ]),
     ask("x-mineral", mc("x-mineral", "Link", "Why is iodine added to table salt in some countries?", 0,
       "Iodine is needed to make the hormone thyroxine.",
@@ -152,7 +154,11 @@
        ["Iodine is part of the haemoglobin molecule.", "Iron, not iodine, is part of haemoglobin."],
        ["Iodine prevents scurvy.", "Vitamin C prevents scurvy."]],
       "The thyroid uses iodine to make thyroxine, so too little can affect metabolism.",
-      ["Which gland and hormone use iodine?"], "Read the paragraph on vitamins and minerals."))
+      ["Which gland and hormone use iodine?"], "Read the paragraph on vitamins and minerals.")),
+    input("fortification", "Why add nutrients to a food?", [
+      "Fortification means adding a vitamin or mineral to a food during manufacture. For example, a producer can add vitamin B12 to a breakfast cereal. People who seldom eat foods containing B12 can then obtain some from a food they already eat.",
+      "Check the label for the nutrient and its amount per serving. Fortification can increase intake, but the total also depends on how much of the food a person eats."
+    ])
   ]);
 
   add("f174/a3", mc => [

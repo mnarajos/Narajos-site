@@ -161,6 +161,18 @@
     explain: "Each vitamin or mineral is needed for particular functions.",
     misconception: "Vitamin D and calcium are linked but different: vitamin D helps absorb calcium.",
     hintCue: "Which one is a hormone ingredient?" });
+  X("a1-micronutrient-sources", "1.2", "core", "produce", "f174/a1#micro", "C:M R:M A:L S:L", {
+    type: "written", stem: "Describe one food source and one role in the body for each of vitamin C and iron.",
+    markPoints: ["Peppers and oranges are sources of vitamin C, which is needed for collagen production.", "Lentils and red meat are sources of iron, which is needed for haemoglobin production."],
+    markNotes: [{accept:["broccoli provides vitamin C needed for wound healing"],notEnough:["fruit is healthy"]},{accept:["beans provide iron needed for oxygen transport in haemoglobin"],notEnough:["iron gives the body energy"]}],
+    model: "Peppers provide vitamin C, which helps the body make collagen. Lentils provide iron, which is needed to make haemoglobin in red blood cells.",
+    explain: "Give a source and a function for each nutrient. Other suitable foods and functions are valid.", misconception: "Iron is part of haemoglobin. It does not supply energy.", hintCue: "Think of a food and a body protein linked to each nutrient." });
+  X("a1-fortification", "1.2", "apply", "transfer", "f174/a1#fortification", "C:M R:M A:M S:M", {
+    type: "written", stem: "A producer adds calcium to an oat drink. Explain how this could benefit someone who replaces dairy milk with the drink and why the amount they drink matters.",
+    markPoints: ["Added calcium can help replace a dietary source of calcium needed for bones or teeth.", "The amount of calcium obtained depends on the volume consumed as well as the calcium content."],
+    markNotes: [{accept:["calcium from the drink can support bone maintenance"],notEnough:["it is healthier"]},{accept:["a small serving supplies less calcium than a large serving of the same drink"],notEnough:["all oat drinks contain the same calcium as milk"]}],
+    model: "Adding calcium gives the person another source of a mineral needed to maintain bones. A small serving supplies less calcium than a large serving of the same drink, so the label alone cannot establish their daily intake.",
+    explain: "Connect the added nutrient to its role, then consider the quantity consumed.", misconception: "Adding one nutrient does not establish that two foods have identical nutritional value.", hintCue: "What changes in the drink, and what determines the amount the person receives?" });
   S("a1-vitmin", "1.2", "core", "recognise", "f174/a1#micro", "C:M R:M A:M S:L",
     "What is the difference between a vitamin and a mineral?",
     [["Vitamins are organic compounds; minerals are inorganic elements", ""],
