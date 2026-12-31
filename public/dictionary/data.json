@@ -19166,7 +19166,8 @@
       "definition": "The flow of blood and water in opposite directions in gills.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -26897,6 +26898,62 @@
       "term": "elastic fibre",
       "sense": "OCR A-level Biology",
       "definition": "A fibre that can stretch and recoil.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1852",
+      "term": "gill filament",
+      "sense": "OCR A-level Biology",
+      "definition": "One of the thin structures projecting from a fish’s gill arch. It carries smaller exchange surfaces.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1853",
+      "term": "gill lamella",
+      "sense": "OCR A-level Biology",
+      "definition": "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1854",
+      "term": "operculum",
+      "sense": "OCR A-level Biology",
+      "definition": "A bony cover over the gills of a fish.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1855",
+      "term": "buccal cavity",
+      "sense": "OCR A-level Biology",
+      "definition": "The mouth cavity of a bony fish; changes in its volume help move water over the gills.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

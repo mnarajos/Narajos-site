@@ -1590,6 +1590,37 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-fish",
+      "aqaConcept": "fish",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/fish/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/fish/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/fish/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/fish/revise/index.html",
+        "public/ocr-biology-a/module3/fish/revise/questions.js",
+        "public/ocr-biology-a/module3/fish/revise/photos.js",
+        "public/ocr-biology-a/module3/fish/learn.js",
+        "public/ocr-biology-a/module3/fish/vocabulary.js",
+        "public/ocr-biology-a/module3/fish/trial.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js"
+      ]
     }
   ],
   "exceptions": [

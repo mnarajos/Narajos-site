@@ -30,6 +30,11 @@ window.OcrFlashcards = {
           "id": "mammalian-exchange",
           "label": "Mammalian exchange surfaces",
           "learn": "/ocr-biology-a/module3/lungs/"
+        },
+        {
+          "id": "fish-gas-exchange",
+          "label": "Gas exchange in bony fish",
+          "learn": "/ocr-biology-a/module3/fish/"
         }
       ]
     },
@@ -1442,6 +1447,37 @@ window.OcrFlashcards = {
       [
         "A fibre that can stretch and recoil.",
         "elastic fibre",
+        []
+      ]
+    ],
+    "fish-gas-exchange": [
+      [
+        "One of the thin structures projecting from a fish’s gill arch. It carries smaller exchange surfaces.",
+        "gill filament",
+        []
+      ],
+      [
+        "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+        "gill lamella",
+        []
+      ],
+      [
+        "Gill arrangement in which blood and water flow in opposite directions",
+        "countercurrent flow",
+        [
+          "countercurrent",
+          "counter-current flow"
+        ],
+        3
+      ],
+      [
+        "A bony cover over the gills of a fish.",
+        "operculum",
+        []
+      ],
+      [
+        "The mouth cavity of a bony fish; changes in its volume help move water over the gills.",
+        "buccal cavity",
         []
       ]
     ]

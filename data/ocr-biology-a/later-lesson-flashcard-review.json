@@ -273,6 +273,47 @@
       "answer": "elastic fibre",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-filament",
+      "answer": "gill filament",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-lamella",
+      "answer": "gill lamella",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "countercurrent-flow",
+      "answer": "countercurrent flow",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-3"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "operculum",
+      "answer": "operculum",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "buccal-cavity",
+      "answer": "buccal cavity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
     }
   ]
 }

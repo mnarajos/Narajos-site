@@ -800,10 +800,8 @@
       "concept": {
         "id": "fish",
         "title": "Gas exchange in fish",
-        "spec": "OCR Biology A H420 3.1.1",
-        "needs": [
-          "sav"
-        ],
+        "spec": "OCR H420 3.1.1(f,g)",
+        "needs": [],
         "key": [
           "Fish gills are made of many <b>gill filaments</b>, each covered in thin <b>lamellae</b>. This gives a large surface area and a short diffusion distance.",
           "Water enters the mouth and is forced over the gills.",
@@ -1068,6 +1066,44 @@
           "hintPrompt": "Say what has changed in the lamellae, what that does to the distance oxygen must diffuse, and what that does to the rate. The word is slower, not less.",
           "noAnswerHints": true,
           "nomnem": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What happens as water enters the buccal cavity of a bony fish?",
+          "opts": [
+            "The floor of the buccal cavity lowers",
+            "The floor of the buccal cavity rises",
+            "The mouth stays closed",
+            "Blood and water mix in the gills"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Raising the floor helps force water across the gills.",
+            "Water enters through the mouth.",
+            "The exchange surface separates blood and water."
+          ],
+          "why": "Lowering the floor increases cavity volume and helps draw water in."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What happens while water passes across the gills and leaves the buccal cavity?",
+          "opts": [
+            "The mouth closes and the operculum opens",
+            "The mouth opens and the operculum closes",
+            "The mouth and operculum both remain closed",
+            "Blood passes out through the mouth"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This is associated with water entering, rather than leaving across the gills.",
+            "Water needs a route out across the gills.",
+            "Blood stays within the circulatory system."
+          ],
+          "why": "Water passes over the gills and leaves beneath the open operculum."
         }
       ],
       "photoQuestions": [

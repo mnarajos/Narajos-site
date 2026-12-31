@@ -210,7 +210,12 @@
     "SCI-0162",
     "SCI-1756",
     "SCI-1850",
-    "SCI-1851"
+    "SCI-1851",
+    "SCI-1852",
+    "SCI-1853",
+    "SCI-1343",
+    "SCI-1854",
+    "SCI-1855"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -792,6 +797,40 @@
       "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
       "lessonId": "elastic-fibre",
       "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1852",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-filament",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1853",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-lamella",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1343",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "countercurrent-flow",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1854",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "operculum",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1855",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "buccal-cavity",
+      "evidence": "OCR H420 specification 3.1.1(f)",
       "new": true
     }
   ]
