@@ -38,7 +38,7 @@
   const course = main.querySelector('p.course');
   const status = course && course.nextElementSibling;
   /* Back goes to the module's list of lessons, as AQA goes back to its topic. */
-  const MODULES = {2: 'Foundations', 4: 'Biodiversity and disease', 5: 'Communication and energy', 6: 'Genetics and ecosystems'};
+  const MODULES = {2: 'Foundations', 3: 'Exchange and transport', 4: 'Biodiversity and disease', 5: 'Communication and energy', 6: 'Genetics and ecosystems'};
   const number = (location.pathname.match(/\/module(\d)\//) || [0, 2])[1];
   course.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="/ocr-biology-a/#module-' + number + '">\u2190 Module ' + number + ': ' + MODULES[number] + '</a></p>');
   if (status && status.textContent.trim() === 'In development') status.classList.add('ocr-status');
