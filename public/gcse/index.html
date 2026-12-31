@@ -508,6 +508,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/gcse/skill-steps.js"></script>
 <script src="/gcse/photo-questions.js"></script>
 <script src="/gcse/drawing-questions.js"></script>
+<script src="/gcse/foundation-questions.js"></script>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
@@ -6773,7 +6774,7 @@ FIGS.waterMissing=function(){
    '<details class="photo-credit"><summary>Photo credit</summary><p>'+p.credit.map(function(c){return c[1]?'<a href="'+esc(c[1])+'">'+esc(c[0])+'</a>':esc(c[0]);}).join(" · ")+'</p></details>';};});
  var drawn=window.GCSE_DRAWING_QUESTIONS||{files:{},questions:[]};
  Object.keys(drawn.files).forEach(function(name){FIGS["drawing:"+name]=function(){return '<lesson-drawing name="'+name+'"></lesson-drawing>';};});
- bank.questions.concat(drawn.questions).forEach(function(entry){var at=entry[0].indexOf("-"),id=entry[0].slice(at+1);
+ bank.questions.concat(drawn.questions,window.GCSE_FOUNDATION_QUESTIONS||[]).forEach(function(entry){var at=entry[0].indexOf("-"),id=entry[0].slice(at+1);
   DATA[entry[0].slice(0,at)].concepts.find(function(c){return c.id===id;}).qs.push(entry[1]);});
 })();
 
