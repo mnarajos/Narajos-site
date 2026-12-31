@@ -169,6 +169,19 @@
     markNotes: [{accept:["52 exceeds 39 million and 36% exceeds 30%."],notEnough:["There are enough sperm. Also check movement."]},{accept:["The proportion with typical morphology is below the reference."],notEnough:["Only 2% are malformed. The figure is for typical shape."]}],
     model: "Count and forward movement are above their lower references. Typical shape is below its reference, at 2% compared with 4%. A high count cannot establish that morphology is within range.",
     explain: "Compare like with like. Each value describes a different feature of the same sample.", misconception: "The percentage with typical shape is the percentage with abnormal shape.", hintCue: "Which result uses the 4% reference?" });
+  X("a3-medicine-count", "3.2", "apply", "transfer", "f175/a3#semen-report", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A man has a low sperm count after chemotherapy. Explain how the treatment could have contributed and why this result alone cannot establish the cause.",
+    markPoints: ["Some chemotherapy medicines can damage dividing cells that develop into sperm, reducing sperm production.", "The count could already have been low before treatment. A single later count cannot establish a treatment effect."],
+    markNotes: [
+      {accept: ["Damage to sperm-forming cells means fewer sperm mature."], notEnough: ["The medicine affects fertility. Identify the step it could disrupt."]},
+      {accept: ["Another cause of low sperm production could give the same result."], notEnough: ["Treatment came first. Timing alone does not establish causation."]}
+    ],
+    model: "Some chemotherapy medicines can damage sperm-forming cells in the testes. Fewer sperm may mature. Without a count from before treatment, the clinic cannot tell whether this man’s count fell during treatment.",
+    explain: "A biological mechanism makes an explanation plausible. The result still needs to distinguish it from other possible causes.",
+    misconception: "Any low count after chemotherapy proves that the treatment caused it.",
+    hintCue: "What do you know about his sperm production before treatment?"
+  });
   X("a3-progesterone-dates", "3.2", "apply", "transfer", "f175/a3#progesterone-timing", "C:M R:M A:M S:M", {
     type: "written", stem: "Two patients have low progesterone on cycle day 23. Their next periods begin on days 30 and 40 respectively. Compare how useful these samples are for assessing whether ovulation occurred.",
     markPoints: ["The first sample was taken seven days before the next period, close to the usual time for assessing the progesterone rise after ovulation.", "The second was taken 17 days before the next period. It may have missed the rise, so a low value is less informative."],

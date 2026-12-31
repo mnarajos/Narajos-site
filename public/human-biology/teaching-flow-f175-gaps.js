@@ -116,7 +116,8 @@
     ]),
     input("semen-report", "How do you read a semen analysis?", [
       "Read each result against the matching reference. Total count is the number of sperm in the sample. Progressive motility is the percentage moving forwards. Morphology describes shape and may be reported as the percentage with a typical shape.",
-      "A fictional report gives 46 million sperm in total, 21% moving forwards and 5% with typical shape. Its lower reference values are 39 million, 30% and 4% respectively. Only forward movement is below its reference. This could reduce the chance of sperm reaching an oocyte. A single sample cannot establish whether fertilisation will occur."
+      "A fictional report gives 46 million sperm in total, 21% moving forwards and 5% with typical shape. Its lower reference values are 39 million, 30% and 4% respectively. Only forward movement is below its reference. This could reduce the chance of sperm reaching an oocyte. A single sample cannot establish whether fertilisation will occur.",
+      "Some chemotherapy medicines damage dividing cells in the testes that would normally develop into sperm. Fewer sperm may then be produced. A count taken after treatment shows sperm numbers at that time. It cannot show whether they have fallen without an earlier result for comparison."
     ]),
     input("male-hormones", "What can a hormone profile add?", [
       "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. If the testes produce too little testosterone over time, this is a form of hypogonadism.",
