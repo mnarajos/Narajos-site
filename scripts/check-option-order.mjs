@@ -44,7 +44,7 @@ assert.deepEqual(sorted(['Anaphase','Interphase','Metaphase','Prophase']),[1,3,2
 // Shared consumers also run on standalone direct-entry pages, outside the course hub.
 for(const file of readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.html'))) {
  const html=readFileSync('public/'+file,'utf8');
- if (/src=["'][^"']*(?:learning-pilot|exam-skills)\.js/.test(html))
+ if (/src=["'][^"']*(?:learning-pilot|required-practicals|exam-skills|human-biology\/teaching)\.js/.test(html))
   assert(html.includes('/assets/option-order.js'),file+': missing shared option dependency');
 }
 
