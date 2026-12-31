@@ -14,6 +14,7 @@
     ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a1-protein" ? {catchup: "1.1"} : {}),
+    ...(["a4-bmi", "a4-bmi-reference", "a4-athlete", "a4-biosensor", "a4-cgm", "a4-endoscopy", "a4-mri"].includes(id) ? {catchup: "a4"} : {}),
     ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
     ...(source.startsWith("f174/4.2.2.biomarkers#") ? {catchup: "4.2.2.biomarkers"} : {}),
@@ -377,6 +378,12 @@
     explain: "Management targets the cause: missing insulin, or missing nutrients.",
     misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
     hintCue: "What is missing in each condition?" });
+  X("a4-record-omission", "4.1.1", "apply", "transfer", "f174/a4#records", "C:M R:M A:M S:M", {
+    catchup: "a4", type: "written", stem: "A food diary lists every meal but leaves out snacks eaten on the way home. Explain how this affects the daily energy estimate and what information would improve it.",
+    markPoints: ["The missing snacks contributed energy, so summing the recorded meals underestimates intake.", "Record what each snack was and how much was eaten to estimate its energy contribution."],
+    markNotes: [{accept:["Actual intake exceeds the recorded intake by the energy in the snacks."],notEnough:["The diary is inaccurate. Identify the missing intake."]},{accept:["Record the product and portion, or the energy shown on the packet and the fraction eaten."],notEnough:["Count the snacks. A count alone gives neither the foods nor their portion sizes."]}],
+    model: "The snacks contributed energy to actual intake. The diary therefore underestimates the daily total. Record the type and portion of each snack so its energy can be included.",
+    explain: "The omission changes the estimate. It does not change how much energy the person consumed.", misconception: "A low recorded total proves that actual intake was low.", hintCue: "Which energy is included in the person's intake but missing from the sum?" });
   X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
     type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Explain two possible reasons for this.",
     markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],

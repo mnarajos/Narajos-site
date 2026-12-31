@@ -937,6 +937,7 @@ window.KeystoneHumanKnowledge={
     },
     {
       "id": "f174-bmi",
+      "catchup": "a4",
       "unit": "f174",
       "area": 4,
       "section": "4.1",
@@ -959,6 +960,7 @@ window.KeystoneHumanKnowledge={
     },
     {
       "id": "f174-bmi-calc",
+      "catchup": "a4",
       "unit": "f174",
       "area": 4,
       "section": "4.1",

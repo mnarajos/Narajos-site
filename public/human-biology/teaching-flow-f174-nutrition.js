@@ -183,6 +183,7 @@
     const k = kit.begin("f174/a4");
     if (!k) return;
     const { lesson, mc, fig } = k;
+    lesson.practice = false;
     const guided = [].concat(lesson.guided)[0];
     const apply = lesson.apply;
     apply.reteach = "Say what BMI shows and what it does not. Then say what the record estimates and what the blood test measures, and name one reason that does not need different intakes.";
