@@ -130,7 +130,7 @@ details ul{margin:0;padding-left:20px}details li{margin:4px 0}
     <li>Is it clear what to do without reading the first line?</li>
     <li>Does placing a piece on the map feel better than choosing an amount with a button?</li>
     <li>After a miss, can you say why the owls did not reach the goal?</li>
-    <li>Round 2: can you say why the nest boxes in a corner with no meadow fail?</li>
+    <li>Round 2: can you say why nest boxes beside the barns do worse than nest boxes by the far meadows?</li>
   </ul>
 </details>
 
@@ -193,9 +193,9 @@ function runOnce(sc, seed){
 function chanceEnv(seed){ const r = rngFrom(seed * 7919 + 17), start = Math.floor(r() * 4), cyc = [1.0, 3.2, 1.0, 0.32];
   return Array.from({length:10}, (_, y) => { const u = r(); return {v: cyc[(start + y) % 4], w: u < 0.74 ? "ordinary" : u < 0.92 ? "wet" : "hard"}; }); }
 const lowMed = (a) => [...a].sort((x, y) => x - y)[Math.ceil(a.length / 2) - 1];
-function typicalRun(rough, sites){ // 100 runs with different luck; the one nearest the middle is shown and judged
+function typicalRun(rough, sites, start){ // 100 runs with different luck; the one nearest the middle is shown and judged
   const runs = [];
-  for (let i = 0; i < 100; i++) { const seed = 400 + i, o = runOnce({rough, sites, env:chanceEnv(seed)}, seed);
+  for (let i = 0; i < 100; i++) { const seed = 400 + i, o = runOnce({rough, sites, start, env:chanceEnv(seed)}, seed);
     runs.push(Object.assign(o, {seed, last:o.pairs[9], avg:(o.pairs[6] + o.pairs[7] + o.pairs[8] + o.pairs[9]) / 4})); }
   const mL = lowMed(runs.map((r) => r.last)), mA = lowMed(runs.map((r) => r.avg));
   const typ = [...runs].sort((a, b) => Math.abs(a.last - mL) - Math.abs(b.last - mL) || Math.abs(a.avg - mA) - Math.abs(b.avg - mA) || a.seed - b.seed)[0];
@@ -204,10 +204,12 @@ window.__model = {runOnce, chanceEnv, typicalRun, RANGE, BARNS, idx};
 
 /* ============================== the game ============================== */
 const MEADOW = 20; // hectares of rough grass in one meadow
+// The land of the game: both barns side by side in the south-west corner, so most of the map is too far from a nest until a nest box goes up.
+const LAND = [idx(4,0), idx(4,1)];
 const ROUNDS = [
  {key:"food", title:"Round 1: food", brief:"Barn owls eat field voles. A field vole is like a mouse with a short tail, and it lives in rough grass. Plant your 4 meadows.", pieces:4, tools:["meadow"], goal:2, fixed:[],
   goalText:"2 pairs after 10 years"},
- {key:"homes", title:"Round 2: homes", brief:"The meadows are in place and both barns are full. Young owls have nowhere to nest. Place 5 pieces.", pieces:5, tools:["box", "meadow"], goal:4, fixed:[6, 18, 12, 10],
+ {key:"homes", title:"Round 2: homes", brief:"Both barns are full. The meadows in the north-east are too far from them. Place 3 nest boxes.", pieces:3, tools:["box"], goal:4, fixed:[idx(3,0), idx(3,2), idx(0,3), idx(0,4), idx(1,4), idx(1,3)],
   goalText:"4 pairs after 10 years"}
 ];
 const SYM = {
@@ -242,13 +244,13 @@ const scrollMode = () => reducedMotion() ? "auto" : "smooth";
 let G = {round:0, tool:["meadow", "box"], boards:[{m:[], b:[]}, {m:[], b:[]}], ran:{}, miss:{}, at:0};
 let film = null;
 const R0 = () => ROUNDS[G.round], B0 = () => G.boards[G.round];
-const meadowsOf = (i) => ROUNDS[i].fixed.concat(G.boards[i].m), sitesOf = (i) => BARNS.concat(G.boards[i].b);
+const meadowsOf = (i) => ROUNDS[i].fixed.concat(G.boards[i].m), sitesOf = (i) => LAND.concat(G.boards[i].b);
 const roughOf = (i) => { const r = Array(N * N).fill(1); for (const c of meadowsOf(i)) r[c] += MEADOW; return r; };
 const reachOf = (sites) => { const n = Array(N * N).fill(0); for (const s of sites) for (const c of RANGE[s]) n[c]++; return n; };
 const used = (i) => G.boards[i].m.length + G.boards[i].b.length;
 const memo = new Map();
 function result(i){ const key = i + "|" + [...G.boards[i].m].sort() + "|" + [...G.boards[i].b].sort();
-  if (!memo.has(key)) { const t = typicalRun(roughOf(i), sitesOf(i)); memo.set(key, {run:t.typ, met:t.typ.last >= ROUNDS[i].goal, wins:t.runs.filter((r) => r.last >= ROUNDS[i].goal).length}); }
+  if (!memo.has(key)) { const t = typicalRun(roughOf(i), sitesOf(i), LAND); memo.set(key, {run:t.typ, met:t.typ.last >= ROUNDS[i].goal, wins:t.runs.filter((r) => r.last >= ROUNDS[i].goal).length}); }
   return memo.get(key); }
 function heldBack(i){ // what would help most, in the prototype's simple terms
   const reach = reachOf(sitesOf(i)), wasted = meadowsOf(i).filter((c) => !reach[c]).length, lonely = G.boards[i].b.filter((s) => !meadowsOf(i).some((c) => RANGE[s].includes(c))).length;
@@ -259,7 +261,7 @@ function heldBack(i){ // what would help most, in the prototype's simple terms
 
 /* ---- drawing the map ---- */
 function cellHTML(c, v){ // v: what this square shows now
-  const barn = BARNS.includes(c), box = v.boxes.includes(c), meadow = v.meadows.includes(c), far = !v.reach[c];
+  const barn = LAND.includes(c), box = v.boxes.includes(c), meadow = v.meadows.includes(c), far = !v.reach[c];
   let s = `<svg viewBox="0 0 68 68" aria-hidden="true">`;
   if (meadow) { s += `<rect x="0" y="54.4" width="68" height="13.6" fill="var(--meadow)"/>`; // 20 hectares in a square of 100: a fifth of the square
     for (const [x, h] of [[7, 9], [17, 12], [28, 8], [39, 11], [50, 9], [60, 12]]) s += `<path d="M${x},67 q-3,-${h * 0.6} -4,-${h} M${x},67 q0,-${h * 0.7} 1,-${h + 2} M${x},67 q3,-${h * 0.6} 5,-${h - 1}" fill="none" stroke="var(--tuft)" stroke-width="1.6" stroke-linecap="round"/>`;
@@ -331,7 +333,7 @@ function render(){ filmStop(); $("card").classList.remove("playing");
 /* ---- the ten years on the map: summer, then winter. One place to look: the map. ---- */
 function filmStop(){ if (film) { clearTimeout(film.t); film = null; } }
 function filmDraw(phase){ const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary"; f.phase = phase;
-  const at = phase ? f.run.at[y] : y ? f.run.at[y - 1] : new Map(BARNS.map((s) => [s, 2])), pairs = phase ? f.run.pairs[y] : y ? f.run.pairs[y - 1] : 2;
+  const at = phase ? f.run.at[y] : y ? f.run.at[y - 1] : new Map(LAND.map((s) => [s, 2])), pairs = phase ? f.run.pairs[y] : y ? f.run.pairs[y - 1] : 2;
   $("boardwrap").innerHTML = boardHTML(idleView({at, fled:phase ? null : f.run.fled[y], voles:phase && bad ? 0 : voleLevel(e.v), weather:phase && bad ? e.w : "", badge:`Year ${y + 1}${phase ? `: ${pairWord(pairs)}` : ""}`}));
   $("pchart").innerHTML = yearTable(f.run, y, phase, R0().goal) + keyHTML(f.run, phase ? y : y - 1);
   $("pcap").textContent = f.paused ? yearLine(f.run, f.env, y) : "An owl face is one owl. Two at a nest are a pair. +3 means 3 chicks.";
@@ -355,7 +357,7 @@ function run(){ if (film) return; const i = G.round, rd = ROUNDS[i], R = result(
 document.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.round !== undefined) { G.round = +b.dataset.round; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
   if (b.dataset.tool) { G.tool[G.round] = b.dataset.tool; render(); const again = document.querySelector(`[data-tool="${b.dataset.tool}"]`); if (again) again.focus({preventScroll:true}); return; }
-  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return; const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = G.tool[i], barn = BARNS.includes(c), msg = (t) => { $("pmsg").textContent = t; };
+  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return; const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = G.tool[i], barn = LAND.includes(c), msg = (t) => { $("pmsg").textContent = t; };
     const list = tool === "meadow" ? bd.m : bd.b, top = b.getBoundingClientRect().top;
     if (list.includes(c)) list.splice(list.indexOf(c), 1);                               // take the piece back
     else if (tool === "box" && barn) return msg("A barn is already a place to nest.");

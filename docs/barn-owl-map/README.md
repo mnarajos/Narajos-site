@@ -98,9 +98,11 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 
 `prototype.html` tests one idea: that the map can be the game board. It is in plain shapes on purpose.
 
+**Since 31 December 2026 the prototype plays on land B** (owner: "Go with leans", after the probe in section 6). Both barns stand side by side in the south-west corner, so 16 of the 25 squares start hatched as too far. Round 1 is unchanged apart from the land. Round 2 starts with two meadows by the barns and four in the north-east that no barn can reach, and the student places three nest boxes; goal, four pairs. The figures in section 6 for "the first land" describe the earlier version and are still reproduced by `board-numbers.mjs`; the land B figures come from `--land-b`. The model's own list of barns is untouched: the game passes its two barns to the model as the starting nest sites.
+
 - **The board.** 25 squares, each 1 km across, each a button. Two barns with a pair of owls in each. One owl face is one owl, and a pair is always drawn as two faces. Squares more than 2 km from every nest are hatched and labelled "too far". A ruler under the last column reads "1 km". The map is one Tab stop: the arrow keys move between squares, and Enter or Space places a piece.
 - **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass, drawn to scale as a band that covers a fifth of its square. Goal: 2 pairs after ten years.
-- **Round 2, homes.** Four meadows are already in place. Five pieces, each a nest box or a meadow. Goal: four pairs after ten years.
+- **Round 2, homes.** Six meadows are already in place: two by the barns and four too far from them. Three nest boxes to place. Goal: four pairs after ten years. Boxes beside the barns give three pairs in the typical run, and boxes by the far meadows give five.
 - **Run 10 years.** A film of ten years, two beats a year, with Pause, Next year and Skip. Then the verdict, the record of the ten years, and "Watch again".
 - **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs. A fold in the verdict, "How sure is this?", says in how many of the 100 runs the board reached the goal, as a count and a percentage.
 - **"Check".** After a second miss, one line points at what to look at: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; or possibly too little food for this many pairs. It states what is so on the board. It does not test the cause through the model, so it does not say "held back by".
@@ -215,7 +217,7 @@ Each needs an answer with what was tried, the evidence, a severity on the site's
 ## 10. Next
 
 1. Done: the second review, and Claude's answer to each finding (section 12).
-2. The owner chooses whether the prototype moves to land B before the student test.
+2. Done: the prototype plays on land B (owner, 31 December 2026).
 3. The student test with the owner.
 4. The owner decides whether to rebuild Play on the map, and which of A, B and C.
 5. If so: build it beside the present Play and swap when the numbers in section 7 are met. Then carry the map and the symbols into Levels 1 and 2.
