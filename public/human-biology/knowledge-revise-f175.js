@@ -290,6 +290,12 @@
     hintCue: "Which steps depend on each partner?" });
 
   // ------------------------------------------------------------ Area 4 assisted reproduction
+  X("a4-uterus-stage", "4.1", "apply", "transfer", "f175/a4#compare", "C:M R:M A:M S:M", {
+    type: "written", stem: "IUI and IVF can both involve placing material in the uterus. Compare what is placed there and where fertilisation can occur in each treatment.",
+    markPoints: ["In IUI, sperm are placed in the uterus. They must reach an oocyte in an oviduct for fertilisation to occur.", "In IVF, fertilisation takes place outside the body. A resulting embryo can then be transferred to the uterus."],
+    markNotes: [{accept:["sperm travel from the uterus to meet an egg in a fallopian tube"],notEnough:["IUI fertilises the egg in the uterus"]},{accept:["an embryo formed in the laboratory may be placed in the womb"],notEnough:["the egg is transferred so that it can be fertilised in the uterus"]}],
+    model: "IUI places sperm in the uterus before fertilisation. A sperm still needs to meet an oocyte in an oviduct. In IVF, an oocyte is fertilised in the laboratory. An embryo can then be placed in the uterus, where it may implant.",
+    explain: "For each treatment, connect what enters the uterus to the stage at which it enters.", misconception: "Fertilisation and implantation take place at different stages.", hintCue: "Has an embryo formed at the point of transfer?" });
   S("a4-icsi", "4.1", "core", "recognise", "f175/a4#compare", "C:M R:M A:M S:L",
     "When is ICSI most likely to be chosen?",
     [["When sperm are few or move poorly", ""],
