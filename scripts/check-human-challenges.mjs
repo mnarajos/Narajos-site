@@ -894,6 +894,7 @@ load("human-biology/f175-treatment-outcomes.js");
 load("human-biology/teaching-flow-f175-reproduction.js");
 load("human-biology/teaching-flow-f175-gaps.js");
 load("human-biology/f175-conception-split.js");
+load("human-biology/f175-development-care.js");
 load("human-biology/f175-assisted-split.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/few leave the nucleus/],

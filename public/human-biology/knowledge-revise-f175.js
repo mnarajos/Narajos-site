@@ -1093,6 +1093,13 @@
     "In the endometrium",
     [["In the wall of the ovary", "The embryo travels away from the ovary."], ["In the vas deferens", "This is part of the male system."], ["In the fimbriae", "These help receive the oocyte."]],
     "It implants in the lining of the uterus.", "The lining of which organ?");
+  X("z-coat", "1.2", "apply", "transfer", FU, "C:M R:M A:L S:M", {
+    type: "written", stem: "A sperm reaches the outer coat of an oocyte but its acrosome releases no enzymes. Explain how this could prevent a zygote from forming.",
+    markPoints: ["Without the enzyme action, the sperm may fail to pass through the outer coat.", "If the sperm cannot reach and fuse with the oocyte membrane, their genetic material cannot combine."],
+    markNotes: [{accept: ["The enzymes help the sperm cross the zona pellucida."], notEnough: ["It cannot swim to the egg."]},
+      {accept: ["The two gametes cannot fuse, so fertilisation cannot occur."], notEnough: ["The embryo cannot implant."]}],
+    model: "Acrosomal enzymes help the sperm pass through the outer coat. If it cannot cross, it cannot fuse with the oocyte membrane. A zygote cannot form from these gametes.",
+    explain: "Follow the sperm from the outer coat to the membrane where fusion would occur.", misconception: "The cortical reaction happens after fusion. It helps block additional sperm.", hintCue: "What lies between the sperm and the oocyte membrane?" });
   X("z-written", "1.2", "apply", "produce", FU, "C:M R:M A:M S:M", {
     type: "written", stem: "Explain how a zygote gets the usual number of 46 chromosomes and why further sperm do not add more.",
     markPoints: ["Each gamete contributes 23 chromosomes, giving 46.", "The cortical reaction changes the outer coat and helps block other sperm."],
