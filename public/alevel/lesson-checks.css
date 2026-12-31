@@ -45,3 +45,5 @@
 .al-card-more{margin:1.5rem 0}
 .al-card-more>summary{font-weight:700;cursor:pointer;padding:.6rem 0}
 .al-card-more>.al-card-check{margin-top:1rem}
+.al-card-worked{margin:.75rem 0 0}
+.al-card-worked summary{cursor:pointer;font-weight:600}

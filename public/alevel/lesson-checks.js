@@ -15,7 +15,15 @@ window.ALevelLessonChecks = (() => {
     node.type = 'button';
     return node;
   };
+  /* A card, with the question's own photo above it and its working below it, where it has them. */
   const card = (question, state = {}) => {
+    const box = plain(question, state);
+    const shot = question.photo;
+    if (shot) box.prepend(el('figure', 'al-card-photo', '<img src="' + shot.src + '" width="' + shot.width + '" height="' + shot.height + '" loading="lazy" alt="' + shot.alt + '"><figcaption><span class="al-card-credit">' + shot.credit + '</span></figcaption>'));
+    if (question.worked) box.append(el('details', 'al-card-worked', '<summary>Show the working</summary><ol>' + question.worked.map(line => '<li>' + line + '</li>').join('') + '</ol>'));
+    return box;
+  };
+  const plain = (question, state) => {
     if (question.number !== undefined) return typed(question, state);
     if (question.points) return written(question, state);
     const id = 'al-card-check-' + (++made);
@@ -153,7 +161,7 @@ window.ALevelLessonChecks = (() => {
     if (big) box.append(el('p', 'al-card-big', big.ask));
     sections.forEach((section, index) => {
       const part = el('section', 'al-card-section', '<h2>' + section.title + '</h2><div class="companion-chunk">' + section.text.flatMap(text => text.split('\n')).map(text => '<p>' + text + '</p>').join('') + '</div>' +
-        (section.photo ? photo(section.photo) : '') + (section.figure || section.ref ? figures(section) : '') + (section.photos ? section.photos.map(name => window.ALevelLessonPhotos.figure(name)).join('') : '') + (section.html || '') +
+        (section.animations || []).map(name => '<lesson-animation resource="' + name + '"></lesson-animation>').join('') + (section.photo ? photo(section.photo) : '') + (section.figure || section.ref ? figures(section) : '') + (section.photos ? section.photos.map(name => window.ALevelLessonPhotos.figure(name)).join('') : '') + (section.html || '') +
         (section.drawing ? '<figure class="al-card-photo al-card-drawing">' + section.drawing.svg + '<figcaption>' + section.drawing.caption + '</figcaption></figure>' : '') +
         (section.example ? '<div class="al-card-example"><h3>Worked example</h3>' + section.example.map(text => '<p>' + text + '</p>').join('') + '</div>' : ''));
       if (section.table) part.append(el('div', 'al-card-table', section.table));
