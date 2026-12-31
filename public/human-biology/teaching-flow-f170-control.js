@@ -391,7 +391,7 @@
       { type: "set", id: "worked", heading: "Apply the steps to a field", reteachInput: "worked", qs: [set1[0], set2[1]] },
       { type: "input", key: "testis", explanation: "testis", heading: "Testis tissue", explain: [2] },
       { type: "ask", id: "tube-field", reteachInput: "testis", q: set2[0] },
-      { type: "input", key: "gametes", explanation: "gamete-contributions", heading: "Sperm and oocyte", table: true, figures: () => fig(lesson.comparisonFigures, 0).concat(fig(lesson.comparisonFigures, 1)) },
+      { type: "input", key: "gametes", explanation: "gamete-contributions", heading: "Sperm and oocyte", paragraphs: ["At ovulation an ovary releases an oocyte. The open end of an oviduct lies close to the ovary and can collect the oocyte. Beating cilia and contractions of the oviduct wall help move it towards the uterus. Fertilisation usually occurs in the oviduct. If an embryo forms, it continues to the uterus, where it can implant in the lining."], table: true, figures: () => fig(lesson.comparisonFigures, 0).concat(fig(lesson.comparisonFigures, 1)) },
       { type: "set", id: "gametes", heading: "Link gamete structure to function", reteachInput: "gametes", qs: gametes },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

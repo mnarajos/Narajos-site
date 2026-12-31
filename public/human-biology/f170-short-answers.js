@@ -39,6 +39,43 @@ window.KeystoneShortAnswerKit = kit;
 var made = kit("f170"), written = made.written, sentences = made.sentences, calculate = made.calculate;
 
 /* ---------- State and outline ---------- */
+written("two-tissue-section", "1.2.2", "apply", 3, "outline", "Two tissues in a section",
+ "This section passes through two tubes in the neck. Identify the tissues at A and B. Describe one visible feature that supports your identification of B.",
+ [["A is cartilage.", ["hyaline cartilage"], ["trachea (an organ)", "connective tissue alone"]],
+  ["B is epithelium.", ["epithelial tissue", "stratified squamous epithelium"], ["oesophagus (an organ)"]],
+  ["At B a continuous layer follows the folds along the edge of the lumen.", ["a sheet of tissue lines the inner surface", "the lining can be traced around the opening"], ["it is purple", "it is folded (without identifying what the fold borders)"]]],
+ "one for each tissue and one for visible evidence at B.",
+ "A is cartilage in the wall of the trachea. B is epithelium: its continuous layer follows the folded inner surface of the oesophagus.",
+ "Follow B along the border of the open space. The thicker tissue outside that lining belongs to another layer of the same organ.",
+ "The name of a tube identifies the organ. The question asks which tissue its pointer touches.",
+ "Trace the edge of the opening at B.", {
+  figure: {src:"/assets/own-photos/trachea-and-oesophagus-section.webp", width:960, height:1280,
+   alt:"Cross-section of two tubes. A points to a curved band containing many small pale spaces. B points to a darker layer following a folded opening on the right. C points farther out in the thick wall.",
+   credit:"Author’s own photograph", source:"/terms/", licenceName:"Site terms", licence:"/terms/", adaptation:"Lettered section."}
+ });
+written("oocyte-transport", "3.3.1", "core", 3, "describe", "Oocyte transport",
+ "Describe the route of an oocyte after ovulation. Identify where fertilisation usually occurs and where the resulting embryo can implant.",
+ [["The ovary releases the oocyte, which enters an oviduct.", ["from the ovary into a fallopian tube"], ["the ovary releases it into the uterus"]],
+  ["Fertilisation usually occurs in the oviduct.", ["sperm and egg usually meet in a uterine tube"], ["in the ovary"]],
+  ["The embryo travels to the uterus and can implant in its lining.", ["implantation in the endometrium"], ["fertilisation and implantation happen in the same place"]]],
+ "one for the route after release, one for the usual fertilisation site and one for the implantation site.",
+ "The oocyte leaves the ovary and enters an oviduct. It can be fertilised there. The developing embryo then travels to the uterus and can implant in the uterine lining.",
+ "Keep track of what is moving: fertilisation changes the oocyte into a zygote, which begins dividing.",
+ "The ovary releases the oocyte. The uterus is the usual site of implantation.", "Trace the journey in time order.");
+written("reproductive-section", "3.3.1", "apply", 2, "outline", "Identify tissue in a micrograph",
+ "This section is from a reproductive organ of a rhesus monkey. Identify the organ and describe one visible feature that supports your answer.",
+ [["Ovary.", ["ovarian tissue", "ovarian cortex"], ["female reproductive system"]],
+  ["A large cell is surrounded by a ring of smaller cells.", ["an oocyte surrounded by follicle cells", "follicles with a large central cell"], ["round shapes", "purple stain"]]],
+ "one for the organ and one for a distinguishing feature.",
+ "This is an ovary. At the upper left, one large cell sits inside a ring of much smaller cells. Together these form a follicle.",
+ "Look inside a round profile. The centre contains a cell with a visible nucleus. A gland cut across can also look round, but its centre is a lumen.",
+ "Shape alone is insufficient to distinguish a follicle from a gland.",
+ "Compare the centre and the edge of one round profile.", {
+  figure: {src:"/assets/catchup-photos/ovary-follicles-rhesus-monkey.webp", width:960, height:720,
+   alt:"Stained section. At the upper left a large pale cell with a visible nucleus is encircled by several rows of smaller, darker cells. Similar profiles lie below.",
+   credit:"Tulemo", source:"https://commons.wikimedia.org/wiki/File:Ovarian_cortex_in_a_rhesus_monkey.jpg",
+   licenceName:"CC BY-SA 4.0", licence:"https://creativecommons.org/licenses/by-sa/4.0/", adaptation:"Resized and converted to WebP."}
+ });
 written("muscle-compare", "1.1.1.muscle", "apply", 2, "outline", "Cardiac and skeletal muscle",
  "Compare cardiac muscle with skeletal muscle. Outline one similarity and one difference.",
  [["Similarity: both have a striped (striated) pattern.", ["both have contractile filaments in a regular arrangement", "both contract"], ["both are muscles"]],
@@ -64,7 +101,7 @@ written("bone-connective", "1.2.2.nervousblood", "apply", 2, "outline", "Why bon
   ["Its matrix contains calcium, which is what makes it a special type.", ["a calcified matrix"], ["it is hard", "it contains calcium (without mentioning the matrix)"]]],
  "any two of these features.",
  "Bone has cells called osteocytes inside a matrix. The matrix contains collagen fibres.",
- "All connective tissue has cells, a matrix and fibres. Bone is special because its matrix is hardened with calcium.",
+ "Osteocytes sit in a matrix containing collagen fibres. Deposits of calcium salts make the matrix hard.",
  "‘It is strong’ and ‘it helps us to move’ are functions. The question asks for features of the tissue.", "What is between the cells in bone? What does it contain?");
 written("hrt-symptoms", "3.3.3", "core", 2, "outline", "Symptoms that HRT can reduce",
  "State two symptoms of the menopause that hormone replacement therapy (HRT) can reduce.",

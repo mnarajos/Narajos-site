@@ -1605,10 +1605,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.2-10",
-              "q": "What term describes obtaining nutrients from non-living organic material?",
-              "a": "Saprotrophic nutrition",
-              "aliases": ["Saprotrophic", "Saprophytic", "Saprotroph", "Saprophyte"],
-              "explain": "A saprotroph digests non-living organic material externally and absorbs soluble products."
+              "q": "Some fungi feed on dead matter, not on a living host. What word describes them?",
+              "a": "Saprophytic",
+              "aliases": ["Saprotrophic", "Saprophyte", "Saprotroph", "Saprophytic nutrition", "Saprotrophic nutrition"],
+              "explain": "A saprophytic fungus digests dead material outside its cells and absorbs the soluble products."
             },
             {
               "id": "4.1.2-11",
