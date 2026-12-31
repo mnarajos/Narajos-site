@@ -4,7 +4,30 @@
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-**F170 production evidence at `e1a7fd34`.** Chromium followed all 77 Learn → Revise links. Seventy-two opened 10–20 questions. The five shorter routes are listed below. Across the released ledger and pending citation updates, **206 of 230 rows** have a named ordinary question on a linked lesson route (145 in the released ledger). A match can cover only part of a row. For example, the oxygen delivery lesson asks students to recognise why ventilation depends on circulation; the nervous-system lesson asks what myelin does. Neither selection requires a written explanation. The row notes identify the response required. The audit sampled the 13 progression routes over 50 rotations, excluded Challenge items and counted the standalone membrane questions separately.
+### Release priorities
+
+The latest complete live route inventory is below. Counts describe the first session a student reaches from Learn. A requirement can still have a gap in recall, application or visual interpretation even when a session contains ten questions.
+
+| Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
+| --- | ---: | ---: | --- |
+| F170 | 77 | 72 | 1.1.4.surface (4), 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each) |
+| F171 | 54 | 51 | 1.2.1.pkd, 1.2.1.airways and 1.3.1.protozoa (8 each) |
+| F172 | 24 | 24 | — |
+| F173 | 29 | 29 | — |
+| F174 | 16 | 16 | — |
+| F175 | 19 | 19 | — |
+
+| Priority | Owner | Next decision and evidence required |
+| --- | --- | --- |
+| 1 | Coordinator with F170 and F171 owners | Release the fixes for the eight short routes through #1884 and #1892. From each live Learn page, follow Revise, count distinct prompts, and reopen the saved session. |
+| 2 | F172–F175 owners, coordinator for shared files | All 88 coursework links met the count target. At the last live relevance check, 46 numbered lessons still opened whole-area practice. Verify the narrowed sets as they land, starting with the branches whose reviews and checks are complete. Sample an answer that requires applying knowledge in a new context. |
+| 3 | F170 and F171 owners | Recheck statement evidence after release. The last cross-check found an ordinary linked item for 206 of 230 F170 rows and 144 of 148 F171 rows. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
+| 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
+
+<details>
+<summary>Statement evidence, batch ownership, image requests and verification records</summary>
+
+**F170 production evidence at `e1a7fd34`.** Chromium followed all 77 Learn → Revise links. Seventy-two opened 10–20 questions. The release-priority table lists the five shorter routes. Across the released ledger and pending citation updates, **206 of 230 rows** have a named ordinary question on a linked lesson route (145 in the released ledger). A match can cover only part of a row. For example, the oxygen delivery lesson asks students to recognise why ventilation depends on circulation; the nervous-system lesson asks what myelin does. Neither selection requires a written explanation. The row notes identify the response required. The audit sampled the 13 progression routes over 50 rotations, excluded Challenge items and counted the standalone membrane questions separately.
 
 For 1.1.1-r01/r02, #1946 teaches the cell as the smallest living unit and uses the written question `f170-cell-boundary` to retrieve the definition, identify the membrane and explain selective exchange. After reconciliation with `d8832c70`, the ordinary 14-question blood-cell session included this question and `f170-adult-tissue-renewal` (1.1.1-r12) at phone and desktop widths. These rows await production verification.
 
@@ -33,17 +56,6 @@ The remaining 24 rows include several with practice confirmed on pending branche
 **F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. Written comparison and production verification remain open.
 
 **F171 production evidence at `e1a7fd34`.** Chromium followed all 54 Learn → Revise links. The released ledger explicitly named an eligible question on a linked route for 117 of 148 rows. Existing PR citations matched live questions for another 25 rows. Two further checks found a written PKD physiology and daily-life pair (1.2.1-r10) and a matching item for recognising case–control design (5.2-r04). The latter tests recognition. #1958 teaches how to select controls independently of exposure and adds a three-mark written question on biased control selection. Its candidate lesson still opens ten questions. The existing hearing-loss cohort question also gains three self-review notes on group selection, risk denominators and possible bias. The remaining four rows under this exact-ID check are 1.3.1-r04, 1.3.2-r09/r11 and 2.1-r04. For 1.3.1-r04, #1892 adds independent recall of the protozoan group (`lp-f171-protozoan-cause`). On #1943, `f171-toxo-evidence` distinguishes a sign, a symptom and the limits of diagnosis (1.3.2-r09), `var-f171-hydatid-scan` interprets a cyst without inferring exposure from a job title (1.3.2-r11), and `var3-f171-koch-limit` evaluates what healthy carriage can establish (2.1-r04). Verify these lesson routes after deployment. The earlier 148/148 figure below refers to the **combined candidate build**.
-
-Chromium followed the visible Revise link on all 219 Learn pages on production and in the combined local build. It counted the opening question queue, or the numbered questions for the standalone membrane-components activity. The earlier engine-only count missed that standalone link and overstated production coverage by one.
-
-| Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
-| --- | ---: | ---: | --- |
-| F170 | 77 | 72 | 1.1.4.surface (4), 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each) |
-| F171 | 54 | 51 | 1.2.1.pkd, 1.2.1.airways and 1.3.1.protozoa (8 each) |
-| F172 | 24 | 24 | — |
-| F173 | 29 | 29 | — |
-| F174 | 16 | 16 | — |
-| F175 | 19 | 19 | — |
 
 A repeat browser check on 31 December followed 218 question-engine links and the standalone membrane activity on both production and the combined build. The live F170 water-balance, monitoring homeostasis and F172 mutation sessions opened 10, 3 and 10 questions and each restored its queue on reload. The combined versions opened 11, 10 and 13. The monitoring link on production opens a glucose-tolerance sequence; its separate mixed-practice shortcut is a different destination. The latest full production check found 211 of 219 in range. Eight short live sessions have fixes on two branches. Liver and heart defects passed after #1886 merged. In the earlier three-branch verification, the dedicated membrane browser test traversed questions 1–10, retained original progress, and checked the new figure on phone and desktop. For the nine question-engine sessions, the coordinator checked queue recovery. At a 390-pixel viewport, Chromium followed each Learn page’s Revise link, checked for ten distinct question IDs and reloaded the page. All nine recovered the same ten IDs in the same order.
 
@@ -158,6 +170,11 @@ The combined local build includes two corrections that a session count alone mis
 
 After release `4ab7a3cc` (#1910), Chromium followed all 88 live coursework Revise links again. F175 2.2.careplan and 2.5.regulators each opened ten lesson-specific questions. The care-plan scan response survived reload and its model opened by keyboard at 320 and 1280 pixels. All 88 queues still contained 10–20 distinct IDs. The number of numbered lessons opening broad topic practice fell from 51 to 49. After #1939 (`e3da10d7`), the live F173 4.2.skills link opened ten distinct items, including outcome choice, rate, control and instrument resolution. The 88-route recheck found 48 numbered lessons still opening broad practice. The F173 and F174 sets in the table still need production verification. For F170 breathing investigations (2.2.3-r10–r12), #1884’s respiratory set includes peak-flow technique and recording questions, and `lp-f170-breathing-trace-ventilation` requires reading the tidal excursion and counting complete breaths over a time interval. The separate investigation lesson includes `lp-f170-feno-normal` on the limits of a normal result. The coordinator traced F171 5.3-r01–r04 through the lesson, interpreter-booking item and employer scenario. PR #1953 clarifies employer feedback, treats both groups in the sorting task as personal data, and adds one independent written application to 5.3-r03. Students explain why a numbered blood result is identifiable using the clinic’s separate list and what the result reveals about health. The lesson opens ten questions from a pool of fourteen. Browser checks at 320 and 1280 pixels verified that the pool includes the new item, written drafts survive reload and sorting choices remain intact. Some existing items use section or progression identifiers rather than the Learn route identifier.
 
+
+</details>
+
+<details>
+<summary>Historical decisions, earlier handoffs and baseline inventories through 20 December 2026</summary>
 
 ## Released coverage and next content batches · 20 December 2026
 
@@ -444,3 +461,5 @@ The earlier V1–V3 question batches and self-review #401 are now on main. Inspe
 The coordinator extended the F170 cells and tissues layout to the five F171 topics and all 23 coursework topics. F172–F175 are the school's four coursework units. F176–F177 use the same navigation for their existing baseline lessons. Lesson rows retain the current lesson-level Revise and activity links, and the unit overview retains Mixed questions. Coursework topics omit the unrelated F170 flashcard deck.
 
 A browser comparison against the pilot branch matched all 31 F171 and 27 coursework lesson links, their 40 and 36 special activity links respectively, and the lesson destinations of the displaced Revise shortcuts. F175 retains its direct reproduction simulation link. See the rollout PR for integration status.
+
+</details>
