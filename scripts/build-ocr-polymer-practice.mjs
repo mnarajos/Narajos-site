@@ -47,6 +47,7 @@ for(const [from,to] of [
 ]) {html=rep(html,from,to);js=rep(js,from,to);}
 html=rep(html,'The buffer shows how much M is lost <strong>without an enzyme</strong>','The buffer shows how much M is lost <strong>without added protein preparation</strong>');
 js=rep(js,'The buffer shows how much M is lost **without an enzyme**','The buffer shows how much M is lost **without added protein preparation**');
+html=html.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href="[^"]*">)A-level Biology/,'$1OCR Biology A');
 const files={'index.html':html,'marking.js':js};
 if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);console.log('OCR polymer independent practice matches copied source and declared adaptations.');}
 else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated OCR polymer independent-practice working copy.');}

@@ -1,5 +1,6 @@
 /* OCR A Exam Skills: the course header, colours and rows come from lesson-screen.css and front.css. */
 .ocr-skills nav { margin: 1rem 0 1.6rem; }
+.ocr-skills nav h2 { margin: 1.2rem 0 .5rem; font-size: 1.1rem; }
 .ocr-skills section { margin: 0 0 1.2rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); scroll-margin-top: 1rem; }
 .ocr-skills section h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
 .ocr-skills .table-scroll { overflow-x: auto; }

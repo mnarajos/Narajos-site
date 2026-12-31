@@ -427,6 +427,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .companion-chunk{max-width:42rem}
 .companion-chunk + .companion-chunk{margin-top:1.1rem}
 .companion-chunk p{line-height:1.55;margin:.55rem 0}
+.note-steps{margin:.55rem 0 .8rem;padding-left:1.6rem}.note-steps li{line-height:1.55;margin:.6rem 0;padding-left:.2rem}.note-steps li::marker{font-weight:700}
 .companion-why{margin-top:1rem}
 .companion-why summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:700}
 .companion-why p{margin:.25rem 0;max-width:42rem}
@@ -492,6 +493,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 </style>
 <link rel="stylesheet" href="/assets/spaced-review.css">
 <link rel="stylesheet" href="/assets/catchup-visuals.css">
+<link rel="stylesheet" href="/assets/equation-cards.css"><script type="module" defer src="/assets/alevel-equation-cards.js"></script>
 <link rel="stylesheet" href="/assets/cross-builder.css">
 <link rel="stylesheet" href="/assets/skill-steps.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -573,7 +575,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
  return {};
 }};
 </script>
-</head>
+<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>
 <body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../microscopy/">← Back to the OCR lesson</a><p id="ocr-course-label">OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href=""+window.ocrReturn+"";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells",membranes:"Cell membranes",diffusion:"Diffusion (In development)",active:"Active transport (In development)","active-challenge":"Active transport challenge (In development)",osmosis:"Osmosis (In development)",monomers:"Monomers and polymers (In development)",sugars:"Sugars (In development)",polysaccharides:"Polysaccharides (In development)",lipids:"Lipids (In development)",nucleic:"Nucleic acids (In development)",atp:"ATP (In development)",tests:"Biochemical tests (In development)",mitosis:"Mitosis (In development)",mitindex:"Mitotic index (In development)",meiosis:"Meiosis (In development)","meiosis-variation":"Meiosis variation (In development)",proteins:"Proteins (In development)","protein-challenge":"Protein application (In development)",enzymes:"Enzymes (In development)","enzyme-factors":"Enzyme factors (In development)","enzyme-inhibitors":"Enzyme inhibitors (In development)",water:"Water and ions (In development)",replication:"DNA replication (In development)","gene-code":"Genetic code (In development)","gene-transcription":"Transcription (In development)","gene-translation":"Translation (In development)","stem-cells":"Stem cells (In development)","specialised-cells":"Specialised cells (In development)","cell-differentiation":"Cell differentiation (In development)",chromatography:"Chromatography (In development)","model-cell":"Surface area to volume (In development)","biomass":"Biomass and its energy (In development)"})[window.ocrSlug]+" · Revise";</script>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -2662,20 +2664,19 @@ function rich(s){return sup(String(s));}
 function plain(s){return String(s).replace(/<[^>]+>/g,"").replace(/_/g,"").replace(/\^(-?\d+)/g," to the power $1");}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function plainTxt(o){return String(o).replace(/<[^>]+>/g,"").replace(/\*\*|__|\^|_/g,"").trim();}
-var NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,first:1,second:2,third:3,fourth:4,fifth:5,final:99,last:99};
-function numOf(o){var p=plainTxt(o).replace(/^the\s+/i,""),w=p.toLowerCase().match(/^[a-z]+/);if(w&&NUMW[w[0]]!==undefined&&/^[A-Za-z]+$/.test(p.split(/\s/)[0]))return NUMW[w[0]];var m=p.replace(/−/g,"-").replace(/,(?=\d{3})/g,"").match(/^[-]?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;}
 var KEEPSETS=[["Answer A","Answer B","They would score the same"],["Include","Revise","Exclude"]];
-var NEUTRAL=/^(they (would )?(are |score |move |have )?(the same|equally)|they would score the same|it (stays|is) (the same|unchanged|not affected)|it does not change|it has no effect|both|neither|no net|no change|nothing changes|none change|it depends|all three equally|it is impossible to tell|there is no|only |the same|no difference)/i;
+var NEUTRAL=/^(all of the above|none of the above|they (would )?(are |score |move |have )?(the same|equally)|they would score the same|it (stays|is) (the same|unchanged|not affected)|it does not change|it has no effect|both|neither|no net|no change|nothing changes|none change|it depends|all three equally|it is impossible to tell|there is no|only |the same|no difference)/i;
 function orderOpts(opts,fixed){var ord=opts.map(function(_,i){return i;});
- if(opts.length>1&&opts.every(function(o){return !isNaN(numOf(o));}))return ord.sort(function(x,y){return numOf(opts[x])-numOf(opts[y]);});
+ var numeric=NarajosOptionOrder.natural(opts);if(numeric)return numeric;
  var re=/^(.*?)\s*(\d+|[A-Z])$/,ms=opts.map(function(o){return plainTxt(o).match(re);});
  if(opts.length>1&&ms.every(function(m){return m&&m[1]===ms[0][1]&&m[1].split(" ").length<=3;})){return ord.sort(function(x,y){var u=ms[x][2],v=ms[y][2];return /\d/.test(u)&&/\d/.test(v)?(+u)-(+v):u<v?-1:u>v?1:0;});}
  var fw=opts.map(function(o){var w=plainTxt(o).split(/\s+/);return w.length<=4?w[0].toLowerCase().replace(/s$/,""):null;});
  if(opts.length>1&&fw.every(function(w){return w&&w===fw[0];})&&/^(line|tube|cell|graph|curve|point|stage|sample|plant|answer|student|species|population|person|group|site|pond|field|area|organism|bacterium|culture|dish|plate|solution|day|week|year|row|column|band|lane|child|mother|father|parent)$/.test(fw[0]))return ord.sort(function(x,y){return plainTxt(opts[x]).localeCompare(plainTxt(opts[y]),undefined,{numeric:true});});
  if(fixed){var pl=opts.map(plainTxt);if(KEEPSETS.some(function(k){return k.length===pl.length&&k.every(function(x,i){return x===pl[i];});}))return ord;
   var neu=ord.filter(function(i){return NEUTRAL.test(pl[i]);}),rest=ord.filter(function(i){return !NEUTRAL.test(pl[i]);});
-  return shuffle(rest).concat(neu);}
- return shuffle(ord);}
+  var numericRest=NarajosOptionOrder.natural(rest.map(function(i){return opts[i];}));
+  return (numericRest?numericRest.map(function(i){return rest[i];}):shuffle(rest)).concat(neu);}
+ return NarajosOptionOrder.order(opts,function(){return shuffle(ord);});}
 function say(m){var l=$("#live");l.textContent="";setTimeout(function(){l.textContent=m;},50);}
 function bar(m,n,label,hide){var pct=n?Math.round(m/n*100):0;
  return hide?'<span class="bar" aria-hidden="true"><span style="width:'+pct+'%"></span></span>'
@@ -4669,6 +4670,24 @@ function simLink(topic,concept,group){
  var l=SIM_LINKS[topic+'/'+concept+'/'+group]; if(!l)return '';
  return '<p class="sim-link">'+l.map(function(x){return '<a href="'+SIM_BASE+x[0]+'">Open '+x[1]+' in the simulation →</a>';}).join(' <span aria-hidden="true">·</span> ')+'</p>';
 }
+/* A note group taught as numbered steps instead of plain paragraphs. Key: topic/concept/note group. */
+var NOTE_STEPS={
+ 'a6/resting/1':{title:'How the resting potential is established and maintained',
+  intro:'The inside of the axon becomes negative because positive ions leave it. Two proteins in the axon membrane cause this.',
+  steps:[
+   ['The pump moves ions.','The <b>sodium–potassium pump</b> uses ATP to <b>actively transport</b> 3 Na⁺ out of the axon for every 2 K⁺ in.'],
+   ['This creates two concentration gradients.','There is now a higher concentration of Na⁺ outside the axon and a higher concentration of K⁺ inside.'],
+   ['The membrane is more permeable to K⁺ than to Na⁺.','Many K⁺ channels are always open. The voltage-gated Na⁺ channels are closed.'],
+   ['K⁺ diffuses out.','K⁺ moves down its concentration gradient through the open K⁺ channels. Very little Na⁺ can diffuse in.'],
+   ['The inside becomes negative.','Each K⁺ that leaves takes a positive charge with it, so the inside becomes negative compared with the outside.'],
+   ['The membrane potential settles.','The negative inside attracts K⁺ back. This slows the net movement of K⁺ out, and the membrane potential settles at about <b>−70 mV</b>. This is the <b>resting potential</b>.'],
+   ['The pump maintains the gradients.','The pump keeps working, so the two gradients do not run down.']],
+  end:'<b>In the exam:</b> write “sodium ions” and “potassium ions”, or Na⁺ and K⁺. Do not write only “sodium” or “potassium”.'}
+};
+function noteSteps(key){
+ var s=NOTE_STEPS[key];if(!s)return '';
+ return '<h3>'+s.title+'</h3><p>'+rich(s.intro)+'</p><ol class="note-steps">'+s.steps.map(function(x){return '<li><strong>'+rich(x[0])+'</strong> '+rich(x[1])+'</li>';}).join('')+'</ol><p>'+rich(s.end)+'</p>';
+}
 function catchupChunks(notes,synapse,topic,concept){
  if(topic==='a6'&&concept==='sliding2'){
   var muscleFigure=function(group){return muscleCatchupFigures(topic,concept,group);};
@@ -4720,7 +4739,7 @@ function catchupChunks(notes,synapse,topic,concept){
  }
  var h='';
  for(var i=0;i<notes.length;i+=2){
-  h+='<div class="companion-chunk">'+notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
+  h+='<div class="companion-chunk">'+(noteSteps(topic+'/'+concept+'/'+i/2)||notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join(''))+
    (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,i/2):'')+
    (window.ALevelLessonPhotos?window.ALevelLessonPhotos.render(topic,concept,i/2):'')+
    ((window.ALevelCompactCells&&window.ALevelCompactCells.render(topic,concept,i/2))||(window.ALevelCompactLungs&&window.ALevelCompactLungs.render(topic,concept,i/2))||(window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,i/2):''))+

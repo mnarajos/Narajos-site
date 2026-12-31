@@ -22,4 +22,5 @@ for (const [from,to] of [
  ['Reject: “hydrolyses” hydrogen bonds.','Say “breaks hydrogen bonds”; hydrolysis breaks covalent bonds using water.'],
  ['Reject: DNA polymerase joins the bases.','Phosphodiester bonds join nucleotides within a strand.']
 ]) { html=rep(html,from,to); js=rep(js,from,to); }
+html=html.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href="[^"]*">)A-level Biology/,'$1OCR Biology A');
 const files={'index.html':html,'marking.js':js};if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);}else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);}console.log('OCR replication practice '+(process.argv.includes('--verify')?'verified':'copied')+'.');

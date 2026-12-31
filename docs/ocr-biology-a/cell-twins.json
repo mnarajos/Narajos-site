@@ -3218,6 +3218,36 @@
       "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
       "ocr": "e2bade0a95e24ea8f98ac4954939b792ab582d27f35daaca30cea7cc2df111d1",
       "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
+      "ocr": "d148aa4d192a131744d6af5e6e5125aab1570de7bcbba27d40824fdb26fe8397",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
+      "ocr": "08c65b8c800101c71584255dda3578464d054b8555abc356e51fdb3fe4ad60c3",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
+      "ocr": "c52128d16ad6bfc40c911ce4cc2383ca02365f9f1df3f1772063b2ccd334a5c0",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
+      "ocr": "5e68b655ca23b663f665fce5c801729d575d80602270e2eca7bc2e3ae5cb5ccb",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
+      "ocr": "c1be563b6ead53ce5198621a7e9bc45f6405810d69b8a9cbba1a26d1cd301cd2",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     }
   ]
 }
