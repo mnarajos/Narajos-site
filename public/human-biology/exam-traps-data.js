@@ -398,7 +398,7 @@ window.HumanExamTraps = {
  ],
  "f170/4.1.5": [
   {
-   "exam": "A virus is not a cell. Give one feature of all living cells that a virus does not have.",
+   "exam": "State one structure found in a bacterial cell but absent from a virus particle.",
    "marks": 1,
    "pupil": "A virus does not have a nucleus.",
    "ask": "Which answer gains the mark?",
@@ -410,14 +410,14 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "Bacteria are living cells with no nucleus, so a nucleus is not a feature of all living cells.",
+    "A bacterium also lacks a nucleus.",
     null,
     "A virus does have genetic material: DNA or RNA.",
-    "Bacteria are living cells with no mitochondria, so this is not a feature of all living cells."
+    "A bacterium also lacks mitochondria."
    ],
-   "hint": "The feature must be found in bacterial cells as well as in human cells.",
-   "why": "‘All living cells’ includes bacteria. Bacteria have ribosomes, cytoplasm and a cell surface membrane, but no nucleus.",
-   "write": "Ribosomes. (Or: cytoplasm, or a cell surface membrane.)",
+   "hint": "Think about where a bacterium makes its proteins.",
+   "why": "A bacterium has ribosomes in its cytoplasm. A virus particle has neither structure.",
+   "write": "Ribosomes. Cytoplasm is another valid answer.",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: nucleus and mitochondria are not accepted, because not all living cells have them."
   }
  ],
