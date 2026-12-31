@@ -1,3 +1,4 @@
+import "./option-order.js";
 /* The GCSE B4 pilot reuses its authored catch-up lesson. Its extra task state
  * is stored inside the existing lesson record; other journeys remain unchanged. */
 
@@ -235,7 +236,7 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
     const options = [...q.options];
     const shift = [...id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
     options.splice((shift + active - 1) % (options.length + 1), 0, {label: q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = el("label"), input = el("input");
       input.type = "radio";
       input.name = "answer";
