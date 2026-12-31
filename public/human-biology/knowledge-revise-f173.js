@@ -14,6 +14,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.5.1.titration#") ? {catchup: "3.5.1.titration"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -256,6 +257,85 @@
     explain: "Moles of alkali = ⟦20.0|1000⟧ × 0.100 = 0.00200. Moles of acid are the same, so concentration = ⟦0.00200|0.0250⟧ = 0.0800 mol/dm³.",
     misconception: "Using 25.0 cm³ for the alkali and 20.0 cm³ for the acid gives 0.125.",
     hintCue: "Find moles of alkali first, then divide by the acid volume in dm³." });
+
+  X("titre-delivered", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "The burette reads 3.65 cm³ before a titration and 21.90 cm³ at the endpoint. Calculate the titre in cm³.",
+    correct: 18.25,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "18.25 cm³",
+    explain: "Subtract the starting reading from the final reading: 21.90 − 3.65 = 18.25 cm³.",
+    misconception: "The final reading alone is the titre only if the burette started at zero.",
+    hintCue: "Which volume was delivered between the two readings?"
+  });
+  X("titre-concordant", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A rough titre is 20.80 cm³. The accurate runs give 20.25, 20.35 and 20.65 cm³. Use runs within 0.10 cm³ of each other. Calculate their mean titre in cm³.",
+    correct: 20.3,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "20.30 cm³",
+    explain: "20.25 and 20.35 differ by 0.10. Their mean is (20.25 + 20.35) ÷ 2 = 20.30 cm³.",
+    misconception: "The rough run locates the endpoint. The 20.65 reading lies outside the stated range.",
+    hintCue: "Which two accurate runs meet the agreement criterion?"
+  });
+  X("titre-ratio", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A 10.0 cm³ acid sample reacts with 12.0 cm³ of 0.200 mol/dm³ alkali. Two moles of alkali react with each mole of acid. Calculate the acid concentration in mol/dm³.",
+    correct: 0.12,
+    tolerance: 0.0001,
+    answerUnit: "mol/dm³",
+    model: "0.120 mol/dm³",
+    explain: "The alkali supplies 0.0120 × 0.200 = 0.00240 mol. The acid contains half as many moles. Dividing 0.00120 mol by 0.0100 dm³ gives 0.120 mol/dm³.",
+    misconception: "Applying a 1:1 ratio doubles the calculated acid concentration.",
+    hintCue: "How many moles of acid react with the measured alkali?"
+  });
+  X("titre-overshoot", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student adds excess standard alkali to an acid sample and uses this titre to calculate the acid concentration. Explain how this affects the calculated concentration.",
+    markPoints: ["The recorded alkali volume exceeds the volume needed to react with the acid.", "The calculation assigns too many moles to the fixed acid sample, so its estimated concentration is too high."],
+    model: "The excess volume makes the calculation overestimate the alkali that reacted. This overestimates the acid moles in the pipetted volume and gives too high a concentration.",
+    explain: "Trace the effect from volume through moles to concentration.",
+    misconception: "The acid concentration in the original sample has not changed.",
+    hintCue: "Does all the delivered alkali react with acid?"
+  });
+  X("titre-colour", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A red sample masks the indicator colour. Justify using a calibrated pH meter to locate the endpoint.",
+    markPoints: ["The sample colour obscures the indicator change.", "A meter measures pH independently of colour; the rapid change in pH identifies the endpoint region."],
+    model: "The red sample makes the indicator change difficult to judge. Meter readings reveal the steep change in pH even when the colour is obscured.",
+    explain: "Connect the sample property to the measurement the instrument makes.",
+    misconception: "A pH of 7 is not a universal endpoint.",
+    hintCue: "Which measured change remains detectable?"
+  });
+  X("titre-curve", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The pH readings after adding 14, 15, 16 and 17 cm³ of alkali are 4.3, 4.8, 9.1 and 9.5 respectively. Interpret the readings to locate the endpoint interval. Explain how to narrow it on a repeat.",
+    markPoints: ["The steepest rise occurs between 15 and 16 cm³.", "Take pH readings after smaller additions in that interval."],
+    model: "The pH rises by 4.3 between 15 and 16 cm³. On a repeat, add smaller volumes and record pH more frequently within that range.",
+    explain: "The readings bracket the steep rise. They do not give an exact endpoint volume.",
+    misconception: "A higher final pH does not make 17 cm³ the endpoint.",
+    hintCue: "Compare changes between adjacent readings."
+  });
+  X("titre-thermal", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "During a neutralisation, the temperature rises as titrant is added and then falls. Explain how the temperature pattern can help locate the endpoint in an opaque sample.",
+    markPoints: ["The peak or change from rising to falling temperature indicates the endpoint region in these data.", "A temperature reading does not depend on seeing an indicator change."],
+    model: "Locate the volume near the temperature peak, where the rising trend changes. A thermometer can follow this change in an opaque mixture.",
+    explain: "Compare the direction of change with the volume added.",
+    misconception: "A single high temperature without its associated volume or neighbouring readings cannot establish an endpoint.",
+    hintCue: "Where does the trend change?"
+  });
+  X("titre-auto", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory will titrate many similar samples. Compare using an autotitrator with judging each indicator endpoint by eye.",
+    markPoints: ["The autotitrator dispenses titrant and detects the endpoint using an instrument, reducing differences between observers.", "It requires calibration or has a higher equipment cost; visual titration uses simpler equipment."],
+    model: "An autotitrator can apply the same endpoint criterion throughout the batch. It costs more and needs calibration. With a visual indicator, staff judge the colour change themselves.",
+    explain: "A useful comparison links the method to a consequence for repeated measurements.",
+    misconception: "Consistent results can still be biased if the instrument is poorly calibrated.",
+    hintCue: "Who or what decides when the endpoint has been reached?"
+  });
 
   // ---- Ions, strips and colorimetry (specification 3.1, 3.2.1, 3.5.2); taught in the four lessons added 21 Dec
   S("a3-cation-ammonium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M",
