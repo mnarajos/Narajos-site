@@ -131,21 +131,21 @@
     model: "The retina needs vitamin A to make the pigment in rod cells. With less pigment, rods are less sensitive to weak light, so the difficulty is most noticeable at dusk.",
     explain: "The light conditions help link the symptom to the affected cells.", misconception: "The symptom alone would not establish vitamin A deficiency.", hintCue: "Which retinal cells work in dim light?" });
   X("a2-folate-timing", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
-    type: "written", stem: "Why can folic acid taken before pregnancy lower the chance of spina bifida?",
+    type: "written", stem: "Explain how folic acid taken before pregnancy can lower the chance of spina bifida.",
     markPoints: ["Folate supports cell division when the neural tube is forming and closing.", "Closure happens early, so taking folic acid beforehand can make folate available during that stage."],
     markNotes: [{accept: ["folate supports early development and closure of the neural tube"], notEnough: ["the baby needs vitamins"]},
       {accept: ["the neural tube closes before some people know they are pregnant"], notEnough: ["earlier is always better"]}],
     model: "Cells divide as the neural tube forms and closes early in pregnancy. Taking folic acid before pregnancy helps supply folate at that time and reduces the risk of incomplete closure.",
     explain: "Timing matters because the tube closes early in development.", misconception: "Lower risk does not mean every case of spina bifida can be prevented.", hintCue: "When does the structure affected in spina bifida develop?" });
   X("a2-oedema", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
-    type: "written", stem: "A child with kwashiorkor has lost muscle but their body mass has hardly changed. How could swelling explain the measurements?",
+    type: "written", stem: "A child with kwashiorkor has lost muscle but their body mass has hardly changed. Explain how swelling could account for these measurements.",
     markPoints: ["Oedema means extra fluid has collected in the tissues.", "The extra fluid adds mass and can mask the loss of muscle."],
     markNotes: [{accept: ["the swollen tissues contain retained water"], notEnough: ["the child looks bigger"]},
       {accept: ["fluid gain offsets tissue loss on the scales"], notEnough: ["the scales are inaccurate"]}],
     model: "Fluid collects in the tissues in kwashiorkor. Its mass can offset the mass of muscle lost, so a similar body mass can hide worsening malnutrition.",
     explain: "A scale measures the combined mass of tissues and body water.", misconception: "Swelling alone does not show that muscle has grown.", hintCue: "What else contributes to body mass besides muscle?" });
   X("a2-iron-oxygen", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
-    type: "written", stem: "A person with iron-deficiency anaemia breathes normally at rest. Why can their blood still carry less oxygen than before?",
+    type: "written", stem: "A person with iron-deficiency anaemia breathes normally at rest. Explain why their blood can still carry less oxygen.",
     markPoints: ["Iron is needed to make haemoglobin, so a shortage can reduce the amount of haemoglobin in the blood.", "Less haemoglobin is available to bind and carry oxygen."],
     markNotes: [{accept: ["the blood contains less haemoglobin because iron is in short supply"], notEnough: ["the blood is weak"]},
       {accept: ["there are fewer haemoglobin binding sites for oxygen"], notEnough: ["less air enters the lungs"]}],
