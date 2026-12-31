@@ -32,6 +32,9 @@ try{
    for(const H of [true,false]){
     const qs=set.q.map(q=>q.tier==='H'&&!H?q.f:q);assert(qs.every(Boolean),`${id} ${set.id}: every Higher-only question has a Foundation partner`);
     const total=qs.reduce((n,q)=>n+q.parts.reduce((m,p)=>m+(p.marks||1),0),0);assert.equal(total,30,`${id} set ${set.id} ${H?'Higher':'Foundation'} is 30 marks`);
+    // The mix of marks follows the GCSE papers: about 40% recall, 40% application, 20% analysis and evaluation.
+    const mix=[0,0,0,0];qs.forEach(q=>q.parts.forEach(p=>{assert([1,2,3].includes(p.ao),`${q.id}: assessment objective`);mix[p.ao]+=p.marks||1;}));
+    assert(mix[1]>=9&&mix[1]<=13&&mix[2]>=10&&mix[2]<=14&&mix[3]>=5&&mix[3]<=8,`${id} set ${set.id} ${H?'Higher':'Foundation'} mix of marks is ${mix.slice(1).join(' : ')}`);
     for(const q of qs){assert(M.lessons.some(l=>l[0]===q.l),`${q.id}: lesson ${q.l} is listed`);assert(q.tip,`${q.id}: has a next-time line`);
      if(!H)assert.notEqual(q.l,'limitht',`${q.id}: Foundation has no Higher-only lesson`);
      for(const p of q.parts){assert(['recall','practical','calc','graph','apply'].includes(p.skill),`${q.id}: skill`);
