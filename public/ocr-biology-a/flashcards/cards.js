@@ -25,6 +25,11 @@ window.OcrFlashcards = {
           "id": "exchange-and-ventilation",
           "label": "Ventilation and spirometry",
           "learn": "/ocr-biology-a/module3/ventilation/"
+        },
+        {
+          "id": "mammalian-exchange",
+          "label": "Mammalian exchange surfaces",
+          "learn": "/ocr-biology-a/module3/lungs/"
         }
       ]
     },
@@ -1377,6 +1382,66 @@ window.OcrFlashcards = {
       [
         "The number of breaths taken per minute.",
         "breathing rate",
+        []
+      ]
+    ],
+    "mammalian-exchange": [
+      [
+        "The main tube leading from the throat towards the lungs.",
+        "trachea",
+        []
+      ],
+      [
+        "A firm, flexible tissue. It supports body parts and can cushion joints.",
+        "cartilage",
+        []
+      ],
+      [
+        "A large airway that branches from the main airway and leads into a lung.",
+        "bronchus",
+        []
+      ],
+      [
+        "A small branching airway inside a lung.",
+        "bronchiole",
+        []
+      ],
+      [
+        "An air sac in the lungs where gas exchange takes place",
+        "alveolus",
+        [
+          "alveoli"
+        ],
+        1
+      ],
+      [
+        "A layer of cells that covers a surface or lines a cavity.",
+        "epithelium",
+        []
+      ],
+      [
+        "A specialised epithelial cell that releases mucus.",
+        "goblet cell",
+        []
+      ],
+      [
+        "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
+        "ciliated epithelium",
+        []
+      ],
+      [
+        "A microscopic hair-like projection on a cell; cilia in the airways move mucus.",
+        "cilium",
+        []
+      ],
+      [
+        "Involuntary muscle found in the walls of organs and tubes.",
+        "smooth muscle",
+        []
+      ],
+      [
+        "A fibre that can stretch and recoil.",
+        "elastic fibre",
         []
       ]
     ]

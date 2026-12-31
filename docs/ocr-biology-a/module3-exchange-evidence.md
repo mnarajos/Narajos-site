@@ -8,3 +8,9 @@ Status: preparation for the hidden OCR course, not a finished lesson or an appro
 - [H420/01 June 2025 mark scheme, Q21(a)(ii)](https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf) accepts tracheoles/tracheae supplying oxygen directly to tissues and allows tracheal fluid for trachea in that question.
 
 The copied dissection source has no existing Challenge set; a new seven-task set must be authored and checked. The fish lesson links to the whole haemoglobin-and-fish independent-practice page, whose source is copied with it; its navigation and progress storage need OCR adaptation. The four lessons remain in preparation and must be checked in full against the evidence and the pilot review before another PR is opened.
+
+## Preparation notes
+
+- The mammalian draft keeps the AQA lungs bank and seven Challenge tasks, its airway/barrier diagrams, its source lung micrograph and its emphysema photo question. Three OCR tissue questions and nine Learn cards have been added. SCI-1846–1851 are new OCR-only meanings; five existing meanings have been tagged for OCR. The new meanings and cards require independent review before release.
+- The source lesson links to a curated external ventilation video. Its source link is preserved in the pinned AQA `lesson-hub.js`; the video has not yet been checked or added to the OCR draft. Claude owns lesson icons and the Module 3 breadcrumb mapping.
+- Fish, insects and dissection are still in source-copy and content-preparation form. The preparation branch is not the requested section PR and must not be treated as complete.

@@ -2360,6 +2360,10 @@
     }
   ],
   "sourceFiles": {
+    "public/alevel/catchup-compact-lungs.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-compact-lungs.js",
+      "sha256": "62c9f50b01aab50f43d22e5031e6448914fa316ac0fca4002721b7469a58c157"
+    },
     "public/alevel/independent-practice/haemoglobin-evidence/index.html": {
       "copy": "data/ocr-biology-a/module3/source-code/alevel/independent-practice/haemoglobin-evidence/index.html",
       "sha256": "feb8634301cc532dcc3dd6e9732b384b858a8aeb4ac9108bc51d3b94883a1565"

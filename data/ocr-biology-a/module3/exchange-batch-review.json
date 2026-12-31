@@ -7,10 +7,8 @@
       "concept": {
         "id": "lungs",
         "title": "The human gas exchange system",
-        "spec": "OCR Biology A H420 3.1.1",
-        "needs": [
-          "sav"
-        ],
+        "spec": "OCR H420 3.1.1(c,h)",
+        "needs": [],
         "key": [
           "Air passes down the <b>trachea</b>, into two <b>bronchi</b>, then into narrower <b>bronchioles</b>, and finally into millions of <b>alveoli</b>.",
           "The <b>alveolar epithelium</b> is made of thin, flattened cells, one cell thick. Each alveolus is surrounded by a network of capillaries whose <b>endothelium</b> is also one cell thick.",
@@ -346,6 +344,63 @@
           "hintPrompt": "Say what changes in the exchange surface and what that does to diffusion. Write slower, not less, when you describe the rate.",
           "noAnswerHints": true,
           "nomnem": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which tissue supports the trachea and helps prevent it collapsing?",
+          "opts": [
+            "Cartilage",
+            "Goblet cells",
+            "Smooth muscle",
+            "Capillary endothelium"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Goblet cells secrete mucus.",
+            "Smooth muscle changes airway diameter.",
+            "Capillary endothelium lines blood capillaries."
+          ],
+          "why": "Cartilage supports the trachea."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What is the function of cilia in the airways?",
+          "opts": [
+            "Move mucus towards the throat",
+            "Secrete mucus",
+            "Transport oxygen in the blood",
+            "Contract to narrow bronchioles"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Goblet cells secrete mucus.",
+            "Oxygen is carried in the blood, not by cilia.",
+            "Smooth muscle changes the airway diameter."
+          ],
+          "why": "Cilia move mucus and trapped material towards the throat."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which structure contains goblet cells?",
+          "opts": [
+            "Trachea",
+            "Alveolus",
+            "Alveolar capillary",
+            "Red blood cell"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Alveoli do not contain goblet cells.",
+            "A capillary is a blood vessel.",
+            "A red blood cell carries respiratory gases."
+          ],
+          "why": "Goblet cells are present in the trachea."
         }
       ],
       "photoQuestions": [

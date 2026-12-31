@@ -184,6 +184,95 @@
       "answer": "breathing rate",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "mammal-trachea",
+      "answer": "trachea",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cartilage",
+      "answer": "cartilage",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchus",
+      "answer": "bronchus",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchiole",
+      "answer": "bronchiole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "alveolus",
+      "answer": "alveolus",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "sourceCard": "a3-5"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "epithelium",
+      "answer": "epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "goblet-cell",
+      "answer": "goblet cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "ciliated-epithelium",
+      "answer": "ciliated epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cilium",
+      "answer": "cilium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "smooth-muscle",
+      "answer": "smooth muscle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "elastic-fibre",
+      "answer": "elastic fibre",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
     }
   ]
 }

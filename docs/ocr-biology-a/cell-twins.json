@@ -1564,6 +1564,32 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-lungs",
+      "aqaConcept": "lungs",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/lungs/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/lungs/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/lungs/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/lungs/revise/index.html",
+        "public/ocr-biology-a/module3/lungs/revise/questions.js",
+        "public/ocr-biology-a/module3/lungs/revise/photos.js",
+        "public/ocr-biology-a/module3/lungs/learn.js",
+        "public/ocr-biology-a/module3/lungs/vocabulary.js",
+        "public/ocr-biology-a/module3/lungs/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [

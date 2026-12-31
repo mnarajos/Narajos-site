@@ -2664,7 +2664,8 @@
       "definition": "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
       "subject": "Biology",
       "courses": [
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -6669,7 +6670,8 @@
       "definition": "A specialised epithelial cell that releases mucus.",
       "subject": "Biology",
       "courses": [
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -19196,7 +19198,8 @@
       "courses": [
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -21067,7 +21070,8 @@
       "courses": [
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -25680,7 +25684,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content; https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
@@ -26808,6 +26813,90 @@
       "term": "breathing rate",
       "sense": "OCR A-level Biology",
       "definition": "The number of breaths taken per minute.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1846",
+      "term": "cartilage",
+      "sense": "OCR A-level Biology",
+      "definition": "A firm, flexible tissue. It supports body parts and can cushion joints.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1847",
+      "term": "bronchus",
+      "sense": "OCR A-level Biology",
+      "definition": "A large airway that branches from the main airway and leads into a lung.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1848",
+      "term": "bronchiole",
+      "sense": "OCR A-level Biology",
+      "definition": "A small branching airway inside a lung.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1849",
+      "term": "epithelium",
+      "sense": "OCR A-level Biology",
+      "definition": "A layer of cells that covers a surface or lines a cavity.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1850",
+      "term": "smooth muscle",
+      "sense": "OCR A-level Biology",
+      "definition": "Involuntary muscle found in the walls of organs and tubes.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1851",
+      "term": "elastic fibre",
+      "sense": "OCR A-level Biology",
+      "definition": "A fibre that can stretch and recoil.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

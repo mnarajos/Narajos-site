@@ -199,7 +199,18 @@
     "SCI-1842",
     "SCI-1843",
     "SCI-1844",
-    "SCI-1845"
+    "SCI-1845",
+    "SCI-1468",
+    "SCI-1846",
+    "SCI-1847",
+    "SCI-1848",
+    "SCI-1345",
+    "SCI-1849",
+    "SCI-0401",
+    "SCI-0162",
+    "SCI-1756",
+    "SCI-1850",
+    "SCI-1851"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -709,6 +720,78 @@
       "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
       "lessonId": "breathing-rate",
       "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1468",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "mammal-trachea",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1846",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cartilage",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1847",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchus",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1848",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchiole",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1345",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "alveolus",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1849",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "epithelium",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-0401",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "goblet-cell",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-0162",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "ciliated-epithelium",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1756",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cilium",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1850",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "smooth-muscle",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1851",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "elastic-fibre",
+      "evidence": "OCR H420 specification 3.1.1(c)",
       "new": true
     }
   ]
