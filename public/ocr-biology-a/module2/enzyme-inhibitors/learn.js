@@ -78,28 +78,28 @@ window.OcrLearn = {
       "title": "Medicines and poisons",
       "text": [
         "Many medicines are enzyme inhibitors. <b>Statins</b> inhibit an enzyme that is used to make cholesterol.",
-        "Some poisons are inhibitors too. <b>Cyanide</b> inhibits an enzyme in the mitochondria that is needed for aerobic respiration."
+        "Some poisons are inhibitors too. <b>Cyanide</b> inhibits an enzyme in the mitochondria that is needed for aerobic respiration, so cells make much less ATP."
       ],
       "question": {
-        "ask": "Cyanide stops aerobic respiration in cells. What is the most direct effect?",
-        "hint": "What does respiration produce for the cell?",
-        "why": "The mitochondria can no longer make ATP by aerobic respiration, so active processes stop.",
+        "ask": "Cyanide does not bind to the active site of its enzyme. What happens if more substrate is added?",
+        "hint": "Is the inhibitor competing with the substrate for the same place?",
+        "why": "Cyanide is a non-competitive inhibitor. It does not compete with the substrate, so more substrate does not reduce its effect.",
         "options": [
           {
-            "text": "Much less ATP is made",
+            "text": "The enzyme stays inhibited",
             "right": true
           },
           {
-            "text": "Much more oxygen is used",
-            "why": "Oxygen use falls, because the enzyme that uses it is inhibited."
+            "text": "The rate returns to normal",
+            "why": "This happens with a competitive inhibitor, because the substrate can outcompete it for the active site."
           },
           {
-            "text": "Much less oxygen is breathed in",
-            "why": "Cyanide acts on an enzyme in the cells. It does not block the lungs."
+            "text": "The substrate replaces the cyanide",
+            "why": "Cyanide is not in the active site, so the substrate cannot take its place."
           },
           {
-            "text": "Much more glucose is made",
-            "why": "Respiration uses glucose. It does not make it."
+            "text": "The enzyme is used up faster",
+            "why": "An enzyme is not used up in a reaction."
           }
         ]
       }
