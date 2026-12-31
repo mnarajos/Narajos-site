@@ -196,7 +196,7 @@
       if (at < value.length) parts.push(value.slice(at));
     } else parts = allParts(value);
     if (!parts || !parts.some(function (p) { return typeof p !== 'string'; })) return false;
-    var look = getComputedStyle(text), size = parseFloat(look.fontSize) || 16, small = size * .88;
+    var look = getComputedStyle(text), size = parseFloat(look.fontSize) || 16, small = size; /* full size, so it stays readable on a narrow phone */
     var x = parseFloat(text.getAttribute('x')) || 0, y = parseFloat(text.getAttribute('y')) || 0;
     pen = pen || document.createElement('canvas').getContext('2d');
     function wide(s, px) { pen.font = look.fontWeight + ' ' + px + 'px ' + look.fontFamily; return pen.measureText(s).width; }
@@ -208,7 +208,7 @@
     var gap = size * .28, total = parts.reduce(function (sum, p) { return sum + p.w; }, gap * (parts.length - 1));
     var left = look.textAnchor === 'middle' ? x - total / 2 : look.textAnchor === 'end' ? x - total : x;
     var group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    if (text.getAttribute('class')) group.setAttribute('class', text.getAttribute('class'));
+    group.setAttribute('class', ((text.getAttribute('class') || '') + ' frac-drawn').trim());
     function put(s, px, cx, cy, anchor) {
       var t = text.cloneNode(false);
       t.removeAttribute('id'); t.setAttribute('x', cx.toFixed(1)); t.setAttribute('y', cy.toFixed(1));
@@ -218,12 +218,12 @@
     parts.forEach(function (p) {
       if (p.s) put(p.s, size, left, y, 'start');
       else {
-        put(p.n, small, left + p.w / 2, y - size * .5, 'middle');
+        put(p.n, small, left + p.w / 2, y - size * .54, 'middle');
         var bar = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         bar.setAttribute('d', 'M' + left.toFixed(1) + ' ' + (y - size * .3).toFixed(1) + 'h' + p.w.toFixed(1));
         bar.setAttribute('class', 'frac-bar'); bar.style.stroke = look.fill; bar.style.strokeWidth = '1.5'; bar.style.fill = 'none';
         group.appendChild(bar);
-        put(p.d, small, left + p.w / 2, y + size * .56, 'middle');
+        put(p.d, small, left + p.w / 2, y + size * .64, 'middle');
       }
       left += p.w + gap;
     });
