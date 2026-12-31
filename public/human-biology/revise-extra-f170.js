@@ -137,7 +137,7 @@
     id: "f170-adult-tissue-renewal", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
     type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
     listTitle: "Replacing worn-out cells", tariffNote: "Credit a valid site and each of the two cell fates.",
-    stem: "Name one tissue that contains adult stem cells. Explain how its stem cells can keep replacing specialised cells throughout adult life.",
+    stem: "Identify one tissue that contains adult stem cells. Explain how its stem cells can keep replacing specialised cells throughout adult life.",
     markPoints: ["A suitable site is bone marrow, skin or the lining of the intestine.",
       "Some descendants remain stem cells, maintaining a supply of cells that can divide.",
       "Other descendants differentiate into specialised cells that replace those lost from the tissue."],
