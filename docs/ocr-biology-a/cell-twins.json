@@ -3224,6 +3224,192 @@
       "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
       "ocr": "a4148a04f4d37db24703cf8e5eaa9d5d251fe94cd2ab29272b7a88970e14ec9d",
       "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
+      "ocr": "50b8464e0f2fa595978f3538c4791fe2ed042fc2d4f67c0c05a8e34a3f0aa6d9",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
+      "ocr": "5668f13e5b2e93642c446c87447b55855acc274b3572f2fcaaeb4471d6752e80",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
+      "ocr": "d10d5ffa40bbe45c905f90e86082e9d3b550e3f087a56f0e9f88c93cf664b88b",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "51d8ae6843787b799325ce56423ebfebac2d0d7c2d318539731705f217caa3ce",
+      "ocr": "3d205a2e1134c27d3c2a45718431ee2ec9538d8c69c0adbbe67cddbc48b016ca",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "18a03f25d5abc878061d67fbef6dbff565cd63a75dd68dbb5a486f65626abc9b",
+      "ocr": "705b1804b9c16dedf36b36ea051687511637d399866ac5dfd1b82318dd99df02",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "a9a8614b7e4da45e2697ab7e9b2c738d0b156fa912a19b33713fdbd0fcb188b0",
+      "ocr": "107248a9aab49da1e90bb8e036112d3e8174cf1b1867eacf39d3d831f21ce1c7",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "3c84804d67032f60413a09f6b04ac75f88f2aff8d62fc75fd6b5c90cbced5f57",
+      "ocr": "55790d323cf2858ee103c4d050ef819bed2a483b0f3f5712ff1b2f5de6d4b390",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "69efacf349a848747ed3011bd98c98f034ab4b0b4d226f6dd8136c17974d946c",
+      "ocr": "413b2c226fefece579e3c6a049bd7d72a95003ce0b7f5ba0e97ff4b26afbb983",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "a9b417322830329ee4cb1a5db423ea4757a0097731a6f226b69cda526dcd0f96",
+      "ocr": "78ba66b40e400f55297307b2d241604f7d4f3ae29705c58bda084e03a16b0064",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "28a1440c058219343ec73240b85639ebe016c896e39387192582f656fa43de0b",
+      "ocr": "5e4ff9df7c8eeae484985bcc7cd22d1713c9bd94d140ed883f286c6313bc6c9b",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "676a74d9c83036538503a5c2acf7cc856d9933f8d9d223f43440c20f272a8ed5",
+      "ocr": "0602d172cfa86f0cf40c2f1ffd66713fc1cba1cd772a8a82dfa2f0901b71debd",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "7809de3449d3d65f145c5c61f246f1339059600954e509d8aa2073f13b9c3374",
+      "ocr": "82e77ab18f6b042312dd2b3b202da965291ee4d869e80bf088c4698840b8a78c",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "c757e6f60db70a7cbbda466f2f1b482c8addcfe6ae95c9fbd2929b2973a6d348",
+      "ocr": "c8857a840ef9d92669f920b2e5622110490cde4dc653a39fcdf6ddd39d138e9a",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "7ee135d379fa2fa5786a92b2783472624aa8799ea9208d97705909cdfde0f2e0",
+      "ocr": "67fecdfa35951f3b26e79b64b662f93a92223005d65e53ec98ee8f2b6fe3062e",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "f44c912f8d23496d81026006af0647cea81b8b1fa0a36c494ab7c3ce929a4781",
+      "ocr": "1ef979e634bf35f9156e8d9ddca3711de422b031ad5f911d40dfb5c427753768",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "01bd2c07aa2ddce45afd03adad8328381895bbeba2a2f94aa26c5932b48a5567",
+      "ocr": "b9dcd79fd4e6f49beebc58a14d55c0a2aa72556a0d225aa53b715c8e246a8f7e",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "03f01f38826b5508ae824e142d03c7dc72146c6c3574458fd9eab41a5d197d46",
+      "ocr": "c4c2f0d5b0adba876e3865e15fdb0fd5743c1a1827bac5780b229b630b2af10a",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "862c260f29251357ced90c03f862930e714623f758b08750397cfdb44e763daa",
+      "ocr": "bcd3f5439969d360be354ca3df6212f4fdba2d68f27ade57db23bbc9a0319877",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "f4f4c3363e4b54e6e692b5bee05ba27b8ed30a914c69ad95cfd1a9a24e529ca5",
+      "ocr": "e147ca9cbc12674e9f16641321b87c502ab7221e6722587327876fe8bd8ed677",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "4602cb4e73d752a5916b3df6ffd96f7ccddf873f7968bda3b6d135794977d215",
+      "ocr": "0bc9713cc98f79babc3d05662809b4c915874bd9f7b91ec2960e8979a06f1264",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "c97257199aeb78de78c3767096748a985a18e6673254dcc20868e0ebed4ecbb6",
+      "ocr": "90e5f060cebde8b18799325fdca9d710568988582f94c368872445aad7bde97f",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "7cce59cde827b635d3c9fe9296a083a3905b21b16598c85bc3477f48169adfcc",
+      "ocr": "70aa0f2c70be4080de6c0190bb87b2aef63798f800440254c811eaa30028cbd8",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "30a0c62930a40fe585f94c283c7bb721a34fe44db4ed1aad1d59a5c396ca3d25",
+      "ocr": "65af00e05fd1dfd1a2647d8ae49b340c78d077c337aeef6687f68fc823600a5c",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "6e4251e16a357c38a985701a88fd4d2667e046ef27449c96c9fb82337a200d6f",
+      "ocr": "0473d6bf113ad871b08fa893e7cfff78100d1cc667e047f9584299dde1f3f9ee",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "5ca4e9e43028d2e3c3a12d6b6cf2ea2966c0b0849eb59bce4c196e3c784aceec",
+      "ocr": "21c2546d587de59131c1f28e44dd43eb198043bf927867984a43b69031627e06",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "58220a2a80af355279dd5f9be0b2c1b906c2a6d9261822389357c6942e3139d5",
+      "ocr": "52903e4fb36e842aa3beda33d1c00def7755912fbe567a9123567f3532470aff",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "c6e28febd4cde7059dc9430491481dd861893dc72eb1b60b2365d24ea94ecc38",
+      "ocr": "3ad99c164a598f2d1347dc74c77f072bdd007a5091e12b0a7c6b5f78193a4532",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "776fcaeee56d02fadc48bc4147dc737d58f46421238d8d1375a14832e3e14bb4",
+      "ocr": "56cbf1e862d5b7729d09c79b6dec2acb98683cfaeec62156fc4268d5be1196b8",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
+      "ocr": "db859d222077a3cb70b6091ecf5172b93dac0cb3f7035356bb60e04287d0f3dc",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
+      "ocr": "6b80d658559c726eb5d3dfb065a70e72b41a0e6510f9b9dbe17d74c6403f415d",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
+      "ocr": "9c01c8a40f4c7692edaf3f6d74dd155d73c0f9521568179413b7b338d9ebb57c",
+      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
     }
   ]
 }
