@@ -157,14 +157,14 @@
           [["The colour of a test strip pad.", "Colour is a description, so it is qualitative."], ["The absorbance of a solution.", "Absorbance can take any value, so it is continuous."], ["The volume added from a burette.", "Volume can take any value, so it is continuous."]],
           "A count can only be a whole number, so it is discrete.", "Which is counted, not measured?"],
         ["i", "tables", "Tables and other records", [
-          "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. Record every reading to the same number of decimal places, matching the precision of the instrument.",
+          "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. For readings from the same instrument on the same setting, record the precision it supports. If it fails to take a reading, mark the entry as missing and note why. A zero means that zero was measured.",
           "Other formats suit other evidence. A labelled drawing or a photograph records what a slide looked like. A spreadsheet helps with calculations and graphs. A datalogger records many readings automatically over time."]],
         ["c", "heading", "Which column heading is written correctly?", "Volume of acid / cm³",
           [["Volume of acid (lots)", "A heading needs a unit, not a description."], ["cm³ only, with no name", "A heading needs the quantity as well as the unit."], ["Volume, with units in rows", "Units go in the heading, not in each row."]],
           "A heading gives the quantity and its unit.", "What two things does a heading need?"],
         ["w", "repeats", "Explain why every repeat reading is recorded, and not only the mean.",
           ["Repeats show how close together the readings are.", "An anomalous reading can be identified.", "The mean can be checked or recalculated."],
-          "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be calculated, and checked, without the anomaly.", "What could you not see from the mean alone?"]
+          "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be checked. Investigate an unusual reading before deciding whether there is evidence to exclude it.", "What could you not see from the mean alone?"]
       ] },
     { k: "f173/5.1.errors", p: "a1", t: "How are anomalies and errors recognised?",
       g: "Distinguish an anomalous result, random error and systematic error, and use the terms repeatable, accurate and valid.",
@@ -187,23 +187,25 @@
       ] },
     { k: "f174/3.2.2.liverjobs", p: "a3", t: "What does the liver do with fats, stores and toxins?",
       g: "Describe the liver's roles in fat metabolism, storage of nutrients and detoxification.",
-      h: ["The liver makes fatty acids and cholesterol.", "It stores glycogen, fat-soluble vitamins and iron.", "It makes ammonia, alcohol and drugs safe, and makes bile."],
+      h: ["The liver makes fatty acids and cholesterol.", "It stores glycogen, fat-soluble vitamins and iron.", "It converts ammonia to urea, metabolises alcohol and many medicines, and produces bile."],
       s: [
         ["i", "fats", "Fats and stores", [
           "When more carbohydrate is eaten than the body needs, the liver can convert the excess into fatty acids, which are stored as fat. The liver also makes cholesterol, which is needed for cell membranes and to make some hormones. Too much cholesterol in the blood raises the risk of heart disease.",
-          "The liver is a store. It keeps glucose as glycogen. It stores fat-soluble vitamins, such as vitamin A, and minerals, such as iron. Because these are stored and not quickly excreted, taking too much over time can be harmful."]],
+          "After a meal, liver cells can store glucose as glycogen. Between meals they can break down glycogen and release glucose into the blood.",
+          "The liver also stores fat-soluble vitamins, such as vitamin A, and minerals, such as iron. Stored iron can be used to make haemoglobin. Because these are stored and not quickly excreted, taking too much over time can be harmful."]],
         ["c", "store", "Which nutrient does the liver store for long periods?", "Vitamin A, which is fat-soluble.",
           [["Vitamin C, which is water-soluble.", "Water-soluble vitamins are not stored in large amounts."], ["Fibre, which is not digested.", "Fibre is not absorbed, so it is not stored."], ["Water, held in liver cells.", "The liver is not a water store."]],
           "Fat-soluble vitamins, such as vitamin A, are stored in the liver.", "Which vitamins dissolve in fat?"],
         ["i", "detox", "Detoxification and bile", [
-          "Detoxification means changing a harmful substance into a less harmful one. Ammonia, from the breakdown of excess amino acids, is toxic, and the liver converts it to urea. The liver breaks down alcohol and converts many drugs into products that are not toxic and can be excreted. This is why a dose of a medicine wears off.",
-          "The liver also removes worn-out red blood cells. Some of the products go into bile. Bile is made by the liver and passes into the small intestine, where it helps to digest fats."]],
+          "Detoxification means changing a harmful substance into a less harmful one. Ammonia, from the breakdown of excess amino acids, is toxic, and the liver converts it to urea. Liver enzymes break down alcohol. If alcohol enters the blood faster than it is removed, the amount in the body rises.",
+          "Liver enzymes also metabolise many medicines. Changing a drug can make it easier to excrete. Its products may still be active or harmful.",
+          "When old red blood cells are broken down, iron can be reused. A pigment from haemoglobin breakdown is removed in bile. Liver cells produce bile. Its salts break large fat droplets into smaller ones in the small intestine, giving lipase a larger surface area to act on."]],
         ["c", "ammonia", "What does the liver do with toxic ammonia?", "Converts it to urea.",
           [["Stores it as glycogen.", "Glycogen is a store of glucose."], ["Releases it into bile only.", "Ammonia is converted to urea, which leaves in urine."], ["Turns it into cholesterol.", "Cholesterol is not made from ammonia."]],
           "Urea is much less toxic than ammonia and is excreted by the kidneys.", "Which less harmful substance leaves in urine?"],
-        ["w", "liver-damage", "A person has severe liver damage. Suggest why a normal dose of a medicine could be harmful for them.",
-          ["The liver normally converts drugs to non-toxic products.", "A damaged liver does this more slowly.", "So the drug stays in the body for longer and builds up to a harmful level."],
-          "The liver normally converts drugs into non-toxic products. A damaged liver does this more slowly, so the medicine stays in the blood for longer and can build up to a harmful level.", "What does a healthy liver do to a drug?"]
+        ["w", "liver-damage", "The liver normally inactivates a medicine. Explain why its effects could last longer in someone with severe liver damage.",
+          ["Liver enzymes normally inactivate this medicine.", "Liver damage may slow its inactivation.", "The active medicine may remain in the blood for longer."],
+          "If liver damage slows inactivation, the active medicine may remain in the blood for longer, prolonging its effect.", "What does a healthy liver do to a drug?"]
       ] },
     { k: "f174/3.3.3.saltwater", p: "a3", t: "Why must salt and water be kept in balance?",
       g: "Explain why sodium chloride and water potential are controlled, and how salt intake and activity change a person's needs.",
