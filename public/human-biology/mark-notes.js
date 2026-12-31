@@ -405,7 +405,7 @@ var notes={
 "f171-malaria-anaemia-v2":[[["fewer red cells, so less haemoglobin"],["blood is damaged"]],
  [["less oxygen carried to tissues"],["tired"]]],
 "f171-wearable-records-v3":[[["frequent readings show trends between clinic visits"],["it is convenient"]],
- [["accuracy, fit, missing data or irregular use limit what it shows"],["it might be wrong (no reason)"]]],
+ [["The three gaps leave pulse unknown on those nights. A clear explanation of fit or sensor accuracy is also acceptable."],["The pulse was normal on the blank nights. No reading was recorded."]]],
 "f171-chronic-asthma-monitor-v3":[[["results can be compared over time"],["to check them"]],
  [["shows whether control or treatment response is changing"],["to see if they are better"]]],
 "phys-peakflow-technique-v2":[[["full breath in lets a maximal breath out"],["breathe in"]],
