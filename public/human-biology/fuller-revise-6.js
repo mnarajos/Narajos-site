@@ -7,6 +7,22 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 kit.add([
+w("f171-unstable-oximeter","4.1.goodpractice","apply","A pulse oximeter display fluctuates while a patient’s fingers are cold. A student records the highest number. Explain why that choice is unreliable and how to obtain a more dependable reading.",
+ [["The fluctuating values do not give a stable estimate of oxygen saturation.",["Cold fingers can give a poor signal."],["The highest number looks normal."]],
+  ["Repeat on a warm, still finger and wait for a stable display.",["Allow the hand to warm and record a settled reading."],["Use the highest of three values."]]],
+ "Cold fingers can give a poor signal. Selecting the highest value could overestimate saturation. Use a warm, still finger and wait until the displayed value settles.",
+ "The highest-of-three rule applies to valid peak flow attempts. A pulse oximeter needs a stable signal.","A high reading is not evidence that the signal was reliable.","Which feature of the display tells you whether the measurement has settled?"),
+w("f171-strip-timing","4.1.goodpractice","apply","Two students test the same urine sample with identical reagent strips. One reads the colour at the time on the label. The other reads it several minutes later. Why might their results differ, and how could they check?",
+ [["The colour can continue to change, so the later colour may give a misleading comparison with the chart.",["The colour chart is intended for the stated reading time."],["The urine must have changed."]],
+  ["Test again with fresh strips, timing both readings as directed.",["Use the same sample and compare both fresh strips at the specified time."],["Wait until both strips are as dark as possible."]]],
+ "The chart applies at the stated time. A later colour can give a different result even for the same sample. Use fresh strips and time both comparisons with the chart as directed.",
+ "Changing the reading time introduces a difference in the method. The direction of its effect depends on the test.","A darker or later colour need not be the more accurate reading.","Which part of the procedure differed?"),
+w("f171-sharing-new-purpose","5.3","apply","A clinic shares appointment details with a transport provider to arrange patient journeys. The provider now asks for the same list to advertise another service. Outline what the clinic should check before deciding whether to share the list again.",
+ [["Advertising has a different purpose from arranging journeys.",["The original arrangement covered transport bookings."],["The provider already knows the patients."]],
+  ["The clinic must check whether there is authority for this new use of identifiable details.",["Check whether any consent given actually covers advertising; withhold the list without appropriate authority."],["A sharing agreement exists."]]],
+ "The earlier disclosure was for booking journeys. The clinic must check whether it has authority to disclose identifiable details for advertising. The earlier agreement alone does not establish that authority.",
+ "Check the purpose as well as the recipient. The same recipient can ask for information for a different reason.","Previous access does not give unrestricted permission for later use.","Compare what the provider wanted the list for on each occasion."),
+
 /* ---------- 1.2.1 MS, arthritis, melanoma and rickets ---------- */
 sort("f171-tissue-causes","1.2.1.tissues","core","Does the immune system attack the body in this disease?",["Yes","No"],
  [["Multiple sclerosis",0],["Rheumatoid arthritis",0],["Melanoma",1],["Rickets",1]],
@@ -20,6 +36,11 @@ s("f171-mole-change","1.2.1.tissues","apply","A gardener sees that a mole on his
  [["Wait for one year to see if it goes.","A melanoma can spread in this time."],["Cover it until the colour is normal again.","Covering it does not show the cause, and time is lost."],["Decide that it must be cancer.","A change is a sign. Only an examination and a test can show the cause."]],
  "Ask a doctor to examine it.","A changing mole can be a sign of melanoma. Early treatment is more likely to be successful.","A change needs to be checked, but it does not prove that there is cancer.","What could a changing mole be a sign of?"),
 /* ---------- 2.1 Plaster or fibreglass ---------- */
+w("f171-cast-tradeoff","2.1.casts","apply","Two casts would both hold a patient’s wrist in the required position. The patient has difficulty lifting their arm. The clinic usually uses plaster to keep costs down. Recommend a material and explain the trade-off.",
+ [["Fibreglass is lighter, so the patient has less weight to lift.",["Selecting plaster would mean accepting more weight for the patient to lift."],["Fibreglass is better."]],
+  ["Fibreglass costs more than plaster, so the mobility benefit has to be weighed against the extra cost.",["Plaster would save money but would add more weight."],["Plaster is cheaper, without explaining the consequence for this patient."]]],
+ "I would recommend fibreglass because its lower weight matters to someone who struggles to lift their arm. Plaster would cost the clinic less, but the patient would have a heavier cast. A different recommendation can be justified if both consequences are weighed.",
+ "Both casts meet the need for support here. Compare the practical difference for the patient with the clinic’s reason for choosing plaster.","A list of properties does not explain which property matters in this case.","Which concern belongs to the patient and which to the clinic?"),
 sort("f171-cast-sort","2.1.casts","core","Which cast fits each description better?",["Plaster","Fibreglass"],
  [["Is heavier",0],["Costs less",0],["Is easier to shape",0],["Dries faster",1],["Is harder to damage",1],["The outside resists water",1]],
  "Plaster: heavier, costs less, easier to shape. Fibreglass: dries faster, harder to damage, the outside resists water.","Each material has advantages. The best one depends on the patient.","Fibreglass resists water on the outside, but the padding inside can still get wet.","Which material is the modern, light one?"),
@@ -137,6 +158,10 @@ s("f171-tick-parasite","1.3.1.worms","core","A tick lives on the skin of a sheep
  [["An endoparasite","This lives inside the body of a host."],["A tapeworm","This is a worm that lives inside a host."],["A bacterium","A tick is an animal with many cells."]],
  "An ectoparasite","‘Ecto’ means outside. An ectoparasite lives on the outside of its host.","A tick can also be a vector, because it can carry a pathogen from one host to another.","Does it live inside or outside the sheep?"),
 /* ---------- 2.1 Testing antibiotics ---------- */
+n("f171-zone-area-ratio","2.1.plates","apply","Two circular inhibition zones on a recorded plate image have diameters of 12 mm and 18 mm. How many times as large is the area of the larger circle as the smaller? Include the central disc in both areas.",2.25,"",
+ "The radii are 6 mm and 9 mm. Divide the larger area by the smaller: ⟦π × 9²|π × 6²⟧ = ⟦81|36⟧ = 2.25. The area units cancel.",
+ [[1.5,"This compares lengths. How does radius enter the formula for area?"],[0.444,"Check which area the question asks you to divide by."]],
+ "An area ratio describes the circles on the image. It does not give a ratio of clinical effectiveness.","Can you compare the areas without rounding either value of πr²?"),
 match("f171-plate-improve","2.1.plates","core","Match each step in an antibiotic test to the reason for it.",[["Use discs of the same size","The comparison is fair"],["Repeat the test","One unusual result has less effect"],["Use bacteria from the patient","The result fits this infection"],["Add a disc with no antibiotic","It shows that the paper has no effect"]],
  "The last disc is the control.","Repeating does not make a test fair. Keeping other factors the same does this.","Which one is a control?"),
 s("f171-zone-choose","2.1.plates","apply","Four antibiotics are tested on a patient’s bacteria. The diameters of the clear zones are P 6 mm, Q 19 mm, R 11 mm and S 0 mm. Which statement is correct?","The bacteria are resistant to S.",

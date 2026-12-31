@@ -315,7 +315,7 @@
   });
   X("booking-pressure", "2.1", "apply", "transfer", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
       "type": "written",
-      "stem": "A patient has one blood pressure reading at booking. A student writes that the patient’s blood pressure is rising. What further evidence would support that statement?",
+      "stem": "A patient has one blood pressure reading at booking. A student writes that the patient’s blood pressure is rising. Explain what further evidence would support that statement.",
       "markPoints": [
           "Comparable readings taken at different times are needed.",
           "A later reading or series showing an increase relative to the booking reading would support a rise."
@@ -327,7 +327,7 @@
   });
   X("booking-urine", "2.1", "apply", "transfer", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
       "type": "written",
-      "stem": "A urine test at booking detects protein. Why does the team follow up this result before drawing a conclusion?",
+      "stem": "A urine test at booking detects protein. Explain why the team follows up this result before drawing a conclusion.",
       "markPoints": [
           "Protein in urine is a finding with more than one possible explanation.",
           "Repeat testing or assessment alongside other findings such as blood pressure helps the team interpret it."
@@ -339,7 +339,7 @@
   });
   X("booking-family", "2.1", "apply", "transfer", "f175/2.1#personal-needs", "C:M R:M A:M S:M", {
       "type": "written",
-      "stem": "The baby’s biological father has a family history of an inherited disorder. Why record it even though the pregnant patient has no affected relatives?",
+      "stem": "The baby’s biological father has a family history of an inherited disorder. Explain why it is recorded even though the pregnant patient has no affected relatives.",
       "markPoints": [
           "A child inherits alleles from both biological parents.",
           "This history can guide discussion or further assessment of risk. It cannot establish whether the foetus is affected."

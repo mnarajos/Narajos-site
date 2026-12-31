@@ -80,7 +80,7 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
   const choices = element("ul", "", "ks3-choices");
   choices.setAttribute("role", "radiogroup");
   choices.setAttribute("aria-labelledby", heading.id);
-  options.forEach((option, index) => {
+  NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i]).forEach((option, index) => {
     const item = element("li");
     item.setAttribute("role", "none");
     const choice = element("button", option.label);
