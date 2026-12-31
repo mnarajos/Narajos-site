@@ -35,3 +35,5 @@
 .ocr-model p{margin:0}
 .ocr-drawing svg{display:block;width:100%;max-width:26rem;height:auto;margin:0 auto;background:#fff;border-radius:8px}
 @media (prefers-color-scheme:dark){.ocr-model{background:#2c2540;color:#eee8fa}}
+.ocr-section figure{margin-left:0;margin-right:0}
+.ocr-table table{font-size:.95rem}

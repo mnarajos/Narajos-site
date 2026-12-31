@@ -7,13 +7,12 @@ import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
 const root = 'public/ocr-biology-a/module2/';
-const lessons = readdirSync(root).filter(name => existsSync(root + name + '/lesson.js')).flatMap(name => {
+const lessons = readdirSync(root).filter(name => existsSync(root + name + '/learn.js')).map(name => {
   const context = { window: {} };
-  vm.runInNewContext(readFileSync(root + name + '/lesson.js', 'utf8'), context);
-  const data = Object.values(context.window).find(value => value?.sections?.[0]?.question);
-  return data ? [{ name, data }] : [];
+  vm.runInNewContext(readFileSync(root + name + '/learn.js', 'utf8'), context);
+  return { name, data: context.window.OcrLearn };
 });
-assert(lessons.length > 0, 'At least one lesson uses question cards.');
+assert.equal(lessons.length, 22, 'Every Module 2 lesson without steps has question cards.');
 for (const { name, data } of lessons) {
   assert(data.takeHome.length >= 2 && data.takeHome.length <= 4, name + ': two to four take home messages');
   assert(data.big.ask.endsWith('?') && data.big.model, name + ': an opening question and its model answer');
@@ -33,7 +32,9 @@ const { server, base } = await servePublic();
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
-  for (const { name, data } of lessons) for (const [width, colorScheme] of [[320, 'light'], [390, 'dark'], [1280, 'light']]) {
+  /* Every lesson is answered on a phone. The other widths check layout, colours and accessibility. */
+  for (const { name, data } of lessons) for (const [width, colorScheme] of [[390, 'light'], [320, 'dark'], [1280, 'light']]) {
+    const full = width === 390, waits = full && name === lessons[0].name;
     const page = await browser.newPage({ viewport: { width, height: 844 }, colorScheme, reducedMotion: 'reduce' }), errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
@@ -46,7 +47,8 @@ try {
       const messages = document.querySelector('#take-home').closest('section'), back = document.querySelector('.ocr-return');
       return messages && back.previousElementSibling === messages;
     });
-    for (let i = 0; i < data.sections.length; i++) {
+    assert.equal(await page.locator('.ocr-section .kc-visual, .ocr-section .ocr-photo').count() >= 1, true, name + ' has pictures');
+    if (full) for (let i = 0; i < data.sections.length; i++) {
       const card = cards.nth(i), options = data.sections[i].question.options;
       const check = card.getByRole('button', { name: 'Check', exact: true });
       await check.click();
@@ -58,11 +60,14 @@ try {
       await card.getByRole('button', { name: 'Hint', exact: true }).click();
       assert(await card.locator('.ocr-check-hint').isVisible());
       assert(!(await card.getByRole('button', { name: 'Show answer' }).isVisible()), 'Show answer waits for 10 seconds after Hint.');
-      if (i) { await card.locator('input[value="' + right + '"]').check(); await check.click(); assert(await card.locator('.is-right .learning-feedback').isVisible()); }
+      if (i || !waits) { await card.locator('input[value="' + right + '"]').check(); await check.click(); assert(await card.locator('.is-right .learning-feedback').isVisible()); }
     }
+    if (waits) {
     await cards.first().getByRole('button', { name: 'Show answer' }).waitFor({ timeout: 15000 });
     await cards.first().getByRole('button', { name: 'Show answer' }).click();
     assert.match(await cards.first().getByRole('status').innerText(), /^Answer:/);
+    }
+    if (full) {
     await page.locator('.ocr-return textarea').fill('Ink is a mixture.');
     await page.getByRole('button', { name: 'Show model answer' }).click();
     assert(await page.locator('.ocr-model').isVisible());
@@ -70,7 +75,10 @@ try {
     await page.locator('[data-route="learn"]').click();
     assert.equal(await page.locator('.ocr-return textarea').inputValue(), 'Ink is a mixture.');
     assert.equal(await page.locator('.ocr-check-option.is-right').count(), data.sections.length);
-    assert(await page.locator('#take-home').isVisible());
+    }
+    await page.locator('#take-home').waitFor();
+    /* The fraction script must not split a sentence or a symbol such as Q₁₀. */
+    assert.deepEqual(await page.locator('.companion-chunk p').evaluateAll(nodes => nodes.filter(node => /^(Q|C=C)$/m.test(node.innerText)).map(node => node.innerText)), [], name + ': an equation is split');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' fits ' + width + 'px');
     await page.addScriptTag({ content: axe.source });
     assert.deepEqual(await page.evaluate(async () => (await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 160))), []);

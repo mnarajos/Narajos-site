@@ -185,14 +185,6 @@
 
   const tidy = () => {
     if (takeHome) takeHome.hidden = !onLearn();
-    /* A lesson with question cards teaches first, so its messages come once, after the last question and before the return to the opening one.
-       It says everything in its sections: nothing is added from the old review box. */
-    if (lesson?.querySelector('.ocr-sections')) {
-      const back = lesson.querySelector('.ocr-return');
-      if (takeHome && back && back.previousElementSibling !== takeHome) back.before(takeHome);
-      else if (takeHome && !back && lesson.nextElementSibling !== takeHome) lesson.after(takeHome);
-      return;
-    }
     after.hidden = !onLearn();
     /* AQA lessons show exam guidance open, on Learn only. */
     [...main.querySelectorAll('details')].filter(d => d.querySelector(':scope > summary')?.textContent.trim() === 'Exam reminder')
@@ -200,7 +192,15 @@
     main.querySelectorAll('.ocr-guidance').forEach(section => { section.hidden = !onLearn(); });
     if (!lesson) return;
     if (!onLearn() || !plain(lesson)) return;
-    keepUntaught();
+    const carded = lesson.querySelector('.ocr-sections');
+    /* A lesson with question cards teaches first, so its messages come once, after the last question and before the return to the opening one.
+       It says everything in its sections: nothing is added from the old review box. */
+    if (carded) {
+      const back = lesson.querySelector('.ocr-return');
+      if (takeHome && back && back.previousElementSibling !== takeHome) back.before(takeHome);
+      else if (takeHome && !back && lesson.nextElementSibling !== takeHome) lesson.after(takeHome);
+    }
+    if (!carded) keepUntaught();
     if (ideas) ideas.hidden = false;
     /* Practice and pilot tasks carry their own animations. */
     (lesson.querySelector('.osm-task form') ? [] : ANIMATIONS).forEach(([name, before]) => {

@@ -2846,12 +2846,6 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "febb10868f5fd2a3fdf6886127d9acfb47de8a2adc1d3675c62daf905709cbb2",
       "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
-    },
-    {
-      "id": "module2-chromatography",
-      "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
-      "ocr": "9a805edf74446e0708ac856ab1c560d2ab15d5c42f6d344cd40eb2f7bfea7931",
-      "reason": "The OCR Learn page was reorganised into sections with question cards and widened to OCR 2.1.2(s); the AQA lesson covers leaf pigments for required practical 7 and its science is unchanged."
     }
   ]
 }

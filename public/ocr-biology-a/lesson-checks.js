@@ -78,13 +78,14 @@ window.OcrLessonChecks = (() => {
   }
   const photo = picture => '<figure class="ocr-photo"><img src="' + picture.src + '" width="' + picture.width + '" height="' + picture.height +
     '" loading="lazy" alt="' + picture.alt + '"><figcaption>' + picture.caption + ' <span class="ocr-credit">' + picture.credit + '</span></figcaption></figure>';
-  /* figures: a function that returns the lesson's own drawing for a section's figure number. */
+  /* figures: returns the lesson's own drawing for a section, as HTML. */
   const lesson = (sections, figures, states, big) => {
     const box = el('div', 'ocr-sections');
     if (big) box.append(el('p', 'ocr-big', big.ask));
     sections.forEach((section, index) => {
       const part = el('section', 'ocr-section', '<h2>' + section.title + '</h2><div class="companion-chunk">' + section.text.map(text => '<p>' + text + '</p>').join('') + '</div>' +
-        (section.figure === undefined ? '' : figures(section.figure)) + (section.photo ? photo(section.photo) : '') +
+        (section.photo ? photo(section.photo) : '') + (section.figure ? figures(section) : '') +
+        (section.drawing ? '<figure class="ocr-photo ocr-drawing">' + section.drawing.svg + '<figcaption>' + section.drawing.caption + '</figcaption></figure>' : '') +
         (section.example ? '<div class="ocr-example"><h3>Worked example</h3>' + section.example.map(text => '<p>' + text + '</p>').join('') + '</div>' : ''));
       if (section.table) part.append(el('div', 'ocr-table', section.table));
       part.append(card(section.question, states[index] || (states[index] = {})));
@@ -107,5 +108,31 @@ window.OcrLessonChecks = (() => {
     part.append(answer, show, model);
     return part;
   }
-  return { card, lesson };
+  const states = {};
+  /* Fills a Learn page from window.OcrLearn. The drawings stay in the lesson's review notes, found by title. */
+  const page = (host, notes) => {
+    const learn = window.OcrLearn;
+    const list = document.getElementById('take-home');
+    if (list) list.innerHTML = learn.takeHome.map(text => '<li>' + text + '</li>').join('');
+    const figures = section => {
+      const found = [...notes.querySelectorAll('figure')].find(node => node.textContent.trim().startsWith(section.figure));
+      if (!found) throw new Error('No drawing called ' + section.figure);
+      const copy = found.cloneNode(true);
+      if (section.name) {
+        const walk = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) if (walk.currentNode.data.includes(section.figure)) walk.currentNode.data = walk.currentNode.data.replace(section.figure, section.name);
+      }
+      if (section.caption) {
+        const captions = copy.matches('figure') ? copy.querySelectorAll('figcaption') : [];
+        if (!captions.length) throw new Error('No caption in ' + section.figure);
+        captions.forEach((caption, index) => { if (index) caption.remove(); else caption.textContent = section.caption; });
+      }
+      return copy.outerHTML;
+    };
+    const box = lesson(learn.sections, figures, states, learn.big);
+    const simulations = [...notes.querySelectorAll('.kc-simulation-links')].map(node => node.cloneNode(true));
+    box.querySelector('.ocr-return').before(...simulations);
+    host.append(box);
+  };
+  return { card, lesson, page };
 })();
