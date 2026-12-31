@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(["a2-drv", "a2-label-calc"].includes(id) ? {catchup: "2.1.2"} : {}),
+    ...(source.startsWith("f174/a3#") ? {catchup: "a3"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -185,6 +186,24 @@
      ["Heat from the stomach", "Enzymes work at body temperature; hydrolysis uses water."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
+  X("villus-surface", "1.3.2", "apply", "transfer", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two equal lengths of small intestine receive the same glucose solution. One has much shorter villi. Explain why this section may absorb less glucose in a minute even when its digestive enzymes work normally.",
+    markPoints: ["Shorter villi provide less exposed surface if other features are comparable.", "Less surface is available for glucose to cross into the blood in the same time. Glucose is already a product of digestion."],
+    markNotes: [{accept:["less area of absorptive epithelium"],notEnough:["there is less intestine"]},{accept:["less area for uptake of the available glucose"],notEnough:["glucose must first be broken down"]}],
+    model: "Shorter villi give the same length of intestine less surface area for uptake. Less glucose can cross into the blood per minute. The glucose is already available to absorb, so the difference can arise even with normal digestion.",
+    explain: "Connect the changed structure to the amount transferred per unit time.", misconception: "Making glucose available in the gut and moving it across the lining are separate steps.", hintCue: "What changes when the projections become shorter?" });
+  X("villus-vessels", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "A villus has blood capillaries and a lacteal. Compare the routes taken by absorbed amino acids and most absorbed dietary fat before they reach the general circulation.",
+    markPoints: ["Amino acids cross the lining into blood capillaries and travel in blood towards the liver.", "Most absorbed dietary fat enters the lacteal and travels in lymph before reaching the blood."],
+    markNotes: [{accept:["amino acids enter blood in the villus"],notEnough:["amino acids move straight into the liver from the gut lumen"]},{accept:["dietary lipid goes into a lymph vessel first"],notEnough:["fat never reaches the blood"]}],
+    model: "Amino acids enter blood capillaries in the villus and travel towards the liver. Most absorbed dietary fat takes the lymph route first, entering the lacteal. The lymph later drains into the blood.",
+    explain: "Name the first vessel and the fluid that carries each nutrient away.", misconception: "Reaching the bloodstream eventually does not mean that both substances first entered a blood capillary.", hintCue: "Which vessel in a villus carries lymph?" });
+  X("villus-tissue-use", "1.3.2", "apply", "transfer", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "A labelled amino acid from a meal is found in blood leaving the intestine. Later the label is found in a newly made skin protein. Explain what each observation shows about the amino acid.",
+    markPoints: ["Finding it in blood leaving the intestine shows absorption across the lining.", "Finding it in a newly made protein shows cells have incorporated the absorbed amino acid, which is assimilation."],
+    markNotes: [{accept:["it passed from the gut into blood"],notEnough:["it was digested because it is in blood"]},{accept:["the skin cells used it to build protein"],notEnough:["it was transported to the skin"]}],
+    model: "The amino acid crossed the intestinal lining and entered the blood, showing absorption. Incorporation into skin protein shows assimilation. Transport in blood alone would not show that a cell had used it.",
+    explain: "Use the location of the first finding and the new molecule in the second.", misconception: "Finding a nutrient in a tissue’s blood supply cannot by itself show how the tissue used it.", hintCue: "Which finding shows that the amino acid became part of another molecule?" });
   S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
     "Which feature of villi most directly increases the rate of absorption?",
     [["A large surface area from villi and microvilli", ""],
