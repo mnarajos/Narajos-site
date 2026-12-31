@@ -345,7 +345,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="tierpick" role="group" aria-label="Tier" hidden><button type="button" data-v="H" aria-pressed="true" data-tip="Every question, including Higher tier only">Higher</button><button type="button" data-v="F" aria-pressed="false" data-tip="Leaves out Higher-tier-only questions">Foundation</button></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="sciencepick" role="group" aria-label="Combined or Triple" hidden><button type="button" data-v="C" aria-pressed="true" data-tip="AQA GCSE Combined Science: Trilogy">Combined</button><button type="button" data-v="T" aria-pressed="false" data-tip="Adds Triple-only Biology topics at the end of the topic list. Chemistry and Physics are not ready yet.">Triple</button></span><span class="coursepick" id="tierpick" role="group" aria-label="Tier" hidden><button type="button" data-v="H" aria-pressed="true" data-tip="Every question, including Higher tier only">Higher</button><button type="button" data-v="F" aria-pressed="false" data-tip="Leaves out Higher-tier-only questions">Foundation</button></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -3176,10 +3176,11 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 </script>
 <script src="/teacher/progression.js"></script>
 <script src="/teacher/human-biology.js"></script>
+<script src="/teacher/triple-biology.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={tier:"H",step:false,hb:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={tier:"H",triple:false,step:false,hb:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
@@ -3189,7 +3190,7 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.tier=c.tier==="F"?"F":"H"; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.hb=c.hb===true&&c.year>=12; S.lesson=TODAY[courseKey()].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  const c=d.config; S.tier=c.tier==="F"?"F":"H"; S.triple=c.triple===true; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.hb=c.hb===true&&c.year>=12; S.lesson=TODAY[courseKey()].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
   S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
@@ -3203,8 +3204,14 @@ const courseKey=()=>S.hb&&S.year>=12?"hb":S.year;
 // Foundation applies to Years 9 to 11 only, and leaves out everything labelled HT.
 const foundation=()=>S.tier==="F"&&S.year>=9&&S.year<=11;
 const inTier=q=>!(foundation()&&q.t==="HT");
-const topicKeys=()=>(TODAY[courseKey()]||[]).filter(k=>!foundation()||QS.some(q=>q.l===k&&inTier(q))); // a Higher-only topic is not listed
-const seqOf=()=>{const all=SEQ[courseKey()]||[];if(courseKey()!=="hb")return all;const paper=lessonOf(S.lesson).paper;return all.filter(k=>lessonOf(k).paper===paper);};
+// Triple adds its own topics to Years 9 to 11. Combined never lists them or draws questions from them.
+const tripleOn=()=>S.triple&&S.year>=9&&S.year<=11;
+const inCourse=k=>!lessonOf(k).triple||tripleOn();
+const topicKeys=()=>(TODAY[courseKey()]||[]).filter(inCourse).filter(k=>!foundation()||QS.some(q=>q.l===k&&inTier(q))); // a Higher-only topic is not listed
+const seqOf=()=>{const all=SEQ[courseKey()]||[];
+  // A Triple topic follows on from its Combined topic: earlier topics in the same science, then the Triple topics before it in the same unit.
+  const L=lessonOf(S.lesson);if(L&&L.triple&&tripleOn())return [...all.slice(0,all.indexOf(L.after)+1).filter(k=>lessonOf(k).sci===L.sci),...topicKeys().filter(k=>lessonOf(k).triple&&lessonOf(k).unit===L.unit)];
+  if(courseKey()!=="hb")return all;const paper=lessonOf(S.lesson).paper;return all.filter(k=>lessonOf(k).paper===paper);};
 const seqIndex=k=>seqOf().indexOf(k);
 const lessonOf=k=>LESSONS.find(l=>l.k===k);
 const lessonName=L=>L.name.replace(/^\d+\.\s+/,"");
@@ -3609,7 +3616,8 @@ function cardAns(q){
 const COURSE_TAG={KS3:["KS3","Key Stage 3 science"],GCSE:["AQA · Combined","AQA GCSE Combined Science: Trilogy. HT marks Higher-tier-only questions."],"A-level Biology":["AQA · Biology","AQA A-level Biology"]};
 function syncCourse(){const el=$("#course"),pick=$("#coursepick"),two=S.year>=12,c=COURSE_TAG[courseOf(courseKey())];
   pick.hidden=firstVisit||!two;el.hidden=firstVisit||two||!c;
-  const tiers=$("#tierpick");tiers.hidden=firstVisit||S.year<9||S.year>11;
+  const tiers=$("#tierpick"),sci=$("#sciencepick");tiers.hidden=sci.hidden=firstVisit||S.year<9||S.year>11;if(!sci.hidden)el.hidden=true;
+  sci.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="T")===tripleOn())));
   tiers.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===S.tier)));
   pick.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="hb")===(courseKey()==="hb"))));
   if(c){el.textContent=c[0];el.dataset.tip=c[1];el.tabIndex=0;}}
@@ -3809,6 +3817,7 @@ function settingsLink(board){
   if(S.mode==="quiz"&&!S.step){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
   if(S.types.length<4)u.searchParams.set("p",S.types.join(""));
   if(foundation())u.searchParams.set("tier","f");
+  if(tripleOn())u.searchParams.set("sci","triple");
   if(S.step)u.searchParams.set("st","1");
   if(S.mode==="donow")u.searchParams.set("q",chosen().map(q=>q.gen?"g:"+q.gen:q.id).join("."));
   if(board)u.searchParams.set("board","1");
@@ -3833,7 +3842,7 @@ function applyLink(){
   const p=new URLSearchParams(location.search), y=Number(p.get("y")), t=p.get("t");
   const hb=p.get("c")==="hb"&&y>=12, key=hb?"hb":y;
   if(!TODAY[y]||!TODAY[key].includes(t)) return null;
-  S.year=y;S.hb=hb;S.tier=p.get("tier")==="f"?"F":"H";S.lesson=t;S.last[key]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
+  S.year=y;S.hb=hb;S.tier=p.get("tier")==="f"?"F":"H";S.triple=p.get("sci")==="triple"||lessonOf(t).triple===true;S.lesson=t;S.last[key]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
   S.count=[5,10,15,20].includes(Number(p.get("n")))?Number(p.get("n")):5;
   S.step=S.mode==="quiz"&&p.get("st")==="1"&&lessonOf(t).steps===true;if(S.step)S.count=99;
   const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(key)));S.sources=src.length?src:null;
@@ -4029,6 +4038,12 @@ $("#wrongs").checked=S.errors;
 document.querySelectorAll("#tierpick [data-v]").forEach(b=>b.addEventListener("click",()=>{
   if(S.tier===b.dataset.v)return;
   S.tier=b.dataset.v;S.sources=null;S.related=false;$("#source-search").value="";
+  initLessons();regen();
+}));
+document.querySelectorAll("#sciencepick [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.dataset.v==="T";
+  if(on===S.triple)return;
+  S.triple=on;S.sources=null;S.related=false;$("#source-search").value="";
   initLessons();regen();
 }));
 document.querySelectorAll("#coursepick [data-v]").forEach(b=>b.addEventListener("click",()=>{

@@ -65,11 +65,20 @@ C("f170-cardiac-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "apply
  "The signal to contract spreads quickly", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
  "Cardiac muscle cells do not each need their own nerve to make them contract.", "What must the cells of a heart chamber do at the same time?");
 C("f171-personal-health-data", "f171", 5, "5.3", "5.3", "core",
- "Which item is health data, which needs extra protection, and not only personal data?",
+ "Which item of personal data also reveals something about the person’s health?",
  "A record of a person's diagnosis",
  [["A person's name and home address", "Name and address identify a person but say nothing about their health."], ["A person's email address", "An email address is personal data, not health data."], ["A person's date of birth", "Date of birth is personal data, not health data."]],
  "A diagnosis is information about a person's health, so it is health data.", "Personal data identify a person. Health data are personal data about a person's physical or mental health, and they need extra protection.",
  "All health data about a person are personal data, but not all personal data are health data.", "Which item tells you about the person's health?");
+
+W("f171-coded-test-results", "f171", 5, "5.3", "5.3", "apply",
+ "A clinic stores blood test results under patient numbers. It keeps a separate list linking each number to a name. Explain why these results still count as personal health data.",
+ [["The clinic can link the result to a particular person using the number and list.", ["The person is identifiable even though their name is in another file."], ["The number is unique (without explaining how it links to a person)."]],
+  ["The result gives information about that person’s health.", ["The result records a measurement of the patient’s physical condition."], ["The information is private (without saying what it reveals)."]]],
+ "The clinic can use its list to find whose result it is. The result gives information about that person’s health, so it is personal health data.",
+ "Consider both what the clinic can link to a person and what the linked information reveals.",
+ "Replacing a name with a number does not make a record anonymous if the clinic can still link it to the patient.",
+ "What can the clinic find out by using the two records together?");
 
 /* ---------- F170 1.1.5 inheritance ---------- */
 W("f170-inherit-carrier-cross", "f170", 1, "1.1.5", "1.1.5.inheritance", "apply",
