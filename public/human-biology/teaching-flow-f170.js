@@ -101,14 +101,14 @@
       "A local signal activates a quiescent stem cell. It divides, and one of the new cells differentiates into a specialised cell. The other can remain a stem cell, so the store is renewed.",
       ["Start with what activates a resting stem cell, then say what it does next."],
       "Read the stem cell paragraph again. Put the steps in order.", "Apply"), {id: "stem-sequence"}),
-    Object.assign(choice("A student claims that all stem cells can form every cell type. Which result from a culture experiment most directly contradicts the claim?", 3,
-      [["Early embryo cells formed nerve, muscle and gut cells.", "This result supports the claim for embryonic cells. It does not contradict it."],
-       ["Embryo cells and marrow stem cells both divided in culture.", "Dividing does not show which cell types a stem cell can form."],
-       ["Marrow stem cells formed red cells and several kinds of white cell.", "These are all blood cell types. The claim is about every cell type, so this does not contradict it."],
-       ["Marrow stem cells formed only blood cell types.", ""]],
-      "An adult stem cell that forms only the cell types of its own tissue cannot form every cell type. Pluripotent cells form a much wider range.",
-      ["Look for the result that shows a limit on the cell types formed."],
-      "Look at the stem cell diagram and compare what each kind of stem cell can form.", "Evaluate"), {id: "stem-claim"})
+    Object.assign(choice("In a study, marrow stem cells produced several blood cell types. Embryonic stem cells produced nerve, muscle and gut cells. Which conclusion is supported?", 3,
+      [["The marrow cells produced more kinds of body tissue.", "Red and white cells are different cell types within blood tissue."],
+       ["The embryonic cells divided faster than the marrow cells.", "The results list the cell types produced. They give no division rates."],
+       ["The embryonic cells produced every type of body cell.", "The study reports three examples. It did not test every possible outcome."],
+       ["The embryonic cells produced a wider range of tissues in this study.", ""]],
+      "The marrow cells formed different blood cells. The embryonic cells formed cells from several tissues. This supports a wider observed range under the conditions tested.",
+      ["Compare the tissues represented by the cell types in each group."],
+      "Look at the stem-cell diagram and compare what each group produced.", "Evaluate"), {id: "stem-observed-range"})
   ];
 
   // Later figure scripts add to modelDiagrams, so read them when the lesson renders.
@@ -160,7 +160,7 @@
     {type: "input", heading: "Adult and pluripotent stem cells", paragraphs: [
       "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form a more restricted range of cell types associated with their tissue. Their main role is maintenance and repair, whereas embryonic stem cells contribute to development."
     ]},
-    {type: "ask", id: "stem-claim", q: stem[2]},
+    {type: "ask", id: "stem-observed-range", q: stem[2]},
     {type: "input", heading: "Stem cells in the laboratory", paragraphs: [
       "In vitro means outside the body. Under suitable culture conditions, human pluripotent stem cells can multiply for long periods while remaining undifferentiated. This expands the supply of stem cells. Changing signals in the culture can then induce differentiation into specialised cells; the outcome depends on the cells and conditions.",
       "For example, researchers needing repeated supplies of a specialised cell can first expand the stem-cell population, then guide some cells to differentiate. Self-renewal maintains a source; differentiation produces cells with the required specialised features. These are different outcomes."
