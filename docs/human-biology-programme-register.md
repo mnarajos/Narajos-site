@@ -73,13 +73,14 @@ Six routes lack an exact lesson-source or catch-up tag after integration. This i
 
 The combined local build includes two corrections that a session count alone missed. F172 rows 2.2.1-r01–r04 previously cited a single question whose correct answer was duplication. PR #1896 gives deletion, inversion, substitution and duplication separate answer evidence, corrects the inversion diagram and adds practice on protein effects. PR #1926 gives F173 row 3.4-r06 a new sample chromatogram and independent reference comparison. Each lesson now opens ten focused questions locally. Check both on production after release.
 
-| Priority and owner | Statement evidence | Next content batch |
+| Content owner | Original gap | Implemented and tested together locally |
 | --- | --- | --- |
-| 1 · F173 content | 3.4-r02, flow cytometry. One directly linked item in the mixed area pool. | Reuse the labelled teaching plot. Add independent interpretation of a different scatter plot, requiring a comparison of groups and a limit on identifying cell type from scatter alone. |
-| 2 · F174 content | 4.2.2-r01/r03, biomarkers. Two directly linked items cover HbA1c and saliva sampling. | Check each named measurement and specimen against the wider bank, then fill gaps in selecting and justifying a suitable measurement from concise fictional cases. |
-| 3 · F175 content | 2.5-r01, antenatal care. The directly linked item asks about local commissioning. | Check the current OCR wording and the jurisdiction before asking students to distinguish evidence-based guidance from local decisions about service provision. |
+| F173 · #1926 | 3.4-r02 had one directly linked flow-cytometry item. | Ten focused items now include an unfamiliar scatter plot, independent marker evidence and a proportion calculation. |
+| F174 · #1902 | The two directly linked biomarker items covered HbA1c and saliva sampling. The urine-strip question did not assess vitamin, electrolyte or hormone results. | Ten focused items cover the six named biomarkers. Rows 4.2.2-r01–r03 distinguish biochemical interpretation from specimen choice. |
+| F175 · #1910 | 2.5-r01 had one directly linked commissioning item. | Ten focused items cover national guidance, English legislation and commissioning, informed choice and service-quality evidence. The ledger links the official sources. |
 
-All three lessons opened ten questions from wider area pools. The direct-link counts flag where to inspect individual prompts. Relevant questions can also exist under other lesson identifiers. The coordinator owns reconciliation and post-release checks.
+The coordinator will verify these three lessons after release. Next, the F170 owner should trace the actual questions selected for breathing investigations (2.2.3-r10–r12), including whether students choose the values for a ventilation calculation. The F171 owner should trace the distinctions between a professional standard, a data-sharing agreement and an individual disclosure decision (5.3-r01–r04). Inspect prompts, accepted answers and feedback before commissioning additions. Some existing items use section or progression identifiers rather than the Learn route identifier.
+
 
 ## Released coverage and next content batches · 20 December 2026
 
