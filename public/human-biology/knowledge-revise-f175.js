@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a2-pe" ? {catchup: "2.4"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -121,6 +122,58 @@
      ["The placenta keeps working after birth", "The placenta is delivered after birth."],
      ["Babies born early cannot have a heartbeat", "Premature babies have a heartbeat."]],
     "Lungs mature late in pregnancy, so babies born early often need breathing support.", "Which organ matures late?");
+  // Independent interpretation of evidence for pre-eclampsia, OCR F175 §2.4.
+  X("pe-renal", "2.4", "core", "produce", "f175/2.4#pressure", "C:L R:M A:L S:L", {
+    catchup: "2.4", type: "short", stem: "Which maternal organs normally keep most large proteins out of the urine?",
+    accepted: ["kidneys","the kidneys","kidney","renal glomeruli","glomeruli","glomerular filters"], model: "Kidneys", explain: "The filters in the kidneys normally retain most large proteins in the blood.",
+    misconception: "The bladder stores urine after it has been formed.", hintCue: "Think about where blood is filtered." });
+  X("pe-growth-test", "2.4", "core", "produce", "f175/2.4#placenta", "C:L R:M A:L S:L", {
+    catchup: "2.4", type: "short", stem: "Which imaging test can the antenatal team repeat to compare a baby’s growth over several visits?",
+    accepted: ["ultrasound","ultrasound scan","ultrasound scans","ultrasonography","growth ultrasound","fetal ultrasound","foetal ultrasound","growth scan"], model: "Ultrasound scan", explain: "Ultrasound provides measurements that can be compared over time.",
+    misconception: "A urine dipstick tests the patient’s urine and cannot measure the baby.", hintCue: "Which test provides measurements of the baby?" });
+  X("pe-filter", "2.4", "apply", "produce", "f175/2.4#pressure", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "A pregnant patient develops protein in her urine. Explain how a change in kidney filtration could produce this finding.",
+    markPoints: ["Healthy filters usually retain most large proteins in the blood.", "If the filters allow more protein through, more protein can enter the urine."],
+    markNotes: [{accept: ["large proteins normally stay in blood"], notEnough: ["the kidneys make protein"]}, {accept: ["more protein crosses the filter into urine"], notEnough: ["urine becomes concentrated"]}],
+    model: "Affected kidney filters may let proteins through that would usually stay in the blood. This can increase the amount detectable in urine.", explain: "If the filters allow more protein through, more protein can enter the urine.",
+    misconception: "Detecting protein alone does not establish its cause.", hintCue: "Where should most large proteins remain?" });
+  X("pe-negative", "2.4", "apply", "produce", "f175/2.4#pressure", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "At 31 weeks, a patient has newly raised blood pressure on repeated measurements. Her urine test detects no protein. Explain why the team would still check for pre-eclampsia.",
+    markPoints: ["A negative result removes one possible sign of kidney involvement.", "Other maternal organ or placental findings can occur with new hypertension even without detectable protein in urine."],
+    markNotes: [{accept: ["no protein was detected in this sample"], notEnough: ["the kidneys must be healthy"]}, {accept: ["other organ or placental signs may still be present"], notEnough: ["high blood pressure proves pre-eclampsia"]}],
+    model: "Urine protein is one clue. New hypertension can occur with other signs of organ or placental dysfunction, so this result alone cannot exclude pre-eclampsia.", explain: "Other maternal organ or placental findings can occur with new hypertension even without detectable protein in urine.",
+    misconception: "Blood pressure alone also cannot establish the diagnosis.", hintCue: "What does this urine test measure, and what does it leave unexamined?" });
+  X("pe-placental-supply", "2.4", "apply", "produce", "f175/2.4#placenta", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "Explain why placental dysfunction in pre-eclampsia can slow a baby’s growth.",
+    markPoints: ["The placenta supplies oxygen and nutrients to the baby.", "Reduced transfer can limit the resources available for growth."],
+    markNotes: [{accept: ["oxygen and nutrients normally cross the placenta"], notEnough: ["the placenta helps the baby"]}, {accept: ["less transfer can limit tissue growth"], notEnough: ["all small babies have pre-eclampsia"]}],
+    model: "If placental function is impaired, less oxygen or fewer nutrients may reach the baby. This can limit growth.", explain: "Reduced transfer can limit the resources available for growth.",
+    misconception: "Slow growth can also have other causes.", hintCue: "What does the growing baby receive through the placenta?" });
+  X("pe-trend", "2.4", "apply", "produce", "f175/2.4#placenta", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "One scan shows a baby is smaller than average. What can a series of measurements tell the team that this single scan cannot?",
+    markPoints: ["One measurement shows size at one point in time.", "Measurements across visits can show whether growth has slowed relative to the expected pattern."],
+    markNotes: [{accept: ["current size only"], notEnough: ["it is small"]}, {accept: ["change in growth over time"], notEnough: ["a second scan proves the cause"]}],
+    model: "A single measurement cannot distinguish a baby growing steadily at a smaller size from one whose growth is slowing. Serial measurements help distinguish the two.", explain: "Measurements across visits can show whether growth has slowed relative to the expected pattern.",
+    misconception: "A growth pattern alone does not identify its cause.", hintCue: "Separate size at one visit from change over time." });
+  X("pe-investigations", "2.4", "apply", "produce", "f175/2.4#placenta", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "A patient asks whether a reassuring growth scan means her newly raised blood pressure no longer needs checking. Explain what each test tells the team.",
+    markPoints: ["The scan gives evidence about the baby’s size or growth.", "Blood pressure measures a maternal finding that the scan does not assess."],
+    markNotes: [{accept: ["scan measures fetal growth"], notEnough: ["all is well"]}, {accept: ["the scan cannot assess maternal hypertension"], notEnough: ["normal growth means normal blood pressure"]}],
+    model: "A reassuring scan gives information about the baby. It does not measure the patient’s arterial pressure or explain why it has risen.", explain: "Blood pressure measures a maternal finding that the scan does not assess.",
+    misconception: "Different investigations can give reassuring and concerning findings at the same visit.", hintCue: "Whose condition does each measurement assess?" });
+  X("pe-timing", "2.4", "apply", "produce", "f175/2.4#pressure", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "A record shows high blood pressure before pregnancy and again at 28 weeks. Why are these two readings alone insufficient evidence of new-onset pre-eclampsia?",
+    markPoints: ["High blood pressure was present before pregnancy, so the later reading does not show new hypertension.", "The readings provide no evidence about new maternal organ or placental dysfunction."],
+    markNotes: [{accept: ["the high pressure predates pregnancy"], notEnough: ["28 weeks is too early"]}, {accept: ["check for new organ or placental findings"], notEnough: ["pre-eclampsia is impossible"]}],
+    model: "The record establishes pre-existing hypertension. The team would need other evidence to assess a new pregnancy complication, such as new kidney or placental findings.", explain: "The readings provide no evidence about new maternal organ or placental dysfunction.",
+    misconception: "Pre-existing hypertension does not rule out developing pre-eclampsia later.", hintCue: "Which change is new in this record?" });
+  X("pe-visits", "2.4", "apply", "produce", "f175/2.4#support", "C:M R:M A:M S:M", {
+    catchup: "2.4", type: "written", stem: "A patient feels well, but new blood pressure and urine findings lead to extra visits. She worries about missing shifts. Explain one purpose of monitoring and one way the team could address her concern.",
+    markPoints: ["Monitoring can identify changes in maternal health or fetal growth even without symptoms.", "Coordinating checks when clinically appropriate could reduce time away from work."],
+    markNotes: [{accept: ["track changes in pressure, kidney function or growth"], notEnough: ["just in case"]}, {accept: ["plan appointment times around work where possible"], notEnough: ["tell her not to worry"]}],
+    model: "Repeat observations can reveal a change before the patient feels unwell. Discussing her shifts and coordinating visits where possible could reduce disruption while keeping the necessary checks.", explain: "Coordinating checks when clinically appropriate could reduce time away from work.",
+    misconception: "A generic instruction to attend does not address the practical concern.", hintCue: "Link the proposed support to the difficulty she describes." });
+
   S("a2-pe", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M",
     "At 32 weeks a woman has raised blood pressure and protein in her urine. Which condition do these signs suggest?",
     [["Pre-eclampsia", ""],
