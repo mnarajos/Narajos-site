@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f175/1.4#") ? {catchup: "1.4"} : {}),
+    ...(source.startsWith("f175/2.5.regulators#") ? {catchup: "2.5.regulators"} : {}),
     ...(["a1-blastocyst", "a1-fetus-week"].includes(id) ? {catchup: "1.3.development"} : {}),
     samAligned: false, knowledgeOnly: true
   });
@@ -33,13 +34,14 @@
       "a4-consent": "Consent makes the stored embryos more likely to implant later"
   };
   // Single choice: options are [text, feedback]; the correct option has empty feedback.
-  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
+  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue, catchup) => {
     if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
     let shift = 0;
     for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
     const list = options.map((_, i) => options[(i + shift) % options.length]);
     const correct = list.findIndex(o => !o[1]);
     K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
+      ...(catchup ? {catchup} : {}),
       type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
       correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
     }));
@@ -448,10 +450,139 @@
     "From about which time after fertilisation is the developing baby called a fetus?",
     [["From week 9", ""], ["From day 1", "At day 1 there is a zygote."], ["From week 2", "At week 2 implantation is finishing."], ["From week 30", "The fetal stage starts long before this."]],
     "The embryo stage lasts to the end of week 8.", "When does the embryo stage end?");
+  const careLesson = "2.2.careplan";
+  function careResponse(id, step, stem, point, secondPoint, model, misconception, hintCue) {
+    X("care-" + id, "2.2", "apply", "produce", "f175/" + careLesson + "#" + step, "C:M R:M A:M S:M", {
+      catchup: careLesson, type: "written", stem, markPoints: [point, secondPoint],
+      markNotes: [{accept: [point], notEnough: [misconception]}, {accept: [secondPoint], notEnough: []}],
+      model, explain: model, misconception, hintCue
+    });
+  }
+  careResponse("history", "parts", "A booking record mentions diabetes in an earlier pregnancy. Explain why the midwife keeps this information even when the patient feels well.",
+    "Previous gestational diabetes raises the risk of it recurring.", "History helps the team decide which checks to discuss even before symptoms appear.",
+    "Earlier gestational diabetes raises the chance of it happening again. The team can discuss appropriate testing during this pregnancy.", "The history proves diabetes has returned.", "How can a previous condition inform the next check?");
+  careResponse("scan", "people", "One scan estimates fetal size. Explain what a later scan could add to a discussion about growth.",
+    "One measurement estimates size at one point in time.", "The team can assess growth between the scans.",
+    "The first estimate describes size at one time. A later measurement allows the team to assess change over the interval.", "A single scan measures growth rate.", "How many time points are needed for a change?");
+  careResponse("language", "people", "A leaflet says ‘monitor fetal growth’. Describe how a midwife could explain this phrase and check that the explanation was clear.",
+    "Use everyday language to explain that the team is checking how the baby grows.", "Ask the patient to explain what they understand the scan will show.",
+    "The midwife could say, ‘We will check how your baby is growing.’ Asking the patient to describe the purpose in their own words can reveal anything that needs explaining again.", "Hand over the leaflet again.", "How could the midwife find out what the patient understood?");
+  careResponse("access", "people", "An extra visit could detect a change earlier. The patient says the visit means losing a shift at work. Discuss the benefit and the personal cost in this example.",
+    "Earlier detection can allow earlier follow-up.", "Losing a shift could reduce the patient’s income.",
+    "An earlier check may reveal a change that needs follow-up. Missing a shift could reduce income. Discussing appointment times could help the patient weigh the options.", "More appointments are always better.", "What might change for the patient outside the clinic?");
+  careResponse("choice", "people", "A patient is worried about an offered test. Explain how the team can support a decision before asking for consent.",
+    "The discussion covers the purpose, possible benefits and risks.", "Invite questions and give the patient the opportunity to decide.",
+    "Explain what the test could show and any relevant risks or discomfort. Give the patient time for questions and a choice about proceeding.", "Booking a test means the patient has agreed.", "What information does the patient need to choose?");
+  careResponse("classes", "parts", "Describe one way an antenatal class and a clinical investigation could help a patient in different ways.",
+    "A class provides preparation or support, such as learning what to expect during birth.", "An investigation provides information about health, such as a scan showing fetal size.",
+    "A class can prepare someone for birth and give them a chance to ask questions. An investigation such as an ultrasound scan provides information about the pregnancy.", "A class diagnoses complications.", "What is the purpose of each activity?");
+  careResponse("referral", "people", "A midwife refers a patient to an obstetrician after repeated high blood pressure readings. Explain what the referral adds to routine care.",
+    "The high readings raise concern and need specialist assessment.", "An obstetrician can consider further tests or management alongside routine care.",
+    "Repeated high readings need assessment. The obstetrician can review the findings and discuss further investigations alongside routine midwifery care.", "Referral alone confirms pre-eclampsia.", "What is the difference between assessing a risk and confirming a diagnosis?");
+  X("care-effects", "2.2", "core", "complete", "f175/2.2.careplan#people", "C:M R:M A:L S:L", {
+    catchup: careLesson, type: "sort", stem: "Classify the main effect described in each example.", groups: ["Physical", "Psychological", "Practical"],
+    rows: [["Soreness after a blood sample",0],["Worry while waiting for results",1],["Rearranging childcare for a visit",2],["Reassurance after discussing a result",1]],
+    model: "Soreness is physical. Worry and reassurance concern feelings. Childcare arrangements are practical.",
+    explain: "Classify the particular effect described. A single investigation can have several different effects.", misconception: "Every effect of a blood test is physical.", hintCue: "Does the example describe the body, a feeling or a practical arrangement?" });
+  X("care-roles", "2.2", "core", "complete", "f175/2.2.careplan#people", "C:M R:M A:L S:L", {
+    catchup: careLesson, type: "sort", stem: "Match each activity to the professional carrying out that role.", groups: ["Midwife","Sonographer","Obstetrician"],
+    rows: [["Leading routine antenatal checks in a low-risk pregnancy",0],["Recording the history at a routine booking visit",0],["Obtaining ultrasound images at the scan appointment",1],["Providing specialist medical assessment of a pregnancy complication",2]],
+    model: "The midwife leads routine midwifery care. A sonographer obtains scan images. An obstetrician provides specialist medical assessment.",
+    explain: "The team combines routine support, imaging and specialist medical care.", misconception: "Every antenatal appointment requires an obstetrician.", hintCue: "Which activity involves imaging?" });
   S("a2-obstetrician", "2.2", "core", "produce", "f175/2.2.careplan#people", "C:M R:M A:M S:M",
     "Which professional is a doctor specialising in higher-risk pregnancy?",
     [["Obstetrician", ""], ["Sonographer", "A sonographer carries out scans."], ["Health visitor", "A health visitor supports young families."], ["Embryologist", "An embryologist works in a fertility laboratory."]],
-    "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.");
+    "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.", careLesson);
+  X("antenatal-guidance-body", "2.5", "core", "produce", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which organisation publishes the national evidence-based antenatal care guideline used by maternity teams in England? Give its name or initials.",
+    accepted: ["NICE", "the National Institute for Health and Care Excellence", "National Institute for Health and Care Excellence"],
+    model: "National Institute for Health and Care Excellence (NICE)",
+    explain: "NICE reviews the evidence and publishes recommendations for care.",
+    misconception: "An integrated care board plans services for a local population.",
+    hintCue: "The question asks who publishes the guideline."
+  });
+  X("antenatal-evidence", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A maternity team proposes a new routine check because one patient benefited. Explain why a guideline panel would consider a wider range of evidence.",
+    markPoints: ["One experience cannot show how often the check helps across eligible patients.", "Wider evidence helps weigh benefits against harms or burdens."],
+    markNotes: [{"accept": ["That person may differ from other patients."], "notEnough": ["The patient’s experience has no value."]}, {"accept": ["Comparisons can show whether offering the check improves outcomes overall."], "notEnough": ["More people always means the check works."]}],
+    model: "One person’s benefit does not establish the usual effect. Evidence from other patients and comparisons helps the panel judge benefits and possible harms.",
+    explain: "Connect the evidence available to the decision about routine care.",
+    misconception: "An individual success is insufficient to recommend a check for everyone.",
+    hintCue: "What would the panel need to know about other patients?"
+  });
+  X("antenatal-access", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the ICB could take with maternity providers and how it could improve access.",
+    markPoints: ["Arrange provision closer to the population affected or another relevant service change.", "A more manageable journey could reduce missed appointments."],
+    markNotes: [{"accept": ["Commission outreach appointments in the area."], "notEnough": ["Write a new national clinical guideline."]}, {"accept": ["Shorter journeys could make appointments easier to attend."], "notEnough": ["It would improve everything."]}],
+    model: "The ICB could work with providers to arrange a local clinic. A shorter journey could help more people attend the appointments offered.",
+    explain: "Give a commissioning action and link it to the stated barrier.",
+    misconception: "A national recommendation alone does not supply a local appointment.",
+    hintCue: "What is preventing attendance here?"
+  });
+  X("antenatal-choice", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A recommended antenatal check is offered. After discussing its benefits and limits, a patient with capacity declines. Assess the claim that the guideline requires the team to carry it out.",
+    markPoints: ["The recommendation guides the offer and discussion of care.", "The patient can decline after an informed discussion."],
+    markNotes: [{"accept": ["The team should explain the relevant benefits and limitations."], "notEnough": ["Guidance has no role."]}, {"accept": ["A recommendation does not provide consent for the procedure."], "notEnough": ["The ICB can consent for the patient."]}],
+    model: "The recommendation supports offering the check. The patient’s informed choice still matters, so the offer does not authorise the team to proceed without consent.",
+    explain: "Distinguish offering a service from obtaining consent.",
+    misconception: "A recommendation is not an individual decision.",
+    hintCue: "Who makes the decision about accepting the check?"
+  });
+  X("antenatal-law", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student says the NICE antenatal guideline created England’s integrated care boards. Explain how legislation and clinical guidance have different roles here.",
+    markPoints: ["Legislation established the legal framework for ICBs.", "Clinical guidance sets out evidence-based recommendations for care."],
+    markNotes: [{"accept": ["The Health and Care Act 2022 provided for ICBs."], "notEnough": ["The guidance created local boards."]}, {"accept": ["NICE guidance helps staff decide which checks to offer."], "notEnough": ["NICE pays maternity providers directly."]}],
+    model: "Legislation provides the legal basis for ICBs. NICE guidance gives recommendations that maternity teams use when discussing and delivering care.",
+    explain: "Distinguish the legal basis of an organisation from clinical recommendations.",
+    misconception: "The organisation writing a guideline does not thereby create local NHS bodies.",
+    hintCue: "Which source establishes the organisation?"
+  });
+  X("antenatal-offer-rate", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A service reviews 80 eligible patients. A check was offered to 68, and 60 accepted. Calculate the percentage of eligible patients recorded as having been offered the check.",
+    correct: 85,
+    tolerance: 0,
+    answerUnit: "%",
+    model: "85%",
+    explain: "68 ÷ 80 × 100% = 85%. Count all recorded offers, including those that were not accepted.",
+    misconception: "60 ÷ 80 measures acceptance among eligible patients, which answers a different question.",
+    hintCue: "Which count includes everyone who received an offer?"
+  });
+  X("antenatal-measure", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic reports that 70 patients attended before an extra clinic opened and 84 attended afterwards. Assess whether these counts establish that a higher proportion of eligible patients attended.",
+    markPoints: ["The number eligible in each period is needed.", "Compare attendance divided by the eligible total for each period."],
+    markNotes: [{"accept": ["The eligible population may also have increased."], "notEnough": ["84 is larger than 70."]}, {"accept": ["Compare percentages using a consistent definition of eligibility."], "notEnough": ["Calculate the increase in visits alone."]}],
+    model: "Attendance increased in number. To judge the proportion, compare the number attending with the eligible population in each period.",
+    explain: "Define the comparison before judging whether access improved.",
+    misconception: "A larger count need not mean a larger proportion.",
+    hintCue: "What group could have changed in size?"
+  });
+  X("antenatal-quality", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A maternity service finds several eligible records with no documented offer of a recommended check. Explain how it could use this finding to improve care.",
+    markPoints: ["Investigate whether offers were missed or documentation was incomplete.", "Address the cause and review later records to see whether offers are reliably made and recorded."],
+    markNotes: [{"accept": ["Review the records and discuss the process with staff."], "notEnough": ["Assume all patients refused."]}, {"accept": ["Change the process and repeat the audit against the same criterion."], "notEnough": ["The audit alone fixes the problem."]}],
+    model: "Check whether offers were missed or simply not recorded. Address the cause, then review later records to see whether practice has improved.",
+    explain: "Use the recommendation as a comparison and follow up the change.",
+    misconception: "An empty field does not establish a patient’s choice.",
+    hintCue: "What does the missing entry actually show?"
+  });
+  X("antenatal-delivery", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A local service commissions more antenatal appointments. A patient assumes this determines which check they personally need. Explain who plans the service and how the individual decision is made.",
+    markPoints: ["The ICB plans or commissions local capacity with providers.", "The clinical team and patient discuss the relevant guidance, individual circumstances and preferences."],
+    markNotes: [{"accept": ["The board arranges services for the local population."], "notEnough": ["NICE books individual appointments."]}, {"accept": ["An individual decision uses clinical judgement and informed choice."], "notEnough": ["Having a funded appointment establishes consent."]}],
+    model: "The ICB helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
+    explain: "Decisions about local capacity and individual care answer different questions.",
+    misconception: "Funding a service does not decide what every patient needs.",
+    hintCue: "Who knows the individual patient’s circumstances?"
+  });
   S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
     "What does an integrated care board do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
