@@ -324,11 +324,17 @@
 
   // ------------------------------------------------------------ Area 4 nutrition and metabolic conditions
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
-    type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
+    type: "number", stem: "An adult is 180 cm tall, weighs 81 kg and has a waist circumference of 85 cm. Calculate BMI to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
-    explain: "BMI = ⟦mass in kg|(height in m)²⟧. 1.8² = 3.24, so BMI = ⟦81|3.24⟧ = 25.0.",
-    misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
+    explain: "Use height and mass. Convert 180 cm to 1.8 m, then square the height. BMI = ⟦81|1.8 × 1.8⟧ = 25.0 kg/m².",
+    misconception: "Waist circumference is a separate measurement. Dividing by 1.8 without squaring it gives 45.",
     hintCue: "Square the height first." });
+  X("a4-bmi-reference", "4.2.1", "apply", "produce", "f174/a4#bmi", "C:M R:M A:M S:M", {
+    type: "written", stem: "An adult’s BMI readings six months apart are 19 and 23 kg/m². The chart places both in its 18.5–24.9 band. Explain what the chart comparison and the two readings each show.",
+    markPoints: ["Both readings fall in the same reference band for adults.", "BMI increased over the six months even though the band stayed the same."],
+    markNotes: [{accept:["both values are within the stated interval"],notEnough:["both values are average"]},{accept:["mass relative to height rose by 4 kg/m²"],notEnough:["the adult gained 4 kg of fat"]}],
+    model: "The chart puts both readings in the same adult reference band. The second BMI is 4 kg/m² higher than the first. Comparing the values reveals a change that the band alone would hide.",
+    explain: "Use the chart for the reference comparison and the earlier reading for the change over time.", misconception: "BMI measures mass relative to height. A change in BMI does not tell us how much fat changed.", hintCue: "What is the comparison point in each case?" });
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
     "A rugby player has a BMI of 31 but little body fat. Why?",
     [["BMI cannot tell muscle mass from fat mass", ""],

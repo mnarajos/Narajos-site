@@ -201,7 +201,7 @@
         [["40 kg/m²", "That divides the mass by the height without squaring it."],
          ["160 kg/m²", "That multiplies the mass by the height."],
          ["78 kg/m²", "That subtracts the height from the mass."]],
-        "BMI is mass in kilograms divided by height in metres squared: ⟦80|2⟧.00² = 20 kg/m².",
+        "BMI is mass in kilograms divided by height in metres squared: ⟦80|2.00 × 2.00⟧ = 20 kg/m².",
         ["Square the height first, then divide."], "Go back to the paragraph on BMI."),
       mc("limit", "Interpret", "Two fictional adults have the same BMI and very different muscle mass. What does this show?", 2,
         "BMI cannot partition mass into muscle and fat.",
@@ -254,7 +254,7 @@
 
     finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], lesson.model[0], "An adult BMI chart gives a reference range for comparing a person’s mass relative to their height. Two readings can fall in the same range even if BMI has changed. Compare the readings themselves to follow change over time."], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "bmi", heading: "Use BMI with care", reteachInput: "bmi", qs: bmi },
       { type: "input", key: "records", table: true, heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "records", heading: "Match the evidence to the question", reteachInput: "records", qs: records },
