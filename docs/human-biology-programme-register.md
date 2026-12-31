@@ -1,10 +1,10 @@
 # F170/F171 programme coordination register
 
-## Learn and Revise lesson coverage after release `19d34f6b`
+## Learn and Revise lesson coverage after release `89eda300`
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. The table records the production check after #1888.
+A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. The table records a repeat production check after #1908.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
@@ -14,6 +14,14 @@ A production Chromium audit resolved the Revise destination for every registered
 | F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
 | F175 | 19 | 19 | — |
+
+The nine short live sessions have fixes on three reviewed branches. At a 390-pixel viewport, Chromium followed each Learn page’s Revise link, checked for ten distinct question IDs and reloaded the page. All nine recovered the same ten IDs in the same order.
+
+| Release owner | Live lesson IDs | Live counts, in order | Tested branch commit |
+| --- | --- | --- | --- |
+| F170, #1884 | 2.2.1, 2.2.3, 3.1.2, 3.3.1 | 1, 3, 3, 1 | `4d2a6741` |
+| F170, #1886 | 2.1.2.liver, 2.1.3.defects | 8, 9 | `7181c739` |
+| F171, #1892 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa | 8, 8, 8 | `0c051861` |
 
 ### Integration checkpoint after #1888
 
