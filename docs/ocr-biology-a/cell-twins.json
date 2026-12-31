@@ -1649,6 +1649,33 @@
         "public/alevel/exam-traps-data.js",
         "public/alevel/lesson-hub.js"
       ]
+    },
+    {
+      "id": "module3-dissection",
+      "aqaConcept": "dissect",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/dissect/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/dissect/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/dissect/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/dissect/revise/index.html",
+        "public/ocr-biology-a/module3/dissect/revise/questions.js",
+        "public/ocr-biology-a/module3/dissect/revise/photos.js",
+        "public/ocr-biology-a/module3/dissect/learn.js",
+        "public/ocr-biology-a/module3/dissect/vocabulary.js",
+        "public/ocr-biology-a/module3/dissect/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/lesson-photos.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [
