@@ -54,7 +54,7 @@ try {
    await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
    await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/more ADH/i);
    await select(pilot,'Less ADH is released and less water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite/i);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await select(pilot,'More ADH is released and more water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+await select(pilot,'More ADH is released and more water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/more negative.*more ADH.*permeable/is);
    await pilot.getByRole('link',{name:/Continue: Alcohol and urine/}).press('Enter');await pilot.getByRole('heading',{name:'Alcohol and urine'}).waitFor();await select(pilot,'A larger volume of more dilute urine');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    await pilot.getByRole('link',{name:/Continue: Calculate the response/}).press('Enter');await pilot.getByRole('heading',{name:'Calculate the response'}).waitFor();
@@ -62,7 +62,7 @@ try {
    assert.deepEqual(await rows(page,'#adh-evidence-pilot table'),[['8','0.8','0.7'],['1','3.0','0.9'],['8','3.2','3.0']]);
    assert.equal((3-.9)/3*100,70);assert.equal(await pilot.locator('.adh-table-scroll').getAttribute('tabindex'),'0');await tableTextFits(page,'#adh-evidence-pilot table');
    await pilot.locator('#osmosis-answer').fill('7');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/3.0 − 0.9/);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('70');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/70%/);
+await pilot.locator('#osmosis-answer').fill('70');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/70%/);
    await audit(page,'#adh-evidence-pilot',`table ${width}`);await page.screenshot({path:`/tmp/adh-evidence-challenge-${width}.png`,fullPage:true});
    await page.goto(app+'#challenge-a6-adh?route=challenge&task=challenge-explain');await pilot.getByRole('heading',{name:'Explain X’s urine'}).waitFor();
    await pilot.locator('textarea').fill('Low measured ADH and a response in X; Y needs more evidence.');
