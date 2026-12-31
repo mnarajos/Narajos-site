@@ -13,7 +13,14 @@
   "a2/active/key": ["membrane-cotransport-ileum"],
   // "step2": above the still figure in the lesson step "How the carrier works" (steps count from 0).
   "a2/active/step2": ["membrane-active-transport"],
-  "a3/absorption/0": ["membrane-cotransport-ileum"],
+  // Above "Sodium–glucose co-transport" and "Micelles deliver lipid products": co-transport, then micelles.
+  "a3/absorption/0": ["membrane-cotransport-ileum", "micelle-lipid-absorption"],
+  // Above "Lipid absorption into a lacteal".
+  "a3/absorption/1": ["lipid-absorption-lacteal"],
+  // Above "Lipid and protein digestion".
+  "a3/digestion/1": ["lipid-digestion-micelle-formation"],
+  // Above "Phospholipids in water".
+  "a1/lipids/1": ["lipid-structures-in-water"],
   // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
