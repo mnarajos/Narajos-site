@@ -23,7 +23,7 @@ try {
         const figure = page.locator('.al-model-visual figure.kc-visual');
         await figure.waitFor({ state: 'visible' });
         if (step === 2) {
-          assert.match(await figure.locator('figcaption').innerText(), /Expected class proportions.*unlinked EeBb × EeBb/);
+          assert.match(await figure.locator('figcaption').innerText(), /Expected class proportions.*EeBb × EeBb.*unlinked/);
           assert.equal((await figure.locator('svg text').allTextContents()).filter(t => t === '?').length, 4,
             'Keep the phenotype task blanks before the worked answer');
         }

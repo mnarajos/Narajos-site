@@ -125,6 +125,10 @@ Owner decision, 20 December 2026: narajos.com is a free, not-for-profit teaching
 
 | File | Source | Contributor | Licence | Used in |
 |---|---|---|---|---|
+| `human-biology/f171-hiatus-barium.svg (embedded JPEG, 960 x 960)` | [Early axial sliding hiatus hernia: oesophagogram, Radiopaedia](https://radiopaedia.org/cases/47593) | Mohamed El Deen (rID 47593) | CC BY-NC-SA 3.0 | F171 lesson 1.2.1 hiatus hernia, worked step; cropped, labels and tracing added. Downloaded and sent by the owner, 30 December 2026. |
+| `human-biology/f171-hiatus-ct-across.svg (embedded JPEG)` | [Hiatal hernia, Radiopaedia](https://radiopaedia.org/cases/71373) | Adam Ramsey (rID 71373) | CC BY-NC-SA 3.0 | F171 lesson 1.2.1 hiatus hernia, CT step; cropped, labels and tracing added. Downloaded and sent by the owner, 30 December 2026. |
+| `human-biology/f171-hiatus-ct-front.svg (embedded JPEG)` | [Hiatal hernia, Radiopaedia](https://radiopaedia.org/cases/71373) | Adam Ramsey (rID 71373) | CC BY-NC-SA 3.0 | F171 lesson 1.2.1 hiatus hernia, CT step; cropped, labels and tracing added. Downloaded and sent by the owner, 30 December 2026. |
+| `human-biology/f171-hiatus-ct-side.svg (embedded JPEG)` | [Hiatal hernia, Radiopaedia](https://radiopaedia.org/cases/71373) | Adam Ramsey (rID 71373) | CC BY-NC-SA 3.0 | F171 lesson 1.2.1 hiatus hernia, CT step; cropped, labels and tracing added. Downloaded and sent by the owner, 30 December 2026. |
 | `micrographs/radiopaedia-femoral-shaft-fracture-xray.webp` (524 x 630) | [Mid-shaft femoral shaft fracture, Radiopaedia](https://radiopaedia.org/cases/mid-shaft-femoral-shaft-fracture-1) | Kevan English (rID 178889) | CC BY-NC-SA 3.0 | F170 question `rx-ap-xray` (2.1.1, structure not function) |
 | `micrographs/radiopaedia-normal-cervical-axial-mri.webp` (512 x 512) | [Normal MRI cervical spine, Radiopaedia](https://radiopaedia.org/cases/normal-mri-cervical-spine-1) | Mohd Radhwan Bin Abidin (rID 152535) | CC BY-NC-SA 3.0 | F170 lesson 3.2.2 planes, written task Image 2 (replaces the drawn cord section) |
 | `micrographs/radiopaedia-severe-osteoporosis-lower-legs-xray.webp` (570 x 630) | [Severe osteoporosis - end-stage renal disease, Radiopaedia](https://radiopaedia.org/cases/severe-osteoporosis-end-stage-renal-disease) | Mohammad T. Niknejad (rID 20421) | CC BY-NC-SA 3.0 | F170 question `rx-inv-xray-osteo` (2.1.3), Image 1 |
@@ -835,3 +839,38 @@ The author's own photographs, resized with metadata removed. `oxalis-leaves-spre
 ## Animals and decay: added 28 December 2026
 
 The author's own photographs, resized with metadata removed: `pin-mould-on-twig` (b7-decay), `millipedes-held-in-hand` (b7-cycles), `solitary-bee-on-cherry-blossom` (b7-biodiv) and `bull-grazing-on-hillside` (b7-chains). Sixteen originals are banked as own-516 to own-531, with four silent clips in the video bank.
+
+## Course colour photographs on the About page (28 December 2026)
+
+All are Dr Narajos's own, from the photo bank, cropped to 800 x 500, credited "author's own photographs" (linked to /terms/), in `public/about/index.html`. Each gives one course its colours (see `course-skin-standard.md`).
+
+| File (`own-photos/`) | Bank file | Course |
+| --- | --- | --- |
+| `colour-turtle.webp` | `own-547.webp` | AQA A-level Biology |
+| `colour-tarsier.webp` | `own-541.webp` | GCSE Biology |
+| `colour-lavender.webp` | `own-014.webp` | GCSE Chemistry |
+| `colour-sea-and-sky.webp` | `own-543.webp` | GCSE Physics |
+| `colour-sunset-bay.webp` | `own-537.webp` | Human Biology |
+| `colour-sea-urchins.webp` | `own-532.webp` | KS3 Science |
+
+## Course front banner photographs (29 December 2026, draft in pull request 1739)
+
+Dr Narajos's own photographs, in `public/assets/own-photos/banners/` at 900 and 1800 pixels wide. Cropped to 3:1 with colours adjusted.
+
+| File | Source | Page | Further editing |
+| --- | --- | --- | --- |
+| `turtle` | bank `own-547.webp` | AQA A-level Biology | Glare calmed; enlarged with an upscaling model |
+| `tarsier` | her photograph IMG_0598, sent 28 December | GCSE Science front | None beyond crop and colour |
+| `moss` | her photograph IMG_6306 (moss batch) | GCSE Biology | None recorded beyond crop and colour |
+| `damselfly` | her photograph IMG_9552, sent 28 December | GCSE Chemistry | None beyond crop and colour |
+| `sea-and-sky` | bank `own-543.webp` | GCSE Physics | None recorded beyond crop and colour |
+| `kayaker-at-sunset` | her photographs IMG_0018 and IMG_0012 | Human Biology | **Composite**: the kayaker from IMG_0018 placed into IMG_0012 |
+| `sea-urchins` | bank `own-532.webp` | KS3 Science | None recorded beyond crop and colour |
+
+### Human Biology lesson picture added 30 December 2026
+
+For the F170 1.2.2 tissue lesson, beside the drawing of the same lining. Downloaded with Dr Narajos's permission. The original letters were cropped out and word labels added; the labelled version is shared under the same licence. The uploader's name matches a histology professor at Montpellier; that they are the same person is not confirmed. Labels placed by Claude; no independent science review.
+
+| Local file | Commons file page | Creator | Licence | Changes | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `hb-trachea-lining-labelled.webp` | [Masson's trichrome staining of the Human trachea.jpg](https://commons.wikimedia.org/wiki/File:Masson%27s_trichrome_staining_of_the_Human_trachea.jpg) | John.devos | CC BY-SA 4.0, credit shown | Cropped, labelled, WebP | F170 epithelial tissue |

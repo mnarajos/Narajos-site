@@ -39,7 +39,7 @@ function buildPattern(){
    "moles","mole","hertz","pascals","pascal","kilopascals","kilopascal","degrees Celsius","cubic centimetres","cubic centimetre","cubic decimetres",
    "arbitrary units","percentage points","per cent","percent",
    "minutes","minute","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
-   "pixels","pixel","degrees","degree","breaths per minute","beats per minute"
+   "pixels","pixel","degrees","degree","breaths per minute","beats per minute","hectares","hectare"
   ]),
   UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
   BASE="\\d+(?:[.,]\\d+)*",
@@ -95,7 +95,8 @@ function joinAcrossSup(node){
 }
 function wrapText(node){
  var text=node.nodeValue;
- if(!text||text.length<3||skipped(node))return;
+ // A stacked-fraction marker is left whole for fractions.js; the finished fraction is looked at again.
+ if(!text||text.length<3||text.indexOf("\u27e6")>-1||skipped(node))return;
  joinAcrossSup(node);
  text=node.nodeValue;
  if(!text||text.length<3)return;

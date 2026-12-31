@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summation and inhibitory synapses – Narajos.com</title>
+<meta name="description" content="Watch temporal summation, spatial summation and an inhibitory synapse change the membrane potential of one neurone, then test yourself with prediction questions.">
+<link rel="canonical" href="https://narajos.com/alevel/summation/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Summation and inhibitory synapses – Narajos Keystone">
+<meta property="og:description" content="Watch summation and an inhibitory synapse change the membrane potential of one neurone.">
+<meta property="og:url" content="https://narajos.com/alevel/summation/">
+<meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Summation and inhibitory synapses – Narajos Keystone"><meta name="twitter:description" content="Watch summation and an inhibitory synapse change the membrane potential of one neurone."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/synapse-summation.css">
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body data-tc="a6" data-board="aqa">
+<script>if(new URLSearchParams(location.search).get("board")==="ocr"){document.body.dataset.board="ocr";document.title=document.title.replace(" – ",", OCR A – ");}</script>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<script>if(document.body.dataset.board==="ocr"){const b=document.querySelector("a.brand");b.href="/teaching/simulations/";b.setAttribute("aria-label","OCR A A-level Biology, models and simulations");b.querySelector(".btxt").lastChild.textContent="OCR A Biology";}</script>
+<main id="main" class="wrap" tabindex="-1">
+  <p><span class="aqa-only"><a id="topic-return" href="/alevel/#topic-a6">← Back to Topic 6</a> · </span><a href="/teaching/simulations/">Models and simulations</a></p>
+  <div class="specrow"><p class="spec aqa-only">3.6.2.2 · Topic 6</p><p class="spec ocr-only">5.1.3(d) · Module 5</p><nav class="board-seg" aria-label="Exam board"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></nav></div>
+  <script>document.querySelector('.board-seg a[data-board="'+document.body.dataset.board+'"]').setAttribute("aria-current","true");</script>
+  <h1>Summation and inhibitory synapses</h1>
+  <p class="lead">What decides if the threshold is reached?</p>
+  <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+
+  <div class="modebar"><div class="seg" id="modes" role="group" aria-label="How to use this model"><button type="button" data-m="learn" aria-pressed="true">Learn</button><button type="button" data-m="test" aria-pressed="false">Test yourself</button></div><p class="mnote" id="mnote" aria-live="polite"></p></div>
+  <div class="figcard">
+    <div class="pin" id="pin"><div class="banner" id="banner" aria-hidden="true"><span class="bn" id="bn"></span><span class="bt" id="bt"></span><div class="bar" id="bar"></div></div><svg id="ssvg" viewBox="0 0 620 630" role="img" aria-label="Synapses on one postsynaptic neurone with a graph of its membrane potential."></svg></div>
+    <div class="player" id="stepbox" role="group" aria-label="Step-by-step controls">
+      <div class="row">
+        <button class="btn small" id="sback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span><span class="ws">Back</span></button>
+        <button class="btn small primary" id="splay" type="button"><span class="pi" aria-hidden="true">▶</span>Play</button>
+        <button class="btn small" id="snext" type="button" aria-label="Next step"><span>Next step</span><span class="pi r" aria-hidden="true">⏭</span></button>
+        <button class="btn small" id="sreset" type="button" aria-label="Reset"><span class="pi" aria-hidden="true">↺</span><span class="ws">Reset</span></button>
+      </div>
+    </div>
+    <div class="cap" id="scap" aria-live="polite"></div>
+    <section id="gate" aria-label="Prediction question" hidden></section>
+  </div>
+  <nav aria-label="Go to a step"><p class="jumph" id="jumph">Go to step</p><ol id="jump" aria-labelledby="jumph"></ol></nav>
+  <ul class="key" id="sum-key" aria-label="Key to the particles">
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 17L1 3.5A16 16 0 0 1 17 3.5Z" fill="#aa4554" stroke="#6e2230"/></svg>acetylcholine</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#b5702a" stroke="#6f3f0f"/></svg>inhibitory neurotransmitter</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2L16 9L9 16L2 9Z" fill="#1f5fa8" stroke="#143f70"/></svg>sodium ion</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2L16 9L9 16L2 9Z" fill="#a8327e" stroke="#6d1c50"/></svg>chloride ion</li>
+    <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="#e8a317" stroke-width="5"/></svg>impulse</li>
+  </ul>
+  <section id="data" class="ocr-only" aria-label="Data question" tabindex="-1" hidden></section>
+  <div id="checked" aria-live="polite"></div>
+  <p class="spec">Progress is saved on this device.</p>
+  <p class="ocr-only"><a href="/alevel/synapse/?board=ocr">Cholinergic synapse, step by step</a></p>
+  <details class="resource-links aqa-only"><summary>Related teaching and questions</summary><p><a href="/alevel/synapse/">Cholinergic synapse, step by step</a> · <a href="/alevel/synapse-drugs/">Drug effects at a synapse</a> · <a href="/alevel/#catchup-a6-summation">Summation teaching</a> · <a href="/alevel/#lesson-a6-summation">Topic questions</a></p></details>
+  <details class="limits"><summary>What this model shows and leaves out</summary>
+    <p>This is a simplified model, not to scale. A real neurone has thousands of synapses, and many more ions and molecules cross at each one. The potentials are typical values, and each impulse here has a large effect so that two or three are enough to reach the threshold.</p>
+    <p>An action potential peaks at about +40 mV, above the top of this graph. The model shows chloride ions entering at the inhibitory synapse. At some inhibitory synapses potassium ions leave instead, which also makes the inside more negative. Calcium ions, the removal of the neurotransmitter and the effects of drugs are not shown.</p>
+  </details>
+</main>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<script src="/assets/step-model.js"></script>
+<script src="/assets/synapse-summation.js"></script>
+</body>
+</html>

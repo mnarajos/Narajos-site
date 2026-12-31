@@ -10,6 +10,7 @@ import {servePublic} from "./browser-test-site.mjs";
 // This check opens every static page, every A-level Learn and lesson route, the
 // Human Biology teaching routes and the GCSE and KS3 lesson routes at phone width.
 // Tables may still scroll inside their own labelled area, so only figures are tested.
+// It also checks that the course logo and the Narajos home control in a page header do not touch.
 
 const WIDTHS = (process.env.FIT_WIDTHS || "320").split(",").map(Number);
 const ENLARGE_WORDS = /\b(enlarge|enlarged diagram|view larger|view full size|full[- ]size|magnify|zoom in)\b/i;
@@ -41,6 +42,17 @@ function findProblems([enlargeSource, revealSource]) {
   const label = el => (el.id ? "#" + el.id : "") + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "") || el.tagName.toLowerCase();
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
   if (document.documentElement.scrollWidth > vw + 2) problems.push("page scrolls sideways (" + document.documentElement.scrollWidth + " > " + vw + ")");
+  // Header: a course logo and the Narajos home control share one row with a gap of at least 8 px between them.
+  for (const home of document.querySelectorAll("header.top > .top-inner > a.narajos-home")) {
+    const brand = home.parentElement.querySelector(":scope > a.brand");
+    if (!brand) continue;
+    const h = home.getBoundingClientRect(), range = document.createRange();
+    range.selectNodeContents(brand);
+    for (const b of range.getClientRects()) {
+      const sameRow = Math.min(b.bottom, h.bottom) - Math.max(b.top, h.top) > 0;
+      if (b.width > 0 && sameRow && b.right > h.left - 8 && b.left < h.right + 8) { problems.push("header: the course logo touches the Narajos home control"); break; }
+    }
+  }
   for (const el of document.querySelectorAll("svg, img, canvas, object")) {
     if (el.closest("button, a, summary, [role=button], nav, header, footer")) continue;
     if (el.tagName.toLowerCase() === "svg" && el.parentElement?.closest("svg")) continue;

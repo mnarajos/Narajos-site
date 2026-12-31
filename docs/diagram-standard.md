@@ -1,6 +1,6 @@
 # Diagram standard
 
-For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`.
+For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`. For animations and simulations, see the [visual learning guidance](visual-learning-guidance.md).
 
 This standard describes what makes a scientific diagram, graph or figure good enough to teach with on Narajos. It covers diagrams, graphs, photographs and generated images in KS3 Science, GCSE Science, A-level Biology and Human Biology, in Learn, Revise and Challenge.
 
@@ -202,6 +202,8 @@ Students move between topics, so conventions should not change between pages. Th
 - thermal energy arrows from the hotter place to the cooler place
 
 Each course follows its own specification where that sets a form: AQA GCSE for KS3 and GCSE, AQA A-level for A-level Biology, and OCR for Human Biology.
+
+Guidance (30 December 2026), not a merge check: draw glucose as a hexagon where the figure allows it.
 
 Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
 

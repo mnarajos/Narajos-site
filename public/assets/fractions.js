@@ -457,11 +457,50 @@
     if (el.classList.contains("units-together-host")) el = el.parentNode;
     Array.prototype.forEach.call(el.querySelectorAll(".frac-eq"), tidyTail);
   }
+  /* AQA writes some quantity symbols with a subscript: E_p, E_k, E_e, and V_p, I_s, n_p for transformers. Lesson text
+     holds them as plain letters ("Ep"), so the subscript is added here, after the equation layout is done. "Ee" is also
+     a genotype and "Is" is a word, so those two only change where an equation shows that they are symbols. */
+  var ENERGY = /(?<![A-Za-z])(E[pk](?![A-Za-z])|Ee(?=\s*=))/g;
+  var COIL = /(?<![A-Za-z])((?:[VInN][ps]){1,2})(?![A-Za-z])/g;
+  function subscriptOne(tn) {
+    var text = tn.nodeValue, parent = tn.parentNode, hits = [], m;
+    if (!parent || !/E[pke]|[VInN][ps]/.test(text) || parent.closest('svg,sub,script,style,textarea,select,[contenteditable="true"]')) return;
+    ENERGY.lastIndex = 0;
+    while ((m = ENERGY.exec(text))) hits.push({ i: m.index, s: m[0] });
+    if (/(?<![A-Za-z])(?:[Vn][ps]|VpIp|VsIs)(?![A-Za-z])/.test(text)) {
+      COIL.lastIndex = 0;
+      while ((m = COIL.exec(text))) {
+        if (m[0] === 'Is' && !/[×÷=⟦|]\s*$/.test(text.slice(0, m.index)) && !/^\s*[×÷=|⟧]/.test(text.slice(m.index + 2))) continue;
+        hits.push({ i: m.index, s: m[0] });
+      }
+    }
+    if (!hits.length) return;
+    hits.sort(function (a, b) { return a.i - b.i; });
+    var frag = document.createDocumentFragment(), at = 0;
+    hits.forEach(function (h) {
+      frag.appendChild(document.createTextNode(text.slice(at, h.i)));
+      for (var q = 0; q < h.s.length; q += 2) {
+        frag.appendChild(document.createTextNode(h.s[q]));
+        var sub = document.createElement('sub');
+        sub.textContent = h.s[q + 1];
+        frag.appendChild(sub);
+      }
+      at = h.i + h.s.length;
+    });
+    frag.appendChild(document.createTextNode(text.slice(at)));
+    if (/flex|grid/.test(getComputedStyle(parent).display)) { var run = document.createElement('span'); run.appendChild(frag); frag = run; }
+    parent.replaceChild(frag, tn);
+  }
+  function subscripts(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), hits = [], n;
+    while ((n = walker.nextNode())) if (/E[pke]|[VInN][ps]/.test(n.nodeValue)) hits.push(n);
+    hits.forEach(subscriptOne);
+  }
   function scan(root) {
     if (!root || root.nodeType === 8) return;
     if (root.nodeType === 3) {
       if (root.nodeValue.indexOf('⟦') > -1 && root.parentNode && !SKIP.test(root.parentNode.nodeName)) convert(root);
-      else { autoOne(root); rxnOne(root); plainEquation(root); }
+      else { autoOne(root); rxnOne(root); plainEquation(root); if (root.parentNode) subscriptOne(root); }
       return;
     }
     if (root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
@@ -480,6 +519,7 @@
     var equationHits = []; walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     while ((n = walker.nextNode())) if (/=/.test(n.nodeValue)) equationHits.push(n);
     equationHits.forEach(plainEquation);
+    subscripts(root);
     /* Names and tooltips cannot hold a stacked fraction, so they get the plain division sign. */
     var named = root.querySelectorAll('[aria-label*="⟦"],[title*="⟦"],[alt*="⟦"],[placeholder*="⟦"]');
     for (var i = 0; i < named.length; i++) ATTRS.forEach(function (a) {

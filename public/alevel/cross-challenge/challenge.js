@@ -167,7 +167,7 @@
           ['Find the probability of wrinkled (rr) and the probability of green (yy), then multiply them.', 'rr from Rr × Rr is ¼. yy from Yy × yy is ½. Then multiply by 160.'],
           'P(wrinkled) = ¼ and P(green) = ½, so P(wrinkled green) = 1/8. Then 1/8 × 160 = 20 offspring.',
           'Find the probability for each gene separately (wrinkled is rr; green is yy), multiply them, then multiply by 160.',
-          'P(rr) = 1/4 from Rr × Rr. P(yy) = 1/2 from Yy × yy. P(rryy) = 1/4 × 1/2 = 1/8. 1/8 × 160 = 20 offspring.'),
+          'From Rr × Rr: P(rr) = 1/4. From Yy × yy: P(yy) = 1/2. P(rryy) = 1/4 × 1/2 = 1/8. 1/8 × 160 = 20 offspring.'),
         'challenge-ratio-explain': T('Exam question (c): explain', 'written', null,
           'When the cross was carried out, 26 of the 160 offspring had wrinkled green seeds instead of the expected 20. Suggest why the observed number differs from the expected number. (2 marks)', null, {
             hints: ['Is fertilisation random?'],

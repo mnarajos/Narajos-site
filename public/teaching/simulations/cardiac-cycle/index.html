@@ -56,6 +56,16 @@
   .level-seg button{border:0;background:transparent;padding:6px 11px;border-radius:7px;cursor:pointer;
     font-size:12.5px;font-weight:700;color:var(--muted)}
   .level-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .sim-utility-nav .board-seg a{padding:6px 11px;border-radius:7px;font:700 12px system-ui;color:var(--ink);text-decoration:none;min-height:32px;display:flex;align-items:center}
+  .sim-utility-nav .board-seg a[aria-current="true"]{background:var(--ink);color:#fff}
+  .sim-utility-nav .board-seg a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .board-group{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:12px}
+  .board-group>span:first-child{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .sim-utility-nav .board-seg a{white-space:nowrap}
+  @media(max-width:600px){ .board-group>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .board-group{margin-right:8px} }
+  @media(max-width:430px){ .sim-utility-nav{flex-wrap:wrap} .sim-utility-nav .board-group{order:3;margin:0 0 6px}
+    .board-group>span:first-child{position:static;width:auto;height:auto;clip-path:none} }
+  body[data-board="ocr"] .aqa-only, body[data-board="aqa"] .ocr-only{display:none!important}
 
   main{flex:1;display:flex;min-height:0}
   .stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:11px 12px 8px;gap:9px}
@@ -94,7 +104,14 @@
   /* phones: fixed places for the live readings, so changing numbers cannot move the controls */
   @media(max-width:600px){ .chips{display:grid;grid-template-columns:1fr 1fr;min-height:101px;align-content:start}
     .status{min-height:228px;align-content:flex-start}
+    .viz .graphbox{height:340px}   /* phones: room for the larger lettering */
+    body[data-scene="elec"] .status{min-height:140px}   /* one short message here; room for the longest, so nothing moves */
+    body[data-scene="mech"][data-level="1"] .chips{min-height:0}
+    body[data-scene="mech"][data-level="1"] .status{min-height:150px}
     .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
+  @media(max-width:359px){ body[data-scene="mech"][data-level="1"] .status{min-height:178px} }   /* the longest message wraps further here */
+  /* Explore: the readouts are redrawn while the heart runs, so hide the later-level ones here */
+  body[data-level="1"] .chips .lvl2, body[data-level="1"] .status .lvl2{display:none}
   .chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
   .chip b{font-family:var(--mono)}
@@ -150,25 +167,78 @@
   .legend .row{display:flex;align-items:center;gap:8px}
   .legend .row .sw{width:20px;height:4px;border-radius:2px;flex:none}
   .legend .row .bx{width:13px;height:13px;border-radius:3px;flex:none}
+  .line-picks summary{cursor:pointer;padding:5px 0}
+  .line-picks .toggle-row{margin-top:11px}
   details.notes{border-top:1px solid var(--line);padding-top:11px}
   details.notes summary{font-size:12.5px;font-weight:700;cursor:pointer;color:var(--accent-deep)}
   details.notes p{font-size:12px;color:var(--muted);line-height:1.45}
 
   body.booting .lvl2,body.booting .lvl3{display:none}
+  .scene-col{display:flex;flex-direction:column;gap:11px}
   .scene-elec{display:none}
   body[data-scene="elec"] .scene-mech{display:none}
   body[data-scene="elec"] .scene-elec{display:flex}
   body[data-scene="elec"] .scene-elec.block{display:block}
   .hint-strip{font-size:11px;color:var(--muted);text-align:center}
 
+  /* ---------- Reading ECG traces (OCR A 3.1.2(h)) ---------- */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  body.reading .stage, body.reading aside.panel, body.reading .level-group, body.reading #btn-ecg{display:none}
+  .read{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:12px;overflow-y:auto;align-items:start;
+    --acc:#97223a;--acc-ink:#fff;--acc-soft:#fdeff1;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--tc:var(--accent)}
+  .read[hidden]{display:none}
+  .read-trace{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:0 6px 20px rgba(17,30,43,.12)}
+  .read-trace h2{margin:0 0 6px;font-size:14px}
+  #read-canvas{display:block;width:100%;height:210px}
+  .read-cap{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .read-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700}
+  .read-rate[hidden]{display:none}
+  .read-rate input{flex:1 1 140px;min-height:32px;accent-color:var(--accent)}
+  .read-rate output{font-family:var(--mono);font-weight:700;min-width:15ch}
+  .read .note{font-size:13px;color:var(--bad)}
+  .read .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.5rem 1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+  .read .btn.primary,.read .btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+  .read .btn:focus-visible,.read .opt:has(input:focus-visible){outline:3px solid #1f4fd1;outline-offset:2px}
+  .read .row{display:flex;flex-wrap:wrap;gap:.5rem}.read .row .btn{flex:1 1 8rem}
+  .read .areas .btn{flex:0 1 auto;padding:.45rem .8rem}
+  .read .task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1rem;font-size:15px;line-height:1.45}
+  .read .task .n{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}
+  .read .task h2,.read fieldset.q legend{font-size:1.05rem;font-weight:700;line-height:1.4;margin:0 0 .5rem;padding:0}
+  .read fieldset.q{border:0;padding:0;margin:0;min-width:0}
+  .read .opt{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.7rem;min-height:44px;box-sizing:border-box;padding:.65rem .9rem;margin:.45rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .read .opt input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+  .read .opt .otext{flex:1 1 0;min-width:0}
+  .read .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+  .read .opt.right{border-color:var(--good);background:var(--good-soft)}.read .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .read .opt.out{opacity:.6;cursor:default}
+  .read .mark{flex:1 0 100%;padding-left:1.95rem;font-weight:700;font-size:.9rem}.read .right .mark{color:var(--good)}.read .wrong .mark{color:var(--bad)}
+  .read .fb{border-radius:14px;padding:.2rem 1rem .6rem;margin:.6rem 0;border:2px solid}
+  .read .fb.good{background:var(--good-soft);border-color:var(--good)}.read .fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+  .read .fb h3{margin:.6rem 0 .3rem;font-size:1.05rem}.read .fb p{margin:.3rem 0}
+  .read .task .ask{margin-top:.8rem}.read .task .ask .btn{width:100%}
+  .read .task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;max-width:9rem;min-height:44px;box-sizing:border-box}
+  .read .task textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:8rem;box-sizing:border-box}
+  .read .task h3{font-size:1rem;margin:.9rem 0 .3rem}
+  .read .pts{list-style:none;padding:0;margin:.5rem 0}.read .pts label{display:flex;gap:.7rem;padding:.45rem 0;align-items:flex-start;min-height:44px;box-sizing:border-box}
+  .read .pts input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+  .read .hint{background:var(--acc-soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0}
+  .read .done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+  .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:12px}
+  @media(max-width:1000px){ .read{grid-template-columns:1fr;overflow:visible;padding:10px} #read-canvas{height:150px} .read-trace{padding:8px 10px}
+    .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:250px} }   /* keep them clear of the trace, which stays on screen */
+  .read table.count{border-collapse:collapse;margin:.6rem 0 1rem;font-size:.95rem}.read table.count th,.read table.count td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+  .more>summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}.more>summary::before{content:"▶";font-size:10px;margin-right:7px;transition:transform .15s}.more[open]>summary::before{transform:rotate(90deg)}
+  .more>summary:focus-visible{outline:3px solid #df7928;outline-offset:2px}.more>*:not(summary){margin-bottom:10px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media(max-width:600px){ .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px} .tabs .tab{width:100%;min-width:0;min-height:44px;padding:6px 8px;justify-content:center;text-align:center} }
   @media (max-width:1000px){
     main{flex-direction:column;overflow-y:auto}
     .panel{width:auto;border-left:0;border-top:1px solid var(--line)}
     .viz{flex-direction:column}
-    .heartbox{flex:none;height:360px;min-height:320px}.graphbox{flex:none;height:300px;min-height:240px}
+    .heartbox{flex:none;height:min(360px,86vw);min-height:270px}.graphbox{flex:none;height:300px;min-height:240px}
     .viz{flex:none}
     .level-group{margin-left:0}
+    .viz>.btn-row{flex:none}
     body[data-scene="mech"][data-ecg="true"] .viz{display:flex;flex-direction:column}
   }
 </style>
@@ -180,16 +250,18 @@
 <script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body class="booting sim-fullscreen" data-scene="mech" data-level="1" data-ecg="false">
-<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><span class="board-group"><span id="board-label">Exam board</span><span class="level-seg board-seg" role="group" aria-labelledby="board-label"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></span></span><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
 
 <header>
   <div class="brand">
     <h1 class="t">The Cardiac Cycle</h1>
-    <div class="s">AQA 3.3.4.1 · Cardiac cycle | 3.6.1.3 · Heartbeat control</div>
+    <div class="s" id="spec-ref">AQA 3.3.4.1 · Cardiac cycle | 3.6.1.3 · Heartbeat control</div>
   </div>
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-scene="mech" aria-pressed="true">🫀 Cardiac cycle</button>
-    <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr">Y13</span></button>
+    <button class="tab" data-scene="elec" aria-pressed="false">⚡ Electrical conduction <span class="yr aqa-only">Y13</span></button>
+    <button class="tab ocr-only" data-scene="read" aria-pressed="false">📈 Reading ECG traces</button>
+    <button class="tab" data-scene="ask" aria-pressed="false">Questions</button>
   </div>
   <button type="button" class="ecg-toggle" id="btn-ecg" aria-expanded="false" aria-controls="ecg-panel">Show ECG</button>
   <div class="level-group">
@@ -214,8 +286,8 @@
         <canvas id="graph" role="img" aria-label="Cardiac pressure and volume traces. Each line has a distinct pattern and a label."></canvas>
       </div>
       <section class="graphbox" id="ecg-panel" aria-labelledby="ecg-title" hidden>
-        <div class="ghead"><h2 class="t" id="ecg-title">ECG · Investigate further</h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
-        <p class="ecg-note">Beyond the named AQA Biology requirements. The trace shares the heart's clock; it is a simplified teaching model.</p>
+        <div class="ghead"><h2 class="t" id="ecg-title"><span class="aqa-only">ECG · Investigate further</span><span class="ocr-only">ECG trace</span></h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
+        <p class="ecg-note"><span class="aqa-only">Beyond the named AQA Biology requirements. </span>The trace shares the heart's clock; it is a simplified teaching model.<span class="ocr-only"> It records electrical activity, not pressure.</span></p>
         <canvas id="ecg" role="img" aria-label="Schematic electrocardiogram showing P, QRS and T waves with a time cursor synchronised to the heart animation."></canvas>
       </section>
     </div>
@@ -230,7 +302,7 @@
 
     <div class="status" id="status"></div>
 
-    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. A crossing of the pressures on either side of a valve marks its opening or closing.</div>
+    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. A crossing of the pressures on either side of a valve marks its opening or closing. On the graph, AV = atrioventricular valves and SL = semi-lunar valves.</div>
   </section>
 
   <aside class="panel">
@@ -251,28 +323,10 @@
       <div class="sub">Sets the length of one cycle. Cardiac output = stroke volume × heart rate.</div>
     </div>
 
-    <div class="ctrl">
-      <div class="head"><label for="s-speed">Playback speed</label><span class="read" id="r-speed">0.5×</span></div>
-      <input type="range" id="s-speed" min="10" max="150" value="50" step="5">
-      <div class="sub">Slows the animation down so you can follow each phase. It does not change the heart rate.</div>
-    </div>
-
     <!-- MECHANICAL controls -->
-    <div class="scene-mech" style="display:flex;flex-direction:column;gap:11px">
-      <div class="sectlabel">Show on the heart</div>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-flow" checked><span class="slider-ui"></span></span> Blood flow arrows</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-press"><span class="slider-ui"></span></span> Pressure values on chambers</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-sound"><span class="slider-ui"></span></span> 🔊 Heart sounds (audio)</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-whoosh"><span class="slider-ui"></span></span> 🌊 Blood-flow whoosh (audio)</label>
+    <div class="scene-mech scene-col">
       <label class="toggle-row lvl3"><span class="switch"><input type="checkbox" id="t-pvloop"><span class="slider-ui"></span></span> Show pressure–volume loop</label>
 
-      <div class="sectlabel" style="margin-top:3px">Lines on the graph</div>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-pv" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#c0334d"></span> Ventricular pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-ao" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#8a3ffb"></span> Aortic pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-atr" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#d98a45"></span> Atrial pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-vol" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#1a9e8f"></span> Ventricular volume</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-mark" checked><span class="slider-ui"></span></span> Valve-event markers</label>
 
       <div class="sectlabel" style="margin-top:3px">Play one phase (slowly, on a loop)</div>
       <div class="focus-grid">
@@ -284,39 +338,93 @@
     </div>
 
     <!-- ELECTRICAL controls -->
-    <div class="scene-elec block" style="flex-direction:column;gap:11px">
-      <div class="sectlabel">Conduction</div>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="e-labels" checked><span class="slider-ui"></span></span> Labels</label>
+    <div class="scene-elec scene-col">
+      <div class="sectlabel lvl3">Conduction</div>
       <div class="ctrl lvl3">
         <div class="head"><label for="e-avn">AVN delay</label><span class="read" id="r-avn">normal</span></div>
         <input type="range" id="e-avn" min="0" max="100" value="40" step="1">
         <div class="sub">The AVN delays the impulse so the atria finish emptying before the ventricles contract.<span class="ecg-detail"> AV conduction contributes to the PR interval on the ECG.</span></div>
       </div>
-      <label class="toggle-row lvl3"><span class="switch"><input type="checkbox" id="e-block"><span class="slider-ui"></span></span> Complete heart block (AVN)</label>
-      <div class="sub lvl3" style="font-size:11px;color:var(--muted)">With the AVN blocked, the impulse can't reach the ventricles. They fall back on a slow escape rhythm, so the atria and ventricles beat independently.</div>
+      <label class="toggle-row lvl3 aqa-only"><span class="switch"><input type="checkbox" id="e-block"><span class="slider-ui"></span></span> Complete heart block (AVN)</label>
+      <div class="sub lvl3 aqa-only" style="font-size:11px;color:var(--muted)">With the AVN blocked, the impulse can't reach the ventricles. They fall back on a slow escape rhythm, so the atria and ventricles beat independently.</div>
     </div>
 
     <div class="legend" id="legend"></div>
 
+    <details class="more" id="more">
+      <summary>Display, sound, and speed</summary>
+    <div class="ctrl">
+      <div class="head"><label for="s-speed">Playback speed</label><span class="read" id="r-speed">0.5×</span></div>
+      <input type="range" id="s-speed" min="10" max="150" value="50" step="5">
+      <div class="sub">Slows the animation down so you can follow each phase. It does not change the heart rate.</div>
+    </div>
+      <div class="scene-mech scene-col">
+      <div class="sectlabel">Show on the heart</div>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-flow" checked><span class="slider-ui"></span></span> Blood flow arrows</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-press"><span class="slider-ui"></span></span> Pressure values on chambers</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-sound"><span class="slider-ui"></span></span> Heart sounds</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-whoosh"><span class="slider-ui"></span></span> Sound of blood flow</label>
+      <details class="line-picks">
+        <summary class="sectlabel">Lines on the graph</summary>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-pv" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#c0334d"></span> Ventricular pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-ao" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#8a3ffb"></span> Aortic pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-atr" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#d98a45"></span> Atrial pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-vol" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#1a9e8f"></span> Ventricular volume</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-mark" checked><span class="slider-ui"></span></span> Valve-event markers</label>
+      </details>
+      </div>
+      <div class="scene-elec scene-col">
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="e-labels" checked><span class="slider-ui"></span></span> Labels</label>
+      </div>
+    </details>
+
+
+    <details class="notes">
+      <summary>Key words</summary>
+      <p><b>RA, LA, RV, LV:</b> right atrium, left atrium, right ventricle, left ventricle. “Right” means the right side of the person whose heart it is.</p>
+      <p><b>Systole:</b> contraction. <b>Diastole:</b> relaxation.</p>
+      <p><b>Stroke volume:</b> the volume of blood pumped out of one ventricle in one beat.</p>
+      <p><b>Cardiac output:</b> the volume of blood pumped out of one ventricle in one minute.</p>
+      <p><b>SAN:</b> sinoatrial node, a group of cells in the wall of the right atrium that starts each heartbeat. <b>AVN:</b> atrioventricular node, a group of cells between the atria and the ventricles.</p>
+      <p><b>Myogenic:</b> able to contract without a nerve impulse.</p>
+      <p><b>Depolarisation:</b> the electrical change in heart muscle just before it contracts. <b>Repolarisation:</b> the change back again.</p>
+      <p><b>Apex:</b> the pointed lower end of the heart.</p>
+    </details>
     <details class="notes">
       <summary>The science behind the model</summary>
       <div id="notes-mech" class="scene-mech" style="display:block">
         <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. A crossing of the pressure lines on either side of a valve marks its opening or closing.</p>
-        <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semilunar valves closing at the start of diastole.</p>
-        <p><b>Isovolumetric phases.</b> Just after the AV valves close and just after the SL valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
+        <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semi-lunar valves closing at the start of diastole.</p>
+        <p><b>Isovolumetric phases.</b> Just after the atrioventricular valves close and just after the semi-lunar valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
         <p><b>Filling is mostly passive.</b> About 80% of ventricular filling happens passively before the atria contract; atrial systole tops up the rest (the “atrial kick”).</p>
       </div>
       <div id="notes-elec" class="scene-elec block" style="display:none">
-        <p><b>The SAN is the pacemaker.</b> It sets the rhythm and sends a wave of depolarisation across both atria, making them contract.<span class="ecg-detail"> Atrial depolarisation produces the P wave on the ECG.</span></p>
-        <p><b>The AVN delays the impulse</b> by about 0.1 s so the atria finish emptying before the ventricles contract. Non-conducting tissue between the atria and ventricles stops the impulse spreading directly, so the AVN is the only route.</p>
-        <p><b>His → Purkinje.</b> The impulse travels down the bundle of His through the septum, then the Purkinje fibres carry it up through the ventricle walls, so the ventricles contract from the apex upwards.<span class="ecg-detail"> Ventricular depolarisation produces the QRS complex; the T wave represents ventricular repolarisation.</span></p>
+        <p><b>Cardiac muscle is myogenic.</b> It contracts without needing a nerve impulse. At rest, the heartbeat starts in the heart itself.</p>
+        <p><b>The sinoatrial node (SAN) is the pacemaker.</b> It sets the rhythm and sends a wave of excitation (depolarisation) across both atria, making them contract.<span class="ecg-detail"> Atrial depolarisation produces the P wave on the ECG.</span></p>
+        <p><b>The atrioventricular node (AVN) delays the impulse</b> by about 0.1 s so the atria finish emptying before the ventricles contract. Non-conducting tissue between the atria and ventricles stops the impulse spreading directly, so the AVN is the only route.</p>
+        <p><b>Bundle of His, then Purkyne tissue.</b> The impulse travels down the bundle of His through the septum, then the Purkyne tissue carries it up through the ventricle walls, so the ventricles contract from the apex upwards.<span class="ecg-detail"> Ventricular depolarisation produces the QRS complex; the T wave represents ventricular repolarisation.</span></p>
         <p><b>Activation precedes contraction.</b> Electrical activation triggers the subsequent contraction of cardiac muscle.</p>
       </div>
     </details>
   </aside>
+  <section id="read-panel" class="read" hidden aria-labelledby="read-title">
+    <div class="read-trace">
+      <h2 id="read-title">ECG trace</h2>
+      <canvas id="read-canvas" role="img" aria-label="ECG trace"></canvas>
+      <div class="read-rate" id="read-rate" hidden><label for="read-hr">Heart rate</label><input type="range" id="read-hr" min="40" max="150" step="5" value="75"><output id="read-hr-out" for="read-hr">75 beats per minute</output></div>
+      <p class="read-cap" id="read-cap">Each small square is 0.2 s wide. An ECG records electrical activity, not pressure.</p>
+    </div>
+    <div class="read-q">
+      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section>
+    </div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script src="/assets/graph-series.js"></script>
 <script>
 "use strict";
@@ -324,7 +432,7 @@
    THE CARDIAC CYCLE — A-level. Self-contained, offline, single file.
    Two tabs share ONE cardiac clock (phi in [0,1)):
      • Cardiac cycle  — pressure, volume, valves, heart sounds, flow, contraction
-     • Electrical conduction (Y13) — SAN/AVN/His/Purkinje + ECG, synced to phi
+     • Electrical conduction (Y13) — SAN/AVN/His/Purkyne + ECG, synced to phi
    Valve state is DERIVED from pressure crossings, exactly as the spec expects.
    ======================================================================= */
 
@@ -376,9 +484,9 @@ function computeModel(){
   PHASES=[
     {n:"Atrial systole",a:0,b:c.avClose,short:"Atria contract — the ‘atrial kick’ tops up the ventricles."},
     {n:"Isovolumetric contraction",a:c.avClose,b:c.slOpen,short:"All valves shut. Pressure shoots up; volume can’t change."},
-    {n:"Ventricular ejection",a:c.slOpen,b:c.slClose,short:"SL valves open; blood is forced into the aorta and pulmonary artery."},
+    {n:"Ventricular ejection",a:c.slOpen,b:c.slClose,short:"Semi-lunar valves open; blood is forced into the aorta and pulmonary artery."},
     {n:"Isovolumetric relaxation",a:c.slClose,b:c.avOpen,short:"All valves shut again. Pressure falls fast; volume stays constant."},
-    {n:"Ventricular filling",a:c.avOpen,b:1.001,short:"AV valves open; blood flows passively into the ventricles."}
+    {n:"Ventricular filling",a:c.avOpen,b:1.001,short:"Atrioventricular valves open; blood flows passively into the ventricles."}
   ];
   K_VOL=[[0,112],[c.avClose,EDV],[c.slOpen,EDV],[c.slClose,ESV],[c.avOpen,ESV],
          [Math.min(c.avOpen+0.06,0.97),ESV+24],[Math.min(c.avOpen+0.26,0.99),EDV-20],[1,112]];
@@ -392,8 +500,8 @@ function computeModel(){
   // contraction + ejection; diastole spans isovolumetric relaxation + filling).
   CORE=[
     {n:"Atrial systole",a:0,b:c.avClose,short:"The atria contract, pushing the last of the blood into the ventricles."},
-    {n:"Ventricular systole",a:c.avClose,b:c.slClose,short:"The ventricles contract: pressure rises, the AV valves shut, then blood is ejected."},
-    {n:"Diastole",a:c.slClose,b:1.001,short:"The heart relaxes: the SL valves shut, then the ventricles fill again."}
+    {n:"Ventricular systole",a:c.avClose,b:c.slClose,short:"The ventricles contract: pressure rises, the atrioventricular valves shut, then blood is ejected."},
+    {n:"Diastole",a:c.slClose,b:1.001,short:"The heart relaxes: the semi-lunar valves shut, then the ventricles fill again."}
   ];
 }
 function corePhaseOf(phi){phi=((phi%1)+1)%1;for(const p of CORE)if(phi>=p.a&&phi<p.b)return p;return CORE[0];}
@@ -408,6 +516,8 @@ function mechPhaseLabel(){
 }
 
 /* ---------- state ---------- */
+const BOARD=new URLSearchParams(location.search).get("board")==="ocr"?"ocr":"aqa";
+document.body.dataset.board=BOARD;
 const S={
   scene:"mech", level:1, running:false,
   phi:0, hr:75, speed:0.5,
@@ -440,6 +550,8 @@ function sizeCanvas(){
   if(S.ecg){const er=ecgCanvas.getBoundingClientRect();ecgCanvas.width=Math.max(1,er.width)*DPR;ecgCanvas.height=Math.max(1,er.height)*DPR;ex.setTransform(DPR,0,0,DPR,0,0);}
 }
 window.addEventListener("resize",sizeCanvas);
+// the panel can also change height after the page settles; a stale canvas leaves old drawing behind
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(sizeCanvas));ro.observe(graph);ro.observe(ecgCanvas);}
 function hEnter(){hx.setTransform(DPR,0,0,DPR,0,0);hx.translate(HOX,HOY);hx.scale(HVS,HVS);}
 function hExit(){hx.setTransform(DPR,0,0,DPR,0,0);}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -579,9 +691,10 @@ function chamberFill(kind){
   }
   return clamp(f,0.1,0.95);
 }
-function heartLabel(c,x,y,txt,sz){
+function heartLabel(c,x,y,txt,sz,side){
   c.save();const k=labelScale();c.font="700 "+(sz||12)*k+"px system-ui,sans-serif";
   const w=c.measureText(txt).width+10;
+  if(side==="right") x=Math.min(x,WW-4-w/2);   // long names stay inside the picture
   c.fillStyle="rgba(9,20,30,.72)";
   c.beginPath();c.roundRect(x-w/2,y-9*k,w,17*k,5);c.fill();
   c.fillStyle="#eaf4ff";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
@@ -717,8 +830,8 @@ function drawMechOverlay(m){
     heartLabel(hx,150,54+gap,"pulmonary artery",9);
     // clear colour-coded state badges beside each valve set
     const bx=436-(k-1)*20, step=19*k+4;
-    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"AV valves",9);
-    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"SL valves",9);
+    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"atrioventricular valves",8,"right");
+    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"semi-lunar valves",8,"right");
   }
   if(S.pressOnHeart){
     heartLabel(hx,354,172,Math.round(m.pa)+" mmHg",11);
@@ -746,9 +859,17 @@ function traceLine(c,values,series,pxX,pyY){
   c.stroke();c.restore();
 }
 let graphStill=null;
+/* Phones only: both graphs are drawn a quarter larger, so their lettering can be read. */
+const phoneScreen=matchMedia("(max-width:600px)");
+const graphZoom=()=>phoneScreen.matches?1.25:1;   /* by screen, not panel: the desktop panel is narrow too */
 function drawGraphMech(){
-  const box=graph.getBoundingClientRect(),w=box.width,h=box.height;
-  if(w<20||h<20)return;
+  const box=graph.getBoundingClientRect(),zoom=graphZoom();
+  if(box.width<20||box.height<20)return;
+  gx.save();gx.scale(zoom,zoom);
+  paintGraphMech(box.width/zoom,box.height/zoom,zoom);
+  gx.restore();
+}
+function paintGraphMech(w,h,zoom){
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
 
   if(S.pvloop && S.level>=3){ drawPVloop(w,h); return; }
@@ -762,7 +883,7 @@ function drawGraphMech(){
     graphStill={sig,c,layout};
   } else { gx.save();gx.setTransform(1,0,0,1,0,0);gx.drawImage(graphStill.c,0,0);gx.restore(); }
   const {L,R,T,vBot,pxX,pyP,pyV}=graphStill.layout;
-  S.gmap={L,R,w};                             // so click-to-scrub matches the axes
+  S.gmap={L:L*zoom,R:R*zoom,w:w*zoom};        // screen units, so click-to-scrub matches the axes
   drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
 }
 function paintGraphStill(w,h){
@@ -822,8 +943,16 @@ function paintGraphStill(w,h){
       gx.strokeStyle=snd?"#111e2b":"#b0c0cf";gx.lineWidth=snd?1.2:0.9;
       gx.beginPath();gx.moveTo(pxX(ph),T);gx.lineTo(pxX(ph),vBot);gx.stroke();
       gx.font="700 8.5px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="top";
+      if(phoneScreen.matches) return;        // phones: lettering goes on after all the lines, below
       gx.fillStyle="#39485a";gx.fillText(lab,pxX(ph),ly);
       if(snd){gx.fillStyle="#111e2b";gx.fillText(snd,pxX(ph),ly+10);}
+    });
+    if(phoneScreen.matches) VEVENTS.forEach(([ph,lab,snd],i)=>{
+      const ly=(i%2===0)?T+2:T+22;           // a white edge keeps each word clear of the dashed lines
+      gx.setLineDash([]);gx.strokeStyle="#fff";gx.lineWidth=3;gx.lineJoin="round";
+      for(const [word,y,col] of [[lab,ly,"#39485a"],[snd,ly+10,"#111e2b"]]){
+        if(!word) continue;
+        gx.strokeText(word,pxX(ph),y);gx.fillStyle=col;gx.fillText(word,pxX(ph),y); }
     });
     gx.setLineDash([]);
   }
@@ -879,7 +1008,7 @@ function drawPVloop(w,h){
 
 /* ---------- ELECTRICAL scene ---------- */
 /* Conduction geometry. Bundle of His is a thick mass in the septal wall; the
-   Purkinje fibres run from the apex UP the ventricle walls. */
+   Purkyne fibres run from the apex UP the ventricle walls. */
 const COND={
   san:{x:202,y:132}, avn:{x:258,y:246},
   hisTop:{x:258,y:252}, hisBot:{x:258,y:344},
@@ -896,7 +1025,7 @@ const ECOL={
   san:"#34d399", sanHi:"#6ee7b7",     // SAN — green
   avn:"#fb923c", avnHi:"#fdba74",     // AVN — orange
   his:"#a78bfa", hisHi:"#c4b5fd",     // bundle of His / branches — violet
-  purk:"#38bdf8", purkHi:"#7dd3fc"    // Purkinje fibres — cyan
+  purk:"#38bdf8", purkHi:"#7dd3fc"    // Purkyne fibres — cyan
 };
 /* QRS onset sits just before AV closure. The base offset is small so the AVN
    delay (the PR gap) is a touch longer for teaching clarity. Slider shifts it. */
@@ -993,7 +1122,7 @@ function drawElec(){
   hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(298,404,COND.apex.x,COND.apex.y);
   hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(220,404,COND.apex.x,COND.apex.y);hx.stroke();
 
-  // Purkinje fibres (cyan): from the APEX, up the ventricle walls; the bright
+  // Purkyne fibres (cyan): from the APEX, up the ventricle walls; the bright
   // activation travels apex -> tips as the wavefront (wv) rises
   for(const f of PURK){
     hx.strokeStyle="#2b7a97";hx.lineWidth=2.4;hx.lineCap="round";
@@ -1010,7 +1139,7 @@ function drawElec(){
     }
   }
 
-  // node glows (SAN green, AVN orange, apex = Purkinje origin cyan)
+  // node glows (SAN green, AVN orange, apex = Purkyne origin cyan)
   const glow=(node,active,col)=>{hx.save();hx.globalAlpha=0.3+0.7*active;
     hx.beginPath();hx.arc(node.x,node.y,8+7*active,0,6.29);
     hx.fillStyle=col;hx.shadowColor=col;hx.shadowBlur=18*active;hx.fill();hx.restore();};
@@ -1023,7 +1152,7 @@ function drawElec(){
     heartLabel(hx,196,104,"SAN (pacemaker)",11);
     heartLabel(hx,306,242,"AVN",11);
     heartLabel(hx,318,296,"bundle of His",9);
-    heartLabel(hx,356,406,"Purkinje fibres",10);
+    heartLabel(hx,356,406,"Purkyne tissue",10);
     heartLabel(hx,108,230,"non-conducting tissue",9);
     heartLabel(hx,300,456,"apex",9);
     if(avnActive>0.5 && p<q) heartLabel(hx,258,224,"…AVN delay…",10);
@@ -1033,11 +1162,14 @@ function drawElec(){
 function ecgVentricularPhase(phi){return S.scene==="elec"&&S.block?S.ventPhi+(phi-S.phi)*(38/S.hr):phi;}
 function drawGraphECG(){
   const graph=ecgCanvas,gx=ex;
-  const w=graph.getBoundingClientRect().width,h=graph.getBoundingClientRect().height;
-  if(w<20||h<20)return;
+  const box=graph.getBoundingClientRect();
+  if(box.width<20||box.height<20)return;
+  const zoom=graphZoom(),w=box.width/zoom,h=box.height/zoom;
+  gx.save();gx.scale(zoom,zoom);
   gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
-  const L=20,R=14,T=26,B=46, mid=(T+h-B)*0.54;
-  S.ecgMap={L,R,w};
+  const scale=BOARD==="ocr"&&!(S.scene==="elec"&&S.block), B=scale?60:46;
+  const L=20,R=14,T=26, mid=(T+h-B)*0.54;
+  S.ecgMap={L:L*zoom,R:R*zoom,w:w*zoom};
   const pxX=phi=>L+phi*(w-L-R);
   const q=qOnset();
 
@@ -1053,10 +1185,14 @@ function drawGraphECG(){
   for(const s of sections){gx.fillStyle=s.col;gx.fillRect(pxX(s.a),T,pxX(s.b)-pxX(s.a),(h-B)-T);}
   gx.strokeStyle="rgba(224,120,130,.22)";gx.lineWidth=1;
   for(let x=L;x<w-R;x+=18){gx.beginPath();gx.moveTo(x,T);gx.lineTo(x,h-B);gx.stroke();}
-  gx.textAlign="center";gx.textBaseline="alphabetic";
+  gx.textAlign="center";gx.textBaseline="alphabetic";gx.font="700 9px system-ui";
+  // narrow panel: QRS sits one line up when its neighbours would crowd it
+  const centre=s=>(pxX(s.a)+pxX(s.b))/2, half=s=>gx.measureText(s.lab).width/2;
+  const [,pr,qrs,st]=sections, gap=(a,b)=>centre(b)-half(b)-centre(a)-half(a);
+  const lift=Math.min(gap(pr,qrs),gap(qrs,st))<6?11:0;
   for(const s of sections){
     if(s.a>0){gx.strokeStyle="#d3dce4";gx.setLineDash([2,3]);gx.beginPath();gx.moveTo(pxX(s.a),T);gx.lineTo(pxX(s.a),h-B);gx.stroke();gx.setLineDash([]);}
-    if(s.lab){gx.fillStyle="#4a5c6c";gx.font="700 9px system-ui";gx.fillText(s.lab,(pxX(s.a)+pxX(s.b))/2,T-4);}
+    if(s.lab){gx.fillStyle="#4a5c6c";gx.font="700 9px system-ui";gx.fillText(s.lab,centre(s),T-4-(s===qrs?lift:0));}
   }
 
   // --- ECG trace ---
@@ -1068,7 +1204,14 @@ function drawGraphECG(){
   gx.strokeStyle="#c0334d";gx.lineWidth=2;gx.stroke();
 
   // --- cardiac-cycle phase bar: ties the ECG to the mechanical phases ---
-  const by=h-B+8, bh=15;
+  if(scale){ const cyc=60/S.hr, step=cyc>1.2?0.4:cyc>0.5?0.2:0.1;
+    gx.strokeStyle="#39485a";gx.lineWidth=1;gx.fillStyle="#39485a";gx.font="600 8px system-ui";gx.textBaseline="top";
+    gx.beginPath();gx.moveTo(L,h-B);gx.lineTo(w-R,h-B);gx.stroke();
+    for(let k=0;k*step<=cyc+1e-9;k++){ const x=pxX(k*step/cyc);
+      gx.beginPath();gx.moveTo(x,h-B);gx.lineTo(x,h-B+4);gx.stroke();
+      const last=x>w-R-12;gx.textAlign=k===0?"left":last?"right":"center";
+      gx.fillText(k===0?"0":(k*step).toFixed(1)+" s",k===0?x+3:last?w-R:x,h-B+6); } }
+  const by=h-B+(scale?22:8), bh=15;
   const bands=S.scene==="elec"&&S.block?[]:[[0,CROSS.avClose,"Atrial systole","#f4e3ca"],
                [CROSS.avClose,CROSS.slClose,"Ventricular systole","#f2d3d9"],
                [CROSS.slClose,1,"Diastole","#d5e9de"]];
@@ -1087,6 +1230,7 @@ function drawGraphECG(){
   // time cursor
   const cx=pxX(((S.phi%1)+1)%1);
   gx.strokeStyle="#111e2b";gx.lineWidth=1.5;gx.beginPath();gx.moveTo(cx,T);gx.lineTo(cx,h-10);gx.stroke();
+  gx.restore();
 }
 
 /* ---------- chips / status / coach ---------- */
@@ -1100,11 +1244,11 @@ function updatePanels(){
   const chips=document.getElementById("chips");
   if(S.scene==="mech"){
     setHTML(chips,
-      chipHTML(m.avOpen?"open":"shut","#ffd36b","AV valves "+(m.avOpen?"OPEN":"SHUT"))+
-      chipHTML(m.slOpen?"open":"shut","#b98bff","SL valves "+(m.slOpen?"OPEN":"SHUT"))+
-      chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg")+
-      chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg")+
-      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg"));
+      chipHTML(m.avOpen?"open":"shut","#ffd36b","Atrioventricular valves "+(m.avOpen?"OPEN":"SHUT"))+
+      chipHTML(m.slOpen?"open":"shut","#b98bff","Semi-lunar valves "+(m.slOpen?"OPEN":"SHUT"))+
+      chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg",2)+
+      chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg",2)+
+      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg",2));
     const co=(SV*S.hr/1000);
     setHTML(document.getElementById("status"),
       stat("Ventricular volume",Math.round(m.vol),"mL")+
@@ -1132,7 +1276,7 @@ function updatePanels(){
   const soundText=sounding?(S.soundKind==="S1"?"“Lub” (S1)":"“Dub” (S2)"):"";
   if(sf.textContent!==soundText)sf.textContent=soundText;
 }
-function chipHTML(cls,col,txt){return '<div class="chip '+cls+'"><span class="dot" style="background:'+col+'"></span>'+txt+'</div>';}
+function chipHTML(cls,col,txt,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="chip '+cls+c+'"><span class="dot" style="background:'+col+'"></span>'+txt+'</div>';}
 function stat(k,v,u,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="stat'+c+'"><div class="k">'+k+'</div><div class="v">'+v+' <small>'+u+'</small></div></div>';}
 function msg(t){return '<div class="msg"><span class="ic">💡</span><span>'+t+'</span></div>';}
 function elecPhaseName(){const p=((S.phi%1)+1)%1,q=qOnset();
@@ -1144,9 +1288,9 @@ function elecPhaseName(){const p=((S.phi%1)+1)%1,q=qOnset();
   return "Ventricles relaxed — filling";}
 function elecCoach(){const p=((S.phi%1)+1)%1,q=qOnset();
   if(S.block)return "AVN blocked: atrial impulses continue from the SAN, but do not reach the ventricles, which beat on their own slow escape rhythm.";
-  if(p<0.07)return "The SAN fires. Depolarisation spreads across both atria"+(S.ecg?" (the P wave)":"")+", triggering atrial contraction.";
-  if(p<q)return "The impulse is held at the AVN. This delay lets the atria finish emptying before the ventricles contract.";
-  if(p<q+0.06)return "The impulse races down the bundle of His and Purkinje fibres — the ventricles depolarise"+(S.ecg?" (the QRS complex)":"")+".";
+  if(p<0.07)return "The sinoatrial node (SAN) fires. Depolarisation spreads across both atria"+(S.ecg?" (the P wave)":"")+", triggering atrial contraction.";
+  if(p<q)return "The impulse is held at the atrioventricular node (AVN). This delay lets the atria finish emptying before the ventricles contract.";
+  if(p<q+0.06)return "The impulse races down the bundle of His and the Purkyne tissue — the ventricles depolarise"+(S.ecg?" (the QRS complex)":"")+".";
   if(p<0.46)return "The ventricles contract, then repolarise"+(S.ecg?" (the T wave)":"")+".";
   return "The heart is resting before the SAN fires again.";}
 function elecPhaseNameShort(){return elecPhaseName();}
@@ -1154,6 +1298,7 @@ function elecPhaseNameShort(){return elecPhaseName();}
 /* ---------- loop ---------- */
 let last=performance.now(), lastPanels=0;
 function frame(now){
+  if(document.body.classList.contains("reading")){ last=now; requestAnimationFrame(frame); return; }   // the heart is off screen
   const dt=Math.min(0.1,(now-last)/1000); last=now;   // a stall must not leap the heart forward
   if(S.running){
     if(S.focus!=null && CORE[S.focus]){       // play just one phase, slowly, on a loop
@@ -1189,17 +1334,251 @@ function detectSounds(){
   S.prevAV=m.avOpen; S.prevSL=m.slOpen;
 }
 
+
+/* ---------- Reading ECG traces: OCR A 3.1.2(h) ----------
+   Tasks follow the forms OCR has set: name what P, QRS and T record (June 2025 Q20(d)); heart rate from a trace with a
+   time scale (specimen Q16); identify the abnormality with a reason (June 2025 Q20(e)). Traces are calculated curves,
+   not recordings, so every time is exact. Beats are R-peak times in seconds; p:false means no P wave before the beat. */
+const STRIP=5.6, SQUARE=0.2;
+const evenBeats=rr=>{const a=[];for(let t=0.3;t<STRIP+rr;t+=rr)a.push({t,p:true});return a;};
+const READ_TRACES={
+  normal:{beats:evenBeats(0.8),say:"Beats are evenly spaced, 0.8 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  tachy:{beats:evenBeats(0.4),say:"Beats are evenly spaced, 0.4 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  brady:{beats:evenBeats(1.4),say:"Beats are evenly spaced, 1.4 seconds apart. Each beat has a P wave, a QRS complex and a T wave."},
+  ectopic:{beats:[0.3,1.1,1.9,2.7].map(t=>({t,p:true})).concat([{t:3.25,p:false},{t:4.3,p:true},{t:5.1,p:true},{t:5.9,p:true}]),
+    say:"Beats are 0.8 seconds apart, except that the fifth beat comes early, 0.55 seconds after the fourth, and is followed by a longer gap."},
+  fib:{beats:[0.3,0.8,1.7,2.1,2.8,3.8,4.3,4.9,5.7].map(t=>({t,p:false})),wavy:true,
+    say:"The gaps between beats keep changing. There are no distinct P waves, and the line between beats is wavy."}
+};
+function readValue(tr,t){
+  const g=(c,s)=>Math.exp(-((t-c)*(t-c))/(2*s*s)); let v=0;
+  tr.beats.forEach((b,i)=>{
+    if(Math.abs(t-b.t)>1.2) return;
+    const next=tr.beats[i+1], rr=Math.min(1,next?next.t-b.t:0.8), k=Math.sqrt(rr/0.8);
+    if(b.p) v+=0.13*g(b.t-0.16,0.022);
+    v+=-0.08*g(b.t-0.022,0.008)+g(b.t,0.011)-0.22*g(b.t+0.024,0.010)+0.26*g(b.t+0.24*k,0.045*k);
+  });
+  if(tr.wavy) v+=0.035*Math.sin(2*Math.PI*6.3*t)+0.025*Math.sin(2*Math.PI*9.1*t+1);
+  return v;
+}
+let READ_Q=null;
+/* Two question sets share one panel. The panel is made afresh for each set, so only one set is ever listening. */
+const SETS={};let readSet="read";
+function mountSet(k){
+  readSet=k;const old=document.getElementById("tasks"),el=old.cloneNode(false);old.replaceWith(el);READ_Q=null;READ_Q=simQuestions(SETS[k]);
+  document.getElementById("read-title").textContent=k==="ask"?"Pressure changes in the left side of the heart":"ECG trace";
+  document.getElementById("read-cap").textContent=k==="ask"?"A to D mark where two pressure lines cross.":"Each small square is 0.2 s wide. An ECG records electrical activity, not pressure.";
+  drawRead();
+}
+function drawRead(){
+  if(readSet==="ask"){ drawPressure(); return; }
+  const cv=document.getElementById("read-canvas"), box=cv.getBoundingClientRect();
+  if(box.width<40||box.height<40) return;
+  const task=READ_Q&&READ_Q.cur(), slide=!!(task&&task.slider), hr=+document.getElementById("read-hr").value;
+  document.getElementById("read-rate").hidden=!slide;
+  document.getElementById("read-hr-out").textContent=hr+" beats per minute";
+  const gap=Math.round(6000/hr)/100;
+  const tr=slide?{beats:evenBeats(60/hr),say:"Beats are evenly spaced, about "+gap+" seconds apart. Each beat has a P wave, a QRS complex and a T wave."}
+    :READ_TRACES[(task&&task.trace)||"normal"];
+  cv.setAttribute("aria-label","ECG trace with a time scale; each small square is 0.2 seconds wide. "+tr.say);
+  const dpr=Math.min(window.devicePixelRatio||1,2), w=box.width, h=box.height, c=cv.getContext("2d");
+  cv.width=w*dpr; cv.height=h*dpr; c.setTransform(dpr,0,0,dpr,0,0);
+  const L=8,R=8,T=8,B=22, sq=(w-L-R)/(STRIP/SQUARE), x=t=>L+t/SQUARE*sq, base=T+(h-T-B)*0.72, amp=(h-T-B)*0.62;
+  c.fillStyle="#fff"; c.fillRect(0,0,w,h);
+  for(let i=0;i<=STRIP/SQUARE+1e-9;i++){ const major=i%5===0;      // a line every 0.2 s, darker every 1 s
+    c.strokeStyle=major?"rgba(192,51,77,.42)":"rgba(192,51,77,.16)"; c.lineWidth=1;
+    c.beginPath(); c.moveTo(x(i*SQUARE),T); c.lineTo(x(i*SQUARE),h-B); c.stroke(); }
+  for(let y=base;y>T;y-=sq){ c.strokeStyle="rgba(192,51,77,.16)"; c.beginPath(); c.moveTo(L,y); c.lineTo(w-R,y); c.stroke(); }
+  for(let y=base+sq;y<h-B;y+=sq){ c.strokeStyle="rgba(192,51,77,.16)"; c.beginPath(); c.moveTo(L,y); c.lineTo(w-R,y); c.stroke(); }
+  c.fillStyle="#39485a"; c.font="600 11px system-ui,sans-serif"; c.textBaseline="top";
+  for(let s=0;s<=STRIP;s++){ c.textAlign=s===0?"left":"center"; c.fillText(s===0?"0":s+" s",s===0?L:x(s),h-B+5); }
+  c.save(); c.beginPath(); c.rect(L,0,w-L-R,h); c.clip();
+  c.beginPath(); const n=Math.round((w-L-R)*3);
+  for(let i=0;i<=n;i++){ const t=STRIP*i/n, y=base-readValue(tr,t)*amp; i?c.lineTo(x(t),y):c.moveTo(x(t),y); }
+  c.strokeStyle="#111e2b"; c.lineWidth=1.8; c.lineJoin="round"; c.stroke(); c.restore();
+}
+function bootRead(){
+  const WAVES="An ECG records electrical activity, not pressure or the movement of blood.";
+  const wave=(id,name,ok,wrong,why,short)=>({id,area:"core",type:"mcq",trace:"normal",q:"What does the "+name+" on an ECG trace record?",
+    opts:[{t:ok,ok:true}].concat(wrong.map(([t,fb])=>({t,fb}))),why,short,hint:"Work through one beat in order: atria first, then ventricles. Depolarisation comes before repolarisation."});
+  const NAMES={tachy:"Tachycardia, because the beats are close together",brady:"Bradycardia, because the T wave and the next P wave are far apart",
+    ectopic:"Ectopic heartbeat, because one beat comes early",fib:"Fibrillation, because there are no distinct P waves and the beats are irregular"};
+  const MEANS={tachy:"In tachycardia, the beats are closer together than normal.",brady:"In bradycardia, the beats are further apart than normal.",
+    ectopic:"An ectopic heartbeat is a single beat that comes early.",fib:"In fibrillation, there are no distinct P waves and the beats are irregular."};
+  const SEEN={tachy:"Here the gaps are equal and short: 0.4 s between beats.",brady:"Here the gaps are equal and long: 1.4 s between beats.",
+    ectopic:"Here the rhythm is regular except for one early beat, which is followed by a longer gap.",fib:"Here the gaps keep changing and the line between beats is wavy, with no distinct P waves."};
+  const name=(id,trace,why,short)=>({id,area:"core",type:"mcq",fixed:true,trace,q:"This trace shows abnormal heart activity. Identify the abnormality and give a reason.",
+    opts:Object.keys(NAMES).map(k=>k===trace?{t:NAMES[k],ok:true}:{t:NAMES[k],fb:MEANS[k]+" "+SEEN[trace]}),why,short,
+    hint:"Check the spacing of the beats first. Then look for a P wave before each QRS complex."});
+  const TASKS=[
+    wave("c1","P wave","Depolarisation of the atria",[["Depolarisation of the ventricles","That is the QRS complex. The P wave comes first, as the wave of excitation spreads across the atria."],["Repolarisation of the ventricles","That is the T wave, at the end of the beat."],["A rise in pressure in the atria",WAVES+" The P wave is the electrical event that comes just before the atria contract."]],
+      "The SAN sends a wave of excitation across the atria. This depolarisation is the P wave. The atria then contract.","P wave: depolarisation of the atria"),
+    wave("c2","QRS complex","Depolarisation of the ventricles",[["Depolarisation of the atria","That is the P wave, which comes before the QRS complex."],["Repolarisation of the ventricles","That is the T wave, which comes after the QRS complex."],["The highest pressure in the ventricles",WAVES+" Ventricular pressure peaks later, while the ventricles are contracting."]],
+      "The wave of excitation passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise, then contract.","QRS complex: depolarisation of the ventricles"),
+    wave("c3","T wave","Repolarisation of the ventricles",[["Depolarisation of the ventricles","That is the QRS complex. The T wave comes after it."],["Depolarisation of the atria","That is the P wave, at the start of the beat."],["The ventricles filling with blood",WAVES+" The T wave is the ventricles repolarising."]],
+      "After the ventricles depolarise, they repolarise. This is the T wave.","T wave: repolarisation of the ventricles"),
+    {id:"c4",area:"core",type:"num",trace:"normal",ans:75,unit:"beats per minute",short:"Heart rate = 60 ÷ time for one beat",
+      q:"This trace shows a normal heart rhythm. Each small square is 0.2 s wide. Calculate the heart rate in beats per minute.",
+      hint:"Heart rate = 60 ÷ time for one beat in seconds.",
+      near:v=>Math.abs(v-0.8)<.01?"0.8 s is the time for one beat. Divide 60 by it to find the beats in one minute.":Math.abs(v-48)<.01?"You multiplied 60 by 0.8. Heart rate = 60 ÷ time for one beat.":Math.abs(v-4)<.01?"4 is the number of small squares between two R peaks. Multiply by 0.2 s, then divide 60 by that time.":"Count the small squares from one R peak to the next. Multiply by 0.2 s to find the time for one beat, then divide 60 by that time.",
+      why:()=>"There are 4 small squares between R peaks, so one beat takes 4 × 0.2 = 0.8 s. Heart rate = 60 ÷ 0.8 = 75 beats per minute."},
+    name("c5","brady","The beats are 1.4 s apart, so the heart rate is about 43 beats per minute. The long gap is between each T wave and the next P wave. Take care with the spelling: bradycardia.","Bradycardia: beats far apart"),
+    name("c6","tachy","The beats are 0.4 s apart, so the heart rate is 150 beats per minute. If a question asks how the trace looks, describe the trace: the QRS complexes are closer together, with a smaller gap between each T wave and the next P wave.","Tachycardia: beats close together"),
+    name("c7","ectopic","One beat comes early, then there is a longer gap before the normal rhythm returns. Ectopic means out of place.","Ectopic heartbeat: one beat comes early"),
+    name("c8","fib","There are no distinct P waves, so the atria are not contracting together, and the ventricles contract at irregular intervals.","Fibrillation: no distinct P waves, irregular beats")
+  ];
+  TASKS.push(
+    {id:"f1",area:"further",type:"mcq",slider:true,short:"A slower heart rate lengthens the gap from T wave to next P wave",
+      q:"Move the heart rate slider and watch one beat. In this model, which part of the trace changes most as the heart rate falls?",
+      opts:[{t:"The gap between the T wave and the next P wave gets longer",ok:true},
+        {t:"The QRS complex gets much wider",fb:"Watch one QRS complex as you move the slider. Its width stays the same."},
+        {t:"The P wave gets taller",fb:"The height of the P wave does not change. Look at the flat line after the T wave."},
+        {t:"The T wave disappears",fb:"The T wave is still there at every heart rate. Look at the flat line after it."}],
+      hint:"Set a low heart rate, then a high one. Compare the flat line between one beat and the next.",
+      why:"The P wave, QRS complex and T wave change little. The time between beats, from the T wave to the next P wave, changes most. This is why bradycardia shows as a long gap between the T wave and the next P wave."},
+    {id:"f2",area:"further",type:"mcq",trace:"fib",short:"Describe differences precisely: no distinct P waves",
+      q:"A question asks how this trace differs from a normal trace. Which description is correct?",
+      opts:[{t:"There are no distinct P waves",ok:true},
+        {t:"There are no QRS complexes",fb:"The tall QRS complexes are still there. Look at what comes before each one."},
+        {t:"The beats are evenly spaced but slower",fb:"Measure two or three gaps between QRS complexes. They are not equal."},
+        {t:"One beat comes early and the rest are regular",fb:"More than one gap is different here. The whole rhythm is irregular."}],
+      hint:"Compare what comes just before each QRS complex here with a normal beat.",
+      why:"A normal beat has a clear P wave before the QRS complex. Here the line is wavy, with no distinct P waves. Describe what you can see: “no distinct P waves” is more precise than “no P wave”."},
+    {id:"f3",area:"further",type:"mcq",trace:"fib",short:"Irregular rhythm: gaps between QRS complexes are not equal",
+      q:"Which is a second correct difference between this trace and a normal trace?",
+      opts:[{t:"The gaps between QRS complexes are not equal",ok:true},
+        {t:"Every gap between QRS complexes is longer than normal",fb:"Some gaps here are shorter than 0.8 s and some are longer."},
+        {t:"The QRS complexes point downwards",fb:"The QRS complexes still point upwards, as in a normal trace."},
+        {t:"There are two QRS complexes in every beat",fb:"Each beat has one QRS complex. Look at the spacing between them."}],
+      hint:"Count the small squares between several pairs of QRS complexes.",
+      why:"In a normal trace the QRS complexes are evenly spaced. Here the gaps keep changing, so the rhythm is irregular."},
+    {id:"a1",area:"apply",type:"num",trace:"tachy",ans:100,unit:"%",short:"Percentage increase = increase ÷ starting value × 100%",
+      q:"At rest, this person’s beats were 0.8 s apart. This trace was recorded during exercise. Calculate the percentage increase in heart rate.",
+      hint:"Find both heart rates first. Then divide the increase by the heart rate at rest.",
+      near:v=>Math.abs(v-50)<.01?"You divided by the heart rate during exercise. For a percentage increase, divide the increase by the starting value: the heart rate at rest.":Math.abs(v-75)<.01?"75 beats per minute is the increase. Divide it by the heart rate at rest, then multiply by 100%.":Math.abs(v-150)<.01?"150 beats per minute is the heart rate during exercise. Find the increase from the heart rate at rest, then divide by the heart rate at rest.":Math.abs(v-200)<.01?"The new heart rate is 200% of the old one. The increase is the difference between them.":"Heart rate = 60 ÷ time for one beat. Work out both heart rates, then: increase ÷ heart rate at rest × 100%.",
+      why:()=>"At rest: 60 ÷ 0.8 = 75 beats per minute. During exercise the beats are 0.4 s apart: 60 ÷ 0.4 = 150 beats per minute. Increase = 75. Percentage increase = 75 ÷ 75 × 100% = 100%."},
+    {id:"a2",area:"apply",type:"mcq",trace:"tachy",short:"Adrenaline increases heart rate: beats closer together",
+      q:"Three patients each had an ECG at rest. Patient X is healthy. Patient Y has a tumour that releases large amounts of adrenaline. Patient Z has bradycardia. Which patient gave this trace?",
+      opts:[{t:"Patient Y",ok:true},{t:"Patient X",fb:"A healthy heart at rest gives beats about 0.8 s apart. Measure the gap here."},{t:"Patient Z",fb:"In bradycardia the beats are further apart than normal. Here they are closer together."}],setOk:true,   /* three patients are named, so three options is the whole set */
+      hint:"Work out the heart rate from the trace. Then think about what adrenaline does to heart rate.",
+      why:"The beats are 0.4 s apart, so the heart rate is 150 beats per minute. Adrenaline increases heart rate, so this is patient Y."},
+    {id:"a3",area:"apply",type:"written",trace:"normal",short:"Linking the start of the heartbeat to the ECG",
+      q:"Describe how the heartbeat is started and coordinated at rest, and link each stage to this ECG trace. (6 marks)",
+      pts:["Cardiac muscle is myogenic: it starts its own contraction, with no nerve impulse needed at rest","The SAN starts a wave of excitation, which spreads across the atria","The atria depolarise (the P wave) and then contract","There is a delay at the AVN, so the atria finish contracting before the ventricles start","The wave of excitation passes down the bundle of His and through the Purkyne tissue","The ventricles depolarise (the QRS complex) and contract from the apex upwards","The ventricles repolarise (the T wave)","Stages are in the correct order, and the answer says “impulse” or “wave of excitation”, not “signal”"],
+      model:"Cardiac muscle is myogenic, so it starts its own contraction without a nerve impulse. The SAN starts a wave of excitation that spreads across the atria. The atria depolarise, which is the P wave, and then contract. The wave is delayed at the AVN, so the atria finish contracting before the ventricles start. The wave then passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise, which is the QRS complex, and contract from the apex upwards. The ventricles then repolarise, which is the T wave."}
+  );
+  const ORDER=["P, QRS and T in order",["The SAN starts a wave of excitation across the atria: the P wave.","After a short delay at the AVN, the wave passes down the bundle of His and through the Purkyne tissue. The ventricles depolarise: the QRS complex.","The ventricles then repolarise: the T wave."],"An ECG records these electrical changes. Each contraction follows just after its electrical event."];
+  const FOUR=["Four abnormal rhythms",["Tachycardia: fast. The beats are evenly spaced and close together.","Bradycardia: slow. The beats are evenly spaced and far apart.","Ectopic heartbeat: one beat comes early, out of place.","Fibrillation: irregular beats with no distinct P waves."],"Check the spacing first, then look for P waves.",true];
+  const PERCENT=["Percentage increase",["Find the starting value and the new value. Suppose a heart rate rises from 60 to 90 beats per minute.","Increase = 90 − 60 = 30.","Divide the increase by the starting value: 30 ÷ 60 = 0.5.","Multiply by 100%: 0.5 × 100% = 50%."],"Divide by the starting value, not the new value."];
+  const DIFFER=["Describing how a trace differs",["Compare one feature at a time with a normal trace.","Spacing: are the QRS complexes evenly spaced, closer together, or further apart?","P waves: is there a clear P wave before each QRS complex?","Write what the trace shows, such as “no distinct P waves” or “QRS complexes closer together”."],"Name the wave and say exactly what is different.",true];
+  const TEACH={c1:ORDER,c2:ORDER,c3:ORDER,c5:FOUR,c6:FOUR,c7:FOUR,c8:FOUR,f1:FOUR,f2:DIFFER,f3:DIFFER,a1:PERCENT,a2:FOUR,a3:ORDER,
+    c4:["Heart rate from a trace",["Find two R peaks next to each other.","Count the small squares between them. Suppose there are 5.","Each square is 0.2 s, so one beat takes 5 × 0.2 = 1.0 s.","Heart rate = 60 ÷ 1.0 = 60 beats per minute."],"Use the same steps with the squares on this trace."]};
+  SETS.read={tasks:TASKS,teach:TEACH,key:"nj-cardiac-ecg-v1",numLabel:"Heart rate",changed:drawRead};
+  document.getElementById("read-hr").addEventListener("input",drawRead);
+  window.__cardiacRead={TASKS,TEACH,READ_TRACES,readValue};
+}
+
+/* ---------- questions on the pressure graph: both boards ----------
+   Both boards set the same few tasks on this graph: name the valve event at a crossing, say why it happens, read the heart
+   rate, and calculate cardiac output. The curves are the ones the model uses, in kPa, the unit the papers use. */
+const KPA=0.13332, BEAT=0.8;
+function drawPressure(){
+  const cv=document.getElementById("read-canvas"), box=cv.getBoundingClientRect(); if(box.width<40||box.height<40) return;
+  document.getElementById("read-rate").hidden=true;
+  cv.setAttribute("aria-label","Graph of pressure in kilopascals against time from 0 to 0.8 seconds, for the left atrium, left ventricle, and aorta. A, at "+(CROSS.avClose*BEAT).toFixed(2)+" seconds: ventricular pressure rises above atrial pressure. B, at "+(CROSS.slOpen*BEAT).toFixed(2)+" seconds: ventricular pressure rises above aortic pressure. C, at "+(CROSS.slClose*BEAT).toFixed(2)+" seconds: ventricular pressure falls below aortic pressure. D, at "+(CROSS.avOpen*BEAT).toFixed(2)+" seconds: ventricular pressure falls below atrial pressure.");
+  const dpr=Math.min(window.devicePixelRatio||1,2), w=box.width, h=box.height, c=cv.getContext("2d");
+  cv.width=w*dpr; cv.height=h*dpr; c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle="#fff"; c.fillRect(0,0,w,h);
+  const TR=CARDIAC_TRACES.filter(t=>t.show!=="showVol"), L=40,R=NarajosGraphSeries.labelMargin(c,TR.map(t=>t.label)),T=16,B=32, x=p=>L+p*(w-L-R), y=v=>h-B-(v/18)*(h-T-B);
+  c.font="600 11px system-ui,sans-serif"; c.textBaseline="middle";
+  for(let v=0;v<=16;v+=4){ c.strokeStyle="#e7eef4"; c.lineWidth=1; c.beginPath(); c.moveTo(L,y(v)); c.lineTo(w-R,y(v)); c.stroke(); c.fillStyle="#39485a"; c.textAlign="right"; c.fillText(v,L-5,y(v)); }
+  c.strokeStyle="#7d92a5"; c.beginPath(); c.moveTo(L,T); c.lineTo(L,h-B); c.lineTo(w-R,h-B); c.stroke();
+  c.textAlign="center"; c.textBaseline="top"; for(let t=0;t<=8;t+=2) c.fillText((t/10).toFixed(1).replace("0.0","0"),x(t/8),h-B+4); c.fillText("Time / s",(L+w-R)/2,h-13);
+  c.save(); c.translate(10,(T+h-B)/2); c.rotate(-Math.PI/2); c.textBaseline="middle"; c.fillText("Pressure / kPa",0,0); c.restore();
+  const labels=[]; for(const s of TR){ const V=s.values().map(([p,v])=>[p,v*KPA]); traceLine(c,V,s,x,y); labels.push({text:s.label,colour:s.colour,dash:s.dash,y:y(interp(V,1))}); }
+  NarajosGraphSeries.labelEnds(c,x(1),T+8,h-B-6,labels);
+  [["A",CROSS.avClose,-13],["B",CROSS.slOpen,-13],["C",CROSS.slClose,13],["D",CROSS.avOpen,14]].forEach(([n,p,dx])=>{ const px=x(p),py=y(interp(K_VENT,p)*KPA);
+    c.fillStyle="#111e2b"; c.beginPath(); c.arc(px,py,3.6,0,7); c.fill(); c.font="800 13px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.strokeStyle="#fff"; c.lineWidth=4; c.lineJoin="round"; c.strokeText(n,px+dx,py-10); c.fillText(n,px+dx,py-10); });
+}
+function bootAsk(){
+  const EVENTS={ac:"The atrioventricular valves close",ao:"The atrioventricular valves open",sc:"The semi-lunar valves close",so:"The semi-lunar valves open"};
+  const event=(id,pt,ok,fbs,why,short)=>({id,area:"core",type:"mcq",q:"What happens to the valves at point "+pt+"?",opts:Object.keys(EVENTS).map(k=>k===ok?{t:EVENTS[k],ok:true}:{t:EVENTS[k],fb:fbs[k]}),why,short,
+    hint:"Find the two lines that cross. A valve closes when the pressure in front of it becomes higher than the pressure behind it."});
+  const V=["Valves and pressure",["The atrioventricular valves are between the atria and the ventricles. They are open when atrial pressure is higher than ventricular pressure.","The semi-lunar valves are between the ventricles and the arteries. They are open when ventricular pressure is higher than arterial pressure.","A crossing of two lines on the graph is a valve opening or closing."],"Name both pressures in your answer, and say which is higher.",true];
+  const OUT=["Cardiac output",["Cardiac output = stroke volume × heart rate.","Suppose the stroke volume is 80 cm³ and the heart rate is 60 beats per minute.","Cardiac output = 80 × 60 = 4800 cm³ min⁻¹.","1 dm³ = 1000 cm³, so this is 4.8 dm³ min⁻¹."],"To find heart rate, divide cardiac output by stroke volume. Change them to matching units first."];
+  const PC=["Percentage increase",["Find the lower value and the higher value. Suppose they are 8.0 kPa and 10.0 kPa.","Increase = 10.0 − 8.0 = 2.0 kPa.","Divide by the starting value: 2.0 ÷ 8.0 = 0.25.","Multiply by 100%: 0.25 × 100% = 25%."],"Divide by the starting value, not the new one."];
+  const TASKS=[
+    event("p1","A","ac",{ao:"Ventricular pressure is rising above atrial pressure. Would that push these valves open or shut?",sc:"Point A is where the ventricle and atrium lines cross. The semi-lunar valves are between the ventricle and the artery.",so:"Point A is where the ventricle and atrium lines cross. The semi-lunar valves open when the ventricle and aorta lines cross."},
+      "At A, ventricular pressure rises above atrial pressure. This closes the atrioventricular valves, which prevents blood from flowing back into the atria.","A: the atrioventricular valves close"),
+    {id:"p2",area:"core",type:"mcq",short:"B: ventricular pressure rises above aortic pressure, so the semi-lunar valve opens",
+      q:"The semi-lunar valve between the left ventricle and the aorta opens at point B. Why?",
+      opts:[{t:"Pressure in the ventricle becomes higher than pressure in the aorta",ok:true},{t:"Pressure in the aorta becomes higher than pressure in the ventricle",fb:"Look just after B. Which line is higher?"},
+        {t:"Pressure in the atrium becomes higher than pressure in the ventricle",fb:"Those two lines cross at A and D. This valve is between the ventricle and the aorta."},{t:"Muscle in the valve contracts, and this pulls the two sides of the valve apart",fb:"Valves have no muscle of their own to open them. They are pushed open or shut by differences in pressure."}],
+      hint:"Which two lines cross at B? Which one is higher just after B?",why:"Blood pushes the valve open when the pressure behind it, in the ventricle, is higher than the pressure in front, in the aorta."},
+    event("p3","C","sc",{so:"Ventricular pressure is falling below aortic pressure. Would that push these valves open or shut?",ac:"Point C is where the ventricle and aorta lines cross. The atrioventricular valves are between the atrium and the ventricle.",ao:"This happens a little later, when ventricular pressure falls below atrial pressure."},
+      "At C, ventricular pressure falls below aortic pressure. This closes the semi-lunar valves, which prevents blood from flowing back into the ventricles.","C: the semi-lunar valves close"),
+    event("p4","D","ao",{ac:"Ventricular pressure is falling below atrial pressure. Would that push these valves open or shut?",sc:"The semi-lunar valves have already closed, at C. Which two lines cross at D?",so:"Ventricular pressure is far below aortic pressure at D, so these valves stay shut."},
+      "At D, ventricular pressure falls below atrial pressure. This opens the atrioventricular valves, and the ventricles start to fill.","D: the atrioventricular valves open"),
+    {id:"p5",area:"core",type:"num",ans:75,unit:"beats per minute",short:"Heart rate = 60 ÷ time for one cycle",q:"The graph shows one complete cardiac cycle. Calculate the heart rate.",
+      hint:"How many seconds does one cycle take? How many cycles fit into 60 seconds?",near:v=>Math.abs(v-48)<.01?"You multiplied 60 by 0.8. Divide 60 by the time for one cycle.":Math.abs(v-0.8)<.01?"0.8 s is the time for one cycle. Divide 60 by it.":Math.abs(v-1.25)<.01?"That is the number of beats in one second. Multiply by 60.":"Read the time for one cycle from the end of the time axis, then divide 60 by it.",
+      why:()=>"One cycle takes 0.8 s. Heart rate = 60 ÷ 0.8 = 75 beats per minute."},
+    {id:"p6",area:"core",type:"num",ans:5250,unit:"cm³ min⁻¹",short:"Cardiac output = stroke volume × heart rate",q:"A person at rest has a stroke volume of 70 cm³ and a heart rate of 75 beats per minute. Calculate their cardiac output.",
+      hint:"Cardiac output = stroke volume × heart rate.",near:v=>Math.abs(v-5.25)<.001?"5.25 is correct in dm³ min⁻¹. The answer here must be in cm³ min⁻¹.":Math.abs(v-145)<.01?"You added the two values. Multiply them.":"Multiply the volume pumped in one beat by the number of beats in one minute.",
+      why:()=>"Cardiac output = 70 × 75 = 5250 cm³ min⁻¹. This is the volume of blood pumped by one ventricle in one minute."},
+    {id:"q1",area:"further",type:"mcq",short:"Between A and B all valves are shut, so ventricular volume does not change",q:"Between A and B, ventricular pressure rises steeply. What happens to the volume of blood in the ventricle?",
+      opts:[{t:"It stays the same, because the valves on both sides are closed",ok:true},{t:"It falls, because the ventricle is pumping blood into the aorta",fb:"The semi-lunar valve does not open until B. Can any blood leave before then?"},
+        {t:"It rises, because the atrium is pumping blood into the ventricle",fb:"The atrioventricular valve closed at A. Can any blood enter after that?"},{t:"It rises, because the pressure in the ventricle is increasing",fb:"The pressure rises because the muscle contracts. Volume changes only if blood enters or leaves."}],
+      hint:"Which valves are open between A and B?",why:"The atrioventricular valve has closed and the semi-lunar valve has not opened yet. No blood can enter or leave, so contraction raises the pressure but does not change the volume."},
+    {id:"q2",area:"further",type:"mcq",short:"The left ventricle has thicker muscle than the atrium, so it produces a higher pressure",q:"Why is the maximum pressure in the left ventricle much higher than the maximum pressure in the left atrium?",
+      opts:[{t:"The wall of the ventricle has thicker muscle, so it contracts with more force",ok:true},{t:"The ventricle contains blood with more oxygen, so its muscle contracts for longer",fb:"The blood in the ventricle has just come from the atrium, so the oxygen in it is the same."},
+        {t:"The ventricle is lower in the body, so the weight of blood raises the pressure",fb:"The pressure rises because the ventricle contracts. Compare the walls of the two chambers."},{t:"The ventricle contracts more often than the atrium, so the pressure builds up",fb:"Each chamber contracts once in every cycle."}],
+      hint:"Where does each chamber push the blood to?",why:"The atrium only moves blood into the ventricle next to it. The left ventricle pumps blood all round the body, so it needs a much higher pressure."},
+    {id:"q3",area:"further",type:"num",ans:150,unit:"beats per minute",short:"Heart rate = cardiac output ÷ stroke volume, in matching units",q:"During exercise, a person has a cardiac output of 18 dm³ min⁻¹ and a stroke volume of 120 cm³. Calculate their heart rate.",
+      hint:"1 dm³ = 1000 cm³. Change the cardiac output to cm³ min⁻¹ first.",near:v=>Math.abs(v-0.15)<.001?"The units do not match. Change 18 dm³ to cm³ before you divide.":Math.abs(v-2160)<.01?"You multiplied. Heart rate = cardiac output ÷ stroke volume.":"Change 18 dm³ to cm³, then divide by the stroke volume.",
+      why:()=>"18 dm³ = 18 000 cm³. Heart rate = 18 000 ÷ 120 = 150 beats per minute."},
+    {id:"r1",area:"apply",type:"num",ans:52,unit:"%",short:"Percentage increase = increase ÷ starting value × 100%",q:"The table shows the pressure in the aorta of a different person. Calculate the percentage increase from the minimum to the maximum. Give your answer to 2 significant figures.",
+      data:["Pressure in the aorta","kPa",[["Minimum","10.5"],["Maximum","16.0"]]],hint:"Find the increase first. Then divide it by the minimum pressure.",near:v=>Math.abs(v-34)<.9?"You divided by the maximum. Divide by the starting value, which is the minimum.":Math.abs(v-52.4)<.09?"Correct so far. Now round to 2 significant figures.":Math.abs(v-5.5)<.01?"5.5 kPa is the increase. Now divide it by the minimum.":Math.abs(v-152)<1?"That is the maximum as a percentage of the minimum. Find the increase first.":"Increase ÷ minimum × 100%.",
+      why:()=>"Increase = 16.0 − 10.5 = 5.5 kPa. Percentage increase = 5.5 ÷ 10.5 × 100% = 52%."},
+    {id:"r2",area:"apply",type:"mcq",short:"The right ventricle reaches a lower maximum pressure, at the same times",q:"The graph is for the left side of the heart. How would the line for the right ventricle be different?",
+      opts:[{t:"It would have a lower maximum, at about the same time",ok:true},{t:"It would have a higher maximum, at about the same time",fb:"The right ventricle pumps blood only to the lungs. Does it need a higher or a lower pressure?"},
+        {t:"It would have the same maximum, but much later",fb:"Both ventricles contract together. Think about where each one sends blood."},{t:"It would have a lower maximum, and much later",fb:"You are right about the maximum. When do the two ventricles contract?"}],
+      hint:"Where does the right ventricle pump blood to?",why:"The right ventricle pumps blood a short distance to the lungs. Its wall has less muscle, so the pressure is lower. Both ventricles contract at about the same time."},
+    {id:"r3",area:"apply",type:"mcq",short:"A leaking atrioventricular valve lets blood back into the atrium during ventricular systole",q:"In one patient, the left atrioventricular valve does not close fully. What would you expect when the left ventricle contracts?",
+      opts:[{t:"Blood flows back into the atrium, so atrial pressure is higher than normal",ok:true},{t:"Blood flows back into the atrium, so atrial pressure is lower than normal",fb:"You are right about the blood. What does extra blood in the atrium do to its pressure?"},
+        {t:"Blood flows back into the ventricle, so aortic pressure is higher than normal",fb:"The leaking valve is between the atrium and the ventricle. Which way does the pressure push the blood?"},{t:"Blood cannot leave the ventricle, so ventricular volume does not change",fb:"The semi-lunar valve still works. There are now two ways for blood to leave the ventricle."}],
+      hint:"When the ventricle contracts, which side of the leaking valve has the higher pressure?",why:"Ventricular pressure is much higher than atrial pressure, so some blood is pushed back through the valve. Less blood enters the aorta."},
+    {id:"r4",area:"apply",type:"written",short:"Explaining pressure and valves from A to D",q:"Describe and explain the changes in pressure in the left ventricle from A to D, and their effects on the valves. (6&nbsp;marks)",
+      pts:["At A, the ventricle contracts, so its pressure rises above atrial pressure","The atrioventricular valve closes, which prevents backflow into the atrium","Pressure keeps rising. At B it is higher than in the aorta, so the semi-lunar valve opens","Blood flows into the aorta","The ventricle relaxes. At C its pressure falls below aortic pressure, so the semi-lunar valve closes","At D, ventricular pressure falls below atrial pressure, so the atrioventricular valve opens"],
+      model:"At A, the ventricle contracts and its pressure rises above atrial pressure. This closes the atrioventricular valve and prevents backflow into the atrium. The pressure continues to rise. At B it becomes higher than aortic pressure, so the semi-lunar valve opens and blood flows into the aorta. The ventricle then relaxes. At C its pressure falls below aortic pressure, so the semi-lunar valve closes. At D its pressure falls below atrial pressure, so the atrioventricular valve opens and the ventricle starts to fill."}
+  ];
+  const RATE=["Heart rate from a graph",["Find the time for one complete cycle. Suppose it is 1.0 s.","Heart rate = 60 ÷ time for one cycle.","60 ÷ 1.0 = 60 beats per minute."],"Use the same steps with the time axis on this graph."];
+  SETS.ask={tasks:TASKS,teach:{p1:V,p2:V,p3:V,p4:V,p5:RATE,p6:OUT,q1:V,q2:V,q3:OUT,r1:PC,r2:V,r3:V,r4:V},key:"nj-cardiac-pressure-v1",changed:drawRead};
+}
+
+/* On a narrow screen the page is one column. The buttons and the message go straight under the heart, so a student can press
+   Start and see what it does without scrolling. On a wide screen they go back to their usual places. */
+(function(){
+  const mq=matchMedia("(max-width:1000px)"), q=x=>document.querySelector(x), row=q("aside.panel .btn-row"), panel=q("aside.panel"), stage=q(".stage"), bar=q(".phasebar"), status=q("#status"), hint=q("#hint"), chips=q("#chips");
+  const place=()=>{ if(mq.matches) q(".heartbox").after(row,bar,status); else { panel.prepend(row); chips.before(bar); hint.before(status); } };
+  mq.addEventListener("change",()=>{place();sizeCanvas();}); place();
+})();
+
 /* ---------- wiring ---------- */
 function setScene(sc){
+  const read=sc==="read"||sc==="ask";
+  document.getElementById("read-panel").hidden=!read; document.body.classList.toggle("reading",read);
+  if(read){ setRunning(false); updateWhoosh(0);
+    document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.scene===sc)); mountSet(sc); return; }
   S.scene=sc;document.body.dataset.scene=sc;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.scene===sc));
   document.getElementById("notes-mech").style.display=sc==="mech"?"block":"none";
   document.getElementById("notes-elec").style.display=sc==="elec"?"block":"none";
   document.getElementById("mechanical-graph-panel").hidden=sc!=="mech";
   document.getElementById("hint").textContent= sc==="mech"
-    ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing."
-    : "The impulse starts at the SAN, is delayed at the AVN, then spreads through the His–Purkinje system. Electrical events come just before the contractions they cause.";
+    ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing. On the graph, AV = atrioventricular valves and SL = semi-lunar valves."
+    : "SAN = sinoatrial node and AVN = atrioventricular node. The impulse starts at the SAN, is delayed at the AVN, then spreads through the bundle of His and the Purkyne tissue. Electrical events come just before the contractions they cause.";
   buildLegend();applyLevel();sizeCanvas();
+  // OCR 3.1.2(h) requires ECG traces: in view with the conduction model, out of the way of the pressure graph
+  if(BOARD==="ocr" && S.ecgChosen===undefined && S.ecg!==(sc==="elec")) setECG(sc==="elec");
 }
 function setECG(on){
   S.ecg=!!on;document.body.dataset.ecg=String(S.ecg);
@@ -1207,8 +1586,8 @@ function setECG(on){
   const b=document.getElementById("btn-ecg");b.setAttribute("aria-expanded",String(S.ecg));b.textContent=S.ecg?"Hide ECG":"Show ECG";
   buildLegend();sizeCanvas();updatePanels();
 }
-document.getElementById("btn-ecg").addEventListener("click",()=>setECG(!S.ecg));
-document.getElementById("hide-ecg").addEventListener("click",()=>{setECG(false);document.getElementById("btn-ecg").focus();});
+document.getElementById("btn-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(!S.ecg);});
+document.getElementById("hide-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(false);document.getElementById("btn-ecg").focus();});
 function updateGraphDescription(){
   const loop=S.pvloop && S.level>=3;
   document.getElementById("graph-title").textContent=loop?"Ventricular pressure against volume":"Pressure & volume against time";
@@ -1222,8 +1601,7 @@ function applyLevel(){
   document.querySelectorAll(".lvl2").forEach(el=>el.style.display=n>=2?"":"none");
   document.querySelectorAll(".lvl3").forEach(el=>el.style.display=n>=3?"":"none");
   // scene-specific elements hidden when not in that scene
-  document.querySelectorAll(".scene-mech").forEach(el=>{ if(S.scene!=="mech") el.style.display="none"; });
-  document.querySelectorAll(".scene-elec").forEach(el=>{ if(S.scene!=="elec") el.style.display="none"; });
+  // the style sheet shows each view's own controls (body[data-scene]); an inline "none" here used to hide them for good
   document.body.classList.remove("booting");
 }
 function setLevel(n){
@@ -1309,7 +1687,6 @@ function buildLegend(){
   const box=document.getElementById("legend");
   if(S.scene==="mech"){
     box.innerHTML=
-      CARDIAC_TRACES.map(series=>'<div class="row">'+NarajosGraphSeries.swatch(series.colour,series.dash)+'<span>'+series.name+'</span></div>').join("")+
       lg("bx","#d6394f","Oxygenated blood (left)")+
       lg("bx","#3f77c4","Deoxygenated blood (right)");
   } else {
@@ -1317,7 +1694,7 @@ function buildLegend(){
       lg("bx","#34d399","SAN (pacemaker)")+
       lg("bx","#fb923c","AVN")+
       lg("bx","#a78bfa","Bundle of His")+
-      lg("bx","#38bdf8","Purkinje fibres")+
+      lg("bx","#38bdf8","Purkyne tissue")+
       lg("bx","#ffd94d","Depolarising muscle")+
       lg("bx","#4d94e8","Repolarising muscle")+
       (S.ecg?lg("sw","#c0334d","ECG trace"):"");
@@ -1335,7 +1712,17 @@ function boot(){
     document.getElementById(series.control).closest("label").querySelector(".ln-key").outerHTML=
       NarajosGraphSeries.swatch(series.colour,series.dash);
   }
-  computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);requestAnimationFrame(frame);}
+  document.querySelectorAll(".board-seg a").forEach(a=>{ if(a.dataset.board===BOARD) a.setAttribute("aria-current","true"); });
+  if(BOARD==="ocr"){
+    document.getElementById("spec-ref").textContent="OCR A 3.1.2(f)–(h) · Cardiac cycle, heart action, ECG traces";
+    document.title="The Cardiac Cycle — OCR A-level Biology A";
+  }
+  computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);
+  bootAsk(); if(BOARD==="ocr") bootRead();
+  window.addEventListener("resize",drawRead);
+  const view=new URLSearchParams(location.search).get("view");
+  if(view==="ecg"&&BOARD==="ocr") setScene("read"); else if(view==="questions") setScene("ask"); else if(view==="conduction") setScene("elec");
+  requestAnimationFrame(frame);}
 boot();
 </script>
 </body>

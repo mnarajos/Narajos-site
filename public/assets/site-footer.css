@@ -11,6 +11,8 @@ html body footer.narajos-footer {
   text-align: left;
   flex: none;
 }
+/* Simulation pages may use a dark canvas regardless of system theme. */
+html body footer.sim-footer.narajos-footer { color: inherit; }
 .narajos-footer .narajos-footer-inner {
   max-width: 1120px;
   margin-inline: auto;

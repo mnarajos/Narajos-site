@@ -14,6 +14,7 @@ try{
  const html=await page.evaluate(()=>{
   const front=document.querySelector('main .cf-front').cloneNode(true);
   front.querySelector('.cf-greet').textContent='';
+  front.querySelectorAll('.cf-photo').forEach(e=>e.remove());
   front.querySelectorAll('exam-countdown').forEach(e=>{const c=document.createElement('exam-countdown');for(const n of ['data-course','data-layout'])if(e.hasAttribute(n))c.setAttribute(n,e.getAttribute(n));c.hidden=true;e.replaceWith(c);});
   const finder=front.querySelector('[data-topic-finder]');
   const box=document.createElement('div');box.innerHTML=window.NarajosTopicFinder.markup;finder.replaceWith(...box.childNodes);

@@ -9,7 +9,7 @@
  /* Independent Practice and required practical for each lesson, where one exists. */
  function sk(id,name){return {id:id,name:name};}
  function ex(id,name){return {href:"#exam-"+id,name:name};}
- var MUSCLE="/alevel/muscle-contraction/",SYNAPSE="/alevel/synapse/",GENEX="/teaching/simulations/gene-expression-mutation/?view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
+ var MUSCLE="/alevel/muscle-contraction/",SYNAPSE="/alevel/synapse/",SUMMATION="/alevel/summation/",GENEX="/teaching/simulations/gene-expression-mutation/?view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
  /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
     the lesson that uses it; curated videos get a short title; models count as simulations. */
  var EXTRAS={a1:{
@@ -37,7 +37,7 @@
   productivity:{video:{"id":"R8w7ALpBh34","name":"Energy transfer and productivity"},skill:sk("prodeff","Production and efficiency")},calvin:{video:{id:"KM61NKYvphQ",name:"The Calvin cycle"},exam:ex("calvin","Follow the Calvin cycle")}
  },a6:{
   glucose:{video:{"id":"4V83xLUxCWg","name":"Control of blood glucose"}},
-  synapse:{video:{id:"DVqHoZTZedw",name:"Synaptic transmission",start:1872},simulation:SYNAPSE},
+  synapse:{video:{id:"DVqHoZTZedw",name:"Synaptic transmission",start:1872},simulation:SYNAPSE},summation:{simulation:SUMMATION},
   speed:{skill:sk("nerve","Nerve impulses: speed and frequency"),practice:{href:"/alevel/independent-practice/neural-evidence/",name:"nerve impulses and synapses"}},glucal:{skill:sk("dilb","Dilutions with large dilution factors")},
   secondmsg:{video:{"id":"4V83xLUxCWg","name":"Hormones and the second messenger model"},practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
@@ -243,7 +243,7 @@
  }
 
  /* A practical's own simulation opens in the same tab; a model or an outside simulation opens in a new one, as before. */
- function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE&&href.split("?")[0]!==SYNAPSE;}
+ function sameTab(href){return /^\/alevel\//.test(href)&&href.split("?")[0]!==MUSCLE&&href.split("?")[0]!==SYNAPSE&&href.split("?")[0]!==SUMMATION;}
  /* A lesson that moves through its tasks on one page shows "After this lesson" on the last task only. The task says
     where it is: "Learn · 4 of 4". */
  function onLastTask(){

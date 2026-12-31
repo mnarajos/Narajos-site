@@ -230,7 +230,7 @@ var additions=[
     "section": "3.2.1",
     "type": "written",
     "level": "apply",
-    "stem": "Why can immunosuppressant medicines help after an organ transplant, yet create a new health risk? Give TWO linked points.",
+    "stem": "Explain why immunosuppressant medicines can help after an organ transplant but also create a new health risk.",
     "markPoints": [
       "Reduced immune activation can lower the risk of immune rejection of donor tissue.",
       "Suppressing immune defence can increase susceptibility to infection (and may have other adverse effects)."
@@ -298,7 +298,7 @@ var additions=[
     "section": "3.2.2",
     "type": "written",
     "level": "apply",
-    "stem": "Give ONE potential benefit and ONE limitation of using a live attenuated vaccine.",
+    "stem": "Outline one potential benefit and one limitation of using a live attenuated vaccine.",
     "markPoints": [
       "A weakened replicating organism can provoke a broad, often strong immune response.",
       "It may be unsuitable in some severely immunocompromised individuals because even a weakened organism can cause disease."
@@ -931,7 +931,7 @@ additions.push(...[
     "options": [
       "Record one after exercise and one after rest",
       "Hold the arm at heart level for both readings",
-      "Use a different cuff size each time regardless of fit",
+      "Use the left arm once and the right arm once",
       "Take the second reading while the person is speaking"
     ],
     "correct": 1
@@ -959,7 +959,7 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Explain what should happen next.",
+    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Describe what should happen next.",
     "model": "Record the original reading and annotate the different measurement conditions. Repeat under the same standardised conditions before judging whether the higher value represents a sustained change.",
     "explain": "Repeat the measurement under comparable conditions and keep its context.",
     "misconception": "A reading made under different conditions cannot by itself establish a trend.",
@@ -1061,7 +1061,7 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
+    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and outline a better check of repeatability.",
     "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause.\n\nTo check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
@@ -1406,7 +1406,7 @@ additions.push({
 });
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
- stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to evaluate that argument.",
+ stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to explain whether that argument is correct.",
  markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes substantial cytoplasm containing organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
  model:"A sperm transports its chromosomes in a small, mobile cell. The large oocyte supplies chromosomes and most of the cytoplasm, including organelles and stored molecules for early development. A chromosome count misses that functional difference.",
  explain:"Connect the structure of each gamete to a contribution. Accept egg cell or ovum for the female gamete here, and tail or flagellum for the sperm's propulsive structure.",
@@ -1423,10 +1423,10 @@ additions.push({
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
  stem:"A reagent acts only on bacterial (70S) ribosomes. It is added to these and to human (80S) ribosomes. What happens to protein synthesis?",
- options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because ribosomes cannot be affected"],correct:0,
+ options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because the reagent cannot enter a ribosome"],correct:0,
  model:"The 70S ribosomes stop, and the 80S ones carry on",
  explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
- optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","Some antibiotics act on bacterial ribosomes."],
+ optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","The information says that the reagent acts on 70S ribosomes."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
  id:"f170-lysosome-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"written",level:"apply",
@@ -1482,7 +1482,7 @@ additions.push({
  misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
- stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ stem:"Reabsorbing glucose uses active transport. Outline why renal tubule cells contain many mitochondria.",
  markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
  model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
  explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
@@ -1518,8 +1518,8 @@ additions.push({
  safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
- id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
- stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"stretch",
+ stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and explain whether B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
@@ -1622,7 +1622,7 @@ additions.push({
  hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
 },{
  id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
- stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Explain whether this shows that type B attached less well. Describe one observation that would test this.",
  model:"No. The result could reflect less attachment, less delivery after attachment, or a change in the amount of detectable viral material after entry. Compare how many particles of each type bind to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would leave delivery and post-entry changes as possible explanations. Neither observation alone proves a unique cause.",
  explain:"The evidence concerns material detected inside cells at a later time. Attachment, delivery and changes after entry are distinct possibilities, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
  markPoints:["Less genetic material detected inside cells does not by itself establish less attachment to the surface.","Reduced delivery after attachment, or a change in detectable material after entry, could also explain the result.","A count of particles bound to bacterial surfaces under comparable conditions would test attachment more directly. Less binding would support that explanation; similar binding would leave delivery or post-entry changes possible. Neither result establishes a unique cause."],
@@ -1637,7 +1637,7 @@ additions.push({
   "catchup": "1.1.3",
   "type": "written",
   "level": "stretch",
-  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Outline a better explanation, and explain why the observations do not identify the exact cause.",
   "markPoints": [
     "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
     "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
@@ -1685,7 +1685,7 @@ additions.push({
   "level": "stretch",
   "marks": 6,
   "caseTitle": "What do the readings show?",
-  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Outline how to improve the evidence.",
   "evidenceTable": {
     "caption": "Fictional peak-flow record",
     "columns": [
@@ -1784,7 +1784,7 @@ additions.push({
   credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
   source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
  },
- stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and explain your answer using the image.",
  markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
  model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
  explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
@@ -1792,7 +1792,7 @@ additions.push({
  hintCue:"Compare the staining inside the cell with the surrounding cell material."
 },{
  id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
- stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and state one limitation.",
  markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
  model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
  explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
@@ -1966,11 +1966,11 @@ additions.push({
  type:"single",
  level:"apply",
  stem:"A person with iron-deficiency anaemia gets a diet plan. How does the plan help?",
- options:["It cures every type of anaemia.", "It replaces the need for a blood test.", "It works in one day.", "It gives the body more iron."],
+ options:["It cures every type of anaemia.", "It replaces the need for a blood test.", "It makes red blood cells live longer.", "It gives the body more iron."],
  correct:3,
  model:"It gives the body more iron.",
  explain:"Red blood cells need iron to make haemoglobin. The doctor also looks for the reason why the iron is low.",
- optionFeedback:["Some types of anaemia, such as sickle cell anaemia, are inherited. Iron does not cure them.", "Doctors still need to find out why her iron is low.", "The body needs weeks to make new red blood cells.", ""],
+ optionFeedback:["Some types of anaemia, such as sickle cell anaemia, are inherited. Iron does not cure them.", "Doctors still need to find out why her iron is low.", "Red blood cells live for about four months. The plan does not change this.", ""],
  misconception:"A diet plan supports treatment. It does not show why the iron is low.",
  correctionHint:"What is the programme replacing, and does it remove the cause?",
  hintCue:"Ask what the diet adds and what it leaves unchanged."
@@ -2068,11 +2068,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Injuries and diseases caused by work cost a country money. Why?",
- options:["Workers who are ill need care and lose work.", "Workers who are ill are paid more money.", "Workers can pass on their injuries to their children.", "Workers with injuries never go back to work."],
+ options:["Workers who are ill need care and lose work.", "Workers who are ill are paid more money.", "Workers who are injured pay more tax.", "Workers with injuries never go back to work."],
  correct:0,
  model:"Workers who are ill need care and lose work.",
  explain:"There is a cost for lost work, for health care and for support at home.",
- optionFeedback:["", "Many people earn less when they are ill.", "An injury at work is not inherited.", "Many people return after treatment."],
+ optionFeedback:["", "Many people earn less when they are ill.", "People who cannot work usually earn less, so they pay less tax.", "Many people return after treatment."],
  misconception:"Occupational injury and disease cause lost work and care costs as well as harm to health.",
  correctionHint:"What happens to a person's work when they are injured?",
  hintCue:"Think about lost work and the cost of care."
@@ -2102,11 +2102,11 @@ additions.push({
  type:"single",
  level:"apply",
  stem:"In a glucose tolerance test, two people drink the same glucose solution. After two hours, person A's blood glucose is back near the starting value. Person B's is still very high. What does this suggest?",
- options:["Person A may have diabetes", "Person B may have diabetes", "Both people have diabetes", "Neither result means anything"],
+ options:["Person A may have diabetes", "Person B may have diabetes", "Both people have diabetes", "The results differ, so the test must be repeated"],
  correct:1,
  model:"Person B may have diabetes, because their blood glucose stays high for longer.",
  explain:"In a healthy response, insulin brings blood glucose back towards the starting value within about two hours. A concentration that stays high suggests that this control is not working well.",
- optionFeedback:["Person A's glucose returned to the starting value, which is the expected response.", "", "Only person B's glucose stayed high.", "The test compares how quickly glucose returns to the starting value."],
+ optionFeedback:["Person A's glucose returned to the starting value, which is the expected response.", "", "Only person B's glucose stayed high.", "Two people can have different results. Compare each result with its starting value."],
  misconception:"A glucose tolerance test shows how well the body brings blood glucose back down after a glucose drink.",
  correctionHint:"Whose blood glucose stayed high?",
  hintCue:"Compare the two readings at two hours."
@@ -2119,11 +2119,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Why must a person fast before a glucose tolerance test?",
- options:["So that food does not raise the starting level", "So that the stomach can be seen clearly", "So that no insulin is made during the test", "So that the drink is digested more slowly"],
+ options:["So that food does not raise the starting level", "So that the kidneys can remove all glucose first", "So that no insulin is made during the test", "So that the drink is digested more slowly"],
  correct:0,
  model:"So that food does not raise the starting level",
  explain:"Recent food would raise blood glucose before the test begins. Fasting gives a baseline, so the change after the drink can be interpreted.",
- optionFeedback:["", "No scan is used in this test.", "The test needs the body to release insulin.", "The aim is a steady starting level."],
+ optionFeedback:["", "Healthy kidneys keep glucose in the blood. Fasting does not remove it all.", "The test needs the body to release insulin.", "The aim is a steady starting level."],
  misconception:"A fasting baseline means that the rise and fall in blood glucose are caused by the test drink alone.",
  correctionHint:"What would a recent meal do to blood glucose?",
  hintCue:"Ask what a meal would do to the first reading."
@@ -2204,11 +2204,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"What is the main aim of treatment for multiple sclerosis and rheumatoid arthritis at present?",
- options:["To cure the disease completely", "To relieve symptoms and slow damage", "To remove the immune system", "To prevent infection by a pathogen"],
+ options:["To cure the disease completely", "To relieve symptoms and slow damage", "To replace the damaged cells", "To prevent infection by a pathogen"],
  correct:1,
  model:"To relieve symptoms, improve quality of life and slow further damage, because neither disease can be cured at present.",
  explain:"Both are autoimmune diseases that cannot yet be cured. Medication and supportive therapies manage them.",
- optionFeedback:["Neither disease can be cured at present.", "", "The immune system is needed for defence; medicines only lower its activity.", "These are autoimmune diseases, not infections."],
+ optionFeedback:["Neither disease can be cured at present.", "", "Present treatments cannot replace the damaged cells.", "These are autoimmune diseases, not infections."],
  misconception:"Management relieves symptoms and slows damage; it does not remove the cause.",
  correctionHint:"Can these diseases be cured at present?",
  hintCue:"Ask whether the cause can be removed."

@@ -1136,7 +1136,7 @@ window.ALevelTeachingFamilies = {
           "Aortic valve opens",
         ],
         answer: 0,
-        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
+        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semi-lunar valve.",
         hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
@@ -2063,6 +2063,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Sample with quadrats placed at random (for an even habitat) or along a transect (where conditions change). Scale the sample mean up to the whole area.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, null],
+    stepPhotos: {2: "rocky-shore"},
     stepHeadings: [
       "",
       "Random sampling",
@@ -2440,6 +2441,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A population is one species in a habitat; a community is all the populations. Each species occupies a niche, and its population size depends on biotic and abiotic factors.",
     keyFigure: 0,
     stepFigures: [null, 0, null, null],
+    stepPhotos: {1: "water-striders"},
     stepHeadings: [
       "",
       "Populations and communities",
@@ -2604,6 +2606,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Each organelle in a eukaryotic cell has a job. Link the structure to its function, and follow proteins from ribosome to rough ER to Golgi to secretion.",
     keyFigure: "ALevelCompactCells:euk/0",
     stepFigures: [null, "ALevelCompactCells:euk/0", "ALevelCompactCells:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    stepPhotos: {6: "oesophagus-section"},
     stepHeadings: [
       "",
       "The nucleus",
@@ -3158,6 +3161,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    stepPhotos: {2: "sheep"},
     "stepHeadings": [
       "",
       "Gross and net production",

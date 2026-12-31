@@ -40,7 +40,7 @@ sort("f171-ms-or-ra","2.2.autoimmune","core","Sort each description by the disea
 s("f171-remission-stop","2.2.autoimmune","apply","Dan has rheumatoid arthritis. He has had no pain for five months, and he says that he is cured. What should his nurse say?","The disease is in remission and can return.",
  [["The disease has been cured by the drugs.","No treatment can cure this disease at present."],["The disease is cured, but he still needs exercise.","The disease is still there, even with no pain."],["The disease cannot come back after five months.","It can come back at any time."]],
  "The disease is in remission and can return.","In remission, the symptoms ease or disappear for a time.","No symptoms does not always mean no disease.","What is the word for a period without symptoms?"),
-w("f171-ot-home","2.2.autoimmune","apply","Meena has rheumatoid arthritis in her hands. An occupational therapist visits her home. Explain two changes that could help her to stay independent.",
+w("f171-ot-home","2.2.autoimmune","apply","Meena has rheumatoid arthritis in her hands. An occupational therapist visits her home. Outline two changes that could help her to stay independent.",
  [["Tools with thick handles, so that she can grip them with stiff fingers.",["a jar opener, because twisting hurts her hands"],["special tools (without a reason)"]],
   ["Lever taps or door handles, so that she does not have to twist or grip.",["she can push a lever with her arm"],["new taps (without a reason)"]],
   ["Clothes with zips or Velcro and not small buttons, so that she can dress herself.",["she can dress without help"],["new clothes (without a reason)"]]],
@@ -108,7 +108,7 @@ sort("f171-home-reading","4.2.2.choosing","core","Is each point a benefit or a l
  [["The patient is relaxed",0],["There are many readings",0],["No travel is needed",0],["The patient may forget",1],["The cuff may be used wrongly",1]],
  "Benefits: relaxed, many readings, no travel. Limitations: the patient may forget or use the cuff wrongly.","Staff can show the patient the correct method, and this reduces the limitation.","A reading at home is useful only if it is taken correctly.","Does this make the result better or worse?"),
 s("f171-not-suitable","4.2.2.choosing","apply","Mr Evans is 87. He has poor eyesight and shaking hands. Why might a finger-prick glucose meter not suit him?","He may not read or use it correctly.",
- [["He has no need to test at his age.","People of any age with diabetes need to monitor their glucose."],["The meter is less accurate for older blood.","The age of a person does not change the accuracy."],["He can use only a blood pressure cuff.","A cuff measures blood pressure, not glucose."]],
+ [["He has no need to test at his age.","People of any age with diabetes need to monitor their glucose."],["He must fast before every finger-prick test.","A finger-prick test can be done with or without food."],["He can use only a blood pressure cuff.","A cuff measures blood pressure, not glucose."]],
  "He may not read or use it correctly.","He must see the small screen and put a drop of blood on the strip.","A reason must use facts about the patient, such as his eyesight and his hands.","What does he have to see and do?"),
 /* ---------- 1.2.1 Asthma and COPD ---------- */
 sort("f171-asthma-copd","1.2.1.airways","core","Sort each description by the disease.",["Asthma","COPD"],

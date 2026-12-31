@@ -18,6 +18,7 @@ for(const cfg of configs){
  for(const [file,end,tag] of [['lesson-screen.css','</head>','<link rel="stylesheet" href="/ocr-biology-a/lesson-screen.css">'],['lesson-screen.js','</body>','<script src="/ocr-biology-a/lesson-screen.js"></script>']])if(!html.includes(file))html=replace(html,end,tag+end);
  out['index.html']=html;
  let trial=readFileSync('public/ocr-biology-a/module2/monomers/trial.js','utf8').replaceAll('OcrMonomersCopy','OcrLessonCopy').replaceAll('monomers',cfg.slug).replaceAll('monopoly',cfg.id).replaceAll("'a1'",`'${cfg.topic}'`).replaceAll('#lesson-a1-'+cfg.id,`#lesson-${cfg.topic}-${cfg.id}`).replaceAll('module2.'+cfg.slug,`${cfg.module}.${cfg.slug}`);
+ trial=replace(trial,"else{window.OcrLessonChecks.page(host,notes);}","else{const clone=notes.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-label','Key ideas');host.append(clone);const why=document.createElement('p');why.textContent='Why it matters: '+concept.gate;host.append(why);}");
  trial=replace(trial,'/ocr-biology-a/cells/revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id,path+'revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id);
  const old=`(window.ALevelCatchupFigures?.render('${cfg.topic}','${cfg.id}',i/2)||'')+(window.ALevelBiomoleculeExtraFigures?.render('${cfg.topic}','${cfg.id}',i/2)||'')`;
  const names=['ALevelCatchupFigures','ALevelBiomoleculeExtraFigures','ALevelResponseFigures','ALevelFarmingFigures','ALevelHomeostasisPurpose','ALevelPracticalsFigures','ALevelMetabolismPracticals','ALevelRegulationFigures'];

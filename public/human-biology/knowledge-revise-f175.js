@@ -363,4 +363,205 @@
     "What is clomiphene used for in fertility treatment?",
     [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
     "Clomiphene is a medicine that brings about ovulation.", "What is missing when a woman is not ovulating?");
+
+  // ------------------------------------------------ Full sets for the three conception lessons (30 Dec)
+  // Each lesson's Revise needs at least ten questions on what that lesson teaches.
+  const C = (id, section, level, at, stem, right, wrong, explain, hintCue) =>
+    S(id, section, level, level === "apply" ? "produce" : "recognise", at,
+      level === "warmup" ? "C:L R:L A:L S:L" : level === "core" ? "C:M R:M A:L S:L" : "C:M R:M A:M S:M",
+      stem, [[right, ""]].concat(wrong), explain, hintCue);
+  const RO = "f175/a1#routes", ME = "f175/a1#meeting", HO = "f175/a1#hormones", CY = "f175/a1#cycle", FU = "f175/a1#fusion";
+
+  // Routes and meeting
+  C("g-sperm-path", "1.2", "warmup", RO, "Which tube carries sperm away from the epididymis?",
+    "Vas deferens",
+    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Fallopian tube", "This is another name for the oviduct."]],
+    "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
+  C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
+    "Urethra",
+    [["Vas deferens", "The vas deferens leads towards the urethra."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
+    "Semen leaves through the urethra.", "It is the last part of the route.");
+  C("g-secretions", "1.2", "core", RO, "What adds secretions to form semen?",
+    "Accessory glands",
+    [["The oviducts", "Oviducts are part of the female system."], ["The fimbriae", "Fimbriae help receive the oocyte."], ["The endometrium", "The endometrium lines the uterus."]],
+    "Secretions from accessory glands contribute to semen.", "These glands are not where sperm are made.");
+  C("g-cilia", "1.2", "apply", RO, "In a model, the cilia of an oviduct stop working. What is most directly affected?",
+    "Movement of the oocyte along the oviduct",
+    [["The release of LH into the blood", "LH is released from the pituitary."], ["The growth of a follicle in the ovary", "FSH supports follicle growth."], ["The movement of sperm from the testis", "The oviduct is in the female system."]],
+    "Cilia and muscular contractions move the oocyte along the oviduct.", "Where are these cilia?");
+  C("g-ampulla", "1.2", "core", ME, "In which part of an oviduct can the oocyte and sperm meet?",
+    "Ampulla",
+    [["Cervix", "The cervix is the neck of the uterus."], ["Endometrium", "This is the lining of the uterus."], ["Epididymis", "This is in the male."]],
+    "Both routes can reach the ampulla of an oviduct.", "It is the wide part of the oviduct.");
+  C("g-sides", "1.2", "apply", ME, "An oocyte is in the left oviduct and all the sperm are in the right oviduct. Why can fertilisation not happen then?",
+    "The two gametes cannot meet",
+    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "This does not stop gametes meeting."]],
+    "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
+  X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
+    type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
+    markPoints: ["Sperm cannot travel along the oviduct to the oocyte.", "The sperm and oocyte cannot meet, so they cannot fuse."],
+    model: "Sperm cannot pass the blockage to reach the oocyte, so the two gametes cannot meet and fuse.",
+    explain: "Link the blockage to the gametes not meeting.", misconception: "A blocked oviduct does not have to stop ovulation.", hintCue: "What has to get to what?" });
+
+  // Hormones and the cycle
+  C("h-fsh", "1.1", "warmup", HO, "What does FSH support?",
+    "Growth of a follicle",
+    [["Shedding of the uterine lining", "The lining is shed when progesterone falls."], ["Fusion of two gametes", "Fusion happens in the oviduct."], ["Implantation of a blastocyst", "Implantation is in the uterus lining."]],
+    "FSH helps a follicle to grow.", "F stands for follicle.");
+  C("h-lh", "1.1", "core", HO, "What does a surge of LH trigger?",
+    "Ovulation",
+    [["Menstruation", "Menstruation follows a fall in progesterone."], ["Fertilisation", "Fertilisation needs a sperm and an oocyte."], ["Implantation", "Implantation comes after fertilisation."]],
+    "The LH surge triggers the release of an oocyte.", "Something is released.");
+  C("h-corpus", "1.1", "core", HO, "What does the follicle form after it has released the oocyte?",
+    "Corpus luteum",
+    [["Blastocyst", "A blastocyst forms from a zygote."], ["Endometrium", "This is the uterine lining."], ["Zygote", "A zygote is a fertilised egg."]],
+    "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
+  C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
+    "Oestrogen",
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "The lining is rebuilt by oestrogen from the follicle."]],
+    "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
+  C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
+    "The first day of bleeding",
+    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "Counting starts when bleeding starts."]],
+    "Day 1 is the first day of menstrual bleeding.", "Counting starts with menstruation.");
+  C("h-window", "1.1", "apply", CY, "Why can the fertile window start several days before ovulation?",
+    "Sperm can survive for several days",
+    [["The oocyte can survive for several weeks", "A released oocyte lasts about a day."], ["Ovulation happens on several days", "One surge of LH triggers ovulation."], ["The oocyte is fertilised in the ovary", "Fertilisation is usually in an oviduct."]],
+    "Sperm can stay able to fertilise for up to about five days.", "Which gamete can wait?");
+  C("h-no-ovulation", "1.1", "apply", CY, "In one cycle there is no ovulation. What follows for fertilisation in that cycle?",
+    "There is no released oocyte to fertilise",
+    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "No oocyte has been released."], ["It happens in the uterus instead", "Without an oocyte it cannot happen."]],
+    "No ovulation means no released oocyte.", "What does ovulation release?");
+
+  // Fertilisation and early development
+  C("z-zona", "1.2", "core", FU, "What is the outer layer of an oocyte that sperm must get through?",
+    "Zona pellucida",
+    [["Endometrium", "This lines the uterus."], ["Corpus luteum", "This forms from the follicle."], ["Amnion", "This surrounds a developing baby."]],
+    "Enzymes from the acrosome digest a path through the zona pellucida.", "Its second word begins with p.");
+  C("z-cortical", "1.2", "core", FU, "What does the cortical reaction help to do?",
+    "Stop more sperm entering",
+    [["Release a second oocyte", "It acts on the oocyte already there."], ["Move the zygote to the testis", "The zygote travels to the uterus."], ["Halve the chromosome number", "Meiosis halves the number."]],
+    "It changes the outer coat of the oocyte and helps block other sperm.", "Only one sperm should get in.");
+  X("z-forty-six", "1.2", "apply", "produce", FU, "C:M R:M A:L S:L", {
+    type: "number", stem: "Each gamete normally carries 23 chromosomes. How many does the zygote have?",
+    correct: 46, tolerance: 0, answerUnit: "", model: "46",
+    explain: "23 + 23 = 46.", misconception: "23 is the number in one gamete.", hintCue: "Add the two gametes." });
+  C("z-cleavage", "1.2", "core", FU, "By which type of cell division does the zygote divide as it travels down the oviduct?",
+    "Mitosis",
+    [["Meiosis", "Meiosis makes gametes."], ["Fertilisation", "Fertilisation is the joining of gametes."], ["Implantation", "Implantation is attachment to the uterus."]],
+    "Cleavage is division by mitosis.", "The cells should all have 46 chromosomes.");
+  C("z-blastocyst", "1.3", "core", FU, "What is a blastocyst?",
+    "A hollow ball of cells",
+    [["A single fertilised cell", "That is the zygote."], ["A fully formed foetus", "A foetus comes much later."], ["The lining of the uterus", "That is the endometrium."]],
+    "The dividing zygote becomes a hollow ball of cells.", "Think about its shape.");
+  C("z-implant", "1.3", "core", FU, "Where does a blastocyst usually implant?",
+    "In the endometrium",
+    [["In the wall of the ovary", "The embryo travels away from the ovary."], ["In the vas deferens", "This is part of the male system."], ["In the fimbriae", "These help receive the oocyte."]],
+    "It implants in the lining of the uterus.", "The lining of which organ?");
+  X("z-written", "1.2", "apply", "produce", FU, "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain how a zygote gets the usual number of 46 chromosomes and why further sperm do not add more.",
+    markPoints: ["Each gamete contributes 23 chromosomes, giving 46.", "The cortical reaction changes the outer coat and helps block other sperm."],
+    model: "The sperm and the oocyte each give 23 chromosomes, making 46. After fusion the cortical reaction changes the oocyte’s outer coat, which helps to stop other sperm entering.",
+    explain: "Give the numbers, then name the reaction.", misconception: "A gamete does not carry 46.", hintCue: "Two parts: a sum and a reaction." });
+
+  // ------------------------------------------------ Fertility, split into two lessons (30 Dec)
+  const ST = "f175/a3#steps", BL = "f175/a3#blocked", CA = "f175/a3#causes";
+  C("t3-s-ovulation", "3.2", "warmup", ST, "What is ovulation?",
+    "Release of an oocyte from an ovary",
+    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "That is part of the male route."]],
+    "Ovulation is the release of an oocyte.", "It happens at the ovary.");
+  C("t3-s-none", "3.2", "core", ST, "What is anovulation?",
+    "No oocyte is released",
+    [["No sperm are being made", "This is about ovulation."], ["No embryo is able to implant", "This is about ovulation."], ["No lining forms in the uterus", "This is about ovulation."]],
+    "Anovulation means ovulation does not happen.", "Look for the word ovulation.");
+  C("t3-s-count", "3.2", "core", ST, "How can a very low sperm count reduce fertility?",
+    "Fewer sperm can reach the oocyte",
+    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not affect this."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
+    "With fewer sperm, fewer are likely to reach the oocyte.", "Think about the journey.");
+  C("t3-s-implant", "3.2", "core", ST, "What is implantation?",
+    "The embryo attaching to the uterus lining",
+    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "That is part of the male route."]],
+    "In implantation the embryo attaches to the lining of the uterus.", "It happens in the uterus.");
+  C("t3-s-where", "3.2", "core", ST, "Where does fertilisation usually take place?",
+    "In an oviduct",
+    [["In an ovary", "The oocyte is released from the ovary first."], ["In the uterus", "The embryo reaches the uterus later."], ["In the vagina", "Sperm travel on from here."]],
+    "Fertilisation usually takes place in an oviduct.", "Between the ovary and the uterus.");
+  C("t3-s-first", "3.2", "core", ST, "What must happen before a sperm can fertilise an oocyte?",
+    "The oocyte must be released",
+    [["An embryo must first implant", "Implantation comes after fertilisation."], ["The uterus must shed its lining", "This is menstruation."], ["The oocyte must reach the vagina", "They usually meet in an oviduct."]],
+    "Without ovulation there is no oocyte to fertilise.", "What comes first?");
+  C("t3-s-one", "3.2", "apply", BL, "One oviduct is blocked and the other is open. What may still be possible?",
+    "Conception using the open oviduct",
+    [["Conception using only the blocked oviduct", "The block stops the gametes meeting."], ["No ovulation can happen from either ovary", "A blocked oviduct does not stop ovulation."], ["No sperm can be made by the partner", "The block does not affect sperm production."]],
+    "The sperm and oocyte may still meet in the open oviduct.", "Look at the open side.");
+  C("t3-s-lining", "3.2", "apply", ST, "Why can a problem with the lining of the uterus reduce fertility?",
+    "An embryo may not be able to implant",
+    [["Sperm can no longer be made in the testes", "The lining does not control sperm production."], ["The follicles in the ovary can no longer grow", "The lining does not grow follicles."], ["The vas deferens becomes blocked by the lining", "The vas deferens is in the male."]],
+    "Implantation takes place in the lining of the uterus.", "What happens at the lining?");
+  C("t3-s-motile", "3.2", "apply", ST, "Sperm cannot swim well. Which step is most affected?",
+    "Sperm reaching the oocyte",
+    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "The main problem comes earlier."]],
+    "Sperm need to move to reach the oocyte.", "Why do sperm have a tail?");
+  C("t3-s-meet", "3.2", "apply", BL, "Which step needs an open route through an oviduct?",
+    "A sperm meeting the oocyte",
+    [["The ovary maturing a new follicle", "This happens inside the ovary."], ["The testes producing new sperm", "This happens in the testes."], ["The pituitary releasing its hormones", "Hormones travel in the blood."]],
+    "Gametes meet in an oviduct.", "Which step happens there?");
+  C("t3-c-test", "3.2", "core", CA, "Which test helps to show whether ovulation has happened?",
+    "A blood progesterone test",
+    [["A test of the blood sugar level", "This does not show ovulation."], ["A test of the volume of the lungs", "This does not show ovulation."], ["A test of how well the eyes see", "This does not show ovulation."]],
+    "Progesterone rises after ovulation.", "Which hormone rises afterwards?");
+  C("t3-c-image", "3.2", "core", CA, "Why are images of the oviducts and uterus used in fertility tests?",
+    "To look for blockages or other changes",
+    [["To count the sperm that are made each day", "Sperm are counted in a semen sample."], ["To measure the level of hormone in the blood", "Hormones are measured by blood tests."], ["To find which alleles the person has inherited", "That needs a genetic test."]],
+    "Imaging shows structure.", "What can a picture show?");
+  C("t3-c-medicine", "3.2", "apply", CA, "Why does a medicine that stimulates ovulation not solve blocked oviducts?",
+    "It does not remove the blockage",
+    [["It stops the ovary releasing any oocytes", "It helps ovulation."], ["It lowers the number of sperm that are made", "It acts on the person with anovulation."], ["It causes the lining of the uterus to be lost", "That is not how it works here."]],
+    "The sperm and oocyte still cannot meet.", "What is the problem in the oviduct?");
+
+  // ------------------------------------------------ Assisted reproduction, split into two lessons (31 Dec)
+  C("t4-vitro", "4.1", "warmup", "f175/a4#methods", "Where does fertilisation happen in IVF?",
+    "Outside the body",
+    [["In an oviduct", "This is the usual place, but not in IVF."], ["In the ovary", "The oocytes are collected from the ovaries."], ["In the uterus", "The embryo is placed here later."]],
+    "In vitro fertilisation happens outside the body.", "In vitro means in glass.");
+  C("t4-inject", "4.1", "core", "f175/a4#methods", "What is injected into the oocyte in ICSI?",
+    "One sperm",
+    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones are not injected into the oocyte."]],
+    "In ICSI one sperm is injected into an oocyte.", "The S in ICSI stands for this.");
+  C("t4-form", "4.1", "core", "f175/a4#methods", "How are IVF and ICSI related?",
+    "ICSI is a form of IVF",
+    [["ICSI happens in an oviduct", "ICSI happens outside the body."], ["IVF does not need sperm", "Both need sperm."], ["ICSI does not need an oocyte", "Both need an oocyte."]],
+    "ICSI is a fertilisation method used in an IVF cycle.", "Where does each take place?");
+  C("t4-transfer", "4.1", "core", "f175/a4#transfer", "What is embryo transfer?",
+    "Placing an embryo in the uterus",
+    [["Injecting a sperm into an oocyte", "That is ICSI."], ["Collecting oocytes from an ovary", "This happens before fertilisation."], ["Mixing sperm and oocytes in a dish", "That is fertilisation in IVF."]],
+    "Transfer places an embryo in the uterus.", "Where must the embryo go?");
+  C("t4-after", "4.1", "core", "f175/a4#transfer", "What must happen after transfer for a pregnancy to begin?",
+    "The embryo must implant",
+    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "This is not needed."]],
+    "The embryo must implant in the lining of the uterus.", "What does the embryo attach to?");
+  C("t4-sequence", "4.1", "apply", "f175/a4#transfer", "Which order is correct for an IVF cycle?",
+    "Collection, fertilisation, transfer",
+    [["Transfer, collection, fertilisation", "Oocytes are collected first."], ["Fertilisation, transfer, collection", "Oocytes are collected first."], ["Transfer, fertilisation, collection", "Transfer comes last."]],
+    "Oocytes are collected and fertilised, then an embryo is transferred.", "What is needed before fertilisation?");
+  C("t4-lining", "4.1", "apply", "f175/a4#transfer", "An embryo is transferred, but the lining of the uterus is very thin. Which step may fail?",
+    "Implantation",
+    [["Fertilisation", "This has already happened."], ["Ovulation", "The oocytes were already collected."], ["Injection", "This takes place before transfer."]],
+    "The embryo implants in the lining of the uterus.", "What happens at the lining?");
+  C("t4-iui", "4.1", "warmup", "f175/a4#compare", "What is placed in the uterus in IUI?",
+    "Prepared sperm",
+    [["An embryo", "This is done after IVF."], ["An oocyte", "The oocyte is released from the ovary."], ["A blastocyst", "This is an early embryo."]],
+    "In IUI prepared sperm are placed in the uterus.", "The first I and the U tell you where.");
+  C("t4-open", "4.1", "core", "f175/a4#compare", "What must be open for IUI to work?",
+    "At least one oviduct",
+    [["Both of the ureters", "Ureters carry urine."], ["The bile duct", "This is part of the digestive system."], ["The urethra only", "The oocyte does not travel through the urethra."]],
+    "Fertilisation after IUI happens in an oviduct.", "Where do the sperm and oocyte meet?");
+  C("t4-dish", "4.1", "core", "f175/a4#compare", "Which two methods use fertilisation outside the body?",
+    "IVF and ICSI",
+    [["IUI and IVF", "In IUI, fertilisation happens in an oviduct."], ["IUI and ICSI", "In IUI, fertilisation happens in an oviduct."], ["IUI only", "In IUI, fertilisation happens in an oviduct."]],
+    "In IVF and ICSI, fertilisation happens outside the body.", "Which one happens inside?");
+  C("t4-hormones", "4.1", "core", "f175/a4#compare", "Why are hormones given before oocytes are collected for IVF?",
+    "To help follicles to mature",
+    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "Hormones are not given for this."], ["To remove the uterus lining", "The lining is needed for implantation."]],
+    "Hormones stimulate the ovaries so that oocytes can be collected.", "Where does an oocyte grow?");
 })();

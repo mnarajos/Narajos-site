@@ -357,7 +357,7 @@ Forms in the third batch: 50 choose one, 38 match, sort or order, 19 written, 12
 
 **Fourth batch.** `public/human-biology/fuller-revise-5.js` (F170, 60 questions for 18 lessons) and `public/human-biology/fuller-revise-6.js` (F171, 45 questions for 15 lessons) top up the lessons that had six to nine. Forms: 44 choose one, 46 match, sort or order, 9 written, 6 calculations.
 
-**Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set shows eight at a time.
+**Result.** Every applied F170 and F171 lesson (87) now has at least ten Revise questions of its own. A set showed eight at a time until 29 December 2026; it now shows all of a lesson's own questions, up to twenty.
 
 **Limits.** Seven papers cannot show what a later paper will ask.
 
@@ -437,3 +437,40 @@ Fluke and hydatid figures redrawn as full life cycles with where each can be bro
 - 2026-12-27: took five icon pictures off F171 lessons (journey plan, care timeline, reflux with meal and bed, fastener aid, examination icons); the lesson text already makes each point.
 - 2026-12-27: two-antibodies challenge revised so both antibodies increase uptake and only P neutralises (example data).
 - 2026-12-27: snake bite question gained a second part on antivenom; MRSA, TB, Histoplasma and urine pictures redrawn; four pictures removed.
+
+### More State and Outline short answers, and stronger wrong options (29 December 2026)
+
+An audit of the bank on 29 December (project note `four-way-audit-29-dec-2026`) found that 114 of the 188 written F170 questions said "Explain", 4 said "State" and 5 said "Outline". Ten F170 sections and eight F171 sections had no question that asked pupils to state, outline or name.
+
+`public/human-biology/state-outline-short-answers.js` adds 48 questions of 2 to 4 marks: 28 for F170 (sections 1.1.2, 1.1.3, 1.2.1, 2.1.3, 2.2.1, 3.1.1, 3.3.1, 3.3.2, 4.1.2 and 4.1.5) and 20 for F171 (1.2.2, 1.3.1 for signs and symptoms, 2.1, 3.1, 3.2.1, 4.2.1, 4.2.2 and 5.1.2). They use the builders in `f170-short-answers.js` and appear under "State and outline" on the "1- to 4-mark questions" pages. Each was written from the specification's content list for its section (version 8) and the wording of the course's own lessons; none is taken from a paper. No hints or sentence starters were added in `scaffolds-f170-f171.js`: each question carries one cue.
+
+Not included, because no question was written: statutory medicals for employees (4.2.1) and the order of the stages of analytics (5.1.2, where OCR's own materials disagree).
+
+Twelve Challenge choose-one questions in `lesson-sets-f170.js` and `lesson-sets-f171.js` had wrong options that could be ruled out without the biology (for example "Both have MRSA", or "Antibiotics make viruses grow"). Those options were replaced with common errors, each with its own feedback. The questions, correct answers and option positions are unchanged. This is a first batch: 45 choose-one questions carry the stretch label in F170 and F171, and the other choose-one questions were not reviewed.
+
+Second batch (30 December 2026): all 157 choose-one questions in F170 topic 1 (cells and tissues, sections 1.1.1 to 1.2.3) were read. Eighteen had one or more wrong options that could be ruled out without the biology; 36 options were replaced with common errors and given their own feedback (in the question's own file, or in `option-feedback.js` where its feedback is kept there). Stems, correct answers and option positions are unchanged. Third batch (30 December 2026): the other 692 choose-one questions in F170 (topics 2 to 4) and F171 (topics 1 to 5) were read. In 82 of them, 105 options were replaced in the same way. The right answer to `rx-cul-blood` was shortened, because it had become the longest option. No teacher has reviewed the judgement of which options were weak.
+
+When feedback shows: a line written beside its question is held back until help is given, unless `safeOptionFeedback` lists it. That had hidden 70 of the lines written for the new options in the three batches. Each was reviewed, 12 were reworded so that they do not hint at the answer, and all now show at the first wrong choice (the `reviewed` list in `option-feedback.js`). The older lines were reviewed next (30 December 2026): all 1,238 that were held back on F170 and F171 choose-one questions were read beside their answers. 1,047 now show at the first wrong choice. 191 state the answer or come close to it, so they still wait for Help. The coursework units (F172 to F177) have not been reviewed. `check-human-challenges.mjs` fails if a reviewed entry no longer matches one wrong option with feedback.
+
+## A Challenge for the last 15 F170 lessons (30 December 2026)
+
+`public/human-biology/lesson-challenges-2.js` adds one Challenge for each of the 15 F170 lessons that still had none. Each gives a table of new evidence (example data) and asks the student to apply the lesson to it. Facts that the lesson does not teach are given in the question. Each shows 3 or 4 marks (ours, not OCR's), sentence starters and two hints. They are marked `unlisted`, so the 1- to 4-mark page does not grow. Every F170 and F171 lesson with a Revise set now has a Challenge.
+
+After Dr Narajos's review the same day: every one of the 15 lists what to write about (one line for each mark) and gives any fact its lesson does not teach directly; the variations in sex traits Challenge no longer asks about puberty. Tables follow OCR's F170 sample paper: units in the column headings in brackets, none in the cells, ranges written with a dash. The aneurysm Challenge uses published figures: rupture risk of 0.03% a year for 3.0–4.4 cm and 0.28% for 4.5–5.4 cm (NHS AAA Screening Programme, Circulation 2019), 9.4% in one year for 5.5–5.9 cm (Lederle and others, JAMA 2002, people unfit for or refusing repair), about 3 in 100 deaths after open repair and about 85 in 100 deaths after a rupture (NHS England decision aid and NHS screening leaflets).
+
+The hormones before birth Challenge is now 3 marks: students compare progesterone with oestrogen at weeks 30 and 39, and the question gives what each hormone does to the uterus muscle. Oxytocin was removed because the specification (section 3.3.2) does not name it.
+
+## Command words in the written questions (31 December 2026)
+
+OCR's assessment guide says that exam command words all come from the list in Appendix B of the specification. The list for the exams is: Analyse, Annotate, Calculate, Choose, Compare, Complete, Describe, Discuss, Draw, Explain, Give examples, Identify, Label, Outline, State. Every written F170 and F171 question now uses a word from this list. "Suggest", "Evaluate", "Predict", "Justify", "Name" and "Give" on their own are not used, and `check-human-challenges.mjs` fails if one returns.
+
+How a word is chosen, following OCR's definitions and the papers read:
+
+- **State**: a feature or a short fact.
+- **Outline**: a short account, such as two reasons, one advantage and one limitation, or a function.
+- **Identify**: the answer comes from the information given.
+- **Describe**: what happens, or what something is like.
+- **Explain**: reasons or causes, where the marks are for linked points. "Explain whether" replaces "Evaluate" on questions of 1 to 4 marks.
+- **Analyse** and **Discuss**: only the F171 6-mark and 9-mark questions.
+
+Dr Narajos approved a sample of five and asked that the rest follow OCR's guidance. Marks, mark points and question ids are unchanged. The command words practice in Skills no longer teaches "Justify".

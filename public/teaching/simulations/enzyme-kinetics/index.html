@@ -199,7 +199,8 @@
   .level-options summary{cursor:pointer;min-height:44px;padding:.65rem .15rem;font-weight:700}
   .level-options > div{margin:.55rem 0}
   body[data-investigation="gcse"] .panel{gap:10px}
-  body[data-investigation="gcse"] .hint-strip{display:none}
+  body[data-investigation="gcse"] .hint-strip,
+  body[data-level="1"] .hint-strip{display:none}   /* Explore: the panel and the message already say this */
   body[data-investigation="gcse"] .guided-task{padding:.45rem .65rem}
   body[data-investigation="gcse"] .guided-task h2{margin:0}
   body[data-investigation="gcse"] .guided-task a{font-size:.86rem}
@@ -230,6 +231,8 @@
   .stab,details.notes summary,.graph-readout summary{min-height:44px}
   details.notes summary{padding-block:.55rem}
   .graph-readout :is(th,td){text-align:left;padding:4px 6px;border-bottom:1px solid #d1dadd}
+  /* Phones: substrates and detail levels each on one row. */
+  @media (max-width:560px){.subgroup,.level-group{width:100%;margin-left:0}.subgroup>.gl,.level-group>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.stabs,.level-seg{flex:1;flex-wrap:nowrap}.stab{flex:1 1 auto;justify-content:center;padding:7px 6px;min-height:44px;white-space:nowrap}.level-seg button{flex:1 1 auto;padding:6px 4px}}
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>

@@ -87,7 +87,7 @@ try{
  assert.equal(await selectedYear.textContent(),"Year 7");
  const selectedStyle=await selectedYear.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el,"::before").content]);
  // Year 7 takes the KS3 course accent (docs/course-skin-standard.md).
- assert.equal(selectedStyle[0],"rgb(11, 122, 117)");
+ assert.equal(selectedStyle[0],"rgb(152, 79, 9)");
  assert.match(selectedStyle[1],/✓/);
  await selectedYear.press("Tab");
  await pilotPage.keyboard.press("Shift+Tab");
@@ -245,7 +245,7 @@ try{
   const yearCurrent=catalogueWithoutGroupBy.locator(".school-years [aria-current=page]");
   assert.equal(await yearCurrent.textContent(),"Year "+year);
   // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
-  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
+  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(152, 79, 9)":"rgb(66, 110, 19)");
   assert.equal(await catalogueWithoutGroupBy.locator("header a.course-brand [data-course-name]").textContent(),year<=8?"KS3 Science":"GCSE Science");
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
@@ -450,11 +450,11 @@ try{
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
  const expectedDestinations=[
-  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
-  "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
+  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
+  "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -975,7 +975,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','mitosis-apoptosis','gene-control','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1044,6 +1044,101 @@ try{
  assert.equal(await inhibitionTable.locator("tbody tr").count(),12);
  await navPage.setViewportSize({width:390,height:844});
  assert((await inhibitionTable.boundingBox()).width<=390,"Enzyme Inhibition data table is wider than the phone");
+ // Questions tab: a still figure beside one question; both boards share the set.
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&view=questions");
+ assert.equal(await navPage.locator(".board-seg [aria-current]").innerText(),"OCR A");
+ assert(await navPage.locator("#ask-panel").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ await navPage.locator("#tasks .opt",{hasText:"It denatures the enzyme"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/does not denature the enzyme/);
+ assert(await navPage.locator('#tasks .rt-row button[data-act="teach"]').isVisible(),"Reteach is offered from the start");
+ await navPage.locator("#tasks .opt",{hasText:"It binds to the active site"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.locator('#tasks button[data-area="further"]').click();
+ await navPage.locator("#ask-sub").press("End");
+ assert.match(await navPage.locator("#ask-read").innerText(),/0\.98 AU.*0\.93 AU/);
+ await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-ocr-v1"));
+ await navPage.locator('.tab[data-view="model"]').click();
+ assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#btn-run").isVisible());
+ await navPage.getByRole("button",{name:"Non-reversible",exact:true}).click();
+ assert.equal(await navPage.evaluate(()=>S.nonrev),true);
+ // OCR 2.1.4(f): more end product means that enzyme 1 is inhibited more of the time.
+ await navPage.getByRole("button",{name:"End-product inhibition",exact:true}).click();
+ assert(await navPage.locator("#path-canvas").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ const endProduct=await navPage.evaluate(()=>["slow","fast"].map(use=>{PA.use=use;pwReset();let on=0,d=0;for(let i=0;i<40000;i++){pwStep();on+=PA.enz[0].allo?1:0;d+=PA.mols.filter(m=>m.k==="D").length;}return[on,d];}));
+ assert(endProduct[0][0]>endProduct[1][0]*1.4&&endProduct[0][1]>endProduct[1][1]*1.4,"Slow use of the end product should leave more of it, and inhibit enzyme 1 for longer");
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/");
+ assert(await navPage.locator('.tab[data-view="path"]').isHidden(),"AQA does not name end-product inhibition");
+ assert(await navPage.locator(".nonrev").isHidden(),"AQA does not name non-reversible inhibitors");
+ // Lac operon (OCR A 6.1.1(b)): no transcription without lactose; lactose switches it on, and using it up switches it off.
+ await navPage.goto(base+"/teaching/simulations/lac-operon/");
+ const lac=await navPage.evaluate(()=>{reset();const on=()=>S.pol.some(p=>p.st==="dna");let before=false,after=false,off=false;
+  for(let i=0;i<6000;i++){step();before=before||on();}
+  addLactose();for(let i=0;i<60000&&!off;i++){step();after=after||on();off=S.used&&S.rep.st==="bound"&&!on();}
+  return {before,after,off,enzyme:S.pro.some(p=>p.k==="gal")};});
+ assert.equal(lac.before,false,"With no lactose, the repressor must block transcription");
+ assert.equal(lac.after,true,"Lactose must allow transcription");assert.equal(lac.off,true,"Transcription must stop when the lactose is used up");
+ await navPage.reload();await navPage.locator("#lac-add").press("Enter");
+ await navPage.waitForFunction(()=>S.t>10&&S.lac.length===8);
+ await navPage.locator("#lac-run").click();assert.equal(await navPage.evaluate(()=>S.run),false);
+ await navPage.locator('.tab[data-view="ask"]').click();
+ await navPage.locator("#tasks .opt",{hasText:"The promoter"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/RNA polymerase binds/);
+ await navPage.locator("#tasks .opt",{hasText:"The operator"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ // The gap-fill marks each gap, keeps the right ones, and gives no answer away.
+ await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("nj-lac-operon-v1"));s.at.core=5;localStorage.setItem("nj-lac-operon-v1",JSON.stringify(s));});
+ await navPage.goto(base+"/teaching/simulations/lac-operon/?view=questions");
+ const gaps=["active","bind to","operator","inactivates","transcription","expression"];
+ await navPage.locator('#tasks button[data-act="check"]').click();assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/every gap/);
+ for(let i=0;i<gaps.length;i++) await navPage.getByLabel(`Gap ${i+1}`).selectOption(i===2?"promoter":gaps[i]);
+ await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/5 of 6 gaps are right/);
+ assert.deepEqual(await navPage.locator("#tasks select.wrong").evaluateAll(x=>x.map(e=>e.dataset.gap)),["2"]);
+ await navPage.getByLabel("Gap 3").selectOption("operator");await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-lac-operon-v1"));
+ // Gene control after transcription (OCR A 6.1.1(b)): remove introns by keyboard, then cyclic AMP with a free and a blocked receptor.
+ await navPage.goto(base+"/teaching/simulations/gene-control/");
+ await navPage.locator("#rna-go").click();assert.match(await navPage.locator("#rna-msg").innerText(),/translated an intron/);
+ await navPage.locator("#rna-strip .ex").first().click();assert.match(await navPage.locator("#rna-msg").innerText(),/must stay/);
+ for(let i=1;i>=0;i--){await navPage.locator("#rna-strip .in:not(.gone)").first().press("Enter");await navPage.waitForFunction(n=>document.getElementById("rna-n").textContent===String(n),i);}
+ await navPage.locator("#rna-go").click();assert.equal(await navPage.locator("#rna-chain i").count(),9);assert.equal(await navPage.locator("#rna-chain .bad").count(),0);
+ await navPage.locator('.tab[data-view="camp"]').click();
+ const camp=await navPage.evaluate(()=>[false,true].map(block=>{S.block=block;reset();addHormone();let most=0;for(let i=0;i<12000;i++){step();most=Math.max(most,S.pro.filter(p=>p.on).length);}return [S.made,most,S.pro.filter(p=>p.on).length];}));
+ assert(camp[0][0]>2&&camp[0][1]>1&&camp[0][2]===0,"The hormone must activate proteins, which become inactive again when it has gone");
+ assert.deepEqual(camp[1],[0,0,0],"A blocked receptor must make no cyclic AMP");
+ await navPage.goto(base+"/teaching/simulations/gene-control/?view=questions");
+ for(const [i,w] of ["transcriptional","post-transcriptional","post-translational"].entries()) await navPage.getByLabel(`Gap ${i+1}`).selectOption(w);
+ await navPage.locator('#tasks button[data-act="check"]').click();assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-gene-control-v1"));
+ // OCR review: questions on the pressure graph for both boards, two question sets that do not interfere, and mutants to test.
+ for(const board of ["","&board=ocr"]){
+  await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?view=questions"+board);
+  await navPage.locator("#tasks .opt",{hasText:"atrioventricular valves close"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+  assert(await navPage.locator("#tasks .fb.good").isVisible(),"Point A is where the atrioventricular valves close");
+  await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-pressure-v1"));
+ }
+ for(const set of ["read","ask","read","ask"]) await navPage.locator(`.tab[data-scene="${set}"]`).click();
+ await navPage.locator('#tasks button[data-act="next"]').click();assert.match(await navPage.locator("#tasks .n").innerText(),/Question 2 of 6/);
+ await navPage.evaluate(()=>{localStorage.removeItem("nj-cardiac-pressure-v1");localStorage.removeItem("nj-cardiac-ecg-v1");});
+ await navPage.goto(base+"/teaching/simulations/lac-operon/");
+ const mutants=await navPage.evaluate(()=>["normal","op","lac"].map(m=>{S.mut=m;reset();const ran=()=>{let r=false;for(let i=0;i<6000;i++){step();if(S.pol.some(p=>p.st==="dna"))r=true;}return r;};const without=ran();addLactose();return [without,ran()];}));
+ assert.deepEqual(mutants,[[false,true],[true,true],[false,false]],"Each repressor must give the expected transcription without and with lactose");
+ // Mitosis and apoptosis (OCR A 6.1.1(d)): apoptosis separates the digits; with less of it, webbing is left.
+ await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/");
+ const hands=await navPage.evaluate(()=>[["normal","normal"],["normal","less"],["less","normal"]].map(([m,a])=>{S.mit=m;S.apo=a;reset();const start=S.cells.length;while(!S.done&&S.t<9000)step();
+  return {done:S.done,web:S.cells.filter(c=>c.s.part==="web").length,digits:S.cells.filter(c=>c.s.part==="digit").length,all:SITES.filter(s=>s.part==="digit").length,sum:start+S.made-S.gone===S.cells.length,made:S.made,gone:S.gone,now:S.cells.length};}));
+ assert(hands.every(h=>h.done&&h.sum&&h.made>h.gone&&h.digits===h.all),"Each run must finish with whole digits, and the counts must agree");
+ assert.equal(hands[0].web,0,"Apoptosis must remove every cell between the digits");assert(hands[1].web>20,"Less apoptosis must leave webbing");
+ assert(hands[2].now<hands[0].now*.8&&hands[2].web===0&&hands[2].gone>0,"Less mitosis must give a smaller hand that still needs apoptosis");
+ await navPage.reload();await navPage.locator('[data-set="apo"][data-to="less"]').press("Enter");assert.equal(await navPage.evaluate(()=>S.apo),"less");
+ await navPage.locator('.tab[data-view="cell"]').click();await navPage.locator("#cell-next").press("Enter");
+ assert.match(await navPage.locator("#mit-msg").innerText(),/Step 1 of 4/);
+ await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/?view=questions");
+ await navPage.locator("#tasks .opt",{hasText:"die by apoptosis"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.evaluate(()=>localStorage.removeItem("nj-mitosis-apoptosis-v1"));
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
  // Exercise the terminal reaction independently of random particle timing.
@@ -1101,8 +1196,9 @@ try{
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/cardiac-cycle/");
  await navPage.locator("body:not(.booting)").waitFor();
- const cardiacPatterns=await navPage.locator("#legend .series-swatch line").evaluateAll(lines=>lines.map(line=>line.getAttribute("stroke-dasharray")));
- assert.deepEqual(cardiacPatterns,["7 4","none","1 4","9 3 2 3"]);
+ const cardiacPatterns=await navPage.locator("#more .line-picks .series-swatch line").evaluateAll(lines=>lines.map(line=>line.getAttribute("stroke-dasharray")));
+ assert.deepEqual(cardiacPatterns,["none","7 4","1 4","9 3 2 3"],"Each graph line keeps its own pattern beside its switch");
+ assert.deepEqual(await navPage.evaluate(()=>CARDIAC_TRACES.map(t=>t.label)),["Aorta","Ventricle","Atrium","Volume"],"Each line is named on the graph");
  const cycleSlider=navPage.getByRole("slider",{name:"Position in the cycle"});
  assert.equal(await navPage.locator("#sound-flash").textContent(),"","No heart sound should appear before the first valve event");
  await cycleSlider.press("End");
@@ -1145,6 +1241,41 @@ try{
  await ecg.scrollIntoViewIfNeeded();
  await screen(navPage,"cardiac-optional-ecg-mobile");
  await navPage.setViewportSize({width:1280,height:900});
+ // OCR A version of the cardiac cycle: the link sets the board; AQA above is the default.
+ await navPage.setViewportSize({width:1280,height:900});
+ await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?board=ocr");
+ await navPage.locator("body:not(.booting)").waitFor();
+ assert.equal(await navPage.locator(".board-seg [aria-current]").innerText(),"OCR A");
+ assert.match(await navPage.locator("#spec-ref").innerText(),/OCR A 3\.1\.2/i);
+ assert(await navPage.locator("#ecg-panel").isHidden(),"OCR cardiac cycle view keeps the pressure graph clear of the ECG");
+ await navPage.locator('button[data-scene="elec"]').click();
+ assert(await navPage.locator("#ecg-panel").isVisible(),"OCR conduction view shows the ECG that 3.1.2(h) requires");
+ await navPage.locator('button[data-level="3"]').click();
+ assert(await navPage.locator("#e-avn").isVisible(),"Conduction controls must show in the conduction view");
+ assert(await navPage.locator("#e-block").locator("xpath=ancestor::label").isHidden(),"OCR names four abnormal rhythms; heart block is not one");
+ await navPage.locator('button[data-scene="mech"]').click();
+ assert(await navPage.locator('[data-focus="0"]').isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.locator("#t-flow").isHidden(),"Display settings start folded");await navPage.locator("#more summary").first().click();
+ assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Opening the settings shows the display switches");
+ // OCR "Reading ECG traces" tab: one trace on screen with the question; answers are checked with feedback.
+ assert(await navPage.locator('.tab[data-scene="read"]').isVisible());
+ await navPage.locator('.tab[data-scene="read"]').click();
+ assert(await navPage.locator("#read-panel").isVisible());assert(await navPage.locator(".stage").isHidden());
+ assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/0\.8 seconds apart/);
+ await navPage.locator("#tasks .opt",{hasText:"A rise in pressure in the atria"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/electrical activity, not pressure/);
+ assert(await navPage.locator('#tasks .rt-row button[data-act="teach"]').isVisible(),"Reteach is offered from the start");
+ await navPage.locator("#tasks .opt",{hasText:"Depolarisation of the atria"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
+ assert(await navPage.locator("#tasks .fb.good").isVisible());
+ await navPage.locator('#tasks button[data-area="further"]').click();
+ assert(await navPage.locator("#read-hr").isVisible());await navPage.locator("#read-hr").press("Home");
+ assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/1\.5 seconds apart/);
+ await navPage.locator('#tasks button[data-area="core"]').click();
+ await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-ecg-v1"));
+ await navPage.locator('button[data-scene="mech"]').click();assert(await navPage.locator("#read-panel").isHidden());
+ await navPage.goto(base+"/teaching/simulations/cardiac-cycle/");await navPage.locator("body:not(.booting)").waitFor();
+ assert(await navPage.locator('.tab[data-scene="read"]').isHidden(),"The AQA version has no ECG-reading tab");
+ assert(await navPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
  await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
  assert.equal(await navPage.locator("[href^='#challenge/f170/p-']").count(),29);

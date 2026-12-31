@@ -583,7 +583,7 @@ const find=id=>ALL().find(t=>t.id===id);
 const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
 const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
 const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
-const AREAS=[["core","Core investigation"],["explore","Investigate further"],["apply","Apply"]];
+const AREAS=[["core","Core"],["explore","Investigate further"],["apply","Apply"]];
 const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
 /* the run a task uses: once a numerical task has used a run, it keeps it */
 function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
@@ -598,7 +598,7 @@ const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved slide${ST.lost[
 function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
 
 function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
-  const st=a==="explore"?` <span class="cnt">${done?`${done} of ${ix.length} done`:`${ix.length} cards`}</span>`:done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
+  const st=a==="explore"?` <span class="cnt">${done?`${done} of ${ix.length} done`:`0 of ${ix.length}`}</span>`:done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
 function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}

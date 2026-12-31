@@ -275,7 +275,7 @@ export function skinTemperature() {
 // Triple only: dialysis. Blood and dialysis fluid on opposite sides of a partially permeable membrane.
 export function dialysisMembrane() {
   const urea = (x, y) => dot(x, y, 6, PURPLE);
-  const glucose = (x, y) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${ORANGE}"/>`;
+  const glucose = (x, y) => `<path d="M${x + 8} ${y}l-4 7h-8l-4-7 4-7h8Z" fill="${ORANGE}"/>`;
   return picture("Dialysis",
     diagram("Blood and dialysis fluid separated by a dashed partially permeable membrane. Many urea particles are in the blood and arrows show urea moving through the membrane into the fluid. Glucose is at the same concentration on both sides.",
       `<rect x="8" y="34" width="304" height="86" fill="#f6dcd8"/><rect x="8" y="120" width="304" height="86" fill="#e3f0f8"/>` +
@@ -337,4 +337,11 @@ export function meshSize() {
       lab(8, 22, "large fish held", "start") + lab(312, 252, "young fish slips through", "end") + lead(278, 232, 278, 170) +
       lab(192, 22, "net"), 320, 262),
     "Young fish can escape, grow and breed, so stocks are not used up.");
+}
+
+// Glucose into a cell, and water out when the solution outside is concentrated. GCSE wording of the A-level figure.
+export function glucoseIntoCells() {
+  return picture("Glucose and water at the cell membrane",
+    `<svg viewBox="0 0 300 418" role="img" aria-label="Glucose diffuses into a cell through the cell membrane. When there is a concentrated glucose solution outside the cell, water moves out of the cell by osmosis." xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c"><text x="150" y="20" text-anchor="middle">Glucose diffuses</text><text x="150" y="40" text-anchor="middle">into the cell</text><g fill="#e9bd8d" stroke="#a76125" stroke-width="2" stroke-linejoin="round"><path d="M66.0 70.0L60.5 79.5L49.5 79.5L44.0 70.0L49.5 60.5L60.5 60.5Z"/><path d="M116.0 70.0L110.5 79.5L99.5 79.5L94.0 70.0L99.5 60.5L110.5 60.5Z"/><path d="M181.0 64.0L175.5 73.5L164.5 73.5L159.0 64.0L164.5 54.5L175.5 54.5Z"/></g><text x="20" y="110">outside the cell</text><path d="M20 116h260" stroke="#32776d" stroke-width="6"/><rect x="152" y="102" width="36" height="28" rx="8" fill="#cbdcf0" stroke="#537a94" stroke-width="2"/><path d="M170 78q6 6.5 0 13q-6 6.5 0 13q6 6.5 0 13q-6 6.5 0 13q6 6.5 0 13q-6 6.5 0 13L170 166m-6 -7L170 166l6 -7" stroke="#a76125" stroke-width="2.5" fill="none" stroke-linejoin="round"/><g style="fill:#8a4e1c"><text x="188" y="70">glucose</text><text x="194" y="147">diffusion</text></g><text x="20" y="132">inside the cell</text><path d="M20 190h260" stroke="#d6e1de" stroke-width="2"/><text x="150" y="222" text-anchor="middle">Concentrated glucose solution</text><text x="150" y="242" text-anchor="middle">outside the cell</text><g fill="#e9bd8d" stroke="#a76125" stroke-width="2" stroke-linejoin="round"><path d="M59.0 270.0L53.5 279.5L42.5 279.5L37.0 270.0L42.5 260.5L53.5 260.5Z"/><path d="M99.0 270.0L93.5 279.5L82.5 279.5L77.0 270.0L82.5 260.5L93.5 260.5Z"/><path d="M139.0 270.0L133.5 279.5L122.5 279.5L117.0 270.0L122.5 260.5L133.5 260.5Z"/><path d="M223.0 270.0L217.5 279.5L206.5 279.5L201.0 270.0L206.5 260.5L217.5 260.5Z"/><path d="M263.0 270.0L257.5 279.5L246.5 279.5L241.0 270.0L246.5 260.5L257.5 260.5Z"/></g><text x="20" y="312">outside the cell</text><path d="M20 318h260" stroke="#32776d" stroke-width="6"/><path d="M170 388q6 -6.11111 0 -12.2222q-6 -6.11111 0 -12.2222q6 -6.11111 0 -12.2222q-6 -6.11111 0 -12.2222q6 -6.11111 0 -12.2222q-6 -6.11111 0 -12.2222q6 -6.11111 0 -12.2222q-6 -6.11111 0 -12.2222q6 -6.11111 0 -12.2222L170 268m-6 7L170 268l6 7" stroke="#1d63c4" stroke-width="2.5" fill="none" stroke-linejoin="round"/><text x="20" y="334">inside the cell</text><g style="fill:#1d63c4"><text x="184" y="340">osmosis</text><text x="170" y="408" text-anchor="middle">water</text></g></svg>`,
+    "Cells need glucose for respiration. If the glucose concentration of the blood is very high, water moves out of cells by osmosis.");
 }

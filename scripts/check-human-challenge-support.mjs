@@ -241,16 +241,16 @@ try {
  {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   try{
-   await page.goto(base+'/human-biology/#catchup/f172/a1');
+   await page.goto(base+'/human-biology/#catchup/f171/2.1');
    await page.waitForSelector('.hb-contents');
    const links=page.locator('.hb-contents a');
    assert((await links.count())>=6,'contents lists the reading sections');
    assert.equal(await page.locator('hr.hb-seq-rule').count(),(await links.count())-1,'one rule between topics');
    assert.equal(await page.locator('[data-hb-back-to-contents]').count(),(await links.count())-1,'one way back per topic');
    await links.nth(4).click();
-   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','contents links keep the lesson route');
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f171/2.1','contents links keep the lesson route');
    await page.locator('[data-hb-back-to-contents]').nth(3).click();
-   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','back link keeps the lesson route');
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f171/2.1','back link keeps the lesson route');
    await page.goto(base+'/human-biology/#catchup/f170/1.1.3');
    await page.waitForSelector('main h1');
    assert.equal(await page.locator('.hb-contents').count(),0,'short lessons get no contents list');

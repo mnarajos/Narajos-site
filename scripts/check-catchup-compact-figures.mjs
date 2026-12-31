@@ -89,7 +89,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       assert.equal(await phloemBlocks.count(), 2);
       assert.equal(await phloemBlocks.nth(0).locator(':scope > p').count(), 3);
       assert.match(await phloemBlocks.nth(0).innerText(), /at the sink/i);
-      assert.equal(await phloemBlocks.nth(0).locator('figure').filter({hasText: 'Mass flow from source to sink'}).count(), 1);
+      assert.equal(await phloemBlocks.nth(0).locator('figure').filter({hasText: 'Mass flow from source to sink'}).count(), 0);
       assert.match(await phloemBlocks.nth(1).innerText(), /ringing experiments/i);
       assert.equal(await phloemBlocks.nth(1).locator('figure').filter({hasText: 'Ringing and translocation evidence'}).count(), 1);
       assert.equal(await phloemBlocks.nth(1).locator('figure').filter({hasText: 'Tracing carbon from a source leaf'}).count(), 1);

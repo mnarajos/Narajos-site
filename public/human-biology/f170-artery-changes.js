@@ -31,7 +31,7 @@
     {type: "input", key: "bulge", heading: "Why can a wider artery be dangerous?", paragraphs: [
       "An aneurysm is a local widening of the vessel. A weakened area of wall bulges out under the pressure of blood. An aneurysm may cause no symptoms while intact. If it ruptures, blood escapes from the vessel and severe internal bleeding can follow.",
       "In the figure the vessel is the aorta. A similar local widening in an artery carrying blood from the right ventricle to the lungs would be a pulmonary artery aneurysm. Trace where the blood is going before naming the vessel."
-    ], figures: [{src:"/human-biology/f171-aorta-local-widening.svg",width:280,height:335,compact:true,alt:"Two simplified side views of the aorta. One has parallel sides and the other has a local outward bulge.",caption:"A local widening changes the outline of the wall. This view cannot tell us whether or when the wall will rupture."}]},
+    ], figures: [{src:"/human-biology/f171-aorta-local-widening.svg",width:280,height:268,compact:true,alt:"Two simplified side views of the aorta. One has parallel sides and the other has a local outward bulge.",caption:"A local widening changes the outline of the wall. This view cannot tell us whether or when the wall will rupture."}]},
     {type: "ask", id: "vessel", q: kit.choice("vessel", "Locate", "An image shows a local outward bulge in the artery leading from the right ventricle towards the lungs. Which finding fits?", 1, [
       ["An aortic aneurysm.", "The aorta leaves the left ventricle and supplies the body."],
       ["A pulmonary artery aneurysm.", ""],

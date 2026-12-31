@@ -1,11 +1,11 @@
 {
   "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
-  "reviewedMain": "60c3c6c0450e01b25d7a10c9ea8ceb16a79a93dd",
+  "reviewedMain": "63ffb82b6f888e839471f5735eeea867d2aec866",
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
-      "sha256": "cd20719a3e3d9982f37e1b73ce602f800972d0463b93f180139a58effaf306cf",
-      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged."
+      "sha256": "01e3a2265a08bfc1e32ee165d1f0c3a36509f9db16c0bf6d0ef79a8179740e58",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review."
     },
     "public/gcse/photo-questions.js": {
       "sha256": "ce24abe986684365bdb7a04086a4230715f31862072605893069915938b2889e",
