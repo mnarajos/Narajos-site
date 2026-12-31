@@ -4,28 +4,29 @@
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. The table records a repeat production check after #1908.
+Chromium followed the visible Revise link on all 219 Learn pages on production and in the combined local build. It counted the opening question queue, or the numbered questions for the standalone membrane-components activity. The earlier engine-only count missed that standalone link and overstated production coverage by one.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
-| F170 | 77 | 71 | 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
+| F170 | 77 | 70 | 1.1.4.surface (4), 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
 | F171 | 54 | 51 | 1.2.1.pkd, 1.2.1.airways and 1.3.1.protozoa (8 each) |
 | F172 | 24 | 24 | — |
 | F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
 | F175 | 19 | 19 | — |
 
-The nine short live sessions have fixes on three reviewed branches. At a 390-pixel viewport, Chromium followed each Learn page’s Revise link, checked for ten distinct question IDs and reloaded the page. All nine recovered the same ten IDs in the same order.
+All ten short live sessions have fixes on three branches. The dedicated membrane browser test traversed questions 1–10, retained original progress, and checked the new figure on phone and desktop. For the nine question-engine sessions, the coordinator checked queue recovery. At a 390-pixel viewport, Chromium followed each Learn page’s Revise link, checked for ten distinct question IDs and reloaded the page. All nine recovered the same ten IDs in the same order.
 
 | Release owner | Live lesson IDs | Live counts, in order | Tested branch commit |
 | --- | --- | --- | --- |
+| F170, #1884 | 1.1.4.surface | 4 | `6f5bcfdb` |
 | F170, #1884 | 2.2.1, 2.2.3, 3.1.2, 3.3.1 | 1, 3, 3, 1 | `4d2a6741` |
 | F170, #1886 | 2.1.2.liver, 2.1.3.defects | 8, 9 | `7181c739` |
 | F171, #1892 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa | 8, 8, 8 | `0c051861` |
 
 ### Integration checkpoint after #1888
 
-The coordinator tested the pending changes together. All 219 lesson routes opened 10–20 questions locally. Production serves 210 in range. F171 good measurement practice and data confidentiality each open ten. Three written items on oximeter readings, urine strip timing and consent for a new use of personal data retained drafts and showed the model answer by keyboard at 390 and 1280 pixels. The F171 antibiotic-results and fracture-cast sets each open ten. The area-ratio numerical question accepted 2.25; the cast comparison retained a written draft after reload and exposed its model from the keyboard at 390 and 1280 pixels. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. After #1903 merged, the live F174 nutrient excess lesson opened eleven questions through its Revise link. At 320 and 1280 pixels, the energy-balance and coronary oxygen-supply questions preserved entries across reload and exposed feedback by keyboard. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
+The coordinator tested the pending changes together. All 219 lesson routes opened 10–20 questions locally. Production serves 209 in range. F171 good measurement practice and data confidentiality each open ten. Three written items on oximeter readings, urine strip timing and consent for a new use of personal data retained drafts and showed the model answer by keyboard at 390 and 1280 pixels. The F171 antibiotic-results and fracture-cast sets each open ten. The area-ratio numerical question accepted 2.25; the cast comparison retained a written draft after reload and exposed its model from the keyboard at 390 and 1280 pixels. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. After #1903 merged, the live F174 nutrient excess lesson opened eleven questions through its Revise link. At 320 and 1280 pixels, the energy-balance and coronary oxygen-supply questions preserved entries across reload and exposed feedback by keyboard. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
