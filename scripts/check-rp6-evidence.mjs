@@ -42,11 +42,11 @@ try {
     assert.equal(await feedback.getAttribute('data-outcome'), 'retry');
     assert.equal(await pilot.locator('.osm-feedback a').count(), 0, 'the inline Reteach remains the single access point');
     const reteach = pilot.locator('.osm-teaching');
-    await reteach.locator('summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
     assert.match(await reteach.innerText(), /visible growth.*not.*killed/is);
     assert(await pilot.locator('input[value="all"]').isChecked());
     assert.equal(await feedback.getAttribute('data-outcome'), 'retry');
-    await reteach.locator('summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
     await pilot.locator('input[value="control"]').check();
     await pilot.getByRole('button', { name: 'Check answer' }).press('Enter');
     assert.equal(await feedback.getAttribute('data-outcome'), 'correct');
@@ -92,12 +92,12 @@ try {
     await page.clock.fastForward(10000);
     await pilot.getByRole('button', { name: /Show answer/ }).press('Enter');
     assert.equal(await pilot.locator('.osm-hints > a').count(), 0);
-    assert.equal(await pilot.locator('.osm-teaching summary').count(), 1);
+    assert.equal(await pilot.locator('.osm-reteach').count(), 1);
     assert.match(await answer.inputValue(), /^A has a 20 mm zone/);
     assert.equal(await feedback.getAttribute('data-outcome'), 'review');
-    await pilot.locator('.osm-teaching summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
     assert.match(await reteach.innerText(), /solvent-only disc/i);
-    await pilot.locator('.osm-teaching summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
 
     await page.goto(app + '#practical-6?route=challenge&task=challenge-design');
     await pilot.getByRole('heading', { name: 'Compare and improve a repeat' }).waitFor();

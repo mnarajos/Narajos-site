@@ -507,7 +507,7 @@ const SECTIONS=[
   ["R",1,"What is a fungal septum, and what can pass through its pore?","It is a cross-wall in a hypha; molecules and ions can pass through an open pore","itisacrosswallinahyphamoleculesandionscanpassthroughanopenpore"],
   ["R",1,"How can closing a septal pore help when a hyphal compartment is damaged?","It can help isolate the damaged compartment from its neighbours","itcanhelpisolatethedamagedcompartmentfromitsneighbour"],
   ["R",1,"What are two roles of fungal spores?","Reproduction and dispersal","reproductionanddispersal"],
-  ["R",1,"What term describes obtaining nutrients from non-living organic material?","Saprotrophic nutrition","saprotrophicnutrition"],
+  ["R",1,"Some fungi feed on dead matter, not on a living host. What word describes them?","Saprophytic","saprophytic"],
   ["R",1,"How do ectoparasitic and endoparasitic lifestyles differ?","An ectoparasite lives on the host's outside; an endoparasite lives inside the host","ectoparasitelivesonthehostsoutsideanendoparasitelivesinsidethehost"],
   ["C",2,"What is the fungal mycelium?","A network of hyphae","networkofhyphae"],
   ["C",2,"Yeast is a fungus. How does its body form differ from most moulds?","Yeast is mostly single-celled, while moulds form hyphae","yeastismostlysinglecelledwhilemouldsformhyphae"],
