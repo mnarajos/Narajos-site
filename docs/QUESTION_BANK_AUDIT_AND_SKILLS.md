@@ -255,3 +255,12 @@ every historical suite was rerun against this head. Hosted current-head checks
 remain the release gate. Physical-device and screen-reader-user testing, complete
 scientific judgement on mixed/range choices, and the pre-existing logReadQ distractor
 cue remain outside the completed verification.
+
+
+Before the update push, preserved main `2b87a2f2` / #1871's new action-potential
+animation; its hook does not alter option code. The full A-level practical suite
+then completed successfully: all 12 routes and theory round trips at 320/1200px,
+keyboard image enlargement, numerical tolerance, support/reveal, independent
+feedback and progress isolation, plus osmosis, mitosis, chromatography and pilot
+transfer/graph-accessibility journeys. KS3 Speed/Moments checks and saved written
+drafts and the Human Biology sequence pilot also passed on the reconciled source.
