@@ -1,5 +1,30 @@
 # F170/F171 programme coordination register
 
+## Learn and Revise lesson coverage at `2077ab64`
+
+The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
+
+A local Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the audited main revision before the batches below.
+
+| Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
+| --- | ---: | ---: | --- |
+| F170 | 77 | 71 | 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
+| F171 | 54 | 47 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa and 4.1.goodpractice (8 each), 5.3, 2.1.plates and 2.1.casts (9 each) |
+| F172 | 24 | 24 | — |
+| F173 | 29 | 28 | a3 (8) |
+| F174 | 16 | 16 | — |
+| F175 | 19 | 18 | 2.1 (2) |
+
+**Release queue.** The coordinator owns [F173 chromatography #1878](https://github.com/mnarajos/Narajos-site/pull/1878), [F175 booking #1879](https://github.com/mnarajos/Narajos-site/pull/1879) and [F173 errors #1882](https://github.com/mnarajos/Narajos-site/pull/1882). The first two increase short queues to ten. The third replaces a general area queue with ten lesson-specific questions. Confirm production before counting these as released.
+
+**Next work in priority order.**
+
+1. **F170 and coordinator:** inspect the four short focused routes first. They currently open a specific activity. Preserve direct activity links, old sessions and the named activity itself. Check whether the section already supplies a suitable full question set before writing additional material.
+2. **F170 and F171:** review the nine queues with eight or nine questions after family selection. Each underlying pool has 10 or 11 items. Identify a missing retrieval, visual or application objective in the relevant lesson and add independently selectable practice for it. Retain the rotation of existing variants.
+3. **Coursework units:** check what a student actually retrieves when several focused lessons share one area queue. Fourteen F173 lessons share the area 3 destination, and eight share area 2. Inspect each lesson’s objectives against the selectable questions, starting with microscopy calibration and separation methods. Use focused questions where learners can otherwise complete a set without revisiting the lesson’s main idea.
+
+The 219 routes measure lesson provision. The statement ledgers supply the separate evidence for teaching, visual representation and independent assessment. A queue within range can still sample unrelated material.
+
 ## Released coverage and next content batches · 20 December 2026
 
 **Release baseline.** At `83e9b775`, GitHub reported all 36 source PRs in [#1145](https://github.com/mnarajos/Narajos-site/pull/1145) merged, and all 36 reviewed heads were ancestors of main. [#762](https://github.com/mnarajos/Narajos-site/pull/762) and [#974](https://github.com/mnarajos/Narajos-site/pull/974) are also merged. A production browser checked each expected lesson destination against the topic lists and opened a lesson in each unit. The registered lesson counts were F170 **48**, F171 **32**, F172 **7**, F173 **9**, F174 **11** and F175 **8**. Each of the 115 had one link in its unit inventory. F176 and F177 retain their eight baseline lessons in total.
