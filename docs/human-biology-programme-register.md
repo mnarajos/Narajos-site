@@ -21,7 +21,7 @@ The table combines the complete live route inventory with targeted production re
 | --- | --- | --- |
 | 1 | Coordinator with F170 and F171 owners | Release the five short F170 routes through #1884. Follow each live Learn link, count distinct questions and reopen the saved session. F171 #1892 is live. |
 | 2 | F172–F175 owners, coordinator for shared files | All 88 coursework links met the count target. At the last live relevance check, 46 numbered lessons still opened whole-area practice. Verify the narrowed sets as they land, starting with the branches whose reviews and checks are complete. Sample an answer that requires applying knowledge in a new context. |
-| 3 | F170 and F171 owners | Recheck statement evidence after release. The last cross-check found an ordinary linked item for 206 of 230 F170 rows and 144 of 148 F171 rows. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
+| 3 | F170 and F171 owners | Recheck statement evidence after release. The last F170 cross-check found an ordinary linked item for 206 of 230 rows. For F171, 145 of 148 rows have a citation matching live practice, including citations on open branches. Verify the remaining three on release of #1943. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
 | 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
 
 <details>
@@ -58,6 +58,17 @@ The remaining 24 rows include several with practice confirmed on pending branche
 **F171 release #1892 (`7ed42549`).** On production, the PKD, airways and protozoa lessons each opened ten distinct questions from Learn. Reload restored each queue in order. During deployment the first PKD check still returned eight. A fresh visit after the successful production build returned ten. With these three fixes, 214 of the 219 inventoried lesson routes meet the count target.
 
 **F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. Written comparison and production verification remain open.
+
+**F171 statement check after release of #1892.** At `7ed42549`, all 54 live Learn links opened Revise sessions of 10–14 distinct questions. Checking each linked lesson’s ordinary question pool against the citation in each requirement row gave these results:
+
+| F171 evidence | Rows |
+| --- | ---: |
+| Released ledger cites an eligible live question | 127 |
+| Additional rows with eligible live questions cited on #1883 | 16 |
+| Additional rows with eligible live questions cited on #1943 | 2 |
+| No citation yet matches the linked live pool | 3 |
+
+The three pending rows are 1.3.2-r09 (toxoplasmosis), 1.3.2-r11 (hydatid disease) and 2.1-r04 (limits of causal inference). #1943 already contains the intended assessment changes. After release, check that the questions can be selected and that the feedback accepts the limits of the evidence. These counts measure access to at least one cited question. They do not establish complete assessment of every part of a row.
 
 **F171 production evidence at `e1a7fd34`.** Chromium followed all 54 Learn → Revise links. The released ledger explicitly named an eligible question on a linked route for 117 of 148 rows. Existing PR citations matched live questions for another 25 rows. Two further checks found a written PKD physiology and daily-life pair (1.2.1-r10) and a matching item for recognising case–control design (5.2-r04). The latter tests recognition. #1958 teaches how to select controls independently of exposure and adds a three-mark written question on biased control selection. Its candidate lesson still opens ten questions. The existing hearing-loss cohort question also gains three self-review notes on group selection, risk denominators and possible bias. The remaining four rows under this exact-ID check are 1.3.1-r04, 1.3.2-r09/r11 and 2.1-r04. For 1.3.1-r04, #1892 adds independent recall of the protozoan group (`lp-f171-protozoan-cause`). On #1943, `f171-toxo-evidence` distinguishes a sign, a symptom and the limits of diagnosis (1.3.2-r09), `var-f171-hydatid-scan` interprets a cyst without inferring exposure from a job title (1.3.2-r11), and `var3-f171-koch-limit` evaluates what healthy carriage can establish (2.1-r04). Verify these lesson routes after deployment. The earlier 148/148 figure below refers to the **combined candidate build**.
 
