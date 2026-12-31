@@ -275,12 +275,12 @@
  ]);
  add("tb-biomass","eco","Transfer of biomass",["tb-trophic","bio"],
   "Today: why only about 10% of biomass reaches the next trophic level.",
-  {key:"Only about 10% of biomass is transferred. The rest is lost in faeces, respiration and urine.",vis:steps("Not all of the food is eaten","Some is not absorbed: egested as faeces","Some glucose is used in respiration: carbon dioxide and water","Some is lost as urea and water in urine","Efficiency = biomass transferred ÷ biomass available × 100"),say:"Follow one mouthful of food and ask where each part goes.",slip:"Pupils divide the lower level by the higher one."},[
+  {key:"Only about 10% of biomass is transferred. The rest is lost in faeces, respiration and urine.",vis:steps("Not all of the food is eaten","Some is not absorbed: egested as faeces","Some glucose is used in respiration: carbon dioxide and water","Some is lost as urea and water in urine","Efficiency = biomass transferred ÷ biomass available × 100%"),say:"Follow one mouthful of food and ask where each part goes.",slip:"Pupils divide the lower level by the higher one."},[
   ["R","short",1,"F","About what percentage of biomass is transferred to the next trophic level?","About 10%","1% – this is the light energy producers use."],
   ["R","short",2,"F","About what percentage of the light energy that reaches producers is used in photosynthesis?","About 1%","10%."],
   ["R","short",2,"F","Give three ways biomass is lost between trophic levels.","Egested as faeces; carbon dioxide and water from respiration; urea and water in urine","“Lost as heat” – biomass is material, not energy."],
   ["C","short",2,"F","Why is not all the food an animal eats absorbed?","Some cannot be digested; so it is egested as faeces"],
-  ["A","calc",2,"F","Plants have 500 kg of biomass. Caterpillars eating them gain 45 kg. Calculate the efficiency of the transfer.","9%","1111% – dividing the wrong way round.","45 ÷ 500 × 100 = 9%."],
+  ["A","calc",2,"F","Plants have 500 kg of biomass. Caterpillars eating them gain 45 kg. Calculate the efficiency of the transfer.","9%","1111% – dividing the wrong way round.","45 ÷ 500 × 100% = 9%."],
   ["A","short",3,"F","Why are there usually fewer than five trophic levels in a food chain?","Biomass is lost at each level; there is too little left to support another level"],
   ["C","short",3,"F","Why are there usually fewer predators than prey?","Only some biomass is transferred to the next level; so it supports fewer animals"]
  ]);
