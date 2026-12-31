@@ -1,8 +1,9 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
 // "Show me this word": every Topic 1 card points to a real Learn page, and every mapped word is a real card.
-const html=readFileSync("public/alevel/index.html","utf8");
+const html=alevelSource();
 const ctx={};vm.createContext(ctx);
 vm.runInContext(readFileSync("public/alevel/flashcard-data.js","utf8"),ctx);
 const start=html.indexOf("var FCLEARN=");assert(start>0,"FCLEARN map is missing");

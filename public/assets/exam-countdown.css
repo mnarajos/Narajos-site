@@ -131,3 +131,70 @@ exam-countdown .exam-countdown-clock[aria-expanded="true"] {
   font-size: .875rem;
   line-height: 1.25;
 }
+
+/* Course front pages: every paper in one panel, each with its date in view. */
+exam-countdown[data-layout="panel"] {
+  --exam-panel-bg: #fff7ec;
+  --exam-panel-edge: #f0d9bd;
+  --exam-panel-heading: #5b3a16;
+  --exam-panel-tile: #fff;
+  --exam-panel-tile-edge: #ecdcc6;
+  --exam-panel-ink: #24323e;
+  --exam-panel-note: #4d5961;
+  --exam-panel-next: #b4530f;
+  --exam-panel-on-next: #fff;
+  margin: 1.1rem 0 0;
+  padding: .65rem .8rem .75rem;
+  border: 1px solid var(--exam-panel-edge);
+  border-radius: 16px;
+  background: var(--exam-panel-bg);
+}
+
+exam-countdown[data-layout="panel"] .exam-panel-heading { margin: 0 0 .75rem; font-size: .95rem; line-height: 1.3; color: var(--exam-panel-heading); }
+
+.exam-panel-list {
+  display: grid;
+  grid-template-columns: repeat(var(--exam-panel-columns, 3), minmax(0, 1fr));
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-panel-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .05rem;
+  margin: 0;
+  padding: .35rem .4rem .4rem .75rem;
+  border: 1px solid var(--exam-panel-tile-edge);
+  border-radius: 10px;
+  background: var(--exam-panel-tile);
+  color: var(--exam-panel-ink);
+  font-size: .86rem;
+  line-height: 1.25;
+  box-shadow: inset 6px 0 0 var(--countdown-face);
+}
+
+.exam-panel-item.is-next { outline: 2px solid var(--exam-panel-next); outline-offset: -1px; }
+.exam-panel-name { font-weight: 700; }
+.exam-panel-date { font-weight: 600; }
+.exam-panel-left { color: var(--exam-panel-note); }
+/* The "next" tag sits on the top edge, so it never covers the paper's name. */
+.exam-panel-next { position: absolute; top: -.75rem; right: .4rem; padding: 0 .4rem; line-height: 1.35; border-radius: 99px; background: var(--exam-panel-next); color: var(--exam-panel-on-next); font-size: .7rem; font-weight: 700; }
+.exam-panel-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-color-scheme: dark) {
+  body[data-skin-dark] exam-countdown[data-layout="panel"] {
+    --exam-panel-bg: #2a2119;
+    --exam-panel-edge: #4a3a2a;
+    --exam-panel-heading: #f3d9bf;
+    --exam-panel-tile: #1f2a31;
+    --exam-panel-tile-edge: #3b4a52;
+    --exam-panel-ink: #eef3f5;
+    --exam-panel-note: #c4ced3;
+    --exam-panel-next: #f0914a;
+    --exam-panel-on-next: #1c120a;
+  }
+}

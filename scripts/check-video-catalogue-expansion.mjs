@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const audit=JSON.parse(readFileSync('docs/resource-data/catchup-video-catalogue-audit.json','utf8'));
 assert.equal(audit.gcse.length,269);assert.equal(new Set(audit.gcse.map(x=>x.id)).size,269);
-assert.equal(audit.alevel.length,200);assert.equal(Object.keys(audit.gcseAddedMappings).length,90);
+assert.equal(audit.alevel.length,200);assert.equal(Object.keys(audit.gcseAddedMappings).length,115);
 assert.equal(Object.keys(audit.alevelAddedMappings).length,16);
 const evidence=JSON.parse(readFileSync('docs/resource-data/gcse-catchup-videos.json','utf8'));
 for(const list of Object.values(audit.gcseAddedMappings))for(const x of list){assert(evidence[x.id].linkCheck.metadata_available);assert.equal(evidence[x.id].linkCheck.http,200);}
@@ -26,7 +26,7 @@ try{
     assert.equal(url.searchParams.get('tier'),'higher',key+': generic Learn retains explicit tier');
     await page.goto(url.href);
     const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor({timeout:10000});
-    const links=more.locator('a[target="_blank"]');
+    const links=more.locator('a[target="_blank"][href*="youtube"]'); // videos only: a simulation link also opens a new tab
     const expected=audit.gcseAddedMappings[key];
     assert.deepEqual(await links.evaluateAll(as=>as.map(a=>({id:new URL(a.href).searchParams.get('v'),start:new URL(a.href).searchParams.get('t')}))),expected.map(v=>({id:v.id,start:v.start?v.start+'s':null})),key);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),key+': reflow');
@@ -59,6 +59,18 @@ try{
   }
   await page.close();console.log('Catalogue expansion checked at '+width+' CSS px');
  }
+ // Triple-only videos show in the Triple course and stay out of Combined.
+ const triplePage=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,isMobile:true});
+ triplePage.on('pageerror',e=>errors.push(e.message));
+ await triplePage.route(/^https?:\/\//,r=>new URL(r.request().url()).origin===site.base?r.continue():r.abort());
+ await triplePage.goto(site.base+'/gcse/?course=triple#topic-b1');await triplePage.locator('.hub-row').first().waitFor();
+ for(const [key,list] of Object.entries(audit.gcseTripleMappings)){
+  for(const x of list)assert.equal(evidence[x.id].linkCheck.http,200);
+  const ids=course=>triplePage.evaluate(([k,c])=>{window.NarajosGcseCourse.set(c);return window.GcseLessonVideos.forLesson(k,false).map(v=>v.id);},[key,course]);
+  const triple=await ids('triple'),combined=await ids('combined');
+  for(const x of list){assert(triple.includes(x.id),key+': Triple video shown');if(key!=='b5-eye')assert(!combined.includes(x.id),key+': Triple video hidden in Combined');}
+ }
+ await triplePage.close();
  assert.deepEqual(errors,[]);
  console.log((process.env.VIDEO_ALEVEL_ONLY?'A-level follow-up: ':'90 GCSE mappings and chapter starts; ')+ '16 A-level mappings, explicit/saved tier handling and retained translation clip passed.');
 }finally{await browser.close();site.server.close();}

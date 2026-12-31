@@ -19,7 +19,7 @@
     {type: "input", key: "plaque", heading: "Which part of the artery has changed?", paragraphs: [
       ...lesson.explain,
       "In atherosclerosis, a plaque forms in the artery wall and can project into the lumen. If a coronary artery narrows, it may supply enough oxygen to heart muscle at rest but be unable to meet a rise in demand during exercise. The person may experience chest pain during exertion."
-    ], figures: [{src:"/human-biology/artery-plaque-comparison.svg",width:280,height:290,compact:true,alt:"Two schematic artery cross-sections. Plaque projects from one wall into the lumen, leaving less room for blood to pass.",caption:"Compare the open space inside each artery. The outer diameter alone would miss this narrowing."}]},
+    ], figures: [{src:"/human-biology/artery-plaque-comparison.svg",width:280,height:230,compact:true,alt:"Two schematic artery cross-sections of equal outer diameter. In the second, a plaque inside the artery wall pushes the unbroken inner lining into the lumen, leaving less room for blood to pass.",caption:"The plaque is inside the artery wall, under its lining. Compare the open space inside each artery. The outer diameter alone would miss this narrowing."}]},
     {type: "input", key: "angiogram", heading: "What does a blocked coronary artery look like?", paragraphs: [
       "A coronary angiogram is an X-ray image of the coronary arteries. A dye is put into the blood so that the inside of the arteries shows up. If an artery is blocked, little or no dye passes the blockage, so the artery beyond it does not show.",
       "A stent is a small tube that holds an artery open. In the images below, compare the area beyond the blockage before and after a stent was put in."
@@ -31,7 +31,7 @@
     {type: "input", key: "bulge", heading: "Why can a wider artery be dangerous?", paragraphs: [
       "An aneurysm is a local widening of the vessel. A weakened area of wall bulges out under the pressure of blood. An aneurysm may cause no symptoms while intact. If it ruptures, blood escapes from the vessel and severe internal bleeding can follow.",
       "In the figure the vessel is the aorta. A similar local widening in an artery carrying blood from the right ventricle to the lungs would be a pulmonary artery aneurysm. Trace where the blood is going before naming the vessel."
-    ], figures: [{src:"/human-biology/f171-aorta-local-widening.svg",width:280,height:335,compact:true,alt:"Two simplified side views of the aorta. One has parallel sides and the other has a local outward bulge.",caption:"A local widening changes the outline of the wall. This view cannot tell us whether or when the wall will rupture."}]},
+    ], figures: [{src:"/human-biology/f171-aorta-local-widening.svg",width:280,height:268,compact:true,alt:"Two simplified side views of the aorta. One has parallel sides and the other has a local outward bulge.",caption:"A local widening changes the outline of the wall. This view cannot tell us whether or when the wall will rupture."}]},
     {type: "ask", id: "vessel", q: kit.choice("vessel", "Locate", "An image shows a local outward bulge in the artery leading from the right ventricle towards the lungs. Which finding fits?", 1, [
       ["An aortic aneurysm.", "The aorta leaves the left ventricle and supplies the body."],
       ["A pulmonary artery aneurysm.", ""],

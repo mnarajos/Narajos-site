@@ -14,8 +14,8 @@
   const receptors = figure('f170-rod-cone-structure', 280, 380,
     'A rod has a cylindrical outer segment and a cone a tapering outer segment. Lines represent layers of membrane containing light-sensitive pigments. Both cells connect to other retinal cells.',
     'Compare the lined outer segments at the top. Their membranes contain visual pigment; three human cone types differ in wavelength sensitivity. The cells are simplified and not to scale.');
-  const reflex = figure('reflex-pathway', 220, 320,
-    'A pathway runs from a receptor along a sensory neurone to synapses and a relay neurone in the spinal cord, then along a motor neurone to a muscle effector.',
+  const reflex = figure('reflex-pathway', 300, 330,
+    'A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord and meets a relay neurone at a synapse; the relay neurone meets a motor neurone at a second synapse; the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.',
     'Follow sensory input to the spinal cord, then the relay and motor output to muscle. This is a withdrawal reflex, not a retinal circuit.');
   const myelin = figure('myelinated-axon', 280, 270,
     'A schematic axon has myelin-covered sections separated by nodes of Ranvier; current spreads under the myelin and action potentials regenerate at the nodes.',

@@ -354,7 +354,7 @@
       prompt: "Calculate both Rf values in each run. Evaluate the claim that the two spots must contain the same single pigment and suggest one check that would strengthen the conclusion.", kind: "written",
       hints: ["For each run, divide the spot distance by that run's solvent-front distance. Compare the samples within each solvent."],
       criteria: "Calculate 0.60 for both spots in solvent A and 0.30 versus 0.70 in B; explain that matching A results do not establish identity and that different migration in B is evidence against a shared single pigment; propose repeats or another analytical comparison.",
-      model: "In solvent A each Rf is ⟦48|80⟧ = 0.60. In solvent B the extract is ⟦18|60⟧ = 0.30 and the reference is ⟦42|60⟧ = 0.70. The matching A values and colour permit a possible match but do not prove it. Their different migration under the matched B conditions is evidence against the spots being the same single pigment. Repeat the runs and use another analytical method to check reproducibility and identity; a spot may also contain more than one substance.", next: "ip-compare"
+      model: "In solvent A each Rf is ⟦48|80⟧ = 0.60. Extract in solvent B: ⟦18|60⟧ = 0.30. Reference in solvent B: ⟦42|60⟧ = 0.70. The matching A values and colour permit a possible match but do not prove it. Their different migration under the matched B conditions is evidence against the spots being the same single pigment. Repeat the runs and use another analytical method to check reproducibility and identity; a spot may also contain more than one substance.", next: "ip-compare"
     },
     "ip-compare": {
       route: "practice", title: "Compare two energy-transfer systems",

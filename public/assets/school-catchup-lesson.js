@@ -10,6 +10,7 @@ import { gcseLearnPhotos } from "./gcse-learn-photos.js";
 import { gcseLearnFigures } from "./gcse-learn-figures.js";
 import { gcseLearnVideos } from "./gcse-learn-videos.js";
 import { gcseLearnQuestions, learnSteps } from "./gcse-learn-questions.js";
+import { tripleSteps } from "./gcse-learn-triple.js";
 import { photo } from "./catchup-photos.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
@@ -98,6 +99,27 @@ function gcseHubMore(routes) {
   if (params.get("route") && params.get("route") !== "learn") return;
   const html = hub.moreLine(lesson, hash => window.GcseTierJourney.courseHref(hash), id);
   if (html) routes.insertAdjacentHTML("afterend", html);
+  practiseNext(hub, lesson);
+}
+
+/* "What next?" at the end of the lesson also offers the lesson's maths skills, beside Revise. */
+function practiseNext(hub, lesson) {
+  const skills = Object.hasOwn(hub.skills, lesson) ? hub.skills[lesson] : [];
+  if (!skills.length || params.get("returnToQuestion") === "1") return;
+  const add = () => {
+    const actions = document.querySelector(".school-completion .school-journey-actions");
+    if (!actions) return false;
+    if (!actions.querySelector("[data-practise]")) for (const [skill, name] of skills) {
+      const link = textElement("a", "Practise: " + name);
+      link.className = "school-secondary"; link.dataset.practise = skill;
+      link.href = window.GcseTierJourney.courseHref("#practice-" + skill);
+      actions.append(link);
+    }
+    return true;
+  };
+  if (add()) return;
+  const waiting = new MutationObserver(() => { if (add()) waiting.disconnect(); });
+  waiting.observe(document.documentElement, {childList: true, subtree: true});
 }
 
 function enzymeTemperatureChallenge(panel) {
@@ -259,6 +281,7 @@ function mountGenericLearn() {
       const idea = textElement("p", written.idea); idea.className = "ks3-instruction";
       model.append(textElement("h2", "Key idea"), idea);
       const steps = learnSteps(id, written, bank, pictureBuilder, picture ? picture.after : -1, pictures.length > 1 || (picture && (picture.animation || picture.media)) ? pictures : []);
+      steps.push(...tripleSteps(id));
       host.append(model);
       mountInlineJourney(model, model, {id, year: 10, code, steps, completion: [{label: "Revise: " + title, href: window.GcseTierJourney.courseHref("#lesson-" + id)}]});
       const end = model.querySelector(".school-completion");
@@ -353,7 +376,12 @@ function mountDotCross(host) {
 }
 
 function loadLesson() {
-  if (mountGenericLearn()) { mountLessonActivity(); return; }
+  if (mountGenericLearn()) {
+    // A phone's Share button sends the canonical address, so it must name this lesson.
+    const link = document.querySelector('link[rel="canonical"]');
+    link.href = link.href.split("?")[0] + location.search;
+    mountLessonActivity(); return;
+  }
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];

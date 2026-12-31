@@ -1,9 +1,11 @@
+import "./option-order.js";
 import { curriculum, motionLessons, extraChecks, rampAngleQuestion, bigPictureAnswers, bigPictureSteps, bigPicturePoints, tryItPoints } from "./ks3-lessons.js";
 import { bigQuestionReview, modelAnswerBox, modelPointTicks } from "./ks3-big-question-review.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
 import { scienceParagraph } from "./ks3-words.js";
+import { lessonParagraphs } from "./gcse-equations.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
 import { addKS3Journey } from "./school-catchup-ks3.js";
@@ -12,6 +14,7 @@ import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
 import { photo } from "./catchup-photos.js";
+import { ks3Photo } from "./ks3-photos.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -75,7 +78,9 @@ if (finderHost && window.NarajosTopicFinder) {
       context: "Year " + year + (topic.title ? " · " + topic.title : ""), keywords: String(topic.id || "").replaceAll("-", " "),
       actions: [["Learn", url.pathname + url.search]]};
   }));
-  finderHost.insertAdjacentHTML("afterbegin", window.NarajosTopicFinder.markup);
+  // On the course front the years come first; search sits last, under its own label.
+  finderHost.insertAdjacentHTML("beforeend", '<div class="cf-front"><p class="cf-label">Looking for something?</p>' +
+    window.NarajosTopicFinder.markup + '</div>');
   window.NarajosTopicFinder.mount(finderHost, {groups: [{id: "7", label: "Year 7"}, {id: "8", label: "Year 8"}], entries});
 }
 
@@ -169,6 +174,13 @@ function renderIllustration(id) {
 }
 
 // Map explanations to the existing evidence that actually shows the idea.
+// Lessons that teach an equation show it on a card after the paragraph with this index.
+const ks3Equations = {
+  "work-done": {1: "ks3work"},
+  "journey-speed": {0: "ks3speed"},
+  "balanced-moments": {0: "ks3moment"}
+};
+
 // A model shown elsewhere on the page is not a substitute for a nearby figure.
 function explanationVisual(lesson, index) {
   if (lesson.id === "fair-tests") {
@@ -413,20 +425,21 @@ function bigPictureStep(step, renderVisual) {
   section.append(element("h3", step.heading));
   if (step.figure === "sitting-still") section.append(sittingStill());
   if (step.table) section.append(renderVisual(step.table));
-  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big", 1));
+  section.append(scienceParagraph(step.text), renderQuestion(step.check, "big"));
   const parts = [section];
   if (step.bridge) parts.push(element("h3", step.bridge, "ks3-big-bridge"));
   return parts;
 }
 
-function renderQuestion(question, number, offset) {
+function renderQuestion(question, number) {
   const article = element("article", "", "practice-card");
   article.dataset.catchupCheck = "";
   const heading = element("h3", question.prompt);
   heading.id = "catchup-q" + number;
   article.setAttribute("aria-labelledby", heading.id);
-  const options = [...question.distractors];
-  options.splice(offset % 3, 0, [question.answer, question.correctFeedback, true]);
+  // The correct option must not sit in a predictable place: a fixed, mixed order for each question.
+  const written = [[question.answer, question.correctFeedback, true], ...question.distractors];
+  const options = globalThis.NarajosOptionOrder.stable(written.map(([label]) => label), question.prompt).map(i => written[i]);
   const choices = element("ul", "", "ks3-choices");
   for (const [answer, feedback, correct] of options) {
     const item = element("li");
@@ -557,8 +570,12 @@ function renderLesson(lesson, year, index) {
     }[lesson.id];
     if (headings?.[index]) explanation.append(element("h3", headings[index]));
     explanation.append(scienceParagraph(text));
+    const equation = Object.hasOwn(ks3Equations, lesson.id) && ks3Equations[lesson.id][index];
+    if (equation) explanation.append(...lessonParagraphs("[[equation:" + equation + "]]"));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
+    const realPhoto = ks3Photo(lesson.id, index);
+    if (realPhoto) explanation.append(realPhoto);
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
@@ -574,7 +591,7 @@ function renderLesson(lesson, year, index) {
     }
     lesson.questions.forEach((question, questionIndex) => {
       if (inlineChecks[questionIndex] === index) {
-        explanation.append(renderQuestion(question, questionIndex + 1, questionIndex));
+        explanation.append(renderQuestion(question, questionIndex + 1));
       }
     });
   });

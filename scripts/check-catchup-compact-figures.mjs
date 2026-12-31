@@ -89,7 +89,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       assert.equal(await phloemBlocks.count(), 2);
       assert.equal(await phloemBlocks.nth(0).locator(':scope > p').count(), 3);
       assert.match(await phloemBlocks.nth(0).innerText(), /at the sink/i);
-      assert.equal(await phloemBlocks.nth(0).locator('figure').filter({hasText: 'Mass flow from source to sink'}).count(), 1);
+      assert.equal(await phloemBlocks.nth(0).locator('figure').filter({hasText: 'Mass flow from source to sink'}).count(), 0);
       assert.match(await phloemBlocks.nth(1).innerText(), /ringing experiments/i);
       assert.equal(await phloemBlocks.nth(1).locator('figure').filter({hasText: 'Ringing and translocation evidence'}).count(), 1);
       assert.equal(await phloemBlocks.nth(1).locator('figure').filter({hasText: 'Tracing carbon from a source leaf'}).count(), 1);
@@ -149,23 +149,23 @@ export async function checkCompactCatchupFigures(browser, base) {
       assert.deepEqual(placentaLabelIssues, [], 'placental labels must be unclipped and distinct');
       const placentaTargets = await page.locator('svg').evaluate(svg => {
         const names = ['maternal-blood', 'foetal-vessel', 'chorionic-villus', 'uterus-wall'];
-        const targetContains = (element, dot, stroke = false) => {
+        // Label lines carry no end dot (diagram standard, section 3): test where each line itself ends.
+        const targetContains = (element, line, stroke = false) => {
+          const end = line.getPointAtLength(line.getTotalLength());
           const point = svg.createSVGPoint();
-          point.x = Number(dot.getAttribute('cx'));
-          point.y = Number(dot.getAttribute('cy'));
-          const local = point.matrixTransform(element.getCTM().inverse().multiply(dot.getCTM()));
+          point.x = end.x;
+          point.y = end.y;
+          const local = point.matrixTransform(element.getCTM().inverse().multiply(line.getCTM()));
           return stroke ? element.isPointInStroke(local) : element.isPointInFill(local);
         };
         return names.map(name => {
-          const dot = svg.querySelector(`[data-label="${name}"]`);
           const line = svg.querySelector(`[data-label-line="${name}"]`);
           const regions = [...svg.querySelectorAll(`[data-region="${name}"]`)];
-          if (!dot || !line || !regions.length) return false;
-          const end = line.getPointAtLength(line.getTotalLength());
-          const joinsDot = Math.hypot(end.x - Number(dot.getAttribute('cx')), end.y - Number(dot.getAttribute('cy'))) < .1;
-          const inTarget = regions.some(region => targetContains(region, dot, name === 'foetal-vessel'));
-          const outsideVilli = name !== 'maternal-blood' || [...svg.querySelectorAll('[data-region="chorionic-villus"]')].every(region => !targetContains(region, dot));
-          return joinsDot && inTarget && outsideVilli;
+          if (!line || !regions.length) return false;
+          const straight = !/[VHCQA]/i.test(line.getAttribute('d').replace(/^M[^L]*L/, '')) && svg.querySelectorAll('circle').length === 0;
+          const inTarget = regions.some(region => targetContains(region, line, name === 'foetal-vessel'));
+          const outsideVilli = name !== 'maternal-blood' || [...svg.querySelectorAll('[data-region="chorionic-villus"]')].every(region => !targetContains(region, line));
+          return straight && inTarget && outsideVilli;
         });
       });
       assert.deepEqual(placentaTargets, [true, true, true, true], 'each label leader must end on its intended structure');

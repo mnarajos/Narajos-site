@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-labelledby="title desc">
+<title id="title">Cases of Lyme disease in one region in one year</title>
+<desc id="desc">Bar chart of the number of cases of Lyme disease. January to March: 12. April to June: 96. July to September: 141. October to December: 33. Example data.</desc>
+<rect width="320" height="330" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<text x="59" y="255.0" text-anchor="end">0</text>
+<path d="M66 235.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 221.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="226.0" text-anchor="end">20</text>
+<path d="M66 206.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 192.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="197.0" text-anchor="end">40</text>
+<path d="M66 177.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 163.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="168.0" text-anchor="end">60</text>
+<path d="M66 148.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 134.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="139.0" text-anchor="end">80</text>
+<path d="M66 119.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 105.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="110.0" text-anchor="end">100</text>
+<path d="M66 90.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 76.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="81.0" text-anchor="end">120</text>
+<path d="M66 61.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 47.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="52.0" text-anchor="end">140</text>
+<path d="M66 32.5H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M66 18.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="59" y="23.0" text-anchor="end">160</text>
+<rect x="77.8" y="232.6" width="38" height="17.4" fill="#8fb996" stroke="#4d7d57" stroke-width="1.5"/>
+<text x="96.8" y="270" text-anchor="middle">Jan to</text>
+<text x="96.8" y="287" text-anchor="middle">Mar</text>
+<rect x="139.2" y="110.8" width="38" height="139.2" fill="#8fb996" stroke="#4d7d57" stroke-width="1.5"/>
+<text x="158.2" y="270" text-anchor="middle">Apr to</text>
+<text x="158.2" y="287" text-anchor="middle">Jun</text>
+<rect x="200.8" y="45.6" width="38" height="204.4" fill="#8fb996" stroke="#4d7d57" stroke-width="1.5"/>
+<text x="219.8" y="270" text-anchor="middle">Jul to</text>
+<text x="219.8" y="287" text-anchor="middle">Sep</text>
+<rect x="262.2" y="202.2" width="38" height="47.8" fill="#8fb996" stroke="#4d7d57" stroke-width="1.5"/>
+<text x="281.2" y="270" text-anchor="middle">Oct to</text>
+<text x="281.2" y="287" text-anchor="middle">Dec</text>
+<path d="M66 14V250H312" fill="none" stroke="#111" stroke-width="1.6"/>
+<text x="189.0" y="316" text-anchor="middle">Months</text>
+<text transform="translate(20 134.0) rotate(-90)" text-anchor="middle">Number of cases</text>
+</g></svg>

@@ -28,10 +28,18 @@ try {
    assert.equal(await page.getByRole('heading',{name:'Not quite.'}).count(),1);
    assert.equal(await page.locator('.k-foot-actions [data-k-action="next"]').count(),0,'a wrong answer does not offer Continue');
    assert(await page.locator('.k-foot-actions').getByRole('link',{name:'Reteach'}).isVisible(),'Reteach sits in the action row');
+   // Question box layout shared with the other courses (owner decision, 23 December 2026): the main action spans the row; Hint and Reteach share the line under it.
+   {const row=await page.locator('.k-foot-actions').evaluate(el=>{const box=s=>{const e=el.querySelector(s);return e&&e.offsetParent?e.getBoundingClientRect().toJSON():null;};return {width:el.getBoundingClientRect().width,main:box('.button.primary'),hint:box('.k-hint-button'),reteach:box('.k-reteach-button')};});
+    assert(row.main.width>=row.width-2,'the main action spans the action row');
+    assert(row.reteach.y>=row.main.y+row.main.height-1,'Reteach sits under the main action');
+    if(row.hint)assert(Math.abs(row.hint.y-row.reteach.y)<4&&Math.abs(row.hint.width-row.reteach.width)<4,'Hint and Reteach share one line at equal width');
+    assert(row.reteach.height>=44,'Reteach is at least 44 px to touch');}
    await page.getByRole('button',{name:'Try again',exact:true}).click();
    await correct.check();
    await hint.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-hint-content]').isVisible());
+   // The hint opens under the help row, beside the button that was pressed (owner decision, 24 December 2026).
+   assert(await page.evaluate(()=>document.querySelector('[data-hint-content]').getBoundingClientRect().top>=document.querySelector('.k-foot-actions').getBoundingClientRect().bottom-1),'hint opens under the help row');
    assert(await correct.isChecked(),'selection survives opening Hint');
    const help=page.locator('[data-k-action="help"]');
    assert(await help.isHidden());
@@ -157,7 +165,7 @@ try {
    await term.focus();await vocabPage.keyboard.press('Enter');
    const panel=vocabPage.locator('.vocabulary-panel');
    assert(await panel.isVisible(),'vocabulary definition is keyboard accessible');
-   assert.match(await panel.innerText(),/nerve cell that carries electrical signals/i);
+   assert.match(await panel.innerText(),/specialised cell that carries electrical impulses/i);
    assert(!/motor neurone|sensory neurone/i.test(await panel.innerText()),'definition does not disclose the answer');
   } finally {await vocabPage.close();}
  }
@@ -233,19 +241,28 @@ try {
  {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   try{
-   await page.goto(base+'/human-biology/#catchup/f172/a1');
+   await page.goto(base+'/human-biology/#catchup/f171/2.1');
    await page.waitForSelector('.hb-contents');
    const links=page.locator('.hb-contents a');
    assert((await links.count())>=6,'contents lists the reading sections');
    assert.equal(await page.locator('hr.hb-seq-rule').count(),(await links.count())-1,'one rule between topics');
    assert.equal(await page.locator('[data-hb-back-to-contents]').count(),(await links.count())-1,'one way back per topic');
    await links.nth(4).click();
-   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','contents links keep the lesson route');
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f171/2.1','contents links keep the lesson route');
    await page.locator('[data-hb-back-to-contents]').nth(3).click();
-   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f172/a1','back link keeps the lesson route');
+   assert.equal(await page.evaluate(()=>location.hash),'#catchup/f171/2.1','back link keeps the lesson route');
    await page.goto(base+'/human-biology/#catchup/f170/1.1.3');
    await page.waitForSelector('main h1');
    assert.equal(await page.locator('.hb-contents').count(),0,'short lessons get no contents list');
+   // Lesson questions share the question box layout: the main action spans the box, on phones and computers.
+   for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(base+'/human-biology/#catchup/f170/1.1.1');
+    await page.locator('.hb-seq-card .hb-controls').first().waitFor();
+    const narrow=await page.evaluate(()=>[...document.querySelectorAll('.hb-seq-card .hb-controls > .primary, .et-human .et-row:not(.et-nav) > .primary')]
+     .filter(b=>b.offsetWidth).map(b=>b.offsetWidth-b.parentElement.clientWidth).filter(gap=>gap<-2).length);
+    assert.equal(narrow,0,'every visible Check spans its question box at '+width+'px');
+   }
   } finally {await page.close();}
  }
  console.log('Human challenge support passed: direct route, immediate Hint, timed Help, retry, honest Help continuation, keyboard, checked praise, Reteach and phone layouts.');
