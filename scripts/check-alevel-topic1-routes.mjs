@@ -212,7 +212,6 @@ try {
     await task.getByRole('radio',{name:'Higher specific latent heat of vaporisation',exact:true}).press('Space');
     await task.getByRole('button',{name:'Check answer'}).press('Enter');
     assert.match(await task.locator('.osm-feedback').innerText(),/Neither liquid changes state/);
-    await task.getByRole('button',{name:'Try again',exact:true}).press('Enter');
     await task.getByRole('radio',{name:'Higher specific heat capacity',exact:true}).press('Space');
     await task.getByRole('button',{name:'Check answer'}).press('Enter');
     await task.getByRole('link',{name:'Continue: Compare cooling by evaporation',exact:true}).press('Enter');
