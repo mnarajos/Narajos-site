@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceleration practical simulation – Narajos Keystone</title>
+<meta name="description" content="Set up the trolley practical, change the force and the mass, plot the results and answer the exam questions.">
+<link rel="canonical" href="https://narajos.com/teaching/simulations/acceleration-practical/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Acceleration practical simulation – Narajos Keystone">
+<meta property="og:description" content="Set up the trolley practical, change the force and the mass, plot the results and answer the exam questions.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/acceleration-practical/">
+<meta property="og:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Acceleration practical simulation – Narajos Keystone"><meta name="twitter:description" content="Set up the trolley practical, change the force and the mass, plot the results and answer the exam questions."><meta name="twitter:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<style>
+/* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:50;background:var(--card);padding:.6rem 1rem;border-radius:8px}
+/* Page-specific: the apparatus, graph, results and questions */
+.sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
+.pick{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 0 .8rem}
+#modes{gap:0;max-width:44rem;grid-template-columns:repeat(6,auto);justify-content:space-between;margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
+#modes button{min-height:52px;padding:.3rem .1rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
+#modes button span{display:block;font-size:.875rem;font-weight:400}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
+#verdict{display:flex;gap:.5rem;margin:.3rem 0;font-weight:700;font-size:.92rem}#verdict[hidden]{display:none}#verdict span{flex:1;text-align:center;border:2px solid;border-radius:10px;padding:.3rem}#verdict .good{border-color:#1b6b3a;background:#e4f3e8}#verdict .bad{border-color:#a3231f;background:#fbe9e7}#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
+#modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}#work .task [data-go]{width:100%}@media(max-width:359px){#modes button{font-size:.75rem}#modes button span{font-size:.75rem}}.plot svg{width:100%;max-width:520px;display:block;margin:auto}.plot text{font-size:12px}.plot .major{stroke:#c9ced4;fill:none}.plot .axis{stroke:#1f2937;stroke-width:1.5;fill:none}.plot .line{stroke:#a4481c;stroke-width:2;fill:none}
+.pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
+.pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
+figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
+.pic text,.q-fig text{font-size:14px;fill:#1f2937}#scene text{font-size:12px}
+.minor{stroke:#eceef1;stroke-width:1;fill:none}.major{stroke:#cfd3d9;stroke-width:1;fill:none}.axis{stroke:#1f2937;stroke-width:1.5;fill:none}
+.line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.line.d{stroke:#1d5fa8}.line.v{stroke:#a3451a}
+.band{fill:#fff0b8;opacity:.6}.area{fill:#f4a261;opacity:.45}.rise{fill:none;stroke:#111;stroke-width:2;stroke-dasharray:6 4}.guide{fill:none;stroke:#111;stroke-width:1;stroke-dasharray:3 4}
+.pic text.sec{font-weight:800}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .8rem;margin:0 0 .6rem;font-variant-numeric:tabular-nums;max-width:30rem}
+.drive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem;max-width:30rem}.drive .btn{padding:.6rem .3rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.row .btn{flex:1 1 6rem}
+#ctl{margin-bottom:.8rem}#ctl .row{max-width:30rem}
+.areas{margin:0 0 .6rem}.areas .btn{flex:1 1 7rem;padding:.45rem .6rem}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:0 0 .7rem}
+.shape{background:#fff;border:2px solid var(--line);border-radius:10px;padding:.2rem;cursor:pointer;min-height:52px}.shape svg{display:block;width:100%}
+.shape[aria-pressed=true]{border-color:var(--acc);border-width:4px;padding:0;background:#e1f0ee}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1.2rem;box-shadow:var(--shadow);max-width:46rem}
+.task .n{font-size:.875rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}.task p.q{margin:0 0 .25rem;font-weight:700}
+.task h2,.task h3{font-size:1.1rem;line-height:1.45;margin:.2rem 0 .5rem}
+.task .ask{margin-top:.8rem}.task .ask .btn{width:100%}
+.task textarea,.task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%}
+.task textarea{min-height:8rem}.task input[type=text]{max-width:9rem;min-height:44px}
+.q-fig{background:#fff;border-radius:10px;padding:.2rem;margin:.3rem 0 .7rem}.q-fig svg{display:block;max-width:100%;height:auto}
+.pts{list-style:none;padding:0;margin:.5rem 0}.pts label{display:flex;gap:.7rem;padding:.5rem 0;align-items:flex-start;min-height:44px}.pts input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+.opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
+.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:1rem}
+.more summary{min-height:48px;display:flex;align-items:center;gap:.6rem;font-weight:700;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center;max-width:100%}
+.frac>span{display:block;padding:0 .25em}.frac>span:first-child{border-bottom:.09em solid currentColor}
+.frac-eq{display:block;margin:.45em 0}.frac-nb{white-space:nowrap}.frac-nb.frac-wide{white-space:normal}
+@media(min-width:860px){.graphs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}.graphs .pic{max-width:none}}
+.choices.one{grid-template-columns:1fr}.choices.one .btn{justify-content:flex-start;text-align:left;font-weight:600}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;margin:.3rem 0 .5rem}.picks .btn{padding:.3rem .1rem;font-size:.9rem}
+.task.run>.btn{width:100%}.task.run .n{margin:.4rem 0 0}
+#rig{width:100%}.pic #rig text{font-size:13px}.pt{stroke:#1d5fa8;stroke-width:2.5;fill:none}
+.res{border-collapse:collapse;width:100%;max-width:30rem;margin:0 0 1rem;background:var(--card);font-variant-numeric:tabular-nums}.res th,.res td{border:1px solid var(--line);padding:.3rem .6rem;text-align:right}
+.row.nav{margin-top:.6rem}
+</style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<script src="/assets/fractions.js"></script>
+</head>
+<body data-tc="p5"><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/gcse/" aria-label="AQA GCSE Science, Narajos Keystone"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>AQA GCSE Science</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-accelrp">← Practical lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
+  <h1>Acceleration practical</h1>
+  <p class="lead">Set up the trolley, take your own results, then answer what the exam asks.</p>
+  <div class="pick" id="modes" role="group" aria-label="What to do"></div>
+  <p class="sr-only" id="say" role="status" aria-live="polite"></p>
+  <div id="work"></div>
+  <p class="spec" style="margin-top:1.4rem">A model: the runway is tilted to make up for friction, and g is 9.8 N/kg. The trolley with its empty holder has a mass of 0.50 kg. Each of the five masses is 100 g.</p>
+</main>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Nothing you do here is saved.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<script>
+(function(){"use strict";
+const $=id=>document.getElementById(id);
+const say=t=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=t;},30);};
+const two=x=>(Math.round(x*100)/100).toFixed(2);
+const frac=(a,b)=>`⟦${a}|${b}⟧`;
+
+/* ---------- the model: trolley and empty holder 0.50 kg, five 100 g masses, friction compensated, g = 9.8 N/kg ---------- */
+const W1=.98, TOTAL=1;                       /* weight of one 100 g mass; mass of everything when the force is varied */
+const FORCE=[1,2,3,4,5].map(n=>({n,f:W1*n,m:TOTAL,a:W1*n/TOTAL,label:String(n),name:`${n} on the holder`}));
+const MASS=[0,.25,.5,.75,1].map(x=>({n:2,extra:x,f:W1*2,m:1+x,a:W1*2/(1+x),label:x?"+"+x:"0",name:x?`${x} kg extra on the trolley`:"no extra mass"}));
+const DIST=.8;                               /* metres the trolley moves between release and light gate B */
+
+const N=(ask,ans,fb,line,x={})=>({ask,ans,fb,line,...x});
+const M=(ask,opts,line,x={})=>({ask,opts,line,...x});   /* each choice is [text, feedback]; the right one has no feedback */
+
+const SETUP=[{title:"Set up the practical",pic:1,steps:[
+ M("You want to change the force on the trolley. What do you change?",[["Move masses from the trolley to the holder",""],["Add new masses to the holder","The force changes, but so does the total mass. Two things have changed."],["Push the trolley harder by hand","You cannot measure or repeat the size of a push."],["Make the runway longer","A longer runway does not change the force pulling the trolley."]],"Change the force: move masses from the trolley to the holder."),
+ M("What force pulls the trolley along?",[["The weight of the masses on the holder",""],["The light gates","Light gates only measure."],["The mass of the trolley","The trolley’s mass makes it harder to accelerate. It does not pull it."],["The pulley","The pulley only changes the direction of the string."]],"Force: the weight of the hanging masses, which is mass × g."),
+ M("Why move masses across, instead of bringing in new ones?",[["The total mass stays the same",""],["It reduces friction","Moving masses does not change the friction much."],["The trolley travels further","The distance is set by the light gates."],["The force stays the same","The force is what you are changing."]],"Control variable: the total mass of trolley, holder and masses."),
+ M("With no masses hanging, the trolley still slows down after a push. What should you do?",[["Tilt the runway: raise the end away from the pulley until a pushed trolley moves at a steady speed",""],["Push it harder each time","A push adds a force you cannot measure."],["Use a heavier trolley","A heavier trolley does not remove friction."],["Repeat and take a mean","Every run is affected the same way, so repeating does not remove it."]],"Friction: tilt the runway slightly to compensate for it.")]}];
+
+const METHOD=[{title:"Plan the method (a 6-mark question)",pic:1,steps:[
+ M("A student writes a method. What must come first?",[["Set up the trolley, string over a pulley, and masses on a holder",""],["Calculate the acceleration","There is nothing to calculate yet."],["Draw a graph","The graph uses results you do not have yet."],["Push the trolley to check that it rolls","A push is not part of the measurement. Set up the apparatus first."]],"1. Attach the trolley by a string, over a pulley, to a holder with masses."),
+ M("Next?",[["Mark a start line, or place two light gates",""],["Repeat with more masses","Measure the first run before changing anything."],["Weigh the light gates","Their mass makes no difference."],["Write down a conclusion","A conclusion needs results."]],"2. Set two light gates (or a marked distance) and a fixed start point."),
+ M("Next?",[["Release the trolley and measure its acceleration",""],["Push the trolley to start it","A push changes the force. Let go without pushing."],["Time how long the masses take to hit the floor","That does not give the trolley’s acceleration."],["Read the force from a newton meter while it rolls","The force is the weight of the hanging masses, found before release."]],"3. Release without pushing. Record the acceleration."),
+ M("How do you get more results?",[["Move a mass from the trolley to the holder and release again",""],["Use a different trolley each time","That changes the mass."],["Move the light gates each time","The force has not changed."],["Add a new mass to the holder each time","That changes the total mass as well as the force."]],"4. Move one mass from trolley to holder and repeat for at least five forces."),
+ M("What makes the results better?",[["Repeat each force, ignore anomalies and take a mean",""],["Do each force once, carefully","One result cannot show random error."],["Change the trolley and the force together","Only one variable should change."],["Include anomalies when you calculate the mean","An anomaly pulls the mean away from the true value. Leave it out."]],"5. Repeat each force, leave out anomalies, calculate a mean. Keep the total mass the same.")]},
+ {title:"No data logger: use a stopwatch and ruler",steps:[
+ N("The trolley starts from rest and travels 0.80 m in 0.80 s. What is its mean velocity?",1,v=>v===.64?"Divide distance by time, do not multiply.":"mean velocity = distance ÷ time","mean velocity = 0.80 ÷ 0.80 = 1.0 m/s",{unit:"m/s"}),
+ N("It started at rest and accelerated steadily. What is its final velocity?",2,v=>v===1?"1.0 m/s is the mean. It started at 0, so the final velocity is twice the mean.":"The mean is half way between 0 and the final velocity.","final velocity = 2 × 1.0 = 2.0 m/s",{unit:"m/s"}),
+ N("Calculate the acceleration.",2.5,v=>v===1.25?"Use the final velocity, 2.0 m/s, not the mean.":"acceleration = change in velocity ÷ time",`<div>acceleration = ${frac("change in velocity","time")}</div><div>= ${frac("2.0 − 0","0.80")} = 2.5 m/s²</div>`,{unit:"m/s²"})]}];
+
+const EXAM=[{title:"Describe the results",steps:[
+ M("A graph of acceleration against force is a straight line through (0, 0). What is the best description?",[["Acceleration is directly proportional to force",""],["Positive correlation","This is true, but you can say more. A straight line through (0, 0) means directly proportional."],["As force increases, acceleration increases","Say by how much: if the force doubles, the acceleration doubles."],["Acceleration is inversely proportional to force","Inversely proportional means one halves when the other doubles."]],"Straight line through (0, 0): directly proportional."),
+ M("Which law says acceleration is proportional to the resultant force?",[["Newton’s second law",""],["Newton’s first law","The first law is about zero resultant force."],["Newton’s third law","The third law is about pairs of forces on two objects."],["Hooke’s law","Hooke’s law is about springs."]],"Newton’s second law: force is mass × acceleration.")]},
+ {title:"Something changes",steps:[
+ M("The holder hits the floor before the trolley passes gate B. What happens to the trolley after that?",[["It stops accelerating, because the pulling force is now zero",""],["It accelerates more","Nothing is pulling it any more."],["It stops at once","No force stops it. It keeps moving."],["It carries on accelerating the same","The force came from the hanging weight, and that has landed."]],"Holder on the floor: no pulling force, so no more acceleration."),
+ M("A student raises one end of the runway with a block and lets the trolley roll down. A higher block gives more acceleration. Why?",[["More of the trolley’s weight acts along the runway",""],["The trolley gets heavier","Its mass does not change."],["Gravity gets stronger higher up","g is the same for these heights."],["There is less air to push through","Air resistance is not what changes here."]],"Steeper runway: a bigger part of the weight acts along it, so the resultant force is bigger.")]},
+ {title:"How sure are the results?",steps:[
+ N("Three readings: 1.36, 1.39 and 1.33 m/s². What is the mean?",1.36,()=>"Add the three readings and divide by 3.","mean = 4.08 ÷ 3 = 1.36 m/s²",{unit:"m/s²"}),
+ N("What is the uncertainty, ± half the range?",.03,v=>Math.abs(v-.06)<.001?"0.06 is the range. Halve it.":"Find the range (largest take away smallest), then halve it.","uncertainty = (1.39 − 1.33) ÷ 2 = ±0.03 m/s²",{unit:"m/s²",tol:.001})]}];
+
+/* repeat readings at 3 masses on the holder (true value 2.94 m/s²); the third run was held back by the string */
+const REPEAT=[2.91,2.97,2.14];
+/* one reading at each force from another group: C is the anomaly */
+const SINGLE=[["A",.98,1.01],["B",1.96,1.93],["C",2.94,2.14],["D",3.92,3.97],["E",4.9,4.86]];
+const REPEATS=[{title:"Three readings at the same force",runs:1,steps:[
+ M("Which reading is anomalous?",[["2.14 m/s²",""],["2.91 m/s²","This is close to 2.97, so these two agree."],["2.97 m/s²","This is close to 2.91, so these two agree."],["None of them","One reading is much lower than the other two."]],"Anomaly: 2.14 m/s², because it does not fit with the other two."),
+ M("What could have made that reading so low?",[["Something held the trolley back, such as the string catching",""],["The trolley was pushed at the start","A push would make the reading higher, not lower."],["A bigger force pulled the trolley","A bigger force would give a bigger acceleration."],["The trolley had less mass","Less mass would give a bigger acceleration."]],"Likely cause: something held the trolley back on that run."),
+ N("Calculate the mean acceleration. Leave out the anomaly.",2.94,v=>Math.abs(v-2.67)<.007?"That includes 2.14. Leave the anomaly out, then divide by 2.":"Add the two readings that agree, then divide by 2.",`mean is ${frac("2.91 + 2.97","2")} which is 2.94 m/s²`,{unit:"m/s²"}),
+ M("Why repeat each reading and take a mean?",[["It reduces the effect of random error",""],["It removes friction","Friction acts on every run. Tilting the runway deals with it."],["It makes the trolley accelerate more","Taking a mean does not change what the trolley does."],["It removes an error that is the same every time","An error that is the same every time stays in the mean."]],"Repeats: spot anomalies, then a mean reduces the effect of random error.")]},
+ {title:"Another group took one reading at each force",plot:1,steps:[
+ M("Which point is anomalous?",[["Point C",""],["Point A","A is where you would expect it, close to 1 m/s² for 1 N."],["Point B","B follows the pattern of the other points."],["Point E","E is the highest, but it follows the pattern."]],"Point C does not fit the pattern."),
+ M("How should the line of best fit be drawn?",[["A straight line through (0, 0), close to the other points, ignoring C",""],["A straight line pulled down so that it passes through C","An anomaly should not move the line."],["Straight lines joining each point to the next","A line of best fit is one smooth line."],["A curve that dips down to C","Do not bend the line to fit an anomaly."]],"Line of best fit: ignore the anomaly.",{fit:1}),
+ M("What should the group do about point C?",[["Take the reading at that force again",""],["Rub it out and say nothing","Do not hide results. Check it by measuring again."],["Move it up onto the line","Never change a result."],["Keep it and use it as it is","It does not fit, so it needs checking."]],"Check an anomaly by repeating that reading.")]}];
+
+const LISTS={setup:SETUP,repeat:REPEATS,method:METHOD,exam:EXAM};
+const INTRO={setup:"Set up",repeat:"Repeats",method:"Write the method",exam:"Exam checks"};
+const MODES=[["setup","Set up"],["force","Force"],["mass","Mass"],["repeat","Repeats"],["method","Method"],["exam","Exam"]];
+
+/* the two investigations */
+const RUNS={
+ force:{set:FORCE,title:"Change the force. Keep the total mass at 1.0 kg.",pick:"Masses moved to the holder",x:"f",xl:"force (N)",xmax:5,xstep:1,ymax:5,ystep:1,
+  predict:M("Predict: the force is doubled. What happens to the acceleration?",[["It doubles",""],["It halves",""],["It stays the same",""],["It goes up, but by less than double",""]],""),
+  ask:[M("Which line of best fit matches the points?",[["A straight line through (0, 0)",""],["A curve that levels off","The points rise by the same amount for each newton."],["A flat line","The acceleration changes when the force changes."],["A zig-zag joining each point","A line of best fit is one smooth line, not point to point."]],"Line of best fit: straight, through (0, 0).",{fit:1}),
+   M("What is the relationship?",[["Acceleration is directly proportional to force",""],["Positive correlation only","Say more: the line is straight and goes through (0, 0)."],["Acceleration is inversely proportional to force","The acceleration goes up as the force goes up."],["There is no relationship","The points rise in a clear pattern."]],"Acceleration is directly proportional to force.")]},
+ mass:{set:MASS,title:"Change the mass. Keep 2 masses (1.96 N) on the holder.",pick:"Extra mass on the trolley (kg)",x:"m",xl:"total mass (kg)",xmax:2,xstep:.5,ymax:2.5,ystep:.5,
+  predict:M("Predict: the force stays the same and the total mass is doubled. What happens to the acceleration?",[["It doubles",""],["It halves",""],["It stays the same",""],["It goes down, but by less than half",""]],""),
+  ask:[M("Which line of best fit matches the points?",[["A smooth curve",""],["A straight line sloping down","The points do not make a straight line: each drop is smaller than the last."],["A straight line through (0, 0)","The acceleration falls as the mass rises."],["A zig-zag joining each point","A line of best fit is one smooth line, not point to point."]],"Line of best fit: a smooth curve.",{fit:1}),
+   M("Look at 1.0 kg and 2.0 kg. What is the relationship?",[["Acceleration is inversely proportional to mass",""],["Acceleration is directly proportional to mass","The acceleration goes down as the mass goes up."],["Negative correlation only","Say more: if the mass doubles, the acceleration halves."],["There is no relationship","The points fall in a clear pattern."]],"Acceleration is inversely proportional to mass.")]}};
+const CHOICE={force:0,mass:1};               /* index of the right prediction */
+
+const S={mode:"setup",pos:0,running:false,t:0,reps:0};
+const at={},run={};
+const stage=()=>at[S.mode]||(at[S.mode]={item:0,step:0,fb:null,misses:0});
+const inv=()=>run[S.mode]||(run[S.mode]={guess:null,sel:0,done:[],step:0,fb:null,misses:0});
+let raf=0,last=0;
+
+/* ---------- apparatus ---------- */
+const repeating=()=>S.mode==="repeat"&&stage().item===0;
+function apparatus(hang,extra,pos,drop,reading){
+ /* pos: 0 to 1 along the runway; hang: masses on the holder; 5 - hang stay on the trolley */
+ const x=26+pos*185,hy=88+drop*52;
+ let s=`<rect x="0" y="0" width="360" height="172" fill="#fff"/><rect x="8" y="78" width="306" height="9" fill="#b89a74"/><path d="M24 87v78M296 87v78" stroke="#8a6d4b" stroke-width="6"/><path d="M0 166H360" stroke="#8b9096" stroke-width="3"/>`;
+ for(const [l,gx] of [["A",120],["B",250]])s+=`<path d="M${gx} 76V26h16" stroke="#4b5563" stroke-width="4" fill="none"/><rect x="${gx+8}" y="22" width="18" height="10" rx="2" fill="#374151"/><text x="${gx}" y="18" text-anchor="middle">gate ${l}</text>`;
+ s+=`<path d="M${x+52} 68H322" stroke="#1f2937" stroke-width="1.2" fill="none"/><path d="M329 75V${hy}" stroke="#1f2937" stroke-width="1.2"/><circle cx="322" cy="75" r="7" fill="#d7dade" stroke="#4b5563" stroke-width="2"/>`;
+ s+=`<rect x="${x}" y="60" width="52" height="12" rx="2" fill="#1d5fa8"/><circle cx="${x+11}" cy="73" r="5" fill="#23262b"/><circle cx="${x+41}" cy="73" r="5" fill="#23262b"/><rect x="${x+34}" y="44" width="4" height="16" fill="#374151"/><rect x="${x+28}" y="36" width="16" height="10" fill="#f4a261"/>`;
+ for(let i=0;i<5-hang;i++)s+=`<rect x="${x+4}" y="${54-i*6}" width="20" height="5" rx="1" fill="#6b7280"/>`;
+ if(extra)s+=`<rect x="${x+2}" y="${60-6*(5-hang)-12}" width="28" height="11" rx="1" fill="#7c3aed"/><text x="${x+16}" y="${60-6*(5-hang)-3}" text-anchor="middle" style="fill:#fff;font-size:10px">+${extra}</text>`;
+ s+=`<path d="M329 ${hy}v4" stroke="#1f2937"/><rect x="320" y="${hy+4}" width="18" height="3" fill="#374151"/>`;
+ for(let i=0;i<hang;i++)s+=`<rect x="321" y="${hy+7+i*5}" width="16" height="4" rx="1" fill="#6b7280"/>`;
+ s+=`<rect x="70" y="108" width="190" height="42" rx="6" fill="#1f2937"/><text x="165" y="124" text-anchor="middle" style="fill:#c7f9cc;font-size:11px">data logger: acceleration</text><text x="165" y="143" text-anchor="middle" style="fill:#c7f9cc;font-size:17px;font-weight:700">${reading}</text>`;
+ return s;}
+function drawRig(){const el=$("rig");if(!el)return;
+ const R=RUNS[S.mode];
+ if(repeating()){const n=S.reps,q=S.running?Math.min(1,.5*REPEAT[n]*S.t*S.t/DIST):n&&S.pos?1:0;el.innerHTML=apparatus(3,0,q,q,S.running?"timing…":n?two(REPEAT[n-1])+" m/s²":"–");el.setAttribute("aria-label","Trolley apparatus with three masses on the holder.");return;}
+ if(!R){el.innerHTML=apparatus(2,0,0,0,"–");el.setAttribute("aria-label","A trolley on a runway with masses on it. A string runs from the trolley over a pulley to a holder with masses. The trolley passes two light gates, A and B, joined to a data logger.");return;}
+ const w=inv(),c=R.set[w.sel],p=S.running?Math.min(1,.5*c.a*S.t*S.t/DIST):w.done.includes(w.sel)&&S.pos?1:0;
+ el.innerHTML=apparatus(c.n,c.extra||0,p,p,w.done.includes(w.sel)&&!S.running?two(c.a)+" m/s²":S.running?"timing…":"–");
+ el.setAttribute("aria-label",`Trolley apparatus, total mass ${c.m} kilograms, force ${two(c.f)} newtons.`);}
+function drawGraph(){const el=$("gr");if(!el)return;const R=RUNS[S.mode],w=inv();
+ const Wd=Math.max(260,Math.round(el.parentNode.clientWidth-14)||330),H=186,L=52,Rt=14,T=8,B=40;
+ const X=v=>L+(Wd-L-Rt)*v/R.xmax,Y=v=>H-B-(H-B-T)*v/R.ymax;let s="";
+ for(let i=0;i<=R.xmax/R.xstep*5;i++){const v=i*R.xstep/5;s+=`<path class="minor" d="M${X(v)} ${T}V${H-B}"/>`;}
+ for(let i=0;i<=R.ymax/R.ystep*5;i++){const v=i*R.ystep/5;s+=`<path class="minor" d="M${L} ${Y(v)}H${Wd-Rt}"/>`;}
+ for(let i=0;i<=R.xmax/R.xstep;i++){const v=i*R.xstep;s+=`<path class="major" d="M${X(v)} ${T}V${H-B}"/><text x="${X(v)}" y="${H-B+17}" text-anchor="middle">${v}</text>`;}
+ for(let i=0;i<=R.ymax/R.ystep;i++){const v=i*R.ystep;s+=`<path class="major" d="M${L} ${Y(v)}H${Wd-Rt}"/><text x="${L-7}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;}
+ s+=`<path class="axis" d="M${L} ${T}V${H-B}H${Wd-Rt}"/><text x="${(L+Wd-Rt)/2}" y="${H-4}" text-anchor="middle">${R.xl}</text><text transform="translate(13 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">acceleration (m/s²)</text>`;
+ if(w.done.length===R.set.length&&w.step>0){
+  if(S.mode==="force")s+=`<path class="line v" d="M${X(0)} ${Y(0)}L${X(5)} ${Y(4.9)}"/>`;
+  else{let d="";for(let m=.9;m<=2.001;m+=.05)d+=(d?"L":"M")+X(m).toFixed(1)+" "+Y(W1*2/m).toFixed(1);s+=`<path class="line v" d="${d}"/>`;}}
+ for(const i of w.done){const c=R.set[i],px=X(c[R.x]),py=Y(c.a);s+=`<path class="pt" d="M${px-5} ${py-5}l10 10M${px+5} ${py-5}l-10 10"/>`;}
+ el.setAttribute("viewBox",`0 0 ${Wd} ${H}`);el.setAttribute("width",Wd);el.setAttribute("height",H);el.innerHTML=s;
+ el.setAttribute("aria-label",`Graph of acceleration against ${S.mode==="force"?"force":"total mass"}. ${w.done.length} points plotted: ${w.done.map(i=>`${two(R.set[i][R.x])}, ${two(R.set[i].a)}`).join("; ")}.`);}
+
+/* ---------- screens ---------- */
+const fbox=w=>w.fb?`<div class="fb ${w.fb.ok?"good":"bad"}" id="wfb" tabindex="-1"><p><b>${w.fb.ok?"Correct.":"Not yet."}</b> ${w.fb.text||""}</p></div>`:"";
+/* answers are shown in a different order from the one they are written in */
+const order=st=>{const n=st.opts.length,k=st.ask.length%n;return st.opts.map((_,i)=>(i+k)%n);};
+function question(st,w){let q=`<p class="q">${st.ask}</p>`;
+ if(st.opts)q+=`<div class="choices one">${order(st).map(i=>`<button type="button" class="btn" data-pick="${i}">${st.opts[i][0]}</button>`).join("")}</div>`;
+ else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer in ${st.unit}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off"><span>${st.unit}</span><button type="button" class="btn primary" data-check="1">Check</button></div>`;
+ return q+(w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"");}
+const nextStage=()=>{const i=MODES.findIndex(m=>m[0]===S.mode);return i<MODES.length-1?`<button type="button" class="btn primary" data-mode="${MODES[i+1][0]}">Next stage</button>`:"";};
+/* the other group's graph: the line appears once the student has chosen how to draw it */
+function plot(step){const X=v=>46+300*v/5,Y=v=>190-180*v/5;let g="";
+ for(let v=0;v<=5;v++)g+=`<path class="major" d="M${X(v)} ${Y(5)}V${Y(0)}M${X(0)} ${Y(v)}H${X(5)}"/><text x="${X(v)}" y="${Y(0)+17}" text-anchor="middle">${v}</text><text x="${X(0)-7}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+ g+=`<path class="axis" d="M${X(0)} ${Y(5)}V${Y(0)}H${X(5)}"/><text x="196" y="226" text-anchor="middle">force (N)</text><text transform="translate(13 100) rotate(-90)" text-anchor="middle">acceleration (m/s²)</text>`;
+ if(step>1)g+=`<path class="line v" d="M${X(0)} ${Y(0)}L${X(5)} ${Y(4.98)}"/>`;
+ for(const [n,x,y] of SINGLE)g+=`<path class="pt" d="M${X(x)-5} ${Y(y)-5}l10 10M${X(x)+5} ${Y(y)-5}l-10 10"/><text x="${X(x)-10}" y="${Y(y)+5}" text-anchor="end" style="font-weight:700">${n}</text>`;
+ return `<figure class="pic plot"><svg viewBox="0 0 360 232" role="img" aria-label="Graph of acceleration against force. ${SINGLE.map(([n,x,y])=>`Point ${n}: ${x} newtons, ${y} metres per second squared`).join(". ")}.">${g}</svg></figure>`;}
+function steps(){const list=LISTS[S.mode],w=stage(),it=list[w.item],st=it.steps[w.step];
+ const lines=it.steps.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
+ const nav=`<div class="row nav">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next part"}</button>`:!st?nextStage():""}</div>`;
+ const rig=`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure>`,waiting=it.runs&&S.reps<REPEAT.length;
+ const readings=it.runs&&S.reps?`<table class="res"><caption class="sr-only">Repeat readings with 3 masses on the holder</caption><thead><tr><th scope="col">Run</th><th scope="col">Acceleration (m/s²)</th></tr></thead><tbody>${REPEAT.slice(0,S.reps).map((a,i)=>`<tr><td>${i+1}</td><td>${two(a)}</td></tr>`).join("")}</tbody></table>`:"";
+ const act=waiting?`<p class="q">Force 2.94 N (3 masses). Release the trolley three times without changing anything.</p><button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>Release the trolley (run ${S.reps+1} of 3)</button>`:st?question(st,w):"";
+ return `<div class="task"><p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2></div>${it.pic||it.runs?rig:""}${it.plot?plot(w.step):""}${readings}<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${act}${nav}</div>`;}
+function investigation(){const R=RUNS[S.mode],w=inv();
+ let h=`<div class="task"><p class="n">${S.mode==="force"?"Investigation 1":"Investigation 2"}</p><h2 id="wh" tabindex="-1">${R.title}</h2></div>`;
+ if(w.guess===null)return h+`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure><div class="task">${question(R.predict,w)}</div>`;
+ const all=w.done.length===R.set.length,st=all?R.ask[w.step]:null;
+ h+=`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure>`;
+ if(!all)h+=`<div class="task run"><p class="q" id="picklabel">${R.pick}</p><div class="picks" role="group" aria-labelledby="picklabel">${R.set.map((c,i)=>`<button type="button" class="btn" data-sel="${i}" aria-pressed="${i===w.sel}" aria-label="${c.name}${w.done.includes(i)?", done":""}"${S.running?" disabled":""}>${c.label}${w.done.includes(i)?" ✓":""}</button>`).join("")}</div><button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>Release the trolley</button><p class="n">${w.done.length} of ${R.set.length} results</p></div>`;
+ h+=`<figure class="pic"><figcaption>Acceleration against ${S.mode==="force"?"force":"total mass"}.</figcaption><svg id="gr" role="img"></svg></figure>`;
+ if(all){const lines=R.ask.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
+  const guess=`Your prediction: ${R.predict.opts[w.guess][0].toLowerCase()}. ${w.guess===CHOICE[S.mode]?"✓":"✗ Compare two of your points."}`;
+  h+=`<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${st?question(st,w):`<p>${guess}</p>`}<div class="row nav"><button type="button" class="btn" data-again="1">Start again</button>${st?"":nextStage()}</div></div>`;}
+ h+=`<table class="res"><caption class="sr-only">Results</caption><thead><tr><th scope="col">${S.mode==="force"?"Force (N)":"Total mass (kg)"}</th><th scope="col">Acceleration (m/s²)</th></tr></thead><tbody>${[...w.done].sort((a,b)=>a-b).map(i=>`<tr><td>${two(R.set[i][R.x])}</td><td>${two(R.set[i].a)}</td></tr>`).join("")}</tbody></table>`;
+ return h;}
+function draw(){$("modes").innerHTML=MODES.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
+ const el=$("work");el.innerHTML=RUNS[S.mode]?investigation():steps();drawRig();drawGraph();if(window.narajosFractions)window.narajosFractions(el);}
+/* puts the top of what matters at the top of the screen, then moves down only as far as needed to reach the buttons */
+function place(){const work=$("work"),g=work.querySelector("#gr"),from=!RUNS[S.mode]||!work.querySelector("#rig")?work:g&&!work.querySelector(".task.run")?g.parentNode:work.querySelector("#rig").parentNode;from.scrollIntoView({block:"start"});
+ const need=work.querySelector(S.mode==="repeat"?".enter, .choices, [data-go]":".enter, .choices");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy(0,over);}}
+/* the shared fractions script turns equations into stacked fractions just after the page changes, which makes the page taller, so place the screen again once it has done so */
+function fit(){place();Promise.resolve().then(place);}
+const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
+
+/* ---------- running the trolley ---------- */
+const need=()=>Math.sqrt(2*DIST/(S.mode==="repeat"?REPEAT[S.reps]:RUNS[S.mode].set[inv().sel].a));
+function step(dt){if(!S.running)return;S.t+=dt;if(S.t>=need())land();else drawRig();}
+function loop(n){if(!S.running){raf=0;return;}if(last)step(Math.min(.05,(n-last)/1000));last=n;raf=S.running?requestAnimationFrame(loop):0;}
+function halt(){S.running=false;cancelAnimationFrame(raf);raf=0;}
+function land(){halt();if(S.mode==="repeat"){S.pos=1;S.reps++;draw();say(`Reading ${S.reps}: ${two(REPEAT[S.reps-1])} metres per second squared.`);fit();keep("[data-go], .choices button");return;}const w=inv(),R=RUNS[S.mode],c=R.set[w.sel];if(!w.done.includes(w.sel))w.done.push(w.sel);S.pos=1;
+ const next=R.set.findIndex((_,i)=>!w.done.includes(i)),shown=w.sel;
+ draw();say(`Acceleration ${two(c.a)} metres per second squared. ${w.done.length} of ${R.set.length} results.`);
+ if(next<0){S.pos=1;w.sel=shown;drawRig();fit();}else keep(`[data-sel="${next}"]`);}
+function release(){if(S.running)return;S.pos=0;S.t=0;S.running=true;last=0;draw();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){land();return;}
+ raf=requestAnimationFrame(loop);}
+
+/* ---------- answers ---------- */
+const current=()=>{if(RUNS[S.mode]){const w=inv(),R=RUNS[S.mode];return{w,st:w.guess===null?R.predict:R.ask[w.step]};}const w=stage();return{w,st:LISTS[S.mode][w.item].steps[w.step]};};
+function answer(ok,text){const{w}=current();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
+ draw();say(ok?"Correct.":"Not yet. "+text);keep("#wfb");fit();}
+function check(){const{st}=current(),raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
+ const v=+raw,ok=Math.abs(v-st.ans)<(st.tol||.005);answer(ok,ok?"":st.fb(v));}
+
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.mode){halt();S.mode=d.mode;S.pos=0;if(!RUNS[S.mode])stage().fb=null;draw();keep(`#modes [data-mode="${d.mode}"]`);$("modes").scrollIntoView({block:"start"});}
+ else if(d.sel){inv().sel=+d.sel;S.pos=0;draw();keep(`[data-sel="${d.sel}"]`);}
+ else if(d.go){release();}
+ else if(d.pick){const{w,st}=current();if(RUNS[S.mode]&&w.guess===null){w.guess=+d.pick;draw();say("Prediction saved. Release the trolley.");keep('[data-sel="0"]');fit();}else{const o=st.opts[+d.pick];answer(!o[1],o[1]);}}
+ else if(d.check){check();}
+ else if(d.reveal){const{w}=current();w.step++;w.misses=0;w.fb=null;draw();keep("#wn, .choices button, #wh, .nav button");fit();}
+ else if(d.item){const w=stage();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;draw();keep("#wh");fit();}
+ else if(d.redo){if(S.mode==="repeat"&&stage().item===0){S.reps=0;S.pos=0;}const w=stage();w.step=0;w.misses=0;w.fb=null;draw();keep("#wh");fit();}
+ else if(d.again){delete run[S.mode];S.pos=0;draw();keep("#wh");$("work").scrollIntoView({block:"start"});}});
+$("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();check();}});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawRig();drawGraph();},120);});
+window.__trolley={S,step,halt,FORCE,MASS,RUNS,LISTS,run,at};
+draw();
+})();
+</script>
+</body>
+</html>

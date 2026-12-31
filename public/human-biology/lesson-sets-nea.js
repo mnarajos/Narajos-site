@@ -54,7 +54,7 @@ S("ls-f173-a3-challenge","f173",3,"a3","A food is tested. Iodine stays orange-br
  "Match each test to its positive colour.","Which tests changed colour?"),
 S("ls-f173-a3-challenge-2","f173",3,"a3","In paper chromatography, a spot moves 3.0 cm and the solvent front moves 7.5 cm. What is its Rf value?",
  ["0.40","2.5","4.5","0.25"],
- "Rf = distance moved by spot ÷ distance moved by solvent = 3.0 ÷ 7.5 = 0.40.",
+ "Rf = ⟦distance moved by spot|distance moved by solvent⟧ = ⟦3.0|7.5⟧ = 0.40.",
  ["This divides the wrong way round.","This subtracts instead of dividing.","This uses the wrong distances."],
  "Rf is always less than 1.","Spot distance divided by…?"),
 /* F174 Nutrition and metabolism */
@@ -65,7 +65,7 @@ S("ls-f174-a1-challenge","f174",1,"a1","A fictional vegan teenager is tired and 
  "Link the nutrient to its job.","Which mineral is in haemoglobin?"),
 S("ls-f174-a2-challenge","f174",2,"a2","A fictional adult is 1.80 m tall and has a mass of 97 kg. What is their BMI, and which category does it fall in (25–29.9 overweight; 30 or more obese)?",
  ["About 29.9 — overweight","About 53.9 — obese","About 18.5 — healthy","About 24.0 — healthy"],
- "BMI = mass ÷ height² = 97 ÷ (1.80 × 1.80) = 97 ÷ 3.24 ≈ 29.9, which is in the overweight range.",
+ "BMI = mass ÷ height² = ⟦97|1.80 × 1.80⟧ = ⟦97|3.24⟧ ≈ 29.9, which is in the overweight range.",
  ["This divides by height, not height squared.","This is far too low for these values.","Check the square of 1.80."],
  "Square the height first.","What is 1.80 × 1.80?"),
 S("ls-f174-a3-challenge","f174",3,"a3","Several hours after a meal, a fictional person's blood glucose starts to fall. What does the body do to bring it back up?",

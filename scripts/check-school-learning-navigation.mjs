@@ -25,7 +25,7 @@ try {
 
   // Course and subject entry require neither a year group nor a switch of tier.
   await page.goto(base);
-  await page.locator('main a[href="/gcse/"]').tap();
+  await page.locator('main a[href="/gcse/?course=combined"]').tap();
   await page.getByRole("navigation", {name: "GCSE Science subjects"}).getByRole("link", {name: "Biology"}).tap();
   await page.locator('a[href="#topic-b2"]').first().press("Enter");
   // Lesson hub: a GCSE topic page has lesson boxes and no Learn / Revise / Challenge tabs.
@@ -64,9 +64,16 @@ try {
     await selected(isLearn ? "Learn" : "Revise");
     const contentLink = page.getByRole("link", {name: isLearn ? "Open lesson" : "Open questions", exact: true});
     if (isLearn) {
+      const courseLesson = (await contentLink.getAttribute("href")).startsWith("#subtopic-");
       await contentLink.click();
-      await page.getByRole("link", {name: "Back to the practical", exact: true}).waitFor();
-      assert(await page.locator(".ks3-lesson").count(), page.url());
+      if (courseLesson) {
+        // The practical opens the course Learn page for its subtopic (for example Microscopy), which has its own heading and Learn tab.
+        await page.getByRole("link", {name: "Learn", exact: true}).first().waitFor();
+        assert.match(page.url(), /#subtopic-/);
+      } else {
+        await page.getByRole("link", {name: "Back to the practical", exact: true}).waitFor();
+        assert(await page.locator(".ks3-lesson").count(), page.url());
+      }
     } else {
       assert.match(await contentLink.getAttribute("href"), /^#lesson-/);
     }

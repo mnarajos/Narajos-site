@@ -1,0 +1,155 @@
+/* Course front pages: greeting, heading, Flashcards card, section labels.
+   The same in every course. The orange is the Narajos brand colour, not a course colour.
+   See docs/course-skin-standard.md, "Course front pages". */
+
+.cf-front {
+  --cf-orange: #e8792b;
+  --cf-greet: #8a4a12;
+  --cf-muted: #4d5961;
+  --cf-label: #55616a;
+  --cf-rule: #e6d3bb;
+  --cf-flash-bg: #fde7cf;
+  --cf-flash-ink: #3a2410;
+  --cf-flash-note: #6a4423;
+  --cf-flash-line: #b4530f;
+  --cf-flash-paper: #fffaf3;
+  --cf-flash-shadow: #e9b98c;
+  --cf-row-bg: #fff;
+  --cf-row-edge: #cfd8d3;
+  --cf-row-ink: #24323e;
+}
+
+.cf-front .cf-greet { margin: 1rem 0 0; font-size: 1rem; font-weight: 700; color: var(--cf-greet); }
+.cf-front h1.cf-title { font-size: 1.55rem; line-height: 1.2; margin: .15rem 0 .9rem; }
+.cf-front .cf-squiggle { display: block; width: 150px; height: 10px; margin-top: .25rem; fill: none; stroke: var(--cf-orange); stroke-width: 3; stroke-linecap: round; }
+.cf-front .cf-sub { margin: -.3rem 0 .9rem; color: var(--cf-muted); }
+.cf-front .cf-label { margin: 1.05rem 0 .45rem; font-size: .9rem; font-weight: 700; color: var(--cf-label); }
+.cf-front .cf-label.cf-gap { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 2px dashed var(--cf-rule); }
+
+.cf-front a.cf-flash {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 44px;
+  margin: .9rem 0 0;
+  padding: .7rem .9rem;
+  border: 2px solid var(--cf-orange);
+  border-radius: 16px;
+  background: var(--cf-flash-bg);
+  color: var(--cf-flash-ink);
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--cf-flash-shadow);
+}
+.cf-front .cf-label + a.cf-flash { margin-top: 0; }
+.cf-front a.cf-flash:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+.cf-front a.cf-flash:focus-visible { outline: 3px solid var(--narajos-focus-ring, #a34b1c); outline-offset: 3px; }
+.cf-front .cf-flash-drawing { flex: none; width: 52px; height: 44px; fill: var(--cf-flash-paper); stroke: var(--cf-flash-line); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.cf-front .cf-flash-text { min-width: 0; }
+.cf-front .cf-flash-text strong { display: block; font-size: 1.15rem; line-height: 1.25; color: inherit; }
+.cf-front .cf-flash-text small { display: block; font-size: .9rem; line-height: 1.35; color: var(--cf-flash-note); }
+.cf-front .cf-flash-arrow { margin-left: auto; font-size: 1.3rem; line-height: 1; color: var(--cf-flash-line); }
+
+/* Shortcuts on one row, under "Or go straight to". */
+.cf-front nav.cf-row { display: grid; grid-template-columns: repeat(var(--cf-columns, 3), minmax(0, 1fr)); gap: .4rem; margin: 0; padding: 0; border: 0; }
+.cf-front nav.cf-row a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .35rem .2rem;
+  border: 1px solid var(--cf-row-edge);
+  border-radius: 12px;
+  background: var(--cf-row-bg);
+  color: var(--cf-row-ink);
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.cf-front nav.cf-row a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* A line drawing at the start of a choice card. */
+.cf-front .cf-drawing { flex: none; width: 44px; height: 44px; }
+.cf-front .cf-drawing svg { display: block; width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+
+/* Search sits last on a course front, under "Looking for something?". */
+.cf-front .study-finder, #main .cf-front .study-finder { margin: 0; padding: 0; border: 0; background: none; }
+
+@media (prefers-color-scheme: dark) {
+  body[data-skin-dark] .cf-front {
+    --cf-orange: #f0914a;
+    --cf-greet: #ffb27a;
+    --cf-muted: #c4ced3;
+    --cf-label: #b9c4c9;
+    --cf-rule: #4a3a2a;
+    --cf-flash-bg: #3a2616;
+    --cf-flash-ink: #ffe9d6;
+    --cf-flash-note: #e9c9ac;
+    --cf-flash-line: #ffb27a;
+    --cf-flash-paper: #4a321f;
+    --cf-flash-shadow: #1c120a;
+    --cf-row-bg: #1f2a31;
+    --cf-row-edge: #3b4a52;
+    --cf-row-ink: #eef3f5;
+  }
+}
+
+/* GCSE subject cards: drawing, name and topic count, arrow. */
+.cf-front .subject-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; margin: 0; }
+.cf-front .subject-choices a.hsci { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .6rem; min-block-size: 0; padding: .6rem .9rem; border-radius: 16px; box-shadow: 0 3px 0 rgba(36, 50, 62, .1); }
+.cf-front .subject-choices .cf-choice-text { display: flex; flex-direction: column; min-width: 0; }
+.cf-front .subject-choices .subject-arrow { margin-left: auto; }
+@media (min-width: 700px) { .cf-front .subject-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.cf-front h2.cf-section { font-size: 1.1rem; margin: 1.1rem 0 .4rem; }
+
+/* Key Stage 3 front: the heading area is plain HTML, so it takes the shared sizes here. */
+.practice-page .page-hero.cf-front { padding-block: .2rem .2rem; }
+.practice-page .page-hero.cf-front h1.cf-title { font-size: 1.7rem; }
+.practice-page .page-hero.cf-front .cf-sub { font-size: 1rem; }
+
+/* The course photograph: the same shape, size and place on every course front and GCSE subject page. */
+.cf-photo { position: relative; display: grid; grid-template-columns: 100%; max-width: 46rem; margin: 1rem 0 .9rem; overflow: hidden; border-radius: 10px; background: #dfe3df; }
+.cf-photo::before { content: ""; grid-area: 1 / 1; padding-top: 33.333%; }
+.cf-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cf-photo + .cf-greet { margin-top: 0; }
+/* Hold the banner's place until the script puts the photograph there, so nothing below it moves. */
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo))::before { content: ""; display: block; aspect-ratio: 3 / 1; max-width: 46rem; margin: 1rem 0 .9rem; border-radius: 10px; background: #dfe3df; }
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo)) > .cf-greet { margin-top: 0; }
+.cf-photo-button { position: absolute; z-index: 1; left: .4rem; bottom: .4rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: italic 700 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
+.cf-photo-button span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(20, 24, 20, .72); }
+.cf-photo.is-open .cf-photo-button span { font-style: normal; }
+.cf-photo-button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.cf-photo-note { display: none; position: relative; grid-area: 1 / 1; align-self: end; margin: 0; padding: .55rem .75rem .6rem 3rem; background: rgba(20, 24, 20, .84); color: #fff; font-size: .9rem; line-height: 1.35; }
+.cf-photo-note a { color: #fff; font-size: .8rem; white-space: nowrap; }
+.cf-photo.is-open .cf-photo-note { display: block; }
+@media (hover: hover) { .cf-photo:hover .cf-photo-note { display: block; } }
+/* On a phone a long note makes the banner taller and leaves a strip of photo showing above it. */
+@media (max-width: 600px) { .cf-photo-note { margin-top: 3.5rem; } }
+
+/* Lists of links are plain rows with a line between them, not boxes. Flashcards stays a card. */
+.cf-front nav.cf-row a,
+body[class*="course-"] main ul.topics a.topic,
+body[class*="course-"] main ul.topics li > a,
+body.course-gcse main nav.subject-choices a.hsci,
+body.course-gcse main .gcse-study-shortcuts a {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-width: 0 0 1px !important;
+  border-style: solid !important;
+  border-color: color-mix(in srgb, currentColor 22%, transparent) !important;
+  background: transparent !important;
+}
+body[class*="course-"] main ul.topics,
+body[class*="course-"] main ul.topics li { gap: 0 !important; margin-block: 0 !important; }
+body.course-gcse main nav.subject-choices,
+.cf-front nav.cf-row { gap: 0 !important; }
+body.course-gcse main nav.subject-choices a.hsci { border-left: 4px solid var(--subject) !important; padding-left: .8rem !important; min-block-size: 4rem !important; }
+
+/* Flashcards card: soft shapes in the flashcard orange and the course colour, kept pale under the words. */
+.cf-front a.cf-flash { border-radius: 20px; box-shadow: 0 6px 16px rgba(120, 60, 10, .16); background: radial-gradient(circle at 96% -30%, color-mix(in srgb, var(--cf-orange) 45%, transparent) 0 30%, transparent 30.5%), radial-gradient(circle at 80% 150%, color-mix(in srgb, var(--skin-accent, #317462) 26%, transparent) 0 40%, transparent 40.5%), radial-gradient(circle at -6% 120%, color-mix(in srgb, var(--cf-flash-paper) 80%, transparent) 0 30%, transparent 30.5%), var(--cf-flash-bg); }
+
+/* Dark mode: orange with violet and pink (owner's choice, 30 December 2026). Strengths keep the small text at 4.5:1 or better. */
+@media (prefers-color-scheme: dark) {
+  .cf-front a.cf-flash { background: radial-gradient(circle at 97% -25%, color-mix(in srgb, #ff8a2a 45%, transparent) 0 34%, transparent 34.5%), radial-gradient(circle at 84% 140%, color-mix(in srgb, #8b5cf6 42%, transparent) 0 36%, transparent 36.5%), radial-gradient(circle at -4% 125%, color-mix(in srgb, #e0489a 30%, transparent) 0 30%, transparent 30.5%), linear-gradient(120deg, #3f220f, #2a1c3a); }
+}

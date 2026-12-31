@@ -31,6 +31,17 @@ export function arrow(x1, y1, x2, y2, color = teal, width = 2.5) {
     `<path d="M${x2} ${y2} L${x + dx} ${y - dy} L${x - dx} ${y + dy} Z" fill="${color}"/>`;
 }
 
+// Water moving by osmosis is always a blue wavy arrow (docs/diagram-standard.md). The head is a clean point at (x2, y).
+export const waterBlue = "#1f6fc4";
+export function waterArrow(x1, x2, y, width = 2.2) {
+  const way = Math.sign(x2 - x1), body = Math.abs(x2 - x1) - 10, waves = Math.max(1, Math.round(body / 13));
+  let d = `M${x1} ${y}`;
+  for (let t = 1; t <= body; t++) d += `L${x1 + way * t} ${(y + 3.4 * Math.sin(2 * Math.PI * waves * t / body)).toFixed(1)}`;
+  const base = x2 - way * 10;
+  return `<path d="${d}" fill="none" stroke="${waterBlue}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${base} ${y - 5}L${x2} ${y}L${base} ${y + 5}Z" fill="${waterBlue}"/>`;
+}
+
 export function text(x, y, value, color = ink, size = 16, anchor = "middle") {
   return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}" font-weight="650">${value}</text>`;
 }

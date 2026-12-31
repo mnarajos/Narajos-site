@@ -19,16 +19,16 @@
   const limits = figure('f170-tubule-limits', 380,
     'Two renal tubule cells face filtrate. One has few microvilli and less membrane surface area; the other has many microvilli but few mitochondria, so little energy for active transport.',
     'Compare the two changes. Either less surface area or less energy for active transport can reduce reabsorption.');
-  const liver = figure('f170-hepatocyte-features', 395,
-    'A simplified hepatocyte contains ribosome-studded rough ER, smooth ER without ribosomes and glycogen granules. An arrow indicates proteins made on rough ER can be sent out of the cell.',
-    'Locate rough and smooth ER and the stored glycogen. The route for protein secretion is simplified; the Golgi and vesicles are omitted.');
+  const liver = figure('f170-hepatocyte-features', 262,
+    'A simplified hepatocyte with labels for rough ER (membranes with dots for ribosomes), smooth ER (tubes with no ribosomes), the nucleus and glycogen granules. A wavy arrow labelled protein runs from the rough ER out across the cell membrane.',
+    'Locate rough and smooth ER and the stored glycogen. Rough ER makes proteins for secretion; smooth ER processes lipids and drugs; glycogen stores glucose. The route for protein secretion is simplified; the Golgi and vesicles are omitted.');
   const stomach = figure('f170-gastric-mucus', 355,
     'In a gastric surface mucous cell, vesicles fuse at the exposed surface and release mucus. The mucus layer retains bicarbonate and helps protect cells from acid and enzymes in the lumen.',
     'Follow the vesicle to the exposed cell surface. Mucus retains bicarbonate, helping protect the lining from stomach acid and digestive enzymes.');
   const cilia = figure('f170-cilia-movement', 330,
     'Cilia on the tracheal lining move mucus and trapped particles towards the throat. Cilia in the oviduct help move an oocyte towards the uterus.',
     'Follow the arrows along each lining. Oviduct muscle contractions also help move the oocyte; the views are simplified.');
-  const alveolus = figure('f170-alveolar-barrier', 295,
+  const alveolus = figure('f170-alveolar-barrier', 288,
     'Oxygen diffuses from alveolar air across a thin alveolar cell and capillary wall into blood; carbon dioxide diffuses the other way.',
     'Follow oxygen to blood and carbon dioxide to the air. The layers are enlarged and separated for clarity.');
   lesson.explainDiagrams = {...lesson.explainDiagrams, 0: [surfaces]};

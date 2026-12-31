@@ -36,28 +36,30 @@
       '</tbody></table></div>';
   }
 
-  function inputHTML(lesson, item, headingId, context) {
+  function inputHTML(lesson, item, headingId, context, shown) {
     const parts = [];
+    // A lesson shows each drawing once, in the first section that uses it.
+    const once = figure => { const key = figure.src || figure.diagram; if (!key) return true; if (shown.has(key)) return false; shown.add(key); return true; };
     (item.paragraphs || []).forEach(text => window.KeystoneSplitParagraph(text).forEach(part => parts.push('<p>' + esc(part) + '</p>')));
-    (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
-    const itemPhotos = (typeof item.photos === "function" ? item.photos() : item.photos || []).map(photo => T().renderPhoto(photo));
+    (typeof item.figures === "function" ? item.figures() : item.figures || []).filter(once).forEach(figure => parts.push(T().renderDiagram(figure)));
+    const itemPhotos = (typeof item.photos === "function" ? item.photos() : item.photos || []).filter(once).map(photo => T().renderPhoto(photo));
     // `photoGrid: true` sets a short run of single-cell photographs side by side.
     if (itemPhotos.length && item.photoNote) parts.push('<p>' + esc(item.photoNote) + '</p>');
     if (itemPhotos.length) parts.push(item.photoGrid ? '<div class="hb-photo-grid">' + itemPhotos.join("") + '</div>' : itemPhotos.join(""));
     (item.explain || []).forEach(index => {
       window.KeystoneSplitParagraph(lesson.explain[index]).forEach(part => parts.push('<p>' + esc(part) + '</p>'));
-      (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
-      (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
+      (lesson.explainPhotos?.[index] || []).filter(once).forEach(photo => parts.push(T().renderPhoto(photo)));
+      (lesson.explainDiagrams?.[index] || []).filter(once).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
     // A link back to the earlier lesson this one builds on (`prior: true`).
     if (item.prior && lesson.prior) parts.push('<p class="hb-seq-prior"><a href="#catchup/' + esc(lesson.prior[0]) + '">' + esc(lesson.prior[1]) + '</a></p>');
     if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
     if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table, item.focus));
-    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one.
-    if (item.dataTable) parts.push(table(lesson.table, item.focus));
+    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one. A step can also carry its own table.
+    if (item.dataTable) parts.push(table(item.dataTable === true ? lesson.table : item.dataTable, item.focus));
     // Photos and figures that belong after a table, such as the examples of each image type.
-    (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
+    (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).filter(once).forEach(figure =>
       parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));
     // Practice questions deep-link to the section that explains them (`explanation: "comparison"`).
     // `review: [2, 3]` names the worked steps (?review=n links from practice) this section teaches.
@@ -76,7 +78,10 @@
     const reteach = q.reteach || "Read the teaching above again, then try the question.";
     return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
       (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
-      (q.photo ? T().renderPhoto(q.photo) : "") + (q.photos || []).map(photo => T().renderPhoto(photo)).join("") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + (q.table ? table(q.table) : "") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
+      (q.photo ? T().renderPhoto(q.photo) : "") + (q.photos || []).map(photo => T().renderPhoto(photo)).join("") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + (q.table ? table(q.table) : "") +
+      // A short extract to read with the picture, such as part of a scan report: { heading, lines, note }; note is one paragraph or a list of them.
+      (q.extract ? '<div class="hb-seq-extract"><p><strong>' + esc(q.extract.heading) + '</strong></p><ul>' + q.extract.lines.map(line => '<li>' + esc(line) + '</li>').join("") + '</ul></div>' + [].concat(q.extract.note || []).map(note => '<p>' + esc(note) + '</p>').join("") : "") +
+      '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
       '<button type="button" class="button secondary" data-hb-seq="reteach" aria-expanded="false">Reteach</button>' +
@@ -92,15 +97,28 @@
   // (`id: "q5"`), so inserting teaching earlier in the lesson never shifts answers.
   function itemId(item, at) { return item.id || "q" + at; }
 
+  const LONG_PAGE_PANELS = 14;
+
   function render(lesson, context) {
     let lastInput = "";
+    const shown = new Set();
     const inputIds = {};
     lesson.flow.forEach((item, at) => { if (item.type === "input") inputIds[item.key || at] = "hb-seq-input-" + (item.key || at); });
+    // Long pages (14 or more panels of reading and questions) get a contents list, a clear rule between topics and a quiet link back to the contents.
+    const inputs = lesson.flow.filter(item => item.type === "input" && item.heading);
+    const long = inputs.length >= 4 && lesson.flow.length >= LONG_PAGE_PANELS;
+    let seenInput = false;
+    const contents = long
+      ? '<nav class="hb-contents" id="hb-contents" tabindex="-1" aria-label="Contents of this lesson"><h2>In this lesson</h2><ol>' +
+        lesson.flow.map((item, at) => item.type === "input" && item.heading ? '<li><a href="#' + inputIds[item.key || at] + '" data-hb-contents-link>' + esc(item.heading) + '</a></li>' : "").join("") + '</ol></nav>'
+      : "";
     const body = lesson.flow.map((item, at) => {
       const base = itemId(item, at);
       if (item.type === "input") {
         lastInput = inputIds[item.key || at];
-        return inputHTML(lesson, item, lastInput, context);
+        const divider = long && seenInput ? '<p class="hb-back-to-contents"><a href="#hb-contents" data-hb-back-to-contents>Back to contents</a></p><hr class="hb-seq-rule">' : "";
+        seenInput = true;
+        return divider + inputHTML(lesson, item, lastInput, context, shown);
       }
       const back = item.reteachInput ? inputIds[item.reteachInput] : lastInput;
       if (item.type === "ask") {
@@ -113,7 +131,7 @@
     }).join("");
     // Lessons that set takeHomeAtEnd show the Take home messages after the final practice, so they do not answer the opening check early.
     const takeHome = window.KeystoneTakeHome(lesson, esc);
-    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + (lesson.takeHomeAtEnd ? "" : takeHome) + body +
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + contents + (lesson.takeHomeAtEnd ? "" : takeHome) + body +
       (lesson.takeHomeAtEnd ? takeHome : "") + (context.method || "") + (context.related || "") + '</div>';
   }
 
@@ -126,6 +144,19 @@
       if (item.type === "set") item.qs.forEach((q, i) => { questionById[q.id || base + "-" + i] = q; });
     });
     const save = () => store(key, record);
+
+    // The site uses hash routes, so contents links scroll in place instead of changing the address.
+    root.querySelectorAll("[data-hb-contents-link], [data-hb-back-to-contents]").forEach(link => {
+      link.addEventListener("click", event => {
+        const target = root.querySelector("#" + link.getAttribute("href").slice(1));
+        if (!target) return;
+        event.preventDefault();
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      });
+    });
 
     root.querySelectorAll("[data-hb-seq-card]").forEach(form => {
       const id = form.dataset.hbSeqCard, q = questionById[id], state = record[id] ||= {};

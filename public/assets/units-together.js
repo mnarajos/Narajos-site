@@ -1,4 +1,4 @@
-/* Keeps a number with its unit on one line, on every page.
+/* Keeps a number with its unit, and a short value such as "O = 16", on one line, on every page.
    Owner decision, 19 December 2026 (docs/visual-conventions.md, "Numbers and units").
    As the page draws, "190 µmol/L", "60–110 µmol/L", "37 °C" or "2 hours" is wrapped in a span that cannot
    break across lines. The wording is not changed: the span holds the same characters, so copying,
@@ -39,14 +39,17 @@ function buildPattern(){
    "moles","mole","hertz","pascals","pascal","kilopascals","kilopascal","degrees Celsius","cubic centimetres","cubic centimetre","cubic decimetres",
    "arbitrary units","percentage points","per cent","percent",
    "minutes","minute","seconds","second","hours","hour","days","day","weeks","week","months","month","years","year",
-   "pixels","pixel","degrees","degree","breaths per minute","beats per minute"
+   "pixels","pixel","degrees","degree","breaths per minute","beats per minute","hectares","hectare"
   ]),
   UNIT="(?:mL/min/1\\.73 m²|"+TERM+COMPOUND+"(?:"+PER+")?|"+WORDS+")",
   BASE="\\d+(?:[.,]\\d+)*",
   NUMBER="[+\\u2212-]?"+BASE+"(?:\\/\\d+(?:[.,]\\d+)*)?(?:\\s?[\\u2013\\u2212-]\\u2060?\\s?"+BASE+")?(?:\\s?±\\s?"+BASE+")?(?:\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?";
- var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]";
+ var PRE="(^|[^\\p{L}\\d.,])",JOIN="[ \\u00a0\\u202f]",
+  // A value given for a symbol: "O = 16", "Cl = 35.5", "Aᵣ = 24", "v = 5 m/s".
+  SYMBOL="(?:\\p{Lu}\\p{Ll}|\\p{L})[ᵣₒ₀-₉]? = ";
  return {
-  pattern:new RegExp(PRE+"("+NUMBER+JOIN+UNIT+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  pattern:new RegExp(PRE+"("+SYMBOL+NUMBER+JOIN+UNIT+"|"+NUMBER+JOIN+UNIT+"|"+SYMBOL+"[+\\u2212-]?"+BASE+")(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","gu"),
+  valueAfterSub:new RegExp("^[ ]?=[ ]"+NUMBER+"(?:"+JOIN+UNIT+")?(?![\\p{L}\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁻])","u"),
   // The page turns "mol dm^-3" into "mol dm<sup>−3</sup>" and "10^-9 m" into "10<sup>−9</sup> m", so the exponent sits in
   // another element. These match the text before it (a number, then units whose last exponent is in the <sup>) ...
   unitBeforeSup:new RegExp(PRE+"("+NUMBER+JOIN+TERM+"(?:[ ](?:"+ATOMS+")(?:"+SUP+")?)*)$","u"),
@@ -92,23 +95,29 @@ function joinAcrossSup(node){
 }
 function wrapText(node){
  var text=node.nodeValue;
- if(!text||text.length<3||skipped(node))return;
+ // A stacked-fraction marker is left whole for fractions.js; the finished fraction is looked at again.
+ if(!text||text.length<3||text.indexOf("\u27e6")>-1||skipped(node))return;
  joinAcrossSup(node);
  text=node.nodeValue;
  if(!text||text.length<3)return;
  pattern.lastIndex=0;
- var found=null,m,last=0,host=null;
- while((m=pattern.exec(text))){
-  var start=m.index+m[1].length,end=start+m[2].length;
+ var found=null,m,last=0,host=null,before=node.previousSibling;
+ function hold(from,to){
   // The whole text node is replaced by one host span that holds the text and the joined pairs. Inside a flex or grid
   // box (an answer option laid out as a row, say) each loose text run becomes its own item, with the gap between
   // items and its trailing space trimmed; one host keeps the original single item, so the layout does not change.
   if(!host){host=document.createElement("span");host.className=HOST;}
-  if(start>last)host.appendChild(document.createTextNode(text.slice(last,start)));
+  if(from>last)host.appendChild(document.createTextNode(text.slice(last,from)));
   var span=document.createElement("span");
-  span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=m[2];
+  span.className=CLASS;span.style.whiteSpace="nowrap";span.textContent=text.slice(from,to);
   host.appendChild(span);
-  last=end;found=true;
+  last=to;found=true;
+ }
+ // "A<sub>r</sub> = 24": the symbol ends in its own element, so "= 24" is held to it.
+ if(before&&before.nodeName==="SUB"&&(m=GRAMMAR.valueAfterSub.exec(text))){hold(0,m[0].length);pattern.lastIndex=last;}
+ while((m=pattern.exec(text))){
+  var start=m.index+m[1].length,end=start+m[2].length;
+  hold(start,end);
   pattern.lastIndex=end;
  }
  if(!found)return;
@@ -152,6 +161,19 @@ function relax(){
    }
   }
  }
+ // A value can overflow a narrow exam card even when it still fits inside
+ // the viewport. In that case, relax only values wider than their available
+ // block or flex-item content width; values that fit stay together.
+ for(i=0;i<spans.length;i++){
+  el=spans[i];var card=el.closest(".exam-traps");if(!card||scrolls(el))continue;
+  var available=Infinity,p=el.parentElement;
+  while(p&&p!==document.body){
+   var style=window.getComputedStyle(p),display=style.display;
+   if(display!=="inline"&&p.clientWidth>0){var width=p.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);if(width>0)available=Math.min(available,width);}
+   if(p===card)break;p=p.parentElement;
+  }
+  if(el.getBoundingClientRect().width>available+1&&over.indexOf(el)<0)over.push(el);
+ }
  over.forEach(function(e){if(!scrolls(e)){e.setAttribute(RELAXED,"");e.style.whiteSpace="normal";}});
  relaxing=false;
 }
@@ -180,6 +202,8 @@ function start(){
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relaxLater);
  if(typeof ResizeObserver!=="undefined")new ResizeObserver(function(){if(!relaxing)relaxLater();}).observe(document.documentElement);
  if(typeof MutationObserver==="undefined")return;
+ // Text-size settings may change the root style without resizing the viewport.
+ new MutationObserver(relaxLater).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
  new MutationObserver(function(records){
   records.forEach(function(r){
    if(r.type==="attributes")relaxLater();

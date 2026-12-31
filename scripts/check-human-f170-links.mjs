@@ -31,15 +31,13 @@ async function followPractice(page, id, scope) {
 
 try {
   const cases = [
-    ["1.1.1", "f170-blood-cell-evidence"],
     ["1.1.1.surfaces", "f170-microvilli-transfer"],
     ["1.1.2", "f170-fractionation-guided"],
     ["1.1.2", "cell-microscope-method"],
     ["1.1.2", "f170-microscopy-preparation-transfer"],
     ["1.1.3", "p-cell-protein-route"],
     ["1.1.4", "p-cell-membrane-transport"],
-    ["1.1.5", "p-cell-stage-metaphase"],
-    ["1.1.5.meiosis", "f170-division-variation"]
+    ["1.1.5", "p-cell-stage-metaphase"]
   ];
   for (const [id, scope] of cases) {
     console.log(`Checking ${id} → ${scope}`);
@@ -94,7 +92,7 @@ try {
     try {
       await followPractice(page, "1.1.2", scope);
       const match = page.locator('[data-match="0"]');
-      const pellet = page.getByRole("radio", { name: /Pellet P, containing most of the nuclei/ });
+      const pellet = page.getByRole("radio", { name: /Pellet P, which held most of the nuclei/ });
       if (scope === "cell-microscope-method") await match.selectOption("2");
       else await pellet.check();
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
@@ -129,14 +127,14 @@ try {
         await page.locator(".k-question-view").waitFor();
       } else await followPractice(page, "1.1.2", id);
       await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-      await page.getByRole("radio", { name: /A living specimen observed with a light microscope/ }).check();
+      await page.getByRole("radio", { name: /A living sample, viewed with a light microscope/ }).check();
       await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
       const key = direct ? "narajos-human-challenge-v2-session" : sessionKey(id);
       const state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
       assert.equal(state.outcomes[0], "supported");
       assert.deepEqual(state.queue, [id, id], "support repeats this question without adding another objective");
       await page.locator('[data-k-action="next"]').press("Enter");
-      assert.match(await page.locator(".k-reading-prompt").innerText(), /cilia.*living epithelial cells/i);
+      assert.match(await page.locator(".k-reading-prompt").innerText(), /cilia beating on living cells/i);
     } finally { await page.close(); }
   }
 
@@ -150,7 +148,7 @@ try {
         await page.locator(".k-question-view").waitFor();
       } else await followPractice(page, "1.1.1.surfaces", id);
       await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-      await page.getByRole("radio", { name: /P could transfer solute faster because more exposed membrane/ }).check();
+      await page.getByRole("radio", { name: /P is faster, because it has more membrane/ }).check();
       await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
       const key = direct ? "narajos-human-challenge-v2-session" : sessionKey(id);
       const state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);

@@ -41,7 +41,7 @@
       prompt:'How many amino acids are coded for by a coding DNA sequence of 36 bases, read as consecutive triplets with no stop triplet?',kind:'choice',
       choices:[['12','12'],['36','36'],['108','108'],['18','18']],answer:'12',
       hints:['Each amino acid needs three bases.'],
-      correct:'36 ÷ 3 = 12 triplets, so 12 amino acids.',
+      correct:'⟦36|3⟧ = 12 triplets, so 12 amino acids.',
       retry:'One amino acid is coded by a triplet of three bases.',
       model:'12 amino acids.'
     },
@@ -58,8 +58,8 @@
       route:'learn',title:'Your turn: exons and introns',intro:'<p>In eukaryotes, a gene contains <strong>exons</strong>, which code for amino acids, separated by <strong>introns</strong>, which do not. Much nuclear DNA between genes is non-coding, including multiple repeats of base sequences.</p><p>A eukaryotic gene is 4,500 base pairs long. Its exons total 900 base pairs, including a stop triplet.</p>',
       prompt:'How many amino acids does this gene code for? Explain why it is not 1,500. (3 marks)',kind:'written',
       hints:['Only the exons code for amino acids; the stop triplet does not add one.'],
-      criteria:lmarks(['Only the exons code for amino acids; introns are non-coding.','900 ÷ 3 = 300 triplets.','The stop triplet codes for no amino acid, so 299 amino acids.']),
-      model:'Only exons code: 900 ÷ 3 = 300 triplets. One is a stop triplet, so the polypeptide has 299 amino acids. 4,500 ÷ 3 = 1,500 would wrongly include the introns.'
+      criteria:lmarks(['Only the exons code for amino acids; introns are non-coding.','⟦900|3⟧ = 300 triplets.','The stop triplet codes for no amino acid, so 299 amino acids.']),
+      model:'Only exons code: ⟦900|3⟧ = 300 triplets. One is a stop triplet, so the polypeptide has 299 amino acids. ⟦4,500|3⟧ = 1,500 would wrongly include the introns.'
     },
     'learn-tr-splice': {
       route:'learn',title:'Splicing pre-mRNA',intro:'<p>In eukaryotes, transcription produces <strong>pre-mRNA</strong>, a copy of the whole gene, exons and introns. The pre-mRNA is <strong>spliced</strong>: the introns are removed, leaving mRNA made of exons only. In prokaryotes there are no introns, so transcription produces mRNA directly.</p><p><strong>Worked example:</strong> a gene has exon 1 (90 bases), an intron (300 bases) and exon 2 (60 bases). Pre-mRNA is 450 bases; after splicing, mRNA is 150 bases.</p>',

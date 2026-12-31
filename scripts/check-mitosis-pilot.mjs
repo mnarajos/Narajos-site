@@ -63,7 +63,7 @@ export async function checkMitosisPilot(browser, base) {
     assert.equal(await pilot.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
     await pilot.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
-    assert.match(await pilot.locator(".osm-hints").innerText(), /12\s*÷\s*80\s*=\s*0\.15/);
+    assert.match(await pilot.locator(".osm-hints").innerText(), /12\s*(?:÷\s*)?80\s*=\s*0\.15/);
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
