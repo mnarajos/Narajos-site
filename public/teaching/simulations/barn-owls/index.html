@@ -138,6 +138,8 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
 .events{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9375rem}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty,#pchart:empty{display:none}
 .events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
 .playing .pbottom{opacity:.45;filter:blur(1.2px)} /* while the years play, the picture is the one place to look */
+.stepping .pcap{min-height:3.3rem}.stepping .events{min-height:6.6rem;align-content:flex-start} /* room for the longest year: two lines and four rows. Each stepped year keeps its place, so the choices below do not jump */
+@media (max-width:359px){.stepping .pcap{min-height:5rem}.stepping .events{min-height:9.8rem}}
 .ph3{font-size:1rem}
 .ybadge{position:absolute;left:8px;top:8px;margin:0;padding:1px 10px;border-radius:999px;background:#17232A;color:#fff;font-weight:700}
 .verdict .held,.verdict .awrow,.verdict .row,.verdict .tiles{margin-top:6px}
@@ -212,7 +214,7 @@ html.has-runbar{scroll-padding-bottom:84px} /* so that the bar never covers the 
     <li>One food supply stands for all the small mammals that barn owls eat: field voles, shrews and mice.</li>
     <li>In Level 1 every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance.</li>
     <li>Play: the points are a game device, not real costs, and the awards are for fun. An award counts only when the round's goal is met. Rounds 1 and 2 show one typical ten years: of 100 runs with different luck, the one nearest the middle. Round 3 shows 20 runs. The runs are the same on every attempt, so a better result comes from a better choice, not from luck. Pairs are counted at the end of each year.</li>
-    <li>The scene is an illustration and is not to scale: the owl, the voles and the nest boxes are drawn large so that they can be seen. Nothing in it moves by itself. It changes only while the ten years play.</li>
+    <li>The scene is an illustration and is not to scale: the owl, the voles and the nest boxes are drawn large so that they can be seen. Nothing in it moves by itself. It changes when you make a choice, and year by year when you run the ten years.</li>
     <li>In Level 2, step 1, each run plays as a short time-lapse. The pictures show the model's numbers for each year: more or fewer voles, the nest sites in use, and wet or hard winters. They are not a film of real events.</li>
     <li>Level 2 switches chance on. Each run has its own years of many and few voles, its own winters and its own luck in which owls live or die. The runs come in the same order for everyone, so that the questions match what you see. About one young owl a year arrives from outside the map. That number is an estimate.</li>
     <li>Survival and breeding are based on figures from the British Trust for Ornithology, the Barn Owl Trust and the Mammal Society. Some values are estimates: how much food owls find away from rough grass, how the danger falls with distance from a road, and how much screening helps.</li>
@@ -892,7 +894,7 @@ function heldBack(st, R){ // what would help most? worked out once for each set 
 const sumOf = (a) => a.reduce((x, y) => x + y, 0);
 /* What happened to the owls: gains first, then losses. Start + chicks + arrived - died - road - moved away - no place = owls at the end. */
 const EV = [["chick", "chicks", (n) => n === 1 ? "chick" : "chicks", true], ["arrive", "arrived", () => "arrived", true], ["lost", "died", () => "died over winter", false],
-  ["lorry", "road", () => "killed on the road", false], ["leave", "left", () => "moved away", false], ["noplace", "noPlace", () => "found no place to breed", false]];
+  ["lorry", "road", () => "killed on the road", false], ["leave", "left", () => "moved away", false], ["noplace", "noPlace", () => "found no nest site with enough food", false]]; // no free nest site, or a free one with too little food near it
 const eventsHTML = (e) => EV.map(([k, f, w, gain]) => e[f] ? `<span class="${gain ? "gain" : "loss"}">${sym(k)}${gain ? "+" : "−"}${e[f]} ${w(e[f])}</span>` : "").join("");
 const eventsText = (e) => EV.filter(([, f]) => e[f]).map(([, f, w]) => `${e[f]} ${w(e[f])}`).join(", ") || "No owls gained or lost this year";
 const yearEvents = (run, y) => ({chicks:run.chicks[y], arrived:run.arrived[y], died:run.died[y], road:run.roadYear[y], left:run.left[y], noPlace:run.noPlace[y]});
@@ -973,13 +975,15 @@ let film = null, freshAwards = new Set(), freshTiles = false;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const scrollMode = () => reducedMotion() ? "auto" : "smooth";
 function barHTML(){ const st = STEPS[S.step];
-  if (film) return `<button type="button" class="btn ghost" id="fpause">${film.paused ? "Play" : "Pause"}</button><button type="button" class="btn ghost" id="fnext">${film.paused && film.y >= 9 ? "See the result" : "Next year"}</button><button type="button" class="btn ghost" id="fskip" aria-label="Skip to the end of the ten years">Skip</button>`;
+  if (film) { const next = `<button type="button" class="btn${film.paused ? "" : " ghost"}" id="fnext">${film.paused && film.y >= 9 ? "See the result" : "Next year"}</button>`, play = `<button type="button" class="btn ghost" id="fpause"${film.paused ? ` aria-label="Play the rest of the ten years"` : ""}>${film.paused ? "Play" : "Pause"}</button>`;
+    return (film.paused ? next + play : play + next) + `<button type="button" class="btn ghost" id="fskip" aria-label="Skip to the end of the ten years">Skip</button>`; }
   return `<button type="button" class="btn${S.pran[st.key] && playResult(st).met ? " ghost" : ""}" id="run">${st.luck ? "Run 20 times" : "Run 10 years"}</button>`; }
 function goalHTML(st, R){ // the goal. Once the round has been run: the verdict, what held the owls back, the awards and the way on, in the same place
   const goal = st.luck ? "3 pairs or more after 10 years, in at least 15 of 20 runs" : "3 pairs or more after 10 years";
   if (!R) return `<p class="goalrow"><strong>Goal:</strong><span>${goal}</span>${st.luck || film ? "" : slotsHTML(2)}</p>`;
   const held = !R.met && (S.miss[st.key] || 0) >= 2 ? heldBack(st, R) : null;
   let h = `<div class="verdict ${R.met ? "yes" : "no"}" id="verdict" tabindex="-1"><p class="vline">${sym(R.met ? "yes" : "no")}<strong>${R.met ? "Goal met" : "Not yet"}</strong><span>${st.luck ? `3 pairs or more in ${R.wins} of 20 runs (${pct(R.wins, 20)}%)` : `${pairWord(R.run.last)} after 10 years`}</span>${st.luck ? "" : slotsHTML(R.run.last)}</p><p class="note">Goal: ${goal}.${st.luck ? ` No pairs were left in ${R.set.lost} of 20 runs.` : ""}</p>`;
+  if (!st.luck) h += `<details class="fold sure"><summary>How sure is this?</summary><p class="note">This is one typical ten years. Luck changes the result. These choices ended with 3 pairs or more in ${R.wins} of 100 runs (${pct(R.wins, 100)}%).</p></details>`; // round 3 shows its 20 runs instead
   if (held) h += `<p class="held">${sym(HELD[held][0])}<span><strong>Held back by</strong> ${HELD[held][1]}</span></p>`;
   if (st.luck) h += tilesHTML(st, R); // the 20 runs are the result of this round, so they sit with the verdict
   if (R.met) h += `<div class="awrow" role="group" aria-label="Awards in this round">` + st.awards.map((id) => { const A = AWARDS[id], got = R.won.includes(id);
@@ -994,7 +998,7 @@ function bottomHTML(st, R, playing){ // the record of the ten years: the year ta
   const head = `<h3 class="ph3">${st.luck ? `Run ${R.pos + 1} of 20, year by year` : "The ten years, year by year"}</h3>`;
   if (playing) return head + `<div id="pchart"></div>`;
   return head + `<div id="pchart">${yearTable(R.run, 9, 1) + keyHTML(R.run, 9)}</div><div class="row"><button type="button" class="btn ghost" id="fwatch">${reducedMotion() ? "Step through the ten years" : st.luck ? "Watch this run" : "Watch again"}</button></div>` +
-    `<details class="fold" id="pcount"><summary>What happened to the owls</summary><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">${st.luck ? `In run ${R.pos + 1} the` : "The"} land started with 4 owls and ended with ${R.run.owls[9]}. Young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
+    `<details class="fold" id="pcount"><summary>What happened to the owls</summary><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">${st.luck ? `In run ${R.pos + 1} the` : "The"} land started with 4 owls and ended with ${R.run.owls[9]}. Most young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
 function albumHTML(){ // every award in one place: what it was for and who it celebrates, or how to earn it and in which round
   const ids = Object.keys(AWARDS), mine = ids.filter((id) => S.awards[id]);
   return `<details class="fold album" id="album"><summary>My awards: ${mine.length} of ${ids.length}</summary><ul>` + ids.map((id) => { const A = AWARDS[id], got = !!S.awards[id], rounds = STEPS0.map((st, i) => st.awards.includes(id) ? i + 1 : 0).filter(Boolean);
@@ -1012,23 +1016,26 @@ function renderPlay(st){ // one card: the goal or the verdict, the picture, the 
   h += albumHTML() + `</div><div class="pbottom" id="pbottom">${R ? bottomHTML(st, R) : ""}</div></div><div class="runbar" id="runbar"></div>`;
   $("task").innerHTML = h; $("runbar").innerHTML = barHTML(); freshTiles = false;
 }
-/* The ten years, one year at a time: the summer, then the winter. It can be paused, stepped and skipped.
-   While it plays there is one place to look: the picture, with the year and the pairs written on it. The year table fills in below, blurred,
-   and is sharp again when the years are paused or over (docs/visual-learning-guidance.md). It is not played for anyone who asks for reduced motion; they step through it. */
+/* The ten years, one year at a time, with one picture for each year: the land as that year ends.
+   The first ten years of a round wait for the student: each year, with its line and its gains and losses, stays until Next year is pressed,
+   so nothing has to be read while it moves. After that the years play, one a second. They can always be played, paused, stepped and skipped.
+   While they play there is one place to look: the picture, with the year and the pairs written on it. The year table fills in below, blurred,
+   and is sharp again when the years are paused or over (docs/visual-learning-guidance.md). Nothing plays by itself for anyone who asks for reduced motion. */
 function filmStop(){ if (film) { clearTimeout(film.t); film = null; } }
-function filmDraw(phase){ // phase 0: the summer, with the pairs that began the year. phase 1: after the winter, with the pairs that ended it
-  const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary", pairs = phase ? f.run.pairs[y] : y ? f.run.pairs[y - 1] : 2; f.phase = phase;
-  $("pscene").innerHTML = sceneSVG(f.o, Math.min(pairs, 2 + f.o.boxes), phase && bad ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (phase && bad ? weatherSVG(e.w) : "") + `<p class="ybadge" id="pbadge">Year ${y + 1}${phase ? `: ${pairWord(pairs)}` : ""}</p>`; // the count is written only once the year is over
-  $("pchart").innerHTML = yearTable(f.run, y, phase) + keyHTML(f.run, phase ? y : y - 1);
+function filmDraw(){ // the land as the year ends: the pairs that are left, the voles of that year, and the winter if it was a hard or a wet one
+  const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary", pairs = f.run.pairs[y];
+  $("pscene").innerHTML = sceneSVG(f.o, Math.min(pairs, 2 + f.o.boxes), bad ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (bad ? weatherSVG(e.w) : "") + `<p class="ybadge" id="pbadge">Year ${y + 1}: ${pairWord(pairs)}</p>`;
+  $("pchart").innerHTML = yearTable(f.run, y, 1) + keyHTML(f.run, y);
   $("pcap").textContent = f.paused ? yearLine(f.run, f.env, y, 1) : "An owl face marks a nest site used by a pair.";
   $("pev").innerHTML = f.paused ? eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>` : "";
-  $("pgrid").classList.toggle("playing", !f.paused); }
+  $("pgrid").classList.toggle("playing", !f.paused); $("pgrid").classList.toggle("stepping", !!f.paused); }
+const YEAR_MS = 1000; // each year is held for a second when the years play
+function filmHold(){ const f = film; f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS); }
 function filmStep(){ const f = film; if (!f) return; clearTimeout(f.t); f.y++;
   if (f.y > 9) { filmStop(); return f.done(); }
-  if (f.paused) return filmDraw(1);
-  filmDraw(0); f.t = setTimeout(() => { if (film !== f) return; filmDraw(1); f.t = setTimeout(() => { if (film === f) filmStep(); }, 520); }, 400); } // the result of each year is held a little longer than its summer; ten years take under ten seconds
+  filmDraw(); if (!f.paused) filmHold(); }
 function filmStart(R, done, paused){ filmStop(); const st = STEPS[S.step];
-  film = {o:R.o, run:R.run, env:chanceEnv(R.run.seed), y:-1, phase:1, paused:!!paused, done};
+  film = {o:R.o, run:R.run, env:chanceEnv(R.run.seed), y:-1, paused:!!paused, done};
   if (!st.luck) $("pgoalbox").innerHTML = goalHTML(st, null);
   $("pbottom").innerHTML = bottomHTML(st, R, true); $("pmsg").textContent = ""; filmStep(); $("runbar").innerHTML = barHTML();
   const fb = $(paused ? "fnext" : "fpause"); if (fb) fb.focus({preventScroll:true});
@@ -1042,8 +1049,9 @@ function runPlay(quiet){
   save(); renderSteps();
   const finish = () => { freshTiles = !!st.luck; renderPlay(st); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pstage").scrollIntoView({block:"start", behavior:scrollMode()});
     say(`${R.met ? "Goal met" : "Not yet"}. ${st.luck ? `3 pairs or more in ${R.wins} of 20 runs` : `${pairWord(R.typ.last)} after 10 years`}. Awards this round: ${R.won.length ? R.won.map((id) => AWARDS[id].name).join(", ") : "none yet"}.`); };
-  if (st.luck || reducedMotion()) return finish();
-  filmStart(R, finish, false);
+  const first = S.tries[st.key] === 1; // the first ten years of a round are stepped, a year for each press; later ones play
+  if (st.luck || (!first && reducedMotion())) return finish();
+  filmStart(R, finish, first);
 }
 function renderTask(){
   if (STEPS[S.step].play) return renderPlay(STEPS[S.step]);
@@ -1339,10 +1347,10 @@ document.addEventListener("click", (e) => {
     $("awinfo").innerHTML = `<p><strong>${A.name}.</strong> ${got ? A.why : `To earn it: ${A.how}.`}</p>` + (got && A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : ""); return; }
   if (b.id === "fwatch") { const st = STEPS[S.step]; return filmStart(playResult(st), () => { renderPlay(st); const w = $("fwatch"); if (w) w.focus({preventScroll:true}); }, reducedMotion()); }
   if (b.id === "fskip") { const f = film; filmStop(); if (f) f.done(); return; }
-  if (b.id === "fnext") { if (!film) return; clearTimeout(film.t); const mid = !film.paused && film.phase === 0; film.paused = true; if (mid) filmDraw(1); else filmStep();
+  if (b.id === "fnext") { if (!film) return; clearTimeout(film.t); film.paused = true; filmStep();
     if (film) { $("runbar").innerHTML = barHTML(); $("fnext").focus({preventScroll:true}); say(`${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } return; }
   if (b.id === "fpause") { if (!film) return; clearTimeout(film.t); film.paused = !film.paused;
-    if (film.paused) { filmDraw(1); say(`Paused. ${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } else filmStep();
+    if (film.paused) { filmDraw(); say(`Paused. ${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } else { filmDraw(); filmHold(); } // Play holds the year on screen for its second, then goes on
     if (film) { $("runbar").innerHTML = barHTML(); $("fpause").focus({preventScroll:true}); } return; }
   if (b.id === "skip") { const d = playing && playing.done; stopPlay(); if (d) d(); return; }
   if (b.id === "run") return runNow();
