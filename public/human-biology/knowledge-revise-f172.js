@@ -177,7 +177,7 @@
     misconception: "Seeing the trait in successive generations does not rule out recessive inheritance.",
     hintCue: "Try assigning two alleles to each parent under each model." });
   X("a2-family-exclusion", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
-    type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Which inheritance pattern can you rule out, and why?",
+    type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Explain which inheritance pattern you can rule out.",
     markPoints: ["Autosomal recessive inheritance can be ruled out.", "If the condition were recessive, both affected parents would have two recessive alleles. Every child would inherit two recessive alleles and be affected."],
     model: "Recessive inheritance cannot fit. Each affected parent would have only the recessive allele to pass on, so an unaffected child would be impossible under this model.",
     explain: "Two affected parents can have an unaffected child under the dominant model if both parents are heterozygous and each passes on the recessive allele.",
