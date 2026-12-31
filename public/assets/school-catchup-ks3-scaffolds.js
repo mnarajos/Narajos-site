@@ -172,7 +172,7 @@ function filterDiagram(workedExample = false) {
     ${text(255,155,"Beaker",ink,20)}${line(218,151,203,151)}`,320,184));
 }
 
-function seesaw(leftForce, leftDistance, rightForce, rightDistance) {
+export function seesaw(leftForce, leftDistance, rightForce, rightDistance) {
   const leftNumber = Number.parseFloat(leftDistance), rightNumber = Number.parseFloat(rightDistance);
   const known = Number.isFinite(leftNumber) && Number.isFinite(rightNumber);
   const scale = known ? 85 / Math.max(leftNumber, rightNumber) : 40;
