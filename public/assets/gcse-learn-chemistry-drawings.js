@@ -316,7 +316,7 @@ export function solutionMoles() {
       path("M96 134h128c3 6 4 8 4 12c0 36-30 56-68 56s-68-20-68-56c0-4 1-6 4-12z", "none", 0, "#cfe3f4") +
       path("M145 44h30", K, 2) +
       lab(160, 160, "NaOH") + lab(160, 182, "1 mol/dm³", "middle", 16) + lab(236, 49, "250 cm³") +
-      ["volume = 250 ÷ 1000 = 0.25 dm³", "moles = concentration × volume", "moles = 1 × 0.25 = 0.25 mol", "mass = moles × Mᵣ", "mass = 0.25 × 40 = 10 g"]
+      ["250 cm³ = 0.25 dm³", "moles = concentration × volume", "moles = 1 × 0.25 = 0.25 mol", "mass = moles × Mᵣ", "mass = 0.25 × 40 = 10 g"]
         .map((line, n) => lab(160, 232 + n * 28, line, "middle", 17)).join(""), 320, 356),
     "Change cm³ to dm³ first. The Mᵣ of NaOH is 40.");
 }
@@ -328,8 +328,8 @@ export function moleRoutes() {
       card(6, "mass in g") + card(116, "moles") + card(226, "particles") +
       arrow(130, 52, 130, 110) + arrow(190, 110, 190, 52, ORANGE) +
       arrow(130, 162, 130, 220) + arrow(190, 220, 190, 162, ORANGE) +
-      lab(118, 86, "÷ Mᵣ", "end") + lab(202, 86, "× Mᵣ", "start") +
-      lab(118, 196, "× 6.02 × 10²³", "end", 15) + lab(202, 196, "÷ 6.02 × 10²³", "start", 15), 320, 272),
+      lab(118, 78, "divide", "end", 16) + lab(118, 98, "by Mᵣ", "end", 16) + lab(202, 78, "multiply", "start", 16) + lab(202, 98, "by Mᵣ", "start", 16) +
+      lab(118, 188, "multiply by", "end", 16) + lab(118, 208, "6.02 × 10²³", "end", 16) + lab(202, 188, "divide by", "start", 16) + lab(202, 208, "6.02 × 10²³", "start", 16), 320, 272),
     "Go through moles to get from a mass to a number of particles.");
 }
 
@@ -341,7 +341,7 @@ export function massByRatio() {
       lab(66, 52, "magnesium") + lab(254, 52, "magnesium oxide", "middle", 16) +
       card(12, 64, "12 g") + card(12, 156, "0.5 mol") + card(200, 156, "0.5 mol", "#fdf0e4") + card(200, 64, "20 g", "#fdf0e4") +
       arrow(66, 108, 66, 152) + arrow(124, 176, 196, 176) + arrow(254, 152, 254, 108) +
-      lab(74, 135, "÷ 24", "start") + lab(246, 135, "× 40", "end") + lab(160, 166, "ratio", "middle", 16) + lab(160, 196, "2 : 2", "middle", 16), 320, 208),
+      lab(74, 135, "divide by 24", "start", 16) + lab(246, 135, "× 40", "end", 16) + lab(160, 166, "ratio", "middle", 16) + lab(160, 196, "2 : 2", "middle", 16), 320, 208),
     "Mass to moles, use the ratio, then moles back to mass.");
 }
 
