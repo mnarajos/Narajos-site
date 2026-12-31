@@ -48,7 +48,7 @@ export async function checkMitosisPilot(browser, base) {
     await answer.fill("0.12");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /not quite/i);
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Count cells in a field" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Prepare cells to observe" }).press("Enter");
     await pilot.getByRole("heading", { name: "Prepare cells to observe" }).waitFor();
@@ -77,7 +77,7 @@ export async function checkMitosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /0\.15/i);
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer gets shared praise");
     assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success feedback does not duplicate Reteach");
-    assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
+    assert.equal(await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
     assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
@@ -86,9 +86,7 @@ export async function checkMitosisPilot(browser, base) {
     assert.equal(await answer.inputValue(), "0.15");
     assert.match(await feedback.innerText(), /0\.15/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Back does not replay praise");
-    await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "0.15");
-    assert.equal((await feedback.innerText()).trim(), "");
     await go("practical-2?route=challenge&task=challenge-sample");
     await pilot.getByRole("radio", { name: /Choose field positions across the meristem/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");

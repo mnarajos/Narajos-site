@@ -14,6 +14,7 @@
     ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(["a4-sort", "a4-obesity"].includes(id) || source.startsWith("f174/4.3.1.management#") ? {catchup: "4.3.1.management"} : {}),
     ...(["a3-glycogen", "a3-bile"].includes(id) || source.startsWith("f174/3.2.2.liverjobs#") ? {catchup: "3.2.2.liverjobs"} : {}),
     samAligned: false, knowledgeOnly: true
   });
@@ -518,6 +519,114 @@
     hintCue: "Does ADH go up or down?" });
 
   // ------------------------------------------------------------ Area 4 nutrition and metabolic conditions
+  X("support-meditation", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "Which practice trains attention, for example by repeatedly focusing on breathing?",
+    "accepted": ["meditation", "mindfulness meditation"],
+    "model": "Meditation.",
+    "explain": "Meditation involves practising attention. Some people use it to manage stress.",
+    "misconception": "A conversation about worries is a different form of support.",
+    "hintCue": "Think about what the person practises independently."
+  });
+  X("support-counselling", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "A person wants to talk through worries about eating with a trained practitioner. Name the complementary approach based on that conversation.",
+    "accepted": ["counselling", "counseling"],
+    "model": "Counselling.",
+    "explain": "Counselling gives the person time to explore concerns with a trained listener.",
+    "misconception": "Advice about the nutrient content of a meal is a different task.",
+    "hintCue": "Which approach focuses on discussing concerns?"
+  });
+  X("support-hypnotherapy", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "Which complementary approach uses focused attention and suggestion to try to change an experience or behaviour?",
+    "accepted": ["hypnotherapy", "clinical hypnotherapy", "hypnosis"],
+    "model": "Hypnotherapy.",
+    "explain": "Hypnotherapy uses suggestion when attention is focused.",
+    "misconception": "Focusing attention alone does not distinguish this approach from meditation.",
+    "hintCue": "Which method specifically uses suggestion?"
+  });
+  X("support-access", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A clinic offers free counselling at 10 am on weekdays. A patient works rotating shifts. Explain one limitation of this offer for the patient.",
+    "markPoints": ["Work shifts may coincide with appointments.", "Missed sessions could make regular support difficult."],
+    "markNotes": [{"accept": ["An appointment may fall during work."], "notEnough": ["Counselling costs too much. The sessions are free."]}, {"accept": ["The patient might miss the chance to discuss worries regularly."], "notEnough": ["The timing is bad. Explain its effect on access."]}],
+    "model": "Even without a fee, an appointment may clash with work. The patient may struggle to attend regularly enough to receive the support they want.",
+    "explain": "Availability at the clinic does not guarantee access for an individual.",
+    "misconception": "The timing is bad. Explain its effect on access.",
+    "hintCue": "What would this patient need to do at 10 am?"
+  });
+  X("support-preference", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A patient wants support with anxiety around meals. They prefer speaking privately to practising an exercise on their own. Justify a choice between counselling and meditation for this patient.",
+    "markPoints": ["Counselling fits the preference for a private conversation.", "A trained practitioner can help the patient explore the concerns around meals."],
+    "markNotes": [{"accept": ["Choose individual counselling because they want to talk."], "notEnough": ["Counselling is always better."]}, {"accept": ["The patient can describe particular worries and discuss ways to cope."], "notEnough": ["It will cure the anxiety."]}],
+    "model": "Individual counselling fits their wish to talk privately. They can explore particular worries about meals with a trained practitioner.",
+    "explain": "Use the person’s preference and the purpose of the support.",
+    "misconception": "It will cure the anxiety.",
+    "hintCue": "What does this patient want to be able to do?"
+  });
+  X("support-measure", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A group practises meditation to manage worry before meals. Describe a measurement that could show whether their worry changes over four weeks.",
+    "markPoints": ["Measure the participants’ own reported worry about meals.", "Use the same measure at the start and end."],
+    "markNotes": [{"accept": ["Ask participants to rate their worry on a scale."], "notEnough": ["Measure body mass."]}, {"accept": ["Repeat the same rating after four weeks and compare it with the starting value."], "notEnough": ["Ask once whether they enjoyed the sessions."]}],
+    "model": "Ask each participant to rate worry before meals on the same scale at the start and end. Compare each person’s two ratings.",
+    "explain": "Choose a measure of the experience the group wants to change.",
+    "misconception": "Ask once whether they enjoyed the sessions.",
+    "hintCue": "What would measure worry directly?"
+  });
+  X("support-difference", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "number",
+    "stem": "On the same stress scale, the meditation group’s mean falls from 7 to 4. A comparison group’s mean falls from 6 to 5. By how many points is the fall larger in the meditation group?",
+    "correct": 2,
+    "tolerance": 0,
+    "answerUnit": "points",
+    "model": "2 points",
+    "explain": "The first fall is 7 − 4 = 3 points. The second is 6 − 5 = 1 point. The difference between the falls is 2 points.",
+    "misconception": "Comparing the final means alone gives a difference of one point and ignores the starting values.",
+    "hintCue": "Calculate each group’s change first."
+  });
+  X("support-parallel", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "Two groups receive the same nutritional care. One also receives counselling. Both report the same fall in meal-related worry. Explain what these findings show about the extra sessions.",
+    "markPoints": ["Both groups report an improvement.", "The observed changes give no evidence of an additional reduction with counselling in this comparison."],
+    "markNotes": [{"accept": ["Reported worry fell in both groups."], "notEnough": ["Only the counselling group felt better."]}, {"accept": ["The group offered counselling did not improve more on this measure."], "notEnough": ["Counselling never helps anyone."]}],
+    "model": "Worry fell in both groups. The extra sessions were not associated with a larger fall here, so this comparison gives no evidence of an added benefit on this measure.",
+    "explain": "Limit the conclusion to the outcome and groups measured.",
+    "misconception": "Counselling never helps anyone.",
+    "hintCue": "Which group’s change would show what happened with usual care alone?"
+  });
+  X("support-iron", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "After hypnotherapy a patient says they feel calmer. Explain why the team still needs separate evidence to judge whether their iron stores have recovered.",
+    "markPoints": ["The report describes wellbeing.", "Iron stores require a relevant biological measure, such as a comparison of iron-status blood tests over time."],
+    "markNotes": [{"accept": ["The patient reports a change in how they feel."], "notEnough": ["Feeling calmer means the treatment failed."]}, {"accept": ["Compare an appropriate measure such as ferritin with its earlier value."], "notEnough": ["Feeling calmer proves the iron deficiency has resolved."]}],
+    "model": "Feeling calmer is evidence about the patient’s experience. A change in iron stores needs separate evidence, such as a change in serum ferritin interpreted by the care team.",
+    "explain": "A benefit in one outcome does not establish improvement in another.",
+    "misconception": "Feeling calmer proves the iron deficiency has resolved.",
+    "hintCue": "Which outcome was actually measured?"
+  });
+  X("support-reviews", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A clinic shares three positive reviews of hypnotherapy and claims that most patients find it helpful. Explain why the reviews alone cannot support the word “most”.",
+    "markPoints": ["The clinic gives selected positive experiences.", "The number and experiences of all patients are unknown, so the proportion helped cannot be determined."],
+    "markNotes": [{"accept": ["Patients with neutral or negative experiences may be missing."], "notEnough": ["People wrote reviews."]}, {"accept": ["There is no denominator for the three reviews."], "notEnough": ["Three is a small number. Explain what information is missing."]}],
+    "model": "Three patients report a benefit. Without knowing how many people received support and what the others reported, the proportion who found it helpful is unknown.",
+    "explain": "A testimonial tells you about one person’s experience.",
+    "misconception": "Three is a small number. Explain what information is missing.",
+    "hintCue": "Who is missing from the group of reviewers?"
+  });
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
@@ -844,6 +953,52 @@
     "What is one advantage of a saliva sample for measuring a hormone?",
     [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
     "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
+  X("manage-deficiency", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A person gets enough energy from food but poorly absorbs iron. Explain why simply increasing the energy intake may leave the deficiency unchanged.",
+    markPoints:["Energy intake does not measure the amount of iron absorbed.", "Management needs to address the iron deficiency and its cause."],
+    markNotes:[{accept:["the extra food may supply little usable iron"],notEnough:["all malnutrition means too few calories"]},{accept:["investigate the absorption problem"],notEnough:["increase calories alone"]}],
+    model:"The person already gets enough energy. Extra energy does not correct poor iron absorption. The team needs to address the iron deficit and investigate why iron is poorly absorbed.",
+    explain:"Match support to the nutrient and cause.",misconception:"A person can have a nutrient deficiency at any body weight.",hintCue:"Which substance is failing to reach the body in sufficient amounts?" });
+  X("manage-insulin", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A student says that an appropriate diet can replace insulin treatment in type 1 diabetes. Explain the biological problem with this claim.",
+    markPoints:["The pancreas makes too little insulin.", "Food choices can change the glucose entering the blood but cannot replace the missing hormone."],
+    markNotes:[{accept:["loss of insulin-producing cells"],notEnough:["the blood contains sugar"]},{accept:["insulin still needs to be supplied"],notEnough:["avoid sugar completely"]}],
+    model:"Type 1 diabetes leaves the body without enough insulin. Food choices affect how much glucose enters the blood, but they do not supply the missing insulin.",
+    explain:"Diet and hormone replacement have different functions.",misconception:"Avoiding sweet foods cannot restore insulin production.",hintCue:"What would still be missing after a change of diet?" });
+  X("manage-diabetes-type", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two people use insulin. Explain why this treatment alone does not establish that both have type 1 diabetes.",
+    markPoints:["Type 1 diabetes requires replacement of insufficient insulin.", "Some people with type 2 diabetes also require insulin when their own insulin and other management are insufficient."],
+    markNotes:[{accept:["insulin replaces a hormone in type 1"],notEnough:["they both have high glucose"]},{accept:["insulin can also be used in type 2"],notEnough:["type 2 is always managed by diet alone"]}],
+    model:"Insulin is essential in type 1 diabetes. People with type 2 diabetes may also need it if their bodies cannot maintain glucose control. Treatment alone cannot distinguish the types.",
+    explain:"The underlying problem matters as well as the treatment.",misconception:"Using insulin is not exclusive to type 1 diabetes.",hintCue:"Can someone with type 2 need more insulin than their body can supply?" });
+  X("manage-obesity-options", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"Compare the roles of peer support and bariatric surgery in managing obesity.",
+    markPoints:["Peer support can help a person sustain changes in eating or activity.", "Bariatric surgery changes the digestive system and is an option for selected patients after specialist assessment."],
+    markNotes:[{accept:["shared experiences may help someone follow a plan"],notEnough:["a group guarantees weight loss"]},{accept:["some procedures reduce stomach capacity"],notEnough:["everyone with obesity needs surgery"]}],
+    model:"Peer support can help someone maintain changes they have chosen. Bariatric surgery physically alters the digestive system and requires specialist assessment of potential benefits and risks.",
+    explain:"Support and surgery act in different ways and can be used together.",misconception:"A support group cannot determine eligibility for surgery.",hintCue:"Which approach changes anatomy?" });
+  X("manage-liver-outcome", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A person with fatty liver disease takes a medicine to lower blood cholesterol. Their cholesterol falls. Explain why this result alone does not establish that liver fat has fallen.",
+    markPoints:["The result measures cholesterol in blood.", "Fat stored in the liver is a different outcome and needs evidence about the liver itself."],
+    markNotes:[{accept:["lower blood cholesterol may reduce cardiovascular risk"],notEnough:["all fats are the same"]},{accept:["a suitable liver assessment is needed"],notEnough:["assume both changed by the same amount"]}],
+    model:"The result shows that blood cholesterol fell. It does not measure fat stored in liver cells. A change in liver fat would need separate evidence, such as a comparison of suitable scans.",
+    explain:"A measured improvement in one outcome cannot quantify another.",misconception:"Blood cholesterol and liver fat are different measurements.",hintCue:"Which tissue was measured?" });
+  X("manage-food-guidance", "4.3.2", "apply", "transfer", "f174/4.3.1.management#people", "C:M R:M A:L S:M", {
+    type: "written", stem: "A town wants residents to understand healthy eating advice. Some residents already understand it but struggle to follow their plan. Explain how a food agency and a peer support group could help with these different needs.",
+    markPoints: ["A food agency can publish practical guidance for the public about healthy food choices.", "Group members can share experience or encouragement that helps someone keep to their plan."],
+    markNotes: [{accept: ["a public campaign could explain how to choose a balanced meal"], notEnough: ["give everyone the same treatment plan"]}, {accept: ["members could share ways of managing a difficulty between meetings"], notEnough: ["the group gives advice"]}],
+    model: "A food agency could explain healthy choices in a public campaign. In a peer group, residents could discuss what makes their plan difficult and share ways to keep going.",
+    explain: "Link each kind of support to a specific need.", misconception: "Knowing what a plan recommends does not mean it is easy to follow.", hintCue: "Which residents need information, and which need help putting it into practice?" });
+  X("manage-team-plan", "4.3.2", "apply", "transfer", "f174/4.3.1.management#people", "C:M R:M A:L S:M", {
+    type: "written", stem: "A diabetes nurse learns that a patient now works nights. Their dietitian's meal plan assumes daytime work. Explain why the two professionals should discuss this change when reviewing the plan with the patient.",
+    markPoints: ["The nurse has relevant information about when the patient can eat.", "Sharing it lets the team agree a realistic plan with the patient and give consistent advice."],
+    markNotes: [{accept: ["the current meal times may clash with work or sleep"], notEnough: ["the patient has diabetes"]}, {accept: ["the dietitian can adjust the plan and the nurse can support the agreed changes"], notEnough: ["teamwork is good"]}],
+    model: "The shift change may make the original meal times difficult. If the nurse shares this information with the dietitian, they can agree suitable times with the patient and both support the same plan.",
+    explain: "Connect the information one professional holds to a decision the team can improve.", misconception: "A new work schedule alone does not show that the patient's nutrient requirements have changed.", hintCue: "What assumption in the existing plan has changed?" });
+  X("manage-dietitian", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which healthcare professional specialises in assessing nutrient needs and devising a therapeutic diet?",
+    accepted:["dietitian","dietician","registered dietitian","registered dietician","clinical dietitian"],model:"Dietitian",
+    explain:"A dietitian can assess intake and agree a nutritional plan as part of the clinical team.",misconception:"Peer support offers encouragement but does not replace specialist nutritional assessment.",hintCue:"Which professional specialises in dietary treatment?" });
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",
     [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is used to treat diabetes; it is not the general first step for managing fatty liver."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
