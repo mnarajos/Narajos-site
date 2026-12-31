@@ -548,7 +548,7 @@
     tolerance: 0,
     answerUnit: "%",
     model: "85%",
-    explain: "68 ÷ 80 × 100 = 85%. Count all recorded offers, including those that were not accepted.",
+    explain: "68 ÷ 80 × 100% = 85%. Count all recorded offers, including those that were not accepted.",
     misconception: "60 ÷ 80 measures acceptance among eligible patients, which answers a different question.",
     hintCue: "Which count includes everyone who received an offer?"
   });
