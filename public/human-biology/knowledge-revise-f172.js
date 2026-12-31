@@ -171,7 +171,7 @@
     correct: 60, tolerance: 0, answerUnit: "offspring", model: "60 offspring", explain: "Each homozygous genotype has probability ¼. Together they account for ½, so the expected total is 120 × ½ = 60.",
     misconception: "30 is the expected count for only one of the homozygous phenotypes.", hintCue: "How many of the four Punnett-square boxes contain two identical alleles?" });
   X("intermediate-parents", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
-    type: "written", stem: "In a flower cross, RR is red, RW pink and WW white. The offspring include both red and white plants. Deduce the genotypes of the two parents.",
+    type: "written", stem: "In a flower cross, RR is red, RW pink and WW white. The offspring include both red and white plants. Interpret the offspring colours to determine the parental genotypes.",
     markPoints: ["An RR offspring must receive R from both parents, and a WW offspring must receive W from both.", "Each parent must therefore carry both alleles, giving RW × RW."],
     markNotes: [{accept:["each parent supplied R in one offspring and W in another"],notEnough:["there are two colours"]},{accept:["both parents are heterozygous"],notEnough:["one red and one white parent"]}],
     model: "Both parents supplied R to the red offspring and W to the white offspring. Each parent must be RW.",
@@ -195,7 +195,7 @@
     model: "RW describes the parent. Its two alleles separate during gamete formation. Label the two possible gamete types R and W.",
     explain: "An intermediate phenotype does not create a new allele.", misconception: "A gamete carries one copy at this locus.", hintCue: "How many alleles of the gene enter one gamete?" });
   X("intermediate-square", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
-    type: "written", stem: "In a model, TT plants are tall, SS short and TS intermediate. Draw a Punnett square on paper for TS × TT. Give the expected phenotypes.",
+    type: "written", stem: "In a model, TT plants are tall, SS short and TS intermediate. Draw a Punnett square on paper for TS × TT. Describe the expected phenotypes.",
     markPoints: ["The TS parent contributes T or S and the TT parent contributes only T.", "The offspring are expected to be half TT (tall) and half TS (intermediate)."],
     markNotes: [{accept:["a correctly labelled two-cell or four-cell square"],notEnough:["TS shown as a gamete"]},{accept:["equal numbers expected in the tall and intermediate groups"],notEnough:["half tall and half short"]}],
     model: "Put T and S for the heterozygote along one edge. Put T for the tall parent on the other edge. The boxes contain TT and TS in equal proportions. No offspring can be SS.",
@@ -504,7 +504,7 @@
     model: "Each genotype contains both A and F. One copy of each is sufficient to show both dominant traits, even though the allele pairs differ.",
     explain: "Group by expressed trait when counting phenotypes.", misconception: "Sharing a phenotype does not require identical genotypes.", hintCue: "What does one copy of a dominant allele do here?" });
   X("cross-construct", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
-    type: "written", stem: "Cross AaFf with aaFF. The genes assort independently, with complete dominance at both. Draw a Punnett square on paper. Give the expected genotype and phenotype ratios, naming the groups in each.",
+    type: "written", stem: "Cross AaFf with aaFF. The genes assort independently, with complete dominance at both. Draw a Punnett square on paper. Calculate the expected genotype and phenotype ratios, labelling the groups in each.",
     markPoints: ["The AaFf parent makes AF, Af, aF and af. The aaFF parent makes only aF.", "The four equally likely offspring genotypes are AaFF, AaFf, aaFF and aaFf, giving 1:1:1:1.", "All show the dominant F trait. Half show the dominant A trait and half the recessive a trait, giving 1:1."],
     markNotes: [{accept: ["square with the parents' gametes on either axis"], notEnough: ["four boxes without the gametes"]},
       {accept: ["the four named genotypes in any order with equal probabilities"], notEnough: ["four genotypes without their proportions"]},
