@@ -14,7 +14,7 @@ Rules in brief:
 | Set | Questions | Mean C / R / A / S | High demand | Low demand | Jumps | Lessons with no question totalling 8+ |
 |---|---|---|---|---|---|---|
 | a1 Biological molecules | 256 | 1.5 / 1.4 / 2.0 / 1.5 | 16% | 49% | 51 | none |
-| a2 Cells | 300 | 1.6 / 1.4 / 2.0 / 1.6 | 17% | 42% | 72 | none |
+| a2 Cells | 303 | 1.6 / 1.4 / 2.0 / 1.6 | 17% | 41% | 72 | none |
 | a3 Exchange and transport | 377 | 1.6 / 1.4 / 2.0 / 1.7 | 18% | 33% | 76 | none |
 | a4 DNA, variation & diversity | 357 | 1.6 / 1.4 / 2.0 / 1.6 | 15% | 38% | 73 | none |
 | a5 Energy transfers | 321 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 38% | 71 | none |
