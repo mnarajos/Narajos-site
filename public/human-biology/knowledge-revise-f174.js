@@ -83,7 +83,7 @@
     model: "Potassium can pass into the water. Draining the potatoes discards that potassium even though cooking heat does not destroy the mineral.", explain: "Identify the destination as well as the change in the serving.",
     misconception: "Heat does not destroy potassium during cooking.", hintCue: "What was discarded after boiling?" });
   X("processing-can-heat", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
-    catchup: "1.2.processing", type: "written", stem: "A sealed can contains fruit and all its packing liquid. Explain why it might still contain less vitamin C after heat treatment.",
+    catchup: "1.2.processing", type: "written", stem: "Fruit is heated during canning. A cook says that serving the fruit with all its packing liquid provides all the original vitamin C. Assess the cook’s claim.",
     markPoints: ["Some vitamin C can be destroyed by heat.", "Eating the liquid recovers dissolved vitamin C that survives, but cannot restore what was destroyed."],
     markNotes: [{accept: ["heat can degrade the vitamin"], notEnough: ["the fruit changes"]},
       {accept: ["lost vitamin cannot be recovered merely by drinking the liquid"], notEnough: ["all the vitamin is in the liquid"]}],
