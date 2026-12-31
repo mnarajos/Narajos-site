@@ -1196,8 +1196,9 @@ try{
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/cardiac-cycle/");
  await navPage.locator("body:not(.booting)").waitFor();
- const cardiacPatterns=await navPage.locator("#legend .series-swatch line").evaluateAll(lines=>lines.map(line=>line.getAttribute("stroke-dasharray")));
- assert.deepEqual(cardiacPatterns,["7 4","none","1 4","9 3 2 3"]);
+ const cardiacPatterns=await navPage.locator("#more .line-picks .series-swatch line").evaluateAll(lines=>lines.map(line=>line.getAttribute("stroke-dasharray")));
+ assert.deepEqual(cardiacPatterns,["none","7 4","1 4","9 3 2 3"],"Each graph line keeps its own pattern beside its switch");
+ assert.deepEqual(await navPage.evaluate(()=>CARDIAC_TRACES.map(t=>t.label)),["Aorta","Ventricle","Atrium","Volume"],"Each line is named on the graph");
  const cycleSlider=navPage.getByRole("slider",{name:"Position in the cycle"});
  assert.equal(await navPage.locator("#sound-flash").textContent(),"","No heart sound should appear before the first valve event");
  await cycleSlider.press("End");
@@ -1253,7 +1254,9 @@ try{
  assert(await navPage.locator("#e-avn").isVisible(),"Conduction controls must show in the conduction view");
  assert(await navPage.locator("#e-block").locator("xpath=ancestor::label").isHidden(),"OCR names four abnormal rhythms; heart block is not one");
  await navPage.locator('button[data-scene="mech"]').click();
- assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.locator('[data-focus="0"]').isVisible(),"Cardiac cycle controls must return after visiting conduction");
+ assert(await navPage.locator("#t-flow").isHidden(),"Display settings start folded");await navPage.locator("#more summary").first().click();
+ assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Opening the settings shows the display switches");
  // OCR "Reading ECG traces" tab: one trace on screen with the question; answers are checked with feedback.
  assert(await navPage.locator('.tab[data-scene="read"]').isVisible());
  await navPage.locator('.tab[data-scene="read"]').click();

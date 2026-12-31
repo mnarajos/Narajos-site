@@ -2956,6 +2956,19 @@ Gene-therapy placement reconciliation: in `/human-biology/#catchup/f172/a4`, `ge
 
 Inspected these worked steps and surrounding explanations at 320 px, the study chart at 768 px, and the vessel and pulse-oximetry figures at 1280 px on the PR #198 branch. Advanced using the page's existing controls; no source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
 
+### F170 and F171 respiratory measurement diagrams, PR #442
+
+| Source and context | Outcome and evidence |
+| --- | --- |
+| `public/human-biology/peak-flow-method.svg` in F170 2.2.3, F171 4.1 (two uses) and F171 a4/1 | **Updated and verified, P2.** Pupils follow the outward blow through the meter and use the highest acceptable reading. The embedded description formerly referred to a repeat-blow symbol that is absent. It now identifies the written instruction. Enlarged the instruction labels from 15 to 16 SVG units. Keep static for method recall. |
+| `public/human-biology/f171-expired-volume-time.svg` in F171 4.1, worked comparison | **Updated and verified, P2.** At one second A reaches 1.5 L and B reaches 1 L. Their equal initial slopes depict equal peak flows. A pupil could mistake a higher volume for a higher maximum flow. Enlarged the axis labels, ticks and legend and moved the rotated title inward. The continuous and dashed curves distinguish the cases in grayscale. Keep static for comparing slopes and reading values. |
+
+Compared the five lesson placements on main `c8c2b248` and with the candidate assets at 320, 390, 768 and 1280 CSS px in both themes. Read the F171 measurement explanation and question and inspected the phone and desktop figures with their captions. At 320 px the figures display at 248 px wide, giving the 16-unit labels a displayed size of about 14.2 px. The plotted paths, one-second values and assessment content are preserved. The course register maps these distinctions to F171 4.1-r06 and 4.1-r08. Native zoom and manual screen-reader checks remain open.
+
+Historical KS3 and assessment follow-ups merged into this branch are preserved at `739f6cef`. The cumulative inventory in #485 carries the later source-specific outcomes.
+
+**F170 mitosis Challenge, reviewed — no change.** The site-authored `public/assets/practice-diagrams/mitosis-cell.svg` from #1141 supplies `cell-stage-anaphase` in section 1.1.5 (course register 1.1.5-r07). A pupil must notice two separated groups with their pointed ends facing opposite poles. The clear equator distinguishes this arrangement from alignment at metaphase; there are no new nuclei or cleavage furrow. The accessible alternative gives the same spatial evidence while leaving the stage to the pupil. Inspected the current Challenge on main `c8c2b248` using a saved-question session, including the unlabelled drawing, choices and grayscale rendering. Keyboard choice and correct explanatory feedback passed at 320/390/768/1280 px in both themes with no page overflow. Keep static for this identification question. The snapshot shows position; the post-answer explanation supplies movement. Physical-device and manual screen-reader checks remain open.
+
 ## Human Biology tissue and infection worked-model reuse
 
 | Source and instructional context | Outcome |
@@ -2965,6 +2978,17 @@ Inspected these worked steps and surrounding explanations at 320 px, the study c
 | `f171-tick-bacterium.svg`, `/human-biology/#catchup/f171/1.3.1.bacteria`, worked steps 1–2 | Reviewed — no change in these reuses. Separate shapes and labels identify the vector and bacterium, and the text says not every tick carries it. The accompanying credited photograph is outside the diagram audit. |
 
 Inspected the listed worked states and captions at 320 px and the myelin view at 1280 px on the PR #198 branch; checked full phone page views to distinguish capture cropping from actual clipping. Used the existing page controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+### F171 sleep-study and vaccination comparisons, PR #440
+
+| Source in `public/human-biology/` | Student-facing purpose and outcome |
+| --- | --- |
+| `f171-sleep-study-bars.svg` | **Updated and verified.** Compare fictional group means of 35 and 15 minutes on one scale. The observed difference of 20 minutes alone cannot establish a workshop effect. Enlarged category labels, scale and values. |
+| `f171-sleep-study-confounding.svg` | **Updated and verified.** Trace how motivation could influence attendance and changes to routine. The larger caveat calls the arrows possible links. Their directions and the explanation of confounding are preserved. |
+| `f171-vaccine-delivery.svg` | **Updated and verified.** Compare two forms of instruction delivery with direct supply of a selected antigen. Enlarged the explanations and kept a gap after the subunit arrow. |
+| `f171-vaccine-organisms.svg` | **Updated and verified.** Compare the inactivated organism, weakened organism and inactivated toxin. The two organism rows distinguish replication explicitly and the toxoid has its own label and shape. Enlarged the explanations. |
+
+Compared all twelve visible placements in F171 a5, a5/1, 3.2.2 and 3.2.2/1, /2 and /4 on main `c8c2b248` and with the candidates, at 320/390/768/1280 px in light and dark. Inspected the captions, adjacent learning context, axes, branch and arrow destinations and multi-line text. The 16-unit labels display at about 14.2 CSS px at 320 px. Every text box fits its viewBox. All four diagrams are best kept static for comparison. The two historical screening alternative-text edits are already on main via #889. Manual screen-reader and native zoom checks remain open.
 
 ## Human Biology nervous-system and baseline worked-model reuse
 

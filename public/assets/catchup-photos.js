@@ -139,7 +139,7 @@ const photos = {
   "water-birds-crowding": ["", "", "author", 960, 830,
     "Swans, a brown young swan and many gulls crowd together on dark water. Several gulls have their wings raised, and one is flying."],
   "infrared-camera-and-screen": ["", "", "author", 720, 780,
-    "A black box camera is fixed above a large screen. The screen shows two people waving. Their faces are red and pink, their clothes are green and yellow, and the background is deep blue."],
+    "A black box camera is fixed above a large screen. The screen shows two people waving. Their faces are red and pink, their clothes are green and yellow, and the background is deep blue. Two blue circles are on the chest of the person on the right."],
   "root-tip-cells-mitosis-stages": ["", "", "author", 960, 1280,
     "Rows of cells in a stained root tip, seen through a light microscope. Most cells have a round, dark blue nucleus. In a few cells there are dark chromosomes in place of a round nucleus."],
   "browned-avocado-slices": ["", "", "author", 960, 720,

@@ -696,4 +696,169 @@
     "A segment has been lost or moved",
     [["A whole chromosome has been gained", "The total is still 46."], ["One base has been substituted", "One base is too small to see."], ["The cell is a normal gamete", "A gamete has 23."]],
     "Band patterns and length show changes in structure even when the number is 46.", "Compare the pair.");
+
+  // ------------------------------------------------ Genetic testing, split into three lessons (30 Dec)
+  const GT = "f172/a3#tests", GK = "f172/a3#kinds", GTM = "f172/a3#timing", GC = "f172/a3#consent", GP = "f172/a3#privacy";
+  C("t3-gt-variant", "3.1.2", "warmup", GT, "What is a genetic variant?",
+    "A difference in the DNA sequence",
+    [["A type of white blood cell", "A variant is a difference in DNA."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A variant is not a treatment."]],
+    "A variant is a difference in the DNA sequence.", "Think about DNA.");
+  C("t3-gt-wider", "3.1.2", "core", GT, "Which test checks more of the DNA?",
+    "A test surveying a large region",
+    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests differ in how much they cover."]],
+    "A test that surveys a larger region checks more of the DNA.", "One test is targeted.");
+  C("t3-gt-effect", "3.1.2", "core", GT, "A test finds a variant. What may still be unknown?",
+    "What effect it will have on health",
+    [["Whether the person has any DNA at all", "A variant was found in their DNA."], ["Which person the sample was taken from", "Samples are labelled."], ["Whether the test looked at DNA or not", "The test found a DNA variant."]],
+    "A variant may be found before its effect is known.", "Finding it is not the same as understanding it.");
+  C("t3-gt-outside", "3.1.2", "core", GT, "Why can a negative result for one variant not rule out others?",
+    "Other variants were not tested",
+    [["The test changes the person's DNA", "A test does not change DNA."], ["A negative result means the test failed", "A negative result is still a result."], ["Variants disappear after they are tested", "Testing does not remove variants."]],
+    "The test reports only on what it looked for.", "What was looked for?");
+  C("t3-gt-other", "3.1.2", "apply", GT, "A test for variant A is negative. What does it show about variant B, which was not tested?",
+    "Nothing, as it was not tested",
+    [["Variant B is also absent from the sample", "It was not looked for."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
+    "A result applies only to what was tested.", "Was B checked?");
+  C("t3-gt-new", "3.1.2", "apply", GT, "A test finds a variant whose effect has not been studied. What is the safest conclusion?",
+    "Its effect is not yet known",
+    [["It is certain to cause a disorder", "Its effect has not been studied."], ["It is certain to be harmless", "Its effect has not been studied."], ["The person has no gene at that place", "A variant is a version of the sequence."]],
+    "Without evidence, the effect of the variant is uncertain.", "What has not been done yet?");
+  C("t3-gt-targeted", "3.1.2", "core", GT, "A test looks for selected variants. What does its result tell you about?",
+    "Only the variants it looked for",
+    [["Every gene in the person's body", "Only selected variants were checked."], ["Every variant in all of the genes", "Only selected variants were checked."], ["The DNA of all the person's relatives", "It tests one person's sample."]],
+    "A targeted test reports on the selected variants.", "The word selected matters.");
+  C("t3-gt-wide-finds", "3.1.2", "apply", GT, "One test looks only for variant A. Another surveys the whole gene. Why might only the second find a change?",
+    "It can find variants besides A",
+    [["The person's DNA changed overnight", "The difference is in what each test covers."], ["The first test always gives wrong results", "It can be correct about variant A."], ["A larger test adds variants to the DNA", "A test does not add variants."]],
+    "A wider test can find changes that a targeted test does not look for.", "Compare what each test covers.");
+  C("t3-gk-karyotype", "3.1.2", "warmup", GK, "What does a karyotype show?",
+    "The number and structure of chromosomes",
+    [["The order of every base in one of the genes", "A karyotype cannot show single bases."], ["The amount of one enzyme found in the blood", "That is a biochemical test."], ["The ancestors a person is likely to have had", "That is an ancestry test."]],
+    "A karyotype shows whole chromosomes.", "Think about what can be seen with a microscope.");
+  C("t3-gk-diagnostic", "3.2.1", "core", GK, "What is a diagnostic test for?",
+    "To confirm or rule out a condition",
+    [["To estimate where a person's ancestors lived", "That is an ancestry test."], ["To change a faulty gene in the body cells", "A test does not change genes."], ["To count the different cells in the blood", "That is a blood count."]],
+    "A diagnostic test confirms or rules out a condition.", "Diagnosis means finding out.");
+  C("t3-gk-ancestry", "3.2.1", "core", GK, "What does an ancestry test estimate?",
+    "Where a person's ancestors came from",
+    [["Whether a person has a condition at present", "Ancestry tests are not health tests."], ["How many years a person is likely to live", "A genetic ancestry test does not estimate this."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
+    "Ancestry tests estimate where ancestors came from.", "The word ancestry means family origins.");
+  C("t3-gk-low", "3.2.2", "apply", GTM, "A screening result shows a low chance of a condition. What does this mean?",
+    "It is unlikely but not ruled out",
+    [["The condition is completely ruled out", "Screening does not give a definite answer."], ["The condition is confirmed to be present", "A low chance does not confirm it."], ["The test must be repeated every single week", "Screening does not require this."]],
+    "Screening estimates a chance, so a low chance is not certainty.", "Screening gives a chance.");
+  C("t3-gk-dna", "3.1.2", "core", GK, "Which type of test looks at the DNA itself?",
+    "A molecular test",
+    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "That is not a genetic test."], ["A lung volume test", "That is not a genetic test."]],
+    "Molecular tests look at DNA.", "DNA is a molecule.");
+  C("t3-gc-consent", "3.3.1", "warmup", GC, "What is informed consent?",
+    "Agreeing to a test after understanding it",
+    [["Being made to have a test by your own doctor", "Consent must be a free choice."], ["Having a test without being told anything about it", "The person must understand first."], ["A relative agreeing in place of a capable adult", "The adult decides for themselves."]],
+    "Informed consent means understanding the test and then agreeing.", "Both words matter.");
+  C("t3-gc-decides", "3.1.1", "core", GC, "Who decides whether an adult has a genetic test?",
+    "The adult being tested",
+    [["The genetic counsellor", "The counsellor informs and supports."], ["The person's employer", "An employer does not decide."], ["An insurance company", "An insurer does not decide."]],
+    "The person decides what to do.", "Whose test is it?");
+  C("t3-gc-private", "3.3.1", "core", GP, "What does confidentiality mean for a genetic result?",
+    "It is shared only with consent",
+    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer has no right to it."]],
+    "Confidential results are shared only with consent.", "Think about who may see it.");
+  C("t3-gc-family", "3.1.1", "core", GC, "How might a counsellor assess the chance of inheriting a condition?",
+    "Using family history and a family tree",
+    [["Using the person's blood pressure and pulse rate", "These do not show inheritance."], ["Using the person's height and mass on one day", "These do not show inheritance."], ["Using a test of how much air the lungs can hold", "This does not show inheritance."]],
+    "Family history and family trees help to assess risk.", "Inheritance runs in families.");
+  C("t3-gc-before", "3.1.1", "apply", GC, "Why might someone want counselling before a genetic test?",
+    "To decide whether to have it",
+    [["To change what the result will be", "Counselling cannot change a result."], ["To stop their relatives being tested", "Relatives make their own choices."], ["To choose which genes to inherit", "Genes are already inherited."]],
+    "Counselling before a test helps the person decide.", "The test has not happened yet.");
+  C("t3-gc-after", "3.1.1", "apply", GC, "Why might someone want counselling after a genetic test?",
+    "To understand what the result means",
+    [["To remove the variant from their cells", "Counselling does not change DNA."], ["To make the result of the test disappear", "The result stays the same."], ["To agree to the sample being taken", "The sample has already been taken."]],
+    "Counselling after a test helps to explain the result.", "The result is now known.");
+  C("t3-gc-database", "3.3.2", "core", GP, "Which is a concern about storing DNA information on a database?",
+    "The privacy of the stored data",
+    [["It causes new mutations in people", "Storing data does not change DNA."], ["It makes the people listed on it ill", "Storing data does not cause illness."], ["It removes genes from their cells", "Storing data does not remove genes."]],
+    "Stored genetic data raise concerns about privacy.", "Who might see the data?");
+  C("t3-gc-employer", "3.3.2", "apply", GP, "Why might people worry about employers seeing their genetic results?",
+    "They could be treated unfairly",
+    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Genes are not lost."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
+    "This could lead to discrimination.", "Think about job decisions.");
+
+  // ------------------------------------------------ Gene therapy, split into three lessons (31 Dec)
+  C("t4-off", "4.1", "core", "f172/a4#ways", "Which defect could be treated by turning a gene off?",
+    "A gene that makes a harmful protein",
+    [["A gene that is missing from the cell", "A missing gene cannot be turned off."], ["A gene that makes too little protein", "This needs more expression, not less."], ["A gene that is already working normally", "A healthy gene is not turned off to treat a defect."]],
+    "Turning a gene off stops its protein being made.", "Which protein would you want less of?");
+  C("t4-replace", "4.1", "core", "f172/a4#ways", "A gene does not work, so a needed protein is missing. Which approach could help?",
+    "Adding a working copy of the gene",
+    [["Turning off the working copies of the gene", "The protein would still be missing."], ["Removing all of the DNA from the cell", "The cell needs its DNA."], ["Adding more copies of the faulty gene", "Faulty copies would not make the protein."]],
+    "A working copy can be used to make the missing protein.", "What does the cell lack?");
+  C("t4-immune", "4.1", "core", "f172/a4#ways", "Some gene therapies change cells of the immune system. What are the changed cells trained to do?",
+    "Recognise diseased cells",
+    [["Carry more oxygen", "Red blood cells carry oxygen."], ["Digest food molecules", "Digestive enzymes do this."], ["Produce new gametes", "Gametes are made in the ovaries and testes."]],
+    "The changed immune cells recognise diseased cells, such as cancer cells.", "What does the immune system usually do?");
+  C("t4-reach", "4.1", "apply", "f172/a4#worked", "A gene enters many target cells, but none of them uses it. What is the likely result?",
+    "No new protein is made",
+    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "This is not what the evidence shows."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
+    "A gene must be expressed before its protein is made.", "What does expression mean?");
+  C("t4-target", "4.1", "core", "f172/a4#worked", "What are the target cells in gene therapy?",
+    "The cells that the treatment aims to change",
+    [["Every one of the cells in the patient's body", "Only some cells are treated."], ["The cells of the scientist who makes the gene", "The patient's cells are treated."], ["The virus particles that carry the new gene", "A virus is a vector, not a target cell."]],
+    "The target cells are the ones the treatment aims to change.", "What is a target?");
+  C("t4-vector", "4.1", "warmup", "f172/a4#vectors", "What does a vector do in gene therapy?",
+    "Carries a gene into cells",
+    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "This is not part of gene therapy."]],
+    "A vector carries a gene into cells.", "Think of something that carries.");
+  C("t4-virus", "4.1", "core", "f172/a4#vectors", "Why are viruses useful as vectors?",
+    "They naturally enter cells",
+    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses do not do this."]],
+    "Viruses naturally enter cells and deliver genetic material.", "What does a virus do when it infects?");
+  C("t4-safe", "4.1", "core", "f172/a4#vectors", "Why is a virus changed before it is used as a vector?",
+    "So that it does not cause disease",
+    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "The size is not the reason."], ["So that it no longer carries genes", "It must carry the gene."]],
+    "The virus must carry the gene without making the patient ill.", "What do viruses often cause?");
+  C("t4-insitu", "4.1", "core", "f172/a4#delivery", "What happens in in situ gene therapy?",
+    "The gene is put into the affected tissue",
+    [["Cells are removed and then treated in a dish", "That is ex vivo therapy."], ["The gene is given to bacteria in a laboratory", "That is genetic engineering."], ["The gene is put into a fertilised egg", "That would be a germline change."]],
+    "In situ therapy puts the gene directly into the affected tissue.", "In situ means in its place.");
+  C("t4-germ", "4.1", "core", "f172/a4#germline", "Which cells would be changed in germline editing?",
+    "Eggs, sperm or embryos",
+    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "These are not germline cells."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
+    "Germline cells can pass changes on to children.", "Which cells pass on genes?");
+  C("t4-somatic", "4.1", "apply", "f172/a4#germline", "A patient's liver cells receive a new gene. What will her children inherit?",
+    "None of the new gene copies",
+    [["All of the new gene copies", "Liver cells do not make eggs."], ["Half of the new gene copies", "Liver cells do not make eggs."], ["One new copy in every cell", "The change is only in her liver cells."]],
+    "Liver cells are somatic, so the change is not inherited.", "Do liver cells make gametes?");
+  C("t4-ge", "4.2", "warmup", "f172/a4#engineering", "What is genetic engineering?",
+    "Moving a gene into another organism",
+    [["Looking at chromosomes with a microscope", "That is a way to study chromosomes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
+    "Genetic engineering can move a gene into another organism to make a product.", "What is moved?");
+  C("t4-insulin", "4.2", "core", "f172/a4#engineering", "Why are bacteria given the human insulin gene?",
+    "To make human insulin",
+    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "The insulin gene codes for insulin."]],
+    "The bacteria use the gene to make human insulin, which is used as a medicine.", "What does the gene code for?");
+  C("t4-compare", "4.2", "apply", "f172/a4#engineering", "Which statement describes gene therapy rather than making a product in bacteria?",
+    "The patient's own cells are changed",
+    [["The bacteria are grown in a large tank", "This describes making a product."], ["The product is collected and purified", "This describes making a product."], ["The human gene is put into bacteria", "This describes making a product."]],
+    "Gene therapy changes gene activity in the patient's own cells.", "Whose cells change?");
+  C("t4-cut", "4.2", "core", "f172/a4#crispr", "In CRISPR, what does the enzyme do?",
+    "Cuts DNA at a chosen place",
+    [["Copies every gene in the cell", "The enzyme cuts DNA."], ["Carries glucose into the cell", "The enzyme acts on DNA."], ["Makes proteins from amino acids", "Ribosomes do this."]],
+    "An enzyme cuts the DNA at the chosen sequence.", "A tool for editing must first do this.");
+  C("t4-repair", "4.2", "core", "f172/a4#crispr", "After CRISPR cuts the DNA, what can change the gene?",
+    "The cell repairing the cut",
+    [["The cell losing its nucleus", "This does not happen in CRISPR."], ["The guide leaving the body", "The change happens at the cut."], ["The virus making new cells", "Viruses do not make cells."]],
+    "The cell repairs the cut, and this can change the gene.", "What happens to a break in DNA?");
+  C("t4-offtarget", "4.2", "core", "f172/a4#crispr", "What is an off-target effect?",
+    "A cut at the wrong place in the DNA",
+    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "This is not about results."]],
+    "The enzyme can cut DNA at a place that was not chosen.", "Off-target means away from the target.");
+  C("t4-consent", "4.2", "apply", "f172/a4#crispr", "Why does editing embryos raise ethical concerns?",
+    "Future generations cannot consent",
+    [["Embryos do not contain any DNA", "Embryos contain DNA."], ["Edited genes are never inherited", "Changes to an embryo can be inherited."], ["Scientists cannot see an embryo", "Embryos can be seen with a microscope."]],
+    "The change could be inherited by people who could not agree to it.", "Who else is affected?");
+  C("t4-order", "4.2", "apply", "f172/a4#crispr", "Which step comes first in CRISPR editing?",
+    "The guide finds the sequence",
+    [["The cell repairs the cut DNA", "This happens after the cut."], ["The enzyme cuts both strands", "The sequence must be found first."], ["The gene has been changed", "This is the result."]],
+    "The guide finds the sequence, the enzyme cuts, then the cell repairs the DNA.", "What must happen before a cut?");
 })();
