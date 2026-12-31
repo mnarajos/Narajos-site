@@ -151,21 +151,33 @@ try {
   await page.clock.fastForward(11000);
   assert.equal(await page.locator("[data-reteach], [data-help-text], [data-action=help]").count(), 0, "Hint then success cancels delayed Help and removes inline teaching");
   assert(await page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true }).isVisible(), "Learn route remains available");
-  const nextChallenge = page.getByRole("link", { name: "Continue to vesicle directions challenge" });
-  assert.match(await nextChallenge.getAttribute("href"), /challenge\/f170\/f170-vesicle-directions/);
-  assert(await nextChallenge.evaluate(el => el.classList.contains("primary")), "Continue remains prominent after success");
+  const nextQuestion = page.getByRole("link", {name: "Continue", exact: true});
+  assert.equal(await nextQuestion.getAttribute("href"), "#q5", "old q4 progress continues into the new questions");
   await page.reload();
   await page.clock.fastForward(11000);
   assert(await page.getByRole("radio").nth(1).isChecked(), "successful answer is restored");
   assert.match(await page.locator("[data-result]").innerText(), /exocytosis/i, "successful feedback is restored");
   assert.equal(await page.locator("[data-reteach], [data-help-text], [data-action=help]").count(), 0, "restoring success does not recreate Help or inline teaching");
-  assert(await nextChallenge.evaluate(el => el.classList.contains("primary")), "Continue remains prominent after restoration");
+  assert(await nextQuestion.evaluate(el => el.classList.contains("primary")), "Continue remains prominent after restoration");
   assert(await page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true }).isVisible(), "Learn route remains available after restoration");
   await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
   await page.clock.fastForward(11000);
   assert.equal(await page.locator("[data-reteach], [data-help-text], [data-action=help]").count(), 0, "opening Hint after restored success does not recreate delayed Help");
-  await nextChallenge.focus();
-  assert(await nextChallenge.evaluate(el => document.activeElement === el), "final next action is keyboard reachable");
+  await nextQuestion.focus();
+  assert(await nextQuestion.evaluate(el => document.activeElement === el), "final next action is keyboard reachable");
+  for (let n = 5; n <= 10; n++) {
+    await nextQuestion.press("Enter");
+    await page.getByRole("heading", {name: new RegExp("^" + n + "[.] ")}).waitFor();
+    if (n <= 8) await page.locator('img[src$="f170-membrane-transfer.svg"]').waitFor();
+    assert.equal(await page.locator("[data-result]").count(), 0);
+    const response = page.getByRole("textbox");
+    await response.fill("My independent response for question " + n);
+    await page.reload();
+    assert.equal(await response.inputValue(), "My independent response for question " + n);
+    await page.getByRole("button", {name: "Review answer"}).press("Enter");
+    assert.match(await page.locator("[data-result]").innerText(), /self-review/);
+  }
+  assert.match(await page.getByRole("link", {name: "Continue to vesicle directions challenge"}).getAttribute("href"), /f170-vesicle-directions/);
   assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), oldWork, "existing saved lessons remain intact");
   assert.deepEqual(errors, []);
   await page.close();
@@ -208,7 +220,10 @@ try {
     await capture.goto(url + "#q4");
     await capture.getByRole("radio").nth(1).check();
     await capture.getByRole("button", { name: "Check", exact: true }).click();
-    await capture.getByRole("link", { name: "Continue to vesicle directions challenge" }).waitFor();
+    await capture.getByRole("link", {name: "Continue", exact: true}).click();
+    const figure = capture.locator('img[src$="f170-membrane-transfer.svg"]');
+    await figure.screenshot({path: "/tmp/hb-membrane-transfer-" + width + ".png"});
+    assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     await capture.screenshot({ path: `/tmp/narajos-membrane-components-${name}-final.png`, fullPage: true });
     await capture.close();
   }

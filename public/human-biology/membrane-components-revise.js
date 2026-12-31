@@ -61,6 +61,88 @@
       help: 'The second answer fits. In exocytosis the vesicle membrane fuses with the surface, opening the lumen to the outside without the protein crossing the lipid core.',
       reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic (water-repelling) core.',
       image: '/human-biology/f170-vesicle-traffic.svg', alt: 'Endocytosis encloses outside material in a vesicle; exocytosis fuses a vesicle with the surface and releases material outside.'
+    },
+    {
+      title: "5. Read the cross-section",
+      type: "written",
+      prompt: "Name the structure bracketed at E. Explain why its heads face the watery regions on both sides.",
+      points: ["E spans the phospholipid bilayer.", "The hydrophilic heads interact with water. The hydrophobic tails face inwards."],
+      model: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
+      hint: "Does the bracket span one row or two?",
+      words: [],
+      help: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
+      reteach: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section.",
+      transferFigure: true
+    },
+    {
+      title: "6. Locate the small molecule",
+      type: "written",
+      prompt: "Identify A and describe its position relative to the phospholipids.",
+      points: ["A represents cholesterol.", "Its ring region lies among the tails, with its small polar end near the heads."],
+      model: "A is cholesterol. The ring region fits between phospholipid tails and the small polar end lies near the heads.",
+      hint: "Compare the small molecule with the surrounding lipids.",
+      words: [],
+      help: "A is cholesterol. The ring region fits between phospholipid tails and the small polar end lies near the heads.",
+      reteach: "A is cholesterol. The ring region fits between phospholipid tails and the small polar end lies near the heads.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section.",
+      transferFigure: true
+    },
+    {
+      title: "7. Compare two proteins",
+      type: "written",
+      prompt: "Classify B and C as intrinsic or extrinsic proteins. Give visible evidence for each identification.",
+      points: ["B is intrinsic (integral) and spans the bilayer in this example.", "C is extrinsic (peripheral) and attached at the cytoplasmic surface."],
+      model: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
+      hint: "Trace each protein relative to the two rows of heads.",
+      words: [],
+      help: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
+      reteach: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section.",
+      transferFigure: true
+    },
+    {
+      title: "8. Identify the branched structure",
+      type: "written",
+      prompt: "Name the membrane component at D and describe the evidence for your identification.",
+      points: ["D is a glycoprotein.", "A branched carbohydrate chain is attached to the protein and projects outside the cell."],
+      model: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
+      hint: "Follow the branched chain to the molecule that anchors it.",
+      words: [],
+      help: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
+      reteach: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section.",
+      transferFigure: true
+    },
+    {
+      title: "9. Explain selective passage",
+      type: "written",
+      prompt: "Oxygen crosses a phospholipid bilayer readily. Sodium ions cross much more slowly when no channels are present. Explain this difference.",
+      points: ["Oxygen is small and non-polar, so it can pass through the lipid interior.", "A charged sodium ion does not readily enter the hydrophobic interior. A suitable channel can provide a route."],
+      model: "Oxygen can dissolve in the hydrophobic core and diffuse through it. Sodium ions are charged and normally need a suitable transport protein to cross readily.",
+      hint: "How do the two particles interact with the interior of the bilayer?",
+      words: [],
+      help: "Oxygen can dissolve in the hydrophobic core and diffuse through it. Sodium ions are charged and normally need a suitable transport protein to cross readily.",
+      reteach: "Oxygen can dissolve in the hydrophobic core and diffuse through it. Sodium ions are charged and normally need a suitable transport protein to cross readily.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section."
+    },
+    {
+      title: "10. Interpret a recognition test",
+      type: "written",
+      prompt: "A probe binds to a particular sugar sequence on a cell surface. After the exposed carbohydrate chains are removed, binding falls. Explain what the result supports and one limit of that conclusion.",
+      points: ["The exposed carbohydrates contributed to the recognition site.", "This result alone cannot distinguish a chain attached to a protein from one attached to a lipid."],
+      model: "The reduced binding supports a role for the exposed sugar sequence in recognition. Both glycoproteins and glycolipids can bear carbohydrate chains, so the test alone does not identify the anchor.",
+      hint: "Which membrane components can expose a carbohydrate chain?",
+      words: [],
+      help: "The reduced binding supports a role for the exposed sugar sequence in recognition. Both glycoproteins and glycolipids can bear carbohydrate chains, so the test alone does not identify the anchor.",
+      reteach: "The reduced binding supports a role for the exposed sugar sequence in recognition. Both glycoproteins and glycolipids can bear carbohydrate chains, so the test alone does not identify the anchor.",
+      image: "/human-biology/f170-membrane-labelled.svg",
+      alt: "Teaching diagram of membrane components labelled in a cross-section."
     }
   ];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -71,13 +153,16 @@
     });
     return '<div data-hint-text tabindex="-1" class="word-help"><p><strong>Hint:</strong> ' + cue + '</p>' + q.words.map((word, n) => '<p id="word-' + n + '" hidden><strong>' + esc(word[0]) + ':</strong> ' + esc(word[1]) + '</p>').join('') + '</div>';
   }
-  function index() { const match = /^#q([1-4])$/.exec(location.hash); return match ? Number(match[1]) - 1 : 0; }
+  function index() { const match = /^#q([1-9]\d*)$/.exec(location.hash);
+    const number = match ? Number(match[1]) : 0;
+    return number >= 1 && number <= questions.length ? number - 1 : 0; }
   function record(i) { return state['q' + (i + 1)] ||= {}; }
   let timer;
   function render(focus) {
     clearTimeout(timer);
     const i = index(), q = questions[i], r = record(i);
     const hasHelp = r.hintAt && Date.now() - r.hintAt >= 10000;
+    const diagram = q.transferFigure ? '<img src="/human-biology/f170-membrane-transfer.svg" width="380" height="228" alt="A points to a small group of rings among tails. B passes through both rows of heads. C sits on B on the inner surface. D points to an embedded shape with a branched chain outside. E brackets both rows.">' : '';
     const choices = q.type === 'choice' ? q.options.map((option, n) => '<label class="option"><input type="radio" name="answer" value="' + n + '"' + (r.answer === n ? ' checked' : '') + '> ' + esc(option) + '</label>').join('') : '<textarea name="answer" rows="6" maxlength="3000" aria-label="Your explanation">' + esc(r.answer || '') + '</textarea>';
     const table = q.table ? '<div class="membrane-table-scroll" role="region" tabindex="0" aria-label="Scrollable membrane measurements table"><table><caption>Fictional membrane measurements at 37 °C</caption><thead><tr><th scope="col">Membrane</th><th scope="col">Tracer leakage (units/min)</th><th scope="col">Lateral lipid mobility (relative units)</th></tr></thead><tbody><tr><th scope="row">Lower cholesterol</th><td>8</td><td>10</td></tr><tr><th scope="row">Higher cholesterol</th><td>3</td><td>6</td></tr></tbody></table></div>' : '';
     let feedback = '';
@@ -94,8 +179,8 @@
     const offerReteach = !checkedCorrect && (r.needsReteach || r.helpOpen ||
       (q.type === 'choice' && Number.isInteger(r.checked) && r.checked !== q.answer));
     const teachingLabel = offerReteach ? 'Reteach' : 'Learn: revisit this idea';
-    const next = canContinue ? (i < 3 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity.</p><a class="button primary" href="/human-biology/#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Continue to vesicle directions challenge</a>') : '';
-    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (!checkedCorrect && hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Show answer</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (!checkedCorrect && r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + (!checkedCorrect ? '<details data-reteach><summary>' + teachingLabel + '</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' : '') + feedback + '<div class="actions" data-next>' + next + '</div></form>';
+    const next = canContinue ? (i < questions.length - 1 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity.</p><a class="button primary" href="/human-biology/#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Continue to vesicle directions challenge</a>') : '';
+    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + diagram + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (!checkedCorrect && hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Show answer</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (!checkedCorrect && r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + (!checkedCorrect ? '<details data-reteach><summary>' + teachingLabel + '</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' : '') + feedback + '<div class="actions" data-next>' + next + '</div></form>';
     if (!checkedCorrect && r.hintAt && !hasHelp && !r.helpOpen) timer = setTimeout(() => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'button quiet'; button.dataset.action = 'help';
