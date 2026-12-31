@@ -1,3 +1,4 @@
+import "./check-option-order.mjs";
 import "./check-assessment-integrity.mjs";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";

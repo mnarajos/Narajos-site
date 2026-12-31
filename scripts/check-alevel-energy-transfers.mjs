@@ -28,7 +28,6 @@ try {
   await host.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await host.locator('.osm-feedback').innerText(),/Not quite/i);
   assert.equal(await host.getByRole('link',{name:'Reteach',exact:true}).count(),0,'incorrect feedback does not duplicate inline Reteach');
-  await host.getByRole('button',{name:'Try again'}).press('Enter');
   assert(await wrong.isChecked(),'retry keeps the response');
   await host.getByRole('radio',{name:'Into the thylakoid space'}).check();
   await host.getByRole('button',{name:'Check answer'}).press('Enter');

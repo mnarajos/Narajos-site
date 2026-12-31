@@ -185,11 +185,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /4\.0%/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Returning does not replay the celebration");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "restoring feedback retains a single continuation");
-    await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert.equal(await answer.inputValue(), "+4%", "Try again preserves the response");
-    assert(await answer.evaluate(el => el === document.activeElement));
-    assert.equal((await feedback.innerText()).trim(), "");
-    assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "Try again restores the Help continuation");
+    assert.equal(await pilot.getByRole("button", { name: "Try again" }).count(), 0, "a right answer leads on, never back");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
@@ -278,9 +274,6 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await text.inputValue(), "A response kept in memory.");
     assert.match(await host.locator(".osm-hints").innerText(), /Help:/);
     assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
-    await host.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert.equal(await text.inputValue(), "A response kept in memory.");
-    assert.equal((await host.locator(".osm-feedback").innerText()).trim(), "");
     await blocked.clock.resume();
     await host.locator(".osm-teaching summary").press("Enter");
     assert.equal(await text.inputValue(), "A response kept in memory.");
