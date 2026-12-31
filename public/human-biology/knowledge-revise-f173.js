@@ -423,7 +423,7 @@
     correct: 24.7, tolerance: 0.001, answerUnit: "°C", model: "24.7 °C.",
     explain: "The thermometer reads 0.4 °C high. Subtract 0.4 from 25.1 to obtain 24.7 °C.", misconception: "Adding the offset would increase the original error.", hintCue: "Decide which reading is higher in the reference bath." });
   X("errors-unexplained", "5.1.2", "apply", "transfer", "f173/5.1.errors#errors", "C:M R:M A:M S:M", {
-    type: "written", stem: "One of five readings is unexpectedly low. The notebook records no problem. What should the technician do before deciding whether to exclude it?",
+    type: "written", stem: "One of five readings is unexpectedly low. The notebook records no problem. Describe the checks the technician should make before deciding whether to exclude it.",
     markPoints: ["Keep the original result and check the record, equipment or procedure for a possible cause.", "Repeat under comparable conditions if possible. Any exclusion needs a reason beyond the result looking unusual."],
     model: "Keep the reading. Check the procedure and repeat the measurement under the same conditions if possible. Record the evidence used to decide whether the reading belongs in the analysis.",
     explain: "An unusual value can be a real observation. Its distance from the others is a reason to investigate.", misconception: "Removing a result just to tighten the spread can hide real variation.", hintCue: "What evidence would distinguish a faulty measurement from real variation?" });
@@ -432,7 +432,7 @@
     markPoints: ["Some timings may be early and others late.", "Opposing deviations can partly cancel in the mean, reducing the influence of any one timing."],
     model: "Early and late timings can partly offset one another. Averaging several reduces the influence of a single reaction time.", explain: "The improvement depends on variation in both directions. A consistent delay can still bias the mean.", misconception: "More readings cannot guarantee the true value.", hintCue: "How might an early and a late timing affect their average?" });
   X("errors-validity", "5.3", "apply", "transfer", "f173/5.1.errors#terms", "C:M R:M A:M S:M", {
-    type: "written", stem: "A student compares two enzyme concentrations. Only the more concentrated sample is warmed. Each sample gives consistent repeat timings. Why is the comparison unsuitable for measuring the effect of concentration alone?",
+    type: "written", stem: "A student compares two enzyme concentrations. Only the more concentrated sample is warmed. Each sample gives consistent repeat timings. Explain why these results cannot isolate the effect of concentration.",
     markPoints: ["Temperature varies with concentration and can affect enzyme activity.", "Consistent repeats do not distinguish which change caused the difference. Use the same temperature for both concentrations."],
     model: "Temperature and concentration both changed. Either could affect the timings, so keep temperature constant to isolate the effect of concentration.", explain: "Repeating each condition tests repeatability. Controlling the comparison helps make it valid.", misconception: "Agreement between repeats does not remove a confounding variable.", hintCue: "Which two conditions differ between the samples?" });
   X("errors-accuracy", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:L R:M A:L S:L", {
