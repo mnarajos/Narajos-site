@@ -37,7 +37,7 @@ add("pathogen-errors", "1.3.1.fungi", "multi", "core", 2, "outline", "Two errors
    misconception: "TB spreads through the air, as many viruses do, but it is caused by a bacterium.", hintCue: "What does the V in HIV stand for? Which medicines treat TB?" });
 
 /* ---------- Describe and explain ---------- */
-written("crohns-medicine", "2.2.nocure", "apply", 3, "describe", "Crohn’s disease: a benefit and a risk", "A patient with Crohn’s disease starts to take an immunosuppressant. Explain how it can reduce her symptoms, and give one risk.",
+written("crohns-medicine", "2.2.nocure", "apply", 3, "describe", "Crohn’s disease: a benefit and a risk", "A patient with Crohn’s disease starts to take an immunosuppressant. Explain how it can reduce her symptoms, and state one risk.",
  [["It reduces the activity of her immune system.", ["the immune system attacks the gut less"], ["it stops the immune system", "it kills immune cells"]],
   ["There is less inflammation in her gut, so she has less pain or diarrhoea.", ["remission is more likely"], ["less swelling (without saying where)", "it reduces pain"]],
   ["Risk: she is more likely to get infections.", ["her defence against pathogens is weaker"], ["side effects"]]],
@@ -107,7 +107,7 @@ written("glucose-choice", "4.2.2.choosing", "apply", 3, "case", "Choosing a gluc
  "I would choose option 2. The sensor takes readings while Hana sleeps, so it can find a low glucose level at night. It also sends a warning to her phone, so she can eat or drink something before the level gets dangerous.",
  "An examiner can accept either option if the reasons support it. The best reasons use a fact from the question: her glucose falls at night.", "‘It is better’ or ‘it is easier’ is not a reason. Say what it does for Hana.", "What is Hana’s problem? Which option can help while she is asleep?",
  { needPoints: 3, mustInclude: [0], caseNotes: ["Option 1: she pricks her finger and tests her blood four times each day.", "Option 2: a sensor on her arm takes a reading every five minutes.", "The sensor sends a warning to her phone if the level is low."] });
-written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in hospital", "Ben has a broken leg, held in place by metal pins through his skin. After a week in hospital, the skin around one pin is red and there is pus.\n\nExplain how to find the cause. Then describe two precautions.",
+written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in hospital", "Ben has a broken leg, held in place by metal pins through his skin. After a week in hospital, the skin around one pin is red and there is pus.\n\nDescribe how to find the cause. Then outline two precautions.",
  [["Take a swab of the pus and test it for bacteria.", ["test for MRSA", "take a blood sample and test it for bacteria"], ["do a test"]],
   ["The result shows which bacteria are there, or which antibiotic will kill them.", ["so he gets the correct antibiotic"], ["to see what is wrong"]],
   ["Staff wash their hands before and after they touch the pins.", ["they wear sterile gloves"], ["staff are clean"]],
@@ -117,7 +117,7 @@ written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in 
  "Staff should take a swab of the pus and test it for bacteria. The result shows which antibiotic will kill the bacteria. To prevent this, staff should wash their hands before and after they touch the pins. They should also change the sterile dressings regularly.",
  "Give exact precautions. Name an object and an action, and say when it is done.", "‘Keep the ward clean’ is too vague to earn a mark.", "The first part needs a test and a reason. For the second part, think about hands, dressings and instruments.",
  { needPoints: 4, mustInclude: [0, 1] });
-written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial", "The notes describe a trial of a new cream for painful joints.\n\nIdentify two weaknesses of this trial. Suggest an improvement for each one.",
+written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial", "The notes describe a trial of a new cream for painful joints.\n\nIdentify two weaknesses of this trial. Outline an improvement for each one.",
  [["There is no control group. Give half of the patients a placebo cream.", ["the patients may feel better because they expect to"], ["it is not fair"]],
   ["The sample is small. Use many more patients.", ["one unusual result has a large effect"], ["there are 24 patients"]],
   ["All of the patients are from one hospital. Use patients from several hospitals.", ["the sample may not represent all patients"], ["they are all the same"]],

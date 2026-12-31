@@ -470,6 +470,16 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .ks3-lesson .equation-card p { margin: 0; }
 .eq-rows { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); row-gap: .55rem; line-height: 1.45; }
 .eq-next { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
+.eq-block { display: grid; row-gap: .55rem; }
+.eq-middle { align-self: center; }
+.eq-fraction { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.eq-stack { display: grid; min-width: 0; text-align: center; }
+.eq-top { padding: 0 .4rem .5rem; border-bottom: 2px solid #24323e; }
+.eq-bottom { padding: .5rem .4rem 0; }
+.eq-top .eq-block { justify-content: center; }
+.eq-top .eq-next { text-align: left; }
+.eq-percent { flex: none; font-weight: 650; }
+.eq-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .eq-sign { font-weight: 650; }
 .eq-unit { display: block; color: var(--muted, #586677); font-size: .92em; }
 .eq-0, .eq-number { color: #24323e; }
