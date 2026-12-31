@@ -188,7 +188,7 @@ try {
     const plant=p.locator('#plant-transport-pilot');
     const radio=plant.getByRole('radio',{name:'ATP bonds joining adjacent water molecules'});
     await radio.focus();await p.keyboard.press('Space');
-    await plant.locator('.osm-teaching').getByRole('link',{name:'Reteach',exact:true}).press('Enter');
+    await plant.locator('.osm-actions').getByRole('link',{name:'Reteach',exact:true}).press('Enter');
     await plant.getByRole('heading',{name:'Explain the transpiration pull'}).waitFor();
     await plant.getByRole('link',{name:'Return to question',exact:true}).press('Enter');
     assert(await radio.isChecked(),'plant pilot return preserves its own response');

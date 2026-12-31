@@ -7,11 +7,13 @@
  if (!lessons) return;
  lessons['f174/4.3.3'] = {
   revision: 1,
+  practice: false,
   title: 'Evaluating evidence for meditation, counselling and other support',
   goal: 'Judge what evidence about meditation, counselling or other complementary support can and cannot show.',
   explain: [
    'Meditation involves practising attention, for example by focusing on breathing. Some people find it helps them manage stress. Counselling gives someone time with a trained practitioner to discuss concerns, such as anxiety around eating. Some people value that support, while cost, waiting times or the need for regular sessions can limit access.',
    'Hypnotherapy uses focused attention and suggestion to try to change an experience or behaviour. A person may find a session helpful, but improvement in one symptom cannot establish that a nutritional deficiency has been corrected. For example, feeling calmer does not tell us whether iron stores have recovered.',
+   'Personal preference and access both matter. Someone who values a private conversation may prefer counselling. Someone working changing shifts may find fixed appointments difficult. Extra support can be offered alongside nutritional care.',
    'Choose a measure that answers the question. Ask people about their experience to investigate wellbeing. Use a relevant biological measurement to investigate a change in body function. A comparison group helps distinguish the effect of the sessions from changes that might have happened anyway.'
   ]
  };
@@ -24,8 +26,8 @@
   ['Which outcome did the groups report? Which outcome would require another measurement?']
  );
  kit.finish([
-  { type: 'input', key: 'support', heading: 'What might a person gain from extra support?', paragraphs: teaching.slice(0, 2) },
-  { type: 'input', key: 'measure', heading: 'Which outcome did the study measure?', paragraphs: [teaching[2]] },
+  { type: 'input', key: 'support', heading: 'What might a person gain from extra support?', paragraphs: teaching.slice(0, 3) },
+  { type: 'input', key: 'measure', heading: 'Which outcome did the study measure?', paragraphs: [teaching[3]] },
   { type: 'input', key: 'worked', heading: 'Worked example: interpreting a change in stress', paragraphs: [
    'Ten volunteers rate their stress before and after four meditation sessions. Seven report lower stress. We can report that seven volunteers felt less stressed. Without a comparison group we cannot tell how many would have felt better anyway. Asking the same question of a similar group over the same four weeks would improve the comparison.'
   ] },

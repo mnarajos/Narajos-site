@@ -29,7 +29,7 @@ try {
     await host.locator('input[value="surface"]').check();
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await feedback.getAttribute("data-outcome"), "retry");
-    await host.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+    await host.locator(".osm-actions").getByRole("link", { name: "Reteach" }).press("Enter");
     await host.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
     assert.match(await host.innerText(), /tonoplast/i);
     assert.match(await host.innerText(), /cannot identify which membrane/i);
@@ -90,7 +90,7 @@ try {
     let pilot = continuity.locator("#membrane-pilot");
     await pilot.locator('input[value="pq"]').check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach" }).press("Enter");
     await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
     await continuity.locator('.osm-routes').getByRole("link", { name: "Learn", exact: true }).press("Enter");
     await continuity.locator('#rp-activity').waitFor();
@@ -107,7 +107,7 @@ try {
 
     // The development page's practical shortcut must retain the original
     // question just like its Learn route, including the draft and feedback.
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach" }).press("Enter");
     await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
     await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge" }).press("Enter");
     await continuity.getByRole("heading", { name: "Challenge investigations" }).waitFor();
@@ -124,7 +124,7 @@ try {
     await continuity.goto(`${app}#practical-4?route=revise&task=revise-barriers`);
     await pilot.locator('input[value="surface"]').check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach" }).press("Enter");
     await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
     await continuity.locator('.osm-routes').getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Trace the pigment" }).waitFor();
@@ -152,7 +152,7 @@ try {
       const feedback = pilot.locator(".osm-feedback");
       assert.equal(await feedback.getAttribute("data-outcome"), "retry");
       const originalFeedback = await feedback.innerText();
-      await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+      await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach" }).press("Enter");
       await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
       if (path.startsWith("teaching-")) {
         await journey.locator('.osm-routes').getByRole("link", { name: "Learn", exact: true }).press("Enter");
