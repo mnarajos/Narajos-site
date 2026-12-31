@@ -191,6 +191,8 @@ jobs:
           node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level and Human Biology equation cards
+        run: node scripts/check-alevel-equation-cards.mjs
       - name: Check A-level productivity scientific precision
         run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test productivity and farming evidence
