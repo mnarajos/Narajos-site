@@ -2247,5 +2247,194 @@ window.ALevelCardLessons = {
     ]
    }
   ]
+ },
+ "a2-fract": {
+  "practice": "Practise with data: marker enzymes and purity",
+  "big": {
+   "ask": "A scientist wants a sample of mitochondria from liver tissue. Describe how she could obtain it, and explain the conditions she should use.",
+   "model": "Homogenise the liver in a cold, isotonic, buffered solution to break open the cells, then filter to remove whole cells and large debris. Cold reduces enzyme activity, so organelles are not broken down. Isotonic means no net movement of water by osmosis, so organelles do not burst or shrivel. Buffered keeps the pH constant, so proteins do not denature. Spin the filtrate at a low speed to form a pellet containing nuclei. Pour off the supernatant and spin it at a higher speed. The pellet now formed is enriched in mitochondria."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Cell fractionation separates organelles so that each type can be studied. Start with what you know about organelles."
+    ],
+    "question": {
+     "ask": "Which of these organelles is the largest in an animal cell?",
+     "hint": "It holds the chromosomes.",
+     "why": "The nucleus is the largest organelle in an animal cell, so it is the easiest to sediment.",
+     "options": [
+      {
+       "text": "Nucleus",
+       "right": true
+      },
+      {
+       "text": "Mitochondrion",
+       "why": "Mitochondria are much smaller than the nucleus."
+      },
+      {
+       "text": "Ribosome",
+       "why": "Ribosomes are among the smallest cell structures."
+      },
+      {
+       "text": "Lysosome",
+       "why": "Lysosomes are small vesicles."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Break open the cells",
+    "text": [
+     "The tissue is homogenised (broken up) in a blender. This opens the cells and releases the organelles. The mixture is then filtered to remove whole cells and large pieces of debris."
+    ],
+    "figure": "Preparing a cell fraction",
+    "question": {
+     "ask": "Why is the homogenised tissue filtered?",
+     "hint": "What might still be in the mixture after blending?",
+     "why": "Filtering removes whole cells and large debris. The organelles are small enough to pass through into the filtrate.",
+     "options": [
+      {
+       "text": "To remove whole cells and large debris",
+       "right": true
+      },
+      {
+       "text": "To separate the mitochondria from the nuclei",
+       "why": "Both pass through the filter. Centrifugation separates them."
+      },
+      {
+       "text": "To remove the organelles from the liquid",
+       "why": "The organelles stay in the filtrate, which is what is kept."
+      },
+      {
+       "text": "To break open the cell-surface membranes",
+       "why": "Homogenising does this, before filtering."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Cold, isotonic and buffered",
+    "text": [
+     "The solution is cold, to reduce enzyme activity that would damage organelles.",
+     "It is isotonic (the same water potential as the organelles), so there is no net movement of water and organelles do not burst or shrivel.",
+     "It is buffered, to keep the pH constant so that proteins, including enzymes, do not denature."
+    ],
+    "question": {
+     "ask": "Why must the solution be isotonic?",
+     "hint": "Think about osmosis and the membranes around organelles.",
+     "why": "With equal water potentials there is no net movement of water by osmosis, so organelles do not burst or shrivel.",
+     "options": [
+      {
+       "text": "To prevent organelles bursting or shrivelling because of osmosis",
+       "right": true
+      },
+      {
+       "text": "To stop enzymes breaking down the organelles",
+       "why": "Keeping the solution cold reduces enzyme activity."
+      },
+      {
+       "text": "To stop proteins in the organelles denaturing",
+       "why": "The buffer keeps the pH constant, which prevents this."
+      },
+      {
+       "text": "To stop any water molecules crossing the membranes",
+       "why": "Water still crosses in both directions. There is no net movement."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Spin at increasing speeds",
+    "text": [
+     "In ultracentrifugation, the filtrate is first spun at a low speed. The largest, densest organelles form a pellet at the bottom of the tube.",
+     "The liquid above, the supernatant, is poured into a new tube and spun at a higher speed. This is repeated, and each time smaller organelles form the pellet."
+    ],
+    "figure": "Successive centrifugation",
+    "question": {
+     "ask": "After the first spin, you want a fraction containing mitochondria. What should you do next?",
+     "hint": "Mitochondria are smaller than nuclei. Where are they after the first spin?",
+     "why": "Mitochondria are still in the supernatant, so it is spun again at a higher speed.",
+     "options": [
+      {
+       "text": "Spin the supernatant again at a higher speed",
+       "right": true
+      },
+      {
+       "text": "Spin the first pellet again at a higher speed",
+       "why": "The first pellet mainly holds nuclei. The mitochondria are still in the supernatant."
+      },
+      {
+       "text": "Spin the supernatant again at a lower speed",
+       "why": "A lower speed would not sediment smaller organelles."
+      },
+      {
+       "text": "Filter the first pellet to collect the mitochondria",
+       "why": "Filtering does not separate organelles."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Which fraction comes out when?",
+    "text": [
+     "In a simplified sequence, organelles form pellets in this order. Animal tissue has no chloroplasts, so its mitochondria are in the second pellet."
+    ],
+    "table": "<table><thead><tr><th>Order</th><th>Pellet is enriched in</th></tr></thead><tbody><tr><td>1 (lowest speed)</td><td>nuclei</td></tr><tr><td>2</td><td>chloroplasts (plant tissue)</td></tr><tr><td>3</td><td>mitochondria</td></tr><tr><td>4</td><td>lysosomes</td></tr><tr><td>5</td><td>endoplasmic reticulum</td></tr><tr><td>6 (highest speed)</td><td>ribosomes</td></tr></tbody></table>",
+    "question": {
+     "ask": "Plant tissue is fractionated. Which order of pellets is correct?",
+     "hint": "Largest first.",
+     "why": "The largest, densest organelles sediment at the lowest speeds.",
+     "options": [
+      {
+       "text": "Nuclei, then chloroplasts, then mitochondria, then ribosomes",
+       "right": true
+      },
+      {
+       "text": "Ribosomes, then mitochondria, then chloroplasts, then nuclei",
+       "why": "This is reversed. The smallest organelles need the highest speed."
+      },
+      {
+       "text": "Nuclei, then mitochondria, then chloroplasts, then ribosomes",
+       "why": "Chloroplasts are larger than mitochondria, so they sediment first."
+      },
+      {
+       "text": "Chloroplasts, then nuclei, then ribosomes, then mitochondria",
+       "why": "Nuclei sediment first and ribosomes last."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Is the fraction pure?",
+    "text": [
+     "A fraction may contain other components. Measuring a marker activity, such as an enzyme found mainly in one organelle, shows how enriched the fraction is in that organelle. Enrichment does not prove the fraction is pure."
+    ],
+    "question": {
+     "ask": "A pellet has high activity of a mitochondrial enzyme. What can you conclude?",
+     "hint": "Does enriched mean nothing else is there?",
+     "why": "High marker activity shows the pellet is enriched in mitochondria, but other components may also be present.",
+     "options": [
+      {
+       "text": "The pellet is enriched in mitochondria, but may not be pure",
+       "right": true
+      },
+      {
+       "text": "The pellet contains mitochondria and nothing else",
+       "why": "A marker shows enrichment, not purity."
+      },
+      {
+       "text": "All the mitochondria from the tissue are in this pellet",
+       "why": "Some may be in other pellets or the supernatant. Other fractions would need testing."
+      },
+      {
+       "text": "The other organelles in the pellet have been destroyed",
+       "why": "The result says nothing about other organelles being destroyed."
+      }
+     ]
+    }
+   }
+  ]
  }
 };

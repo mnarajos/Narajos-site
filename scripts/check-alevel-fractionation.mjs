@@ -11,6 +11,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/alevel/#catchup-a2-fract');
   const host=page.locator('.al-catchup-journey');
+  await page.locator('.al-card-practice > summary').click();
   await host.getByRole('heading',{name:'Key idea'}).waitFor();
   assert(await host.getByRole('heading',{name:'Key idea'}).isVisible());
   assert(await host.locator('figure:visible').filter({hasText:'Preparing a cell fraction'}).first().isVisible());
