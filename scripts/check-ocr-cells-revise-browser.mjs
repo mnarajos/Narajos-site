@@ -15,7 +15,7 @@ try {
   await page.locator('[data-route="revise"]').click();
   await page.waitForURL(url=>url.pathname==='/ocr-biology-a/cells/revise/'&&url.searchParams.get('lesson')===slug&&url.hash==='#lesson-a2-'+id);
   await page.waitForSelector('#qf',{timeout:45000});
-  assert.match(await page.locator('.ocr-prototype-head').innerText(),/OCR Biology A/);
+  assert.match(await page.locator('.ocr-prototype-head').innerText(),/OCR A-level Biology A/);
   assert(!/AQA/.test(await page.locator('body').innerText()));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert(!requests.some(path=>/^\/alevel\/questions\//.test(path)),'AQA question bank loaded on OCR page');

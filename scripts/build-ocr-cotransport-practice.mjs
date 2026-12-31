@@ -18,7 +18,7 @@ for(const [original,info] of Object.entries(manifest.files)){let text=readFileSy
   const direct='Reject: “the carrier uses ATP”.';assert(text.includes(direct));text=text.replace(direct,'The co-transporter does not hydrolyse ATP directly; the sodium gradient depends on ATP used by the pump.');
   const old='Reject: “facilitated diffusion” and “active transport” on its own.';assert(text.includes(old));text=text.replace(old,'Name co-transport. Describe carbohydrate moving together with protons; “active transport of sucrose” alone does not explain the mechanism.');
  }
- if(rel==='index.html')text=text.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href="[^"]*">)A-level Biology/,'$1OCR Biology A');
+ if(rel==='index.html')text=text.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href=")[^"]*(">)A-level Biology/,'$1/ocr-biology-a/$2OCR Biology A');
  files[to+rel]=text;
 }
 if(process.argv.includes('--verify')){for(const [path,text] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),text,`${path} differs from its adapted copy`);console.log(`OCR co-transport practice: ${Object.keys(files).length} copied files match the declared adaptations.`);}else{for(const [path,text] of Object.entries(files)){mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);}console.log(`Generated hidden OCR co-transport practice from ${Object.keys(files).length} copied source files.`);}

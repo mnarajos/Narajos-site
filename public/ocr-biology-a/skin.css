@@ -8,14 +8,30 @@ body.course-alevel {
 html body.course-alevel main .opt:has(input:enabled):not(:has(input:checked)) { background: var(--skin-panel); }
 html body.course-alevel .stage h2 { color: var(--skin-accent); }
 body.course-alevel[data-skin-learn] main a:not([class]) { color: var(--skin-accent); }
-.ocr-prototype-head { box-sizing: border-box; width: 100%; max-width: none !important; margin: 0 !important; background: #8a205f !important; border-bottom: 5px solid #6b4f00 !important; color: #fff !important; }
-.ocr-prototype-head :is(a, p) { color: #fff !important; }
+/* Independent practice: the key idea box and the mark scheme link in OCR A's colours. */
+body.course-alevel[data-skin-learn] main .notice { border-color: var(--skin-accent); background: var(--skin-accent-soft); }
+body.course-alevel[data-skin-learn] main .ip-scheme-link { color: var(--skin-accent); }
+/* The opening of a Revise or maths page, as on AQA: no coloured bar, a way back, the lesson and its three routes. */
+body > .ocr-prototype-head { box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto; padding: .6rem 1rem 0; }
+.ocr-prototype-head a { color: var(--acc); }
+.ocr-prototype-head > a { display: inline-flex; align-items: center; min-height: 44px; }
+body > .ocr-prototype-head > p { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 400; }
+.ocr-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: .7rem 0 0; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.ocr-prototype-head .ocr-routes a { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .4rem .3rem; border: 1px solid var(--acc); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-prototype-head .ocr-routes a[aria-current] { background: var(--ocr-route, #f3e4ec); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.ocr-routes svg { flex: none; width: 16px; height: 16px; --icon-paper: var(--card); }
+@media (max-width: 379px) { .ocr-routes svg { display: none; } }
+.ocr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Flashcard messages use the course colour, not AQA's green. */
+body.course-alevel .kr-toast { background: #8a1f5c; }
 @media (prefers-color-scheme: dark) {
   /* Independent practice pages have no dark version, so only pages marked for dark change here. */
   body.course-alevel[data-skin-dark] {
     --skin-accent: #f3a6cb; --skin-accent-soft: #2f2029; --skin-bg: #131518; --skin-panel: #1c1f23; --skin-line: #3b3f46;
     --skin-header-bg: #5b1733; --osm-accent: #f3a6cb;
   }
-  .ocr-prototype-head { background: #5b1733 !important; }
+  .ocr-prototype-head { --ocr-route: #3a1d2c; }
+  body.course-alevel[data-skin-dark] { --kr-teal-soft: #2f2029; --kr-teal-ink: #f3a6cb; }
+  body.course-alevel[data-skin-dark] .kr-toast { background: #f3a6cb; }
 }
 @media print { .ocr-prototype-head { display: none; } }

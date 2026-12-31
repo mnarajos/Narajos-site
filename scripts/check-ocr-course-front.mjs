@@ -50,4 +50,19 @@ try{
   }
   assert.deepEqual(errors,[]);await page.close();console.log(`OCR course front, maths skills and lesson links passed at ${width}px, ${colorScheme}.`);
  }
+ // Every Module 2 page opens in the course's own colours and header, as AQA's do. Simulations keep the shared simulation header.
+ const {readdirSync}=await import('node:fs');
+ const pages=readdirSync('public/ocr-biology-a/module2',{recursive:true}).map(String).filter(f=>f.endsWith('index.html')).map(f=>root+'module2/'+f.slice(0,-10));
+ pages.push(root+'flashcards/',root+'maths/',root+'exam-skills/',root+'independent-practice/microscopy/',root+'cells/revise/?lesson=osmosis');
+ const view=await browser.newPage({viewport:{width:390,height:844}});
+ for(const path of pages){
+  await view.goto(base+path);
+  if(await view.locator('header.top:visible').count())continue;
+  await view.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(250, 246, 236)',null,{timeout:10000});
+  if(/revise|maths/.test(path))assert.equal(await view.locator('.ocr-prototype-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)',path);
+  else{await view.locator('header.ocr-bar, header.topbar .course-brand').first().waitFor();assert.match(await view.locator('body > header').innerText(),/OCR A-level Biology A/i,path);}
+ }
+ await view.goto(base+root+'cells/revise/?lesson=osmosis');
+ assert.deepEqual(await view.locator('.ocr-routes a').allInnerTexts(),['Learn','Revise','Challenge']);
+ assert.equal(await view.locator('.ocr-routes a').last().getAttribute('href'),root+'module2/osmosis/#challenge');
 }finally{await browser?.close();await new Promise(done=>server.close(done));}

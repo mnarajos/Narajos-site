@@ -6,7 +6,7 @@ body.ocr-screen > header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:cente
 .ocr-eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ocr-screen .ocr-back{margin:1rem 0 .4rem;font-weight:700}
 .ocr-screen p.course{margin:0;font-size:.88rem;color:var(--muted)}
-.ocr-screen h1{margin:.3rem 0 .2rem;line-height:1.2}
+.ocr-screen h1{margin:.3rem 0 .2rem;font-size:1.795rem;font-weight:750;letter-spacing:-.01em;line-height:1.2}
 .ocr-screen .ocr-status{margin:0;font-size:.85rem;color:var(--muted)}
 .ocr-screen .ocr-status strong{font-weight:600}
 .ocr-screen nav.ocr-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.9rem 0 .4rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
@@ -42,7 +42,7 @@ html:root body.ocr-front>header { border-top-color: #8a1f5c; }
 
 /* Course header, as on AQA: filled in the main colour, with a line in the second colour and white icon tiles.
    Light #8a205f and dark #5b1733 are both in the pink flower photograph. */
-body > header.ocr-bar { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .5rem; padding: .55rem 1rem; background: #8a205f; border-top: 0; border-bottom: 5px solid #6b4f00; }
+body > header.ocr-bar { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .5rem; padding: .55rem max(1rem, calc((100% - 44rem) / 2)); background: #8a205f; border-top: 0; border-bottom: 5px solid #6b4f00; }
 html:root body .ocr-bar .ocr-brand, .ocr-bar .ocr-brand .ocr-eyebrow { color: #fff; }
 .ocr-bar .ocr-brand { margin-right: auto; min-width: 0; }
 .ocr-bar .ocr-eyebrow { text-transform: none; }
@@ -51,6 +51,15 @@ html:root body .ocr-bar .ocr-brand, .ocr-bar .ocr-brand .ocr-eyebrow { color: #f
 .ocr-bar #site-home > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ocr-bar .site-overlay-settings { flex: none; margin: 0; }
 .ocr-bar .site-overlay-settings > summary::-webkit-details-marker { display: none; }
-.ocr-bar .site-overlay-panel { inset-inline: auto .75rem; inset-block: 100% auto; }
+.ocr-bar .site-overlay-panel { inset-inline: auto max(.75rem, calc((100% - 44rem) / 2)); inset-block: 100% auto; }
 .ocr-bar :is(a, summary):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (prefers-color-scheme: dark) { body > header.ocr-bar { background: #5b1733; } }
+@media (min-width: 700px) {
+  .ocr-bar #site-home { display: inline-flex; width: auto; gap: 8px; padding: 0 11px; }
+  .ocr-bar #site-home > span { position: static; width: auto; height: auto; clip-path: none; }
+}
+@media (prefers-color-scheme: dark) {
+  body > header.ocr-bar { border-bottom-color: #e6b450; }
+  .ocr-bar .lg-arch { fill: #eceef0; stroke: #eceef0; }
+  .ocr-bar :is(#dark, .ocr-bar-button, .site-overlay-settings > summary) { border-color: #3b3f46; background: #1c1f23; color: #eceef0; }
+}
