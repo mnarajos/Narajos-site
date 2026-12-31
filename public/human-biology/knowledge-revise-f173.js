@@ -21,6 +21,7 @@
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/2.5.immunoassays#") ? {catchup: "2.5.immunoassays"} : {}),
     ...(source.startsWith("f173/3.3.2.gcms#") ? {catchup: "3.3.2.gcms"} : {}),
     ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
     ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
@@ -155,7 +156,7 @@
      ["Easy bruising, because platelets are high", "High platelets do not cause bruising, and the result is about haemoglobin."],
      ["High blood glucose", "Glucose is measured separately by clinical chemistry."]],
     "Haemoglobin carries oxygen, so a low level reduces oxygen delivery and can cause tiredness.", "What does haemoglobin do?");
-  S("a2-elisa", "2.5", "apply", "produce", "f173/a2#preparing", "C:H R:H A:H S:M",
+  S("a2-elisa", "2.5", "apply", "produce", "f173/2.5.immunoassays#results", "C:H R:H A:H S:M",
     "An antibody test gives no colour for a patient sample and no colour for the positive control. What should be concluded?",
     [["The test run is invalid and must be repeated", ""],
      ["The patient is negative", "Without a working positive control, a negative result cannot be trusted."],
@@ -1021,6 +1022,78 @@
     "Which plate is most suitable for testing antibiotic discs?",
     [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
     "Even growth over the surface lets clear zones around the discs be compared.", "Which plate has bacteria all over the surface?");
+  X("assay-target", "2.5", "core", "produce", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which hormone is the target of a urine pregnancy immunoassay?",
+    accepted: ["hCG", "human chorionic gonadotrophin", "human chorionic gonadotropin"],
+    model: "Human chorionic gonadotrophin (hCG).",
+    explain: "The antibody recognises hCG. The label makes binding detectable.",
+    misconception: "The antibody in the strip is the reagent; hCG is the target in the sample.",
+    hintCue: "Give the hormone name or its abbreviation."
+  });
+  X("assay-binding", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An assay uses an antibody carrying a coloured label. Explain the separate roles of the binding site and the label.",
+    markPoints: ["The antibody binding site preferentially recognises the target.", "The label provides a detectable signal when it accumulates at the readout."],
+    markNotes: [{"accept": ["complementary shape or chemistry enables binding"], "notEnough": ["saying the dye selects the hormone"]}, {"accept": ["allows binding to be seen or measured"], "notEnough": ["describing the label as the target"]}],
+    model: "The binding site determines which molecules the antibody recognises. The label makes the captured material detectable.",
+    explain: "Trace recognition and readout separately.",
+    misconception: "A darker label does not by itself make recognition more specific.",
+    hintCue: "Which part recognises the target?"
+  });
+  X("assay-cross", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An assay gives a signal in a sample containing a molecule similar to its target. A separate measurement finds no target. Explain a possible reason for the signal.",
+    markPoints: ["The similar molecule may bind to the assay antibody.", "This can generate a signal that is interpreted as target present: a false positive."],
+    markNotes: [{"accept": ["cross-reaction because the molecules share a feature recognised by the antibody"], "notEnough": ["saying that all antibodies bind all proteins"]}, {"accept": ["the signal can come from another molecule"], "notEnough": ["assuming the separate result is certainly wrong"]}],
+    model: "The similar molecule may fit the antibody binding site and generate a signal. This would give a positive result even though the target is absent.",
+    explain: "Use cross-reactivity as a possible explanation, rather than proof of what happened.",
+    misconception: "High specificity does not guarantee perfect specificity.",
+    hintCue: "What besides the intended target could have bound?"
+  });
+  X("assay-strips", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Both strips show a line at T. Use the diagram to interpret each strip. For this assay, a positive result requires a line at both C and T.",
+    figure: {src: "/human-biology/f173-assay-lines.svg", width: 340, height: 148, alt: "Strip L has vertical lines at C and T. Strip M has a vertical line at T only."},
+    markPoints: ["Strip L has both lines, supporting target detected.", "Strip M has no C line, so its result is invalid even though T is visible."],
+    markNotes: [{"accept": ["L is a valid positive"], "notEnough": ["reporting a concentration from the line"]}, {"accept": ["M must be repeated with a fresh test"], "notEnough": ["calling M negative or positive from T alone"]}],
+    model: "L has the control and test lines required for a positive reading. M lacks the control line; its test line cannot be interpreted.",
+    explain: "Check the control before reading the test line.",
+    misconception: "A test line cannot validate its own strip.",
+    hintCue: "Which strip meets the stated rule?"
+  });
+  X("assay-calibration", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A hormone assay gives signals of 12 and 28 units for standards of 4 and 12 ng/mL respectively. A sample gives 18 units. Calculate its concentration in ng/mL on the straight line between the standards.",
+    correct: 7,
+    tolerance: 0.001,
+    answerUnit: "ng/mL",
+    model: "7 ng/mL.",
+    explain: "A change of 16 signal units corresponds to 8 ng/mL. The sample is 6 signal units above the lower standard, so add 3 ng/mL to 4 ng/mL.",
+    misconception: "The detector signal of 18 units is not itself a concentration of 18 ng/mL.",
+    hintCue: "Find the change in concentration for each additional signal unit."
+  });
+  X("assay-monitor", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic wants to know whether a hormone concentration fell between two visits. Both qualitative tests are positive. Justify the type of measurement needed.",
+    markPoints: ["A positive qualitative test indicates detection at each visit but gives no concentration.", "Use comparable quantitative measurements with a calibration to compare the two concentrations."],
+    markNotes: [{"accept": ["both could remain above the detection threshold despite a fall"], "notEnough": ["assuming two positive tests mean equal concentrations"]}, {"accept": ["report a numerical value with units at each visit"], "notEnough": ["repeating the same positive/negative reading"]}],
+    model: "Both visits could yield positive results even if the concentration fell. The clinic needs calibrated concentration measurements on comparable samples from the two visits.",
+    explain: "Choose the output that answers the clinical question.",
+    misconception: "Counting the number of positive tests does not measure the size of a change.",
+    hintCue: "What information is missing from a positive result?"
+  });
+  X("assay-marker", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An immunoassay measures PSA in blood. A result is above the laboratory reference range. Assess the claim that this establishes prostate cancer.",
+    markPoints: ["The assay measures a protein concentration rather than directly identifying cancer.", "An elevated value can have other causes and needs interpretation alongside further clinical evidence."],
+    markNotes: [{"accept": ["PSA is the measured target"], "notEnough": ["saying the assay detected cancer cells"]}, {"accept": ["the result can support further assessment"], "notEnough": ["stating an elevated result proves a diagnosis"]}],
+    model: "The assay detects PSA and the result is above the range. The measurement alone cannot distinguish cancer from other causes of a raised PSA.",
+    explain: "Separate specificity for a molecule from specificity for a disease.",
+    misconception: "An antibody can recognise its intended target even when the proposed diagnosis is incorrect.",
+    hintCue: "What exactly does the antibody recognise?"
+  });
+
   S("a2-qual-quant", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
     "Which statement describes a qualitative result?",
     [["It shows whether a substance is present", ""], ["It gives a concentration with a unit", "That is a quantitative result."], ["It is always more accurate", "Qualitative results are not always more accurate."], ["It needs no control to be valid", "Controls are still needed."]],
