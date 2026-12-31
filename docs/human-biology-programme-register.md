@@ -51,6 +51,19 @@ The remaining 24 rows include several with practice confirmed on pending branche
 | F173 [#1893 and #1934](https://github.com/mnarajos/Narajos-site/pull/1934#issuecomment-8252464970) | Instrumental ion analysis and colorimetry each open ten focused questions. Students interpolate within a calibration range and interpret an above-range reading. | Lesson and question source merged cleanly. Regenerate the topic lists. |
 | F175 #1932 and #1933 | Contraception opens eleven focused questions and fertility planning opens ten. At 320 and 1280 pixels, numerical checking, terminology, written draft recovery and keyboard self-review passed. On production at `198172f9`, these lessons still open area 1 and area 3 respectively. | Retain both mappings in `knowledge-revise-f175.js`. The combined bank, curriculum register and all 40 generated lists passed. |
 
+**Coursework statement check at `7ed42549`.** All 88 live Learn links opened sessions of 10–12 questions. For each released ledger row, the coordinator checked whether a cited question ID was eligible for ordinary Revise on a linked lesson. The expanded count includes citations from reviewed open branches only when the question was already in the live pool.
+
+| Unit | Released rows in scope | Matched by released citations | Matched including pending citations | Rows to check individually |
+| --- | ---: | ---: | ---: | ---: |
+| F172 Genetics | 67 | 24 | 41 | 26 |
+| F173 Biomedical techniques | 84 | 53 | 62 | 22 |
+| F174 Nutrition | 68 | 42 | 46 | 22 |
+| F175 Reproduction | 58 | 27 | 35 | 23 |
+
+The denominator excludes ten F173 and two F175 rows reserved for centre assessment. It excludes any row newly proposed on a branch. A missing match can mean a missing citation, a question reachable elsewhere, or a genuine gap. A match may cover only one part of a requirement.
+
+**Unit-owner priorities.** F172: check whether students can use recombination evidence to infer relative gene positions (1.3.1-r03). F173: check the link between specimen handling and interpretation (1.2-r01). F174: verify the composition and dietary-source questions through Learn 1.1 when #1902 lands. F175: verify interpretation of two cycle records (1.1-r04) on release of #1933. For each, retain a question ID, the lesson route and the precise inference the student makes before deciding whether another item is needed.
+
 **Coursework routes on production at `0a94f21a`.** All 88 Learn links opened 10–12 distinct questions. Forty-six numbered lessons still opened broader topic practice (F172: 9, F173: 22, F174: 8, F175: 7). Compared with the 48 previously observed, F174 liver function and amino-acid metabolism now each open their own set. The F175 investigations lesson’s guided progesterone question accepted the timing interpretation and restored it after reload on phone and desktop. #1933 adds an independent comparison of two cycle records to its 14-question candidate set (1.1-r04). No assignment response is supplied.
 
 **F174 adult BMI (4.2.1-r01).** On production after #1912, the Learn lesson displays one BMI equation card. Submitting 20 kg/m² for 80 kg and 2.00 m gives the correct result, but part of the squared height appears outside the denominator. With #1902 combined with main `d8832c70`, the full product 2.00 × 2.00 appears in the denominator. At 320 and 1280 pixels the card appeared once and the feedback fitted the page. Verify the corrected fraction on production after #1902.
