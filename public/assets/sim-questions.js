@@ -37,7 +37,7 @@ function card(){
  const why=typeof t.why==="function"?t.why():t.why;
  h+=`<div id="fb" tabindex="-1">${done&&t.type!=="written"?`<div class="fb good"><h3>Correct</h3><p>${why}</p></div>`:msg?`<div class="fb bad"><h3>Not yet</h3><p>${msg}</p></div>`:""}</div>`;
  h+=`<div class="ask">${done?go("next",n<list.length-1?"Next question":"Finish"," primary"):go("check",t.type==="written"?"Check with the mark points":"Check",ready(t)?" primary":"")}</div>`+HELP.helpRow(t);
- h+=`<div class="row" style="margin-top:.8rem">${n?go("prev","Previous"):""}${done&&t.type!=="written"?go("redo","Try again"):""}${done?"":go("next",n<list.length-1?"Skip":"Finish")}</div>`;
+ h+=`<div class="row" style="margin-top:.8rem">${n?go("prev","Previous"):""}${done?"":go("next",n<list.length-1?"Skip":"Finish")}</div>`;
  return top+`<div class="task">${h}</div>`;}
 function show(focus){const el=$("tasks");el.innerHTML=card();const t=cur();if(t&&t.type==="written"){$("wr").value=P.txt[t.id]||"";}
  if(window.narajosFractions)window.narajosFractions(el);
@@ -56,7 +56,7 @@ $("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
  if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
  const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
  if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
- else if(a==="redo"){for(const k of["res","tried","sel","ord","hint","gap"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
+});
 $("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
  else if(e.target.dataset.gap!=null){const i=+e.target.dataset.gap,v=[...(P.gap[t.id]||[])],k=t.id+":0";v[i]=e.target.value;P.gap[t.id]=v.map(x=>x||"");
   if((P.wr[k]||[]).includes(i)){P.wr[k]=P.wr[k].filter(x=>x!==i);e.target.classList.remove("wrong");e.target.removeAttribute("aria-invalid");const x=e.target.nextElementSibling;if(x&&x.className==="gap-x")x.remove();}save();}
