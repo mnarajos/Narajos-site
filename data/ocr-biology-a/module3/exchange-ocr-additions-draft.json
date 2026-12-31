@@ -4,25 +4,35 @@
   "lungs": [
     {
       "title": "Airway support and cleaning",
-      "text": ["Cartilage supports the trachea and bronchi and helps keep these airways open.", "Goblet cells secrete mucus that traps particles and pathogens. Cilia on epithelial cells move the mucus towards the throat."],
+      "text": [
+        "Cartilage supports the trachea and bronchi and helps keep these airways open.",
+        "Goblet cells secrete mucus that traps particles and pathogens. Cilia on epithelial cells move the mucus towards the throat."
+      ],
       "question": "How do ciliated cells help protect the lungs?",
       "answer": "They move mucus containing trapped particles towards the throat."
     },
     {
       "title": "Controlling airway diameter",
-      "text": ["Smooth muscle in airway walls can change the diameter of an airway. In bronchioles, contraction narrows the airway."],
+      "text": [
+        "Smooth muscle in airway walls can change the diameter of an airway. In bronchioles, contraction narrows the airway."
+      ],
       "question": "What happens to a bronchiole when its smooth muscle contracts?",
       "answer": "It narrows."
     },
     {
       "title": "Elastic fibres",
-      "text": ["Elastic fibres allow airway and lung tissue to stretch and recoil. Elastic recoil helps air leave the lungs during resting expiration."],
+      "text": [
+        "Elastic fibres allow airway and lung tissue to stretch and recoil. Elastic recoil helps air leave the lungs during resting expiration."
+      ],
       "question": "How does elastic recoil help expiration at rest?",
       "answer": "Recoil helps reduce lung volume and move air out."
     },
     {
       "title": "Comparing airway tissues",
-      "text": ["The trachea and bronchi contain cartilage, elastic fibres and goblet cells. Alveoli have elastic fibres but lack cartilage and goblet cells.", "The OCR November 2020 mark scheme accepted either response for cartilage in bronchioles. Avoid a question that marks either response wrong."],
+      "text": [
+        "The trachea and bronchi contain cartilage, elastic fibres and goblet cells. Alveoli have elastic fibres but lack cartilage and goblet cells.",
+        "The OCR November 2020 mark scheme accepted either response for cartilage in bronchioles. Avoid a question that marks either response wrong."
+      ],
       "question": "Which of these structures contain goblet cells: trachea, bronchi or alveoli?",
       "answer": "The trachea and bronchi."
     }
@@ -30,7 +40,10 @@
   "fish": [
     {
       "title": "Moving water over the gills",
-      "text": ["When the floor of the buccal cavity lowers, its volume increases and water moves in through the mouth.", "When the mouth closes and the floor rises, water is forced across the gills and out beneath the operculum."],
+      "text": [
+        "When the floor of the buccal cavity lowers, its volume increases and water moves in through the mouth.",
+        "When the mouth closes and the floor rises, water is forced across the gills and out beneath the operculum."
+      ],
       "question": "What happens while water passes across the gills?",
       "answer": "The mouth closes and the operculum opens."
     }
@@ -38,9 +51,56 @@
   "insects": [
     {
       "title": "Ventilation and gas exchange",
-      "text": ["Movements of the thorax and abdomen change body volume and help ventilate the tracheal system.", "Oxygen can dissolve in tracheal fluid and diffuse into nearby tissues."],
+      "text": [
+        "Movements of the thorax and abdomen change body volume and help ventilate the tracheal system.",
+        "Oxygen can dissolve in tracheal fluid and diffuse into nearby tissues."
+      ],
       "question": "How can body movement help ventilate an insect?",
       "answer": "It changes body volume, helping move air through the tracheal system."
+    }
+  ],
+  "dissection_challenge": [
+    {
+      "title": "Expose the gills",
+      "question": "A student needs to examine the gills of a bony fish. Which structure can they remove to expose the gills?",
+      "answer": "The operculum.",
+      "evidence": "H420/03 October 2021 Q1(b)(ii)"
+    },
+    {
+      "title": "Hold the specimen",
+      "question": "How could the student secure the fish on the dissection board without holding it by hand?",
+      "answer": "Use pins to hold the fish in place.",
+      "evidence": "H420/03 October 2021 Q1(b)(ii)"
+    },
+    {
+      "title": "Safe cutting",
+      "question": "In which direction should a student cut when using a scalpel?",
+      "answer": "Away from their body, on a dissection board.",
+      "evidence": "Copied AQA dissection source"
+    },
+    {
+      "title": "Identify the structures",
+      "question": "Name the thin structures attached to a fish gill arch and the small plates on them.",
+      "answer": "Gill filaments and gill lamellae.",
+      "evidence": "OCR H420 3.1.1(f)"
+    },
+    {
+      "title": "Drawing lines",
+      "question": "How should the outlines in a biological drawing be drawn?",
+      "answer": "Use clear, single continuous lines without shading.",
+      "evidence": "Copied AQA dissection source"
+    },
+    {
+      "title": "Labels",
+      "question": "How should label lines be drawn on a biological drawing?",
+      "answer": "Draw straight label lines with a ruler; they should not cross.",
+      "evidence": "Copied AQA dissection source"
+    },
+    {
+      "title": "Examine the gills",
+      "question": "A student wants to look closely at removed fish gills. Describe one way to examine them.",
+      "answer": "Remove the gills and observe them under a microscope.",
+      "evidence": "H420/03 October 2021 Q1(b)(ii): unqualified use of a microscope not credited"
     }
   ]
 }
