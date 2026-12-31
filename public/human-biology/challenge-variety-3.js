@@ -12,6 +12,27 @@ var bank=window.KeystoneHumanChallenges;
 if(!bank||!Array.isArray(bank.questions))return;
 var additions=[
 
+/* F171 fungal disease: what a clinical record can establish. */
+{
+ id:"f171-vaginal-findings",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r06",tariff:3,listGroup:"sentences",listTitle:"Interpreting a clinic record",tariffNote:"Credit each classification with its reason and a justified limit.",
+ stem:"A patient describes vaginal itching. A clinician sees a thick white discharge and records possible candidiasis. Explain which finding is a symptom, which is a sign and why the diagnosis is still uncertain.",
+ markPoints:["Itching is a symptom because the patient experiences and reports it.","The discharge is a sign here because the clinician observes it.","These findings are consistent with candidiasis but can have other causes."],
+ markNotes:[{accept:["The itching is felt by the patient."],notEnough:["Itching is severe. Severity does not make it a symptom."]},{accept:["The clinician can see the discharge during examination."],notEnough:["It is a sign because it is white. Say how it was recorded."]},{accept:["Other conditions could produce similar findings."],notEnough:["Two findings confirm thrush. Both could have another explanation."]}],
+ model:"The patient feels the itching, so it is a symptom. The clinician observes the discharge, so it is a sign. Both fit candidiasis, but neither is specific to it.",
+ explain:"Read who reported or observed each finding. The same discharge could instead appear in the history as a patient-reported symptom.",
+ misconception:"A characteristic finding alone confirms its cause.",hintCue:"Who supplied each piece of evidence?"
+},
+{
+ id:"f171-chest-record",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r07",tariff:3,listGroup:"sentences",listTitle:"Judging a conclusion about chest symptoms",tariffNote:"Credit the interpretation of each finding and the reason the conclusion is too strong.",
+ stem:"A patient reports chest pain. A nurse measures a temperature of 38.4 °C. A student says these findings establish histoplasmosis. Evaluate this conclusion using both findings.",
+ markPoints:["Chest pain is a symptom reported by the patient.","The measured raised temperature is an observable sign.","Both can occur in histoplasmosis and in other illnesses, so they cannot establish the cause."],
+ markNotes:[{accept:["The patient can describe the pain they feel."],notEnough:["Chest pain is always visible to the nurse. Visible distress does not measure the pain."]},{accept:["The thermometer provides objective evidence of fever."],notEnough:["The patient feels hot. The case gives an actual measurement."]},{accept:["Another chest infection could also cause pain and fever."],notEnough:["The student must be wrong about the illness. The evidence leaves the cause open."]}],
+ model:"Chest pain is a symptom the patient experiences. The measured fever is a sign. Both are compatible with histoplasmosis, but other illnesses can also cause chest pain and fever, so the student's conclusion is too certain.",
+ explain:"An objective measurement can confirm a fever without establishing which illness caused it.",
+ misconception:"Measuring one finding objectively makes the diagnosis certain.",hintCue:"What does the thermometer actually establish?"
+},
 /* ---------- F170 1.2 Tissues ---------- */
 {
  id:"var3-f170-levels-sort",unit:"f170",area:1,section:"1.2.1",type:"sort",level:"core",
