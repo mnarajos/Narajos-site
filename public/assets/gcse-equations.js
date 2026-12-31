@@ -113,36 +113,40 @@ function equationLine(equation, sign) {
 }
 
 function equationCard(equation) {
-  const rows = el("div", "eq-rows"), words = inWords(equation), sides = sidesOf(equation);
+  const rows = el("div", "eq-rows");
   rows.setAttribute("data-no-frac", "");
-  // The ×, ÷ or − starts level with the first quantity on its side, so each side reads as one block.
-  const further = (sign, content) => rows.append(el("span", "eq-sign"), el("span", "eq-next", el("span", "eq-sign", sign), content));
-  sides.forEach((side, sideIndex) => {
-    side.terms.forEach((term, index) => {
-      const squared = /²$/.test(term.symbol || ""), content = el("span", "eq-words", el("span", "eq-name " + term.tone, term.name + (squared ? "²" : "")));
-      if (term.tone !== "eq-number" && term.symbol) content.append(" (", symbolNode(term.symbol, term.tone), ")");
-      const unit = term.note || (term.unit ? (squared ? term.name + " in " : "in ") + term.unit : "");
-      if (unit) content.append(" ", el("span", "eq-unit", unit));
-      if (index) further(side.minus ? "−" : side.over && index === side.terms.length - 1 ? "÷" : "×", content);
-      else rows.append(el("span", "eq-sign", sideIndex ? "=" : ""), content);
-    });
-    if (side.percent) further("×", el("span", "eq-words", el("span", "eq-name eq-number", "100%")));
+  const quantity = term => {
+    const squared = /²$/.test(term.symbol || ""), content = el("span", "eq-words", el("span", "eq-name " + term.tone, term.name + (squared ? "²" : "")));
+    if (term.tone !== "eq-number" && term.symbol) content.append(" (", symbolNode(term.symbol, term.tone), ")");
+    const unit = term.note || (term.unit ? (squared ? term.name + " in " : "in ") + term.unit : "");
+    if (unit) content.append(" ", el("span", "eq-unit", unit));
+    return content;
+  };
+  // The × or − starts level with the first quantity on its side, so each side reads as one block.
+  const product = (terms, sign) => el("span", "eq-block", ...terms.map((term, index) => index ? el("span", "eq-next", el("span", "eq-sign", sign), quantity(term)) : quantity(term)));
+  sidesOf(equation).forEach((side, index) => {
+    let content = product(side.terms, side.minus ? "−" : "×");
+    if (side.over) {
+      // A division is always a stacked fraction, never a division sign (docs/learning-and-ui-standards.md).
+      const stack = el("span", "eq-stack", el("span", "eq-top", product(side.terms.slice(0, -1), "×")), el("span", "eq-said", " divided by "), el("span", "eq-bottom", quantity(side.terms.at(-1))));
+      content = el("span", "eq-fraction", stack);
+      if (side.percent) content.append(el("span", "eq-percent", "× 100%"));
+    }
+    rows.append(el("span", "eq-sign" + (side.over ? " eq-middle" : ""), index ? "=" : ""), content);
   });
   const card = el("div", "equation-card", rows);
-  if (!words) card.append(el("p", "eq-label", "In symbols:"), equationLine(equation, " × "));
-  else if (sides.some(side => side.over)) card.append(el("p", "eq-label", "Written with a fraction:"), equationLine(equation, " × "));
+  if (!inWords(equation)) card.append(el("p", "eq-label", "In symbols:"), equationLine(equation, " × "));
   return card;
 }
 
 function reminder(equation, withNote) {
   const card = el("div", "equation-card equation-reminder", equationLine(equation, inWords(equation) ? " × " : " "));
-  if (!withNote || inWords(equation)) return card;
-  const text = el("p", "eq-note"), product = sidesOf(equation).map(side => side.minus ? [] : side.over ? side.terms.slice(0, -1) : side.terms).find(terms => terms.length > 1);
-  text.setAttribute("data-no-frac", "");
+  const product = sidesOf(equation).map(side => side.minus ? [] : side.over ? side.terms.slice(0, -1) : side.terms).find(terms => terms.length > 1);
+  if (!withNote || inWords(equation) || !product) return card;
   const joined = between => product.flatMap((term, index) => index ? [between, ...letters(term.symbol)] : letters(term.symbol));
-  if (product) text.append("In algebra, we leave out the × signs. So ", el("span", "eq-whole", ...joined(" ")), " means ", el("span", "eq-whole", ...joined(" × "), "."));
-  else text.append("In algebra, a division is written as a fraction.");
-  card.append(text);
+  const meaning = el("p", "eq-note", "So ", el("span", "eq-whole", ...joined(" ")), " means ", el("span", "eq-whole", ...joined(" × "), "."));
+  meaning.setAttribute("data-no-frac", "");
+  card.append(el("p", "eq-note", "In algebra, we leave out the × signs."), meaning);
   return card;
 }
 
