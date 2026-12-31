@@ -80,6 +80,8 @@
       const hints = host.querySelector(".osm-hints");
       const storage = host.querySelector(".osm-storage");
       const next = host.querySelector(".osm-next");
+      // What to do next sits straight under the result, above Reteach and the storage note.
+      feedback.after(next);
       const hintButton = host.querySelector(".osm-hint");
       let helpTimer = null;
       function answer() { return task.kind === "choice" ? form.querySelector('input[name="osmosis-answer"]:checked')?.value || "" : form.querySelector("#osmosis-answer").value; }
@@ -256,19 +258,6 @@
             feedback.append(prompt);
           }
         }
-        const retry = document.createElement("button");
-        retry.type = "button";
-        retry.className = "osm-quiet osm-try-again";
-        retry.textContent = "Try again";
-        retry.addEventListener("click", () => {
-          delete state.feedbackOutcome;
-          remember();
-          clearFeedback();
-          updateWordHelp(state.helpViewed === true);
-          const input = task.kind === "choice" ? form.querySelector('input[name="osmosis-answer"]:checked') || form.querySelector('input[name="osmosis-answer"]') : form.querySelector("#osmosis-answer");
-          input?.focus();
-        });
-        feedback.append(retry);
         if (outcome !== "retry") offerNext();
         updateWordHelp(outcome !== "retry" || state.helpViewed === true);
       }
@@ -292,6 +281,7 @@
         state.feedbackOutcome = task.kind === "written" ? "review" : isCorrect(value) ? "correct" : "retry";
         remember();
         renderFeedback(state.feedbackOutcome, state.feedbackOutcome === "correct" && previousOutcome !== "correct");
+        if (state.feedbackOutcome !== "retry") next.scrollIntoView({ block: "nearest" });
       });
       return () => { if (helpTimer !== null) window.clearTimeout(helpTimer); };
     }

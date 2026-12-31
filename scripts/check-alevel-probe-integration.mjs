@@ -42,7 +42,6 @@ try {
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/Not quite/i);
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       assert(await pilot.getByRole('radio',{name:/Sample L, because every absence/}).isChecked());
       await pilot.getByRole('radio',{name:/Sample M, because its common-DNA control failed/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');

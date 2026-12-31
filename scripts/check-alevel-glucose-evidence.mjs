@@ -30,7 +30,7 @@ try{for(const width of [320,1280]){
  await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
  await p.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/10 − 5/);await p.clock.resume();
  await pilot.getByRole('radio',{name:'10 mmol dm⁻³',exact:true}).check();await pilot.getByRole('button',{name:'Check answer',exact:true}).press('Enter');assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'retry');
- await pilot.getByRole('button',{name:'Try again',exact:true}).press('Enter');assert(await pilot.getByRole('radio',{name:'10 mmol dm⁻³',exact:true}).isChecked());
+assert(await pilot.getByRole('radio',{name:'10 mmol dm⁻³',exact:true}).isChecked());
  await pilot.getByRole('radio',{name:'5 mmol dm⁻³',exact:true}).check();await pilot.getByRole('button',{name:'Check answer',exact:true}).press('Enter');assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
  await pilot.getByRole('link',{name:/Continue: Where does insulin come from/}).press('Enter');await pilot.getByRole('heading',{name:'Where does insulin come from?',exact:true}).waitFor();await pilot.getByRole('radio',{name:/^β cells/}).check();await pilot.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
  await pilot.getByRole('link',{name:/Continue: Effect of insulin on muscle/}).press('Enter');await pilot.getByRole('heading',{name:'Effect of insulin on muscle',exact:true}).waitFor();
