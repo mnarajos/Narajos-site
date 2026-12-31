@@ -295,6 +295,10 @@
     type: "written",
     stem: "A student adds excess standard alkali to an acid sample and uses this titre to calculate the acid concentration. Explain how this affects the calculated concentration.",
     markPoints: ["The recorded alkali volume exceeds the volume needed to react with the acid.", "The calculation assigns too many moles to the fixed acid sample, so its estimated concentration is too high."],
+    markNotes: [
+      {accept: ["More alkali was delivered than was needed for neutralisation."], notEnough: ["The titre is wrong. Say which way the volume changes."]},
+      {accept: ["The calculation counts extra alkali as if it reacted, so it overestimates the amount of acid in the same sample volume."], notEnough: ["The acid becomes more concentrated. Its calculated concentration changes, not the original sample."]}
+    ],
     model: "The excess volume makes the calculation overestimate the alkali that reacted. This overestimates the acid moles in the pipetted volume and gives too high a concentration.",
     explain: "Trace the effect from volume through moles to concentration.",
     misconception: "The acid concentration in the original sample has not changed.",
@@ -304,6 +308,10 @@
     type: "written",
     stem: "A red sample masks the indicator colour. Justify using a calibrated pH meter to locate the endpoint.",
     markPoints: ["The sample colour obscures the indicator change.", "A meter measures pH independently of colour; the rapid change in pH identifies the endpoint region."],
+    markNotes: [
+      {accept: ["The background colour hides the indicator transition."], notEnough: ["The sample is red. Connect this to the difficulty in judging the endpoint."]},
+      {accept: ["The meter can detect a sharp change in pH even when no colour change can be seen."], notEnough: ["A meter is more accurate. Explain which signal it measures."]}
+    ],
     model: "The red sample makes the indicator change difficult to judge. Meter readings reveal the steep change in pH even when the colour is obscured.",
     explain: "Connect the sample property to the measurement the instrument makes.",
     misconception: "A pH of 7 is not a universal endpoint.",
@@ -313,6 +321,10 @@
     type: "written",
     stem: "The pH readings after adding 14, 15, 16 and 17 cm³ of alkali are 4.3, 4.8, 9.1 and 9.5 respectively. Interpret the readings to locate the endpoint interval. Explain how to narrow it on a repeat.",
     markPoints: ["The steepest rise occurs between 15 and 16 cm³.", "Take pH readings after smaller additions in that interval."],
+    markNotes: [
+      {accept: ["The largest pH change is from 4.8 to 9.1, between 15 and 16 cm³."], notEnough: ["Exactly 15.5 cm³. The readings only locate an interval."]},
+      {accept: ["Test more closely spaced volumes between 15 and 16 cm³ and record the pH at each."], notEnough: ["Repeat at the same four volumes. That leaves the interval just as wide."]}
+    ],
     model: "The pH rises by 4.3 between 15 and 16 cm³. On a repeat, add smaller volumes and record pH more frequently within that range.",
     explain: "The readings bracket the steep rise. They do not give an exact endpoint volume.",
     misconception: "A higher final pH does not make 17 cm³ the endpoint.",
@@ -322,6 +334,10 @@
     type: "written",
     stem: "During a neutralisation, the temperature rises as titrant is added and then falls. Explain how the temperature pattern can help locate the endpoint in an opaque sample.",
     markPoints: ["The peak or change from rising to falling temperature indicates the endpoint region in these data.", "A temperature reading does not depend on seeing an indicator change."],
+    markNotes: [
+      {accept: ["Use the titrant volume where the temperature trend turns from rising to falling."], notEnough: ["Give the peak temperature alone. The endpoint is located by the volume at that change."]},
+      {accept: ["A temperature probe can track the reaction even when the mixture hides a colour change."], notEnough: ["The mixture gets clearer. A change in clarity is unnecessary."]}
+    ],
     model: "Locate the volume near the temperature peak, where the rising trend changes. A thermometer can follow this change in an opaque mixture.",
     explain: "Compare the direction of change with the volume added.",
     misconception: "A single high temperature without its associated volume or neighbouring readings cannot establish an endpoint.",
@@ -331,6 +347,10 @@
     type: "written",
     stem: "A laboratory will titrate many similar samples. Compare using an autotitrator with judging each indicator endpoint by eye.",
     markPoints: ["The autotitrator dispenses titrant and detects the endpoint using an instrument, reducing differences between observers.", "It requires calibration or has a higher equipment cost; visual titration uses simpler equipment."],
+    markNotes: [
+      {accept: ["An instrument applies the same endpoint rule across samples; different people may judge an indicator colour differently."], notEnough: ["It is always right. Its result still depends on setup and calibration."]},
+      {accept: ["A visual setup costs less, or the automated equipment needs calibration. Either comparison is relevant."], notEnough: ["It is better. Give a specific trade-off."]}
+    ],
     model: "An autotitrator can apply the same endpoint criterion throughout the batch. It costs more and needs calibration. With a visual indicator, staff judge the colour change themselves.",
     explain: "A useful comparison links the method to a consequence for repeated measurements.",
     misconception: "Consistent results can still be biased if the instrument is poorly calibrated.",
