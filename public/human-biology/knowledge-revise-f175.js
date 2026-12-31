@@ -242,6 +242,18 @@
     explain: "Each cause interrupts a different step on the way to pregnancy.",
     misconception: "Blocked oviducts do not stop ovulation; they stop the gametes meeting.",
     hintCue: "Where does each problem occur?" });
+  X("ovarian-tissue", "3.2", "apply", "produce", "f175/a3#causes", "C:M R:M A:M S:M", {
+    type: "written", stem: "In one patient, an autoimmune condition has damaged ovarian follicles. Both oviducts are open. Explain how the follicle damage could still reduce the chance of fertilisation.",
+    markPoints: ["Damaged follicles may fail to mature and release an oocyte.", "Even if sperm can travel along the oviduct, fertilisation cannot occur in a cycle when no oocyte is released."],
+    markNotes: [
+      {accept: ["ovulation may occur less often"], notEnough: ["the patient has an autoimmune condition"]},
+      {accept: ["open tubes allow transport but do not ensure an egg is available"], notEnough: ["the damage blocks the oviduct"]}
+    ],
+    model: "Damaged follicles may release oocytes less often. In a cycle without ovulation, sperm can enter an open oviduct but have no oocyte to fertilise.",
+    explain: "Trace the events in order. An open oviduct provides a route for the gametes to meet after ovulation.",
+    misconception: "The effect depends on which tissue is damaged. An autoimmune diagnosis alone does not establish infertility.",
+    hintCue: "What must a follicle do before the oviduct can carry an oocyte?"
+  });
   S("a3-endo", "3.2", "core", "recognise", "f175/a3#causes", "C:M R:H A:M S:L",
     "What is endometriosis?",
     [["Tissue like the uterine lining growing outside the uterus", ""],
