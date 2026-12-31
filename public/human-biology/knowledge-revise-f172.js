@@ -58,7 +58,7 @@
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
-     ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
+     ["They always carry identical alleles at every gene", "The word ‘always’ is too strong; homologous chromosomes are not necessarily identical."],
      ["They carry different genes in different positions along their length", "A difference in gene position would mean the chromosomes were not homologous."],
      ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
     "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
@@ -250,8 +250,8 @@
   S("a3-family", "3.3.1", "apply", "produce", "f172/a3#privacy", "C:M R:H A:H S:M",
     "Why can a person's genetic result raise issues for their relatives?",
     [["Relatives may share the same variant", ""],
-     ["Relatives' results are always identical to the person's", "Relatives share some but not all alleles."],
-     ["Results are automatically sent to all relatives", "Results are confidential and shared only with consent."],
+     ["Relatives' results are always identical to the person's", "Being related does not mean that two people have identical genetic results."],
+     ["Results are automatically sent to all relatives", "Genetic test results are confidential; they are not automatically sent to relatives."],
      ["Genetic variants cannot be inherited", "Some genetic variants pass from parents to children, so they are not all non-inheritable."]],
     "Because variants are inherited, one person's result can carry information about relatives' risk, which raises consent and privacy questions.",
     "Who else could carry the same allele?");
@@ -291,7 +291,7 @@
   S("a4-aim", "4.1", "warmup", "recognise", "f172/a4#methods", "C:L R:M A:M S:L",
     "What is the general aim of gene therapy?",
     [["To alter gene activity in target cells to treat a disorder", ""],
-     ["To replace every gene in the body", "Therapy targets particular cells and genes."],
+     ["To replace every gene in the body", "Replacing every gene in every cell goes far beyond a treatment aimed at a particular disorder."],
      ["To change a person's blood group", "This is not the aim of gene therapy."],
      ["To prevent all infections", "Gene therapy does not prevent all infections; infection prevention depends on other measures."]],
     "Gene therapy aims to change gene activity in target cells, by adding a copy, changing expression or editing DNA.",
@@ -299,9 +299,9 @@
   S("a4-somatic", "4.1", "core", "recognise", "f172/a4#worked", "C:M R:M A:H S:L",
     "Why does somatic gene therapy not usually change what a person passes to their children?",
     [["It treats body cells, not the cells that form gametes", ""],
-     ["It changes every cell in the body", "It reaches treated target cells only."],
-     ["It always uses germline cells", "Germline therapy would target gametes or embryos."],
-     ["Children never inherit genes", "Children inherit alleles through gametes."]],
+     ["It changes every cell in the body", "Only cells exposed to the treatment are directly altered."],
+     ["It always uses germline cells", "Germline refers to reproductive cells or early embryos; this option says the treatment always uses them."],
+     ["Children never inherit genes", "Children inherit genetic information from their parents."]],
     "Somatic treatment affects treated body cells, so the alleles in gametes are not routinely altered.",
     "Which cells pass alleles to children?");
   X("a4-protein", "4.1", "core", "complete", "f172/a4#worked", "C:M R:M A:M S:M", {
@@ -479,7 +479,7 @@
     "R and r are two versions of one gene.", "Are R and r in the same position?");
   C("g-position", "1.2", "core", G, "Where would you find the other allele of a gene carried on one chromosome?",
     "At the same position on the partner chromosome",
-    [["At any position on any other chromosome", "An allele is not placed arbitrarily in the genome."], ["At the other end of the same chromosome", "The partner is a separate chromosome."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
+    [["At any position on any other chromosome", "An allele is not placed arbitrarily in the genome."], ["At the other end of the same chromosome", "Different positions on one chromosome are not the same locus."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
     "Homologous chromosomes carry the same genes in corresponding positions.", "Think about a homologous pair.");
   X("g-pairs", "1.2", "core", "complete", G, "C:M R:M A:M S:L", {
     type: "short", stem: "Name the two chromosomes of a pair that carry the same genes in the same positions.",
@@ -510,7 +510,7 @@
     "Meiosis II separates the sister chromatids.", "What is still joined after meiosis I?");
   C("m-cross", "1.3.1", "core", VAR, "What is crossing over?",
     "Homologous chromosomes exchanging sections",
-    [["Sister chromatids moving to opposite ends", "That is separation."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
+    [["Sister chromatids moving to opposite ends", "This describes chromatids moving apart during cell division."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
     "In meiosis I homologous chromosomes pair up and can exchange sections.", "It happens while the pair is together.");
   X("m-independent", "1.3.1", "core", "complete", VAR, "C:M R:M A:M S:M", {
     type: "short", stem: "Each homologous pair separates without depending on the other pairs. Name this process.",
@@ -652,7 +652,7 @@
   // Codominance, sex linkage and pedigrees
   C("c-codom", "2.1.1", "warmup", "f172/a2#patterns", "What happens in a heterozygote when two alleles are codominant?",
     "Both alleles are expressed",
-    [["Neither allele is expressed", "Codominance does not mean that all effects are absent."], ["Only one allele is expressed", "That is dominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
+    [["Neither allele is expressed", "Codominance does not mean that all effects are absent."], ["Only one allele is expressed", "Complete dominance masks one allele's effect; it is not the meaning of codominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
     "Codominant alleles are both expressed.", "Think of blood group AB.");
   C("c-xfemale", "2.1.1", "core", "f172/a2#patterns", "A female has one copy of a recessive X-linked allele. What is she usually?",
     "An unaffected carrier",

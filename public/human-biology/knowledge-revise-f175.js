@@ -232,7 +232,7 @@
   S("a4-eligible", "4.2", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
     "A couple meets the eligibility rules for funded IVF. What does this tell them?",
     [["They can be offered treatment, but it does not predict success", ""],
-     ["Their treatment is certain to succeed", "Eligibility is about access, not the chance of success."],
+     ["Their treatment is certain to succeed", "Fertility treatment outcomes vary between individuals and cycles."],
      ["They do not need consent forms", "Consent is still required."],
      ["They need no investigations", "Investigations still guide treatment."]],
     "Eligibility decides who is offered treatment. The chance of success depends on other factors such as age.", "Is access the same as success?");
@@ -270,7 +270,7 @@
     "An athlete with very low body fat has stopped having periods. Which explanation fits?",
     [["Low body weight can stop ovulation", ""],
      ["Her oviducts have become blocked by exercise", "Exercise does not block the oviducts."],
-     ["Her uterus has stopped making progesterone", "Progesterone comes from the corpus luteum after ovulation."],
+     ["Her uterus has stopped making progesterone", "Progesterone is a hormone produced by ovarian tissue; this option misidentifies the organ."],
      ["She has an ectopic pregnancy", "An ectopic pregnancy cannot be inferred from the information given."]],
     "Very low body weight can disrupt hormone signals, so ovulation and periods stop.", "Which step needs enough body fat?");
   S("a4-embryologist", "4.1", "core", "recognise", "f175/a4#methods", "C:M R:M A:M S:L",
@@ -430,7 +430,7 @@
     "Sperm can stay able to fertilise for up to about five days.", "Which gamete can wait?");
   C("h-no-ovulation", "1.1", "apply", CY, "In one cycle there is no ovulation. What follows for fertilisation in that cycle?",
     "There is no released oocyte to fertilise",
-    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "Fertilisation requires a sperm and a suitable egg cell; a month delay is not described here."], ["It happens in the uterus instead", "A change of location alone cannot provide a gamete that is not available."]],
+    [["Sperm can fertilise the follicle wall", "A follicle wall is not itself a gamete, so it cannot be fertilised."], ["The oocyte is fertilised a month late", "Fertilisation requires a sperm and a suitable egg cell; a month delay is not described here."], ["It happens in the uterus instead", "A change of location alone cannot provide a gamete that is not available."]],
     "No ovulation means no released oocyte.", "What does ovulation release?");
 
   // Fertilisation and early development

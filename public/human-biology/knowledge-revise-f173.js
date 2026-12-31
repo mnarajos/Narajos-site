@@ -87,7 +87,7 @@
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
-     ["One person gives a more accurate range", "A single person cannot show the spread of healthy values."],
+     ["One person gives a more accurate range", "One measurement cannot establish a reliable population range."],
      ["Healthy people all have the same value", "Values differ between healthy people, which is why a range is needed."],
      ["The range must include people with the disease", "A reference range describes healthy people."]],
     "Healthy people differ, so many are measured to find the spread of typical values.", "Do healthy people all have the same value?");
@@ -103,7 +103,7 @@
     [["Sex affects typical haemoglobin, so it could explain the difference", ""],
      ["Haemoglobin cannot be measured in women", "It can be measured in everyone."],
      ["Men and women have identical haemoglobin values, so no difference is possible", "Haemoglobin values vary between individuals; identical values in both groups cannot be assumed."],
-     ["The groups are too large to compare with a simple average", "The issue is the difference in make-up, not the size."]],
+     ["The groups are too large to compare with a simple average", "Group size alone does not establish whether the comparison is fair."]],
     "Sex shifts typical haemoglobin, so a difference between the groups may be due to sex and not the factor studied.", "What else differs between the groups?");
   X("a1-written", "1.2", "stretch", "transfer", "f173/a1#samples", "C:H R:M A:H S:H", {
     type: "written", stem: "A urine sample for a microbiology culture is left at room temperature overnight before testing. Explain why the result may be misleading and what should be done.",
@@ -153,7 +153,7 @@
     "Why are used culture plates sterilised before disposal?",
     [["To kill microorganisms so they cannot infect people or spread", ""],
      ["To make the plates reusable for the next patient", "Plates are disposed of, not reused."],
-     ["To improve the growth of colonies", "Sterilising kills microorganisms."],
+     ["To improve the growth of colonies", "A used plate is going to be disposed of; preparing colonies for further growth is not the aim."],
      ["To remove the patient's name", "Labels are not the reason for sterilising."]],
     "Cultures may contain large numbers of pathogens, so they are sterilised to protect staff and others.", "What could be on the plates?");
 
@@ -175,7 +175,7 @@
   S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
     [["A strip is a quick screen, and a laboratory method confirms it", ""],
-     ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
+     ["Strips can never detect glucose", "A urine reagent strip can detect glucose; the result is not automatically wrong."],
      ["Urine glucose proves diabetes on its own, so no other test is needed", "Urine glucose alone is insufficient to establish a diagnosis."],
      ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
     "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
@@ -204,7 +204,7 @@
   S("a3-benedict-negative", "3.3.1", "core", "produce", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M",
     "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
     [["No reducing sugar was detected at the sensitivity of this test", ""],
-     ["There is definitely no sugar of any kind in the urine", "The test only detects reducing sugars, and only above a certain concentration."],
+     ["There is definitely no sugar of any kind in the urine", "A negative result for one category of sugar does not rule out every kind."],
      ["The reagent has turned positive for protein", "Biuret detects protein; Benedict's does not."],
      ["The sample must be starch, so it needs iodine", "A blue Benedict's result does not by itself identify starch."]],
     "Benedict's turns from blue to green, yellow, orange or brick-red as reducing sugar increases. Blue means none detected, not none present.", "What does the test detect, and how sensitive is it?");
@@ -262,7 +262,7 @@
     "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
     [["Chloride, which forms silver chloride", ""],
      ["Iodide, which forms silver iodide", "Silver iodide is pale yellow."],
-     ["Sulfate, which forms silver sulfate", "Sulfate is tested with barium chloride."],
+     ["Sulfate, which forms silver sulfate", "Sulfate is usually tested using acidified barium reagent."],
      ["Carbonate, which forms silver carbonate", "Acid removes carbonate before silver nitrate is added."]],
     "Silver chloride is white. Silver iodide is pale yellow. Acid is added first to remove carbonate.", "Which silver halide is white?");
   S("a3-anion-sulfate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M",
@@ -371,7 +371,7 @@
   // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
   S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A student predicts that caffeine raises heart rate. What is the null hypothesis?",
-    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "That is the hypothesis itself."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
+    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "This repeats the student's prediction rather than setting up a null hypothesis."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
     "A null hypothesis states that there is no difference or no effect.", "Which statement predicts no effect?");
   S("a1-support-not-proof", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A result agrees with a student's hypothesis. Which wording is best?",
@@ -383,7 +383,7 @@
     "Glucose carried over on the pipette would be detected in the water sample.", "What is left on the pipette?");
   S("a1-hazard-risk", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "Which statement names a hazard?",
-    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "That describes a risk."], ["Wear gloves and eye protection", "That is a control measure."], ["Rinse the skin with water", "That is an emergency measure."]],
+    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "A possible exposure describes a risk; a hazard is a property capable of causing harm."], ["Wear gloves and eye protection", "Gloves and eye protection are control measures used to reduce exposure."], ["Rinse the skin with water", "Rinsing is an emergency measure used after exposure; it does not name a harmful property."]],
     "A hazard is the thing that could cause harm.", "Which statement names the harmful thing?");
   S("a1-hazard-symbol", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "A bottle carries a hazard symbol showing a flame. What does it mean?",

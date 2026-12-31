@@ -1091,7 +1091,7 @@ window.KeystoneHumanKnowledge={
       "misconception": "Ovulation releases the oocyte from its follicle. Entry into the oviduct is a separate step.",
       "hintCue": "Trace the oocyte's short journey from the ovary to the opening of the oviduct.",
       "optionFeedback": [
-        "The sperm have already passed through the uterine cavity and reached the oviduct. Look at the oocyte's route.",
+        "The sperm have already passed through the uterus; this option describes a step that has already happened.",
         null,
         "The case says that ovulation occurs normally. Find the next step after release that depends on the fimbriae.",
         "The fimbriae act before the usual meeting of gametes. Attachment of an existing blastocyst takes place in the uterine lining."

@@ -508,8 +508,8 @@ db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledg
  q.optionFeedback=out;q.safeOptionFeedback=safe;
 });
 /* Lines written beside their questions in other files. Each was reviewed on 30 December 2026: it says why
-   the chosen option is wrong without giving the answer, so it can be shown before Help. Each entry is the start of one wrong option, long enough to match no other.
-   Unlisted lines in F170–F177 wait for Help if they may give the answer away or cannot yet be matched uniquely. */
+   the chosen option is wrong without giving the answer, so it can be shown before Help. Each entry is a complete wrong option or a unique start of one. Complete options are matched first.
+   Unlisted lines in F170–F177 wait for Help because they may give the answer away. */
 var reviewed={
  "f175-r-g-sperm-path":["Oviduct","Ureter","Fallopian tube"],
  "f175-r-g-exit":["Oviduct","Ureter","Vas deferens"],
@@ -603,7 +603,7 @@ var reviewed={
  "f172-r-a2-mutation-phenotype":["The cell gains a","The amino acid b","The gene is copi"],
  "f172-r-a3-biochemical-test":["An ancestry test","A molecular test","A chromosome tes"],
  "f172-r-g-gene":["A pair of matchi","A version of a w","A protein in the"],
- "f172-r-g-allele-gene":["One gene and one","Two genes and on","Two genes and tw"],
+ "f172-r-g-allele-gene":["One gene and one","Two genes and tw"],
  "f172-r-g-position":["At any position ","At the other end","In the mRNA that"],
  "f172-r-g-inherit":["One copied from "],
  "f172-r-g-differ":["One of them has ","The gene is at a","Only one of them"],
@@ -616,7 +616,7 @@ var reviewed={
  "f172-r-t-separate":["Alleles from the","The two parents'","Homologous chrom"],
  "f172-r-t-identical":["Fertilisation","Crossing over","Meiosis"],
  "f172-r-t-pairing":["They fuse to for","They exchange se","One of each pair"],
- "f172-r-t-repair":["Meiosis II","Fertilisation"],
+ "f172-r-t-repair":["Meiosis I","Meiosis II","Fertilisation"],
  "f172-r-t-gametes":["Translation","Mitosis only","Replication"],
  "f172-r-t-compare":["Only meiosis sep","Both halve the c"],
  "f172-r-d-pair":["Adenine","Thymine","Uracil"],
@@ -630,10 +630,10 @@ var reviewed={
  "f172-r-e-regulate":["The pairing of t","How many genes a","Which alleles a "],
  "f172-r-e-rabbit":["The cool cells h","Fur colour has n","The ear cells ha"],
  "f172-r-e-fair":["So that every ce","So that the cell","So that the mRNA"],
- "f172-r-e-protein":["That the two sam","That there is mo","That the gene is"],
+ "f172-r-e-mrna":["Copies of that gene in its DNA","Chromosomes in its nucleus","Alleles of that gene"],
  "f172-r-e-signal":["It is removed fr","It changes into ","It is copied int"],
  "f172-r-p-phenotype":["The alleles a pe","A pair of chromo","One gamete from "],
- "f172-r-p-carrier":["They show the re","They can only pa","They have two co"],
+ "f172-r-p-carrier":["They can only pa","They have two co"],
  "f172-r-c-codom":["Only one allele ","The alleles mix ","Neither allele i"],
  "f172-r-c-xfemale":["Affected in the ","Unable to pass t","An affected male"],
  "f172-r-c-dominant-clue":["Autosomal recess","A change in chro","No genetic cause"],
@@ -681,7 +681,7 @@ var reviewed={
  "f173-r-a3-biosensor":["Recognises the t","Stores the sampl","Destroys any oth"],
  "f173-r-a3-transmission":["8%, a tenth of t","80%, absorbed by","100%, as nothing"],
  "f173-r-a2-iron-test":["To find the pati","To count the whi","To check for a b"],
- "f173-r-a2-blood-group-o":["Group B","Group AB"],
+ "f173-r-a2-blood-group-o":["Group B","Group AB","Group A"],
  "f173-r-a2-lawn-plate":["A streak plate, ","An uninoculated ","A plate left ope"],
  "f173-r-a2-qual-quant":["It gives a conce","It is always mor","It needs no cont"],
  "f173-r-a2-assay-false-negative":["The antibodies b","The control line","Urine contains n"],
@@ -1226,8 +1226,9 @@ db.questions.concat(((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowled
  var list=reviewed[q.id];if(!list||!Array.isArray(q.options)||!Array.isArray(q.optionFeedback))return;
  var safe=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback.slice():[];
  list.forEach(function(text){
-  var i=q.options.findIndex(function(o){return o.indexOf(text)===0;});
-  if(i>=0&&i!==q.correct&&q.optionFeedback[i]&&safe.indexOf(i)<0)safe.push(i);
+  var i=q.options.indexOf(text);
+  if(i<0){var matches=q.options.map(function(o,n){return o.indexOf(text)===0?n:-1;}).filter(function(n){return n>=0;});i=matches.length===1?matches[0]:-1;}
+  if(i>=0&&[].concat(q.correct).indexOf(i)<0&&q.optionFeedback[i]&&safe.indexOf(i)<0)safe.push(i);
  });
  q.safeOptionFeedback=safe;
 });
