@@ -146,7 +146,7 @@
         ]
       }
     ],
-    "misconception": "One must have exercised during the measurement.",
+    "misconception": "Both adults are resting. Their muscle and fat proportions can differ even at the same body mass.",
     "model": "The same mass can include different amounts of muscle and fat. More muscle can raise resting energy use because it uses more energy at rest than an equal mass of fat.",
     "explain": "Use the tissue difference to explain variation at rest.",
     "hintCue": "What can differ even when two people have the same total mass?"
@@ -177,7 +177,7 @@
         ]
       }
     ],
-    "misconception": "A used more overall.",
+    "misconception": "A used more energy in total, but the measurements lasted different lengths of time. Compare energy used in one hour.",
     "model": "B has the higher rate. A averages 300 kJ per hour, while B averages 450 kJ per hour.",
     "explain": "Use the same time interval for both people.",
     "hintCue": "How much energy does each use in one hour?"
@@ -208,7 +208,7 @@
         ]
       }
     ],
-    "misconception": "People are different. Identify one relevant difference.",
+    "misconception": "A group estimate cannot tell you how active this individual was yesterday.",
     "model": "The estimate describes typical needs. A member who was unusually active yesterday could have used more energy than the estimate.",
     "explain": "Distinguish a group estimate from an individual measurement.",
     "hintCue": "What information is available about that person’s day?"
@@ -239,7 +239,7 @@
         ]
       }
     ],
-    "misconception": "It makes it fair. Explain what could affect the rate.",
+    "misconception": "Recent exercise can keep energy use elevated during recovery. Compare measurements after similar periods of rest.",
     "model": "Let both adults rest before taking the measurements. Recent exercise can raise energy demand, so the first reading may include the effect of climbing stairs.",
     "explain": "Control the recent activity when the question is about resting rates.",
     "hintCue": "Which condition differs before the readings?"
