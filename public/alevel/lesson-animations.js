@@ -19,8 +19,8 @@
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
   // Above "Follow the osmosis chain".
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
-  // Above "Maintaining the resting potential".
-  "a6/resting/1": ["membrane-sodium-potassium-pump"],
+  // After the numbered explanation, above "Maintaining the resting potential": the overview first, then the pump in detail.
+  "a6/resting/1": ["axon-resting-potential", "membrane-sodium-potassium-pump"],
   // Above "An action potential over time".
   "a6/actionpot/0": ["axon-voltage-gated-channels"],
   // Above "Conduction along a myelinated axon": the non-myelinated axon first, for comparison.

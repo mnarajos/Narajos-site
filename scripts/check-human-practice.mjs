@@ -110,6 +110,15 @@ const sandbox = { window: {} };
 vm.runInNewContext(await readFile(dir + 'marking.js', 'utf8'), sandbox);
 const cfg = sandbox.window.NARAJOS_IP;
 const html = await readFile(dir + 'index.html', 'utf8');
+if (['genetic-testing', 'laboratory-results', 'specialised-diets', 'fertility-pregnancy'].includes(name)) {
+  // Coursework units use OCR's command words for assignments (Appendix B, non examined assessment).
+  const asked = html.replace(/<details class="answer">.*?<\/details>/gs, '<h3>').split(/<h3>(?=Q\d)/).slice(1).map(part => part.split('</h3>')[1].split('<h3>')[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  assert.ok(asked.length, `${name}: questions found`);
+  for (const q of asked) {
+    assert.match(q, /\b(adapt|analyse|assess|calculate|classify|compare|conclude|describe|discuss|evaluate|examine|explain|interpret|investigate|justify|research|summarise)\b/i, `${name}: use an assignment command word: ${q}`);
+    assert.doesNotMatch(q, /(^|[.?!] )(State|Outline|Identify|Name|Suggest|What|Which|Why|How|Give(?! your answer))\b/, `${name}: not an assignment command word: ${q}`);
+  }
+}
 const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
 assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), 'parts and marks match the page');
 for (const set of cfg.problemSets) {
