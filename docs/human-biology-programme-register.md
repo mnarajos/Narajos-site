@@ -68,8 +68,10 @@ Of the 23 rows without a linked ordinary question in the latest F170 check, seve
 | F172 Genetics | 67 | 24 | 43 | 24 |
 | F173 Biomedical techniques | 84 | 53 | 64 | 20 |
 | F174 Nutrition | 68 | 42 | 46 | 22 |
-| F175 Reproduction | 58 | 27 | 43 | 15 |
-| **Total** | **277** | **146** | **196** | **81** |
+| F175 Reproduction | 58 | 27 | 51 | 7 |
+| **Total** | **277** | **146** | **204** | **73** |
+
+Eight more F175 rows now cite released questions from their actual lesson pools. The cleavage item asks for a written explanation of why smaller cells form. Several fertility items ask students to select a cause or a step, and the IVF team item samples only the embryologist. These are partial matches where the requirement is broader.
 
 In F172, the released gene-expression lesson tests twin evidence for environmental effects (1.3.1-r01) and the oxygen response (1.3.1-r05) through selections. In F175, the fertilisation and early development routes supply evidence for four rows on gamete fusion, development and assisted reproduction (1.2-r02–r05). The menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
 
@@ -85,7 +87,7 @@ The denominator excludes ten F173 and two F175 rows reserved for centre assessme
 
 **F171 release #1892 (`7ed42549`).** On production, the PKD, airways and protozoa lessons each opened ten distinct questions from Learn. Reload restored each queue in order. During deployment the first PKD check still returned eight. A fresh visit after the successful production build returned ten. With these three fixes, 214 of the 219 inventoried lesson routes meet the count target.
 
-**F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. Written comparison and production verification remain open.
+**F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. The same PR adds a three-mark written comparison of responses to pollen and self tissue. Students explain why swelling alone cannot distinguish them. Its model and written draft recovery passed on mobile and desktop. Production verification remains open.
 
 **F171 statement check after release of #1892.** At `7ed42549`, all 54 live Learn links opened Revise sessions of 10–14 distinct questions. Checking each linked lesson’s ordinary question pool against the citation in each requirement row gave these results:
 
