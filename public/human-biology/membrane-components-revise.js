@@ -65,13 +65,13 @@
     {
       title: "5. Read the cross-section",
       type: "written",
-      prompt: "Name the structure bracketed at E. Explain why its heads face the watery regions on both sides.",
+      prompt: "Identify the structure bracketed at E. Explain why its heads face the watery regions on both sides.",
       points: ["E spans the phospholipid bilayer.", "The hydrophilic heads interact with water. The hydrophobic tails face inwards."],
       model: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
       hint: "Does the bracket span one row or two?",
       words: [],
       help: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
-      reteach: "E is the phospholipid bilayer. The heads face the extracellular fluid or cytoplasm because they interact with water. The tails face each other in the interior.",
+      reteach: "Trace one phospholipid in the labelled diagram, from head to tails. Now trace one from the opposite face. Their tails meet inside the membrane, and their heads contact water on either side.",
       image: "/human-biology/f170-membrane-labelled.svg",
       alt: "Teaching diagram of membrane components labelled in a cross-section.",
       transferFigure: true
@@ -85,7 +85,7 @@
       hint: "Compare the small molecule with the surrounding lipids.",
       words: [],
       help: "A is cholesterol. The ring region fits between phospholipid tails and the small polar end lies near the heads.",
-      reteach: "A is cholesterol. The ring region fits between phospholipid tails and the small polar end lies near the heads.",
+      reteach: "Find a phospholipid head and follow its tails inwards. Cholesterol fits between neighbouring tails. Only its small polar end sits near the heads.",
       image: "/human-biology/f170-membrane-labelled.svg",
       alt: "Teaching diagram of membrane components labelled in a cross-section.",
       transferFigure: true
@@ -93,13 +93,13 @@
     {
       title: "7. Compare two proteins",
       type: "written",
-      prompt: "Classify B and C as intrinsic or extrinsic proteins. Give visible evidence for each identification.",
+      prompt: "Identify each type of membrane protein, B and C, by its position in the membrane. Describe one visible feature supporting each answer.",
       points: ["B is intrinsic (integral) and spans the bilayer in this example.", "C is extrinsic (peripheral) and attached at the cytoplasmic surface."],
       model: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
       hint: "Trace each protein relative to the two rows of heads.",
       words: [],
       help: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
-      reteach: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
+      reteach: "Look for the boundary between the heads and the tails. An intrinsic protein extends into the core; some reach the opposite surface. An extrinsic protein remains at a surface and can attach to another protein.",
       image: "/human-biology/f170-membrane-labelled.svg",
       alt: "Teaching diagram of membrane components labelled in a cross-section.",
       transferFigure: true
@@ -107,13 +107,13 @@
     {
       title: "8. Identify the branched structure",
       type: "written",
-      prompt: "Name the membrane component at D and describe the evidence for your identification.",
+      prompt: "Identify the membrane component at D and describe the evidence for your identification.",
       points: ["D is a glycoprotein.", "A branched carbohydrate chain is attached to the protein and projects outside the cell."],
       model: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
       hint: "Follow the branched chain to the molecule that anchors it.",
       words: [],
       help: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
-      reteach: "D is a glycoprotein. The chain on its extracellular side is attached to a protein in the membrane. A carbohydrate chain on a lipid would indicate a glycolipid.",
+      reteach: "Trace a sugar chain from its free end back to its attachment. A protein with an attached sugar chain is a glycoprotein. A lipid with an attached sugar chain is a glycolipid.",
       image: "/human-biology/f170-membrane-labelled.svg",
       alt: "Teaching diagram of membrane components labelled in a cross-section.",
       transferFigure: true
