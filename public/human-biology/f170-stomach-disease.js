@@ -22,7 +22,7 @@
     {type: "input", key: "lining", heading: "Why can a sore in the lining bleed?", paragraphs: lesson.explain},
     {type: "input", key: "outlet", heading: "Why does the location of a growth matter?", paragraphs: [
       "In stomach cancer, abnormal cells divide and can invade neighbouring tissue. A tumour near the outlet may narrow the passage into the duodenum. Even when the stomach muscles contract, food may leave more slowly, so the person may feel full after eating only a little.",
-      "For example, if a report describes an ulcer reaching a small vessel but an open outlet, the vessel damage explains bleeding. It gives no evidence that food is trapped. A tumour can also damage vessels, so bleeding alone cannot distinguish the two conditions."
+      "For example, if a report describes an ulcer reaching a small vessel but an open outlet, the vessel damage explains bleeding. It gives no evidence that food is trapped. A tumour can also damage vessels. Its surface can break down and form an ulcer. Seeing a sore describes the surface; examining a tissue sample can reveal cancer cells."
     ]},
     {type: "ask", id: "evidence", q: kit.choice("evidence", "Interpret", "Which finding most directly supports a physical obstruction to stomach emptying?", 1, [
       ["Blood in the stomach contents.", "Blood suggests bleeding and does not locate a blockage."],
