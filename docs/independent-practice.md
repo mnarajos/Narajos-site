@@ -76,7 +76,7 @@ Command words (31 December 2026, owner: everything must fit exam board assessmen
 
 Command words (31 December 2026, owner): questions in the four coursework sets use the words in OCR's list for assignments (Appendix B, non examined assessment): Adapt, Analyse, Assess, Calculate, Classify, Compare, Conclude, Describe, Discuss, Evaluate, Examine, Explain, Interpret, Investigate, Justify, Research, Summarise. State, Outline and Identify are on the exam list only, so they are not used here. The questions still never use the wording of a live assignment. `check-human-practice.mjs` checks this.
 
-The written questions in the question bank for F172 to F175 follow the same list (31 December 2026, owner). Start a "Why" question with "Explain why", and replace "Suggest" with "Explain".
+The written questions in the question bank for F172 to F175 follow the same list (31 December 2026, owner). Start a "Why" question with "Explain why", and replace "Suggest" with "Explain". `check-human-challenges.mjs` checks this.
 
 ## Printed sheets (owner's standard, 28 December 2026)
 
