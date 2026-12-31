@@ -1162,11 +1162,11 @@ const BASE=simRun(N({}),1);
 const SECTIONS=[
  {id:"prep",name:"Disc preparation",area:"Method investigation",intro:"Compare the same temperature series with and without rinsing.",start:N({rinse:"no"}),model:"lab",tasks:[
   {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
-  q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
+  q:"In this model, skip the rinsing. Predict the readings compared with rinsed discs.",
   out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","What happens to material released from cut cells when rinsing is skipped?")],
   why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","What is rinsing intended to remove from the cut surfaces before the discs enter the tubes?")],
   res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
-  because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
+  because:"In this model, pigment from cells cut open adds to every reading. Rinsing removes pigment from cut surfaces."},
   {id:"p2",type:"mcq",panel:{pair:"size"},title:"Uneven discs",skill:"Explain why the discs must be the same size",
   v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","How might disc thickness affect the total number of cells in each disc?")],
     why:"Disc size sets how many cells can leak, so it must be controlled: cut with the same cork borer to the same thickness."}]},
@@ -1230,7 +1230,7 @@ const SECTIONS=[
   {id:"h1",type:"run",m:"lab",need:N({}),title:"First look",text:"Run the standard method from 20 to 70 °C.",
   res:r=>`The biggest rise in absorbance was between ${(()=>{let b=0;for(let i=1;i<r.samp.length;i++)if(r.samp[i].A-r.samp[i-1].A>r.samp[b+1].A-r.samp[b].A)b=i-1;return r.samp[b].x+" and "+r.samp[b+1].x;})()} °C. The 10 °C intervals limit how precisely you can locate that rise.`},
   {id:"h2",type:"mcq",title:"Where to add temperatures",skill:"Choose a suitable range and interval for an independent variable",
-  v:[{q:"Which design would best show where leakage starts to rise steeply?",opts:[K("Every 4 °C from 40 to 60 °C"),O("Every 10 °C from 0 to 100 °C","Wider, but just as coarse where the change happens."),O("Every 1 °C from 20 to 25 °C","Fine steps, but where nothing changes."),O("Only 20 and 70 °C, repeated","Two points cannot show where a change starts.")],
+  v:[{q:"Which design would best show where leakage starts to rise steeply?",opts:[K("Every 4 °C from 40 to 60 °C"),O("Every 10 °C from 0 to 100 °C","Wider, but just as coarse where the change happens."),O("Every 1 °C from 20 to 25 °C","This narrow range misses the steep rise shown in the first run."),O("Only 20 and 70 °C, repeated","Two points cannot show where a change starts.")],
     why:"Closely spaced temperatures where the change happens show its shape. Your next run uses them."}]},
   {id:"h3",type:"num",m:"lab",need:N({range:"fine"}),filt:r=>r.samp.length>=6,title:"Find the steepest rise",skill:"Interpret data from a refined range",missing:"Run the method with temperatures 40 to 60 °C, every 4 °C.",unit:"°C",tol:.1,
   q:r=>`From your 40 to 60 °C run, absorbance rose most between two neighbouring temperatures. Give the lower of the two.`,
@@ -1242,8 +1242,8 @@ const SECTIONS=[
     why:"Repeats help identify unusual results. Investigate any anomaly before deciding whether to exclude it; a mean of valid repeats reduces the effect of random error."}]},
   {id:"h5",type:"write",title:"Justify the design",skill:"Justify the choice of range and interval",
   q:"Explain why you chose temperatures every 4 °C from 40 to 60 °C, and what else you would do.",
-  crit:[{t:"The first run showed a steep rise in the region selected for closer sampling"},{t:"Small intervals there show where the rise starts"},{t:"Temperatures outside that range add little"},{t:"Repeats and means; fresh comparable discs, equal volumes and equal exposure times"}],
-  model:"The 20 to 70 °C run showed little change below 40 °C and a steep rise between about 40 and 60 °C, so I chose temperatures every 4 °C in that range to show where the rise starts. Readings outside it add little. I would repeat each temperature and use a mean, with the same number and size of rinsed discs, the same volume and the same time."}
+  crit:[{t:"The first run showed a steep rise in the region selected for closer sampling"},{t:"Small intervals there show where the rise starts"},{t:"The first run provides comparison points outside the refined range"},{t:"Repeats and means; fresh comparable discs, equal volumes and equal exposure times"}],
+  model:"The 20 to 70 °C run showed little change below 40 °C and a steep rise between about 40 and 60 °C, so I chose temperatures every 4 °C in that range to show where the rise starts. The first run provides comparison points outside this range. I would repeat each temperature and use a mean, with the same number and size of rinsed discs, the same volume and the same time."}
  ]},
  {id:"data",name:"Interpret unfamiliar beetroot data",area:"Independent Practice",intro:"These illustrative data and method describe a different investigation.",start:null,model:"lab",tasks:[
   {id:"a1",type:"mcq",panel:{diag:"tdata"},title:"Describe the data",skill:"Describe a trend from a table",
@@ -1252,13 +1252,13 @@ const SECTIONS=[
   {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
   v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"⟦0.85 − 0.15|0.15⟧ × 100% = 467%."}]},
   {id:"a3",type:"mcq",panel:{diag:"tdata"},title:"The frozen discs",skill:"Explain an unexpected result",
-  v:[{q:"The discs were frozen at −20 °C, then thawed before measurement. Which mechanism could explain the high reading?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","Cold does not denature them in this way."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
+  v:[{q:"The discs were frozen at −20 °C, then thawed before measurement. Which mechanism could explain the high reading?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","The absorbance does not establish whether membrane proteins denatured."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
     why:"Ice crystals formed during freezing can disrupt membranes. Pigment can then leak during thawing. The absorbance alone does not establish that mechanism."}],
   extra:'<p class="note"><span class="badge">Beyond the spec</span> Freezing can be supplied as an unfamiliar application context.</p>'},
   {id:"a4",type:"multi",panel:{diag:"flawed"},title:"Diagnose a method",skill:"Identify errors in an unfamiliar method",
   q:"Which steps could confound the temperature comparison or increase variation? Select all that apply.",
-  opts:[{t:"Slicing the discs by eye",ok:true,fb:"Discs of different thickness contain different numbers of cells."},{t:"Putting the discs straight into the tubes",ok:true,fb:"Without rinsing, pigment from cut cells adds to every reading."},{t:"Adding discs at different times but removing them together",ok:true,fb:"The tubes had different times for leakage."},{t:"Leaving the discs in for 15 minutes",ok:false,fb:"Equal exposure time controls the comparison; choose a duration that gives measurable differences."},{t:"Zeroing with distilled water",ok:false,fb:"That is the handbook's method."},{t:"Shaking gently once a minute",ok:false,fb:"That is the handbook's method."}], setOk:true,
-  why:"Three steps let the discs, or the time they spent in the water, differ between tubes."}
+  opts:[{t:"Slicing the discs by eye",ok:true,fb:"Discs of different thickness contain different numbers of cells."},{t:"Putting the discs straight into the tubes",ok:true,fb:"Without rinsing, pigment from cut cells can add to the readings."},{t:"Adding discs at different times but removing them together",ok:true,fb:"The tubes had different times for leakage."},{t:"Leaving the discs in for 15 minutes",ok:false,fb:"Equal exposure time controls the comparison; choose a duration that gives measurable differences."},{t:"Zeroing with distilled water",ok:false,fb:"That is the handbook's method."},{t:"Shaking gently once a minute",ok:false,fb:"That is the handbook's method."}], setOk:true,
+  why:"Unequal disc size and timing add variation; unrinsed pigment can increase readings."}
  ]},
  {id:"change",name:"Percentage change in your run",area:"Independent Practice",intro:"Use your measured absorbances from the standard temperature investigation.",start:N({}),model:"lab",tasks:[
   {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,

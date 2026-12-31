@@ -173,7 +173,7 @@
           2
         ]
       ],
-      "why": "Temperature is changed; time to complete hydrolysis is measured; pH and concentrations are controlled.",
+      "why": "Temperature is changed; time until iodine no longer turns blue-black is measured; pH and concentrations are controlled.",
       "hintPrompt": "For each variable, ask whether it is deliberately changed, measured as an outcome, or held constant to make a fair comparison.",
       "nomnem": true
     },
@@ -240,20 +240,20 @@
       ],
       "opts": [
         "Rises to an optimum, then falls sharply",
-        "Rises and falls symmetrically",
+        "Falls steadily as temperature increases",
         "Rises, then levels off",
         "Rises steadily in a straight line"
       ],
       "graphs": [
         "enzT",
-        "bell",
+        "fall",
         "plat",
         "lin"
       ],
       "a": 0,
       "fb": [
         null,
-        "Above the optimum the enzyme denatures quickly, so the fall is steeper than the rise.",
+        "At first, warming increases kinetic energy and the frequency of successful collisions.",
         "The rate does not level off: above the optimum the enzyme denatures and the rate falls.",
         "Rate rises with kinetic energy only up to the optimum; then it falls as the enzyme denatures."
       ],
@@ -299,7 +299,7 @@
       "a": 0,
       "fb": [
         null,
-        "That describes a competitive inhibitor.",
+        "Competition at the active site describes competitive inhibition, whose effect extra substrate can reduce.",
         "There is plenty of substrate at high concentrations.",
         "Inhibition can affect binding or catalysis. The option incorrectly claims that no substrate can react at all."
       ],
@@ -313,7 +313,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In a simplified non-competitive model, some enzyme is inhibited. When substrate concentration is greatly increased, what happens to the maximum rate?",
+      "q": "In a simplified non-competitive model, only some enzyme is inhibited. When substrate concentration is greatly increased, what happens to the maximum rate?",
       "opts": [
         "It stays below the uninhibited maximum",
         "It returns to the rate it had without the inhibitor",
@@ -425,7 +425,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Substrate outnumbers inhibitor, so most active sites bind substrate",
+        "At very high substrate concentration, substrate competes more successfully for the active site",
         "The inhibitor has permanently changed the shape of the active site",
         "The inhibitor is used up by the enzyme during the reaction, so it stops",
         "The enzyme is denatured by the high substrate concentration"
@@ -449,7 +449,7 @@
       "tier": "H",
       "q": "Use the graph. Explain why the rate of reaction at pH 12 is much lower than at pH 8.",
       "marks": [
-        "At pH 12, hydrogen and ionic bonds in the enzyme’s tertiary structure are disrupted",
+        "At pH 12, hydrogen and ionic bonds in the enzyme’s tertiary structure can be disrupted",
         "The active site changes shape, so it is no longer complementary to the substrate",
         "Fewer enzyme–substrate complexes form"
       ],
@@ -476,7 +476,7 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(ii) examiner report notes that an unplateaued curve may not identify the inhibition type."
     },
     {
       "position": 3,
@@ -496,7 +496,7 @@
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. The feedback names the iodine end point rather than assuming that all starch bonds have been hydrolysed."
     },
     {
       "position": 7,

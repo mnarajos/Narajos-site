@@ -76,7 +76,7 @@
         null,
         "That is the older lock-and-key model.",
         "Binding does not change the primary structure.",
-        "Enzymes are still specific: only complementary substrates bind."
+        "Enzymes remain selective: their active sites bind particular molecules."
       ],
       "why": "The active site moulds around the substrate as the substrate binds.",
       "hintPrompt": "Focus on what happens during substrate binding. Compare a rigid active site with one that can adjust as binding occurs.",
@@ -96,7 +96,7 @@
       "fb": [
         null,
         "That describes the lock-and-key model.",
-        "That describes a non-competitive inhibitor binding.",
+        "This describes binding elsewhere, rather than substrate binding at the active site.",
         "The primary structure does not change."
       ],
       "why": "Induced fit: binding changes the active site slightly. This can strain substrate bonds, helping to lower the activation energy.",
@@ -315,7 +315,7 @@
         "Glucose"
       ],
       "a": 0,
-      "why": "Enzymes are biological catalysts. This lesson checks the details that examiners say students often get wrong."
+      "why": "Enzymes are biological catalysts."
     },
     {
       "t": "sort",
@@ -456,67 +456,67 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme."
     },
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism."
     },
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism. OCR H420/01 June 2024 Q16(c)(ii) credits complementarity or fitting into the active site in the example given."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/02 June 2023 Q17(c) credits substrate collision with the active site or formation of an enzyme–substrate complex."
     },
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2024 Q16(c)(ii) credits complementarity or fitting into the active site in the example given."
     },
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme. OCR H420/02 June 2023 Q17(c) credits substrate collision with the active site or formation of an enzyme–substrate complex."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme. OCR H420/02 June 2023 Q17(c) credits substrate collision with the active site or formation of an enzyme–substrate complex."
     },
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme."
     },
     {
       "position": 10,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism."
     },
     {
       "position": 11,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism. OCR H420/02 June 2023 Q17(c) credits substrate collision with the active site or formation of an enzyme–substrate complex. OCR H420/01 June 2024 Q16(c)(ii) credits complementarity or fitting into the active site in the example given."
     },
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism. OCR H420/01 June 2024 Q16(c)(ii) credits complementarity or fitting into the active site in the example given."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme."
     },
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/02 June 2023 Q17(c) credits substrate collision with the active site or formation of an enzyme–substrate complex."
     },
     {
       "position": 15,
@@ -526,12 +526,12 @@
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(i) lists reduced activation energy as an example of how a coenzyme may assist an enzyme."
     },
     {
       "position": 18,
@@ -541,7 +541,7 @@
     {
       "position": 19,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 October 2021 Q18(b) names induced fit; this does not itself give the detailed mechanism."
     },
     {
       "position": 20,

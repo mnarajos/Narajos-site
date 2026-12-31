@@ -51,6 +51,14 @@ replace('Any solid left in it stops light.', 'Suspended particles left in it sca
 const fifth=',O("0, 0.25, 0.5, 0.75, 1.0, 1.25","Too narrow: the estimate of 1.3 is beyond the top standard of 1.25.")';
 assert(html.includes(fifth));html=html.replace(fifth,'');
 html=html.replace('Several standards around Y can better define the local curve', 'A range ending at 1.25 mmol dm⁻³ would be too narrow for an estimate of 1.3. Several standards around Y can better define the local curve');
+// Describe this model's outcomes and the effect of scattered light precisely.
+replace('The urine tubes go into the bath 2 minutes after the standards. Predict the urine concentrations read from the curve.','In this model, the urine tubes go into the bath 2 minutes after the standards. Predict the concentrations read from the curve.');
+replace("Less Cu²⁺ is reduced in 2 minutes, so the samples' absorbance is lower than standards of the same concentration. Heat everything together for the same time.","In this model, less Cu²⁺ is reduced in 2 minutes, so samples have lower absorbance than matched standards. Heat everything for the same time.");
+replace('More light absorbed means less light transmitted','Less light reaches the detector, so transmission falls and the absorbance reading rises');
+replace('Transmission is the light that gets through the sample; absorbance rises as transmission falls.','Transmission is the light reaching the detector. The absorbance reading rises as transmission falls; suspended particles can also scatter light.');
+replace('X has more glucose than that: its reading is higher.','In this example, X’s reading is higher than the 10 mmol dm⁻³ standard.');
+replace("readings show the change caused by glucose.","readings show the change caused by reducing sugars such as glucose.");
+replace('Run the method with patient X, whose urine is very high in glucose. Predict what you can read for X.','In this model, patient X’s urine is very high in glucose. Run the method and predict what you can read.');
 const files={'index.html':html,'investigation.js':readFileSync(source+'investigation.js','utf8'),'investigation.css':readFileSync(source+'investigation.css','utf8')};
 if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data,`${name} differs`);console.log('OCR glucose calibration matches the copied source and declared adaptations.');}
 else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated hidden OCR glucose-calibration working copy.');}

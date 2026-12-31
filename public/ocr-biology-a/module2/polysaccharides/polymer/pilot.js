@@ -229,8 +229,8 @@
       prompt: 'Which enzyme could be amylase?', kind: 'choice',
       choices: [['a', 'Enzyme A'], ['b', 'Enzyme B'], ['c', 'Enzyme C'], ['none', 'None of them']],
       answer: 'a', hints: ['Amylase hydrolyses starch. Which enzyme gave a brick-red result with starch?'],
-      correct: 'Only enzyme A produced a reducing sugar from starch.', retry: 'Amylase hydrolyses starch. Look down the starch column.',
-      model: 'Enzyme A: it is the only enzyme that produced a reducing sugar from starch.', next: 'enz-challenge-control'
+      correct: 'Only enzyme A gave a positive reducing-sugar test with starch.', retry: 'Amylase hydrolyses starch. Look down the starch column.',
+      model: 'Enzyme A: it is the only enzyme that gave a positive reducing-sugar test with starch.', next: 'enz-challenge-control'
     },
     'enz-challenge-control': {
       route: 'challenge', title: 'Why the controls matter',
@@ -243,7 +243,7 @@
     },
     'enz-challenge-score': {
       route: 'challenge', title: 'Compare the explanations',
-      intro: `${specificityTable}<p>Two students explained why enzyme A did not hydrolyse cellulose.</p><p><strong>Answer 1:</strong> “Enzyme A is not complementary to cellulose.”</p><p><strong>Answer 2:</strong> “The tertiary structure of enzyme A gives its active site a specific shape. Cellulose is not complementary to the active site, so no enzyme–substrate complexes form.”</p>`,
+      intro: `${specificityTable}<p>For this comparison, assume enzyme A cannot bind cellulose. Two students explain why it does not hydrolyse cellulose.</p><p><strong>Answer 1:</strong> “Enzyme A is not complementary to cellulose.”</p><p><strong>Answer 2:</strong> “The tertiary structure of enzyme A gives its active site a specific shape. Cellulose is not complementary to the active site, so no enzyme–substrate complexes form.”</p>`,
       prompt: 'Which is the best judgement?', kind: 'choice',
       choices: [['two', 'Answer 2 is more complete, because it names the active site, links its shape to the enzyme’s tertiary structure and says no enzyme–substrate complexes form'], ['same', 'Both explanations are equally complete, because both say “not complementary”'], ['one', 'Answer 1 is more complete, because it is more concise'], ['twolong', 'Answer 2 is more complete simply because it is longer']],
       answer: 'two', hints: ['Which answer says where on the enzyme cellulose would need to bind?'],
@@ -253,10 +253,10 @@
     'enz-challenge-explain': {
       route: 'challenge', title: 'Explain the specificity',
       intro: `${specificityTable}<p>Starch is made of α-glucose. Cellulose is made of β-glucose, with alternate units inverted.</p>`,
-      prompt: 'Use the results to explain why enzyme B hydrolyses cellulose but not starch. (3 marks)', kind: 'written',
+      prompt: 'Suggest why enzyme B gave a positive test with cellulose but not starch. (3 marks)', kind: 'written',
       hints: ['Start with tertiary structure and the active site. Then deal with cellulose and starch in turn.'],
-      criteria: marks(['The tertiary structure of B gives its active site a specific shape.', 'Cellulose is complementary to the active site, so enzyme–substrate complexes form (and a reducing sugar is released, giving brick-red).', 'Starch / α-glucose chains are not complementary to the active site, so no enzyme–substrate complexes form (Benedict’s stays blue).']) + '<p>Name the active site and write enzyme–substrate complex in full.</p>',
-      model: 'The tertiary structure of enzyme B gives its active site a specific shape. Cellulose is complementary to the active site, so enzyme–substrate complexes form and it is hydrolysed to reducing sugars, giving a brick-red result. Starch has a different arrangement of α-glucose units, so it is not complementary to the active site and no enzyme–substrate complexes form; the tube stays blue.', next: 'enz-challenge-fit'
+      criteria: marks(['The tertiary structure of B gives its active site a specific shape.', 'Cellulose is complementary to the active site, so enzyme–substrate complexes form (and a reducing sugar is released, giving brick-red).', 'Starch may not bind effectively to the active site, so little or no reducing sugar is detected.']) + '<p>Name the active site and write enzyme–substrate complex in full.</p>',
+      model: 'The tertiary structure of enzyme B gives its active site a specific shape. Cellulose is complementary to the active site, so enzyme–substrate complexes form and it is hydrolysed to reducing sugars, giving a brick-red result. Starch has a different arrangement of α-glucose units, so it may not bind effectively. A blue result shows that no reducing sugar was detected, not that binding or hydrolysis is impossible.', next: 'enz-challenge-fit'
     },
     'enz-challenge-fit': {
       route: 'challenge', title: 'How the enzyme speeds the reaction',
@@ -278,11 +278,11 @@
     },
     'enz-challenge-gut': {
       route: 'challenge', title: 'Apply it to digestion',
-      intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin. Some bacteria in the human large intestine do make such an enzyme.</p>${figInvertase}`,
+      intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin, and inulin is not absorbed intact in the small intestine. Some bacteria in the large intestine make such an enzyme.</p>${figInvertase}`,
       prompt: 'Suggest how eating inulin could increase the number of these bacteria in the large intestine. (3 marks)', kind: 'written',
       hints: ['Follow the inulin: what happens in the small intestine, and what can the bacteria do with it?'],
-      criteria: marks(['No human enzyme has an active site complementary to inulin, so inulin is not hydrolysed / not absorbed in the small intestine and reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
-      model: 'No human digestive enzyme has an active site complementary to inulin, so it is not hydrolysed or absorbed in the small intestine and reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
+      criteria: marks(['Inulin is not hydrolysed by human enzymes or absorbed intact in the small intestine, so it reaches the large intestine.', 'The bacterial enzyme is complementary / forms enzyme–substrate complexes, so the bacteria hydrolyse inulin to fructose (and glucose).', 'The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division.']) + '<p>Do not restate the question (“inulin increases the bacteria”) without saying how.</p>',
+      model: 'Inulin is not hydrolysed by human digestive enzymes or absorbed intact in the small intestine, so it reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
     },
     'enz-challenge-evaluate': {
       route: 'challenge', title: 'Evaluate the claim',

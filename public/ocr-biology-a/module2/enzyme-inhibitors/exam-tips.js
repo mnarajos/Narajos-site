@@ -22,7 +22,7 @@ window.OcrExamTraps={
       ],
       "hint": "Follow the chain: inhibitor binds, then what changes, then what can no longer happen?",
       "why": "‘Loses its specificity’ does not say what happens to the active site or to the substrate. In the reversible inhibitor example, do not describe the change as denaturation.",
-      "write": "This changes the tertiary structure of the active site. The substrate is no longer complementary, so fewer enzyme–substrate complexes form.",
+      "write": "This changes the shape of the active site. The substrate is no longer complementary, so fewer enzyme–substrate complexes form.",
       "from": "Original practice informed by OCR H420/01 June 2025 Q17(a)(ii): in the reversible inhibitor example OCR credits binding away from the active site, changed shape and reduced substrate binding. https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
     }
   ]

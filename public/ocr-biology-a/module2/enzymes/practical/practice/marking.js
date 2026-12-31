@@ -34,11 +34,11 @@
     questions: [
       { n: 1, model: [
         '⟦1|{t1}⟧ = **{r1} s⁻¹**, ⟦1|{t2}⟧ = **{r2} s⁻¹** and ⟦1|{t3}⟧ = **{r3} s⁻¹**',
-        'The same colour shows that the **same amount of starch has been hydrolysed**.',
+        'The same colour gives a **consistent endpoint**: approximately the same concentration of starch remains. Different starting concentrations mean the amounts hydrolysed can differ.',
         'A buffer keeps the **pH constant**. A change in pH changes the **shape of the active site**, which changes the rate.'
       ], parts: [
         { id: '1a', marks: 2, learn: factors, points: ['{r1}, {r2} and {r3}', 'Unit: s⁻¹'] },
-        { id: '1b', marks: 1, points: ['It shows the same amount of starch has been hydrolysed'] },
+        { id: '1b', marks: 1, points: ['It gives a consistent endpoint: approximately the same concentration of starch remains'] },
         { id: '1c', marks: 2, learn: factors, points: [
           'To keep the pH constant',
           'A change in pH changes the shape of the active site, which changes the rate'
@@ -58,7 +58,7 @@
         { id: '2c', marks: 1, points: ['At the start, the substrate has not yet been used up'] }
       ] },
       { n: 3, model: [
-        'The **substrate concentration is limiting**, so some active sites are **not occupied**.',
+        'One possible explanation is that the **substrate concentration is limiting**, so some active sites are **not occupied**.',
         'P is a **competitive inhibitor** with a **similar shape to the substrate**. It binds to the **active site**. At high substrate concentration, substrate is much more likely to bind than P.',
         'R is a **non-competitive inhibitor** that binds **away from the active site**. The **tertiary structure** changes, so the active site changes shape. The substrate is no longer complementary, so fewer enzyme–substrate complexes form.'
       ], parts: [

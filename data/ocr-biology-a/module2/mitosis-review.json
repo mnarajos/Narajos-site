@@ -19,7 +19,7 @@
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
       "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
       "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall.",
-      "Mitosis followed by cell division contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
+      "Mitosis followed by cytokinesis contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
     ],
     "gate": "Compare the behaviour of chromosomes in mitosis with their behaviour in meiosis.",
     "st": 2,
@@ -105,7 +105,7 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Why are the two cells produced by mitosis normally genetically identical?",
+      "q": "Why are the two cells produced by mitosis and cytokinesis normally genetically identical?",
       "hintPrompt": "What happens to the genetic material before division, and how are the copies distributed?",
       "opts": [
         "DNA was copied accurately and the copies are shared equally",
@@ -225,7 +225,7 @@
     {
       "t": "pairs",
       "tier": "F",
-      "q": "Match each stage to what happens.",
+      "q": "Match each cell-cycle stage to what happens.",
       "pairs": [
         [
           "Interphase",
@@ -274,7 +274,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A root-tip cell has 16 chromosomes. Assuming accurate replication and segregation with no mutations, how many chromosomes are in each daughter cell after mitosis, and how do they compare?",
+      "q": "A root-tip cell has 16 chromosomes. Assuming accurate replication and segregation with no mutations, how many chromosomes are in each daughter cell after mitosis and cytokinesis, and how do they compare?",
       "opts": [
         "16, genetically identical",
         "8, genetically identical",
@@ -290,7 +290,7 @@
         "Crossing over takes place between the chromatids in prophase"
       ],
       "a2": 0,
-      "why": "Mitosis keeps the chromosome number the same. Separating homologous chromosomes and crossing over happen in meiosis, not mitosis.",
+      "why": "Mitosis preserves chromosome number as sister chromatids separate; each daughter cell receives one copy of each chromosome.",
       "nomnem": true,
       "hintPrompt": "Track the chromosome copies. Distinguish the number reaching one daughter cell from the total number being separated in the dividing cell."
     },
@@ -412,7 +412,7 @@
         "Anaphase: the centromeres divide",
         "Anaphase: the chromatids are pulled to opposite poles of the cell"
       ],
-      "why": "Two points for each stage. Do not write homologous chromosomes: they separate in meiosis, not in mitosis."
+      "why": "Two points for each stage. In mitosis, sister chromatids separate; homologous pairs separate in meiosis I."
     },
     {
       "t": "mcq",
@@ -474,7 +474,7 @@
         "Only binary fission in bacteria"
       ],
       "a": 0,
-      "why": "Mitosis followed by cell division contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi.",
+      "why": "Mitosis followed by cytokinesis contributes to growth, tissue repair and asexual reproduction in plants, animals and fungi.",
       "hintPrompt": "Think about processes that produce more genetically similar cells."
     }
   ],
@@ -608,7 +608,7 @@
       "mi-identical": {
         "route": "challenge",
         "title": "Explain why identical",
-        "intro": "<p>A skin cell divides by mitosis to repair a cut.</p>",
+        "intro": "<p>A skin cell undergoes mitosis and cytokinesis to repair a cut.</p>",
         "prompt": "Assuming no replication errors, explain why the two daughter cells are genetically identical. (2 marks)",
         "kind": "written",
         "hints": [
@@ -666,7 +666,7 @@
   "takeHome": [
     "DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
     "Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
-    "Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+    "Mitosis and cytokinesis normally produce two genetically identical cells with the parent’s chromosome number.",
     "Mitosis enables growth, tissue repair and asexual reproduction."
   ],
   "sourceExamNotes": [
@@ -707,27 +707,27 @@
     {
       "position": 1,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis."
     },
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation."
     },
     {
       "position": 6,
@@ -737,12 +737,12 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis."
     },
     {
       "position": 9,
@@ -752,62 +752,62 @@
     {
       "position": 10,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 11,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation."
     },
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 15,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; sister chromatids are distinguished from homologous-pair separation. OCR H420/03 October 2021 Q2(a) credits chromosome condensation and chromatid separation; H420/02 June 2024 Q21(a)(i) examiner report distinguishes anaphase from telophase."
     },
     {
       "position": 18,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report identifies DNA replication as occurring in S phase."
     },
     {
       "position": 19,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis."
     },
     {
       "position": 20,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis."
     },
     {
       "position": 21,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis as nuclear division from cytokinesis; the H420/03 October 2021 report Q2(a) notes confusion with interphase and cytokinesis."
     }
   ],
   "changes": [
@@ -817,6 +817,7 @@
     "Added plausible fourth choices while retaining all source question positions.",
     "Qualified the copied vincristine and genetic-identity Challenge contexts: rapidly dividing healthy cells can also be affected, and replication errors can occur.",
     "Added OCR mitotic centriole and cell membrane details and animal/plant cytokinesis practice.",
-    "Clarified mitosis versus cytokinesis, the bacterial example, assumptions about genetic identity and homologous chromosome comparisons."
+    "Clarified mitosis versus cytokinesis, the bacterial example, assumptions about genetic identity and homologous chromosome comparisons.",
+    "Aligned Challenge descriptions with OCR H420/02 June 2024 Q21(d): mitosis is nuclear division; cytokinesis divides the cell."
   ]
 }

@@ -256,7 +256,7 @@
       "sourceIndex": 9,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(i); June 2024 H420/01 Q21(a) scheme: RER, Golgi and vesicles in secretion.",
-      "adaptation": "Added a fourth option based on confusing secretory animal cells with cells that have large vacuoles.",
+      "adaptation": "Added a fourth option; clarified that ribosomes on rough ER make the enzymes, which the ER transports and Golgi packages.",
       "question": {
         "t": "two",
         "tier": "H",
@@ -270,13 +270,13 @@
         "a": 0,
         "q2": "Which is the best reason?",
         "opts2": [
-          "Enzymes are proteins, made on rough endoplasmic reticulum, packaged by Golgi",
+          "Enzymes are made by ribosomes on rough ER and packaged by the Golgi apparatus",
           "Enzymes are lipids, so they are made and packaged by the smooth endoplasmic reticulum for secretion",
           "Lysosomes release the enzymes out of the cell into the gut",
           "Animal cells use chloroplasts to make the energy needed for secretion"
         ],
         "a2": 0,
-        "why": "Enzymes are proteins. Lots of rough endoplasmic reticulum makes and transports them; lots of Golgi packages them into vesicles for secretion.",
+        "why": "Ribosomes on rough ER make the enzymes; the ER transports them and the Golgi packages them into vesicles for secretion.",
         "fixed": true,
         "hintPrompt": "What type of molecule is a digestive enzyme, and how does a cell make and package it for secretion?"
       }
@@ -438,12 +438,12 @@
       "sourceIndex": 16,
       "status": "science-and-scope-reviewed",
       "evidence": "OCR H420 v4.1 2.1.1(g,i); June 2024 H420/01 Q21(a) concerns the protein secretion pathway. The original AQA photo question is additional to the main bank and its photo/interaction must be tested in the OCR renderer. The copied question passed an initial interaction check in the non-public OCR engine prototype; repeat it on the eventual learner page.",
-      "adaptation": "Retained source wording and the original photograph reference.",
+      "adaptation": "Kept the source photograph and specified that the labelled protein is a secreted digestive enzyme, matching the secretion pathway being tested.",
       "question": {
         "t": "mcq",
         "tier": "H",
         "fig": "photo:hb-pancreas-tem",
-        "q": "The electron micrograph shows part of a pancreas cell. The nucleus is in the centre. The thin lines close together around it are the membranes of the rough endoplasmic reticulum. A scientist gives cells like this radioactive amino acids.\nWhere does radioactive protein appear first?",
+        "q": "The electron micrograph shows part of a pancreas cell. The nucleus is in the centre. The thin lines close together around it are the membranes of the rough endoplasmic reticulum. A scientist gives cells like this radioactive amino acids and tracks a secreted digestive enzyme.\nWhich cell structure has ribosomes that make the enzyme for secretion?",
         "opts": [
           "On the rough endoplasmic reticulum",
           "In the nucleus",
@@ -455,10 +455,10 @@
           null,
           "The nucleus contains DNA and makes mRNA. Polypeptides are not made there.",
           "Proteins reach the Golgi apparatus after they have been made. It modifies and packages them.",
-          "These vesicles carry finished proteins, so they become radioactive last."
+          "These vesicles carry the secreted enzyme later in the pathway."
         ],
         "hint": "Which organelles join amino acids together?",
-        "why": "Ribosomes on the rough endoplasmic reticulum join the amino acids to make polypeptides. The protein then moves to the Golgi apparatus and leaves the cell in vesicles."
+        "why": "Ribosomes on the rough endoplasmic reticulum join amino acids to make the secreted enzyme. It then moves to the Golgi apparatus and leaves the cell in vesicles."
       }
     }
   ]

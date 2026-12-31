@@ -48,30 +48,30 @@
         ] }
       ] },
       { n: 2, model: [
-        'The buffer shows how much M is lost **without an enzyme**, so extra loss with X or Y can be compared with the **buffer-only baseline**.',
+        'The buffer shows how much M is lost **without added protein preparation**, so extra loss with X or Y can be compared with the **buffer-only baseline**.',
         'With X, 100 − {x15} = {xd}. With buffer, 100 − {b15} = {bd}. So {xd} − {bd} = **{corr} percentage points**.',
         '⟦100 − {x5}|5⟧ = **{per} percentage points per minute**',
-        'There is **less M left** to break down, so **fewer enzyme–substrate complexes** form each minute.'
+        '**Less substrate may be available**, so **fewer enzyme–substrate complexes may form** each minute.'
       ], parts: [
-        { id: '2a', marks: 2, points: ['To show how much M is lost without an enzyme', 'So extra loss with X or Y can be compared with the buffer-only baseline'] },
+        { id: '2a', marks: 2, points: ['To show how much M is lost without added protein preparation', 'So extra loss with X or Y can be compared with the buffer-only baseline'] },
         { id: '2b', marks: 2, points: ['100 − {x15} = {xd} and 100 − {b15} = {bd}', '{xd} − {bd} = {corr} percentage points'] },
         { id: '2c', marks: 1, points: ['{per} percentage points per minute'] },
-        { id: '2d', marks: 2, points: ['There is less M left to break down', 'So fewer enzyme–substrate complexes form each minute'] }
+        { id: '2d', marks: 2, points: ['Less substrate may be available to break down', 'So fewer enzyme–substrate complexes may form each minute'] }
       ] },
       { n: 3, model: [
-        'N has **β(1→3)** bonds, so it has a **different shape** from M. It is **not complementary** to the active site, so **enzyme–substrate complexes** do not form.',
-        'The enzyme was **denatured**. **Hydrogen bonds** broke, so the **tertiary structure** changed. The active site is no longer complementary, so no enzyme–substrate complexes form.',
+        'N has **β(1→3)** bonds, which can change its shape compared with M. It **may not be complementary** to the active site, so **enzyme–substrate complexes may not form**.',
+        'The enzyme may have been **denatured**. **Hydrogen bonds** may have broken, changing its **tertiary structure**. The active site may no longer be complementary, so fewer complexes form.',
         'Only the M **remaining in large fragments** was measured, not xylose. M could have been broken into **shorter chains** rather than single xylose molecules.'
       ], parts: [
-        { id: '3a', marks: 3, ask: 'Compare the bonds, then link to the active site, then to what cannot form.', points: [
-          'N has β(1→3) bonds, so it has a different shape from M',
-          'It is not complementary to the active site of the enzyme',
-          'So enzyme–substrate complexes do not form'
+        { id: '3a', marks: 3, ask: 'Compare the bonds, then link to the active site and what may not form.', points: [
+          'N has β(1→3) bonds, which can change its shape compared with M',
+          'It may not be complementary to the enzyme’s active site',
+          'So enzyme–substrate complexes may not form'
         ] },
         { id: '3b', marks: 3, points: [
-          'The enzyme was denatured',
-          'Hydrogen bonds broke, so the tertiary structure changed',
-          { short: 'The active site is no longer complementary, so no enzyme–substrate complexes form', small: 'Reject: the enzyme is “killed”.' }
+          'The enzyme may have been denatured',
+          'Hydrogen bonds may have broken, changing the tertiary structure',
+          { short: 'The active site may no longer be complementary, so fewer complexes form', small: 'Enzymes are not living; describe them as denatured.' }
         ] },
         { id: '3c', marks: 2, points: [
           'Only the M remaining in large fragments was measured, not xylose',

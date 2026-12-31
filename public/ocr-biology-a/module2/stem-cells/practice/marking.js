@@ -47,14 +47,17 @@
         'The scientists could **count the cells with protein N at the start** as well.'
       ], parts: [
         { id: '1a', marks: 2, points: ['A: {aPct} (%)', 'B: {bPct} (%)'] },
-        { id: '1b', marks: 2, points: [
+        { id: '1b', marks: 2, any: 'any two', points: [
           'Group B had more living cells in total',
-          'Group A had the higher percentage of cells with protein N'
+          'Group A had the higher percentage of cells with protein N',
+          'Protein N alone does not prove a cell is a nerve cell',
+          'The number of cells with protein N at the start was not measured'
         ] },
         { id: '1c', marks: 2, any: 'any two', points: [
           'Group A may have had more cells with protein N at the start',
           'Cells with protein N may have divided more in group A',
-          'Cells with protein N may have survived better in group A'
+          'Cells with protein N may have survived better in group A',
+          'Protein N alone does not prove a cell is a nerve cell'
         ] },
         { id: '1d', marks: 1, any: 'any one', points: [
           'Count the cells with protein N at the start as well',

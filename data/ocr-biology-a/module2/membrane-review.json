@@ -151,7 +151,7 @@
         "prompt": "What does cholesterol do in a membrane?",
         "options": [
           [
-            "Helps stabilise the phospholipid bilayer",
+            "Helps regulate membrane fluidity",
             ""
           ],
           [
@@ -168,7 +168,7 @@
           ]
         ],
         "answer": 0,
-        "why": "Cholesterol helps stabilise membranes; its effect on fluidity depends on temperature.",
+        "why": "Cholesterol regulates membrane fluidity; its effect depends on temperature.",
         "hints": [
           "How might a molecule between phospholipids affect their movement?"
         ]
@@ -421,7 +421,7 @@
       "fb": [
         null,
         "The bilayer is mainly lipid and protein.",
-        "Fixed proteins in a pattern would not be a mosaic or fluid.",
+        "A fixed pattern would not describe fluid movement.",
         "Water crosses, but that is not why the membrane is called fluid."
       ],
       "why": "‘Fluid’ refers to the phospholipids moving; ‘mosaic’ refers to the scattered proteins.",
@@ -435,7 +435,7 @@
       "pairs": [
         [
           "Cholesterol",
-          "Helps stabilise the membrane and can restrict phospholipid movement"
+          "Helps regulate membrane fluidity"
         ],
         [
           "Channel protein",
@@ -450,7 +450,7 @@
           "Forms a barrier to water-soluble substances"
         ]
       ],
-      "why": "Each component has a role: the bilayer is a barrier; proteins transport; glycoproteins recognise; cholesterol stabilises.",
+      "why": "The bilayer forms a barrier; proteins transport; glycoproteins recognise; cholesterol regulates fluidity.",
       "hintPrompt": "Relate each component’s structure or position to its possible role. Distinguish effects on the bilayer from movement through it and recognition at its surface.",
       "nomnem": true
     },
@@ -535,7 +535,7 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about the membrane.",
-      "text": "The membrane is a phospholipid {bilayer}. The phosphate heads are {hydrophilic} and face outwards. The fatty acid tails are {hydrophobic}, so water-soluble substances cannot easily pass through. {Cholesterol} makes the membrane more stable.",
+      "text": "The membrane is a phospholipid {bilayer}. The phosphate heads are {hydrophilic} and face outwards. The fatty acid tails are {hydrophobic}, so water-soluble substances cannot easily pass through. {Cholesterol} helps regulate membrane fluidity.",
       "extra": [
         "hydrolysis",
         "cellulose"
@@ -586,7 +586,7 @@
         ],
         [
           "Cholesterol",
-          "Helps stabilise the membrane and can restrict phospholipid movement"
+          "Helps regulate membrane fluidity"
         ],
         [
           "Fluid",
@@ -600,7 +600,7 @@
       "decoys": [
         "Protein with a lipid chain attached"
       ],
-      "why": "Fluid describes movement within the bilayer; mosaic describes its mixed components. Cholesterol helps stabilise the membrane.",
+      "why": "Fluid describes movement within the bilayer; mosaic describes its mixed components. Cholesterol helps regulate fluidity.",
       "hintPrompt": "For attached chains, identify what carries the chain. For the model terms, distinguish an arrangement from movement over time.",
       "nomnem": true
     },
@@ -623,7 +623,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A small, lipid-soluble drug is more concentrated outside a cell. Which route could it use to enter the cell down its concentration gradient?",
+      "q": "A small, lipid-soluble drug is more concentrated outside a cell. Which route can it use to enter down its concentration gradient without a transport protein?",
       "opts": [
         "By simple diffusion through the phospholipid bilayer",
         "By facilitated diffusion through a channel protein",
@@ -633,7 +633,7 @@
       "a": 0,
       "fb": [
         null,
-        "Channel proteins are for ions and polar molecules, which cannot cross the bilayer.",
+        "Channels provide pores for ions and some polar molecules that do not readily cross the bilayer.",
         "A receptor binds a signalling molecule; binding alone does not establish how a drug crosses the bilayer.",
         "Active transport is for movement against a concentration gradient."
       ],
@@ -645,9 +645,9 @@
       "t": "mcq",
       "alt": "a2-membrane-b1",
       "tier": "F",
-      "q": "In a beetroot membrane investigation, a student forgets to rinse the beetroot pieces after cutting them. What is the effect on the absorbance readings?",
+      "q": "In a beetroot membrane investigation, a student forgets to rinse the beetroot pieces after cutting them. What is a likely effect on the absorbance readings?",
       "opts": [
-        "Higher, as pigment from cut cells is already in the liquid",
+        "Likely higher, as pigment from cut cells may already be in the liquid",
         "Lower, as rinsing would have added more pigment to the liquid",
         "No effect, as the pigment stays inside the cells until heated",
         "The absorbance becomes zero for every one of the samples"
@@ -657,7 +657,7 @@
         null,
         "Rinsing removes pigment; it does not add any.",
         "Cutting bursts some cells, releasing pigment.",
-        "Some pigment is still released, so the absorbance is not zero."
+        "Pigment from cut cells can increase absorbance; forgetting to rinse does not force it to zero."
       ],
       "why": "Rinsing reduces the amount of pigment already released from cut cells before the temperature treatment starts.",
       "hintPrompt": "Consider pigment released at newly cut surfaces before the intended treatment. What else could then contribute to the colour being measured?",
@@ -666,7 +666,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "In a beetroot membrane investigation, why are all the beetroot pieces cut to the same size?",
+      "q": "In a beetroot membrane investigation, why are all the beetroot pieces cut to the same dimensions and shape?",
       "opts": [
         "So the surface area for pigment to leak across is equal",
         "So they start with exactly the same shade of red colour",
@@ -676,7 +676,7 @@
       "a": 0,
       "fb": [
         null,
-        "Colour depends on the beetroot, not on the size of the piece.",
+        "Pieces can vary in pigment concentration even when cut to the same size.",
         "The pieces are not put in the cuvette; the liquid is.",
         "The water bath temperature is set separately; the size of each piece does not prevent it changing."
       ],
@@ -698,7 +698,7 @@
       "fb": [
         null,
         "The colorimeter is not the problem here.",
-        "An uncontrolled variable makes repeats vary more, not less.",
+        "Different times confound the results; they do not necessarily change agreement between repeats.",
         "The thermometer is not affected by the timing."
       ],
       "why": "Time in the water is a variable that must be controlled. If it varies, the effect of temperature cannot be separated from the effect of time.",
@@ -994,7 +994,7 @@
     },
     {
       "sourceIndex": 4,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
     },
     {
       "sourceIndex": 5,
@@ -1010,23 +1010,23 @@
     },
     {
       "sourceIndex": 8,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads and hydrophobic fatty-acid tails."
     },
     {
       "sourceIndex": 9,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) credits ethanol increasing membrane permeability and pigment release."
     },
     {
       "sourceIndex": 10,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
     },
     {
       "sourceIndex": 11,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads facing water."
     },
     {
       "sourceIndex": 12,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid solubility or non-polarity enabling passage through the phospholipid bilayer. The question specifies the protein-free route, avoiding an unsupported claim about other possible transport routes."
     },
     {
       "sourceIndex": 13,
@@ -1034,15 +1034,15 @@
     },
     {
       "sourceIndex": 14,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling beetroot-piece dimensions."
     },
     {
       "sourceIndex": 15,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling exposure time."
     },
     {
       "sourceIndex": 16,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) links increased ethanol concentration with increased permeability and pigment release."
     },
     {
       "sourceIndex": 17,

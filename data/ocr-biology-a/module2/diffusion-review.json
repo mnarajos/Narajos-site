@@ -79,11 +79,11 @@
           ],
           [
             "Sodium ions",
-            "Ions are charged, so they need a channel protein."
+            "Charged ions cross readily using channel or carrier proteins."
           ],
           [
             "Glucose",
-            "Glucose is large and polar, so it needs a carrier protein."
+            "Glucose is large and polar, so it crosses readily using carrier proteins."
           ],
           [
             "Starch",
@@ -186,7 +186,7 @@
         "prompt": "Glucose uptake by facilitated diffusion levels off as external concentration rises. The carriers are saturated and other conditions remain unchanged. Why does the rate level off?",
         "options": [
           [
-            "All the carrier proteins are in use",
+            "The carrier proteins are saturated",
             ""
           ],
           [
@@ -279,7 +279,7 @@
           "Both are passive and use no ATP.",
           "Both move molecules down a concentration gradient.",
           "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
-          "Simple diffusion is for small, non-polar molecules; facilitated diffusion is for ions and larger polar molecules."
+          "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
         ]
       },
       {
@@ -441,7 +441,7 @@
       "fixed": true,
       "q": "In the graph, line B represents uptake through carrier proteins as external concentration increases. Why does line B level off?",
       "opts": [
-        "All the carrier proteins are in use",
+        "The carrier proteins are saturated",
         "The concentration difference has disappeared",
         "The cell has run out of ATP",
         "Simple diffusion has stopped"
@@ -557,15 +557,15 @@
         ],
         [
           "Facilitated diffusion",
-          "Down a concentration gradient through proteins, with no ATP"
+          "Down a concentration gradient through proteins, without direct ATP use"
         ],
         [
           "Active transport",
           "Against a concentration gradient using carrier proteins and ATP"
         ],
         [
-          "Co-transport",
-          "Movement of one substance down its gradient moves another against its gradient"
+          "Co-transport driven by an ion gradient",
+          "An ion moves down its gradient, driving another substance against its gradient"
         ]
       ],
       "decoys": [
@@ -604,7 +604,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "All carriers are in use, so their number limits the rate",
+        "The carriers are saturated, so their number limits the rate",
         "The concentration gradient is the same for both of the cells",
         "With more carriers, each carrier transports glucose more slowly",
         "The number of carriers only matters at low concentrations"
@@ -660,7 +660,7 @@
     }
   ],
   "challenge": {
-    "teaching": "<p>Simple diffusion is the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
+    "teaching": "<p>Simple diffusion is the net movement of particles from a higher to a lower concentration without transport proteins. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
     "tasks": {
       "di-oxygen": {
         "route": "challenge",
@@ -762,7 +762,7 @@
         "route": "challenge",
         "title": "A faulty channel",
         "intro": "<p>In cystic fibrosis, a faulty CFTR channel reduces chloride transport across cells lining the lungs.</p>",
-        "prompt": "Why can chloride ions not simply diffuse through the phospholipid bilayer instead?",
+        "prompt": "Why do chloride ions cross the bilayer so slowly without a transport protein?",
         "kind": "choice",
         "choices": [
           [
@@ -859,7 +859,7 @@
         "hints": [
           "What does the model show well, and what does it leave out?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
         "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
         "next": null
       }
@@ -983,7 +983,7 @@
       "hints": [
         "What does the model show well, and what does it leave out?"
       ],
-      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / slower diffusion to the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / slower diffusion to the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
       "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
       "next": null
     },
@@ -995,77 +995,77 @@
   "questionEvidence": [
     {
       "sourceIndex": 1,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 2,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid-soluble or non-polar steroids crossing the phospholipid bilayer, a different example of the same membrane principle.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 3,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q18(a) credits charge or polarity as a reason for not crossing the phospholipid bilayer readily. The H420/01 November 2020 examiner report Q18(a) identifies charge as the relevant barrier in its example.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 4,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 5,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 6,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 7,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 8,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid-soluble or non-polar steroids crossing the phospholipid bilayer, a different example of the same membrane principle.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 9,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 10,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 11,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 12,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 13,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 14,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
       "status": "scope-checked-scientific-review-in-progress"
     },
     {
       "sourceIndex": 15,
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open.",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q18(a) credits charge or polarity as limiting passage through the phospholipid bilayer.",
       "status": "scope-checked-scientific-review-in-progress"
     }
   ],

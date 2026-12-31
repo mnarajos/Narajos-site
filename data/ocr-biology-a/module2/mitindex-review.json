@@ -77,7 +77,7 @@
           ],
           [
             "Interphase",
-            "In interphase chromosomes are not visible."
+            "In interphase individual chromosomes are not usually distinguishable with a light microscope."
           ],
           [
             "Telophase",
@@ -105,7 +105,7 @@
           ],
           [
             "It has chloroplasts",
-            "Root cells have no chloroplasts."
+            "Root tips are used because many cells divide there."
           ],
           [
             "All its cells are in interphase",
@@ -362,9 +362,9 @@
       "a": 0,
       "fb": [
         null,
-        "Several fields of view give a more representative sample.",
+        "Several fields of view can give a more representative sample.",
         "This matches the stated region being investigated.",
-        "A set rule makes the counts consistent, so it is valid."
+        "A consistent rule for edge cells makes counting more consistent."
       ],
       "why": "One small area may not represent the stated region. Sampling many cells in several fields can reduce this risk.",
       "hintPrompt": "What makes a sample of cells representative of the root tip?"
@@ -420,15 +420,15 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "A question asks: “Explain why the student counted cells in several fields of view, not just one.” (2 marks) Which answer would score more marks?",
+      "q": "Which answer explains why counting several fields of view can give a more representative sample of a root tip?",
       "cards": [
-        "One field of view may not be representative of the whole root tip, so counting several gives a more representative sample and a more valid mitotic index.",
+        "One field may not represent the whole root tip, so counting several can improve how representative the sample is.",
         "Counting several fields of view means more cells are counted. More cells make the mitotic index more accurate and the results more reliable, so it is a better experiment."
       ],
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same",
+        "Both explain representativeness",
         "Neither answer relates to sampling"
       ],
       "fixed": true,
@@ -442,7 +442,7 @@
       ],
       "a2": 0,
       "why": "The key idea is a representative sample of the root tip. ‘More accurate’ alone is not enough.",
-      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      "hint": "Consider whether one field of view represents the whole root tip."
     },
     {
       "t": "short",
@@ -531,14 +531,14 @@
         "Chromosomes may be harder to distinguish, so some dividing cells may be missed",
         "Cells divide more slowly, so fewer cells are in mitosis",
         "The cells burst open and so cannot be counted at all",
-        "The mitotic index appears higher than it really is"
+        "Chromosomes always become easier to see without staining"
       ],
       "a": 0,
       "fb": [
         null,
         "Staining makes structures easier to see; it does not explain a prior reduction in the division rate.",
         "The main issue is reduced contrast, not cells bursting.",
-        "Missing dividing cells can make the index appear lower, not higher."
+        "Staining increases contrast; leaving it out does not improve visibility."
       ],
       "why": "Staining increases chromosome contrast. Without it, some dividing cells may be missed and the index can be underestimated."
     },
@@ -577,8 +577,8 @@
       "fb": [
         null,
         "The cells can be seen; the problem is which field was chosen.",
-        "Choosing the field with most mitosis makes the index too high, not too low.",
-        "The stain works on all the cells."
+        "Choosing the highest field can bias the estimate upwards.",
+        "The issue is how the field was selected, not how the stain works."
       ],
       "why": "Selecting the highest field can bias the index. Sampling several fields across the defined region can reduce selection bias."
     },
@@ -986,7 +986,7 @@
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 4,
@@ -1011,7 +1011,7 @@
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 9,
@@ -1031,32 +1031,32 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 15,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2025 Q16(a)(iii) credits improved contrast and visible chromosomes after staining."
     },
     {
       "position": 18,
@@ -1071,7 +1071,7 @@
     {
       "position": 20,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(c) credits the proportion of cells in mitosis and uses that proportion with the stated cycle time."
     },
     {
       "position": 21,

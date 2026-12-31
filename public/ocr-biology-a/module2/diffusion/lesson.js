@@ -76,11 +76,11 @@ window.OcrCellCopy = {
           ],
           [
             "Sodium ions",
-            "Ions are charged, so they need a channel protein."
+            "Charged ions cross readily using channel or carrier proteins."
           ],
           [
             "Glucose",
-            "Glucose is large and polar, so it needs a carrier protein."
+            "Glucose is large and polar, so it crosses readily using carrier proteins."
           ],
           [
             "Starch",
@@ -183,7 +183,7 @@ window.OcrCellCopy = {
         "prompt": "Glucose uptake by facilitated diffusion levels off as external concentration rises. The carriers are saturated and other conditions remain unchanged. Why does the rate level off?",
         "options": [
           [
-            "All the carrier proteins are in use",
+            "The carrier proteins are saturated",
             ""
           ],
           [
@@ -276,7 +276,7 @@ window.OcrCellCopy = {
           "Both are passive and use no ATP.",
           "Both move molecules down a concentration gradient.",
           "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
-          "Simple diffusion is for small, non-polar molecules; facilitated diffusion is for ions and larger polar molecules."
+          "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
         ]
       },
       {

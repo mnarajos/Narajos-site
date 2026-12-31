@@ -159,7 +159,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of 0.55. What is its glucose concentration?",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.55. Use the calibration curve to find its glucose concentration.",
       "a": 5,
       "unit": "mmol dm⁻³",
       "why": "Read across from 0.55 to the line, then down to 5 mmol dm⁻³.",
@@ -172,7 +172,7 @@
     {
       "t": "num",
       "tier": "F",
-      "q": "The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of 0.37. What is its glucose concentration?",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.37. Use the calibration curve to find its glucose concentration.",
       "a": 8,
       "unit": "mmol dm⁻³",
       "why": "Read across from 0.37 to the line, then down to 8 mmol dm⁻³.",
@@ -280,7 +280,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A fresh equal portion of the same glucose and sucrose solution is hydrolysed with acid, neutralised and tested under the same conditions. More precipitate forms than in the first test. What best explains the increase?",
+      "q": "A glucose and sucrose solution gives a precipitate with Benedict’s reagent. A fresh equal portion is hydrolysed, neutralised and tested in the same way; more precipitate forms. Assume sucrose hydrolysis is the only change affecting reducing sugars. What best explains the increase?",
       "opts": [
         "Hydrolysis produced additional reducing sugars from sucrose",
         "The acid reacted with the Benedict’s reagent to form extra precipitate",
@@ -292,7 +292,7 @@
         null,
         "Acid is neutralised before the second test, and acid does not form the precipitate.",
         "Use a fresh equal portion and comparable conditions before attributing the difference to hydrolysis.",
-        "Glucose is not changed by hydrolysis; sucrose is hydrolysed to glucose and fructose."
+        "In this model, sucrose is hydrolysed to glucose and fructose."
       ],
       "why": "Hydrolysing sucrose releases glucose and fructose, both reducing sugars. Under comparable suitable conditions these can produce more precipitate.",
       "hintPrompt": "Compare the treated and untreated portions under the same test conditions. Ask what the treatment could make newly detectable, rather than attributing the result to the added reagent itself.",
@@ -338,7 +338,7 @@
           "Blue colour"
         ]
       ],
-      "why": "Non-reducing sugars give a positive Benedict’s test only after heating with acid and neutralising. A positive Benedict’s result can be green, yellow, orange or brick-red; brick-red is an example.",
+      "why": "A positive Benedict’s result can be green, yellow, orange or brick-red; brick-red is an example.",
       "hintPrompt": "Work across one row at a time: keep the substance being tested, the procedure and the observation separate. Check the sequence wherever a test uses more than one reagent.",
       "nomnem": true
     },
@@ -381,7 +381,7 @@
       "t": "mcq",
       "tier": "F",
       "fig": "photo:benedicts-glucose-series-0-to-10",
-      "q": "The photograph shows six solutions after the Benedict’s test. The glucose concentration increases from tube 0 to tube 10. The colour changes from blue, through green, to olive green.\nWhich method gives an instrument-based numerical estimate of the glucose concentration of an unknown sample?",
+      "q": "The photograph shows six solutions after the Benedict’s test. The glucose concentration increases from tube 0 to tube 10. The colour changes from blue, through green, to olive green.\nAn unknown contains no other reducing sugar and is treated in the same way. Which method gives an instrument-based numerical estimate of its glucose concentration?",
       "opts": [
         "Measure its absorbance and read the concentration from a calibration curve",
         "Compare its colour with the six tubes and choose the tube that is the closest match",
@@ -505,14 +505,14 @@
           "Sucrose must be hydrolysed into reducing sugars first."
         ],
         "correct": "Acid hydrolyses sucrose into glucose and fructose, which are reducing sugars. Neutralising lets Benedict’s work. A positive result after hydrolysis does not identify sucrose specifically.",
-        "retry": "Benedict’s only detects reducing sugars.",
+        "retry": "Benedict’s detects reducing sugars directly.",
         "model": "Hydrolyse with acid, neutralise, then repeat Benedict’s. A positive result is consistent with a non-reducing sugar under these conditions; it does not identify sucrose specifically.",
         "next": "te-read"
       },
       "te-read": {
         "route": "challenge",
         "title": "Use the calibration curve",
-        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46.</p>",
+        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46. Glucose was its only reducing sugar.</p>",
         "prompt": "Estimate the glucose concentration of the unknown sample.",
         "kind": "number",
         "answer": 4.6,
@@ -587,7 +587,7 @@
         "hints": [
           "Benedict’s does not identify which reducing sugar."
         ],
-        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not show which reducing sugar (in milk it is lactose).",
+        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not identify the sugar; ordinary milk commonly contains lactose.",
         "retry": "A brick-red result shows a reducing sugar, not specifically glucose.",
         "model": "Reducing sugar, protein and lipid; no starch detected.",
         "next": "te-control"
@@ -698,27 +698,27 @@
     {
       "position": 1,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
     },
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
     },
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
     },
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
     },
     {
       "position": 6,
@@ -728,12 +728,12 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
     },
     {
       "position": 9,
@@ -743,12 +743,12 @@
     {
       "position": 10,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
     },
     {
       "position": 11,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
     },
     {
       "position": 12,
@@ -763,32 +763,32 @@
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
     },
     {
       "position": 15,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
     },
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
     },
     {
       "position": 18,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
     },
     {
       "position": 19,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
     },
     {
       "position": 20,

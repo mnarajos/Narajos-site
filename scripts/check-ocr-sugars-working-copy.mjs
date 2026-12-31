@@ -12,7 +12,7 @@ for(const [id,fields] of Object.entries({
   'su-lactose':['hints','correct'],
   'su-isomer':['hints','correct','retry'],
   'su-bond':['intro','prompt'],
-  'su-lactase':['hints','model'],
+  'su-lactase':['hints','model','criteria'],
   'su-evaluate':['intro','criteria','model']
 }))for(const field of fields)comparable.tasks[id][field]=source.challenge.tasks[id][field];
 assert.deepEqual(comparable,source.challenge);

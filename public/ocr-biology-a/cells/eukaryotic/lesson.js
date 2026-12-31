@@ -59,7 +59,7 @@ window.OcrCellCopy = {
           ]
         ],
         "answer": 0,
-        "why": "Animal, plant, fungal and protist cells are eukaryotic and have a nucleus.",
+        "why": "Typical eukaryotic cells have a nucleus; some mature specialised cells do not.",
         "hints": [
           "Eu- means 'true' nucleus."
         ]
@@ -103,11 +103,11 @@ window.OcrCellCopy = {
           ],
           [
             "Lysosomes",
-            "Lysosomes break down materials; they do not release energy."
+            "Lysosomes break down materials; mitochondria supply ATP for contraction."
           ]
         ],
         "answer": 0,
-        "why": "Aerobic respiration in mitochondria releases ATP.",
+        "why": "Aerobic respiration transfers energy used to make ATP.",
         "hints": [
           "Where is ATP made?"
         ]
@@ -151,7 +151,7 @@ window.OcrCellCopy = {
           ],
           [
             "Rough ER → nucleus → Golgi → cell membrane",
-            "Proteins do not go back into the nucleus."
+            "Secreted proteins pass from the rough ER to the Golgi."
           ]
         ],
         "answer": 0,
@@ -163,7 +163,7 @@ window.OcrCellCopy = {
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "What is a fungal cell wall made of?",
+        "prompt": "What material is found in fungal cell walls?",
         "options": [
           [
             "Chitin",
@@ -171,7 +171,7 @@ window.OcrCellCopy = {
           ],
           [
             "Cellulose",
-            "Cellulose is in plant and algal cell walls."
+            "Plant cell walls contain cellulose."
           ],
           [
             "Murein",
@@ -279,7 +279,7 @@ window.OcrCellCopy = {
         "hints": [
           "Enzymes are proteins."
         ],
-        "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi."
+        "why": "Ribosomes on rough ER make the enzyme; the Golgi packages it."
       },
       {
         "kind": "choice",
@@ -323,7 +323,7 @@ window.OcrCellCopy = {
         "hints": [
           "Look for the many thin parallel membranes that fill much of this cell."
         ],
-        "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, rough ER makes the proteins."
+        "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, ribosomes on rough ER make the proteins."
       },
       {
         "kind": "choice",
@@ -468,7 +468,7 @@ window.OcrCellCopy = {
       "<b>Mitochondria</b> are the site of aerobic respiration. <b>Chloroplasts</b> (in plants and algae) are the site of photosynthesis.",
       "<b>Ribosomes</b> make proteins. <b>Rough endoplasmic reticulum</b> has ribosomes and processes proteins; <b>smooth ER</b> makes and processes lipids.",
       "The <b>Golgi apparatus</b> modifies and packages proteins and lipids into <b>Golgi vesicles</b>. For example, it adds carbohydrate to make <b>glycoproteins</b> and <b>glycolipids</b>. Ribosomes are not made in the Golgi apparatus. <b>Lysosomes</b> are membrane-bound organelles, formed from Golgi vesicles, that release hydrolytic enzymes to break down materials inside cells.",
-      "Plants and algae have a cellulose <b>cell wall</b> and a <b>cell vacuole</b>. Fungi have a cell wall made of <b>chitin</b>.",
+      "Plant cells have a cellulose-containing <b>cell wall</b> and a <b>cell vacuole</b>. Fungal cell walls contain <b>chitin</b>.",
       "In complex multicellular organisms, specialised cells are organised into tissues, tissues into organs, and organs into systems."
     ],
     "gate": "Every later topic – transport, the immune system, protein synthesis – assumes you can link an organelle to its job.",

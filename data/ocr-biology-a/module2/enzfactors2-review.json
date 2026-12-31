@@ -137,7 +137,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when starch has gone. Which change narrows the time interval containing the end point?",
+      "q": "In an enzyme investigation, samples are tested with iodine every 30 seconds to find when iodine stops turning blue-black. Which change narrows the time interval containing the end point?",
       "opts": [
         "Test samples more often, for example every 10 seconds",
         "Use a larger volume of starch solution",
@@ -147,8 +147,8 @@
       "a": 0,
       "fb": [
         null,
-        "More starch would only make the reaction take longer.",
-        "Stronger iodine does not tell you sooner when the starch has gone.",
+        "Changing the starch volume does not shorten the sampling interval.",
+        "Stronger iodine does not shorten the sampling interval.",
         "Changing temperature changes the independent variable."
       ],
       "why": "Sampling more often narrows the interval in which the end point must lie.",
@@ -158,7 +158,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "In an enzyme investigation, the student judges by eye when the iodine stops turning blue-black. Why is this end point less accurate, and what is the best improvement?",
+      "q": "In an enzyme investigation, the student judges by eye when the iodine stops turning blue-black. What makes this end point subjective, and which change reduces that?",
       "opts": [
         "Colour is judged by eye – use a colorimeter with a fixed absorbance end point",
         "The iodine is too dilute – add more iodine solution to each well of the spotting tile",
@@ -169,7 +169,7 @@
       "fb": [
         null,
         "More iodine does not make the judgement less subjective.",
-        "Reaction time is not the problem; the judgement of colour is.",
+        "A finer timer does not remove the judgement of colour.",
         "Repeats do not remove a subjective end point, and ‘reliable’ is vague."
       ],
       "why": "A calibrated colorimeter and a defined absorbance threshold reduce the subjectivity of judging colour, though measurement uncertainty remains.",
@@ -217,7 +217,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "In the standard reversible models, a question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on the rate of reaction at a high substrate concentration.” (2 marks) Which answer would score more marks?",
+      "q": "In the standard reversible models, a question asks: “Compare the effect of a competitive inhibitor and a non-competitive inhibitor on reaction rate at a high substrate concentration.” Which answer compares the rates?",
       "cards": [
         "A competitive inhibitor binds to the active site of the enzyme. A non-competitive inhibitor binds somewhere else on the enzyme, at a site away from the active site.",
         "At a high substrate concentration, the rate with a competitive inhibitor is close to the rate with no inhibitor. With a non-competitive inhibitor, the rate stays lower."
@@ -225,7 +225,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same"
+        "Both answers compare the rates"
       ],
       "setOk": true,
       "fixed": true,
@@ -233,9 +233,9 @@
       "q2": "What is the best reason?",
       "opts2": [
         "B compares the same feature, the rate, for both inhibitors",
-        "A explains where each inhibitor binds, which is what the marks are for",
-        "B is longer, so it is more likely to include both marking points",
-        "Both name the two inhibitors, so they would score the same"
+        "A compares rates while B only describes binding sites",
+        "B is longer, so it always scores more",
+        "Both name the inhibitors, so both compare rates"
       ],
       "a2": 0,
       "why": "‘Compare’ means say how the same feature differs. A describes each inhibitor separately and never mentions the rate, which is what the question asks about.",
@@ -301,29 +301,29 @@
     {
       "t": "two",
       "tier": "F",
-      "q": "Marking trap. A student writes: “The substrate has the same shape as the active site, so it fits and forms an enzyme–substrate complex.” Would this answer gain the mark?",
+      "q": "Which wording best describes how a substrate fits an enzyme’s active site?",
       "opts": [
-        "Gains the mark",
-        "Does not gain it"
+        "Their shapes are complementary",
+        "Their shapes are identical"
       ],
       "setOk": true,
-      "a": 1,
-      "q2": "Which is the best reason?",
+      "a": 0,
+      "q2": "Why is “complementary” the better description?",
       "opts2": [
-        "The shapes are complementary, not the same",
-        "It is correct, because both shapes must be identical",
-        "It should say the enzyme is used up in the reaction",
-        "It needs the word ‘lock’ to gain the mark"
+        "The shapes fit together without being identical",
+        "Both shapes must be identical to fit together",
+        "The enzyme is used up in the reaction",
+        "The shapes must be described using the word “lock”"
       ],
       "a2": 0,
-      "why": "Use ‘complementary’: the active site and substrate have shapes that fit together. ‘Same shape’ is a common reason for losing the mark.",
+      "why": "Complementary shapes fit together. OCR also credits “fits into the active site” in some questions.",
       "nomnem": true,
       "hintPrompt": "Use a familiar fit, such as a plug and socket, to judge whether fitting together requires two identical shapes."
     },
     {
       "t": "two",
       "tier": "H",
-      "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” (3 marks) Which answer would score more marks?",
+      "q": "A question asks: “Explain how a change in the primary structure of an enzyme can stop it working.” Which answer gives a clearer chain of explanation?",
       "cards": [
         "The enzyme changes shape, so the substrate does not fit into it any more and the enzyme is denatured. This means the reaction cannot happen and no product is formed.",
         "Hydrogen, ionic or disulfide interactions can change, altering tertiary structure. The active site may no longer be complementary to the substrate, so fewer enzyme–substrate complexes form."
@@ -331,7 +331,7 @@
       "opts": [
         "Answer A",
         "Answer B",
-        "They would score the same"
+        "Both explain the chain equally clearly"
       ],
       "setOk": true,
       "fixed": true,
@@ -339,9 +339,9 @@
       "q2": "What is the best reason?",
       "opts2": [
         "B names what changes at each step: bonds, tertiary structure, active site, complexes",
-        "A uses the key word ‘denatured’, which is the main marking point",
-        "A makes three statements, so it would get all three marks",
-        "Both say the substrate no longer fits, so they would score the same"
+        "A uses “denatured”, which always explains a change in primary structure",
+        "A makes three statements, so it explains the whole chain",
+        "Both say the substrate no longer fits, so both explain the chain equally"
       ],
       "a2": 0,
       "why": "B identifies a possible link from changed interactions to tertiary structure, active-site shape and complex formation. A change in amino-acid sequence is not itself temperature-induced denaturation.",
@@ -394,13 +394,13 @@
     {
       "t": "short",
       "tier": "H",
-      "q": "Explain how a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
+      "q": "Explain one possible way a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction.",
       "marks": [
         "The inhibitor binds to the enzyme at a site other than the active site",
         "This changes the tertiary structure, so the active site changes shape",
-        "The substrate is no longer complementary, so fewer enzyme–substrate complexes form"
+        "Less substrate can bind or fewer enzyme–substrate complexes form"
       ],
-      "why": "The inhibitor binds to the enzyme, never to the substrate."
+      "why": "In this model, the inhibitor binds to the enzyme away from the active site."
     },
     {
       "t": "mcq",
@@ -475,16 +475,16 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Which statement compares an enzyme-inhibiting medicine with a metabolic poison?",
+      "q": "Which statement compares statins with cyanide?",
       "opts": [
-        "Both can inhibit enzymes, but they affect different target enzymes",
+        "Both inhibit enzymes, but they affect different target enzymes",
         "Neither can affect enzyme activity",
         "All medicines and poisons bind the same enzyme",
         "Every inhibitor is an enzyme"
       ],
       "a": 0,
       "why": "Statins inhibit HMG-CoA reductase; cyanide inhibits cytochrome c oxidase.",
-      "hintPrompt": "Recall the named example and its role."
+      "hintPrompt": "Recall the target enzyme for each example."
     },
     {
       "t": "mcq",
@@ -511,7 +511,7 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding."
     },
     {
       "position": 3,
@@ -521,7 +521,7 @@
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding."
     },
     {
       "position": 5,
@@ -531,12 +531,12 @@
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. The question states the observed iodine end point rather than assuming complete removal of starch."
     },
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/02 June 2025 Q18(a)(ii) examiner report stresses precise measurement terminology. Subjective colour judgement does not by itself establish accuracy."
     },
     {
       "position": 8,
@@ -546,7 +546,7 @@
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding."
     },
     {
       "position": 10,
@@ -561,12 +561,12 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2024 Q16(c)(ii) accepts “fits into active site” as an alternative to complementary; removed the unsupported universal marking claim."
     },
     {
       "position": 14,
@@ -581,12 +581,12 @@
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(ii) examiner report notes that an unplateaued curve may not identify the inhibition type."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/01 June 2025 Q17(a)(ii) credits an inhibitor binding away from the active site, changing its shape and reducing substrate binding. The feedback describes the stated non-competitive model without a claim about all inhibitors. The marking point permits reduced binding, consistent with OCR Q17(a)(ii), which also credits fewer complexes."
     },
     {
       "position": 18,
@@ -616,7 +616,7 @@
     {
       "position": 23,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Illustrative example for OCR H420 v4.1 2.1.4(e–f); the named example is not stated as a specification requirement."
+      "evidence": "Illustrative example for OCR H420 v4.1 2.1.4(e–f); the named example is not stated as a specification requirement. The comparison names both examples so it does not imply all medicines and poisons have different targets."
     },
     {
       "position": 24,

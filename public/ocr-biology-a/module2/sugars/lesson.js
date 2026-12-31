@@ -155,8 +155,8 @@ window.OcrSugarsCopy = {
         "hints": [
           "Which monosaccharides form, and how sweet is glucose compared with lactose?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>Lactase hydrolyses lactose into glucose and galactose.</li><li>There are now two monosaccharide molecules for every lactose molecule / glucose tastes sweeter than lactose.</li></ul>",
-        "model": "Lactase hydrolyses each lactose molecule into glucose and galactose. Each lactose molecule produces two monosaccharide molecules, and glucose tastes sweeter than lactose, so the milk can taste sweeter without any sugar being added.",
+        "criteria": "<p>Mark points:</p><ul><li>Lactase hydrolyses lactose into glucose and galactose.</li><li>Glucose tastes sweeter than lactose.</li></ul>",
+        "model": "Lactase hydrolyses each lactose molecule into glucose and galactose. Glucose tastes sweeter than lactose, so the milk can taste sweeter without any sugar being added.",
         "next": "su-percent"
       },
       "su-percent": {

@@ -10,14 +10,24 @@ const photoQuestions=structuredClone(draft.questions.slice(source.revise.length,
 assert(draft.questions.some(q=>/strip.*glucose/i.test(q.q)));
 assert(draft.questions.some(q=>/biosensor/i.test(q.q)));
 assert.match(draft.questions[source.revise.length].q,/instrument-based numerical estimate/);
+for (const q of [draft.questions[6], draft.questions[7]]) {
+  assert.match(q.q, /glucose is the only reducing sugar/i);
+  assert.match(q.q, /treated like the glucose standards/i);
+}
+assert.match(draft.questions[source.revise.length].q, /no other reducing sugar/i);
+assert.match(draft.questions[source.revise.length].q, /treated in the same way/i);
 assert.deepEqual(draft.photos,source.photos);
 const comparable=structuredClone(draft.challenge);
 comparable.teaching=source.challenge.teaching;
-for(const field of ['prompt','correct','model'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
+for(const field of ['prompt','correct','model','retry'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
 for(const field of ['intro','correct'])comparable.tasks['te-read'][field]=source.challenge.tasks['te-read'][field];
+comparable.tasks['te-milk'].correct=source.challenge.tasks['te-milk'].correct;
 assert.deepEqual(comparable,source.challenge);
 assert.match(draft.challenge.tasks['te-sucrose'].correct,/does not identify sucrose specifically/);
+assert.equal(draft.challenge.tasks['te-sucrose'].retry,'Benedict’s detects reducing sugars directly.');
+assert.match(draft.challenge.tasks['te-milk'].correct,/ordinary milk commonly contains lactose/);
 assert.match(draft.challenge.tasks['te-read'].intro,/simulated example/);
+assert.match(draft.challenge.tasks['te-read'].intro,/glucose was its only reducing sugar/i);
 assert.doesNotMatch(JSON.stringify(draft.challenge),/required practical/i);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 

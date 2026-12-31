@@ -77,7 +77,7 @@ window.OcrActiveChallenge = {
     {
       "t": "mcq",
       "tier": "F",
-      "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions move into the blood?",
+      "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions leave the epithelial cells?",
       "opts": [
         "They move against a concentration gradient, using ATP",
         "They move down a concentration gradient, by diffusion",
@@ -91,7 +91,7 @@ window.OcrActiveChallenge = {
         "Channel proteins are used in facilitated diffusion, which is passive.",
         "Osmosis is the movement of water, not ions."
       ],
-      "why": "Active transport uses ATP and carrier proteins to move substances against a concentration gradient.",
+      "why": "Here, ATP-powered pumps move sodium ions out of the cells against their concentration gradient.",
       "hintPrompt": "Separate the direction of movement relative to a concentration gradient from the protein involved and the source of energy.",
       "nomnem": true
     },
@@ -154,9 +154,9 @@ window.OcrActiveChallenge = {
       "a": 0,
       "fb": [
         null,
-        "Glucose is not toxic to the cells.",
+        "The passage links the effect to water potential, not cell death.",
         "The passage gives a reason linked to water, not to the bacteria.",
-        "Glucose does not denature proteins."
+        "The passage links the effect to water potential, not denaturation."
       ],
       "why": "If glucose remains unabsorbed in the lumen, it makes the water potential there more negative, so water movement towards the lumen can increase.",
       "hintPrompt": "Compare the water potentials of the drink and the cells. How could extra dissolved glucose change that comparison?",
@@ -177,7 +177,7 @@ window.OcrActiveChallenge = {
         null,
         "Water can cross membranes, by osmosis.",
         "The passage does not say the solution removes the toxin.",
-        "Pure water has the least negative water potential possible: zero."
+        "At atmospheric pressure, pure water has a water potential of zero."
       ],
       "why": "The passage describes sodium and glucose entering cells together and water following by osmosis.",
       "hintPrompt": "Distinguish supplying water from helping its uptake. Which coupled process in lines 7–10 would not get all its inputs from water alone?",

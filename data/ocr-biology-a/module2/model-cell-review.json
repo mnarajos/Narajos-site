@@ -76,7 +76,7 @@
       "tier": "F",
       "q": "A small single-celled organism obtains enough oxygen by diffusion across its surface. Why can a large animal not rely on diffusion across its outer surface alone?",
       "opts": [
-        "Its surface area to volume ratio is larger",
+        "Its surface area to volume ratio is smaller",
         "The single-celled organism has a smaller surface area to volume ratio",
         "Both have the same surface area to volume ratio",
         "A large animal has no oxygen requirement"
@@ -84,13 +84,13 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "Its surface is large compared with its volume, and every part is close to the surface",
+        "Its surface is small relative to its volume, and inner cells are farther from the surface",
         "It needs more oxygen per gram than a large animal",
         "Its cell-surface membrane is thicker, so the cell can store more oxygen for respiration inside the cell",
         "Large animals have no exchange surfaces at all"
       ],
       "a2": 0,
-      "why": "Large surface area to volume ratio and short diffusion distances let diffusion across the surface meet the needs of a small organism.",
+      "why": "A large animal has a smaller surface area relative to its volume and longer diffusion distances to inner cells.",
       "fixed": true
     },
     {
@@ -205,7 +205,7 @@
       "tier": "F",
       "q": "A practice question asks: “Explain why a flatworm does not need a specialised gas exchange system.” Which answer includes both a large surface area to volume ratio and a short diffusion distance?",
       "cards": [
-        "Its flat shape gives it a large surface area to volume ratio, so the diffusion distance to every cell is short.",
+        "Its flat shape gives it a large surface area to volume ratio and a short diffusion distance to its cells.",
         "Being flat means no cell is far from the surface, and its surface area is large compared with its volume."
       ],
       "opts": [
@@ -230,7 +230,7 @@
     {
       "t": "two",
       "tier": "H",
-      "q": "A shrew and an elephant maintain similar body temperatures in a cooler environment. The shrew has a higher metabolic rate per gram. Which size-related factor can help explain this?",
+      "q": "A shrew and an elephant maintain similar body temperatures in a cooler environment. The shrew has a higher metabolic rate per gram. Assuming similar insulation, which size-related factor can help explain this?",
       "opts": [
         "The shrew has a larger surface area to volume ratio",
         "The shrew has a smaller surface area to volume ratio",
@@ -240,7 +240,7 @@
       "a": 0,
       "q2": "Which is the best reason?",
       "opts2": [
-        "It loses heat faster, so it must respire faster to keep its body temperature",
+        "It can lose heat faster per gram, so may need to respire faster per gram to stay warm",
         "It needs less energy because it is smaller",
         "Its large surface absorbs more heat from the environment, so it needs to respire more",
         "Smaller animals have more mitochondria in each cell"
@@ -337,11 +337,11 @@
       "fb": [
         null,
         "Oxygen moves into the blood by diffusion. This does not use ATP.",
-        "A larger volume would reduce the surface area to volume ratio.",
+        "Capillaries carry blood, helping maintain a concentration gradient.",
         "The capillaries are just below the skin, so the diffusion pathway is short."
       ],
       "hint": "What does the blood do with the oxygen? How does this affect diffusion?",
-      "why": "The blood carries oxygen away from the skin. The oxygen concentration in the blood near the skin stays low, so the concentration gradient stays steep and oxygen diffuses in faster."
+      "why": "Blood carries oxygen away from the skin, helping maintain a concentration gradient for diffusion into the blood."
     },
     {
       "t": "mcq",
@@ -468,7 +468,7 @@
           "Use surface area to volume ratio and diffusion distance."
         ],
         "criteria": "<p>Mark points:</p><ul><li>The mouse has a smaller surface area to volume ratio in this comparison.</li><li>Diffusion across the body surface is too slow to meet its needs / the diffusion distance to inner cells is long.</li><li>Lungs provide a large exchange surface and blood carries oxygen to cells.</li></ul>",
-        "model": "The mouse has a much smaller surface area to volume ratio than a flatworm, so its body surface cannot supply enough oxygen, and inner cells are too far from the surface for diffusion. It also has a high metabolic rate. Lungs provide a large exchange surface and blood carries oxygen to the cells.",
+        "model": "The mouse has a smaller surface area relative to its volume, so its body surface cannot supply enough oxygen. Its inner cells also have a longer diffusion distance. Lungs provide a large exchange surface and blood carries oxygen to cells.",
         "next": "sa-shrew"
       },
       "sa-shrew": {
@@ -530,7 +530,7 @@
         "hints": [
           "What does the model show well, and what does it leave out?"
         ],
-        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer diffusion distances / longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
         "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
         "next": null
       },
@@ -613,12 +613,12 @@
     {
       "sourceIndex": 3,
       "status": "numeric-generator-and-engine-tested-in-development",
-      "evidence": "Copied generator recalculated for 200 dimension combinations; the OCR Revise engine rendered and checked its generated question. The lesson remains In development."
+      "evidence": "Copied generator recalculated for 200 dimension combinations; the OCR Revise engine rendered and checked its generated question. The lesson remains In development. OCR H420/03 June 2025 Q1(b)(i) and its examiner report use surface area divided by volume and explain the x:1 ratio format."
     },
     {
       "sourceIndex": 4,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. OCR H420/03 June 2025 Q1(b)(i) and its examiner report use surface area divided by volume and explain the x:1 ratio format."
     },
     {
       "sourceIndex": 5,
@@ -643,7 +643,7 @@
     {
       "sourceIndex": 9,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. OCR H420/03 June 2025 Q1(b)(i) and its examiner report use surface area divided by volume and explain the x:1 ratio format."
     },
     {
       "sourceIndex": 10,
@@ -653,12 +653,12 @@
     {
       "sourceIndex": 11,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. OCR H420/03 June 2025 Q1(b)(ii) examiner report rejects implying a high SA:V itself reduces diffusion distance; the answer now links both features separately to flat shape. OCR H420/03 June 2023 Q1(b)(ii) examiner report also warns against claiming that a large surface-area-to-volume ratio shortens diffusion distance. OCR H420/03 June 2025 Q1(b)(ii) and its examiner report do not credit high surface-area-to-volume ratio itself as a shorter diffusion distance."
     },
     {
       "sourceIndex": 12,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. The comparison states comparable insulation and heat loss per gram, rather than assuming the smaller animal loses more total heat."
     },
     {
       "sourceIndex": 13,
@@ -673,7 +673,7 @@
     {
       "sourceIndex": 15,
       "status": "individual-question-reviewed",
-      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements."
+      "evidence": "Reviewed against OCR H420 2.1.5(d) model-cell diffusion context; wider exchange and thermoregulation examples are copied supporting contexts, not asserted as OCR practical requirements. OCR H420/03 June 2025 Q1(b)(i) and its examiner report use surface area divided by volume and explain the x:1 ratio format."
     },
     {
       "sourceIndex": 16,

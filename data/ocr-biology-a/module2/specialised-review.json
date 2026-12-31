@@ -53,7 +53,7 @@
     "prior": [
       "Which structure in a cell releases energy from glucose?",
       "Mitochondria",
-      "Mitochondria are where most of the energy is released by respiration.",
+      "In aerobic respiration, mitochondria release energy used to make ATP.",
       [
         "The nucleus",
         "The nucleus contains the genetic material. It does not release energy from glucose."
@@ -78,7 +78,7 @@
         ],
         [
           "Change into any other type of cell later",
-          "Most animal cells lose the ability to change once they have differentiated."
+          "Most differentiated animal cells cannot become any cell type; some stem cells produce specialised cells."
         ],
         [
           "Take in water by the process of osmosis",
@@ -218,21 +218,21 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What do phloem sieve tubes transport?",
+      "q": "Which substance is transported in phloem sieve tubes?",
       "opts": [
         "Dissolved sugars",
-        "Water and mineral ions",
-        "Oxygen and carbon dioxide",
-        "Grains of starch"
+        "Grains of starch",
+        "Cellulose fibres",
+        "Whole chloroplasts"
       ],
       "a": 0,
       "fb": [
         null,
-        "Water and mineral ions are carried in the xylem.",
-        "Gases move in and out of leaves by diffusion, not in the phloem.",
-        "Starch does not dissolve, so it cannot be transported – sugars are."
+        "Starch is insoluble; phloem transports dissolved sugars.",
+        "Cellulose forms part of plant cell walls.",
+        "Chloroplasts are cell organelles, not substances carried in phloem sap."
       ],
-      "why": "Phloem carries dissolved sugars around the plant. Xylem carries water and mineral ions."
+      "why": "Phloem sap carries dissolved sugars in water, along with other solutes."
     },
     {
       "t": "mcq",
@@ -266,7 +266,7 @@
       "a": 0,
       "fb": [
         null,
-        "Sugars are moved in the phloem, not the xylem.",
+        "Phloem is the main tissue transporting sugars; this question is about water movement in xylem.",
         "Osmosis requires a partially permeable membrane, but the mature xylem vessel elements have lost their cell contents and membranes.",
         "Mineral ions are absorbed from the soil, not made in the xylem."
       ],
@@ -348,11 +348,11 @@
       "fb": [
         null,
         "The leaves absorb light, not the root hairs.",
-        "With fewer root hairs, less water enters the root. Plant cells also have a strong cell wall.",
+        "Losing root hairs can reduce water uptake. Plant cells also have a strong cell wall.",
         "Leaves take in carbon dioxide for photosynthesis. Respiration releases energy from organic molecules."
       ],
       "hint": "What do root hair cells absorb from the soil?",
-      "why": "Root hairs give the root a large surface area for absorbing water. With fewer root hairs, less water enters the plant by osmosis, so the plant may wilt."
+      "why": "Root hairs give the root a large surface area for absorbing water. Losing root hairs can reduce water uptake, so the plant may wilt."
     },
     {
       "t": "mcq",
@@ -365,7 +365,7 @@
         "The cell wall"
       ],
       "a": 0,
-      "why": "Mitochondria are where most of the energy is released by respiration.",
+      "why": "In aerobic respiration, mitochondria release energy used to make ATP.",
       "fb": [
         null,
         "The nucleus contains the genetic material. It does not release energy from glucose.",
@@ -388,7 +388,7 @@
       "fb": [
         null,
         "DNA is copied before mitosis; mitosis is nuclear division, not differentiation.",
-        "Most animal cells lose the ability to change once they have differentiated.",
+        "Most differentiated animal cells cannot become any cell type; some stem cells produce specialised cells.",
         "Water can move by osmosis across a partially permeable cell membrane; this does not define differentiation."
       ]
     },
@@ -609,12 +609,12 @@
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 November 2020 Q19(c)(iii) credits mitochondria supplying energy or ATP for sperm movement."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/01 October 2021 Q20(e) credits water entering phloem and bulk transport of sucrose; water is not exclusive to xylem."
     },
     {
       "position": 6,
@@ -634,7 +634,7 @@
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 November 2020 Q19(c)(iii) credits mitochondria supplying energy or ATP for sperm movement."
     },
     {
       "position": 10,
@@ -664,7 +664,7 @@
     {
       "position": 15,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 November 2020 Q19(c)(iii) credits acrosomal enzymes for penetrating the egg; the owner’s protein wording is retained."
     },
     {
       "position": 16,
@@ -699,7 +699,7 @@
     {
       "position": 22,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/03 June 2022 Q2(a)(ii) credits lack of a nucleus leaving more space for haemoglobin."
     },
     {
       "position": 23,

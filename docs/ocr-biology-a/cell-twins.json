@@ -2660,6 +2660,192 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "5b203a4f41ad48203cb709dc7c33f127621155dfaee199c0d6c1fe92a693c442",
       "reason": "OCR-specific specification audit adds teaching to protein and chromatography lessons and their generated shared bank; AQA has not been changed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "36a95c20b8b64aa62c0df164a8217a29cc1e1326d108c21a7c21b71ad2bfef14",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "81cfa849a5946da670c1258b5676e9995802b376d77395cfaad52c03d80c27f8",
+      "ocr": "e41fc1c5a643ebaee91472d807a8b22f5f8f253e90914258f207a1ba834037a1",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "2dcaf47edc5e87e769c0d6ce145583c857e715177e4b7a4cf4415dc00a998015",
+      "ocr": "e3c56ef12f7d5c750b8fdf8d795a435324cae104bd92f01d80c7dd6664d35053",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "d14c89b1d1b6c2262352514865aa60b74a3de9c44ee526c16fcea324d758bfc7",
+      "ocr": "90d39345e2630fa2b07363d8c3af1d72d3653dc9cd2184ff2e3ee59c56fb1c7f",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "5542ed3cf45415c2b9adbced5b1dda907fc4fe2a027b1caddaadd5c65ef40b86",
+      "ocr": "f394372251e5df005cd14e06f8ee159e50046a35016d1ab612459a071200c471",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "976593ab3201d40b4eec759214259d05e0f13482e12dc89494838a05acdf0d42",
+      "ocr": "354c1cb931da645b94ef8ef283ed57300f6146db7033d1a634fcd80a4236dc13",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "dde0660bfb1c85b39a0ffb099feaec086abeef34a8cd299536dafbc42eab84bc",
+      "ocr": "00695c64ec690ccd6176bf66f4c05ed63083854ff201d959cecb1ee3e1c830a0",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "0b451ca2c8dc43271851cf8a080b2e9c4baec85cbb9893902f2fd86bb4473737",
+      "ocr": "39963d568167eb66b1e287a37c87b0ffa66de16426fe2d91040d60d0bf2ab181",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "b5df50ee7faf484664fab8e224caf5e7b190c43ed280c26fa285fd8e8979ae2c",
+      "ocr": "995b15e1600275169977b096c38c0032cc35d9103971160072edcbb35732f895",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "b4446f97ba8bd63f7929cc55a8bdee7ba71dd618d485192d329d9b707e7f20d1",
+      "ocr": "7fc967cb88571d5849834e190dc2b787bf6926d35b27155086c229a67fb7f178",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "a9532d9fed3421cd319caf809062aba6f1b02aca6c6257cc5b58168c3a3d02c6",
+      "ocr": "df34e7b4c2fa524c1a9a397e24fb8eccb129931ca4495ab1f9f2aa2f7fe98fc0",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "d6fc74cb8dddcba4eda87e8e5c84522e62f109c5c75e167c5fcade690f17f43f",
+      "ocr": "da602bc2393817465fc79cd90235228f589ce3b3d424525f17c573a3b031045d",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "9f4c854a67f0ee977feb4d47535927cc04c617c3b57e63884a4a042b60881b6a",
+      "ocr": "fed350a803a9623a454fb02fe3c29e1d7ff65da1ad8290a2ced3cb8689a416cb",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "d48fb4ca6a5cfbd24ba89ec35b22c3b6f8a9f216fba31210007dd1b5451bbec4",
+      "ocr": "88f5e29441546071fb4d51d1e72623c03d4c7c817bfffe6ee0d7ae2fc41cdd16",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "a4a5e61d78ec78ac4fdcfb1dd4f6fca710367bf49666a7faaeabb15aaff67b6c",
+      "ocr": "3d244508496b8f2adab87788738625df580f280574e1055c7240b86eecc1ad76",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "ea0bd3ae548a8ebdf5a856de6f1a24a8a823c12646ded24774c72c55e576aaa5",
+      "ocr": "68d0ec6eea14ec45d51eab7b86a9e57a6b02155e157ff78d1d187de460776d28",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "9ad8abee9b7dab5b2efa09a83b4e0bc9c9117df14efe63b0511c5e36b0e650c0",
+      "ocr": "1b8665ab2bdf22f96a0e553d71e16be37dd76f6b4714933a5f65db32fc9b850c",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "832aee2436b83ca96f16756296a8d3de2750583fea1cfce30d918f98624801a1",
+      "ocr": "6d49e5a239f71a1fb2727e73d4ef0f1b7ec0e560e5ff1715f2b31d88cc777b8e",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "7a7638cc9623f5866b988f1fbb7342abbb87134630d36a79094b5f53e26b3373",
+      "ocr": "e9c1a8c8e56e56b217d327d5acb5a13f9d1460e7308531b5434384687549c720",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "b2de6f6ce3582ebeea0c07a70112ec4ca0345953535bb38a803fb051087fbc4f",
+      "ocr": "67468ec7ecc3c7bb22499ae1e49357b701ff6a77c695b1bf7333ac20a5b3987d",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3235fe2766c7e402518a198916541e34ffb15f05ad1a923d1fc50a8b529afa66",
+      "ocr": "f17a5e065b46a3c6d21c9bf806bd8e8d73774511827bbe13ce60cd96c4f749a4",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "5a732474448d5c86d9b81e1735ac23f28b999abbcf21959d4d2e084d77208be5",
+      "ocr": "d17981f873349b15d424d328f27a00e4c7f809eca52940a8e199318e98c98925",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "2ada874fa085cd52d75170d4acdb0fa84929399a598a4a3f577f3174283f2444",
+      "ocr": "05140a0354e2a3d2420a9096773472c6632d054d8f4abffe83e8a3d531631759",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "9e58fb5e7b0f2432136b2b3bd99de5af3a6e94ef78d714fca3df7d0e565a33a9",
+      "ocr": "149ceb7836921d0e0f1aeca1bb6ec92e963524e3fa53cc7dcf362b2ec2eb5965",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "922c23523813be44dccf51c3ea138d5e32dea486203455c097ba4f3cded1efbb",
+      "ocr": "95744f2fc7637db5f1f785aff92301fc0591473c3084f093690b86603fd2d1ff",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "e1e361e69a826fe10545a461e3c37cad1b83c046deb1c2664b2d9ac4e9b808d2",
+      "ocr": "56d350b839dd70259f5ba3942f963bd8f394d66ddddd57cd8549825d284c8f74",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "1ade778260660bc93725ab76b239d78c8e8251dcca611e19545420f2a837788a",
+      "ocr": "e7ce640a0dc186154638cf2ae4c66d1ca28c405b1ec25a8b5432acf3697ad277",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "866aa7c3919a54ff46b2395edb21bc66f15c0bd92dad26f5e710319410bd8a75",
+      "ocr": "d713a9c134dded142ea8ab898803f9c7c6278ac8af3a218eeef932d975bdc7c8",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "766a99881068daaef8d2381f27f4caa3761aebd0ac9ec4f27118baae71c74bed",
+      "ocr": "e863782bfd62938158c6bd961bbe7d49384b3becfdcbd202f777f14bfd0f9916",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "1f4f9bd29c4b4b9f1ec2e64fbd8e1d5e0b0a6f6f356c535951955329a053436a",
+      "ocr": "efc2c349ffb1a8614cbafb3ebc5c49e0665ea1c5137b42d4a7f0be0cb0dbe9b3",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
+      "ocr": "febb10868f5fd2a3fdf6886127d9acfb47de8a2adc1d3675c62daf905709cbb2",
+      "reason": "OCR Module 2 question audit changes the OCR shared question bank or OCR lesson feedback; the AQA source remains pinned for separate review."
     }
   ]
 }

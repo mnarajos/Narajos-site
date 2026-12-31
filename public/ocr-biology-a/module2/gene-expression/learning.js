@@ -105,9 +105,9 @@
     'learn-mu-frameshift': {
       route:'learn',title:'Adding a base',intro:'<p>Adding or deleting one base shifts the reading frame: every later triplet is regrouped.</p><p><strong>Worked example:</strong> inserting A after the first triplet of ATG CCC GAA gives ATG ACC CGA A… . Every triplet after the insertion has changed.</p>',
       prompt:'Why does deleting one base usually change the protein more than substituting one base?',kind:'choice',
-      choices:[['frame','A deletion changes every triplet after it; a substitution changes only one triplet'],['more','A deletion always produces a stop triplet immediately'],['none','A substitution never changes the amino acid'],['enzyme','A deletion changes the tRNA molecules']],answer:'frame',
+      choices:[['frame','A deletion shifts the reading frame, so later triplets can change; a substitution changes one triplet'],['more','A deletion always produces a stop triplet immediately'],['none','A substitution never changes the amino acid'],['enzyme','A deletion changes the tRNA molecules']],answer:'frame',
       hints:['How many triplets does each mutation change?'],
-      correct:'A deletion shifts the reading frame, so all later triplets change; a substitution changes one triplet, which may still code for the same amino acid.',
+      correct:'A deletion shifts the reading frame, so later triplets can change; a substitution changes one triplet, which may still code for the same amino acid.',
       retry:'Substitutions can sometimes change an amino acid, but only one triplet is affected.',
       model:'A deletion is a frameshift; a substitution affects one triplet.'
     }

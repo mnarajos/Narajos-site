@@ -16,7 +16,7 @@ window.OcrMitosisCopy = {
       "Prokaryotic cells divide by <b>binary fission</b>. Viruses do not divide: the host cell replicates them.",
       "Cell-cycle <b>checkpoints</b> regulate whether the cell proceeds. They can check for DNA damage, completion of DNA replication and attachment of chromosomes to the spindle before separation.",
       "In animal cells, centrosomes containing <b>centrioles</b> move apart and help organise the spindle. During cytokinesis the cell surface membrane pinches in. Most plant cells organise the spindle without centrioles; a cell plate forms between the daughter nuclei and develops into a new cell wall.",
-      "Mitosis followed by cell division contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
+      "Mitosis followed by cytokinesis contributes to growth and tissue repair and to asexual reproduction in plants, animals and fungi."
     ],
     "gate": "Compare the behaviour of chromosomes in mitosis with their behaviour in meiosis.",
     "st": 2,
@@ -25,7 +25,7 @@ window.OcrMitosisCopy = {
   "takeHome": [
     "DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
     "Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
-    "Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+    "Mitosis and cytokinesis normally produce two genetically identical cells with the parent’s chromosome number.",
     "Mitosis enables growth, tissue repair and asexual reproduction."
   ],
   "challenge": {
@@ -134,7 +134,7 @@ window.OcrMitosisCopy = {
       "mi-identical": {
         "route": "challenge",
         "title": "Explain why identical",
-        "intro": "<p>A skin cell divides by mitosis to repair a cut.</p>",
+        "intro": "<p>A skin cell undergoes mitosis and cytokinesis to repair a cut.</p>",
         "prompt": "Assuming no replication errors, explain why the two daughter cells are genetically identical. (2 marks)",
         "kind": "written",
         "hints": [

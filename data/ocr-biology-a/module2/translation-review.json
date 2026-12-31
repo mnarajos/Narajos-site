@@ -40,7 +40,7 @@
       "q": "Put the steps of translation in order.",
       "items": [
         "mRNA attaches to a ribosome",
-        "A tRNA with a complementary anticodon brings its amino acid to the first codon",
+        "A tRNA with a complementary anticodon brings its amino acid to the start codon",
         "A second tRNA binds to the next codon",
         "A peptide bond forms between the two amino acids",
         "The ribosome moves along to the next codon",
@@ -242,7 +242,7 @@
     {
       "t": "mcq",
       "tier": "H",
-      "q": "A mark scheme describes the ribosome moving along the mRNA to the next codon. What is this movement called?",
+      "q": "During translation, what is the ribosome’s movement to the next codon called?",
       "opts": [
         "Translocation",
         "Transcription",
@@ -275,7 +275,7 @@
     {
       "t": "flow",
       "tier": "H",
-      "q": "Complete the flow diagram of protein synthesis from a eukaryotic gene containing introns.",
+      "q": "Complete the flow diagram of protein synthesis from a eukaryotic nuclear gene containing introns.",
       "steps": [
         "RNA polymerase joins {RNA nucleotides} complementary to the template strand of DNA",
         "Pre-mRNA is {spliced} to remove introns",
@@ -290,7 +290,7 @@
         "codons",
         "Hydrogen bonds"
       ],
-      "why": "Transcription happens in the nucleus and translation at ribosomes in the cytoplasm. Most prokaryotic protein-coding mRNA does not need eukaryotic pre-mRNA splicing."
+      "why": "For this nuclear gene, transcription is in the nucleus and translation is at ribosomes in the cytoplasm. Most prokaryotic protein-coding mRNA does not need eukaryotic pre-mRNA splicing."
     }
   ],
   "photos": {},
@@ -303,7 +303,7 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q6(a)(ii) and examiner report distinguish an early stop codon ending translation from stopping transcription."
     },
     {
       "position": 3,
@@ -313,12 +313,12 @@
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q6(a)(ii) and examiner report distinguish an early stop codon ending translation from stopping transcription."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q6(a)(ii) and examiner report distinguish an early stop codon ending translation from stopping transcription."
     },
     {
       "position": 6,
@@ -328,12 +328,12 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report distinguish tRNA anticodons from the coding sequence of mRNA."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report distinguish tRNA anticodons from the coding sequence of mRNA."
     },
     {
       "position": 9,
@@ -353,17 +353,17 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report distinguish tRNA anticodons from the coding sequence of mRNA."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q6(a)(ii) and examiner report distinguish an early stop codon ending translation from stopping transcription. OCR H420/03 June 2025 Q4(a) and examiner report distinguish tRNA anticodons from the coding sequence of mRNA."
     },
     {
       "position": 14,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. The question asks directly about ribosomal translocation without claiming an unidentified mark scheme."
     },
     {
       "position": 15,
@@ -373,7 +373,7 @@
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report distinguish tRNA anticodons from the coding sequence of mRNA."
     }
   ]
 }

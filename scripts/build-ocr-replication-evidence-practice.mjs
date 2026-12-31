@@ -17,4 +17,9 @@ js=rep(js,'The two DNA strands are **antiparallel**. The **active site** of DNA 
 js=rep(js,'New DNA strands are not made, so DNA is not replicated','The cells cannot replicate DNA for later cell cycles');
 js=rep(js,'So the tumour cells cannot divide by mitosis','So further tumour-cell division and growth are reduced');
 js=rep(js,'New DNA strands are not made, so **DNA is not replicated** and the tumour cells **cannot divide by mitosis**.','Without working DNA polymerase, cells cannot replicate DNA for later cell cycles, reducing tumour-cell division and slowing growth.');
+// Explain the bonds without asserting an unverified OCR rejection rule.
+for (const [from,to] of [
+ ['Reject: “hydrolyses” hydrogen bonds.','Say “breaks hydrogen bonds”; hydrolysis breaks covalent bonds using water.'],
+ ['Reject: DNA polymerase joins the bases.','Phosphodiester bonds join nucleotides within a strand.']
+]) { html=rep(html,from,to); js=rep(js,from,to); }
 const files={'index.html':html,'marking.js':js};if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);}else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);}console.log('OCR replication practice '+(process.argv.includes('--verify')?'verified':'copied')+'.');

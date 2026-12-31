@@ -35,12 +35,12 @@
       ], parts: [
         { id: '1a', marks: 2, learn: copying, points: [
           'It unwinds the DNA and separates the two strands',
-          { short: 'By breaking the hydrogen bonds between complementary bases', small: 'Reject: “hydrolyses” hydrogen bonds.' }
+          { short: 'By breaking the hydrogen bonds between complementary bases', small: 'Say “breaks hydrogen bonds”; hydrolysis breaks covalent bonds using water.' }
         ] },
         { id: '1b', marks: 3, learn: copying, ask: 'Start with what the old strands do, then what joins to them, then which enzyme finishes the job.', points: [
           'Both strands act as templates',
           'Free nucleotides pair with complementary bases, A with T and C with G',
-          { short: 'DNA polymerase joins the nucleotides of the new strand by phosphodiester bonds', small: 'Reject: DNA polymerase joins the bases.' }
+          { short: 'DNA polymerase joins the nucleotides of the new strand by phosphodiester bonds', small: 'Phosphodiester bonds join nucleotides within a strand.' }
         ] },
         { id: '1c', marks: 1, learn: copying, points: ['Each new molecule has one original strand and one new strand'] }
       ] },

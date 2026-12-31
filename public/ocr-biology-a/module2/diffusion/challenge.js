@@ -1,6 +1,6 @@
 /* OCR Biology A: unmerged working copy; review remains in progress. */
 window.OcrCellChallenge = {
-  "teaching": "<p>Simple diffusion is the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
+  "teaching": "<p>Simple diffusion is the net movement of particles from a higher to a lower concentration without transport proteins. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
   "tasks": {
     "di-oxygen": {
       "route": "challenge",
@@ -102,7 +102,7 @@ window.OcrCellChallenge = {
       "route": "challenge",
       "title": "A faulty channel",
       "intro": "<p>In cystic fibrosis, a faulty CFTR channel reduces chloride transport across cells lining the lungs.</p>",
-      "prompt": "Why can chloride ions not simply diffuse through the phospholipid bilayer instead?",
+      "prompt": "Why do chloride ions cross the bilayer so slowly without a transport protein?",
       "kind": "choice",
       "choices": [
         [
@@ -199,7 +199,7 @@ window.OcrCellChallenge = {
       "hints": [
         "What does the model show well, and what does it leave out?"
       ],
-      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
       "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
       "next": null
     }

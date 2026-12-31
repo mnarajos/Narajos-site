@@ -76,7 +76,7 @@ window.OcrCellCopy = {
         "options": [
           [
             "image size × magnification",
-            "That gives a size bigger than the image."
+            "To find actual size, divide image size by magnification."
           ],
           [
             "image size ÷ magnification",

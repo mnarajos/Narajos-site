@@ -13,7 +13,7 @@
       "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
       "Some unipotent cells can form cardiomyocytes.",
       "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
-      "Pluripotent stem cells can self-renew and differentiate into almost any body cell type; they could be used to treat human disorders.",
+      "Pluripotent stem cells can self-renew and differentiate into any adult cell type; they could be used to treat human disorders.",
       "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
       "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes.",
       "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety.",
@@ -49,7 +49,7 @@
         ],
         [
           "Pluripotent",
-          "Almost any type of cell in the body"
+          "Any adult cell type, but not extra-embryonic tissue"
         ],
         [
           "Multipotent",
@@ -76,7 +76,7 @@
       "fb": [
         null,
         "The genes are still there; they are not expressed.",
-        "Specialisation is not caused by mutation.",
+        "Different gene expression normally explains cell specialisation.",
         "Most nucleated body cells have the same chromosome number; mature red blood cells are an exception because they lack a nucleus."
       ],
       "why": "Different genes are expressed: DNA is transcribed into RNA and mRNA is translated into proteins that contribute to cell structures and functions."
@@ -112,7 +112,7 @@
           0
         ]
       ],
-      "why": "Totipotent cells exist for only a short time in early embryos."
+      "why": "In early animal embryos, totipotent cells are present for a short time after fertilisation."
     },
     {
       "t": "cloze",
@@ -140,7 +140,7 @@
       "fb": [
         null,
         "These unipotent cells form cardiomyocytes, not a range of blood cells.",
-        "Red blood cells have no nucleus and cannot divide.",
+        "Mature human red blood cells have no nucleus and cannot divide.",
         "Gametes are haploid and are not stem cells."
       ],
       "why": "Bone marrow transplants use multipotent stem cells that form the different blood cells."
@@ -192,7 +192,7 @@
       "a": 0,
       "fb": [
         null,
-        "All the cells have the same genes.",
+        "Most plant cells have the same genes; different genes can be expressed.",
         "The cells did express new genes to form leaves and stems.",
         "No mutation is needed."
       ],
@@ -236,7 +236,7 @@
           ]
         ],
         [
-          "Induced stem cells are this type",
+          "Induced pluripotent stem cells are this type",
           [
             1
           ]
@@ -248,14 +248,14 @@
           ]
         ]
       ],
-      "why": "Totipotent cells (first few divisions of an embryo) can become any cell; pluripotent cells (embryos, induced stem cells) can become almost any cell; unipotent cells, such as those that form cardiomyocytes, make one type. All stem cells can divide."
+      "why": "Totipotent cells can form any cell type, including extra-embryonic tissues. Pluripotent cells can form any adult cell type; unipotent cells form one type."
     },
     {
       "t": "short",
       "tier": "H",
       "q": "Mature heart muscle cells rarely divide. Suggest how stem cells could be used to repair damaged heart tissue, and give one risk of this treatment.",
       "marks": [
-        "Stem cells are undifferentiated and can divide by mitosis",
+        "Stem cells are undifferentiated and can undergo mitosis",
         "The selected stem cells can differentiate into heart muscle cells",
         "Differentiation happens when specific genes are expressed (switched on)",
         "The new cells could replace the damaged heart muscle cells",
@@ -289,7 +289,7 @@
       "fb": [
         null,
         "The cells are placed in body tissue. They do not form gametes or an embryo there.",
-        "Specialised cells still have all of their DNA. Only some of the genes are expressed.",
+        "These specialised nerve cells retain their DNA; only some genes are expressed.",
         "Totipotent cells can form any type of cell. These cells have specialised as nerve cells."
       ],
       "hint": "What can stem cells do many times? What happens if this is not controlled?",
@@ -380,12 +380,12 @@
     {
       "position": 1,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits stem cells as undifferentiated and capable of mitosis."
     },
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits a named stem-cell potency. OCR H420/01 June 2022 Q21(d)(i) credits any adult cell or tissue type and inability to form extra-embryonic tissue; the examiner report notes confusion with multipotency."
     },
     {
       "position": 3,
@@ -395,7 +395,7 @@
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. Feedback specifies the animal-embryo context and does not exclude totipotency in plants."
     },
     {
       "position": 5,
@@ -420,12 +420,12 @@
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits stem-cell potency and capacity for mitosis."
     },
     {
       "position": 10,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2025 Q16(b)(i–ii) credits mitosis, differentiation and the potential to treat disease."
     },
     {
       "position": 11,
@@ -450,12 +450,12 @@
     {
       "position": 15,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example."
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example. OCR H420/02 June 2025 Q16(b)(ii) includes Parkinson’s disease as a research context."
     },
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example."
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example. OCR H420/02 June 2025 Q16(b)(ii) includes Alzheimer’s disease as a research context."
     }
   ]
 }

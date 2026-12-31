@@ -410,7 +410,7 @@
           0
         ],
         [
-          "Has at least one C=C double bond in its hydrocarbon tail",
+          "Has at least one cis C=C double bond in its hydrocarbon tail",
           1
         ],
         [
@@ -735,12 +735,12 @@
     {
       "position": 4,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/02 June 2019 Q21(c) credits three ester bonds in a triglyceride."
     },
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/01 June 2024 Q3 examiner report says a fatty acid, not glycerol, is replaced in the comparison shown."
     },
     {
       "position": 6,
@@ -760,12 +760,12 @@
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/02 October 2021 Q18(a) credits hydrophilic heads facing water and hydrophobic tails facing away."
     },
     {
       "position": 10,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/01 June 2024 Q2 examiner report notes lipids are not polymers."
     },
     {
       "position": 11,
@@ -775,7 +775,7 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/02 June 2019 Q21(c) credits the three ester bonds and their hydrolysis with water."
     },
     {
       "position": 13,
@@ -805,7 +805,7 @@
     {
       "position": 18,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j). Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/02 October 2021 Q18(a) credits hydrophilic heads facing water and hydrophobic tails facing away."
     },
     {
       "position": 19,
@@ -815,7 +815,7 @@
     {
       "position": 20,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained."
+      "evidence": "OCR H420 v4.1 2.1.2(h–j,q): qualified copied lipid structure or test wording. Initial question-and-answer check against OCR H420 v4.1 2.1.2(h–j,q); the AQA source is retained. OCR H420/02 June 2019 Q21(c) credits water breaking three ester bonds."
     },
     {
       "position": 21,

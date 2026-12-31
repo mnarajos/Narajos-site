@@ -91,14 +91,14 @@ window.OcrTestsCopy = {
           "Sucrose must be hydrolysed into reducing sugars first."
         ],
         "correct": "Acid hydrolyses sucrose into glucose and fructose, which are reducing sugars. Neutralising lets Benedict’s work. A positive result after hydrolysis does not identify sucrose specifically.",
-        "retry": "Benedict’s only detects reducing sugars.",
+        "retry": "Benedict’s detects reducing sugars directly.",
         "model": "Hydrolyse with acid, neutralise, then repeat Benedict’s. A positive result is consistent with a non-reducing sugar under these conditions; it does not identify sucrose specifically.",
         "next": "te-read"
       },
       "te-read": {
         "route": "challenge",
         "title": "Use the calibration curve",
-        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46.</p>",
+        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46. Glucose was its only reducing sugar.</p>",
         "prompt": "Estimate the glucose concentration of the unknown sample.",
         "kind": "number",
         "answer": 4.6,
@@ -173,7 +173,7 @@ window.OcrTestsCopy = {
         "hints": [
           "Benedict’s does not identify which reducing sugar."
         ],
-        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not show which reducing sugar (in milk it is lactose).",
+        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not identify the sugar; ordinary milk commonly contains lactose.",
         "retry": "A brick-red result shows a reducing sugar, not specifically glucose.",
         "model": "Reducing sugar, protein and lipid; no starch detected.",
         "next": "te-control"

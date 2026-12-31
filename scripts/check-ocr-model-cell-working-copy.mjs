@@ -16,5 +16,12 @@ assert.deepEqual(review.sourceExamTraps,source.examTraps);
 assert.equal(review.questionEvidence.length,review.questions.length);
 assert.equal(review.challengeEvidence.length,review.challenge.ids.length);
 for(const [i,side] of [[3,10],[14,5]])assert.equal(review.questions[i].a,Math.round(6/side*100)/100);
+// OCR H420/03 June 2025 Q1(b)(ii): ratio and diffusion distance are distinct.
+const animal=review.questions[4];
+assert.match(animal.opts[animal.a],/ratio is smaller/);
+assert.match(animal.opts2[animal.a2],/small relative to its volume.*farther from the surface/);
+const flatworm=review.questions[10];
+assert.equal(flatworm.a,2);
+for(const answer of flatworm.cards){assert.match(answer,/surface area/i);assert.match(answer,/distance|far from the surface/i);assert.doesNotMatch(answer,/ratio.{0,20}so.{0,30}distance/i);}
 assert(review.remaining.length);
 console.log('Model-cell working copy retains all 18 question positions, seven source Challenge tasks, one practical addition and source photo.');

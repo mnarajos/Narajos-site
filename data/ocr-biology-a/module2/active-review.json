@@ -73,7 +73,7 @@
           ]
         ],
         "answer": 0,
-        "why": "From high to low concentration, through channel or carrier proteins, with no ATP.",
+        "why": "From high to low concentration, through channel or carrier proteins, without directly using ATP.",
         "hints": [
           "Is energy from ATP used?"
         ]
@@ -81,7 +81,7 @@
       {
         "label": "Quick check",
         "kind": "choice",
-        "prompt": "Which is needed for active transport but not for facilitated diffusion?",
+        "prompt": "Which is needed by an ATP-driven pump but not by facilitated diffusion?",
         "options": [
           [
             "A carrier protein",
@@ -101,7 +101,7 @@
           ]
         ],
         "answer": 1,
-        "why": "Only active transport uses energy from ATP.",
+        "why": "The pump uses energy from ATP hydrolysis; facilitated diffusion does not use ATP directly.",
         "hints": [
           "Which process needs an energy input to move particles against their gradient?"
         ]
@@ -346,7 +346,7 @@
         "hints": [
           "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?"
         ],
-        "why": "Only active transport moves substances against a concentration gradient."
+        "why": "Active transport moves ions against their concentration gradient."
       },
       {
         "kind": "choice",
@@ -367,7 +367,7 @@
         "kind": "choice",
         "prompt": "Ileum epithelial cells have many mitochondria. Why?",
         "options": [
-          "To release ATP for the sodium–potassium pump",
+          "To provide ATP for the sodium–potassium pump",
           "To make glucose for the blood",
           "To provide energy for facilitated diffusion",
           "To provide ATP for water to move by osmosis"
@@ -484,7 +484,7 @@
       "tier": "F",
       "q": "Put these steps in order to describe how glucose is absorbed from the ileum.",
       "items": [
-        "Sodium ions are actively transported out of the epithelial cell into the blood",
+        "Sodium ions are actively transported out of the epithelial cell into tissue fluid",
         "The sodium ion concentration in the epithelial cell becomes lower than in the lumen",
         "Sodium ions and glucose bind to the co-transporter on the lumen side",
         "The co-transporter changes shape and moves sodium ions and glucose into the cell together",
@@ -642,7 +642,7 @@
       "err": true,
       "tier": "H",
       "q": "Glucose concentration is higher inside the epithelial cell than in the lumen. A student wrote this about absorption. Tap the word that is wrong.",
-      "text": "Sodium ions are actively transported out of the epithelial cell into the blood. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
+      "text": "Sodium ions are actively transported out of the epithelial cell into tissue fluid. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
       "asks": [
         [
           "Tap the word that is wrong.",
@@ -666,7 +666,7 @@
       "a": 0,
       "fb": [
         null,
-        "The drug stops a pump that uses ATP; the drug does not stop ATP being made.",
+        "The drug blocks the pump; it does not directly block ATP production.",
         "The drug acts on the sodium–potassium pump, not on the co-transport protein.",
         "Osmosis is the movement of water, not glucose."
       ],
@@ -683,7 +683,7 @@
       ],
       "items": [
         [
-          "Active transport",
+          "An ATP-driven ion pump",
           0
         ],
         [
@@ -745,7 +745,7 @@
       "a": 0,
       "fb": [
         null,
-        "Flatter villi do not make each cell thinner. Co-transport depends on the number of co-transport proteins.",
+        "Flatter villi do not necessarily make each cell thinner. Co-transport depends on the number of co-transport proteins.",
         "Osmosis is the movement of water. Glucose enters these cells by co-transport with sodium ions.",
         "Amylase hydrolyses starch. It does not transport glucose into cells."
       ],
@@ -866,7 +866,7 @@
       {
         "t": "mcq",
         "tier": "F",
-        "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions move into the blood?",
+        "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions leave the epithelial cells?",
         "opts": [
           "They move against a concentration gradient, using ATP",
           "They move down a concentration gradient, by diffusion",
@@ -880,7 +880,7 @@
           "Channel proteins are used in facilitated diffusion, which is passive.",
           "Osmosis is the movement of water, not ions."
         ],
-        "why": "Active transport uses ATP and carrier proteins to move substances against a concentration gradient.",
+        "why": "Here, ATP-powered pumps move sodium ions out of the cells against their concentration gradient.",
         "hintPrompt": "Separate the direction of movement relative to a concentration gradient from the protein involved and the source of energy.",
         "nomnem": true
       },
@@ -943,9 +943,9 @@
         "a": 0,
         "fb": [
           null,
-          "Glucose is not toxic to the cells.",
+          "The passage links the effect to water potential, not cell death.",
           "The passage gives a reason linked to water, not to the bacteria.",
-          "Glucose does not denature proteins."
+          "The passage links the effect to water potential, not denaturation."
         ],
         "why": "If glucose remains unabsorbed in the lumen, it makes the water potential there more negative, so water movement towards the lumen can increase.",
         "hintPrompt": "Compare the water potentials of the drink and the cells. How could extra dissolved glucose change that comparison?",
@@ -966,7 +966,7 @@
           null,
           "Water can cross membranes, by osmosis.",
           "The passage does not say the solution removes the toxin.",
-          "Pure water has the least negative water potential possible: zero."
+          "At atmospheric pressure, pure water has a water potential of zero."
         ],
         "why": "The passage describes sodium and glucose entering cells together and water following by osmosis.",
         "hintPrompt": "Distinguish supplying water from helping its uptake. Which coupled process in lines 7–10 would not get all its inputs from water alone?",
@@ -1122,47 +1122,47 @@
     {
       "sourceIndex": 1,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 2,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 3,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 4,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 5,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 6,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 7,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 8,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 9,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 10,
@@ -1172,49 +1172,49 @@
     {
       "sourceIndex": 11,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 12,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 13,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     },
     {
       "sourceIndex": 14,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i–ii) distinguishes ATP-dependent active transport from passive diffusion and carrier-mediated transport."
     },
     {
       "sourceIndex": 15,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/03 June 2025 Q1(c) distinguishes ion pumping and subsequent co-transport in phloem loading, a different biological example."
     }
   ],
   "passageEvidence": [
     {
       "sourceIndex": 1,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application."
     },
     {
       "sourceIndex": 2,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application."
     },
     {
       "sourceIndex": 3,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. The question refers to sodium leaving epithelial cells, avoiding implying the pump moves it directly into blood. OCR H420/01 November 2020 Q16(b) credits carrier proteins and ATP for active transport; it does not assess this gut example."
     },
     {
       "sourceIndex": 4,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/03 June 2025 Q1(c) credits ion pumping and co-transport in phloem, a different biological example; this gut context is supplied in the passage."
     },
     {
       "sourceIndex": 5,
@@ -1229,12 +1229,12 @@
     {
       "sourceIndex": 7,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application."
     },
     {
       "sourceIndex": 8,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application. OCR H420/03 June 2025 Q1(c) credits ion pumping and co-transport in phloem, a different biological example; this gut context is supplied in the passage."
     },
     {
       "sourceIndex": 9,
@@ -1244,12 +1244,12 @@
     {
       "sourceIndex": 10,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application. OCR H420/03 June 2025 Q1(c) credits ion pumping and co-transport in phloem, a different biological example; this gut context is supplied in the passage."
     },
     {
       "sourceIndex": 11,
       "status": "individual-question-reviewed",
-      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open."
+      "evidence": "Individually checked the supplied cholera and oral rehydration passage against OCR H420 v4.1 2.1.5 and the stated application context; wider review remains open. OCR H420/02 June 2019 Q16(a)(i) credits net water movement down a water-potential gradient across a partially permeable membrane; the cholera scenario is additional application."
     }
   ],
   "examTrap": {

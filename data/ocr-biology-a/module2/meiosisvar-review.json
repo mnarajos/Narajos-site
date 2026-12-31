@@ -85,10 +85,10 @@
         ],
         [
           "Random fertilisation",
-          "A compatible male gamete can fuse with a compatible female gamete"
+          "A compatible male gamete can fuse at random with a compatible female gamete"
         ]
       ],
-      "why": "Three sources of variation in sexual reproduction."
+      "why": "Random fertilisation combines gametes; independent segregation and crossing over make different allele combinations."
     },
     {
       "t": "gen",
@@ -126,7 +126,7 @@
       "t": "cloze",
       "tier": "F",
       "q": "Complete the sentences about crossing over.",
-      "text": "Crossing over happens between {homologous} chromosomes in meiosis {I}. The points where they cross are called {chiasmata}. It produces new combinations of {alleles}.",
+      "text": "Crossing over happens between {homologous} chromosomes in meiosis {I}. The points where they cross are called {chiasmata}. It can produce new combinations of {alleles}.",
       "extra": [
         "II",
         "genes only"
@@ -203,7 +203,7 @@
       "marks": [
         "Independent segregation of homologous chromosomes",
         "Pairs line up randomly or different combinations of maternal and paternal chromosomes",
-        "Crossing over between homologous chromosomes",
+        "Crossing over between non-sister chromatids of homologous chromosomes",
         "Chiasmata form or sections of chromatids are exchanged",
         "Produces new combinations of alleles",
         "Gametes can carry different combinations of alleles"
@@ -255,7 +255,7 @@
           0
         ],
         [
-          "Makes new combinations of alleles on one chromosome",
+          "Can make new combinations of alleles on one chromosome",
           0
         ],
         [
@@ -271,7 +271,7 @@
           1
         ]
       ],
-      "why": "Crossing over mixes alleles within a chromosome. Independent segregation mixes whole chromosomes between gametes."
+      "why": "Crossing over can mix alleles within a chromosome. Independent segregation mixes chromosomes between gametes."
     },
     {
       "t": "short",
@@ -486,7 +486,7 @@
     {
       "position": 1,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 2,
@@ -496,7 +496,7 @@
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 4,
@@ -516,17 +516,17 @@
     {
       "position": 7,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 8,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 9,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 10,
@@ -541,7 +541,7 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     },
     {
       "position": 13,
@@ -561,7 +561,7 @@
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits random fertilisation and crossing over; H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling in meiosis from mutation."
     }
   ],
   "changes": [

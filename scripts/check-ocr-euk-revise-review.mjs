@@ -8,7 +8,7 @@ assert.equal(review.status,'review-in-progress-not-for-learner-display');
 assert.equal(review.sourceCommit,source.sourceCommit);
 const sourceQuestions=[...source.revise,...source.photoQuestions];
 assert.equal(review.items.length,sourceQuestions.length);
-const allowed={4:['q','opts','fb','why','hintPrompt'],14:['q','opts','why'],8:['q','q2','opts','opts2','hint','setOk'],9:['opts'],10:['marks'],11:['pairs','why'],12:['why'],15:['q','marks','hintPrompt']};
+const allowed={4:['q','opts','fb','why','hintPrompt'],14:['q','opts','why'],8:['q','q2','opts','opts2','hint','setOk'],9:['opts','opts2','why'],10:['marks'],11:['pairs','why'],12:['why'],15:['q','marks','hintPrompt'],16:['q','fb','why']};
 let pending=0;
 for(const [i,item] of review.items.entries()){
  assert.equal(item.sourceIndex,i+1,'Source position');

@@ -287,7 +287,7 @@
         "Each polynucleotide strand is a polymer of nucleotides",
         "Each nucleotide has deoxyribose, a phosphate group and an organic base",
         "Nucleotides are joined by phosphodiester bonds",
-        "Two strands form a double helix",
+        "Two antiparallel strands form a double helix",
         "held together by hydrogen bonds between complementary bases: A with T, C with G"
       ],
       "hintPrompt": "Build your description from the repeating unit to a strand, then explain how the strands are arranged and connected.",
@@ -462,7 +462,7 @@
           "Complementary bases on the two strands"
         ]
       ],
-      "why": "Examiners penalise naming the right bond in the wrong place – for example calling the bond in a triglyceride glycosidic, or confusing the backbone with the bonds between bases."
+      "why": "Ester bonds join glycerol to fatty acids; phosphodiester bonds join nucleotides in a strand."
     },
     {
       "t": "two",
@@ -546,7 +546,7 @@
     {
       "t": "mcq",
       "tier": "F",
-      "q": "What is the role of ethanol in this DNA extraction?",
+      "q": "What is the role of ethanol in DNA extraction?",
       "opts": [
         "It precipitates DNA from solution",
         "It produces DNA by transcription",
@@ -855,12 +855,12 @@
     {
       "position": 2,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 3,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(ii) credits phosphodiester and condensation for the DNA linkage shown."
     },
     {
       "position": 4,
@@ -870,12 +870,12 @@
     {
       "position": 5,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report allow hydrogen bonding within mRNA, consistent with describing it as usually single-stranded."
     },
     {
       "position": 6,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 7,
@@ -905,12 +905,12 @@
     {
       "position": 12,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2023 Q7(b) credits phosphodiester bonds within a DNA strand and separation of strands by helicase. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 13,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 14,
@@ -925,17 +925,17 @@
     {
       "position": 16,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2025 Q4(a) and examiner report allow hydrogen bonding within mRNA, consistent with describing it as usually single-stranded."
     },
     {
       "position": 17,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 18,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     },
     {
       "position": 19,
@@ -955,7 +955,7 @@
     {
       "position": 22,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2025 Q4(c)(i–ii) and examiner report credit detergent disruption of membranes, lack of animal cell walls, and protease digesting proteins associated with DNA."
     },
     {
       "position": 23,
@@ -965,17 +965,17 @@
     {
       "position": 24,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2025 Q4(c)(i–ii) and examiner report credit detergent disruption of membranes, lack of animal cell walls, and protease digesting proteins associated with DNA."
     },
     {
       "position": 25,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/03 June 2025 Q4(c)(i–ii) and examiner report credit detergent disruption of membranes, lack of animal cell walls, and protease digesting proteins associated with DNA."
     },
     {
       "position": 26,
       "status": "initial-scientific-and-ocr-scope-reviewed",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3(a,b,d), the copied AQA source and the owner’s phosphodiester-bond wording; wider review remains open. OCR H420/02 October 2021 Q16(a)(i–ii) names phosphate, deoxyribose, guanine and the phosphodiester bond formed by condensation."
     }
   ],
   "changes": [

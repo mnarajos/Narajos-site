@@ -41,7 +41,7 @@
       'code-insulin': {
         route: 'challenge', title: 'How many bases?',
         intro: '<p>Mature human insulin has two polypeptide chains containing 51 amino acids in total. For this calculation, count only the coding triplets for those 51 amino acids, not other parts of the precursor or stop codons.</p>',
-        prompt: 'What is the minimum number of DNA bases needed to code for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
+        prompt: 'How many bases are in the coding strand for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
         hints: ['How many bases code for one amino acid?'],
         correct: 'Each amino acid is coded for by a triplet of three bases: 51 × 3 = 153.', retry: 'Each amino acid needs one triplet of bases.',
         model: '153 (51 × 3).', next: 'code-score'
@@ -122,25 +122,25 @@
         prompt: 'Explain the difference. (2 marks)', kind: 'written',
         hints: ['What is removed from pre-mRNA before it leaves the nucleus?'],
         criteria: marks(['Pre-mRNA is spliced.', 'Introns are removed and the remaining exons are joined.']),
-        model: 'The pre-mRNA is spliced: the introns are removed, so the mRNA is shorter.', next: 'tr-bacteria'
+        model: 'The pre-mRNA is spliced: introns are removed and exons joined, so the mRNA is shorter.', next: 'tr-bacteria'
       },
       'tr-bacteria': {
         route: 'challenge', title: 'A gene in bacteria',
-        intro: '<p>Scientists put a human gene, including its introns, into bacteria. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
+        intro: '<p>Scientists put a human gene, including its introns, into a bacterial strain without eukaryotic pre-mRNA splicing. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
         prompt: 'Which is the most likely explanation?', kind: 'choice',
-        choices: [['splice', 'Bacteria do not splice pre-mRNA, so the introns are not removed'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
-        answer: 'splice', hints: ['Prokaryotes make mRNA directly. What step do they not carry out?'],
-        correct: 'Prokaryotes produce mRNA directly and do not splice, so the introns stay in the mRNA.', retry: 'Bacteria transcribe DNA and use an almost universal genetic code. What happens to introns in eukaryotes?',
-        model: 'Bacteria do not splice pre-mRNA, so the introns remain.', next: 'tr-uracil'
+        choices: [['splice', 'The strain does not remove the introns from the RNA'], ['code', 'Bacteria use a different genetic code'], ['nucleus', 'Bacteria have no nucleus, so they cannot transcribe DNA'], ['uracil', 'Bacteria have no uracil']],
+        answer: 'splice', hints: ['What step does this bacterial strain not carry out?'],
+        correct: 'This strain does not remove the introns, so they remain in the RNA.', retry: 'Bacteria transcribe DNA and use an almost universal genetic code. What happens to introns in eukaryotes?',
+        model: 'This strain does not remove the introns, so they remain in the RNA.', next: 'tr-uracil'
       },
       'tr-uracil': {
         route: 'challenge', title: 'Choosing a label',
-        intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers measured transcription in isolated nuclei by supplying radioactively labelled uracil and measuring how much was built into RNA.</p>',
+        intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers supplied isolated nuclei with labelled uracil-containing RNA nucleotides and measured how much label was incorporated into RNA.</p>',
         prompt: 'Why did they use labelled uracil rather than labelled thymine?', kind: 'choice',
-        choices: [['rna', 'Uracil is found in RNA but not DNA, so the label measures RNA made'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
-        answer: 'rna', hints: ['Which base is only in RNA?'],
-        correct: 'Only RNA contains uracil, so labelled uracil is built into new RNA, not DNA.', retry: 'RNA contains uracil instead of thymine.',
-        model: 'Uracil is only in RNA, so the label measures RNA made.', next: 'tr-calc'
+        choices: [['rna', 'Uracil is found in RNA but not ordinarily DNA, so it can label newly made RNA'], ['dna', 'Uracil is found in DNA but not RNA'], ['both', 'Uracil is in both RNA and DNA, so it measures all nucleic acids'], ['protein', 'Uracil is built into proteins during transcription']],
+        answer: 'rna', hints: ['Which standard base is found in RNA rather than DNA?'],
+        correct: 'Uracil is a standard RNA base, so labelled uracil can be incorporated into new RNA.', retry: 'RNA contains uracil instead of thymine.',
+        model: 'Uracil is a standard RNA base, so it can label newly made RNA.', next: 'tr-calc'
       },
       'tr-calc': {
         route: 'challenge', title: 'Calculate the effect',
@@ -154,9 +154,9 @@
         route: 'challenge', title: 'Evaluate the conclusion',
         intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show? What else could reduce the RNA made? How strong is the evidence?'],
-        criteria: marks(['For: labelled RNA fell by 88%, so much less RNA was made / transcription was reduced.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
-        model: 'Labelled RNA fell by 88%, so much less RNA was made, which fits inhibition of RNA polymerase. But the data only show that less RNA was made, not which step was affected: α-amanitin could, for example, reduce the supply of RNA nucleotides. The results are simulated, from one concentration, with no repeats.', next: null
+        hints: ['What do the data show? What else could affect the label incorporated? How strong is the evidence?'],
+        criteria: marks(['For: labelled RNA fell by 88%, consistent with reduced transcription.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'Labelled RNA fell by 88%, consistent with reduced transcription and possible RNA polymerase inhibition. The data do not establish total RNA production or which step was affected: altered nucleotide supply or labelling could also affect the result. The results are simulated, from one concentration, with no repeats.', next: null
       }
     },
     translation: {
@@ -258,11 +258,11 @@
       },
       'mu-structure': {
         route: 'challenge', title: 'From one amino acid to function',
-        intro: '<p>In sickle cell haemoglobin, one glutamate is replaced by valine. The haemoglobin molecules stick together at low oxygen concentration and carry less oxygen.</p>',
+        intro: '<p>In sickle cell haemoglobin, one glutamate is replaced by valine. At low oxygen concentrations, the altered haemoglobin molecules can stick together.</p>',
         prompt: 'Explain how a change in one amino acid can change the haemoglobin molecule. (3 marks)', kind: 'written',
-        hints: ['Primary structure → bonds → tertiary structure.'],
-        criteria: marks(['Change in the primary structure / amino acid sequence (different R group).', 'Changes the hydrogen / ionic / disulfide bonds that form.', 'Changes the tertiary (and quaternary) structure / shape of the polypeptide.']),
-        model: 'Replacing glutamate with valine changes the primary structure. The different R group forms different hydrogen, ionic or disulfide bonds, so the tertiary (and quaternary) structure of haemoglobin changes shape.', next: 'mu-frame'
+        hints: ['Compare the amino acid side groups and how haemoglobin molecules interact.'],
+        criteria: marks(['The primary structure / amino acid sequence changes.', 'A hydrophobic valine side group replaces a charged glutamate side group.', 'This altered surface can cause haemoglobin molecules to stick together when oxygen concentration is low.']),
+        model: 'Replacing glutamate with valine changes the primary structure and replaces a charged side group with a hydrophobic one. The altered surface can cause haemoglobin molecules to stick together at low oxygen concentrations.', next: 'mu-frame'
       },
       'mu-frame': {
         route: 'challenge', title: 'Deletion or substitution?',
@@ -270,7 +270,7 @@
         prompt: 'Which is more likely to change many amino acids, and why?', kind: 'choice',
         choices: [['del', 'The deletion, because it causes a frame shift, so every later triplet is grouped differently'], ['sub', 'The substitution, because the new base changes every later triplet'], ['same', 'Both change exactly one amino acid'], ['delstop', 'The deletion, because a deletion always creates a stop codon']],
         answer: 'del', hints: ['After a deletion, how are the following bases grouped into triplets?'],
-        correct: 'Deleting a base shifts the reading frame, so the triplets after it change; a substitution changes at most one triplet.', retry: 'A substitution affects one triplet. What does losing a base do to the grouping of all later bases?',
+        correct: 'Deleting a base shifts the reading frame, so later triplets can change; a substitution changes at most one triplet.', retry: 'A substitution affects one triplet. What does losing a base do to the grouping of all later bases?',
         model: 'The deletion: it causes a frame shift, so later triplets are grouped differently.', next: 'mu-mutagen'
       },
       'mu-mutagen': {
@@ -286,8 +286,8 @@
         intro: `${mutagenTable}<p>A student concludes: “Chemical X is a mutagen in humans.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
         hints: ['What do the data show, and in which organism? How strong is the evidence?'],
-        criteria: marks(['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
-        model: 'Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
+        criteria: marks(['For: nine times as many mutant colonies with chemical X, consistent with an effect on mutation.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
+        model: 'There were nine times as many mutant colonies with chemical X, consistent with an effect on mutation. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
       }
     }
   };

@@ -57,7 +57,7 @@
         null,
         "Condensation releases water when the molecules join.",
         "Splitting a molecule using water is hydrolysis.",
-        "Condensation joins molecules but does not split them."
+        "This option describes splitting molecules; condensation joins them."
       ],
       "why": "Condensation joins two molecules by a covalent bond and releases water. Hydrolysis uses water to split a bond.",
       "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
@@ -598,7 +598,7 @@
     {
       "sourceIndex": 1,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
     },
     {
       "sourceIndex": 2,
@@ -623,27 +623,27 @@
     {
       "sourceIndex": 6,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
     },
     {
       "sourceIndex": 7,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
     },
     {
       "sourceIndex": 8,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 November 2020 Q16(a)(ii) identifies ATP hydrolysis; H420/02 June 2019 Q21(c) credits water breaking three ester bonds. OCR H420/02 October 2021 Q16(a)(ii) names condensation for the phosphodiester bond; H420/02 June 2019 Q21(c) credits water breaking three triglyceride ester bonds."
     },
     {
       "sourceIndex": 9,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
     },
     {
       "sourceIndex": 10,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(c)(i) credits two water molecules for hydrolysing the two links in the molecule shown."
     },
     {
       "sourceIndex": 11,
@@ -658,12 +658,12 @@
     {
       "sourceIndex": 13,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 June 2019 Q21(c) credits water breaking the three ester bonds in a triglyceride."
     },
     {
       "sourceIndex": 14,
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 June 2022 Q16(a)(i) names the peptide bond in the displayed structure."
     },
     {
       "position": 15,
@@ -690,12 +690,12 @@
     {
       "sourceId": "mp-monomer",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(a) and examiner report distinguish glucose and amino-acid monomers from polymers."
     },
     {
       "sourceId": "mp-reaction",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-water",
@@ -705,12 +705,12 @@
     {
       "sourceId": "mp-hydrolyse",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-explain",
       "status": "scope-checked-scientific-review-in-progress",
-      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
     },
     {
       "sourceId": "mp-mass",

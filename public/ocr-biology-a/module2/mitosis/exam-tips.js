@@ -3,7 +3,7 @@ window.OcrExamTrapKey="module2-mitosis";
 window.OcrExamTraps={
   "module2-mitosis": [
     {
-      "exam": "Which description best describes prophase?",
+      "exam": "Which description best describes prophase of mitosis?",
       "marks": 1,
       "ask": "Choose the most precise description.",
       "opts": [
@@ -17,7 +17,7 @@ window.OcrExamTraps={
         null,
         "Chromosomes or chromatin condense in prophase; the cell does not divide immediately.",
         "Homologous chromosomes separate in meiosis I.",
-        "Crossing over occurs in meiosis, not mitosis."
+        "Crossing over between homologous chromosomes is characteristic of meiosis I."
       ],
       "hint": "Consider the structure that becomes visible and how the apparatus for separation forms.",
       "why": "Chromosomes or chromatin condense and spindle fibres form during prophase.",

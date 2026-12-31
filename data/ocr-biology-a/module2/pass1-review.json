@@ -95,7 +95,7 @@
       "hintPrompt": "Separate lactose hydrolysis, sugar absorption and the blood-glucose response.",
       "hint": "Ask which comparison tests what happens after hydrolysis, and what it leaves unmeasured.",
       "opts": [
-        "Their blood glucose rises normally after a glucose drink of the same mass",
+        "Their blood glucose rises normally after the amount of glucose the lactose could release",
         "Their blood glucose rises very little after a second lactose drink as well",
         "Their blood glucose was measured more often in the hour after the drink",
         "Their blood glucose concentration is normal before the lactose drink"
@@ -107,7 +107,7 @@
         "More readings give more detail but do not rule out other explanations.",
         "A normal starting value does not show that glucose can be absorbed."
       ],
-      "why": "A normal response to glucose supports absorption and a blood-glucose response without first hydrolysing lactose. Compared with the small lactose response, this makes reduced lactose hydrolysis more plausible. It does not measure lactase directly, exclude every alternative explanation or establish a diagnosis by itself."
+      "why": "A normal response to that amount of glucose supports absorption without first hydrolysing lactose. Compared with the small lactose response, this makes reduced lactose hydrolysis more plausible. It does not measure lactase directly, exclude every alternative explanation or establish a diagnosis by itself."
     },
     {
       "t": "mcq",

@@ -3,7 +3,7 @@ window.OcrExamTrapKey="module2-meiosis-variation";
 window.OcrExamTraps={
   "module2-meiosis-variation": [
     {
-      "exam": "Which event creates new combinations of alleles within a chromosome during meiosis?",
+      "exam": "Which event can create new combinations of alleles within a chromosome during meiosis?",
       "marks": 1,
       "ask": "Choose the event.",
       "opts": [
@@ -37,13 +37,13 @@ window.OcrExamTraps={
       "a": 3,
       "fb": [
         "This is a change in a population. It does not happen during meiosis.",
-        "Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, creating new combinations of alleles.",
+        "Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, which can create new allele combinations.",
         "Migration is not part of meiosis.",
         null
       ],
       "hint": "Rule out anything that does not happen during meiosis.",
-      "why": "Variation from meiosis comes from new combinations of existing alleles.",
-      "write": "Independent segregation of homologous chromosomes gives new combinations of maternal and paternal chromosomes. Crossing over gives new combinations of alleles.",
+      "why": "Meiosis can create new combinations of existing alleles.",
+      "write": "Independent segregation of homologous chromosomes gives new combinations of maternal and paternal chromosomes. Crossing over can give new combinations of alleles.",
       "from": "Original practice informed by OCR H420/02 November 2020 Q19(b)(i), which lists independent assortment and random segregation among its indicative points. https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf"
     }
   ]
