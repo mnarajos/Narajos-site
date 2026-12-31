@@ -29,13 +29,15 @@
 .equation-card .eq-line { font-size: 1.25em; }
 .eq-bracket { border-left: 2px solid #24323e; border-right: 2px solid #24323e; border-radius: 8px; padding-inline: .5rem; justify-self: start; }
 /* Dark mode: the same pale colours that the GCSE cards use. */
-[data-skin-dark] .equation-card { color: #e8ecef; background: var(--skin-panel, #16202e); border-color: var(--line, #30322f); }
-[data-skin-dark] .equation-card .eq-unit { color: var(--muted, #bec5cf); }
-[data-skin-dark] .equation-card :is(.eq-0, .eq-number) { color: #c3d0dc; }
-[data-skin-dark] .equation-card :is(.eq-1, .eq-1 *) { color: #a3c7ef; }
-[data-skin-dark] .equation-card :is(.eq-2, .eq-2 *) { color: #f2c1a5; }
-[data-skin-dark] .equation-card :is(.eq-3, .eq-3 *) { color: #e8b3de; }
-[data-skin-dark] .equation-card :is(.eq-4, .eq-4 *) { color: var(--skin-accent, #9ce8e2); }
-[data-skin-dark] .equation-card .eq-top { border-bottom-color: #c3d0dc; }
-[data-skin-dark] .equation-card .eq-label { border-top-color: var(--line, #30322f); }
-[data-skin-dark] .equation-card .eq-bracket { border-color: #c3d0dc; }
+@media (prefers-color-scheme: dark) {
+  [data-skin-dark] .equation-card { color: #e8ecef; background: var(--skin-panel, #16202e); border-color: var(--line, #30322f); }
+  [data-skin-dark] .equation-card .eq-unit { color: var(--muted, #bec5cf); }
+  [data-skin-dark] .equation-card :is(.eq-0, .eq-number) { color: #c3d0dc; }
+  [data-skin-dark] .equation-card :is(.eq-1, .eq-1 *) { color: #a3c7ef; }
+  [data-skin-dark] .equation-card :is(.eq-2, .eq-2 *) { color: #f2c1a5; }
+  [data-skin-dark] .equation-card :is(.eq-3, .eq-3 *) { color: #e8b3de; }
+  [data-skin-dark] .equation-card :is(.eq-4, .eq-4 *) { color: var(--skin-accent, #9ce8e2); }
+  [data-skin-dark] .equation-card .eq-top { border-bottom-color: #c3d0dc; }
+  [data-skin-dark] .equation-card .eq-label { border-top-color: var(--line, #30322f); }
+  [data-skin-dark] .equation-card .eq-bracket { border-color: #c3d0dc; }
+}
