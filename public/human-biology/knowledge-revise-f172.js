@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
+    ...(source.startsWith("f172/2.1.1.incomplete#") ? {catchup: "2.1.1.incomplete"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -145,6 +146,60 @@
     explain: "The child is not rr, so the possible outcomes are RR, Rr and Rr. Two of these three are carriers.",
     misconception: "Using 1/2 forgets that rr has already been ruled out.",
     hintCue: "Remove the outcome the phenotype rules out, then count again." });
+  // F172 2.1.1: transfer the single-gene model to new, explicitly defined traits.
+  X("intermediate-name", "2.1.1", "core", "produce", "f172/2.1.1.incomplete#blend", "C:L R:L A:L S:L", {
+    type: "short", stem: "In a single-gene trait, the heterozygote has a phenotype between those of the two homozygotes. Name this inheritance pattern.",
+    accepted: ["incomplete dominance", "partial dominance", "incomplete inheritance", "semi-dominance", "semidominance"], model: "Incomplete dominance",
+    explain: "The two homozygotes and the intermediate heterozygote have distinguishable phenotypes.", misconception: "In codominance, the two effects can be distinguished in the heterozygote.", hintCue: "Which genotype shows the intermediate phenotype?" });
+  X("intermediate-genotype", "2.1.1", "core", "produce", "f172/2.1.1.incomplete#blend", "C:L R:M A:L S:L", {
+    type: "short", stem: "In a flower model, VV gives violet petals and PP gives pale petals. With incomplete dominance, give the genotype of a plant with intermediate-coloured petals.",
+    accepted: ["VP", "PV", "V/P", "P/V", "V P", "P V"], model: "VP (or PV)",
+    explain: "An intermediate plant carries one allele of each kind.", misconception: "Two copies of the same allele give one of the two endpoint phenotypes.", hintCue: "Which two alleles would a heterozygote carry?" });
+  S("intermediate-marker", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#blend", "C:M R:M A:M S:M",
+    "In a model, one gene controls pigment amount. The two homozygotes produce 2 and 10 units. The heterozygote produces 7 units. Which interpretation fits?",
+    [["The heterozygote has an intermediate phenotype", ""],
+     ["The higher-pigment allele shows complete dominance", "With complete dominance, the heterozygote would match the higher-pigment homozygote."],
+     ["Both pigment amounts appear separately in the heterozygote", "The result describes one measured amount, not two separately detectable effects."],
+     ["Intermediate inheritance would require exactly 6 units", "An intermediate amount can be closer to one homozygote than the other."]],
+    "Seven lies between 2 and 10. The phenotype can be intermediate without being their arithmetic mean.", "Compare the value with each homozygote.");
+  X("intermediate-backcross", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "number", stem: "In snapdragons, RR is red, RW pink and WW white. A pink plant is crossed with a white plant. What percentage of the offspring are expected to be pink?",
+    correct: 50, tolerance: 0, answerUnit: "%", model: "50%", explain: "The white plant supplies W. Half the pink plant’s gametes supply R, giving RW. The other half give WW.",
+    misconception: "The 1 : 2 : 1 ratio applies to two heterozygous parents.", hintCue: "List the alleles each parent can supply." });
+  X("intermediate-count", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "number", stem: "Two heterozygous plants are crossed. The trait shows incomplete dominance. Among 120 offspring, how many would you expect to have either homozygous phenotype in total?",
+    correct: 60, tolerance: 0, answerUnit: "offspring", model: "60 offspring", explain: "Each homozygous genotype has probability ¼. Together they account for ½, so the expected total is 120 × ½ = 60.",
+    misconception: "30 is the expected count for only one of the homozygous phenotypes.", hintCue: "How many of the four Punnett-square boxes contain two identical alleles?" });
+  X("intermediate-parents", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "In a flower cross, RR is red, RW pink and WW white. The offspring include both red and white plants. Deduce the genotypes of the two parents.",
+    markPoints: ["An RR offspring must receive R from both parents, and a WW offspring must receive W from both.", "Each parent must therefore carry both alleles, giving RW × RW."],
+    markNotes: [{accept:["each parent supplied R in one offspring and W in another"],notEnough:["there are two colours"]},{accept:["both parents are heterozygous"],notEnough:["one red and one white parent"]}],
+    model: "Both parents supplied R to the red offspring and W to the white offspring. Each parent must be RW.",
+    explain: "Work backwards from each homozygous offspring.", misconception: "RR × WW produces only RW offspring.", hintCue: "Where did both copies of R in the red plant come from?" });
+  X("intermediate-evidence", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#blend", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two crosses each give three phenotypes in a 1 : 2 : 1 ratio. Explain what else you need to distinguish incomplete dominance from codominance.",
+    markPoints: ["The ratio can occur in both patterns when heterozygotes are crossed.", "Compare the heterozygote with both homozygotes for an intermediate trait or two distinguishable effects."],
+    markNotes: [{accept:["both crosses can give the same genotype proportions"],notEnough:["collect more counts alone"]},{accept:["check whether both products can be detected separately or the measured trait is intermediate"],notEnough:["look at the parents"]}],
+    model: "The ratio alone fits both patterns. Inspect the heterozygote’s phenotype. An intermediate value supports incomplete dominance. Two separately expressed features support codominance.",
+    explain: "The important evidence is the expression of the trait in the heterozygote.", misconception: "Three phenotype categories do not uniquely identify the inheritance pattern.", hintCue: "What distinguishes the two patterns in a single organism?" });
+  X("intermediate-chance", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "Four offspring of pink RW snapdragons are all pink. A student rejects the RW × RW model because no offspring is white. Explain the problem.",
+    markPoints: ["The expected ratio describes probabilities across many offspring.", "Four offspring can all inherit RW by chance."],
+    markNotes: [{accept:["white is possible rather than required in every four"],notEnough:["the ratio is wrong"]},{accept:["a small sample can depart from expectation"],notEnough:["the next plant must be white"]}],
+    model: "RW × RW gives a ½ chance of pink for each offspring. Four pink offspring in succession are possible. One small family need not show the expected proportions.",
+    explain: "The boxes in a Punnett square represent possible outcomes.", misconception: "Offspring do not use up the boxes one at a time.", hintCue: "Does the previous offspring change the next gamete combination?" });
+  X("intermediate-gametes", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:L A:M S:M", {
+    type: "written", stem: "A student writes RW inside every gamete from a pink snapdragon. Correct the labels and explain the error.",
+    markPoints: ["Each gamete carries one allele of the gene.", "Gametes from RW can carry R or W, with either expected half the time."],
+    markNotes: [{accept:["the two alleles separate into gametes"],notEnough:["split the colour"]},{accept:["label one type R and the other W"],notEnough:["all gametes carry the pink allele"]}],
+    model: "RW describes the parent. Its two alleles separate during gamete formation. Label the two possible gamete types R and W.",
+    explain: "An intermediate phenotype does not create a new allele.", misconception: "A gamete carries one copy at this locus.", hintCue: "How many alleles of the gene enter one gamete?" });
+  X("intermediate-square", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "In a model, TT plants are tall, SS short and TS intermediate. Draw a Punnett square on paper for TS × TT. Give the expected phenotypes.",
+    markPoints: ["The TS parent contributes T or S and the TT parent contributes only T.", "The offspring are expected to be half TT (tall) and half TS (intermediate)."],
+    markNotes: [{accept:["a correctly labelled two-cell or four-cell square"],notEnough:["TS shown as a gamete"]},{accept:["equal numbers expected in the tall and intermediate groups"],notEnough:["half tall and half short"]}],
+    model: "Put T and S for the heterozygote along one edge. Put T for the tall parent on the other edge. The boxes contain TT and TS in equal proportions. No offspring can be SS.",
+    explain: "Predict the genotypes before assigning the phenotypes.", misconception: "A short offspring would need S from both parents.", hintCue: "Which parent can supply S?" });
   S("a2-codominance", "2.1.1", "core", "recognise", "f172/a2#patterns", "C:M R:H A:M S:L",
     "A person has blood group AB. What does this show about the alleles for A and B?",
     [["They are codominant, so both are expressed", ""],
