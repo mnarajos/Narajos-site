@@ -200,6 +200,15 @@
     markNotes: [{accept:["The first result is more informative because of its timing."],notEnough:["Both were taken on day 23. Relate that day to the next period."]},{accept:["Ovulation may still have occurred later in the second cycle."],notEnough:["Neither patient ovulated. A single low reading cannot establish that."]}],
     model: "The first sample was taken seven days before the next period, when raised progesterone would usually be expected after ovulation. The second was taken 17 days before the next period and could precede that rise. Its low value tells us less about whether ovulation occurred.",
     explain: "Count back from the next period in each record. A single low result is stronger or weaker evidence depending on when the sample was taken.", misconception: "The same cycle day always samples the same phase.", hintCue: "How far was each sample from the start of the next period?" });
+  X("a3-gonadal-function", "3.2", "core", "produce", "f175/a3#male-hormones", "C:L R:M A:L S:L", {
+    type: "short", catchup: "a3.investigations",
+    stem: "Which medical term describes reduced function of the ovaries or testes resulting in too little sex hormone production?",
+    accepted: ["hypogonadism", "gonadal insufficiency", "gonadal hypofunction"],
+    model: "Hypogonadism",
+    explain: "Hypogonadism can involve too little testosterone production by the testes or too little oestrogen production by the ovaries.",
+    misconception: "A low sperm count describes a semen finding. It does not establish a hormone disorder.",
+    hintCue: "Recall the condition named in the hormone-profile example."
+  });
   X("a3-lh-response", "3.2", "apply", "transfer", "f175/a3#male-hormones", "C:M R:M A:M S:M", {
     type: "written", stem: "Two men have low testosterone. Arun also has low LH, while Ben has high LH. Explain why reduced stimulation of the testes fits one profile better than the other.",
     markPoints: ["Arun has low LH, so the testes receive less stimulation to produce testosterone.", "Ben has high LH but low testosterone despite this stimulation, suggesting a reduced testicular response."],

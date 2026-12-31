@@ -121,7 +121,7 @@
       "Some chemotherapy medicines damage dividing cells in the testes that would normally develop into sperm. Fewer sperm may then be produced. A count taken after treatment shows sperm numbers at that time. It cannot show whether they have fallen without an earlier result for comparison."
     ]),
     input("male-hormones", "What can a hormone profile add?", [
-      "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. If the testes produce too little testosterone over time, this is a form of hypogonadism.",
+      "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. Hypogonadism means reduced function of the testes or ovaries. One example is persistently low testosterone production by the testes.",
       "When testosterone falls, reduced negative feedback normally allows LH to rise. Low testosterone with high LH suggests the testes are responding poorly despite stimulation. Low testosterone with low LH suggests too little stimulation instead. These patterns help guide investigation. Neither identifies the exact cause on its own."
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
