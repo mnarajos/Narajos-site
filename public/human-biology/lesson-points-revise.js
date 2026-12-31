@@ -41,10 +41,11 @@ var square=fig("dihybrid-cross-plain",360,300,"A Punnett square for two parents 
 var neurones=fig("neurone-types-numbers",360,340,"Three neurones. Neurone 1 is short, with many branches on both sides of its cell body. Neurone 2 has a cell body with short dendrites at one end and a long axon covered by sections of myelin sheath. Neurone 3 has a long fibre, with its cell body on a short stalk above the middle.");
 var additions=[
 n("f170-nucleus-calibrated-width","1.1.2","apply",
- "On a micrograph, the left and right edges of a nucleus are at 34 and 94 pixels. A 5 µm scale bar spans 40 pixels. Calculate the width of the nucleus in µm.",
+ "The diagram shows measurements from an image. Use the two edges of the nucleus and the scale bar to calculate the actual width of the nucleus in µm.",
  7.5,"µm","The nucleus spans 94 − 34 = 60 pixels. That is 60 ÷ 40 = 1.5 scale bars. Its width is 1.5 × 5 = 7.5 µm.",
  [[60,"That is the width in pixels. Use the scale bar to convert it to µm."],[1.5,"That is the number of scale bars across the nucleus. Use the length each bar represents."],[11.75,"Use the distance between the two edges. The right-edge position is measured from the image origin."]],
- "A coordinate locates an edge. The difference between edge coordinates gives a width.","How far apart are the two edges on the image?"),
+ "A coordinate locates an edge. The difference between edge coordinates gives a width.","How far apart are the two edges on the image?",
+ {figure:fig("f170-nucleus-scale-reading",300,210,"Horizontal image positions in pixels: left edge of the nucleus 34, right edge 94. The scale bar labelled 5 µm spans 40 image pixels.")}),
 w("f170-microscope-slide-support","1.1.2","apply",
  "Identify the flat platform and the lens directly above its opening in the photograph. Describe the role of each when viewing a slide. Photo by Mr R Meade, with permission.",
  [["Stage",["specimen stage"],["base"]],["Supports the slide",["holds the slide in position over the opening"],["supports the microscope"]],["Objective lens",["objective"],["eyepiece"]],["Forms a magnified image of the specimen",["magnifies the specimen"],["makes it clearer"]]],
