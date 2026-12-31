@@ -10,6 +10,7 @@ window.KeystoneHumanScaffolds={
  "f170-capillary-damage-case":{"frame": ["A thicker wall means that the diffusion distance …", "So oxygen and glucose …", "The muscle cells therefore …"], "hints": ["Which substances must cross the capillary wall to reach a muscle cell?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},
  "f170-liver-canaliculi-block":{"frame": ["Bile cannot reach the …, so …", "Bile builds up in …, so …"], "hints": ["Think about digestion first, then about what happens behind the blockage."]},
+ "lp-f171-melanoma-spread":{"frame":["Cells from the skin tumour could …","When Sam climbs the stairs …"],"hints":["How could cells reach a distant organ?","How does the demand for oxygen change as muscles work harder?"]},
  "lp-f171-pkd-volume":{"frame":["The increase in size could come from …","This affects filtration because …"],"hints":["Which structures appear in a kidney with PKD?","Does every part of the enlarged organ filter blood?"]},
  "lp-f171-pkd-treatment-evidence":{"frame":["The treatment can …","So the blood result alone …"],"hints":["Consider the timing of the two observations.","Can the result distinguish the effects of two different processes?"]},
  "lp-f171-airway-symptom-link":{"frame":["Muscle contraction changes …","This affects the flow because …"],"hints":["Trace air out through a bronchiole.","How does the width of that passage affect flow?"]},
