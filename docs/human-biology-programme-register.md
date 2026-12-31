@@ -69,6 +69,18 @@ Six routes lack an exact lesson-source or catch-up tag after integration. This i
 
 **Assessment materials.** The internal copies of F170 January and June 2026 and F171 June 2026 question papers, mark schemes and examiners’ reports were still readable. Both units’ samples, annotated guides and practice papers were also readable. A limited wording check found no ten-word verbatim run in the scanned single-line double-quoted JavaScript strings against the live papers and schemes. That check does not cover diagrams, dataset similarity or close paraphrase. See the [assessment evidence record](HUMAN_BIOLOGY_EXAM_EVIDENCE.md) for calibration.
 
+### Independent practice after the quantity check
+
+The combined local build includes two corrections that a session count alone missed. F172 rows 2.2.1-r01–r04 previously cited a single question whose correct answer was duplication. PR #1896 gives deletion, inversion, substitution and duplication separate answer evidence, corrects the inversion diagram and adds practice on protein effects. PR #1926 gives F173 row 3.4-r06 a new sample chromatogram and independent reference comparison. Each lesson now opens ten focused questions locally. Check both on production after release.
+
+| Priority and owner | Statement evidence | Next content batch |
+| --- | --- | --- |
+| 1 · F173 content | 3.4-r02, flow cytometry. One directly linked item in the mixed area pool. | Reuse the labelled teaching plot. Add independent interpretation of a different scatter plot, requiring a comparison of groups and a limit on identifying cell type from scatter alone. |
+| 2 · F174 content | 4.2.2-r01/r03, biomarkers. Two directly linked items cover HbA1c and saliva sampling. | Check each named measurement and specimen against the wider bank, then fill gaps in selecting and justifying a suitable measurement from concise fictional cases. |
+| 3 · F175 content | 2.5-r01, antenatal care. The directly linked item asks about local commissioning. | Check the current OCR wording and the jurisdiction before asking students to distinguish evidence-based guidance from local decisions about service provision. |
+
+All three lessons opened ten questions from wider area pools. The direct-link counts flag where to inspect individual prompts. Relevant questions can also exist under other lesson identifiers. The coordinator owns reconciliation and post-release checks.
+
 ## Released coverage and next content batches · 20 December 2026
 
 **Release baseline.** At `83e9b775`, GitHub reported all 36 source PRs in [#1145](https://github.com/mnarajos/Narajos-site/pull/1145) merged, and all 36 reviewed heads were ancestors of main. [#762](https://github.com/mnarajos/Narajos-site/pull/762) and [#974](https://github.com/mnarajos/Narajos-site/pull/974) are also merged. A production browser checked each expected lesson destination against the topic lists and opened a lesson in each unit. The registered lesson counts were F170 **48**, F171 **32**, F172 **7**, F173 **9**, F174 **11** and F175 **8**. Each of the 115 had one link in its unit inventory. F176 and F177 retain their eight baseline lessons in total.
