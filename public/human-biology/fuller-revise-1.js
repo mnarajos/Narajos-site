@@ -116,6 +116,18 @@ s("f170-nucleolus-stops","1.1.3.evidence","apply","A drug stops the nucleolus fr
 s("f170-er-steroid","1.1.3.evidence","apply","An electron micrograph of a cell shows a very large area of ER with no ribosomes on it. What does this cell probably make?","A steroid hormone",
  [["An enzyme that digests protein","An enzyme is a protein, so the cell would need a lot of rough ER."],["Antibodies","Antibodies are proteins, so the cell would need a lot of rough ER."],["Haemoglobin","Haemoglobin is a protein. Ribosomes make it."]],
  "A steroid hormone","ER with no ribosomes is smooth ER, which makes lipids. Steroid hormones are made from lipids.","First name the organelle from the evidence. Then link it to a product.","Which type of ER has no ribosomes? What does it make?"),
+w("f170-tem-folds","1.1.3.evidence","apply","Near the lower centre of this electron micrograph is an elongated organelle. Identify it and describe one visible feature that supports your answer.",
+ [["Mitochondrion.",["Mitochondria."],["An organelle used for respiration, without naming it."]],
+  ["There are repeated inward folds of the inner membrane (cristae).",["Short ridges extend across part of the inside of the organelle."],["It is oval.","It releases energy."]]],
+ "It is a mitochondrion. The short ridges inside its outline are folds of its inner membrane, called cristae.",
+ "Use the pattern inside the organelle. Several structures can look oval in a thin section.",
+ "Aerobic respiration is a function. It cannot be seen taking place in this still image.",
+ "Look inside the outline. What pattern repeats?",{figure:{
+  src:"/assets/catchup-photos/mitochondria-in-a-cell-tem.webp",width:960,height:682,
+  alt:"Grey cell section. Near the lower centre, a long oval slopes upwards to the right. Short dark ridges extend into its interior from its edges.",
+  credit:"Dr Jeremy Skepper, Wellcome Collection",source:"https://wellcomecollection.org/works/ku2hehbr",
+  licenceName:"CC BY 4.0",licence:"https://creativecommons.org/licenses/by/4.0/",adaptation:"Resized and converted to WebP."
+ }}),
 w("f170-nucleolus-rough-link","1.1.3.evidence","apply","Describe how the work of the nucleolus is linked to the work of the rough ER.",
  [["The nucleolus assembles the subunits of ribosomes.",["the nucleolus makes ribosomes"],["the nucleolus makes proteins"]],
   ["The subunits leave the nucleus through nuclear pores.",["they pass through pores in the nuclear envelope"],["they leave the cell"]],
