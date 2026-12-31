@@ -26,7 +26,7 @@
       model:"The index is the proportion of counted cells in mitosis at the moment the tissue was fixed. It does not measure how long the cell cycle takes or how many cells there are.",next:"learn-squash"
     },
     "learn-squash": {
-      route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}${window.ALevelCatchupFigures.render("a2","mitindex",1)}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more reliable.</p></div>${fieldA}</div>`,
+      route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}${window.ALevelCatchupFigures.render("a2","mitindex",1)}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more accurate.</p></div>${fieldA}</div>`,
       prompt: "Why is the stained root-tip tissue gently squashed under a coverslip?", kind: "choice",
       choices: [["spread", "To spread cells into a thinner layer so they can be distinguished"], ["divide", "To make the cells divide more quickly"], ["stain", "To make the chromosomes absorb the stain after observation"]], answer: "spread",
       hints: ["Think about what happens when cells in the meristem overlap in the microscope image."],

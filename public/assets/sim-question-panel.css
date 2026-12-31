@@ -1,0 +1,47 @@
+/* A figure beside one question at a time, for simulations that keep questions in their own tab.
+   The questions come from sim-questions.js. A page sets --acc (its main colour) on .read. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.read{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:12px;overflow-y:auto;align-items:start;
+  --acc:#97223a;--acc-ink:#fff;--acc-soft:#fdeff1;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--tc:var(--accent)}
+.read[hidden]{display:none}
+.read-trace{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;box-shadow:0 6px 20px rgba(17,30,43,.12)}
+.read-trace h2{margin:0 0 6px;font-size:14px}
+.read-fig{display:block;width:100%;height:210px}
+.read-cap{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.read .note{font-size:13px;color:var(--bad)}
+.read .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.5rem 1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.read .btn.primary,.read .btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.read .btn:focus-visible,.read .opt:has(input:focus-visible){outline:3px solid #1f4fd1;outline-offset:2px}
+.read .row{display:flex;flex-wrap:wrap;gap:.5rem}.read .row .btn{flex:1 1 8rem}
+.read .areas .btn{flex:0 1 auto;padding:.45rem .8rem}
+.read .task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1rem;font-size:15px;line-height:1.45}
+.read .task .n{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}
+.read .task h2,.read fieldset.q legend{font-size:1.05rem;font-weight:700;line-height:1.4;margin:0 0 .5rem;padding:0}
+.read fieldset.q{border:0;padding:0;margin:0;min-width:0}
+.read .opt{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.7rem;min-height:44px;box-sizing:border-box;padding:.65rem .9rem;margin:.45rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.read .opt input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+.read .opt .otext{flex:1 1 0;min-width:0}
+.read .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.read .opt.right{border-color:var(--good);background:var(--good-soft)}.read .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.read .opt.out{opacity:.6;cursor:default}
+.read .mark{flex:1 0 100%;padding-left:1.95rem;font-weight:700;font-size:.9rem}.read .right .mark{color:var(--good)}.read .wrong .mark{color:var(--bad)}
+.read .fb{border-radius:14px;padding:.2rem 1rem .6rem;margin:.6rem 0;border:2px solid}
+.read .fb.good{background:var(--good-soft);border-color:var(--good)}.read .fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.read .fb h3{margin:.6rem 0 .3rem;font-size:1.05rem}.read .fb p{margin:.3rem 0}
+.read .task .ask{margin-top:.8rem}.read .task .ask .btn{width:100%}
+.read .task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;max-width:9rem;min-height:44px;box-sizing:border-box}
+.read .task textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;min-height:8rem;box-sizing:border-box}
+.read .gaps{margin:.6rem 0;line-height:3.3}.read .gaps.done{line-height:1.6}.read .gap{white-space:nowrap}.read .gap-done{color:var(--good)}
+.read .gaps select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.3rem .4rem;min-height:44px;max-width:100%;vertical-align:middle}
+.read .gaps select:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+.read .gaps select.wrong{border-color:var(--bad);background:var(--bad-soft)}.read .gap-x{color:var(--bad);font-weight:700;margin-left:.25rem}
+.read .task h3{font-size:1rem;margin:.9rem 0 .3rem}
+.read .pts{list-style:none;padding:0;margin:.5rem 0}.read .pts label{display:flex;gap:.7rem;padding:.45rem 0;align-items:flex-start;min-height:44px;box-sizing:border-box}
+.read .pts input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;flex:none;accent-color:var(--acc)}
+.read .hint{background:var(--acc-soft);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0}
+.read table.count{border-collapse:collapse;margin:.6rem 0 .8rem}
+.read table.count th,.read table.count td{border:1px solid var(--line);padding:.4rem .8rem;text-align:left}
+.read .done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+.read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:12px}
+@media(max-width:1000px){ .read{grid-template-columns:1fr;overflow:visible;padding:10px} .read-fig{height:150px} .read-trace{padding:8px 10px}
+  .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:250px} }   /* keep them clear of the trace, which stays on screen */

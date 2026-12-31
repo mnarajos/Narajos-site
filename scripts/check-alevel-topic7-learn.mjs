@@ -57,7 +57,7 @@ try {
         }
         await host.getByRole('button',{name:'Next step'}).click();
       }
-      await host.getByRole('button',{name:'Try with support'}).click();
+      await host.getByRole('button',{name:'Go to the questions'}).click();
       assert.match(await host.innerText(), new RegExp(question, 'i'));
       if (route === 'sexlink') {
         await host.getByRole('textbox').fill('0.5');

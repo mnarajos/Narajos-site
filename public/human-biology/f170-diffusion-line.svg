@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="310" viewBox="0 0 330 310" role="img" aria-labelledby="title desc">
+<title id="title">Concentration of a dye in a cell model over 10 minutes</title>
+<desc id="desc">Graph of dye concentration in millimoles per litre against time in minutes. Six crosses lie close to a straight line. The line meets the vertical axis at 4 and rises to 24 at 10 minutes. It passes through 8 at 2 minutes and 20 at 8 minutes. Example data.</desc>
+<rect width="330" height="310" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<text x="51" y="261.0" text-anchor="end">0</text>
+<path d="M58 238.2H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 220.3H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="225.3" text-anchor="end">4</text>
+<path d="M58 202.5H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 184.7H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="189.7" text-anchor="end">8</text>
+<path d="M58 166.8H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 149.0H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="154.0" text-anchor="end">12</text>
+<path d="M58 131.2H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 113.3H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="118.3" text-anchor="end">16</text>
+<path d="M58 95.5H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 77.7H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="82.7" text-anchor="end">20</text>
+<path d="M58 59.8H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 42.0H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="47.0" text-anchor="end">24</text>
+<path d="M58.0 256v5" stroke="#111" stroke-width="1.4"/><text x="58.0" y="276" text-anchor="middle">0</text>
+<path d="M109.6 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M109.6 256v5" stroke="#111" stroke-width="1.4"/><text x="109.6" y="276" text-anchor="middle">2</text>
+<path d="M161.2 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M161.2 256v5" stroke="#111" stroke-width="1.4"/><text x="161.2" y="276" text-anchor="middle">4</text>
+<path d="M212.8 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M212.8 256v5" stroke="#111" stroke-width="1.4"/><text x="212.8" y="276" text-anchor="middle">6</text>
+<path d="M264.4 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M264.4 256v5" stroke="#111" stroke-width="1.4"/><text x="264.4" y="276" text-anchor="middle">8</text>
+<path d="M316.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M316.0 256v5" stroke="#111" stroke-width="1.4"/><text x="316.0" y="276" text-anchor="middle">10</text>
+<path d="M58 38V256H316" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="10" y="21">Concentration (mmol/L)</text><text x="187.0" y="298" text-anchor="middle">Time (min)</text>
+<path d="M58.0 220.3L316.0 42.0" stroke="#156d66" stroke-width="2.2"/>
+<path d="M53.5 211.4l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M105.1 185.5l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M156.7 139.1l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M208.3 113.3l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M259.9 69.6l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M311.5 40.2l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+</g></svg>

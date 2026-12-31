@@ -43,6 +43,74 @@ An exact-term search across the sample can show what was found in those document
 
 **Paper 3 examiners' reports used for the Examiner's report boxes (June 2022 to June 2025).** Recurring faults: rote criticisms ("no stats test", "small sample size", "no control") when the question already gave the test, the sample size or a control (every year); ignoring command words such as "suggest and explain", "other than those stated" and "apart from"; weak control definitions ("to compare"); unconverted log values and misuse of dilution factors; misreading the time scale on an axis. The essay reports (2022 to 2025) say introductions and conclusions earn no marks, four well-developed topics are enough, and the modal mark is 15.
 
+## Paper 3 essay: sources for the essay pages (checked 21 December 2026)
+
+Used for "Essay checks and sentence drills", "Building a paragraph", "Planning the essay" and "Writing the essay" (past titles checked against a published list of AQA titles, 2017 to 2025; no June 2026 report was found on 21 December 2026):
+
+- [AQA notes and guidance, Paper 3 essay](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf): level descriptors and caps (three areas: no higher than 15; one significant error or irrelevant section: no higher than 20; no beyond-specification material: no higher than 23), four discrete areas, AO2 theme at A-level depth.
+- AQA Paper 3 reports on the examination: [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74023-WRE-JUN22.PDF), [June 2023](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74023-WRE-JUN23.PDF), June 2024 and [June 2025](https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvP4e2k/c6e12a04ae366bad118f5ceec823cd6264809d90.pdf). Yellow boxes paraphrase these; June 2024 was read from a mirrored copy.
+- [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
+- Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
+
+## Photo questions in Revise (24 December 2026)
+
+One question about a photograph or micrograph was added to each of 70 Revise lessons: 5 in Topic 1, 9 in Topic 2, 9 in Topic 3, 6 in Topic 4, 11 in Topic 5, 12 in Topic 6, 11 in Topic 7 and 7 in Topic 8. They are in `public/alevel/photo-questions.js`. Before this, 150 of the 181 Revise lessons had fewer than 20 questions. The other 80 did not get one, because no photograph on the site would help to test their content.
+
+- They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
+- The text says what the photograph shows. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026). For example, the text says that the cell in the blood film is a lymphocyte, and the question asks what would show that it is a helper T cell.
+- The terms follow the specification and the mark schemes that this file and the exam traps pages already use: impulses, water potential, tertiary structure, hydrolyse, directional selection, intraspecific competition and pioneer species. No further paper was read for them, and no teacher has reviewed them yet.
+- Three were changed after Dr Narajos reviewed a sample (25 December 2026).
+  - Pig insulin: the answer now gives the chain of a different primary structure, a different tertiary structure and a non-self antigen.
+  - Valve cords: they are not in the specification, so the text explains them and the marks are for the pressures. The [June 2019 Paper 3 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-W-MS-JUN19.PDF) credits a higher pressure in the ventricle than in the atrium causing the valve to close.
+  - Quadrat: the answer is now percentage cover, not percentage frequency. The [June 2019 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF) credits counting plants or determining the percentage cover.
+- Thirteen of the 70 are Stretch questions, because they use the topic in a new context, such as coeliac disease, pig insulin or a drug that has a similar shape to oestrogen.
+- A photograph's credit is closed at first, because its title can give the answer.
+
+## Exam traps in Learn: sources (22 December 2026)
+
+Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural selection, Speciation and genetic drift. Questions are written for this site; the errors come from:
+
+- June 2022 Paper 1, [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-MS-JUN22.PDF) and report: features of all prokaryotic cells (70S ribosomes credited only as "prokaryotes only have smaller ribosomes"; plasmid, capsule and flagellum rejected), virus replication (assembly and release is one marking point), selection pressure in hospitals (more antibiotics used, or weakened immune systems; over-prescription and unfinished courses ignored).
+- [June 2023 Paper 1 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-WRE-JUN23.PDF): three features of all viruses, "resistance gene" and "immunity" in a natural selection answer.
+- [June 2023 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF): isolation not linked to altitude. [November 2020 Paper 3 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74023-WRE-NOV20.PDF): the main idea of sympatric speciation, and genetic drift. June 2024 Paper 3 mark scheme, question 05.3: genetic drift.
+
+### Paper 1 topics (added later on 22 December 2026)
+
+48 more lessons in Topics 1 to 4. The owner's rule: examiners' reports set the level of difficulty. Each trap names its series on the page. Errors come from the 7402/1 reports, and credit was checked in the mark schemes:
+
+- June 2018: [report](https://cienotes.com/wp-content/uploads/2020/01/AQA-74021-WRE-JUN18.pdf) and [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf).
+- June 2019: [report](https://pastpapers.co/aqa/A-Level/Biology-7401-7402/AQA-74021-WRE-JUN19.pdf) and [mark scheme](https://mmerevise.co.uk/app/uploads/2021/09/AQA-A-Level-Biology-Paper-1-MS.pdf).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74021-WRE-NOV20.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-WRE-JUN22.PDF) and mark scheme (above).
+- June 2023: report (above) and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74021-WRE-JUN24.PDF) and [mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74021-MS-JUN24_PDF/c8b7a7f1dfbb9ffdf576b17d5881b48f646ee0fb.pdf).
+
+A lesson has no panel where these reports gave no clear evidence for its content.
+
+### Paper 3 skills pages (added 23 December 2026)
+
+Sixteen questions on seven pages: Practical methods; Graphs, statistics and dilutions; Evaluating evidence; Essay checks and sentence drills; Building a paragraph; Planning the essay; Writing the essay. Each source line was checked again in the 7402/3 reports:
+
+- [June 2019](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-WRE-JUN19.PDF): "as a control" and "for comparison" (03.6), a hypothesis or a general null hypothesis (05.1, about 70% gained the mark), essays that recall facts without the importance at A-level depth (07).
+- June 2022 (link above): stock phrases such as "small sample size" where they did not apply (05.6), 68% of essays at 15 or below, long accounts of protein synthesis with ATP only at the end, and introductions and conclusions that gained no marks (06).
+- June 2023 (link above): control variables that the question had already listed, or vague words such as "amount" (02.1); a dilution calculation in which 15% gained both marks (03.2); a suggestion without an explanation (06.2); the whole organism in place of the cell, and ideas that stayed at GCSE level (07).
+- June 2024 ([mirrored copy](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74023-WRE-JUN24.PDF)): "to compare" for a control (02), water by active transport and ions by osmosis (07.2), one specification topic counted as four (07.2), weak paragraphs added to essays that had reached 24 or 25 marks (07).
+- June 2025 (link above): "the results are significant" with no statement of what is significant, and "small sample size" without "not representative" (02.3), a suggestion or an explanation but not both (05.3), "correlation does not equal causation" without the information given (06.7), six or more essay topics in little detail (07).
+
+Essay titles in these questions are our own. AQA's past titles were checked in its [notes and guidance](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf), and two that matched a past title were changed.
+
+### Paper 2 topics (added 22 December 2026)
+
+62 more lessons in Topics 5 to 8, from the 7402/2 reports. Credit was checked in the mark scheme for each series:
+
+- June 2018: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-WRE-JUN18.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-W-MS-JUN18.PDF).
+- June 2019: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-WRE-NOV20.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-W-MS-NOV20.PDF).
+- November 2021: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-WRE-NOV21.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-MS-NOV21.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-MS-JUN22.PDF).
+- June 2023: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74022-WRE-JUN24.PDF), [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-2/MS/June%202024%20MS.pdf).
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources

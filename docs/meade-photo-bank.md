@@ -13,26 +13,26 @@ Read this before using any photo in `public/assets/contributed-photos/bank/`. Th
 
 ## Already used in lessons (as edited composites, listed in `docs/catchup-visual-asset-sources.md`)
 
-First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is unused so far.
+First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chromatography and pure substances. Second zip: P1 specific heat capacity (b2-001, b2-047, b2-066), P5 springs (b2-003, b2-004), P6 waves (b2-016, b2-067). The third zip is used in later lessons listed in the same document. On 22 December 2026, GCSE Learn also took b1-007, b1-022, b2-006, b2-049, b3-007, b3-008 and b3-039. The heart dissection photographs in this zip are of lamb hearts (Dr Narajos, 22 December 2026).
 
 ## Files (331)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
-| `meade-b1-001.webp` | 750 x 1000 | blue copper sulfate solution in an evaporating basin |
+| `meade-b1-001.webp` | 750 x 1000 | blue copper sulfate solution in an evaporating basin. PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-002.webp` | 619 x 826 | long graduated pipette or burette against a dark bench |
-| `meade-b1-003.webp` | 750 x 1000 | electrolysis of copper chloride: beaker, two electrodes, labelled bottle, red power supply |
-| `meade-b1-004.webp` | 750 x 1000 | beaker with stirrer on tripod and gauze over a Bunsen burner |
+| `meade-b1-003.webp` | 750 x 1000 | electrolysis of copper chloride: beaker, two electrodes, labelled bottle, red power supply. PLACED: also in GCSE Learn c4-aqueous, 23 December 2026 (`electrolysis-two-solutions`, photo B). |
+| `meade-b1-004.webp` | 750 x 1000 | beaker with stirrer on tripod and gauze over a Bunsen burner. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-005.webp` | 594 x 931 | chromatography paper hanging in a beaker, four ink spots on the pencil line |
 | `meade-b1-006.webp` | 750 x 1000 | measuring cylinder collecting gas by displacement, stop-clock beside it |
 | `meade-b1-007.webp` | 750 x 1000 | three labelled test tubes in a rack, one with a bung and delivery tube |
 | `meade-b1-008.webp` | 701 x 493 | chromatography beaker with strip, beside a digital stop-clock |
-| `meade-b1-009.webp` | 750 x 1000 | electrolysis of sodium chloride solution, labelled bottle and power supply |
+| `meade-b1-009.webp` | 750 x 1000 | electrolysis of sodium chloride solution, labelled bottle and power supply. PLACED: GCSE Learn c4-aqueous, 23 December 2026 (`electrolysis-two-solutions`, photo A). |
 | `meade-b1-010.webp` | 750 x 1000 | hand pouring blue solution into an evaporating basin |
 | `meade-b1-011.webp` | 750 x 1000 | large bottle with hazard label and a measuring cylinder |
 | `meade-b1-012.webp` | 750 x 1000 | test tubes with coloured solutions in a wire rack, polystyrene sheet behind |
 | `meade-b1-013.webp` | 1000 x 716 | chromatography kit: ruler, pencil, paper strip, beaker, stop-clock |
-| `meade-b1-014.webp` | 750 x 1000 | black powder in a weighing boat on a balance (a school sticker on the balance is blurred) |
+| `meade-b1-014.webp` | 750 x 1000 | black powder in a weighing boat on a balance (a school sticker on the balance is blurred). PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-015.webp` | 750 x 1000 | two electrodes in a clear solution in a beaker |
 | `meade-b1-016.webp` | 750 x 1000 | pink solution in a conical flask on a white tile |
 | `meade-b1-017.webp` | 948 x 401 | two panels: hands with a tube; spatula and white powder bottle |
@@ -50,25 +50,25 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-029.webp` | 900 x 777 | two panels: person with a quadrat frame, orange strip marking a transect (head cropped) |
 | `meade-b1-030.webp` | 980 x 715 | hand pointing into a quadrat frame on grass, with a video caption (Step 3: count individuals) |
 | `meade-b1-031.webp` | 950 x 385 | two panels: white solid weighed on a balance; measuring cylinder in a rack beside a bottle |
-| `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate |
+| `meade-b1-032.webp` | 1000 x 716 | four panels: bottles, dropper and tubes in a rack, a white precipitate PLACED: GCSE Learn `c8-anions` (`white-precipitate-in-a-test-tube`), 25 December 2026. |
 | `meade-b1-033.webp` | 750 x 1000 | gas collected over water in a measuring cylinder, stop-clock beside it |
 | `meade-b1-034.webp` | 750 x 1000 | chromatogram of inks on a strip clipped to a rod |
 | `meade-b1-035.webp` | 463 x 694 | A-LEVEL CHEMISTRY, not Biology or GCSE: three tubes Q, R, S with orange, blue and green solutions |
 | `meade-b1-036.webp` | 750 x 1000 | six numbered tubes 0 to 10 with blue-to-green solutions on polystyrene |
-| `meade-b1-037.webp` | 750 x 1000 | hand swirling a pink solution in a flask under a burette tip |
+| `meade-b1-037.webp` | 750 x 1000 | hand swirling a pink solution in a flask under a burette tip PLACED: GCSE Learn `c4-titration` (`titration-flask-swirled-under-burette`), 25 December 2026. |
 | `meade-b1-038.webp` | 901 x 678 | four panels: apparatus and a white solid weighed on a balance |
 | `meade-b1-039.webp` | 1000 x 720 | four panels: bottles, a beaker and hands mixing solutions |
-| `meade-b1-040.webp` | 1000 x 735 | four panels: kettle, flask of cloudy mixture, ice tray, filtering |
+| `meade-b1-040.webp` | 1000 x 735 | four panels: kettle, flask of cloudy mixture, ice tray, filtering PLACED: GCSE Learn `c3-yield` (`filtering-under-reduced-pressure`), 25 December 2026. |
 | `meade-b1-041.webp` | 306 x 259 | burning ribbon held in tongs beside a clamped tube |
 | `meade-b1-042.webp` | 750 x 1000 | two electrodes in a colourless solution, bottle labelled NaCl |
 | `meade-b1-043.webp` | 1000 x 762 | tape measures laid on grass, with a video caption (Step 1: lay 2 tape measures at right angles) |
 | `meade-b1-044.webp` | 904 x 662 | four panels: gas apparatus and crystals on a balance |
 | `meade-b1-045.webp` | 750 x 1000 | empty conical flask on a tile held by a hand |
 | `meade-b1-046.webp` | 1000 x 766 | dropper over a cloudy white mixture in a flask, bottle with hazard label |
-| `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it |
-| `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate |
+| `meade-b1-047.webp` | 750 x 1000 | gas syringe on a stand, stop-clock beside it PLACED: GCSE Learn `c3-gasvol` (`gas-syringe-and-stop-clock`), 25 December 2026. |
+| `meade-b1-048.webp` | 750 x 1000 | black solid filtered through a funnel into a blue filtrate. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-049.webp` | 1000 x 572 | balance, weighing boat, mortar and boxes of tablets |
-| `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart |
+| `meade-b1-050.webp` | 750 x 1000 | three tubes labelled pH 2, 7 and 10 with indicator colours and a pH colour chart PLACED: keyword picture, 23 December 2026, colour chart cropped as `universal-indicator-colour-chart.webp` (pH, indicator). |
 | `meade-b1-051.webp` | 946 x 388 | person crouching by a quadrat frame, tape measure on grass (head cropped) |
 | `meade-b1-052.webp` | 1000 x 751 | four panels: bottle, measuring cylinder, tubes in a rack, white powder |
 | `meade-b1-053.webp` | 913 x 661 | four panels: balance, flask, dropper bottle, white powder in a flask |
@@ -120,13 +120,13 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-099.webp` | 750 x 1000 | balance with a dish, wash bottle and measuring cylinder |
 | `meade-b1-100.webp` | 1000 x 750 | stop-clock above a petri dish marked with a black cross |
 | `meade-b1-101.webp` | 1000 x 965 | hand applying spots with a capillary tube to a white card |
-| `meade-b1-102.webp` | 750 x 1000 | bottles, measuring cylinder, thermometer and polystyrene cup |
+| `meade-b1-102.webp` | 750 x 1000 | bottles, measuring cylinder, thermometer and polystyrene cup. PLACED: GCSE Learn c5-exoendo2, 23 December 2026 (`temperature-change-equipment`, photo A). |
 | `meade-b1-103.webp` | 913 x 627 | four panels: water bath at 60 C, measuring cylinder, flask |
 | `meade-b1-104.webp` | 750 x 1000 | evaporating basin on a balance |
 | `meade-b1-105.webp` | 1000 x 750 | chromatogram with lanes labelled lime, grey, brown, black |
 | `meade-b1-106.webp` | 726 x 750 | stop-clock above a dish marked with a cross |
-| `meade-b1-107.webp` | 750 x 1000 | acid bottle, burette and flask |
-| `meade-b1-108.webp` | 750 x 1000 | bottle of sulfuric acid beside a measuring cylinder |
+| `meade-b1-107.webp` | 750 x 1000 | acid bottle, burette and flask PLACED: GCSE Learn `c4-titrcalc` (`pipette-filling-conical-flask`), 25 December 2026. |
+| `meade-b1-108.webp` | 750 x 1000 | bottle of sulfuric acid beside a measuring cylinder. PLACED: GCSE Learn c4-neutral, 23 December 2026 (`acid-base-and-copper-sulfate`). |
 | `meade-b1-109.webp` | 1000 x 750 | bottles, flask and stop-clock with a tile marked with a cross |
 | `meade-b1-110.webp` | 750 x 1000 | water bath at 90 C with a tube rack |
 | `meade-b1-111.webp` | 750 x 1000 | hand adding drops by pipette; small black colorimeter |
@@ -138,15 +138,15 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b1-117.webp` | 909 x 662 | four panels: crystals, watch glass, melting point apparatus |
 | `meade-b1-118.webp` | 1000 x 750 | bench with tubes in a rack, beakers and a colorimeter |
 | `meade-b1-119.webp` | 1000 x 681 | quadrat on grass with a distant person and tape measures, with a video caption (Step 2: random coordinates) |
-| `meade-b1-120.webp` | 750 x 1000 | blue solution in a basin on a gauze |
+| `meade-b1-120.webp` | 750 x 1000 | blue solution in a basin on a gauze. PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b1-121.webp` | 750 x 1000 | tall measuring cylinder in a laboratory |
 | `meade-b1-122.webp` | 1000 x 415 | two panels: rack with bottle and syringe; empty glass beaker |
 | `meade-b1-123.webp` | 698 x 566 | chromatography strip in a beaker beside a stop-clock |
 | `meade-b1-124.webp` | 563 x 751 | electrodes in blue solution, hazard label behind |
 | `meade-b1-125.webp` | 750 x 1000 | water bath with a tube rack, stop-clock beside |
-| `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup |
+| `meade-b1-126.webp` | 750 x 1000 | thermometer through the lid of an insulated cup. PLACED: GCSE Learn c5-exoendo2, 23 December 2026 (`temperature-change-equipment`, photo B). |
 | `meade-b1-127.webp` | 863 x 514 | person holding a quadrat frame, orange strip on grass (head cropped) |
-| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming |
+| `meade-b1-128.webp` | 750 x 1000 | evaporating basin with blue crystals forming PLACED: keyword picture, 23 December 2026, `blue-crystals-forming-in-dish.webp` (crystallisation). PLACED: Year 10 salts-and-reactivity, 23 December 2026 (`making-copper-sulfate-steps`). |
 | `meade-b2-001.webp` | 750 x 1000 | dropper over a metal block in an insulating wrap, red power supply |
 | `meade-b2-002.webp` | 1000 x 750 | black plastic ray box on a blue sheet |
 | `meade-b2-003.webp` | 1000 x 722 | spring with masses beside a rule, two panels |
@@ -171,12 +171,12 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-022.webp` | 1000 x 750 | rheostat, two meters, power supply and leads on a bench |
 | `meade-b2-023.webp` | 1000 x 719 | spring with masses beside a rule, two panels |
 | `meade-b2-024.webp` | 750 x 1000 | stop-clock beside an insulated block |
-| `meade-b2-025.webp` | 750 x 1000 | stop-clock beside an insulated block |
+| `meade-b2-025.webp` | 750 x 1000 | stop-clock beside an insulated block PLACED: GCSE Learn `p1-insulators` (`insulated-can-and-stop-clock`), 26 December 2026. |
 | `meade-b2-026.webp` | 694 x 435 | circuit diagram: cell, variable resistor, ammeter, resistor, voltmeter |
 | `meade-b2-027.webp` | 1000 x 688 | spring with masses beside a rule, two panels |
 | `meade-b2-028.webp` | 1000 x 750 | prism on a lab jack with a string above |
 | `meade-b2-029.webp` | 1000 x 750 | circuit: power supply, multimeter, rheostat and component on a blue sheet |
-| `meade-b2-030.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder |
+| `meade-b2-030.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder PLACED: keyword picture, 23 December 2026, cropped as `ammeter-with-leads.webp` and `voltmeter-with-leads.webp`. |
 | `meade-b2-031.webp` | 750 x 1000 | translucent screen with stripes of light |
 | `meade-b2-032.webp` | 1000 x 750 | vibration generator on foam connected to a signal source |
 | `meade-b2-033.webp` | 1000 x 688 | spring with masses beside a rule, two panels |
@@ -194,12 +194,12 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-045.webp` | 750 x 1000 | stop-clock beside an insulated block |
 | `meade-b2-046.webp` | 1000 x 750 | orange variable power supply |
 | `meade-b2-047.webp` | 750 x 604 | heating set-up: block in wrap, thermometer, heater, meters, stop-clock |
-| `meade-b2-048.webp` | 1000 x 750 | circuit: power supply, ammeter, voltmeter, rheostat on a blue sheet |
+| `meade-b2-048.webp` | 1000 x 750 | circuit: power supply, ammeter, voltmeter, rheostat on a blue sheet. PLACED: GCSE Learn p2-current, 23 December 2026 (`circuit-with-ammeter-and-lamp`). |
 | `meade-b2-049.webp` | 1000 x 750 | string wave close view |
 | `meade-b2-050.webp` | 1000 x 695 | spring with a mass beside a rule, two panels |
 | `meade-b2-051.webp` | 1000 x 750 | diode, resistor and filament lamp on component holders |
 | `meade-b2-052.webp` | 1000 x 750 | ammeter and voltmeter with readings, bulb holder |
-| `meade-b2-053.webp` | 1000 x 710 | displacement can, rubber stopper, measuring cylinder and balance |
+| `meade-b2-053.webp` | 1000 x 710 | displacement can, rubber stopper, measuring cylinder and balance. PLACED: GCSE Learn p3-density, 23 December 2026 (`density-by-displacement-steps`). |
 | `meade-b2-054.webp` | 982 x 483 | hand pointing at a diode current-voltage graph |
 | `meade-b2-055.webp` | 1000 x 855 | hand holding a lead against a rule |
 | `meade-b2-056.webp` | 1000 x 698 | marble displacing water in a can, weighed on a balance |
@@ -210,7 +210,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b2-061.webp` | 1000 x 679 | spring with a mass beside a rule, two panels |
 | `meade-b2-062.webp` | 1000 x 750 | orange power supply connected to a vibration generator |
 | `meade-b2-063.webp` | 750 x 1000 | ripple tank on a frame with a lamp |
-| `meade-b2-064.webp` | 1000 x 750 | measuring cylinders, irregular solids, balance and blocks for density |
+| `meade-b2-064.webp` | 1000 x 750 | measuring cylinders, irregular solids, balance and blocks for density. PLACED: GCSE Learn p3-density, 23 December 2026 (`density-equipment-and-objects`). |
 | `meade-b2-065.webp` | 1000 x 750 | vibration generator and screen on a bench |
 | `meade-b2-066.webp` | 618 x 693 | aluminium block with two holes on a balance |
 | `meade-b2-067.webp` | 1000 x 750 | ripple tank with bar and motor |
@@ -300,7 +300,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-081.webp` | 1000 x 750 | culture vial beside a divided petri dish and pipette |
 | `meade-b3-082.webp` | 1000 x 750 | scalpel, forceps and ruler on a white tile |
 | `meade-b3-083.webp` | 750 x 1000 | digital stop-clock |
-| `meade-b3-084.webp` | 1000 x 750 | lamp, ruler, tube in a rack, stop-clock |
+| `meade-b3-084.webp` | 1000 x 750 | lamp, ruler, tube in a rack, stop-clock. PLACED: GCSE Learn b4-rate, 23 December 2026 (`pondweed-lamp-near-and-far`). |
 | `meade-b3-085.webp` | 1000 x 750 | petri dish with a dated disc ring |
 | `meade-b3-086.webp` | 600 x 829 | two panels: tube in a water bath with thermometer; stop-clock beside tubes |
 | `meade-b3-087.webp` | 1000 x 628 | screenshot of an absorbance table and graph |
@@ -308,10 +308,10 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-089.webp` | 750 x 1000 | blue liquid poured into a beaker beside two bottles |
 | `meade-b3-090.webp` | 750 x 1000 | hand using a syringe over tubes; colorimeter beside |
 | `meade-b3-091.webp` | 611 x 837 | two panels: syringe with a tube; bottle with pink liquid |
-| `meade-b3-092.webp` | 555 x 821 | two panels: spotting tile and tubes |
+| `meade-b3-092.webp` | 555 x 821 | two panels: spotting tile and tubes. PLACED: GCSE Learn b2-enzymes2, 24 December 2026 (`iodine-spotting-tiles-and-stop-clock`). |
 | `meade-b3-093.webp` | 1000 x 750 | close view of an antibiotic disc dispenser pack |
 | `meade-b3-094.webp` | 1000 x 750 | bottles, syringe, indicator and tubes in a rack |
-| `meade-b3-095.webp` | 1000 x 750 | lamp beside a tube of yellow liquid, stop-clock and ruler |
+| `meade-b3-095.webp` | 1000 x 750 | lamp beside a tube of yellow liquid, stop-clock and ruler. PLACED: GCSE Learn b4-rate, 23 December 2026 (`pondweed-lamp-near-and-far`). |
 | `meade-b3-096.webp` | 750 x 582 | five tubes labelled 0.0 to 1.0 with white liquid |
 | `meade-b3-097.webp` | 750 x 748 | knife cutting a yellow strip on a ruler |
 | `meade-b3-098.webp` | 1000 x 750 | lamp and ruler set-up with stop-clock |
@@ -347,7 +347,7 @@ First zip: C1 mixtures, C4 pH and electrolysis half equations, C6 rate, C8 chrom
 | `meade-b3-128.webp` | 599 x 838 | two panels: tube in a water bath; stop-clock beside a tube |
 | `meade-b3-129.webp` | 750 x 1000 | heart interior with valve cords on a blue tray |
 | `meade-b3-130.webp` | 1000 x 750 | bottles, syringes and a tube with dark liquid |
-| `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet |
+| `meade-b3-131.webp` | 750 x 1000 | compound microscope on a blue sheet PLACED: keyword picture, 23 December 2026, `light-microscope-on-bench.webp` (light microscope). |
 | `meade-b3-132.webp` | 1000 x 760 | three panels: tubes and small bottles |
 | `meade-b3-133.webp` | 750 x 1000 | water bath at 90 C with a tube rack and stop-clock |
 

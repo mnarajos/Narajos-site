@@ -90,6 +90,9 @@ export async function checkChromatographyPilot(browser, base) {
     assert(await pilot.locator(".osm-hints p").first().isVisible());
     assert.equal(await pilot.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
+    /* The jump lands exactly on the 10-second wait. On a slow runner it can fall a few milliseconds short, so step the
+       clock on until the button has appeared before pressing it. */
+    for (let k = 0; k < 20 && !(await pilot.getByRole("button", { name: "Show answer", exact: true }).count()); k++) await page.clock.runFor(250);
     await pilot.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");

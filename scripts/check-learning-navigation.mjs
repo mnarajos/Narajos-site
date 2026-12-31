@@ -20,7 +20,9 @@ export async function checkLearningNavigation(browser, base) {
 
   try {
     await go("home");
-    assert.equal(await main.locator(".hb-unit-list a").count(), 8);
+    // Eight unit links, plus the Flashcards button under the two exam units.
+    assert.equal(await main.locator('.hb-unit-list a:not([href="#flashcards"])').count(), 8);
+    assert.equal(await main.locator('.hb-unit-list a[href="#flashcards"]').count(), 1);
     assert.equal(await main.getByRole("heading", { name: "Continue learning" }).count(), 0);
     for (const [unit, title] of routes) {
       await main.locator('.hb-unit-list [href="#challenge/' + unit + '"]').tap();
@@ -117,8 +119,8 @@ export async function checkLearningNavigation(browser, base) {
       await overview.press("Enter");
     }
     await go("cards/f171");
-    await main.getByRole("heading", { name: "Recall the biology" }).waitFor();
-    await main.locator("#typed").fill("A saved recall attempt");
+    await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
+    await main.locator("#kr-input").fill("A saved recall attempt");
     await overview.press("Enter");
     const saved = main.getByRole("region", { name: "Continue learning" });
     await saved.getByText("Other saved activities", { exact: true }).press("Enter");

@@ -11,6 +11,8 @@ html body footer.narajos-footer {
   text-align: left;
   flex: none;
 }
+/* Simulation pages may use a dark canvas regardless of system theme. */
+html body footer.sim-footer.narajos-footer { color: inherit; }
 .narajos-footer .narajos-footer-inner {
   max-width: 1120px;
   margin-inline: auto;
@@ -59,4 +61,12 @@ html body footer.narajos-footer {
 }
 @media (prefers-color-scheme: dark) {
   html body footer.narajos-footer { color: inherit; border-color: color-mix(in srgb, currentColor 20%, transparent); }
+}
+
+.narajos-footer .course-settings > summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .6rem;
+  cursor: pointer;
 }

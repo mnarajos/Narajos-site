@@ -574,10 +574,11 @@ window.ALevelTeachingFamilies = {
     topics: ["a2"],
     papers: ["p1", "p3"],
     principle:
-      "Magnification = ⟦image size|actual size⟧, with both in the same unit. Resolution is how close two objects can be and still be seen as separate.",
+      "Use the same unit for image size and actual size.\nmagnification = ⟦image size|actual size⟧\nResolution is how close two objects can be and still be seen as separate.",
     figureFamily: "micro",
     keyFigure: 0,
     stepFigures: [null, 0, 1, 2, 3, 0, null],
+    stepPhotos: {4: ["tem-mitochondrion", "sem-blood-cells"]},
     stepHeadings: [
       "",
       "Magnification",
@@ -589,7 +590,7 @@ window.ALevelTeachingFamilies = {
     ],
     model: [
       "",
-      "Magnification is how many times bigger the image is than the real object: magnification = ⟦image size|actual size⟧.",
+      "Magnification compares image size with actual size.\nmagnification = ⟦image size|actual size⟧",
       "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
       "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
       "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives 3D images of surfaces. Both need a vacuum, so the specimens are dead.",
@@ -597,8 +598,8 @@ window.ALevelTeachingFamilies = {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
+      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "unit": "µm", "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Rearrange the equation: actual size is image size divided by magnification."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
       {"label": "Quick check", "kind": "number", "prompt": "Convert 2.5 mm into µm.", "answer": 2500, "why": "2.5 × 1000 = 2500 µm.", "hints": ["µm is the smaller unit, so multiply by 1000."], "unit": "µm", "numberFeedback": {"0.0025": "Going to a smaller unit, multiply by 1000.", "250": "Multiply by 1000, not 100."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."], ["Their lenses are made of better glass", "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which microscope gives a 3D image of a cell's surface?", "options": [["TEM", "TEM gives 2D images of thin sections."], ["SEM", ""], ["Light microscope", "Light microscopes do not give 3D surface images at this detail."]], "answer": 1, "why": "SEM scans the surface to give a 3D image.", "hints": ["Compare how the electron microscopes examine a specimen."]},
@@ -624,13 +625,15 @@ window.ALevelTeachingFamilies = {
       "HIV infects helper T cells. Without helper T cells, the immune system cannot respond properly, leading to AIDS. Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
     figureFamily: "hiv",
     keyFigure: 0,
-    stepFigures: [null, 0, 1, null, null, 2, 2, null],
+    stepFigures: [null, 0, 1, null, null, null, 2, 2, null],
+    stepPhotos: {4: "lateral-flow"},
     stepHeadings: [
       "",
       "The structure of HIV",
       "How HIV replicates",
       "How HIV causes AIDS",
       "Monoclonal antibodies",
+      "Ethical issues",
       "Indirect ELISA",
       "Put it together",
       "Try another",
@@ -641,6 +644,7 @@ window.ALevelTeachingFamilies = {
       "HIV's attachment proteins bind CD4 receptors on helper T cells. Its RNA and reverse transcriptase enter. DNA is made, joined into the cell's DNA, and the cell then makes new viruses.",
       "HIV destroys helper T cells. With too few helper T cells, B cells and cytotoxic T cells are not stimulated. The person then catches other infections, which is AIDS.",
       "Monoclonal antibodies come from one clone of plasma cells, so they are identical and bind only one antigen. They are used in pregnancy tests, to target drugs to cancer cells, and in ELISA tests.",
+      "An ethical issue is about what is right or wrong, so give the reason and then the other view. Mice are often used to make monoclonal antibodies, and they are killed so that their B cells can be collected. Some people object because animals suffer for a human benefit. Others say that the tests and treatments save lives. People who take part in a trial take a risk, so they must be told about it and agree to it (informed consent).",
       "An indirect ELISA tests for an antibody, for example against HIV. HIV antigen is fixed in a well, the patient's serum is added and washed off, then an enzyme-linked second antibody is added and washed off. A substrate is added: a colour change means the patient's antibody is present.",
       "Now use the ELISA steps on a result. Try it first. If you get stuck, open Show the working.",
       "Use the same reasoning on a different result.",
@@ -651,6 +655,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Why does HIV infect helper T cells in particular?", "options": [["Its attachment proteins bind CD4 receptors on them", ""], ["Helper T cells have no cell membrane", "All cells have a membrane."], ["It is engulfed by them", "Phagocytes engulf; HIV binds to receptors."], ["They are the most common cells in the blood", "HIV targets helper T cells because they carry CD4 receptors, not because they are the most numerous."]], "answer": 0, "why": "HIV attachment proteins are complementary to CD4 receptors on helper T cells.", "hints": ["What needs to match between a viral attachment protein and a host cell for binding?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do people with AIDS get many infections?", "options": [["Too few helper T cells to stimulate the immune response", ""], ["HIV makes other pathogens stronger", "The pathogens do not change; the immune system is weakened."], ["Antibodies attack the body's own cells", "That is not how HIV causes AIDS."], ["The body makes too many antibodies and uses up its resources", "Too few helper T cells means the immune response is not stimulated. Antibody production does not rise."]], "answer": 0, "why": "Without helper T cells, B cells and cytotoxic T cells are not activated.", "hints": ["Which cells does HIV destroy?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why does a monoclonal antibody bind only one antigen?", "options": [["All its binding sites have the same shape, complementary to one antigen", ""], ["It has only one binding site", "Antibodies have two binding sites."], ["It is made by many different B cells", "It is made by one clone, so the antibodies are identical."], ["Its binding sites change shape to fit different antigens", "Binding sites have a fixed shape. Each one is complementary to a single antigen."]], "answer": 0, "why": "Identical variable regions are complementary to one antigen.", "hints": ["How might antibodies from one clone compare in the shapes of their binding sites?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A student writes: “Using monoclonal antibodies is unethical.” Which sentence should the student add?", "options": [["Mice are killed to collect their B cells, so animals suffer for a human benefit.", ""], ["Many people think that this is wrong, so monoclonal antibodies should not be used.", "This repeats the opinion. It does not say why some people think that it is wrong."], ["Each monoclonal antibody binds only to one antigen, so it can target one type of cell.", "This explains how monoclonal antibodies work. It is not an ethical issue."], ["Monoclonal antibodies cost a lot to make, so some patients may not be offered them.", "Cost is a financial issue. The student wrote about an ethical issue, so the reason must fit it."]], "answer": 0, "why": "An ethical point needs its reason: what happens, and why some people think that it is wrong.", "hints": ["Which sentence says why some people think that it is wrong?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the well washed after each step?", "options": [["To remove unbound antibodies, so colour only shows where antibodies have bound", ""], ["To kill any HIV", "Washing removes unbound molecules; it is not for killing virus."], ["To add the substrate", "The substrate is added at the end."], ["To make the antibodies bind more strongly", "Washing removes unbound antibodies. It does not strengthen binding."]], "answer": 0, "why": "Without washing, unbound enzyme-linked antibody would give a false positive.", "hints": ["What could cause colour if it were left in the well?"]},
       {"label": "Try this question", "kind": "choice", "prompt": "A patient's well turns blue. A control well with no patient serum stays colourless. What do you conclude?", "options": [["The patient has antibodies against HIV", ""], ["The patient does not have antibodies against HIV", "Colour only appears if the second antibody, with its enzyme, stayed bound."], ["The test did not work", "The control stayed colourless, so the test worked."]], "answer": 0, "why": "The second antibody only stays if the patient's antibody bound to the antigen, so the patient has HIV antibodies.", "hints": ["What must be bound for the enzyme to stay?"], "worked": ["Colour needs the enzyme, so the enzyme-linked second antibody must still be in the well.", "After washing, the second antibody only stays if it is bound to the patient's antibody.", "The patient's antibody only stays if it bound to the HIV antigen.", "The control shows colour does not appear without patient serum.", "So the patient has antibodies against HIV."]},
       {"label": "Try another", "kind": "choice", "prompt": "In another test, the control well with no patient serum also turns blue. What is the most likely explanation?", "options": [["The wells were not washed well enough, so unbound enzyme-linked antibody remained", ""], ["The patient has a very strong infection", "The control had no patient serum at all."], ["The substrate was missing", "Without substrate there would be no colour."], ["The patient sample contained the substrate", "The control well has no patient serum, so the patient cannot be the source of the colour."]], "answer": 0, "why": "Colour in the control means the second antibody stayed without patient antibody: a washing problem.", "hints": ["What could remain in the well after washing and still produce a colour?"]},
@@ -1131,7 +1136,7 @@ window.ALevelTeachingFamilies = {
           "Aortic valve opens",
         ],
         answer: 0,
-        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
+        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semi-lunar valve.",
         hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
@@ -1931,7 +1936,7 @@ window.ALevelTeachingFamilies.a2fractionation = {
     "The table compares two fractions. Marker activity is measured per mg of total protein; one unit (U) converts 1 µmol of substrate per minute under the assay conditions. The mitochondrial marker is an enzyme associated with mitochondria; the lysosomal marker is associated with lysosomes.",
     "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria.",
     "Now suppose pellet B contains 3 mg of total protein. Its total mitochondrial marker activity is 3 mg × 8 U mg⁻¹ = 24 U. If the starting homogenate had 60 U, the percentage recovered in B is ⟦24|60⟧ × 100% = 40%. This is activity recovered, not the percentage of mitochondria.",
-    "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity was ⟦60|30⟧ = 2 U mg⁻¹. B has ⟦8|2⟧ = 4 times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
+    "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity, measured in U mg⁻¹, was ⟦60|30⟧ = 2. For B, the ratio is ⟦8|2⟧ = 4. B therefore has four times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
   ],
   evidence:["Worked comparison: pellet marker activity per mg total protein",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["A","2","6"],["B","8","1"]]],
   tasks:[
@@ -2058,6 +2063,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Sample with quadrats placed at random (for an even habitat) or along a transect (where conditions change). Scale the sample mean up to the whole area.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, null],
+    stepPhotos: {2: "rocky-shore"},
     stepHeadings: [
       "",
       "Random sampling",
@@ -2094,6 +2100,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Estimate the size of a population of moving animals from the fraction of marked animals in a second sample.",
     keyFigure: 1,
     stepFigures: [null, null, 1, 1, 1, 1],
+    stepPhotos: {1: "marked-snails"},
     stepHeadings: [
       "",
       "Why a different method",
@@ -2205,7 +2212,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Aabb + 9 aaBb = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the non-recombinant classes (42 + 40). Recombinants are Aabb and aaBb.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the recombinant/non-recombinant pattern."]], "answer": 0, "why": "Far more non-recombinant than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
       {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. ⟦6|80⟧ × 100% = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
-      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100% = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = ⟦28|200⟧ × 100% = 14%."]},
+      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "⟦15 + 13|200⟧ × 100% = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of non-recombinant offspring (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["The non-recombinant classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "So ⟦28|200⟧ × 100% = 14%."]},
       {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "⟦9 + 7|100⟧ × 100% = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the percentage of non-recombinant offspring."}}
     ],
     tasks:[
@@ -2219,7 +2226,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "When gene flow between populations stops, they can change separately until they can no longer interbreed to produce fertile offspring: a new species.",
     keyFigure: 0,
-    stepFigures: [null, 0, 0, 1, null],
+    stepFigures: [null, 0, null, 1, null],
+    stepPhotos: {2: "galapagos-mockingbirds", 4: "elephant-seals"},
     stepHeadings: [
       "",
       "Gene flow",
@@ -2252,7 +2260,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
-    stepFigures: [null, 0, 0, 1, null],
+    stepFigures: [null, null, 0, 1, null],
+    stepPhotos: {1: "lichen-granite", 4: "heather-heathland"},
     stepHeadings: [
       "",
       "Pioneer species",
@@ -2432,6 +2441,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A population is one species in a habitat; a community is all the populations. Each species occupies a niche, and its population size depends on biotic and abiotic factors.",
     keyFigure: 0,
     stepFigures: [null, 0, null, null],
+    stepPhotos: {1: "water-striders"},
     stepHeadings: [
       "",
       "Populations and communities",
@@ -2556,6 +2566,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Conservation manages succession and habitats to keep biodiversity, weighing ecological benefits against costs to people.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null],
+    stepPhotos: {1: "pasqueflowers", 3: "goats-on-grassland"},
     stepHeadings: [
       "",
       "Why manage succession",
@@ -2593,8 +2604,9 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Each organelle in a eukaryotic cell has a job. Link the structure to its function, and follow proteins from ribosome to rough ER to Golgi to secretion.",
-    keyFigure: "ALevelCatchupFigures:euk/0",
-    stepFigures: [null, "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    keyFigure: "ALevelCompactCells:euk/0",
+    stepFigures: [null, "ALevelCompactCells:euk/0", "ALevelCompactCells:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    stepPhotos: {6: "oesophagus-section"},
     stepHeadings: [
       "",
       "The nucleus",
@@ -2645,8 +2657,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Prokaryotic cells are smaller, have no nucleus or membrane-bound organelles, and have a murein cell wall and circular DNA. Viruses are not cells.",
-    keyFigure: "ALevelCatchupFigures:prok/0",
-    stepFigures: [null, "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", null],
+    keyFigure: "ALevelCompactCells:prok/0",
+    stepFigures: [null, "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", null],
     stepHeadings: [
       "",
       "No nucleus, no membrane-bound organelles",
@@ -2732,7 +2744,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "A membrane is a phospholipid bilayer with proteins scattered through it. Heat and solvents damage it and make it more permeable, which beetroot pigment leakage can measure.",
     keyFigure: "ALevelCatchupFigures:membrane/0",
-    stepFigures: [null, "ALevelCatchupFigures:membrane/0", "ALevelMembraneFluidity:membrane/0", "ALevelExchangeDiseaseFigures:membrane/1", null, null],
+    stepFigures: [null, "ALevelCatchupFigures:membrane/0", "ALevelMembraneFluidity:membrane/0", "ALevelExchangeDiseaseFigures:membrane/1", null, null, null],
+    stepPhotos: {6: "colorimeter-red-green"},
     stepHeadings: [
       "",
       "The phospholipid bilayer",
@@ -2740,6 +2753,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Other parts",
       "Measuring permeability (RP4)",
       "Controlling variables",
+      "Choosing the colour of light",
     ],
     model: [
       "",
@@ -2747,7 +2761,8 @@ Object.assign(window.ALevelTeachingFamilies, {
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
       "Glycoproteins and glycolipids act as receptors and for cell recognition. Cholesterol restricts the movement of phospholipids, making the membrane more stable.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
-      "For a fair test, keep everything else the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out.",
     ],
     checks: [
       {"label": "Prior learning check", "kind": "choice", "prompt": "Which part of a phospholipid is hydrophobic?", "options": [["The fatty acid tails", ""], ["The phosphate head", "The phosphate head is hydrophilic."], ["Both parts", "The head is hydrophilic."]], "answer": 0, "why": "Fatty acid tails repel water.", "hints": ["Which part faces inwards in a bilayer?"]},
@@ -2756,6 +2771,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "What does cholesterol do in a membrane?", "options": [["Restricts phospholipid movement, making it more stable", ""], ["Acts as a receptor", "Glycoproteins act as receptors."], ["Carries ions across", "Carrier and channel proteins do that."]], "answer": 0, "why": "Cholesterol reduces fluidity and stabilises the membrane.", "hints": ["How might a molecule between phospholipids affect their movement?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Beetroot discs are kept at 70 °C. Why does the water turn redder than at 30 °C?", "options": [["Heat damages membrane proteins and makes the bilayer more fluid, so pigment leaks out", ""], ["Heat makes beetroot produce more pigment", "The pigment is already there; it leaks out."], ["Heat makes the water evaporate", "The colour comes from leaked pigment."]], "answer": 0, "why": "High temperature denatures proteins and disrupts the bilayer.", "hints": ["What happens to proteins at high temperature?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why rinse the beetroot discs before the experiment?", "options": [["To remove pigment released from cells cut during preparation", ""], ["To make them warmer", "Rinsing does not set temperature."], ["To make the membranes more permeable", "Rinsing removes surface pigment only."]], "answer": 0, "why": "Otherwise pigment from cut cells adds to the reading.", "hints": ["Where else could pigment come from?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "The same sample of beetroot pigment let 97.5% of red light and 74.0% of green light through. Which colour of light is better for comparing how much pigment is in different samples?", "options": [["Green, because the sample absorbs more of it", ""], ["Red, because more of it passes through the sample", "Light that passes straight through tells you little about the pigment."], ["Either, because it is the same sample", "The two readings differ, so the colour of light matters."], ["Green, because more of it passes through the sample", "Less green light passed through: 74.0% compared with 97.5% of red."]], "answer": 0, "why": "26.0% of the green light did not pass through, compared with 2.5% of the red. A larger effect makes differences between samples easier to measure.", "hints": ["Work out how much of each colour did not pass through."]},
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "Which part of the membrane allows cells to recognise each other?", "options": ["Glycoproteins", "Cholesterol", "Phospholipid tails"], "answer": 0, "hints": ["How might an outward-facing part of the membrane carry a recognition signal?"], "why": "Glycoproteins act as recognition sites and receptors."},
@@ -2774,8 +2790,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Diffusion is the net movement of molecules down a concentration gradient. Small non-polar molecules cross the bilayer directly; ions and polar molecules need channel or carrier proteins. Neither uses ATP.",
-    keyFigure: "ALevelCatchupFigures:diffusion/0",
-    stepFigures: [null, "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", null, "ALevelCellReuseFigures:diffusion/1"],
+    keyFigure: "ALevelCompactCells:diffusion/0",
+    stepFigures: [null, "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/10", null, "ALevelCellReuseFigures:diffusion/1"],
     stepHeadings: [
       "",
       "Simple diffusion",
@@ -2883,6 +2899,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "barley-and-meadow"},
     "stepHeadings": [
       "",
       "Richness is not enough",
@@ -3144,6 +3161,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    stepPhotos: {2: "sheep"},
     "stepHeadings": [
       "",
       "Gross and net production",
@@ -3415,6 +3433,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null,
       null,
+      "dil/1",
+      "dil/2",
+      "ALevelColorimeterPreparation:glucal/1",
+      "ALevelMetabolismPracticals:glucal/1",
       "dil/0",
       null,
       null,
@@ -3426,6 +3448,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "New concentration",
       "Volume of stock",
       "A dilution series",
+      "Make the six standards",
+      "Carry out Benedict’s test",
+      "Measure with the colorimeter",
+      "Plot the calibration curve",
       "Read from the standards",
       "If the sample was diluted",
       "Put it together",
@@ -3437,6 +3463,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Concentration after dilution = ⟦stock concentration|dilution factor⟧. A dilution factor of 5 makes the solution five times weaker.",
       "To make a standard, work out the volume of stock: stock volume = ⟦final volume|dilution factor⟧. Then add water to reach the final volume. Water volume = final volume − stock volume.",
       "In a dilution series each solution is made from the one before. In a twofold series each solution is half the concentration of the one before it: 8, 4, 2, 1 and so on.",
+      "AQA’s method starts with a 10 mmol dm⁻³ glucose stock solution and makes six standards: 0, 2, 4, 6, 8 and 10 mmol dm⁻³. Each tube holds 2 cm³, so volume of stock = 2 cm³ × ⟦concentration needed|10⟧. Water makes up the rest.",
+      "Add 2 cm³ of Benedict’s reagent to every tube, heat them all in a water bath at 90 °C for four minutes, then let them cool. With ordinary (qualitative) Benedict’s, more glucose gives more precipitate: blue changes through green, yellow and orange to a brick-red precipitate. Quantitative Benedict’s, used for the calibration here, gives a white precipitate and leaves less blue colour.",
+      "Let the precipitate settle and move the clear liquid to a cuvette. Choose a red filter (680 nm for quantitative Benedict’s). Set the colorimeter to zero with the blank, here distilled water, then read every standard and the unknown sample in the same way.",
+      "Plot glucose concentration on the x-axis, because you chose it, and absorbance on the y-axis, because you measured it. Plot the six points and draw a line or smooth curve of best fit. Only read values within the range of the standards.",
       "In the glucose practical you treat each standard with Benedict's reagent and measure absorbance in a colorimeter. More glucose leaves a paler solution, so the absorbance falls as the concentration rises. Read the unknown's concentration from the standards.",
       "If you diluted the unknown sample before testing it, the concentration you read off is for the diluted sample. Multiply it by the dilution factor to get the concentration of the original sample.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
@@ -3524,6 +3554,105 @@ Object.assign(window.ALevelTeachingFamilies, {
           "4": "That is the third solution. Halve once more.",
           "1": "That is the fifth solution. The first solution is the 16."
         }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "What volume of stock solution is needed for 2 cm³ of the 6 mmol dm⁻³ standard? Give your answer in cm³.",
+        "answer": 1.2,
+        "why": "2 × ⟦6|10⟧ = 1.2 cm³ of stock, made up with 0.8 cm³ of water.",
+        "hints": [
+          "6 is what fraction of 10?"
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "0.8": "That is the volume of water. The question asks for the stock solution.",
+          "6": "That is the concentration. Find 6 tenths of 2 cm³."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why are all the tubes given the same volume of Benedict’s and the same heating?",
+        "options": [
+          [
+            "So that colour differences are caused by glucose concentration",
+            ""
+          ],
+          [
+            "So that every tube ends up with the same amount of precipitate",
+            "More glucose should still give more precipitate."
+          ],
+          [
+            "So that the glucose stays unreacted until it is measured",
+            "Heating is what makes glucose react."
+          ],
+          [
+            "So that the precipitate settles equally fast in every tube",
+            "Settling speed is not what is being compared."
+          ]
+        ],
+        "answer": 0,
+        "why": "Only the glucose concentration should differ between tubes.",
+        "hints": [
+          "Which one variable is meant to change?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why is the colorimeter set to zero with a blank before the readings?",
+        "options": [
+          [
+            "So that the readings start from the same reference",
+            ""
+          ],
+          [
+            "So that the glucose in each sample reacts completely",
+            "Zeroing changes the instrument, not the reaction."
+          ],
+          [
+            "So that every standard gives an identical absorbance",
+            "The standards should give different readings."
+          ],
+          [
+            "So that the precipitate dissolves before each reading",
+            "Zeroing does not change the contents of a cuvette."
+          ]
+        ],
+        "answer": 0,
+        "why": "The blank sets the reference that all readings are compared with.",
+        "hints": [
+          "What would happen to your readings without a shared starting point?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which variable goes on the x-axis of the calibration curve?",
+        "options": [
+          [
+            "Glucose concentration of the standards",
+            ""
+          ],
+          [
+            "Absorbance measured by the colorimeter",
+            "Absorbance is what you measure, so it goes on the y-axis."
+          ],
+          [
+            "Volume of Benedict’s reagent in each tube",
+            "That volume is kept the same, so it is not plotted."
+          ],
+          [
+            "Temperature of the water bath used to heat",
+            "The temperature is kept the same, so it is not plotted."
+          ]
+        ],
+        "answer": 0,
+        "why": "The independent variable goes on the x-axis.",
+        "hints": [
+          "Which value did you decide before the experiment?"
+        ]
       },
       {
         "label": "Quick check",
@@ -3642,6 +3771,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "sarcomeres-tem"},
     "stepHeadings": [
       "",
       "Parts of a sarcomere",
@@ -3908,6 +4038,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"2": "woodlouse"},
     "stepHeadings": [
       "",
       "Taxis and kinesis",
@@ -4011,7 +4142,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "prompt": "In a choice chamber experiment on humidity, which of these should be kept the same on both sides?",
         "options": [
           [
-            "The temperature and the light level",
+            "The temperature and the light intensity",
             ""
           ],
           [
@@ -4098,7 +4229,7 @@ Object.assign(window.ALevelTeachingFamilies, {
           ],
           [
             "Use more woodlice",
-            "More woodlice improve reliability. They do not show the type of response."
+            "More woodlice make the sample more representative. They do not show the type of response."
           ]
         ],
         "answer": 0,
@@ -4133,7 +4264,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "kind": "number",
         "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
         "answer": 83.3,
-        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. Percentage = ⟦10|12⟧ × 100% = 83.3%.",
+        "why": "Mean = ⟦10 + 11 + 9|3⟧ = 10. So ⟦10|12⟧ × 100% = 83.3%.",
         "hints": [
           "Mean first, then the percentage of 12."
         ],

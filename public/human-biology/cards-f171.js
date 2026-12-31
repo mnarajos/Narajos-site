@@ -36,7 +36,7 @@ window.KeystoneF171Recall = [
 ,
   ["1.1", "Signs, symptoms and risk", [
     ["How does a clinical sign differ from a symptom?", "A sign can be observed or measured. A symptom is experienced and reported."],
-    ["What does a risk factor tell you about disease?", "It is associated with a change in the chance of disease, rather than determining who develops it."],
+    ["What does a risk factor tell you about disease?", "It is associated with a higher chance of disease, rather than determining who develops it."],
     ["What distinguishes an infectious cause from an inherited cause?", "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations."],
     ["What aspects of well-being appear in the WHO definition of health?", "Physical, mental and social well-being. The definition describes complete well-being, not merely the absence of disease or infirmity."],
     ["A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?", "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures."],
@@ -104,7 +104,7 @@ window.KeystoneF171Recall = [
     ["What does an association establish about cause?", "It establishes a relationship in the observed data. Further evidence is needed to infer causation."]
   ]],
   ["5.1.2", "Health data analytics", [
-    ["What is the usual order of a simple health data analytics workflow?", "Collect observations; extract relevant records; transform them into a suitable form; analyse patterns; interpret the findings; report them."],
+    ["Name the six stages of the process of analytics in order, and say what happens at each stage.", "Data collection: raw data are gathered. Interpretation: people work out what the raw data mean. Reporting: the data are set out clearly, for example in a table. Extraction: the data that are needed are taken out. Transformation: the data are cleaned and put into the same format. Analysis: patterns are found."],
     ["Two clinics record the same measurement in different units; some values are blank. What should happen before the values are combined?", "Check the source units and convert valid measurements to a consistent unit. Flag blank values as missing and document how they are handled; do not turn them into zero."],
     ["How do descriptive, diagnostic, predictive and prescriptive analytics differ?", "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. The results do not guarantee a cause or future outcome."],
     ["A fictional clinic has 40 appointment records: 20 confirmed attended, 10 confirmed did not attend and 10 have missing status. Report a finding and a limitation.", "20 of 40 records, or 50%, are confirmed as attended. Ten records have unknown status, so the actual attendance proportion could be higher; they must not all be counted as non-attendance. This summary does not establish why people attended or missed appointments."],

@@ -20,6 +20,8 @@ try {
       await route.fulfill({ response, body: html });
     });
     await page.addInitScript(() => window.name = 'kstest');
+    // Hint wording is under test here, not the 10 s wait: switch the wait off (see hintWait in the app).
+    await page.addInitScript(() => window.__hintWaitOff = true);
     await page.clock.install();
     await page.goto(`${base}/alevel/#lesson-${c.topic}-${c.bank}`);
     const q = await page.evaluate(() => window.__nonemptyHintAudit());

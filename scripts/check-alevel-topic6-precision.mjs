@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -6,7 +7,7 @@ import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
 // Preserve the keyed positions while checking all related variants, not just
 // whichever question the rotating lesson happens to display during a run.
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function questions(start,end){
  const fragment=source.slice(source.indexOf(`{id:"${start}"`),source.indexOf(`{id:"${end}"`));
  assert(fragment.length>0,`${start}: source section exists`);
@@ -62,7 +63,7 @@ assert.doesNotMatch(cardiacKey,/base \(apex\)/);
 const fibres=questions('fibres','homeo');
 const fibrePrompt='A question asks: “Compare structural adaptations of fast and slow skeletal muscle fibres for supplying ATP.” (2 marks) Which answer would score more marks?';
 const fibreComparison=question(fibres,fibrePrompt);
-assert.equal(fibres.length,11);assert.equal(fibres[8],fibreComparison);
+assert.equal(fibres.length,12);assert.equal(fibres[8],fibreComparison);
 assert.equal(fibreComparison.a,0);assert.equal(fibreComparison.a2,0);
 assert.match(fibreComparison.cards[0],/mitochondria.*myoglobin.*glycogen.*phosphocreatine/);
 assert.match(fibreComparison.why,/B describes properties and uses.*does not identify structural adaptations/);
@@ -138,7 +139,7 @@ assert.match(evaluation.why,/does not say whether a placebo group was used/i);
 assert.doesNotMatch(evaluation.opts[0]+' '+evaluation.why,/no group was given|without a placebo group|self-reported.*invalid/i);
 assert.match(evaluation.fb[1],/does not show the toxin caused/i);
 assert.match(evaluation.fb[2],/could reduce pain/i);
-const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar CARDS='));
+const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar MNEM='));
 const beyondKey=beyond.slice(0,beyond.indexOf('\n  qs:['));
 assert.match(beyondKey,/Organophosphates.*inhibit acetylcholinesterase.*hydrolysed more slowly.*can remain available longer.*prolong stimulation/is);
 assert.match(beyondKey,/severe exposure.*can cause.*may lead/is);
@@ -234,21 +235,20 @@ try {
    const practicePath='/alevel/independent-practice/muscle-fibre-evidence/';
    await page.locator(`.lesson-more a[href="${practicePath}"]`).press('Enter');
    await page.waitForURL(base+practicePath);
-   await page.getByRole('heading',{name:'Muscle fibre evidence',exact:true}).waitFor();
-   assert.equal(await page.locator('main details[open]').count(),0);
-   assert.equal(await page.locator('main details').count(),7);
-   for(let number=1;number<=7;number++){
-    const review=page.getByLabel(`Review answer ${number}`,{exact:true});
-    await review.press('Enter');
-    const answer=review.locator('..');
-    assert(await answer.evaluate(el=>el.open));
+   await page.getByRole('heading',{name:'Muscle contraction and fibre types',exact:true}).waitFor();
+   assert.equal(await page.locator('.ip-q').count(),3);
+   assert.equal(await page.locator('main .model-answer').count(),0);
+   for(let number=1;number<=3;number++){
+    const answer=page.locator('#q'+number);
+    await answer.getByRole('button',{name:"I've written my answers",exact:true}).press('Enter');
     if(number===1)assert.match(await answer.innerText(),/25%.*60%/s);
-    if(number===5)assert.match(await answer.innerText(),/62%/);
+    if(number===2)assert.match(await answer.innerText(),/tropomyosin to move[\s\S]*detaches from actin/);
+    if(number===3)assert.match(await answer.innerText(),/62%/);
     await reflows(page);
-    await review.press('Enter');
+    await answer.getByRole('button',{name:number<3?'Continue to Q'+(number+1):'Finish',exact:true}).press('Enter');
    }
    await page.screenshot({path:`/tmp/narajos-muscle-fibre-evidence-${width}.png`,fullPage:true});
-   await page.getByRole('link',{name:'Return to fibre types Learn',exact:true}).press('Enter');
+   await page.goto(`${base}/alevel/#catchup-a6-fibres`);
    await page.waitForURL(`${base}/alevel/#catchup-a6-fibres`);
    // Read the two corrected Learn explanations, and exercise both parts of
    // the existing synapse question with the keyboard at both widths.

@@ -1,0 +1,31 @@
+name: Check GCSE glossary alignment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/assets/vocabulary-school-data.js'
+      - 'public/dictionary/data.json'
+      - 'scripts/check-gcse-glossary-alignment.mjs'
+      - '.github/workflows/gcse-glossary-alignment.yml'
+  pull_request:
+    paths:
+      - 'public/assets/vocabulary-school-data.js'
+      - 'public/dictionary/data.json'
+      - 'scripts/check-gcse-glossary-alignment.mjs'
+      - '.github/workflows/gcse-glossary-alignment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  glossary-alignment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check explicitly mapped GCSE senses
+        run: node scripts/check-gcse-glossary-alignment.mjs

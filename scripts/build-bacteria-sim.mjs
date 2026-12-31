@@ -84,6 +84,8 @@ export function sitePage(course) {
 <script src="/assets/fractions.js"></script>
 <style>${css}</style>
 <link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 ${body}
 <script>

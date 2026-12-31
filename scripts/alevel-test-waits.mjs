@@ -1,6 +1,18 @@
 // Shared waits for the A-level question tests. They wait for the thing the test
 // means (hint box showing, correct feedback showing) and, if the wait times out,
 // say what the page looked like, so a slow CI run is told apart from a real fault.
+//
+// A check that reads hint wording (not hint timing) should switch the 10 s Hint wait off before
+// the page loads: page.addInitScript(() => window.__hintWaitOff = true), alongside window.name = 'kstest'.
+// Jumping a fake clock past the wait and pressing Hint at once failed now and then on CI runners.
+// Checks of the wait itself (for example check-alevel-mixed-memory-return.mjs) leave the wait on.
+//
+// Why the jumps fail (measured on CI, 22 December 2026): with page.clock.install() the clock keeps
+// ticking in real time, and Playwright 1.56.1 can lose a fastForward or runFor that lands while one of
+// those ticks is in flight. The page's Date.now() then falls back by the amount just added. A check of
+// the wait itself should therefore use real time, as check-alevel-mixed-memory-return.mjs does.
+// Playwright 1.57.0 fixed this (its clock no longer moves backwards), so the checks now run on 1.57.0.
+// Do not pin the browser checks below 1.57.0.
 export async function pageState(page) {
   return page.evaluate(() => {
     const q = s => document.querySelector(s);

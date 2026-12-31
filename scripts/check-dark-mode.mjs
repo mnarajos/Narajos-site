@@ -5,20 +5,32 @@ import { readdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import axe from "axe-core";
 import { servePublic } from "./browser-test-site.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 const { server, base } = await servePublic();
+// The last step reached, printed if the run fails, so a CI log says where it stopped.
+let step = "starting";
 let browser;
 try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: "dark", reducedMotion: "reduce" });
+  await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await page.addInitScript(tickAllFlashcardTopics);
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   page.on("dialog", dialog => dialog.accept());
 
+  // locator.isVisible() answers at once and never waits, so it is flaky on a slow runner.
+  // appears() waits a short time for the element and then answers true or false.
+  async function appears(locator, ms = 2000) {
+    return locator.waitFor({ state: "visible", timeout: ms }).then(() => true, () => false);
+  }
   async function open(path) {
+    step = "opening " + path;
     await page.goto(base + path, { waitUntil: "load" });
     await page.addScriptTag({ content: axe.source });
   }
   async function contrast(label) {
+    step = "contrast: " + label;
     const issues = await page.evaluate(async () => (await axe.run({ runOnly: ["color-contrast"] })).violations
       .flatMap(rule => rule.nodes.map(node => ({ target: node.target, detail: node.failureSummary }))));
     assert.deepEqual(issues, [], label + " contrast");
@@ -59,12 +71,12 @@ try {
       await page.locator(".plan-investigation details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
       await contrast(`Planning ${stage} at ${width}px`);
       const next = page.locator('[data-plan-action="next"]');
-      while (await next.isVisible()) {
+      while (await appears(next)) {
         await next.click();
         await contrast(`Planning ${stage} area at ${width}px`);
       }
       const check = page.locator('[data-plan-action="check"]');
-      if (await check.isVisible()) {
+      if (await appears(check)) {
         await check.click();
         await contrast(`Planning ${stage} feedback at ${width}px`);
       }
@@ -76,20 +88,21 @@ try {
     await contrast(`Expanded diagram activity at ${width}px`);
 
     await open("/gcse/#flashcards");
-    await page.getByLabel("Type my answers (optional)").check();
+    await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
     await page.locator('a[href="#cards-b1"]').click();
     await page.locator("#kr-input").fill(await gcseCardTestAnswer(page));
     await page.locator("#kr-reveal").click();
-    assert(await page.locator('[data-learning-feedback="correct"]').isVisible());
+    await page.locator('[data-learning-feedback="correct"]').waitFor({ state: "visible", timeout: 10000 });
     await contrast(`GCSE revealed flashcard at ${width}px`);
     await open("/alevel/#spaced-new");
     await page.locator("#kr-input").fill(await page.locator(".kr-answer").textContent());
     await page.locator("#kr-reveal").click();
-    assert(await page.locator('[data-learning-feedback="correct"]').isVisible());
+    await page.locator('[data-learning-feedback="correct"]').waitFor({ state: "visible", timeout: 10000 });
     await contrast(`A-level revealed flashcard at ${width}px`);
   }
 
   await open("/teacher/");
+  await page.getByRole("button", { name: "Year 9", exact: true }).click(); // a first visit asks for the year group
   await page.getByRole("button", { name: "Do Now", exact: true }).click();
   await page.getByRole("button", { name: "Start Do Now" }).click();
   await contrast("Teacher presentation");
@@ -134,6 +147,9 @@ try {
     }
   }
   console.log(`Dark-mode contrast passed: ${html.length} pages, learning routes, interactive states, both viewport sizes and theme overrides.`);
+} catch (error) {
+  console.error(`Dark-mode check stopped at: ${step}`);
+  throw error;
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));

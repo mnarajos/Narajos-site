@@ -37,10 +37,12 @@
   function parse(raw, expectedUnit = "", question = "") {
     const invalid = {value:NaN, message:"Enter one number" + (expectedUnit ? " in "+expectedUnit : "") + "."};
     const expected = unitKey(expectedUnit);
+    const magnification = (units.get(expected)?.dimension === "magnification" && /magnification/i.test(question)) || (!expected && /(?:what is|calculate|find|determine|work out|give) (?:the )?magnification/i.test(question));
+    const dimensionlessRatio = units.get(expected)?.dimension === "magnification" && !magnification;
     let text = String(raw).trim().replace(/[−–]/g,"-")
       .replace(/([×x*]\s*10)\s*([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_,base,exp)=>base+"^"+exp.normalize("NFKC").replace(/−/g,"-"));
     if (/uncertainty/i.test(question)) text = text.replace(/^(?:±|\+\/-)\s*/,"");
-    if (units.get(expected)?.dimension==="magnification") text = text.replace(/^[×x]\s*/,"");
+    if (magnification || dimensionlessRatio) text = text.replace(/^[×x]\s*/,"");
     // UK grouping. An isolated comma followed by one or two digits is decimal.
     text = text.replace(/^([+-]?[1-9]\d{0,2}(?:,\d{3})+)(?![\d,])/, m=>m.replaceAll(",",""))
       .replace(/^([+-]?\d{1,3}(?:[ \u2009\u202f]\d{3})+)(?!\d)/, m=>m.replace(/\s/g,""));
@@ -54,16 +56,33 @@
       value /= Number(fraction[2]);
       tail = tail.slice(fraction[0].length).trim();
     }
+    if ((magnification || dimensionlessRatio) && /^[×x]$/.test(tail)) tail = "";
     if (tail) {
       const actual = unitKey(tail);
       if (!actual || actual !== expected) {
         const from = units.get(actual), to = units.get(expected);
+        if (expected === "percentagepoints" && from?.dimension === "percentage")
+          return {value:NaN,incompatibleUnit:true,message:"Enter a number in percentage points, without a % sign."};
         if (!from || !to || from.dimension !== to.dimension)
-          return {value:NaN,incompatibleUnit:true,message:expectedUnit ? "Check the unit. This answer is measured in "+expectedUnit+"." : "Enter a value without a unit for this quantity."};
-        value *= from.factor / to.factor;
+          return {value:NaN,incompatibleUnit:true,message:magnification ? "Magnification has no units. Type the number." : dimensionlessRatio ? "This ratio has no units. Type the number." : expectedUnit ? "Check the unit. This answer is measured in "+expectedUnit+"." : "Enter a value without a unit for this quantity."};
+        if (from.factor !== to.factor)
+          return {value:NaN,incompatibleUnit:true,message:"The unit given is "+expectedUnit+". Convert your answer to that unit and type the number."};
       }
     }
     return Number.isFinite(value) ? {value} : invalid;
+  }
+
+  function quantityInfo(unit = "", question = "") {
+    const key = unitKey(unit), dimension = units.get(key)?.dimension;
+    if ((dimension === "magnification" && /magnification/i.test(question)) || (!key && /(?:what is|calculate|find|determine|work out|give) (?:the )?magnification/i.test(question)))
+      return {prefix:"", unit:"", notation:"times (×)", hint:"Magnification has no units. Type the number."};
+    if (dimension === "magnification") return {prefix:"", unit:"", hint:"This ratio has no units. Type the number."};
+    if (!key && /(?:calculate|find|what is|determine|give).{0,35}\bRf\b/i.test(question)) return {prefix:"",unit:"",hint:"Rf has no units. Type the number."};
+    if (!key && /(?:calculate|find|what is|determine|give).{0,35}\bmitotic index\b/i.test(question)) return {prefix:"",unit:"",hint:"Mitotic index has no units. Type the number."};
+    if (/^(?:ratio|frequency|proportion|index|r[fF]|:1)$/.test(key))
+      return {prefix:"", unit:"", hint:(key === "Rf" ? "Rf" : key.charAt(0).toUpperCase() + key.slice(1)) + " has no units. Type the number."};
+    const count = /^(?:cells|bacteria|chromosomes|plants|molecules|flies|copies|codons|bivalents|generations|amino acids|combinations|pups|snails|bases)$/.test(key);
+    return {prefix:"", unit:unit || "", hint:unit && !count ? "Type the number. The unit is given." : "Type the number."};
   }
 
   // Explicit rounding instructions take priority over a broad default tolerance.
@@ -145,5 +164,5 @@
     return parts.join(" · ");
   }
 
-  root.NarajosAssessment = {parse,matches,shellsMatch,bindWrittenDraft,finishWrittenDrafts,recordLessonAnswer,lessonEvidence,evidenceNote};
+  root.NarajosAssessment = {parse,quantityInfo,matches,shellsMatch,bindWrittenDraft,finishWrittenDrafts,recordLessonAnswer,lessonEvidence,evidenceNote};
 })(globalThis);

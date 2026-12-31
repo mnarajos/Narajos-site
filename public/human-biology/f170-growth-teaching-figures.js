@@ -16,8 +16,8 @@
     'In a hypothetical population of four cells, one divides and another dies while two remain. The resulting viable count is still four.',
     'Count before and after. Division and death could balance, but a constant count alone does not prove that this example occurred.');
   const graph = figure('f170-growth-graph',310,
-    'Illustrative log base ten viable counts at time intervals 0 through 6 are 2, 2, 4, 6, 6, 6 and 5.',
-    'Read the log values against time: 0–1 shows lag, 1–3 exponential growth, 3–5 a stationary plateau and 5–6 decline in this example. A plateau does not prove that division and death stopped.');
+    'Illustrative log base ten viable counts every two hours from 0 to 12 hours are 2, 2, 4, 6, 6, 6 and 5.',
+    'Read the log values against time: 0–2 hours shows lag, 2–6 hours exponential growth, 6–10 hours a stationary plateau and 10–12 hours decline in this example. A plateau does not prove that division and death stopped.');
   lesson.explainDiagrams = {...lesson.explainDiagrams,0:[fission,balance]};
   lesson.modelDiagrams = {...lesson.modelDiagrams,0:graph,1:graph,2:[graph,balance]};
 }());

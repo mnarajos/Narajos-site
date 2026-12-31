@@ -40,6 +40,32 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-colorimeter-wavelength | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#how |
 | f173-r-a3-calibration-read | 3 | number | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#curve |
 | f173-r-a3-serial-dilution | 3 | single | produce | C:M R:M A:H S:M | f173/3.5.2.colorimetry#curve |
+| f173-r-a3-aas | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.2.instruments#principles |
+| f173-r-a3-icpms | 3 | single | produce | C:M R:M A:M S:M | f173/3.2.2.instruments#choosing |
+| f173-r-a3-centrifuge | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.centrifugation#steps |
+| f173-r-a3-flow | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.flowcytometry#principle |
+| f173-r-a3-hplc | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.hplc#trace |
+| f173-r-a3-electro | 3 | single | produce | C:M R:M A:M S:M | f173/3.4.electrophoresis#gel |
+| f173-r-a3-biosensor | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.3.biosensors#parts |
+| f173-r-a3-transmission | 3 | single | produce | C:M R:M A:M S:M | f173/3.5.2.colorimetry#cuvette |
+| f173-r-a2-iron-test | 2 | single | produce | C:M R:M A:M S:M | f173/2.3.haematology#counts |
+| f173-r-a2-blood-group-o | 2 | single | produce | C:M R:M A:M S:M | f173/2.3.haematology#typing |
+| f173-r-a2-lawn-plate | 2 | single | produce | C:M R:M A:M S:M | f173/2.4.microbiology#plates |
+| f173-r-a2-qual-quant | 2 | single | produce | C:M R:M A:M S:M | f173/2.5.immunoassays#results |
+| f173-r-a2-assay-false-negative | 2 | single | produce | C:M R:M A:M S:M | f173/2.5.immunoassays#results |
+| f173-r-a3-strip-limit-other | 3 | single | produce | C:M R:M A:M S:M | f173/3.1.strips#other |
+| f173-r-a3-gc-suitable | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#separate |
+| f173-r-a3-lcms-order | 3 | single | produce | C:M R:M A:M S:M | f173/3.3.2.gcms#identify |
+| f173-r-a1-null-hypothesis | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#hypothesis |
+| f173-r-a1-support-not-proof | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#hypothesis |
+| f173-r-a1-contamination-false | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-hazard-risk | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-hazard-symbol | 1 | single | produce | C:M R:M A:M S:M | f173/4.2.skills#method |
+| f173-r-a1-data-continuous | 1 | single | produce | C:M R:M A:M S:M | f173/4.3.recording#types |
+| f173-r-a1-table-precision | 1 | single | produce | C:M R:M A:M S:M | f173/4.3.recording#tables |
+| f173-r-a1-graph-choice | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#errors |
+| f173-r-a1-anomaly-treat | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#errors |
+| f173-r-a1-valid-repeatable | 1 | single | produce | C:M R:M A:M S:M | f173/5.1.errors#terms |
 
 ## Diagrams for the added teaching
 

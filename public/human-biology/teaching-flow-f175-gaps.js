@@ -12,12 +12,17 @@
     fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of the sperm and oocyte membranes, the cortical reaction that blocks additional sperm, and a zygote usually containing 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
     contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; a copper IUD impairs sperm function; emergency pills delay ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
-    causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
+    causes: [fig("f175-fertility-steps", 330, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Each box is a separate thing that can go wrong. Fertility tests look for which one applies.")],
     compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus; gametes may meet in an oviduct. IVF: oocytes mixed with sperm in a dish; a suitable embryo may be transferred to the uterus. ICSI: one sperm injected per oocyte.", "The methods differ in where and how sperm and oocyte are brought together.")]
   };
   const PHOTOS = {
     screening: () => [].concat(window.KeystoneCourseworkPhotos?.ultrasound || []),
-    causes: () => [].concat(window.KeystoneCourseworkPhotos?.sperm || [])
+    causes: () => [].concat(window.KeystoneCourseworkPhotos?.sperm || []),
+    compare: () => [{ src: "/assets/micrographs/hb-icsi-micrograph.webp", width: 720, height: 540, compact: true,
+      source: "https://commons.wikimedia.org/wiki/File:Icsi.JPG", credit: "Ekem, courtesy of RWJMS IVF Laboratory",
+      licence: "Public domain", licenceUrl: "https://commons.wikimedia.org/wiki/File:Icsi.JPG", changes: "Resized and converted to WebP",
+      alt: "A grey microscope view of one large round cell. A wide glass tube on the left holds the cell still. A very fine glass needle enters from the right and reaches the middle of the cell.",
+      caption: "ICSI seen with a microscope. The fine needle on the right injects one sperm into the oocyte. The wider pipette on the left holds the oocyte still." }]
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
@@ -56,7 +61,7 @@
     ]),
     ask("x-cortical", mc("x-cortical", "Link", "Why does the cortical reaction matter after one sperm fuses with the oocyte?", 0,
       "It blocks an additional sperm from contributing another set of chromosomes.",
-      [["It releases enzymes that let the first sperm in.", "That is the acrosome reaction, which happens before fusion."],
+      [["It releases the enzymes that let the first sperm get through the zona.", "That is the acrosome reaction, which happens before fusion."],
        ["It makes the zygote implant immediately.", "Implantation happens days later, as a blastocyst."],
        ["It doubles the chromosomes in the oocyte.", "It prevents extra chromosomes being added by more sperm."]],
       "A second sperm could add another set of chromosomes. Blocking that extra contribution helps maintain the usual number. It cannot correct a chromosome-number error already present in a gamete.",
@@ -104,14 +109,14 @@
   // ------------------------------------------------------------ a3 fertility and infertility
   add("f175/a3", mc => [
     input("causes", "Causes and investigations", [
-      "Infertility can arise at any step. In males, sperm may be few, poorly moving or abnormally shaped. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
+      "Infertility can arise at any step. In males, sperm may be few (low sperm count), poorly moving (sperm immobility) or abnormally shaped (abnormal sperm). A semen analysis measures sperm count, motility (how well the sperm move) and malformation (abnormal shape), and compares each with the normal range. When all three are abnormal together, it is called OAT syndrome (oligoasthenoteratozoospermia): few sperm, poor movement and abnormal shape. In females, ovulation may not happen (anovulation), for example with polycystic ovary syndrome (PCOS), very low body weight or thyroid problems. Oviducts can be blocked after infection. Endometriosis, where tissue like the uterine lining grows outside the uterus, and fibroids in the uterus wall can also reduce fertility.",
       "A history comes first: age, how long the couple has been trying, cycles, past infections, smoking, alcohol and weight. Investigations then look at each step: a semen analysis, blood hormone tests to show whether ovulation has happened, and imaging to check the oviducts and uterus. One test rarely explains everything.",
       "After ovulation, progesterone rises as the corpus luteum develops. Sampling about a week before the expected next period aims to capture that rise. For example, for a regular 35-day cycle this means about day 28. A sample taken on day 21 could miss the rise if ovulation occurs later. One low result, especially in an irregular cycle, cannot establish persistent anovulation.",
       "Where anovulation is the problem, a fertility medicine may stimulate follicle development and ovulation. This can make an oocyte available for fertilisation. It does not remove a blockage that prevents sperm and oocyte from meeting."
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",
-      [["The oviducts must be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
+      [["Both of her oviducts must now be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],
        ["The sperm count is low.", "A woman's progesterone gives no information about sperm."],
        ["She is certainly pregnant.", "Pregnancy keeps progesterone high, not low."]],
       "A low value can suggest ovulation has not occurred. If the expected period date was wrong, the sample may have missed the rise. Timing and cycle history matter.",
@@ -139,7 +144,7 @@
       "In IUI the sperm and oocyte still have to meet in an oviduct, so blocked oviducts prevent it. IVF bypasses them.",
       ["Where do sperm and oocyte meet in IUI?"], "Read the paragraph comparing the methods.")),
     ask("x-denominator", mc("x-denominator", "Evaluate", "Clinic A reports 40% success per embryo transfer and clinic B reports 30% per cycle started. Which conclusion is justified?", 0,
-      "The figures cannot be compared directly because the denominators differ.",
+      "They cannot be compared: each is out of a different total.",
       [["Clinic A is more successful because 40% is larger.", "Per transfer excludes cycles that never reached transfer, so it gives a higher figure."],
        ["Clinic B is more successful because it counts more cycles.", "The denominators differ, so neither can be called better from these figures."],
        ["Both clinics have the same success rate.", "The figures measure different things and cannot be equated."]],

@@ -1,0 +1,38 @@
+name: GCSE question check
+
+# Run by hand, and after a merge that changes GCSE questions. It does not hold up any pull request.
+# See .github/site-health/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/gcse/**'
+      - 'public/assets/gcse-*'
+  pull_request:
+    paths:
+      - '.github/site-health/keystone-questions.mjs'
+      - '.github/site-health/report.mjs'
+      - '.github/workflows/gcse-question-check.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: gcse-question-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  questions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1.57.0
+      - run: node .github/site-health/keystone-questions.mjs gcse
+        env:
+          HOME: /root
+          GITHUB_TOKEN: ${{ github.event_name != 'pull_request' && github.token || '' }}

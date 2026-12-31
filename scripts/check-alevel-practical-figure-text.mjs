@@ -3,14 +3,14 @@
 // as in check-alevel-challenge-figure-text.mjs), nothing may be clipped by the edge of the figure,
 // and no two labels may overlap (VIS-01, docs/diagram-standard.md). The tables are private to each
 // page, so the ids are read from the page source and drawn with the page's own pairHTML/diagHTML.
-// A page is listed in PAGES once its figures meet the rule; add the rest as they are fixed.
+// PAGES holds every practical page that draws its own paired or task figures; add new ones here.
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const MIN_PX = 13.5;
-const PAGES = ['beetroot', 'respiration']; // still to do: glucose-calibration, water-potential, chromatography
+const PAGES = ['beetroot', 'respiration', 'glucose-calibration', 'water-potential', 'chromatography'];
 const EXEMPT = new Map([]); // "page:kind:id" -> written reason
 
 function keys(page, name) {
