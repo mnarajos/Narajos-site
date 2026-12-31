@@ -235,13 +235,13 @@
     model: "An exchange between the positions can give a chromatid T with r. Both variants were already present, so neither needs to change into another allele.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
     hintCue: "Where must an exchange occur to separate the original pair?" });
   X("mapping-compare", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
-    catchup: "1.3.1", type: "written", stem: "Marker U changed combination in 4 of 20 traceable inheritances. Marker V changed in 9 of 100. Which is the better lead for locating the same gene? Explain.",
+    catchup: "1.3.1", type: "written", stem: "Marker U changed combination in 4 of 20 traceable inheritances. Marker V changed in 9 of 100. Justify which marker is the better lead for locating the gene.",
     markPoints: ["U changed in 20% and V in 9% of traceable inheritances.", "V has the smaller proportion, supporting closer linkage in these records."],
     markNotes: [{accept: ["4/20 exceeds 9/100"], notEnough: ["U has only four changes"]}, {accept: ["V is separated less frequently"], notEnough: ["V must cause the trait"]}],
     model: "V is the better lead. Although it had more changes, its proportion was lower: 9%, compared with 20% for U. It stayed with the gene more often.", explain: "V has the smaller proportion, supporting closer linkage in these records.", misconception: "A smaller raw count alone does not show closer linkage.",
     hintCue: "Compare changes per hundred traceable inheritances." });
   X("mapping-causal", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
-    catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Why could it be useful for locating a gene even if the marker has no effect on health?",
+    catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Explain how the marker could help locate the gene even if it has no effect on health.",
     markPoints: ["The marker has a known position and can be inherited alongside a nearby gene.", "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function."],
     markNotes: [{accept: ["its position identifies a chromosome region"], notEnough: ["it cures the condition"]}, {accept: ["the nearby gene could cause the trait"], notEnough: ["the marker must be harmful"]}],
     model: "The marker can act as a signpost. It can travel with a nearby variant that affects health without itself causing the condition.", explain: "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function.", misconception: "Co-inheritance is evidence about position, not proof of a causal effect.",
@@ -253,7 +253,7 @@
     model: "Five out of every hundred traceable inheritances showed separation in this sample. That frequency cannot be read as five bases of DNA.", explain: "The data can indicate relative linkage but do not give a distance in bases.", misconception: "A percentage has no unit of DNA length.",
     hintCue: "What was counted to obtain the percentage?" });
   X("mapping-none", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
-    catchup: "1.3.1", type: "written", stem: "In a small family sample, no changed combinations were recorded for a marker and a gene. Does this establish that they occupy the same position? Explain.",
+    catchup: "1.3.1", type: "written", stem: "In a small family sample, no changed combinations were recorded for a marker and a gene. Assess whether this establishes that the marker and gene occupy the same position.",
     markPoints: ["A small sample can miss a separation that occurs infrequently.", "The result is consistent with close linkage, but additional records could reveal changed combinations."],
     markNotes: [{accept: ["an uncommon exchange may be absent by chance"], notEnough: ["the result is impossible"]}, {accept: ["close but distinct positions remain possible"], notEnough: ["the marker and gene must be identical"]}],
     model: "No separation was observed in these records. A rare exchange between distinct nearby positions could have been missed.", explain: "The result is consistent with close linkage, but additional records could reveal changed combinations.", misconception: "Zero observed events does not establish zero probability.",
@@ -299,7 +299,7 @@
     model: "Activity can improve insulin sensitivity and help control blood glucose. It can reduce risk without changing the alleles inherited from the parents.", explain: "This can help regulate blood glucose even though the inherited risk variants remain.", misconception: "A reduced risk does not guarantee prevention.",
     hintCue: "What can change in body cells without their inherited alleles changing?" });
   X("complex-association", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
-    catchup: "2.3.3", type: "written", stem: "A study finds more cases of a complex condition in families with a history of it. Researchers recorded family history but no information about diet or activity. What limits their explanation?",
+    catchup: "2.3.3", type: "written", stem: "A study finds more cases of a complex condition in families with a history of it. Researchers recorded family history but no information about diet or activity. Explain what limits their interpretation of the family pattern.",
     markPoints: ["Family history captures both shared genetic and environmental influences.", "Without measuring other influences, the study cannot attribute the difference specifically to genes."],
     markNotes: [{accept: ["shared environment as well as genes"], notEnough: ["the study is biased"]}, {accept: ["diet or activity may contribute to the difference"], notEnough: ["family history proves genetic causation"]}],
     model: "The association could reflect inherited variants, shared exposures or both. The records cannot separate their contributions.", explain: "Without measuring other influences, the study cannot attribute the difference specifically to genes.", misconception: "A family association alone is insufficient evidence of a purely inherited cause.",
