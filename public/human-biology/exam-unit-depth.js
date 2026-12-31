@@ -65,7 +65,7 @@ C("f170-cardiac-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "apply
  "The signal to contract spreads quickly", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
  "Cardiac muscle cells do not each need their own nerve to make them contract.", "What must the cells of a heart chamber do at the same time?");
 C("f171-personal-health-data", "f171", 5, "5.3", "5.3", "core",
- "Which item is health data, which needs extra protection, and not only personal data?",
+ "Which item of personal data also reveals something about the person’s health?",
  "A record of a person's diagnosis",
  [["A person's name and home address", "Name and address identify a person but say nothing about their health."], ["A person's email address", "An email address is personal data, not health data."], ["A person's date of birth", "Date of birth is personal data, not health data."]],
  "A diagnosis is information about a person's health, so it is health data.", "Personal data identify a person. Health data are personal data about a person's physical or mental health, and they need extra protection.",
