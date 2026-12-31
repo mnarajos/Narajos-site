@@ -15,6 +15,7 @@
     ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
     ...(source.startsWith("f172/2.1.1.incomplete#") ? {catchup: "2.1.1.incomplete"} : {}),
     ...(source.startsWith("f172/2.2.1.genemutations#") ? {catchup: "2.2.1.genemutations"} : {}),
+    ...(source.startsWith("f172/1.3.2.nationaldata#") ? {catchup: "1.3.2.nationaldata"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -464,13 +465,61 @@
      ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
      ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
+  X("population-percentage", "1.3.2", "core", "produce", "f172/1.3.2.nationaldata#compare", "C:L R:M A:L S:M", {
+    type:"number",stem:"In a fictional sample of 60 volunteers, 15 have blood group B. Calculate the percentage of volunteers with group B.",
+    correct:25,tolerance:0,answerUnit:"%",model:"25%",explain:"15 ÷ 60 × 100 = 25%. The denominator is everyone in the sample.",misconception:"15 is a count. The percentage also depends on the group total.",hintCue:"How many volunteers could have been counted?" });
+  X("population-gap", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"number",stem:"In fictional data, 18 of 90 local participants and 120 of 800 survey participants have group O blood. By how many percentage points is the local proportion higher?",
+    correct:5,tolerance:0,answerUnit:"percentage points",model:"5 percentage points",explain:"18 ÷ 90 = 20%. The survey proportion is 120 ÷ 800 = 15%. Subtracting gives 5 percentage points.",misconception:"The bigger survey can have a larger count but a smaller proportion.",hintCue:"Convert each count using its own denominator." });
+  X("population-spread", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two groups both have a mean height of 168 cm. Heights range from 158 to 178 cm in A and 149 to 187 cm in B. Compare what the mean and range show.",
+    markPoints:["The groups have the same average height.", "B has a wider range (38 cm compared with 20 cm), so its extremes are farther apart."],
+    markNotes:[{accept:["equal means"],notEnough:["everyone has the same height"]},{accept:["B spans 18 cm more"],notEnough:["everyone in B is taller"]}],
+    model:"The averages are the same. B spans 38 cm and A spans 20 cm, so the extreme heights are farther apart in B.",
+    explain:"A mean summarises the centre. The range uses only the two extremes.",misconception:"Equal means do not imply equal variation.",hintCue:"Compare maximum minus minimum in each group." });
+  X("population-sampling", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"An athletics club recruits 200 of its members for a height survey. Explain why recruiting another 200 from the same club may still give a poor estimate for all local teenagers.",
+    markPoints:["Club members may differ systematically from teenagers who do not join.", "Increasing the number of club members still leaves non-members unrepresented."],
+    markNotes:[{accept:["volunteers come from a selected group"],notEnough:["200 is small without addressing selection"]},{accept:["a broader sampling frame is needed"],notEnough:["double the sample"]}],
+    model:"The club represents a selected group of teenagers. A larger club sample may give a more stable club average, but still leaves out teenagers who are not members.",
+    explain:"Sample size and who gets included affect different aspects of a comparison.",misconception:"A large sample can still be unrepresentative.",hintCue:"Who has no chance to take part?" });
+  X("population-method", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A local group measured height in shoes. The comparison survey measured barefoot. Explain the likely effect on the comparison and describe how to make the measurements comparable.",
+    markPoints:["Shoes can increase the local readings relative to barefoot readings.", "Measure the local group barefoot using the same height protocol as the survey."],
+    markNotes:[{accept:["the local mean may be inflated"],notEnough:["there is human error"]},{accept:["repeat both groups under matched conditions"],notEnough:["subtract an assumed shoe height"]}],
+    model:"Shoe soles add height, which could make the local mean appear higher. Measure the local group barefoot using the survey method before comparing the means.",
+    explain:"A method difference can imitate a difference between populations.",misconception:"Measuring more people in shoes does not remove the method difference.",hintCue:"Which change affects the recorded value without changing the person's height?" });
+  X("population-age-mix", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two school surveys find the same mean height within each age band. Older pupils are taller on average. School B includes a larger proportion of older pupils. Explain why B could have a higher overall mean.",
+    markPoints:["Older pupils contribute higher measurements on average.", "Their greater share gives those measurements more weight in B's overall mean."],
+    markNotes:[{accept:["the taller age band has higher values"],notEnough:["B has more pupils overall"]},{accept:["age composition changes the combined mean"],notEnough:["B pupils must be taller at each age"]}],
+    model:"A larger fraction of B's measurements comes from the taller age band. This can raise B's overall mean even when the schools have identical means within each band.",
+    explain:"Compare age-specific data before interpreting an overall difference.",misconception:"An overall difference need not appear within each age band.",hintCue:"Which pupils contribute a larger share of B's readings?" });
+  X("population-cause", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A survey reports different mean heights for two self-reported ethnic groups. Explain why this comparison alone cannot establish that inherited differences caused the gap.",
+    markPoints:["The means describe the measured groups without separating genetic and environmental influences.", "A relevant difference such as age composition or childhood nutrition could contribute."],
+    markNotes:[{accept:["ethnicity is not a measurement of the genes affecting height"],notEnough:["the groups have different labels"]},{accept:["different recruitment could change who was included"],notEnough:["it must be diet"]}],
+    model:"The labels describe how people identified themselves. The comparison did not isolate inherited influences. For example, differences in childhood nutrition could also affect height.",
+    explain:"A plausible alternative can limit a causal claim without itself being proven.",misconception:"A group average cannot identify the cause of an individual person's height.",hintCue:"What influences on growth did the comparison leave unmeasured?" });
+  X("population-summary", "1.3.2", "core", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:L A:M S:M", {
+    type:"written",stem:"Describe how to summarise ABO blood groups for comparison between two samples of unequal size.",
+    markPoints:["Count people in each blood group separately within each sample.", "Divide by the total for that sample and report proportions or percentages."],
+    markNotes:[{accept:["tabulate frequencies by category"],notEnough:["calculate a mean blood group"]},{accept:["use relative frequencies for each sample"],notEnough:["compare raw counts alone"]}],
+    model:"Count A, B, AB and O in each sample. Express each count as a percentage of its own sample total so that the two distributions can be compared.",
+    explain:"The blood-group labels are categories without a numerical scale.",misconception:"Giving each category a number would not make an average biologically meaningful.",hintCue:"How can you account for different numbers of participants?" });
+  X("population-individual", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A national survey reports a mean height of 166 cm for an age group. Explain whether a student of that age who is 171 cm tall must have an unusual height.",
+    markPoints:["The student is above the group mean.", "The spread or distribution is needed to judge how common 171 cm is."],
+    markNotes:[{accept:["5 cm above average"],notEnough:["above average therefore unusual"]},{accept:["a percentile or frequency distribution would help"],notEnough:["measure the same student again"]}],
+    model:"The student is 5 cm above the mean. That difference could be common or rare. The mean alone gives no information about how many people have heights around 171 cm.",
+    explain:"An average is not an upper limit.",misconception:"A value can differ from the mean and still be common.",hintCue:"Which information about variation is missing?" });
   S("a1-national-limits", "1.3.2", "apply", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M",
     "A sixth-form class compares its mean height with a national average. Which is a limit of the comparison?",
     [["Age, sex and ethnicity of the class may differ from the national group", ""],
      ["National statistics are always wrong for small groups", "National data are useful, but they may not match the group being studied."],
      ["Height is never affected by environment", "Environment, such as diet, can affect height."],
      ["A larger national sample makes the class result invalid", "A large national sample is a strength; the issue is whether the groups are comparable."]],
-    "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
+    "Check which groups contributed to each mean and whether the measurements are comparable. The two means alone do not establish a cause.", "Is the class like the national group?");
 
   // ---- Genetics gaps (2.1.2, 2.2, 2.3.1), added 21 Dec
   X("cross-gametes", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#square", "C:M R:M A:M S:M", {
