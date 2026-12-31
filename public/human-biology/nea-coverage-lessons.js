@@ -162,15 +162,15 @@
           "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be calculated, and checked, without the anomaly.", "What could you not see from the mean alone?"]
       ] },
     { k: "f173/5.1.errors", p: "a1", t: "How are anomalies and errors recognised?",
-      g: "Tell an anomalous result, a measurement error and a systematic error apart, and use the terms repeatable, accurate and valid.",
-      h: ["An anomaly does not fit the pattern; it is left out of the mean.", "A systematic error shifts every reading the same way.", "Repeatable: repeats agree. Accurate: close to the true value. Valid: measures what was intended."],
+      g: "Distinguish an anomalous result, random error and systematic error, and use the terms repeatable, accurate and valid.",
+      h: ["Investigate an unexpected result. Record the reason for any exclusion.", "A systematic error shifts every reading the same way.", "Repeatable: repeats agree. Accurate: close to the true value. Valid: measures what was intended."],
       s: [
         ["i", "errors", "Anomalies and two kinds of error", [
-          "Raw data are processed so that patterns can be seen, for example by calculating a mean or plotting a graph. An anomalous result is one that does not fit the pattern of the others. It stays in the table, but it is usually left out of the mean, and the measurement is repeated if possible.",
-          "A measurement error makes readings scatter above and below the true value, so repeats and a mean reduce its effect. A systematic error shifts every reading in the same direction, for example a balance that was not set to zero. Repeats do not remove it; calibrating the equipment does."]],
+          "Raw data are processed so that patterns can be seen, for example by calculating a mean or plotting a graph. An anomalous result is one that does not fit the pattern of the others. Keep the original reading, check the method and repeat if possible. For example, if liquid spilled during one measurement, record the spill and explain why that value is unsuitable for the mean.",
+          "Random error makes readings scatter unpredictably. The mean of independent repeats can reduce its effect. A systematic error shifts every reading in the same direction, for example a balance that was not set to zero. Taking more repeats cannot correct that offset. Check against a reference and correct the cause before measuring again."]],
         ["c", "anomaly", "Three titres are 12.4, 12.5 and 15.9 cm³. What should be done with 15.9?", "Treat it as anomalous and repeat.",
-          [["Include it in the mean as usual.", "It does not fit the other two, so it would distort the mean."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
-          "15.9 does not fit the pattern. It stays in the table but is left out of the mean.", "Which reading does not fit?"],
+          [["Include it in the mean as usual.", "Check the unexpected reading before deciding how to use it."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
+          "Keep 15.9 in the table. Check the method and repeat the titration before deciding which readings to use.", "Which reading does not fit?"],
         ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
           [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
