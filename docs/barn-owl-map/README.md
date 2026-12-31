@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game. Section 16 is the agreed words for the parts of the game. Section 17 is round 3 of the prototype, built that evening. Section 18 is the owner's feedback later that evening on stepping, the vole pictures and lone owls.
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game. Section 16 is the agreed words for the parts of the game. Section 17 is round 3 of the prototype, built that evening. Section 18 is the owner's feedback later that evening on stepping, the vole pictures and lone owls. Section 19 is what followed when a first player could not tell what to do: one instruction and one button at a time, a softer call, and Claude's views on the map of Hugglescote and on an opening film.
 
 ## 1. What is in this folder
 
@@ -99,6 +99,8 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 ## 5. The prototype
 
 `prototype.html` tests one idea: that the map can be the game board. It is in plain shapes on purpose.
+
+**Read sections 17 to 19 with this one.** This section describes rounds 1 and 2 as they stood on the afternoon of 31 December. Later the same day the prototype gained a third round (17), one button and arrows for voles (18), and one instruction at a time with a softer call (19). Where they differ from this section, they are the current state.
 
 **Since 31 December 2026 the prototype plays on land B** (owner: "Go with leans", after the probe in section 6). Both barns stand side by side in the south-west corner, so 16 of the 25 squares start hatched as too far. Round 1 is unchanged apart from the land. Round 2 starts with two meadows by the barns and four in the north-east that no barn can reach, and the student places three nest boxes; goal, four pairs. The figures in section 6 for "the first land" describe the earlier version and are still reproduced by `board-numbers.mjs`; the land B figures come from `--land-b`. The model's own list of barns is untouched: the game passes its two barns to the model as the starting nest sites.
 
@@ -674,3 +676,115 @@ So a board that takes no meadow always keeps its five pairs, however close the h
 **A point against the site's guidance, recorded.** `docs/visual-learning-guidance.md` asks for animations "readable on a phone, on a loop, without sound". The screech carries no information, so the round reads the same without it.
 
 **Checked** by script at 390 by 844, 360 by 640 and 320 by 568 (dark): one button before the years and none during them; a tap pauses and the year stays for at least two seconds; year 3 is reached 2.8 seconds after the press; all three rounds reach their verdict; no errors, no sideways scrolling. The model is unchanged (500 runs against the live page's model, 0 differences). Not checked: the sound, a physical phone, a screen reader, students.
+
+## 19. A first player could not tell what to do: one step at a time (31 December 2026, 23:21)
+
+### 19.1 What the owner said
+
+"Adversarial approach to improve. Focus on our game design principles particularly cognitive load and making the game buttons more straight forward. I got matt to try it out and he found it so hard to know what he had to be doing at any point."
+
+In the same message he asked what had happened to the simplified map of Hugglescote and its surroundings (19.7); said the screech "sounds realistic. But also unpleasant sounding" and asked whether there is another barn owl call; said he did not like the "Sound on" button, because "There is literally a well known mute/unmute button"; suggested a sound "every time the populations increase"; said "There will never be a classroom of 30 phones. They will be doing this on their own."; and asked whether a short opening video with little text would help (19.8).
+
+Matt is the first person other than the owner and Claude to play the prototype. His difficulty is the finding. Nothing else is known about how he played.
+
+Section 18 describes the screech at the start of the years, the "Sound on" button and the pause hint in the bar as they were at 21:10. This section replaces all three.
+
+### 19.2 The attack: what a first player met
+
+Claude played round 1 as a first player on a screen of 390 by 844 and wrote down, at each moment, what the screen told the player to do and which button was lit.
+
+| Moment | What was on the screen | Fault |
+| --- | --- | --- |
+| Every screen | In the header: "Sound on", "1", "2", "3" | Four controls before any content. The numbers have no word. "Sound on" can be read as a state or as an action. |
+| Reading | Facts, a limit, "Begin" | Nothing says what the player is there to do. |
+| One meadow placed | The bottom button, "10 years later", turns solid green | It invites a press with three meadows still in hand. |
+| All four placed | "Tap a meadow to take it back. You have no meadows left." | At the moment to go on, the instruction says how to go back. The button looks as it did after one meadow. |
+| The years pass | A year label on the map, a caption, a graph, and "Tap the map to pause." in the bar | Four places carry words. |
+| After a miss | "Not yet", the pairs, a comparison, a fold. The same solid button, "10 years later" | No reason is given: that waited for a second miss (owner decision 7). Pressing the button runs the same land and gives the same result, so the one lit button leads nowhere. |
+| After a miss | Sixteen squares are hatched, with a line in the legend | Nothing ties the hatching to the result. |
+| After any run | "Next round" in the verdict, "10 years later" in the bar, "Watch again", and four folds | Two places to look for the next step, and seven things to press. |
+| Round 3, a tap far from the village | "New houses must join the village. Choose a square beside it.", under a legend of five lines | The squares that are allowed are not shown, and the answer is far from the tap. |
+
+In short: the screen always showed a button that could be pressed, and at three moments pressing it was the wrong thing to do: before any piece was placed, with pieces still in hand, and after a miss.
+
+### 19.3 The rule now: one thing to do at a time
+
+1. **Two lines joined to the top of the map always say the one thing to do now.** They are the only place an instruction appears.
+2. **At most one green button, at the bottom, and only when pressing it is the next step.**
+3. **A tap that cannot be done is answered in those two lines**, in the warning colour, where the eye already is.
+4. **The verdict gives its reason the first time.**
+
+| Moment | The two lines | The button |
+| --- | --- | --- |
+| Reading | (none: the round's words, a picture, and "Your job: ...") | Begin |
+| Placing | "Tap a square to plant a meadow." / "You have 4 meadows left." with the pieces drawn | none |
+| All pieces placed | "All 4 meadows are planted." / "Now press “10 years later”." | 10 years later |
+| The years pass | "Year 3: 0 pairs" / "Tap the map to pause." | none |
+| Goal met | "Goal met." / "Press “Next round”." | Next round |
+| Not yet | "Try again: move a meadow." / "Tap a meadow to pick it up." | none, until a piece has moved |
+
+What follows from the rule:
+
+- **No button until every piece is on the map**, in every round. Rounds 1 and 2 used to run with fewer.
+- **The same land is never run twice.** If the pieces go back where they were, the last verdict returns.
+- **The reason comes with the first verdict**, not the second: "Why: 4 meadows are too far from any nest. Owls hunt up to 2 km from their nest: 2 squares." A win has a reason too: "Why: Every meadow is within 2 km of a nest, so the owls can hunt its voles." This changes owner decision 7, which gave the reason after a second miss. It does not change his comment of 31 December: nothing says which squares are too far before the first ten years have run.
+- **The year label moved from the map into the two lines**, so the map carries only owls and pieces while the years pass.
+- **In round 3 the squares that can take houses are marked** with a green outline, and the instruction reads "Tap a marked square to build houses."
+
+### 19.4 Other changes
+
+- **The reading screen says what the player is there to do**: "Your job: plant the 4 meadows where the owls can use them." (round 2: "put up the 3 nest boxes where more pairs can live."; round 3: "fit them in without losing a pair of owls."). Round 1's reading screen is now 63 words; it was 55.
+- **The header is the title and the mute button.** The round buttons moved under the game, after the word "Round". The round's heading reads "Round 1 of 3: food".
+- **After a win there were six things to press in the round; now there are three**: the one button, "Watch again", and one fold, "More about these ten years", which holds how sure the result is and what happened to the owls. The fold "About this round" has gone. "The land after a typical 10 years." became "The land after 10 years."; the fold says what "typical" means.
+- **The legend in round 3 has three lines**, not five. The pieces are named on the reading screen and in the two lines.
+
+### 19.5 Sound
+
+- **Other calls.** Barn owls do not hoot. Besides the screech, sources describe: the young calling for food, likened to snoring, a repeated "shshsh" (Barn Owl Trust, *Barn Owl Conservation Handbook*; British Trust for Ornithology, <https://static.bto.org/node/77829/all>); chirrups and twitters; hisses; and a quiet purring call by which a male attracts a female (a student review of the literature at Vassar College, <https://pages.vassar.edu/sensoryecology/?p=1180>, to be checked against a primary source before any wording on the website relies on it).
+- **In the game now.** The screech is no longer played. When the land gains a pair from one year to the next, the page plays a chirrup: six short, soft squeaks. Sound is a sign that something happened, as movement is (principle 4).
+- **The owner chooses by ear.** A separate private page plays four calls made by the page: chirrup, purr, snore and screech. Claude cannot hear them. Rendered without a speaker and measured: chirrup, six bursts in 0.6 seconds around 4 kHz; purr, 0.75 seconds around 2 kHz with a flutter; snore, two bursts of half a second around 5 kHz; screech, 1.2 seconds around 3 kHz. None clips. That shows they are what was intended, not that they sound like an owl.
+- **The mute button is the usual speaker picture, with no word.** This is an exception, at the owner's request, to his decision that a symbol always has a short word beside it. Its name for a screen reader is "Mute sound".
+- **Sound is on at first.** The owner: students do this on their own, never as a class of thirty phones.
+- The site's guidance asks for animations that read without sound. Nothing in the round depends on the call.
+
+### 19.6 Left as they are, with the reason
+
+- **The rows for voles and winters in the graph.** They are two more ideas in a round about food within reach. The owner asked for the vole arrows two hours earlier, so they stay. The other option is to move both rows into the fold.
+- **On phones 360 pixels wide or less, the two lines are three or four while pieces are still in hand**, because "You have 4 meadows left." and its four pictures do not fit one line. The map keeps its place under the finger when the lines change.
+- **At 320 by 568 the "Your job" sentence is under the Begin button** until the page is scrolled.
+- **The live page.** It still has "Run 10 years", "Next year", "Play", "Skip" and voles drawn as voles. It follows once the owner and a first player are content with the prototype.
+- **The student test script** still describes stepping through the years.
+
+### 19.7 The simplified map of Hugglescote
+
+**Where it is.** On the live page, in Level 1, under "Map of the land": Coalville, Ravenstone, Hugglescote, Donington le Heath, Ellistown, Ibstock, Sence Valley and the River Sence, in roughly their real places on a square 5 km across. The artwork trial also has the map at dusk. The prototype's board never had it: it was built in plain squares to test the rules first (section 5), and its barns are made up. The owner's decision of 29 December stands: real place names on a simplified map centred on Hugglescote.
+
+**Options, not built.**
+
+- **A (Claude's lean): the map is the board.** The 25 squares are drawn on the simplified map. A square that is mostly town cannot be planted; farmland can. The village that grows in round 3 is Hugglescote, growing towards Ellistown, as it really is. The barns stay made up. Cost: the three rounds' lands are laid out again on the real ground and their figures worked out again (sections 6 and 17).
+- **B: the board stays plain, and the map appears once**, in an opening picture that closes in on the board.
+- **C: names only.** The neighbours' names are written at the edges of the plain board.
+
+A blank board of 25 like squares is part of why a first player does not know where to tap. Real ground would give the squares differences that mean something.
+
+### 19.8 Would a short opening film help?
+
+**Claude's view: yes for understanding, no for knowing what to do next, so it should not be relied on for that.**
+
+- **For:** people learn more from a lesson when they already know the names and features of its main parts. Mayer reports this in five tests of five, with a median effect size of 0.85 (*Multimedia Learning*, the pre-training principle, <https://www.cambridge.org/core/product/identifier/CBO9780511811678A018/type/BOOK_PART>). Here the parts are few: rough grass, the field vole, the barn owl, the nest, and how far an owl hunts. A film could show them with almost no words and replace the 63 words of the reading screen.
+- **Against relying on it:** in a study of over 45,000 players of three games, tutorials raised play time by up to 29% in the most complex game and made no significant difference in the two simpler ones, and the authors suggest tutorials may not be justified where the rules can be found by trying (Andersen and others 2012, <https://grail.cs.washington.edu/projects/game-abtesting/chi2012/>). What a first player needs at each moment has to be on the screen at that moment. Section 19.3 is the answer to that.
+- **Conditions if it is made:** about fifteen seconds in three scenes, since what an animation shows and takes away has to be held in mind (the transient information effect, one of five strategies in a 2021 review, <https://pmc.ncbi.nlm.nih.gov/articles/PMC7940870>); drawn with the game's own pictures, so that the owl, vole, grass and barn in the film are the ones on the board; its last picture is the board itself, ready for the first tap; it can be skipped; it reads without sound.
+
+**Options.** A (Claude's lean): an opening drawn in the page, in three scenes, replacing the reading screen of round 1 only. B: no film; keep the reading screen. C: a separate video file above the game, which is slower to load and cannot end on the board.
+
+### 19.9 A comment the owner had not sent to Claude
+
+On the food chain picture the owner had written, at 21:56: "Can i check this is actually the proper food chain too? Because all the paragraph says is that the field voles live in the tall, rough grass, which is different from saying that the field voles actually eat it." He had not sent the thread to Claude, so nothing was changed for it and no reply was posted in it. The answer, given to him in the chat: it is a proper food chain. Grass is the field vole's major food (Mammal Society, <https://mammal.org.uk/british-mammals/field-vole>). His sentence says only that voles live in the grass. Options put to him: leave the sentence and let the picture say it, or write "which live in and eat tall, rough grass".
+
+### 19.10 What was checked
+
+- All three rounds played by script by touch at 390 by 844, 360 by 640 (dark) and 320 by 568, with 19 checks at each size: one button on the reading screen; none while placing; one when every piece is placed; none while the years pass; none after a miss until a piece moves; "Next round" after a win; the same land brings back the same verdict; a wrong tap is answered in the two lines; three squares marked for the first houses in round 3; no errors; no sideways scrolling.
+- By keyboard with motion reduced: Begin, the map by arrow keys, the button, the verdict at once, and each change announced.
+- No target smaller than 44 pixels. The two lines are two lines at 390 wide in every state.
+- The model is unchanged: 500 runs against the live page's model, 0 differences, and `board-numbers.mjs --land-b` gives the same figures.
+- Not checked: the sounds by ear, a physical phone, a screen reader, Firefox, Safari, and any player other than Claude. The scripts are not in the repository.
