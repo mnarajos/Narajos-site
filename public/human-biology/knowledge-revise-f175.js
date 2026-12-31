@@ -88,9 +88,15 @@
     type: "sort", stem: "Sort each test into screening or diagnosis.", groups: ["Screening", "Diagnostic"],
     rows: [["Nuchal translucency measurement", 0], ["Amniocentesis", 1], ["Blood test combined with a scan", 0], ["Chorionic villus sampling", 1]],
     model: "Screening: nuchal translucency and the combined blood test. Diagnostic: amniocentesis and CVS.",
-    explain: "Screening estimates a chance; diagnostic tests sample cells from the pregnancy to give a definite answer.",
+    explain: "Screening estimates the chance of a condition. A laboratory can test a sample from CVS or amniocentesis for the specific condition in question.",
     misconception: "A screening result is not a diagnosis.",
     hintCue: "Which tests take cells from the pregnancy?" });
+  X("a2-screen-followup", "2.3", "apply", "produce", "f175/a2#screening", "C:M R:M A:M S:M", {
+    type: "written", stem: "A blood test and a nuchal translucency scan together give a higher-chance result for Down syndrome. Explain what this result tells the patient and what testing a chorionic villus sample could add.",
+    markPoints: ["The combined result estimates a higher chance of Down syndrome. It cannot confirm the condition.", "The laboratory can examine chromosomes in the placental sample for an extra copy of chromosome 21."],
+    markNotes: [{accept:["the condition is more likely but remains uncertain"],notEnough:["the scan proves the baby has Down syndrome"]},{accept:["testing placental cells can provide diagnostic evidence for Down syndrome"],notEnough:["another test gives more information"]}],
+    model: "The screening result raises the estimated chance of Down syndrome. If the patient chooses sampling, the laboratory can examine chromosomes from placental cells for an extra copy of chromosome 21.",
+    explain: "Link the chance estimate to the screen and the chromosome evidence to the sample.", misconception: "A higher-chance result alone cannot establish a diagnosis.", hintCue: "What can the laboratory examine directly in the sample?" });
   S("a2-risk", "2.3", "apply", "produce", "f175/a2#screening", "C:M R:M A:H S:M",
     "Why are diagnostic tests such as amniocentesis offered rather than given to everyone?",
     [["They carry a small risk of miscarriage", ""],
