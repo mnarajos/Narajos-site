@@ -122,6 +122,31 @@
      ["The placenta keeps working after birth", "The placenta is delivered after birth."],
      ["Babies born early cannot have a heartbeat", "Premature babies have a heartbeat."]],
     "Lungs mature late in pregnancy, so babies born early often need breathing support.", "Which organ matures late?");
+  X("a2-location", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two early ultrasound reports describe an empty uterus. Report A also shows an embryo in an oviduct. Report B shows no embryo anywhere. Explain which report establishes a tubal pregnancy.",
+    markPoints: ["A locates the embryo in an oviduct, outside the uterine cavity.", "B does not establish a location. An early pregnancy may be too small to see."],
+    markNotes: [{accept:["A shows implantation in the tube"],notEnough:["A is abnormal"]},{accept:["the location in B is unknown"],notEnough:["B proves there is no pregnancy"]}],
+    model: "Report A shows where the embryo has implanted. It is in the oviduct. In B the pregnancy has not been located, so an empty uterus alone cannot establish tubal implantation.",
+    explain: "Use the positive finding that locates the embryo.", misconception: "An empty uterus can have more than one explanation.", hintCue: "Which report gives direct evidence of location?" });
+  // NICE NG3 recommendation 1.2.8, 75 g two-hour oral glucose tolerance test.
+  X("a2-glucose-results", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M", {
+    type: "written", stem: "A pregnancy glucose tolerance test uses thresholds of 5.6 mmol/L fasting and 7.8 mmol/L two hours after a glucose drink. Meeting either threshold identifies gestational diabetes. The results are 5.2 and 8.4 mmol/L respectively. Explain what they show.",
+    markPoints: ["The fasting value of 5.2 is below 5.6 mmol/L.", "The two-hour value of 8.4 exceeds 7.8 mmol/L, so the results meet the stated criterion for gestational diabetes."],
+    markNotes: [{accept:["fasting glucose is below its threshold"],notEnough:["both results are raised"]},{accept:["the two-hour result alone meets the criterion"],notEnough:["glucose rose after the drink"]}],
+    model: "The fasting result is below its threshold. At two hours, 8.4 mmol/L exceeds the threshold of 7.8 mmol/L. This meets the test criterion for gestational diabetes even though the fasting result was lower.",
+    explain: "Compare each measurement with its own threshold.", misconception: "A rise after the drink alone does not establish gestational diabetes.", hintCue: "Which measurement crosses the threshold for its sampling time?" });
+  X("a2-twin-growth", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M", {
+    type: "written", stem: "At 28 weeks, twins have estimated weights of 1.1 and 1.0 kg. At 32 weeks, the estimates are 1.8 and 1.1 kg in the same order. Explain why the team tracks each baby separately.",
+    markPoints: ["The first estimate rose by 0.7 kg and the second by only 0.1 kg.", "A combined gain hides this difference. Individual measurements can flag a baby whose growth needs further assessment."],
+    markNotes: [{accept:["the first baby gained much more than the second"],notEnough:["the twins gained weight"]},{accept:["a rising total can hide slower growth in one twin"],notEnough:["the smaller baby definitely has a disorder"]}],
+    model: "The first estimate rose by 0.7 kg, while the second rose by 0.1 kg. Their total increased, but that hides how little the second estimate changed. Tracking each baby lets the team investigate the difference.",
+    explain: "Compare each baby with its own earlier estimate.", misconception: "These estimates flag a difference. They do not show its cause.", hintCue: "How much did each estimate change between scans?" });
+  X("a2-preterm-warmth", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M", {
+    type: "written", stem: "A baby is born at 32 weeks with little fat under the skin. Explain why the team monitors the baby’s temperature even when breathing is stable.",
+    markPoints: ["The baby was born prematurely and has less insulation under the skin.", "Heat can be lost more readily, so monitoring can detect a falling temperature."],
+    markNotes: [{accept:["less fat reduces insulation"],notEnough:["the baby is small"]},{accept:["temperature checks show whether the baby stays warm"],notEnough:["the lungs are immature"]}],
+    model: "The baby was born before 37 completed weeks. The thin fat layer provides little insulation, so the baby can lose heat readily. Temperature checks can pick up cooling even if the baby is breathing well.",
+    explain: "Connect the finding about fat to the reason for monitoring.", misconception: "Stable breathing gives no measurement of body temperature.", hintCue: "How does fat under the skin affect heat loss?" });
   // Independent interpretation of evidence for pre-eclampsia, OCR F175 §2.4.
   X("pe-renal", "2.4", "core", "produce", "f175/2.4#pressure", "C:L R:M A:L S:L", {
     catchup: "2.4", type: "short", stem: "Which maternal organs normally keep most large proteins out of the urine?",
