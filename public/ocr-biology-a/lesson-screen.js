@@ -144,14 +144,14 @@
   /* Practicals and maths skills that the AQA lesson links to and this page's own HTML does not. */
   const slug = page.replace('/ocr-biology-a/', '').replace(/\/$/, '');
   const LINKS = {
-    'cells/microscopy': [['maths', 'magu', 'Magnification and units']],
+    'cells/microscopy': [['practice', '/ocr-biology-a/independent-practice/microscopy/', 'Microscope calculations'], ['maths', 'magu', 'Magnification and units']],
     'module2/tests': [['maths', 'dil', 'Dilution series']],
     'module2/chromatography': [['maths', 'rf', 'Rf values']],
     'module2/nucleic': [['practical', '/ocr-biology-a/module2/nucleic/extraction/', 'DNA extraction'], ['maths', 'basefreq', 'Base frequencies in DNA']],
     'module2/atp': [['practice', '/ocr-biology-a/module2/active/practice/#kidney', 'ATP use in active transport']],
     'module2/enzyme-factors': [['maths', 'arate', 'Rates from enzyme results']],
     'module2/enzyme-inhibitors': [['maths', 'perr', 'Uncertainty and percentage error']],
-    'module2/osmosis': [['maths', 'pct', 'Percentage change in mass']],
+    'module2/osmosis': [['maths', 'pct', 'Percentage change in mass'], ['exam', '/ocr-biology-a/exam-skills/#water-potential', 'Water potential']],
     'module2/model-cell': [['maths', 'savc', 'Surface area to volume ratio']],
     'module2/mitindex': [['maths', 'mitidx', 'Mitotic index']],
     'module2/meiosis': [['maths', 'chromo', 'Chromosome numbers in mitosis and meiosis']],
@@ -162,7 +162,7 @@
     if ([...list.children].some(other => other.getAttribute('href') === target)) return;
     link.className = 'ocr-more-link';
     link.dataset.kind = kind;
-    link.innerHTML = svg(kind, 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">' + {maths: 'Maths skill: ', practical: 'Practical: ', practice: 'Independent practice: '}[kind] + '</span>';
+    link.innerHTML = svg(kind, 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">' + {maths: 'Maths skill: ', practical: 'Practical: ', practice: 'Independent practice: ', exam: 'Exam skill: '}[kind] + '</span>';
     link.append(name);
     list.append(link);
     if (!more.isConnected) nav.after(more);

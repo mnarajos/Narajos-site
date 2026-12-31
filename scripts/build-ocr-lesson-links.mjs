@@ -4,8 +4,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const file='public/ocr-biology-a/lesson-links.js',{server,base}=await servePublic();let browser;
-const ORDER=['video','practice','practical','simulation','maths','challenge'];
-const LABELS={video:'Video',practice:'Independent practice',practical:'Practical',simulation:'Simulation',maths:'Maths skill',challenge:'Challenge'};
+const ORDER=['video','practice','practical','simulation','maths','exam','challenge'];
+const LABELS={video:'Video',practice:'Independent practice',practical:'Practical',simulation:'Simulation',maths:'Maths skill',exam:'Exam skill',challenge:'Challenge'};
 try{
  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
  const page=await browser.newPage(),links={},html=readFileSync('public/ocr-biology-a/index.html','utf8');
@@ -16,7 +16,7 @@ try{
   if(await page.locator('nav.ocr-routes [data-route="challenge"]').count())found.push(['challenge',path+'#challenge','']);
   // One icon for each kind of thing. A lesson's own Challenge comes before an extra one.
   links[path]=ORDER.flatMap(kind=>{const own=found.filter(link=>link[0]===kind),pick=kind==='challenge'?own.at(-1):own[0];if(!pick)return [];
-   return [[kind,kind==='video'?path:pick[1],kind==='maths'?'Maths skill: '+pick[2]:kind==='video'?'Video in this lesson':LABELS[kind]]];});
+   return [[kind,kind==='video'?path:pick[1],['maths','exam'].includes(kind)?LABELS[kind]+': '+pick[2]:kind==='video'?'Video in this lesson':LABELS[kind]]];});
  }
  const text='/* Built by scripts/build-ocr-lesson-links.mjs from the links on each lesson. Do not edit by hand. */\nwindow.OcrLessonLinks = {\n'+Object.entries(links).map(([path,list])=>'  '+JSON.stringify(path)+': '+JSON.stringify(list)).join(',\n')+'\n};\n';
  if(process.argv.includes('--verify')){if(readFileSync(file,'utf8')!==text)throw Error(file+' is stale; run node scripts/build-ocr-lesson-links.mjs');console.log('OCR module page icons match the lessons.');}

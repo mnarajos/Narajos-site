@@ -14,11 +14,11 @@ try{
    visuals+=await page.locator('.al-model-visual svg').count();if(i+1<family.model.length)await page.getByRole('button',{name:'Next step',exact:true}).click();
   }
   assert(visuals>0,'Copied figures should render');assert.match(family.model.join(' '),/endocytosis/i);assert.match(family.model.join(' '),/exocytosis/i);
-  await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Challenge/}).click();await page.waitForURL(url=>url.searchParams.get('lesson')==='active-challenge');await page.waitForSelector('#qf',{timeout:45000});
-  assert.match(await page.locator('#main').innerText(),/cholera/i);assert.match(await page.locator('.ocr-prototype-head').innerText(),/In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/active/');
+  await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Challenge/}).click();await page.waitForURL(url=>url.hash.startsWith('#ocr-active-challenge?'));await page.getByText('Challenge · 1 of 7').first().waitFor();
+  assert.doesNotMatch(await page.locator('main').innerText(),/cholera|passage/i);
   await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Revise/}).click();await page.waitForURL(url=>url.searchParams.get('lesson')==='active');await page.waitForSelector('#qf',{timeout:45000});
   assert.match(await page.locator('.ocr-prototype-head').innerText(),/In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/active/');
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');assert(await page.evaluate(()=>localStorage.getItem('narajos.ocr-a.biology.module2.active.learn.v1')));
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);console.log(`OCR active working copy at ${width}px: ${family.model.length} steps, figures, passage Challenge and Revise entry passed.`);await page.close();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);console.log(`OCR active working copy at ${width}px: ${family.model.length} steps, figures, Challenge and Revise entry passed.`);await page.close();
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

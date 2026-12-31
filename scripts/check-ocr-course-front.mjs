@@ -19,7 +19,7 @@ try{
   await page.goto(base+root);
   assert.equal(await page.locator('.cf-photo').getAttribute('data-cf-photo'),'pink-flower');
   assert.equal(await page.locator('a.cf-flash').getAttribute('href'),root+'flashcards/');
-  assert.deepEqual(await page.locator('.cf-row a').allInnerTexts(),['Practicals','Maths skills','By paper']);
+  assert.deepEqual(await page.locator('.cf-row a').allInnerTexts(),['Practicals','Exam Skills','By paper']);
   assert.deepEqual(await page.locator('.ocr-home .exam-panel-date').allInnerTexts(),['Mon 7 Jun','Mon 14 Jun','Fri 18 Jun']);
   for(const name of ['Narajos homepage','Science Dictionary'])assert.equal(await page.locator('header').getByRole('link',{name}).count(),1);
   assert.equal(await page.locator('header summary[aria-label="Settings"]').count(),1);
@@ -34,6 +34,7 @@ try{
   await page.goto(base+root+'#module-2');await page.locator('#module-2 .lesson-icon').first().waitFor();
   for(const row of await page.locator('#module-2 .lesson-list li').all())assert.equal(await row.locator('.lesson-icon[data-icon="challenge"]').count(),1);
   for(const kind of ['video','practice','practical','simulation','maths'])assert(await page.locator(`#module-2 .lesson-icon[data-icon="${kind}"]`).count()>0,kind);
+  for(const path of ['exam-skills/','independent-practice/microscopy/']){await page.goto(base+root+path);await page.locator('h1').waitFor();await sound(`${path} at ${width}px, ${colorScheme}`);}
   await page.goto(base+root+'maths/');await page.locator('a[href^="#practice-"]').first().waitFor();
   const skills=await page.locator('a[href^="#practice-"]').evaluateAll(a=>a.map(x=>x.hash.slice(10)));assert.equal(skills.length,10);
   await sound(`Maths skills at ${width}px, ${colorScheme}`);
