@@ -312,6 +312,16 @@ var additions=[
  hintCue:"Which treatment changes a gene, and which gives whole organs?"
 },
 {
+ id:"f171-monitoring-timescales",unit:"f171",area:4,section:"4.2.1",catchup:"4.2.1",type:"written",level:"apply",
+ register:"4.2.1-r01",tariff:3,listGroup:"sentences",listTitle:"Monitoring blood pressure over different timescales",tariffNote:"One mark for the purpose in each patient and one for linking the timing to the decision.",
+ stem:"After sudden blood loss, a ward team takes repeated blood pressure readings close together. For a patient with stable hypertension, a clinic reviews home readings across several weeks. Explain why the same measurement is used on different timescales.",
+ markPoints:["After blood loss, successive readings can reveal a rapid fall in blood pressure or a response to treatment.","For stable hypertension, readings across days or weeks show whether raised pressure persists or management is reducing it.","The ward needs to recognise a change promptly; the clinic needs a pattern that an isolated reading cannot establish."],
+ markNotes:[{accept:["The ward checks whether pressure is continuing to fall after the bleed."],notEnough:["Blood pressure tells the team exactly how much blood was lost. It does not measure blood volume directly."]},{accept:["A series of comparable home readings helps the clinic judge longer-term control."],notEnough:["People with high blood pressure always need less monitoring. The stated patient is stable."]},{accept:["Waiting weeks could miss rapid deterioration, while a single day need not represent the usual pressure."],notEnough:["One condition is acute and one is chronic. Explain why that changes the evidence needed."]}],
+ model:"After blood loss, pressure can fall quickly. Closely spaced readings help the ward recognise deterioration or improvement in time to reassess the patient. In stable hypertension, home readings across weeks show whether high pressure persists and how well it is controlled.",
+ explain:"Match the interval to how quickly the condition could change and what the team needs to decide. A person with a long-term condition may also have an acute episode.",
+ misconception:"The name of a condition alone does not determine a fixed monitoring interval.",hintCue:"What could be missed if the ward waited weeks?"
+},
+{
  id:"f171-course-duration-outcome",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
  register:"2.1-r11",tariff:3,listGroup:"sentences",listTitle:"Comparing treatment courses",tariffNote:"One mark each for interpreting the outcome, explaining the difference between the groups and limiting the conclusion.",
  evidenceTable:{caption:"Fictional clinic records one year after treatment",columns:["Planned course","Patients free of detectable disease"],rows:[["8 weeks","60%"],["12 weeks","75%"]]},
