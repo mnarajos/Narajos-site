@@ -493,6 +493,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 </style>
 <link rel="stylesheet" href="/assets/spaced-review.css">
 <link rel="stylesheet" href="/assets/catchup-visuals.css">
+<link rel="stylesheet" href="/assets/equation-cards.css"><script type="module" defer src="/assets/alevel-equation-cards.js"></script>
 <link rel="stylesheet" href="/assets/cross-builder.css">
 <link rel="stylesheet" href="/assets/skill-steps.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -4660,7 +4661,17 @@ var NOTE_STEPS={
    ['The inside becomes negative.','Each K⁺ that leaves takes a positive charge with it, so the inside becomes negative compared with the outside.'],
    ['The membrane potential settles.','The negative inside attracts K⁺ back. This slows the net movement of K⁺ out, and the membrane potential settles at about <b>−70 mV</b>. This is the <b>resting potential</b>.'],
    ['The pump maintains the gradients.','The pump keeps working, so the two gradients do not run down.']],
-  end:'<b>In the exam:</b> write “sodium ions” and “potassium ions”, or Na⁺ and K⁺. Do not write only “sodium” or “potassium”.'}
+  end:'<b>In the exam:</b> write “sodium ions” and “potassium ions”, or Na⁺ and K⁺. Do not write only “sodium” or “potassium”.'},
+ 'a6/speed/0':{title:'Why myelination increases the speed of conduction',
+  intro:'An action potential travels faster along a myelinated axon than along a non-myelinated axon of the same diameter.',
+  steps:[
+   ['Na⁺ depolarises one part of the membrane.','Voltage-gated Na⁺ channels open and Na⁺ diffuses into the axon.'],
+   ['The next part is depolarised.','Some of this Na⁺ diffuses along inside the axon. The next part of the membrane reaches the threshold, so its Na⁺ channels open.'],
+   ['Without myelin, this happens along the whole length of the axon.','Every part of the membrane is depolarised in turn. Channels take time to open at each part, so conduction is slow.'],
+   ['Myelin is an electrical insulator.','Ions cannot cross the membrane where myelin covers it.'],
+   ['With myelin, depolarisation happens only at the <b>nodes of Ranvier</b>.','These are the gaps in the myelin sheath, where the voltage-gated Na⁺ channels are.'],
+   ['The action potential appears to jump from node to node.','This is <b>saltatory conduction</b>: local current spreads beneath myelin and action potentials are regenerated at the nodes. Depolarisation does not happen along the whole length of the axon, so conduction is faster.']],
+  end:'Two other factors increase the speed of conduction: a larger <b>axon diameter</b> and a higher <b>temperature</b> (up to the point where proteins denature).'}
 };
 function noteSteps(key){
  var s=NOTE_STEPS[key];if(!s)return '';
@@ -4700,7 +4711,7 @@ function catchupChunks(notes,synapse,topic,concept){
  if(topic==='a6'&&concept==='speed'){
   var speedGroups=[[0,1,window.ALevelEnergyMechanismFigures],[1,3,window.ALevelResponseCoreFigures]];
   return speedGroups.map(function(g,groupIndex){
-   return '<div class="companion-chunk">'+notes.slice(g[0],g[1]).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
+   return '<div class="companion-chunk">'+(noteSteps(topic+'/'+concept+'/'+groupIndex)||notes.slice(g[0],g[1]).map(function(k){return '<p>'+rich(k)+'</p>';}).join(''))+
     (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,groupIndex):'')+
     (g[2]?g[2].render(topic,concept,groupIndex):'')+'</div>';
   }).join('');
