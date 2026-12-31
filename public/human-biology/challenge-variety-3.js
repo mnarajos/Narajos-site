@@ -26,7 +26,7 @@ var additions=[
 {
  id:"f171-chest-record",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
  register:"1.3.2-r07",tariff:3,listGroup:"sentences",listTitle:"Judging a conclusion about chest symptoms",tariffNote:"Credit the interpretation of each finding and the reason the conclusion is too strong.",
- stem:"A patient reports chest pain. A nurse measures a temperature of 38.4 °C. A student says these findings establish histoplasmosis. Evaluate this conclusion using both findings.",
+ stem:"A patient reports chest pain. A nurse measures a temperature of 38.4 °C. A student says these findings establish histoplasmosis. Explain what each finding shows and whether the conclusion follows.",
  markPoints:["Chest pain is a symptom reported by the patient.","The measured raised temperature is an observable sign.","Both can occur in histoplasmosis and in other illnesses, so they cannot establish the cause."],
  markNotes:[{accept:["The patient can describe the pain they feel."],notEnough:["Chest pain is always visible to the nurse. Visible distress does not measure the pain."]},{accept:["The thermometer provides objective evidence of fever."],notEnough:["The patient feels hot. The case gives an actual measurement."]},{accept:["Another chest infection could also cause pain and fever."],notEnough:["The student must be wrong about the illness. The evidence leaves the cause open."]}],
  model:"Chest pain is a symptom the patient experiences. The measured fever is a sign. Both are compatible with histoplasmosis, but other illnesses can also cause chest pain and fever, so the student's conclusion is too certain.",
