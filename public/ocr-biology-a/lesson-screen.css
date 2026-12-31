@@ -39,3 +39,18 @@ html:root body.ocr-front>header { border-top-color: #8a1f5c; }
   html:root body { --brand: #f3a6cb; --acc: #f3a6cb; --acc-ink: #2b0c1d; --acc-soft: #3a1d2c; --bg: #131518; }
   html:root body.ocr-front .ocr-flash { background: #e6c46a; color: #241a00; }
 }
+
+/* Course header, as on AQA: filled in the main colour, with a line in the second colour and white icon tiles.
+   Light #8a205f and dark #5b1733 are both in the pink flower photograph. */
+body > header.ocr-bar { position: relative; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .5rem; padding: .55rem 1rem; background: #8a205f; border-top: 0; border-bottom: 5px solid #6b4f00; }
+html:root body .ocr-bar .ocr-brand, .ocr-bar .ocr-brand .ocr-eyebrow { color: #fff; }
+.ocr-bar .ocr-brand { margin-right: auto; min-width: 0; }
+.ocr-bar .ocr-eyebrow { text-transform: none; }
+.ocr-bar .lg-arch { fill: #24323e; stroke: #24323e; }
+.ocr-bar :is(#site-home, .ocr-bar-button, .site-overlay-settings > summary) { display: grid; place-items: center; flex: none; box-sizing: border-box; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border: 1px solid #d3d1c8; border-radius: 10px; background: #fff; color: #24323e; list-style: none; }
+.ocr-bar #site-home > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ocr-bar .site-overlay-settings { flex: none; margin: 0; }
+.ocr-bar .site-overlay-settings > summary::-webkit-details-marker { display: none; }
+.ocr-bar .site-overlay-panel { inset-inline: auto .75rem; inset-block: 100% auto; }
+.ocr-bar :is(a, summary):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { body > header.ocr-bar { background: #5b1733; } }
