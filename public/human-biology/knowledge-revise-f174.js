@@ -517,7 +517,7 @@
     explain:"The direction of change depends on both rates.",misconception:"A rising amount does not show that metabolism has stopped.",hintCue:"Compare what enters with what leaves over the same minute." });
   X("liver-storage-evidence", "3.2.2", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
     type:"number",stem:"A teaching model starts with 80 g of liver glycogen. Its store rises to 96 g after a meal. Calculate the percentage increase relative to the starting store.",
-    correct:20,tolerance:0,answerUnit:"%",model:"20%",explain:"The store gained 16 g. Relative to its starting value, 16 ÷ 80 × 100 = 20%.",
+    correct:20,tolerance:0,answerUnit:"%",model:"20%",explain:"The store gained 16 g. Relative to its starting value, 16 ÷ 80 × 100% = 20%.",
     misconception:"16 g is the mass gained, not the percentage increase.",hintCue:"Which value was the starting store?" });
   S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Which statement about cholesterol is correct?",
