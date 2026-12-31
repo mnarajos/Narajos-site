@@ -127,7 +127,10 @@ try {
     await page.getByRole("link",{name:"Learn",exact:true}).click();
     await page.getByRole("heading",{name:"What does mitotic index measure?",exact:true}).waitFor();
     assert.match(new URL(page.url()).hash,/^#practical-2(?:\?|$)/);
-    assert.equal(await page.locator(".lesson-more").count(),0,"Unified practical must not duplicate lesson-hub resource controls");
+    assert.equal(await page.locator('.lesson-more a:not([href^="https://www.youtube.com/watch?"])').count(),0,"Unified practical must not duplicate lesson-hub resource controls");
+    const practicalVideo=page.locator('.lesson-more a[href="https://www.youtube.com/watch?v=nKRT0zWEEGw"]');
+    assert.equal(await practicalVideo.count(),1,"RP2 Learn exposes only its curated video shortcut");
+    assert.equal(await practicalVideo.getAttribute("target"),"_blank");
     assert.equal(await page.getByRole("dialog").count(), 0);
     await page.close();
   }

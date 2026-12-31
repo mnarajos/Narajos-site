@@ -321,7 +321,6 @@
     word("ventilation", "Ventilation", "Movement of air into and out of the lungs, or of air or water past another gas exchange surface.", { variants: ["ventilate", "ventilated"], here: "Breathing moves air, while gas exchange moves particular gases between air and blood." }),
     word("intercostal-muscle", "Intercostal muscle", "A muscle between two ribs. These muscles move the ribcage during breathing.", { variants: ["intercostal muscles", "external intercostal muscles", "internal intercostal muscles"], support: "selective" }),
     word("tidal-volume", "Tidal volume", "The volume of air moved in or out in one breath.", { variants: ["tidal volumes"], catchup: "#catchup-a3-lungdata" }),
-    word("pulmonary-ventilation", "Pulmonary ventilation", "The volume of air moved into or out of the lungs per unit time.", { variants: ["pulmonary ventilation rate"], synonyms: ["minute ventilation"], catchup: "#catchup-a3-lungdata", here: "Multiply the volume per breath by the number of breaths per unit time." }),
   ]);
 
   group(3, "digestion", ["monopoly", "enzymes", "lipids"], [biology + "34-3-digestive-system-processes"], [

@@ -188,7 +188,7 @@ function efficiencyNote() {
     ${Array.from({length:10},(_,i)=>`<rect x="${20+i*28}" y="44" width="24" height="34" rx="2" fill="${i<4?'#a9d3c9':'#e9eeee'}" stroke="${i<4?teal:ink}"/>`).join("")}
     ${text(76,101,"4 J useful",teal,14)}${text(216,101,"6 J other",ink,14)}
     ${text(160,140,"10 J total input",ink,15)}`,320,160),
-    "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is 4 ÷ 10 = 0.4, or 40%.");
+    "Read the four shaded blocks as 4 J out of 10 J supplied: the useful fraction is ⟦4|10⟧ = 0.4, or 40%.");
 }
 
 export function maintainedGradient() {
@@ -219,8 +219,8 @@ export function alveoliSurface() {
     <circle cx="240" cy="128" r="46" fill="none" stroke="#7b8a90" stroke-width="2" stroke-dasharray="5 5"/>
     ${alveoli}${tube(240)}
     <rect x="232" y="80" width="16" height="10" fill="${air}"/>
-    ${text(80,206,"One large air space",ink,15)}${text(80,227,"Small surface area",rust,15)}
-    ${text(240,206,"Many alveoli",ink,15)}${text(240,227,"Large surface area",teal,15)}`,320,236),
+    ${text(80,206,"One large air space",ink,17)}${text(80,227,"Small surface area",rust,17)}
+    ${text(240,206,"Many alveoli",ink,17)}${text(240,227,"Large surface area",teal,17)}`,320,236),
     "Both drawings fill the same space at the end of an airway. The outline of each air space is the surface where gases cross. Many small alveoli have more outline than one large air space. Alveoli are drawn as simplified circles.");
 }
 

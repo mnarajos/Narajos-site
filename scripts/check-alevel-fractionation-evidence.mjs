@@ -67,7 +67,7 @@ try{
    await audit(page,'#fractionation-pilot',`Challenge table ${width}`);
    await pilot.locator('#osmosis-answer').fill('156');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/total of all fractions/i);
-   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156 ÷ 200/);
+   await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('78');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/156\s*(?:÷\s*)?200/);
    await page.screenshot({path:`/tmp/narajos-fractionation-challenge-${width}.png`,fullPage:true});
    await pilot.getByRole('link',{name:/Continue: Explain the supernatant/}).press('Enter');
    await pilot.getByRole('heading',{name:'Explain the supernatant'}).waitFor();await pilot.locator('textarea').fill('Some mitochondria broke.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-criteria').innerText(),/homogenisation/i);
@@ -109,7 +109,7 @@ try{
     /P1 is retained separately.*first supernatant.*more kinds of component may sediment together/is,
     /P2.*12 U mg⁻¹.*P3.*12 U mg⁻¹.*do not directly count/is,
     /12 U mg⁻¹ × 5 mg = 60 U/is,
-    /60\s+120\s*× 100 = 50%.*not a percentage of intact mitochondria/is,
+    /60\s+120\s*× 100% = 50%.*not a percentage of intact mitochondria/is,
     /120 U\s+25 mg\s*= 4\.8 U mg⁻¹.*12\s+4\.8\s*= 2\.5 times.*not a measure of purity/is,
     /20 U.*20 U.*6 U.*106 U.*14 U/is,
     /10 U.*10 U.*48 U.*6 U.*74 U.*16 U.*difference alone does not establish/is,

@@ -93,7 +93,7 @@
       "TEM can resolve internal detail in thin sections.", ["Decide whether the feature is external or internal."]),
     apply: choice("A new image resolves a small vesicle inside a thin tissue section. Its width is 16 pixels and a 500 nm scale bar spans 40 pixels. Which image type and actual width best fit?", 1,
       [["SEM and 200 nm.", "The scale calculation works, but a thin section showing internal detail fits TEM."], ["TEM and 200 nm.", ""], ["TEM and 1,250 nm.", "This reverses the ratio. The vesicle is shorter than the bar, so its actual width must be less than 500 nm."]],
-      "TEM suits fine detail inside a thin section. The vesicle spans 16 ÷ 40 of the bar, giving 0.40 × 500 nm = 200 nm.", ["Choose based on the view, then compare the two pixel lengths."])
+      "TEM suits fine detail inside a thin section. The vesicle spans ⟦16|40⟧ of the bar, giving 0.40 × 500 nm = 200 nm.", ["Choose based on the view, then compare the two pixel lengths."])
   };
 
   window.KeystoneHumanLessons["f173/a3"] = {
@@ -101,13 +101,13 @@
     goal: "Use reference evidence to interpret biochemical tests and a chromatogram.",
     explain: ["A positive control shows that a method can detect a known substance. A negative control shows the expected result without it. In chromatography, compare spots with standards run under the same conditions."],
     table: {caption: "Fictional chromatogram measurements", head: ["Lane", "Distance from baseline"], rows: [["Standard X", "2 cm"], ["Standard Y", "4 cm"], ["Unknown: first spot", "2 cm"], ["Unknown: second spot", "5 cm"], ["Solvent front", "10 cm"]]},
-    model: ["Measure from the same baseline. Divide the spot distance by the solvent-front distance: 2 ÷ 10 = 0.20 for X.", "One unknown spot also gives 0.20, which is consistent with X under these conditions. Other substances may share an Rf, so this alone cannot establish identity.", "The second spot has Rf 0.50 and does not match either supplied reference in this run."],
+    model: ["Measure from the same baseline. Divide the spot distance by the solvent-front distance: ⟦2|10⟧ = 0.20 for X.", "One unknown spot also gives 0.20, which is consistent with X under these conditions. Other substances may share an Rf, so this alone cannot establish identity.", "The second spot has Rf 0.50 and does not match either supplied reference in this run."],
     skills: ["variables", "uncertainty"],
     guided: choice("Benedict's reagent remains blue in the unknown and in a known reducing-sugar sample after heating. What can be concluded?", 2,
       [["The unknown definitely contains no reducing sugar.", "The positive control failed, so this run cannot support that conclusion."], ["The unknown definitely contains reducing sugar.", "The expected positive colour was not produced."], ["The positive control failed and the unknown is inconclusive.", ""]],
       "A known positive needs to produce its expected result before the negative result is interpretable.", ["What should a valid positive control do?"]),
     apply: {...written("On this new chromatogram, positions were recorded from the bottom edge. Calculate the Rf of the unknown spot and explain what the run supports about its identity.",
-      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "The unknown Rf is 3 ÷ 6 = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
+      ["Measure from the baseline at 1 cm, so the spot travelled 3 cm and the solvent front travelled 6 cm.", "The unknown Rf is ⟦3|6⟧ = 0.50. Its spot matches standard A under these conditions.", "The match is consistent with A. Different substances can have the same Rf, so this is not definitive identification."],
       "Subtract the baseline coordinate from each position before dividing. The unknown and A each have Rf 0.50 in the same run. A matching result is evidence consistent with A, rather than proof of identity.",
       ["Find the starting line before measuring travel."]),
       table: {caption: "Fictional dye chromatogram. Positions above the bottom edge.", head: ["Feature", "Position (cm)"], rows: [

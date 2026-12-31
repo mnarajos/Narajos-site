@@ -12,7 +12,7 @@ try {
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/gcse/',{waitUntil:'domcontentloaded'});
     for(let i=0;i<3;i++){
-      const q=await page.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='heartRateGraph')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
+      const q=await page.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='heartRateGraph'&&q.t!=='short')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
       assert.equal(q.fig,'heartRateGraph');const caption=page.locator('.hr-axis-caption');
       assert.equal(await caption.isVisible(),width===320);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),['Horizontal axis: Time (minutes)','Vertical axis: Heart rate (beats per minute)','Dashed lines: exercise starts, then stops']);

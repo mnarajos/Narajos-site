@@ -31,6 +31,22 @@ try {
       }
       await page.goto(url(id) + '&route=challenge');
       const writing = page.locator('[data-ks3-transfer]');
+      if (await page.locator('[data-ks3-challenge]').count()) {
+        // Light and sound has an authored step-by-step Challenge (see check-ks3-challenges.mjs).
+        // Its written task stays in Learn.
+        assert(await page.locator('[data-ks3-challenge]').isVisible(), `${id}: guided Challenge shown`);
+        await page.goto(url(id));
+        assert.match(await writing.innerText(), prompt, `${id}: original written task in Learn`);
+        await writing.getByLabel('Your answer').fill(`${id} draft ${width}`);
+        await writing.getByText('Compare your answer', {exact: true}).click();
+        assert.match(await writing.innerText(), model, `${id}: original model`);
+        await page.goto(url(id) + '&route=challenge');
+        assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
+        await page.getByRole('button', {name: 'Back to Revise'}).click();
+        assert.equal(new URL(page.url()).searchParams.get('guided'), '1');
+        assert(await page.locator('.school-check').getByRole('button', {name: 'Check', exact: true}).isVisible());
+        continue;
+      }
       assert.match(await writing.innerText(), prompt, `${id}: original written task`);
       const draft = `${id} draft ${width}`;
       await writing.getByLabel('Your answer').fill(draft);

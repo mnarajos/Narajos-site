@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 
@@ -11,7 +12,7 @@ try {
   page.on("dialog", dialog => dialog.accept());
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await page.goto(`${base}/gcse/#flashcards`, { waitUntil: "domcontentloaded" });
-  await page.getByLabel("Type my answers (optional)").check();
+  await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
   await page.locator('a[href="#cards-b1"]').click();
 
   const input = page.locator("#kr-input");
@@ -20,7 +21,7 @@ try {
   const feedback = result.locator('[data-learning-feedback="correct"]');
   const deckSize = Number(await page.getByRole("progressbar").getAttribute("aria-valuemax"));
   const enterExpectedAnswer = async () => {
-    await input.fill(await page.locator(".kr-answer").textContent());
+    await input.fill(await gcseCardTestAnswer(page));
     await reveal.click();
   };
 
@@ -62,7 +63,7 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   assert.equal(await feedback.textContent(), firstPraise);
   assert.equal(await feedback.getAttribute("data-feedback-animate"), null);
-  const firstGrade = await page.getByRole("button", { name: "Record typed match" }).elementHandle();
+  const firstGrade = await page.getByRole("button", { name: "I knew it" }).elementHandle();
   await firstGrade.click();
   await enterExpectedAnswer();
   await firstGrade.evaluate(button => button.click());
@@ -78,22 +79,22 @@ try {
   await reveal.click();
   assert.match(await result.textContent(), /Compare your wording/);
   assert.equal(await feedback.count(), 0);
-  await page.getByRole("button", { name: "I recalled it before revealing" }).click();
+  await page.getByRole("button", { name: "I knew it" }).click();
 
   for (let reviewed = 3; reviewed < deckSize; reviewed++) {
     await reveal.click();
     assert.equal(await feedback.count(), 0);
-    await page.getByRole("button", { name: "Finish as reviewed" }).click();
+    await page.getByRole("button", { name: "I knew it" }).click();
   }
   const completion = page.getByRole("heading", { name: "Review complete" }).locator('[data-learning-feedback="complete"]');
   assert.equal(await completion.getAttribute("data-feedback-animate"), "");
-  const summary = await page.locator(".kr-entry").innerText();
-  assert.match(summary, /2 typed matches/);
-  assert.match(summary, /1 self-reported recall/);
-  assert.match(summary, /reviewed after revealing/);
+  const summary = await page.locator(".kr-tiles").innerText();
+  assert.match(summary, new RegExp(deckSize + "\\s*cards done"));
+  assert.match(summary, /right first time/);
   assert.equal(await page.locator('[data-learning-feedback="correct"]').count(), 0);
 
   const reduced = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  await reduced.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   await reduced.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   await reduced.goto(`${base}/alevel/#spaced-new`, { waitUntil: "domcontentloaded" });
   // The displayed answer is also the canonical term checked by this review mode.

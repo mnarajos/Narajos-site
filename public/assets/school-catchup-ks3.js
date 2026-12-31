@@ -327,7 +327,7 @@ const topics = {
     "Compare the distances travelled in equal time intervals.",
     ["Two pupils each run at a steady speed. P runs 20 m in 4 s. Q runs 20 m in 5 s. Who is faster?",
       "P, because P covers the same distance in less time.",
-      "P travels 20 ÷ 4 = 5 m/s. Q travels 20 ÷ 5 = 4 m/s.",
+      "P travels ⟦20|4⟧ = 5 m/s. Q travels ⟦20|5⟧ = 4 m/s.",
       ["Q, because the clock shows a bigger number.", "For the same distance, more time means a lower speed."],
       ["They are equally fast because both cover 20 m.", "Speed also depends on how long the distance takes."]]
   ],
@@ -416,7 +416,7 @@ const extraClues = {
   "light-and-sound": "Both start at the burst. Which travels faster through air?",
   "work-done": "Work done = force × distance. The force is the same, but the distance doubles.",
   electricity: "Is the loop complete if one wire is disconnected?",
-  "journey-speed": "Divide the distance by the time: 120 ÷ 20.",
+  "journey-speed": "Divide the distance by the time: ⟦120|20⟧.",
   "balanced-moments": "The left moment is 20 × 1 = 20 N m. Which distance gives 20 N m for 10 N?"
 };
 

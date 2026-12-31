@@ -29,6 +29,8 @@ try {
       await route.fulfill({ response, body: html });
     });
     await p.addInitScript(() => window.name = 'kstest');
+    // Hint wording is under test here, not the 10 s wait: switch the wait off (see hintWait in the app).
+    await p.addInitScript(() => window.__hintWaitOff = true);
     await p.clock.install();
     await p.goto(`${base}/alevel/${c.lesson ? '#lesson-a1-tests' : '#practice-dil'}`);
     const model = await p.evaluate(() => window.__dilutionAudit());
@@ -59,8 +61,18 @@ try {
     assert(await p.locator('#idk').isHidden());
     for (let i = 0; i < 8 && await p.locator('#hint').isVisible(); i++) {
       await p.clock.fastForward(10001);
+      /* The page re-enables Hint on a timer. If the test's clock jump lands just short of that timer on a slow runner,
+         the press does nothing. Step the clock on until the button is ready before pressing it. */
+      for (let k = 0; k < 20 && await p.locator('#hint').isDisabled(); k++) await p.clock.runFor(250);
       await p.locator('#hint').press('Enter');
       if(i===0)assert(await p.locator('#idk').isHidden(), 'Answer not available at first Hint');
+      /* Wait for this press to be drawn before reading the box. On a slow runner the box can still show the
+         previous hint when it is read, which made the "Method:" assertion fail now and then. */
+      const previousHint = hints.at(-1) || '';
+      await p.waitForFunction(prev => {
+        const box = document.querySelector('#hintbox');
+        return box && box.innerText.trim() && box.innerText !== prev;
+      }, previousHint, { timeout: 5000 });
       hints.push(await p.locator('#hintbox').innerText());
       assert(hints.at(-1).includes(q.hintPrompt));
       assert(!/Memory cue:|Which equation|___/.test(hints.at(-1)));

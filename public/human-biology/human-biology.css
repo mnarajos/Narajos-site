@@ -172,7 +172,7 @@ h1{font-size:clamp(1.65rem,3.5vw,2.2rem);letter-spacing:-.028em}
 .k-options .k-option:has(input:checked){border-color:var(--brand);background:#eff8f5}
 @media (max-width:560px){.k-foot-actions{gap:8px}.k-foot-actions .button{padding:10px 13px}.k-justify fieldset{width:100%}}
 
-.k-privacy-small{color:var(--muted);font-size:.79rem;line-height:1.5;margin:15px 0 0}.k-local-reset{border:0;background:none;text-decoration:underline;text-underline-offset:2px;color:var(--brand);font-size:inherit;padding:3px;cursor:pointer}.k-local-reset:focus-visible{outline:3px solid var(--ring);border-radius:5px}
+.k-privacy-small{color:var(--muted);font-size:.79rem;line-height:1.5;margin:15px 0 0}.k-local-reset:focus-visible{outline:3px solid var(--ring);border-radius:5px}
 
 
 /* Quiet help appears after ten seconds without an answer interaction. */
@@ -615,7 +615,7 @@ main .k-wrap h2,.hb-next-steps,.hb-practice-pill{overflow-wrap:anywhere}
 /* Course skin: Human Biology (navy). Values come from /assets/course-skins.css;
    see docs/course-skin-standard.md. Light mode only for now. */
 body.course-human-biology{--bg:var(--skin-bg);--line:var(--skin-line);--brand:var(--skin-accent);--brandlight:var(--skin-accent-soft);--k-teal:var(--skin-accent);--k-teal-soft:var(--skin-accent-soft);--teal:var(--skin-accent);--hb-ask-bg:#eef3f9;--hb-ask-edge:var(--skin-accent);--hb-ask-line:#c3d0e0;--hb-ask-label:var(--skin-accent);--hb-primary-bg:var(--skin-accent);--hb-primary-ink:var(--skin-on-accent)}
-body.course-human-biology header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+body.course-human-biology header.top:has(> .bar > a.brand[href="#home"]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
 body.course-human-biology .top .brand,body.course-human-biology .top .nav a{color:var(--skin-header-ink)}
 body.course-human-biology header.top .nav a:hover,body.course-human-biology header.top .nav a[aria-current]{background:rgba(255,255,255,.18);color:var(--skin-header-ink)}
 body.course-human-biology .top .brand .eyebrow{color:#d5deea}
@@ -632,3 +632,23 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 /* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
 body.course-human-biology{line-height:1.55}
 .kc-visual .own-work-credit, .hb-teach-photo .own-work-credit, .k-question-photo .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
+.k-hint-box .k-hint-step{font-weight:700}
+.k-hint-box .k-frame{margin:6px 0 0;padding-left:20px}
+.k-hint-box .k-frame li{margin:4px 0;font-style:italic}
+
+/* Long Learn pages: contents list, a rule between topics and a quiet way back to the contents. */
+.hb-sequence .hb-contents{margin:1rem 0;padding:.9rem 1rem;border:1px solid var(--hb-read-edge,#cbd5e1);border-radius:10px;background:var(--hb-read-bg,#fff);scroll-margin-top:5rem}
+.hb-sequence .hb-contents h2{margin:0 0 .4rem;font-size:1.05rem}
+.hb-sequence .hb-contents ol{margin:0;padding-left:1.4rem}
+.hb-sequence .hb-contents li{margin:.2rem 0}
+.hb-sequence .hb-contents a{display:inline-block;min-height:32px;padding:3px 0;color:inherit;text-decoration:underline}
+.hb-sequence .hb-back-to-contents{margin:.8rem 0 0;text-align:right;font-size:.9rem}
+.hb-sequence .hb-back-to-contents a{display:inline-block;min-height:32px;padding:4px 2px;color:inherit}
+.hb-sequence .hb-seq-rule{border:0;border-top:3px solid var(--teal,#0f766e);margin:.4rem 0 1.2rem;opacity:.55}
+
+/* Shared flashcard runner (assets/flashcard-runner.js) uses .btn; Human Biology styles its own .button, so give .btn the same look. */
+body.course-human-biology{--card:var(--paper,#fff)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:10px 16px;border:1px solid var(--line);background:var(--paper,#fff);color:var(--brand,var(--ink));font:inherit;font-weight:650;font-size:.95rem;text-decoration:none;line-height:1.4;min-height:44px;letter-spacing:0;cursor:pointer}
+.btn.primary{background:var(--hb-primary-bg,var(--brand));color:var(--hb-primary-ink,#fff);border-color:var(--hb-primary-bg,var(--brand))}
+.btn:hover{filter:brightness(.97);text-decoration:none}
+.kr-review-card [hidden],.kr-entry [hidden],.kr-actions [hidden]{display:none!important}

@@ -99,10 +99,10 @@
           'Aa × Aa: AA, Aa, Aa, aa. II-2 is healthy, so not aa. P(carrier) = 2/3 = 0.67.'),
         'challenge-partner': num('Step 2: The partner', null,
           'The partner has no family history, so treat them as a random member of the population, where 1 in 25 people is a carrier. Write this probability as a decimal.', 0.04, 0, 'probability',
-          ['Divide 1 by 25.', '1 ÷ 25 = 0.04.'],
-          '1 in 25 means 1 ÷ 25 = 0.04.',
+          ['Divide 1 by 25.', '⟦1|25⟧ = 0.04.'],
+          '1 in 25 means ⟦1|25⟧ = 0.04.',
           'Divide 1 by 25. Check by multiplying your answer by 25: you should get 1.',
-          '1 in 25 = 1 ÷ 25 = 0.04.'),
+          '1 in 25 = ⟦1|25⟧ = 0.04.'),
         'challenge-two-carriers': num('Step 3: Two carriers', null,
           'Both parents of a child are carriers (Aa). What is the probability that the child has cystic fibrosis? Give a decimal.', 0.25, 0, 'probability',
           ['Draw the Punnett square for Aa × Aa.', 'One of the four boxes is aa.'],
@@ -126,7 +126,7 @@
       teaching: {
         'challenge-parents': '<p>Two healthy parents with an affected child are both carriers. The child is aa, so each parent passed on a. Healthy parents also have A.</p>',
         'challenge-sibling': '<p>A healthy child of two carriers can be AA, Aa or Aa. The aa outcome is removed because we know the person is healthy, so the denominator is 3, not 4.</p>',
-        'challenge-partner': '<p>When a family history is not known, use the frequency of carriers in the population. A frequency of 1 in 25 is 1 ÷ 25 as a decimal.</p>',
+        'challenge-partner': '<p>When a family history is not known, use the frequency of carriers in the population. A frequency of 1 in 25 is ⟦1|25⟧ as a decimal.</p>',
         'challenge-two-carriers': '<p>Two carriers (Aa × Aa) have a ¼ probability of an affected child at each pregnancy.</p>',
         'challenge-family-child': '<p>The events must all happen, so multiply: the first person is a carrier, the partner is a carrier, and the child inherits a from both.</p>'
       }

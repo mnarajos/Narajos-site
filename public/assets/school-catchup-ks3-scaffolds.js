@@ -128,7 +128,7 @@ export const ks3Scaffolds = {
   "journey-speed": [
     {guide: "Divide distance by time to find the distance covered in one second."},
     {},
-    {clue: "Compare how far each pupil travels in one second.", hint: "Calculate 20 ÷ 4 for P, and 20 ÷ 5 for Q.",
+    {clue: "Compare how far each pupil travels in one second.", hint: "Calculate ⟦20|4⟧ for P, and ⟦20|5⟧ for Q.",
       diagram: {caption: "Distance and time for two pupils running at steady speeds", headers: ["Pupil", "Distance", "Time"], rows: [["P", "20 m", "4 s"], ["Q", "20 m", "5 s"]]}}
   ]
 };

@@ -45,7 +45,7 @@ try{
   assert.equal(new Set(await actions.evaluateAll(list=>list.map(a=>Math.round(a.getBoundingClientRect().top)))).size,1);
   const data=await rows.evaluateAll(list=>list.map(li=>{
    const title=li.querySelector('.hub-row-title'),revise=li.querySelector('.hub-row-revise'),box=li.getBoundingClientRect(),r=revise.getBoundingClientRect();
-   return {title:title.textContent.trim(),href:title.getAttribute('href'),revise:revise.getAttribute('href'),reviseName:revise.getAttribute('aria-label'),also:[...li.querySelectorAll('.hub-row-also')].map(a=>a.textContent.trim()),icons:[...li.querySelectorAll('.hub-row-icon')].map(i=>i.dataset.tip),
+   return {title:title.textContent.trim(),href:title.getAttribute('href'),revise:revise.getAttribute('href'),reviseName:revise.getAttribute('aria-label'),also:[...li.querySelectorAll('.hub-row-also')].map(a=>a.textContent.trim()),icons:[...li.querySelectorAll('.hub-row-icon:not([data-icon="video"])')].map(i=>i.dataset.tip),
     mid:Math.abs((r.top+r.bottom)/2-(box.top+box.bottom)/2),fits:box.right<=innerWidth+1,reviseHeight:r.height};
   }));
   assert.equal(data.length,7);
@@ -58,6 +58,7 @@ try{
   assert.deepEqual(data.find(row=>row.title==='Series and parallel circuits').also,['The current–potential difference practical']);
   assert.deepEqual(data.map(row=>row.title),['Circuits, charge, and current','Potential difference and resistance','Resistors and I–V characteristics','Series and parallel circuits','Mains electricity','Power and energy transfer','The National Grid']);
   assert.doesNotMatch(await page.locator('main').innerText(),/Builds on/);
+  // Video icons are checked by check-catchup-video-links.mjs.
   // Required practicals and maths skills are icons on the lesson that uses them, practicals first.
   assert.deepEqual(data[1].icons,['Required practical 15: Resistance of a wire','Maths skill: Potential difference, current, and resistance','Skill practice: Choose the equation']);
   assert.deepEqual(data[0].icons,['Maths skill: Charge, current, and time','Maths skill: Unit prefixes','Skill practice: Circuit symbols']);
@@ -74,16 +75,16 @@ try{
   // A Learn lesson opened from a box shows the lesson's practical and skills in a "More:" line under the tabs.
   // Drawing and recall skills get the pencil, not the calculator; Electronic structure carries two of them.
   await page.goto(app+'#topic-c1');await rows.first().waitFor();
-  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-shells"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip+'|'+i.dataset.icon)),['Skill practice: Electronic structure|practice','Skill practice: Build a dot and cross diagram|practice']);
-  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-isotopes"] .hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.icon)),['skill'],'a calculation keeps the calculator');
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-shells"] .hub-row-icon:not([data-icon="video"])').evaluateAll(list=>list.map(i=>i.dataset.tip+'|'+i.dataset.icon)),['Skill practice: Electronic structure|practice','Skill practice: Build a dot and cross diagram|practice']);
+  assert.deepEqual(await page.locator('li.hub-row[data-lesson="c1-isotopes"] .hub-row-icon:not([data-icon="video"])').evaluateAll(list=>list.map(i=>i.dataset.icon)),['skill'],'a calculation keeps the calculator');
   assert(!/Build a dot and cross/.test(await page.locator('.hub-topic-more').innerText()),'Build a dot and cross diagram is no longer loose in Exam technique');
   await page.goto(app+'#topic-b1');await rows.first().waitFor();
   const micro=rows.filter({hasText:'Microscopy and magnification (part 1)'});
-  assert.deepEqual(await micro.locator('.hub-row-icon').evaluateAll(list=>list.map(i=>i.dataset.tip)),['Required practical 1: Microscopy','Maths skill: Magnification']);
+  assert.deepEqual(await micro.locator('.hub-row-icon:not([data-icon="video"])').evaluateAll(list=>list.map(i=>i.dataset.tip)),['Required practical 1: Microscopy','Maths skill: Magnification']);
   await micro.locator('a.hub-row-title').press('Enter');
   const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor();
   assert.equal(await more.locator('.hub-more-label').innerText(),'More:');
-  assert.deepEqual(await more.locator('a').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+new URL(a.href).pathname+new URL(a.href).hash)),['Required practical 1>/gcse/#practical-1','Maths skill: Magnification>/gcse/#practice-mag']);
+  assert.deepEqual(await more.locator('a:not([target="_blank"])').evaluateAll(list=>list.map(a=>a.textContent.trim()+'>'+new URL(a.href).pathname+new URL(a.href).hash)),['Required practical 1>/gcse/#practical-1','Maths skill: Magnification>/gcse/#practice-mag']);
   assert.deepEqual(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').evaluateAll(list=>list.map(a=>a.dataset.routeIcon)).then(list=>list.slice(0,2)),['learn','revise']);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await more.getByRole('link',{name:'Required practical 1',exact:true}).press('Enter');

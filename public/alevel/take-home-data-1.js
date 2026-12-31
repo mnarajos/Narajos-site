@@ -136,13 +136,13 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
 ],
 "a2-micro": [
-"Magnification = image size ÷ actual size, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+"Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
 "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
 "Convert both measurements to the same unit before calculating magnification."
 ],
 "a2-mitindex": [
 "Required practical 2: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
-"Mitotic index = number of cells in mitosis ÷ total number of cells counted.",
+"Mitotic index = ⟦number of cells in mitosis|total number of cells counted⟧.",
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
@@ -261,7 +261,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Xerophyte adaptations reduce water loss: a thick waxy cuticle, sunken stomata in pits, hairs, rolled leaves and fewer stomata. Pits, hairs and rolled leaves trap moist air, which reduces the water potential gradient so less water evaporates."
 ],
 "a3-lungdata": [
-"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation = tidal volume × ventilation rate (dm³ min⁻¹).",
+"Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
 "A spirometer records lung volume against time.",
 "Fibrosis thickens the alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows the bronchioles (less airflow).",
 "When interpreting risk-factor data, describe the pattern first; a correlation is not the same as a causal relationship."
@@ -320,7 +320,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
-"d = N(N − 1) ÷ Σn(n − 1), where N is the total number of organisms and n is the number of each species.",
+"d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
 "Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
 "Two communities can have the same species richness but a different index of diversity."
 ],
@@ -331,7 +331,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
-"In eukaryotes much nuclear DNA does not code for polypeptides, with repeated base sequences between genes.",
+"In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
 "Within a gene, exons code for amino acids and are separated by non-coding introns.",
 "The code is degenerate, so a change of one base may still give the same amino acid."
 ],
@@ -344,7 +344,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
 "A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"The locus is the fixed position of a gene on a DNA molecule."
+"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -365,18 +365,18 @@ Object.assign(window.ALevelTakeHomeData,{
 "Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
 "Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
 "Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
-"Crossing over exchanges sections between non-sister chromatids of a homologous pair, producing new combinations of alleles."
+"Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
 ],
 "a4-mutation": [
 "Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
 "A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
 "A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
-"A substitution may have no effect because the code is degenerate; a deletion shifts the reading frame."
+"A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
 "Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt.",
+"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
 "Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
 ],
 "a4-pass4": [
@@ -398,7 +398,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
 "The mean is the average; the standard deviation measures the spread of values around the mean.",
-"Overlap of spreads alone does not show whether a difference is statistically significant.",
+"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance.",
 "Random sampling (for example using a random number generator) avoids selection bias, and a larger sample reduces the effect of chance."
 ],
 "a4-selection": [
@@ -414,7 +414,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-taxonomy": [
 "Phylogenetic classification groups species by their evolutionary history and is hierarchical, with groups nested inside larger groups and no overlap: domain, kingdom, phylum, class, order, family, genus, species.",
 "Each species has a universal two-part (binomial) name: the genus with a capital letter, then the species in lower case, such as Homo sapiens.",
-"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are."
+"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
 ],
 "a4-transcription": [
 "In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
@@ -457,14 +457,14 @@ Object.assign(window.ALevelTakeHomeData,{
 "a5-chromat": [
 "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
 "Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-"Rf = distance moved by the pigment ÷ distance moved by the solvent, both from the origin, using the centre of the spot.",
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
 "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
 "If one step is blocked, follow what builds up and what runs out: no ATP and reduced NADP means GP is not reduced to triose phosphate.",
 "Anything that stops proton flow through ATP synthase, or lets protons leak back another way, means less ATP.",
-"Efficiency of energy transfer = energy in the next trophic level ÷ energy in the level before × 100."
+"Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
 "Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
@@ -588,7 +588,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "Phosphocreatine regenerates ATP by transferring a phosphate to ADP, so it works without oxygen."
 ],
 "a6-glucal": [
-"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine.",
+"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
 "Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving a paler solution. Let the precipitate settle and measure the liquid above it, blanking the colorimeter with distilled water.",
 "Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
 ],
@@ -759,7 +759,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-hardy": [
 "Exam questions usually give the share with the recessive phenotype; that share is q², so work from q² to q, then to p, then to the term you need.",
-"Change a percentage to a decimal: 9% is 9 ÷ 100 = 0.09. A frequency of 1 is 100%.",
+"Change a percentage to a decimal: 9% is ⟦9|100⟧ = 0.09. A frequency of 1 is 100%.",
 "P + q = 1 and p² + 2pq + q² = 1."
 ],
 "a7-hweq": [
@@ -779,7 +779,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-mrrc": [
 "Mark–release–recapture estimates the size of a population of moving animals: capture and mark a sample, release it, then capture a second sample and find the fraction that is marked.",
-"The estimate is population size = (number in first sample × number in second sample) ÷ number marked in second sample.",
+"The estimate is population size = ⟦number in first sample × number in second sample|number marked in second sample⟧.",
 "It assumes the marked animals mix fully, marks are retained, and the population changes little between samples."
 ],
 "a7-pass7": [

@@ -5,7 +5,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the SI unit of energy?","Joule",["J"]],
  ["What is the equation for kinetic energy?","Ek = ½mv²",["0.5 × mass × speed²"]],
  ["What is the equation for gravitational potential energy?","Ep = mgh",["mass × gravitational field strength × height"]],
- ["What is the equation for power?","Power = energy transferred ÷ time",["P = E/t"]],
+ ["What is the equation for power?","Power = ⟦energy transferred|time⟧",["P = E/t"]],
  ["What is efficiency?","Useful energy output ÷ total energy input",[]],
  ["Name one way energy can be transferred between stores.","Heating",["mechanical work","electrical work","radiation"]],
  ["What is the energy store of a moving object?","Kinetic energy store"],
@@ -26,7 +26,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the nominal UK mains potential difference?","230 V",["230 volts"]]
  ],
  p3:[
- ["What is the equation for density?","Density = mass ÷ volume",["ρ = m/V"]],
+ ["What is the equation for density?","Density = ⟦mass|volume⟧",["ρ = m/V"]],
  ["What is the SI unit of density?","kg/m³",["kilograms per cubic metre"]],
  ["What happens to the particles when a solid melts?","They gain energy and move more freely; the particles themselves do not change"],
  ["What is internal energy?","The total kinetic and potential energy of particles in a system",[]],
@@ -53,7 +53,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the SI unit of force?","Newton",["N"]],
  ["What is the equation for weight?","W = mg",["mass × gravitational field strength"]],
  ["What is the difference between mass and weight?","Mass measures matter; weight is a gravitational force"],
- ["What is the equation for acceleration?","Acceleration = change in velocity ÷ time",["a = Δv/t"]],
+ ["What is the equation for acceleration?","Acceleration = ⟦change in velocity|time⟧",["a = Δv/t"]],
  ["State Newton's first law.","If resultant force is zero, velocity remains constant"],
  ["State Newton's second law.","Resultant force = mass × acceleration",["F = ma"]],
  ["What is stopping distance?","Thinking distance + braking distance"],

@@ -56,6 +56,8 @@ try {
       // An existing Revise question must survive teaching, task changes, route
       // switches and the older recap with both checked and unchecked work.
       for (const checked of [false,true]) {
+        // A hash-only goto does not reload, so the second pass could inherit the first pass's answered question.
+        await page.goto('about:blank');
         await page.goto(base+'/alevel/#lesson-a8-probes');
         const start=page.getByRole('button',{name:'Start questions',exact:true});
         if(await start.isVisible())await start.press('Enter');

@@ -128,7 +128,7 @@
       caption: "Field A · onion root-tip micrograph.", author: "Shoba Shanti · CIL:43552",
       source: "https://www.cellimagelibrary.org/images/CIL_43552", modifications: "cropped and converted to WebP"
     });
-    worked.append(element("p", "Worked example. The cell on the left has visibly condensed chromosomes and counts as one dividing cell. The two other nuclei whose centres lie inside the frame are in interphase. The partial nucleus at the far left has its centre outside. Mitotic index = 1 ÷ 3 ≈ 0.33."),
+    worked.append(element("p", "Worked example. The cell on the left has visibly condensed chromosomes and counts as one dividing cell. The two other nuclei whose centres lie inside the frame are in interphase. The partial nucleus at the far left has its centre outside. Mitotic index = ⟦1|3⟧ ≈ 0.33."),
       details("Review the visible signs of each stage", element("p", "Interphase has an intact nucleus with diffuse staining. In prophase, chromosomes condense and become individually visible, and the nuclear envelope breaks down. Late prophase, sometimes called prometaphase, counts as prophase here. In metaphase they line up at the equator. In anaphase two sets move apart. In telophase two nuclei reform in a single cell and chromosomes become less distinct. In plant cells a cell plate then forms between the two nuclei and grows into a new cell wall, which divides the cell in two (cytokinesis).")));
 
     const practice = card(host, "Apply the same rule to Field B", "In this second onion root-tip micrograph, mark the faint patch at the lower left and the mottled round patch midway down the right as unclear. Apply the same count to the rest of the frame. The two practice fields help you learn the rule. For a real estimate, choose positions in advance across the same region at fixed stage intervals or by random coordinates.");
@@ -149,7 +149,7 @@
     });
     ui.number(practice, {
       prompt: "What is the mitotic index for Field B as a decimal? Round to two decimal places.", answer: .29, tolerance: .005,
-      feedback: "Count two dividing cells and five in interphase, giving 2 ÷ 7 = 0.29 to two decimal places. The two unclear patches and the nucleus centred outside the frame stay out of the denominator.",
+      feedback: "Count two dividing cells and five in interphase, giving ⟦2|7⟧ = 0.29 to two decimal places. The two unclear patches and the nucleus centred outside the frame stay out of the denominator.",
       retry: "Check the two separated groups in each dividing cell count as one cell. Include interphase cells in the denominator.",
       hint: "Scan down the left column, then the right. The partial interphase nucleus centred inside the lower-right edge still counts.", independent: true
     });
@@ -410,6 +410,6 @@
         "A larger zone shows inhibition further from the disc under the conditions tested. The comparison alone cannot separate antimicrobial activity from effects of concentration or diffusion.",
         "The outer edges of the clear zones are different distances from the discs. The discs' own sizes cannot establish equal inhibition."], independent: true
     });
-    ui.stretch(measurement, "Estimate the total circular zone area for N", "The radius is 26 ÷ 2 = 13 mm. Total zone area = π × 13² ≈ 531 mm². This includes the area covered by the disc. To report only the clear agar area, subtract the measured disc area and state the convention.");
+    ui.stretch(measurement, "Estimate the total circular zone area for N", "The radius is ⟦26|2⟧ = 13 mm. Total zone area = π × 13² ≈ 531 mm². This includes the area covered by the disc. To report only the clear agar area, subtract the measured disc area and state the convention.");
   });
 })();

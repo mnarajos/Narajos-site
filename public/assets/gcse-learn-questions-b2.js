@@ -1,5 +1,33 @@
 // Questions for the written GCSE Learn lessons, B2 Organisation. See gcse-learn-questions.js for the format.
 export const gcseLearnQuestionsB2 = {
+ "b2-foodtests": {
+  prior: ["Which nutrient is digested by the enzyme amylase?", "Starch", "Amylase digests starch into sugars such as glucose.",
+   ["Protein", "Protein is digested by proteases."],
+   ["Lipid", "Lipids are digested by lipases."],
+   ["Glucose", "Glucose is a product of digestion. It is not digested by amylase."]],
+  parts: [
+   ["A student heats a sample with Benedict’s solution. It turns brick red. What does this show?", "A high concentration of a reducing sugar", "Brick red is the colour furthest along the order of blue, green, yellow, orange and brick red, so it shows a lot of reducing sugar.",
+    ["No reducing sugar", "No reducing sugar would leave the solution blue."],
+    ["A small amount of a reducing sugar", "A small amount gives a colour near the start of the order, such as green."],
+    ["Starch", "Starch is tested for with iodine solution, not Benedict’s solution."]],
+   ["What is a positive result for starch with iodine solution?", "Orange-brown to blue-black", "Iodine solution starts orange-brown. It turns blue-black when starch is present.",
+    ["Blue to purple", "That is the positive result for protein with biuret solution."],
+    ["Blue to brick red", "That is the positive result for a reducing sugar with Benedict’s solution after heating."],
+    ["Clear to cloudy white", "That is the positive result of the ethanol emulsion test for lipids."]],
+   ["Biuret solution stays blue when it is added to a food. What does this show?", "There is no protein in the food", "Biuret solution turns purple when protein is present. It stays blue if there is no protein.",
+    ["There is protein in the food", "Protein would turn the solution purple."],
+    ["There is starch in the food", "Starch is tested for with iodine solution, not biuret solution."],
+    ["There is a lipid in the food", "Lipids are tested for with ethanol, not biuret solution."]],
+   ["Which safety step is needed for the ethanol emulsion test?", "Keep the ethanol away from flames", "Ethanol is highly flammable, so it must be kept away from flames.",
+    ["Wear gloves to avoid the ethanol turning blue", "Ethanol does not turn blue, and this is not why gloves might be worn."],
+    ["Heat the ethanol in a water bath for five minutes", "Heating the sample in a water bath is part of Benedict’s test, not the ethanol test."],
+    ["Add the ethanol only after adding iodine", "The tests are done separately on different samples."]]
+  ],
+  apply: ["A student tests a food with all four tests. The results are: orange-brown with iodine, purple with biuret, cloudy white with ethanol and water, and blue after heating with Benedict’s solution. Which nutrients does the food contain?", "Protein and lipid", "Purple with biuret shows protein. A cloudy white emulsion shows lipid. Iodine stayed orange-brown, so no starch. Benedict’s stayed blue, so no reducing sugar.",
+   ["Starch and a reducing sugar", "Iodine stayed orange-brown and Benedict’s stayed blue, so neither is present."],
+   ["Protein and starch", "Iodine stayed orange-brown, so there is no starch."],
+   ["Lipid and a reducing sugar", "Benedict’s solution stayed blue, so there is no reducing sugar."]]
+ },
  "b2-levels": {
   prior: ["What are the basic building blocks of all living things?", "Cells", "All living things are made of cells.",
    ["Tissues", "Tissues are made of cells, so cells are the smaller unit."],

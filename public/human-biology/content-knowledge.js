@@ -28,8 +28,8 @@ window.KeystoneHumanKnowledge={
         "Biomedical science",
         "Cells and microscopy",
         "Testing biological molecules",
-        "Investigation planning (excluded)",
-        "Report writing (excluded)"
+        "Planning and writing the investigation (assessed coursework, excluded)",
+        "Writing the report (assessed coursework, excluded)"
       ],
       "excluded": [
         "Investigation planning and assignment reports"
@@ -579,7 +579,7 @@ window.KeystoneHumanKnowledge={
       "tolerance": 0,
       "answerUnit": "×",
       "model": "×3000",
-      "explain": "30 mm = 30,000 µm. 30,000 ÷ 10 = 3000.",
+      "explain": "30 mm = 30,000 µm. ⟦30,000|10⟧ = 3000.",
       "misconception": "Use the same units before dividing.",
       "hintCue": "Convert mm to µm before calculating.",
       "samAligned": false,
@@ -695,7 +695,7 @@ window.KeystoneHumanKnowledge={
       "tolerance": 0,
       "answerUnit": "",
       "model": "0.5",
-      "explain": "Rf = distance moved by spot ÷ distance moved by solvent front.",
+      "explain": "Rf = ⟦distance moved by spot|distance moved by solvent front⟧.",
       "misconception": "Rf is a ratio without units.",
       "hintCue": "Divide the spot distance by the solvent front distance.",
       "samAligned": false,
@@ -969,7 +969,7 @@ window.KeystoneHumanKnowledge={
       "tolerance": 0.05,
       "answerUnit": "kg/m²",
       "model": "22.2 kg/m²",
-      "explain": "BMI = 72 ÷ (1.8 × 1.8) = 22.2.",
+      "explain": "BMI = ⟦72|1.8 × 1.8⟧ = 22.2.",
       "misconception": "Square the height in metres.",
       "hintCue": "Divide mass by height squared.",
       "samAligned": false,
@@ -1892,7 +1892,7 @@ window.KeystoneHumanKnowledge={
       "tolerance": 0,
       "answerUnit": "%",
       "model": "4%",
-      "explain": "8 ÷ 200 × 100 = 4%.",
+      "explain": "⟦8|200⟧ × 100% = 4%.",
       "misconception": "Count all participants in the denominator.",
       "hintCue": "Divide the number with nausea by the total, then multiply by 100.",
       "samAligned": false,
@@ -2190,7 +2190,7 @@ window.KeystoneHumanKnowledge={
       ],
       "correct": 1,
       "model": "Rf 0.75, consistent with standard K in this run.",
-      "explain": "Use the baseline at 2 cm. The upper unknown spot travelled 8 − 2 = 6 cm. The solvent front travelled 10 − 2 = 8 cm. Therefore Rf = 6 ÷ 8 = 0.75. The same height as K is consistent with a match under these conditions and is insufficient to prove identity.",
+      "explain": "Use the baseline at 2 cm. The upper unknown spot travelled 8 − 2 = 6 cm. The solvent front travelled 10 − 2 = 8 cm. Therefore Rf = ⟦6|8⟧ = 0.75. The same height as K is consistent with a match under these conditions and is insufficient to prove identity.",
       "optionFeedback": [
         "0.80 divides positions from the bottom edge. Subtract the baseline from both readings first.",
         null,

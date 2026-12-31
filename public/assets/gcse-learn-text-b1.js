@@ -21,26 +21,28 @@ export const gcseLearnTextB1 = {
   parts: [
    ["Two kinds of microscope", "A light microscope uses light and lenses. It shows cells and large structures such as the nucleus. An electron microscope uses a beam of electrons. It has a higher magnification and a higher resolving power, so it shows small structures such as mitochondria and ribosomes in detail. The photo below was taken through a light microscope. It shows stained cells, and a round, darker nucleus can be seen in each one."],
    ["Magnification and resolution", "Magnification is how many times bigger the image is than the real object. Resolution (resolving power) is the smallest distance between two points that you can still see as two separate points. A higher resolution gives a sharper, more detailed image."],
-   ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."]
+   ["Why electron microscopes matter", "Electron microscopes let scientists see the internal structure of cells, such as the parts of a mitochondrion. This helped scientists understand how organelles work, which light microscopes could not show."],
+   ["Required practical: preparing a slide", "To look at cells under a light microscope, put a thin piece of tissue on a clean slide. Add a drop of stain, such as the blue stain in the photo below, so that the parts of the cells are easier to see. Lower a cover slip on to the tissue at an angle, using a mounted needle, so that air bubbles are not trapped under it. Stains can be harmful, so wear eye protection and follow the safety instructions."],
+   ["Required practical: viewing the slide and drawing", "Place the slide on the stage. Select the lowest-power objective lens. Look from the side as you lower the lens towards the slide, then look through the eyepiece and use the coarse focus knob to bring the cells into view. Sharpen the image with the fine focus knob. To see more detail, switch to a higher-power objective lens and focus again with the fine focus knob. Make a clear, labelled drawing in pencil, and write the magnification beneath it. The total magnification is the objective lens magnification multiplied by the eyepiece magnification."]
   ],
   watch: "Magnification and resolution are different. An image can be made bigger without showing more detail.",
   take: [
    "A light microscope shows cells and larger structures. An electron microscope has a higher magnification and a higher resolving power, so it shows smaller structures such as ribosomes and the inside of mitochondria.",
-   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart.",
-   "Electron microscopes helped scientists to understand cell structures in much more detail."
+   "Magnification is how many times larger the image is than the object. Resolution is how well two close points can be told apart. Electron microscopes helped scientists to see cell structures in much more detail.",
+   "When using a light microscope, start with the lowest-power objective lens. Total magnification = objective lens magnification × eyepiece magnification."
   ]
  },
  "b1-micro2": {
   idea: "You can work out the real size of a cell from its image by using the magnification equation.",
   parts: [
-   ["The equation", "magnification = size of image ÷ size of real object. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
+   ["The equation", "magnification = ⟦size of image|size of real object⟧. Written as a triangle, the image size is on top, and the magnification and the real size are on the bottom. Cover the quantity you want, and the triangle shows what to do."],
    ["Make the units match", "Measure the image with a ruler, usually in millimetres. Convert the image size to micrometres by multiplying by 1000. Then both sizes are in the same unit, and you can divide."],
-   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = image size ÷ magnification = 30 000 ÷ 600 = 50 µm."],
+   ["Worked example", "An image of a cell is 30 mm long. The magnification is × 600. First change 30 mm into micrometres: 30 × 1000 = 30 000 µm. Real size = ⟦image size|magnification⟧ = ⟦30 000|600⟧ = 50 µm."],
    ["Order of magnitude", "To compare sizes, find how many times larger one is than the other. Writing each size in standard form shows the difference in powers of ten. So you can say that one is about ten, one hundred or one thousand times bigger."]
   ],
   watch: "Do not divide until both lengths are in the same unit. Millimetres and micrometres are the most common mix-up.",
   take: [
-   "magnification = size of image ÷ size of real object, and you can rearrange it to find either of the other two quantities.",
+   "magnification = ⟦size of image|size of real object⟧, and you can rearrange it to find either of the other two quantities.",
    "Convert the units first: 1 mm = 1000 µm.",
    "Use standard form to compare very small sizes by their powers of ten."
   ]
@@ -91,7 +93,7 @@ export const gcseLearnTextB1 = {
   idea: "Stem cells are undifferentiated cells that can divide and then differentiate into specialised cells.",
   parts: [
    ["What a stem cell is", "A stem cell is an undifferentiated cell. It can divide to make more cells of the same kind. It can also differentiate to form different types of cell, depending on the instructions that it receives."],
-   ["Where they come from", "Embryonic stem cells come from human embryos at an early stage of development. They can differentiate into most types of human cell. Adult stem cells are found in tissues such as bone marrow, and they can form only some types of cell, such as blood cells. In plants, meristem tissue in the shoot and root tips makes stem cells. These can differentiate into any type of plant cell throughout the life of the plant."],
+   ["Where they come from", "Embryonic stem cells come from human embryos at an early stage of development. They can differentiate into most types of human cell. Adult stem cells are found in tissues such as bone marrow, and they can form only some types of cell, such as blood cells. The photo below shows nerve cells grown from embryonic stem cells. In plants, meristem tissue in the shoot and root tips makes stem cells. These can differentiate into any type of plant cell throughout the life of the plant."],
    ["Uses and issues", "Stem cells from a person's bone marrow can be transplanted to replace faulty blood cells. Embryonic stem cells may be used to grow replacement tissue for diseases such as diabetes and paralysis. Therapeutic cloning makes an embryo with the same genes as the patient, so the stem cells would not be rejected by the patient's body. There are risks, such as a stem cell transfer that passes on a virus. Some people object to the use of embryos for research, while others say that the cells could cure many patients. Plant stem cells are used to make clones of rare plants and of crop plants with desired features, such as disease resistance."]
   ],
   watch: "Give a reason for both views in an exam answer: the possible benefit to patients, and the ethical objection to using embryos.",
@@ -118,13 +120,13 @@ export const gcseLearnTextB1 = {
  "b1-sav": {
   idea: "Larger organisms need exchange surfaces and transport systems, because their surface area to volume ratio is small.",
   parts: [
-   ["Calculating the ratio", "Surface area to volume ratio = surface area ÷ volume. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller."],
-   ["Why it matters", "A single-celled organism has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
-   ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
+   ["Calculating the ratio", "Surface area to volume ratio = ⟦surface area|volume⟧. A cube with sides of 1 cm has a surface area of 6 cm² and a volume of 1 cm³, so the ratio is 6 : 1. A cube with sides of 2 cm has a surface area of 24 cm² and a volume of 8 cm³, so the ratio is 3 : 1. As an object gets larger, the ratio gets smaller. The diagram below uses cubes of agar jelly to show why this matters."],
+   ["Why it matters", "A single-celled organism, such as the amoeba in the photo below, has a large surface area compared with its volume. Enough oxygen and nutrients can diffuse in across its surface to reach the whole cell. A multicellular organism has a smaller ratio, so diffusion across the outside surface alone is too slow to supply every cell."],
+   ["The solution", "Multicellular organisms have special exchange surfaces. A good exchange surface has a large surface area, a thin membrane, an efficient blood supply and, for gas exchange, ventilation. Examples are the villi in the small intestine, the alveoli in the lungs, the gills of fish, and the roots and leaves of plants. The photo below shows villi, which give the small intestine a large surface area. Multicellular organisms also have transport systems, such as the blood circulation, to move substances around the body."]
   ],
   watch: "A bigger object has a bigger surface area, but its volume grows faster, so the ratio falls.",
   take: [
-   "Surface area to volume ratio = surface area ÷ volume, and the ratio gets smaller as an organism gets larger.",
+   "Surface area to volume ratio = ⟦surface area|volume⟧, and the ratio gets smaller as an organism gets larger.",
    "A small organism can exchange substances across its surface. A large organism cannot, so it needs exchange surfaces and a transport system.",
    "A larger exchange surface area makes diffusion faster."
   ]
@@ -133,13 +135,13 @@ export const gcseLearnTextB1 = {
   idea: "You can find the concentration inside plant tissue by measuring the percentage change in mass in solutions of different concentrations.",
   parts: [
    ["The method", "Cut equal-sized pieces of potato and measure the mass of each piece. Put each piece in a different concentration of sugar solution, with one in pure water. Leave them for the same time at the same temperature. Blot each piece dry and measure its mass again. The photo below shows a piece of potato being weighed."],
-   ["The calculation", "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
+   ["The calculation", "Percentage change in mass = ⟦final mass − starting mass|starting mass⟧ × 100. A piece that gains mass has a positive change, because water moved into it by osmosis. A piece that loses mass has a negative change, because water moved out."],
    ["Reading the graph", "Plot the percentage change against the concentration of the solution. The line crosses zero where there is no change in mass. At that concentration, the solution has the same concentration as the inside of the potato cells, so there is no net movement of water."],
-   ["Keeping it fair", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]
+   ["Variables", "The independent variable is the concentration of the solution. The dependent variable is the percentage change in mass. Control the size and shape of the pieces, the volume of solution, the time and the temperature."]
   ],
   watch: "Use the percentage change, not the plain change in mass, because the pieces may not start with exactly the same mass.",
   take: [
-   "Percentage change in mass = (final mass − starting mass) ÷ starting mass × 100.",
+   "Percentage change in mass = ⟦final mass − starting mass|starting mass⟧ × 100.",
    "Where the graph crosses zero, the solution and the plant cells have the same concentration, so there is no net movement of water.",
    "Keep the size of the pieces, the volume of solution, the time and the temperature the same."
   ]

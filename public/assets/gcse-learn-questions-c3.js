@@ -1,7 +1,7 @@
 // Questions for the written GCSE Learn lessons, C3 Quantitative chemistry, C4 Chemical changes and C5 Energy changes. See gcse-learn-questions.js for the format.
 export const gcseLearnQuestionsC3 = {
  "c3-measure": {
-  prior: ["How do you work out the mean of three readings?", "Add them up and divide by 3", "The mean is the total of the readings divided by the number of readings. For 4, 6 and 8 the total is 18, and 18 ÷ 3 = 6.",
+  prior: ["How do you work out the mean of three readings?", "Add them up and divide by 3", "The mean is the total of the readings divided by the number of readings. For 4, 6 and 8 the total is 18, and ⟦18|3⟧ = 6.",
    ["Subtract the smallest from the largest", "That gives the range, not the mean."],
    ["Add them up and multiply by 3", "You divide the total by the number of readings."],
    ["Pick the reading that is in the middle", "That is the median. The mean uses all the readings."]],
@@ -42,13 +42,13 @@ export const gcseLearnQuestionsC3 = {
     ["28", "You added only one oxygen. CO₂ has two."],
     ["32", "That is the mass of two oxygen atoms. Add the carbon as well."],
     ["60", "Add 12 + 16 + 16, which is 44."]],
-   ["Which is the correct equation for the number of moles?", "Moles = mass ÷ Mr", "The number of moles is the mass in grams divided by the relative formula mass.",
+   ["Which is the correct equation for the number of moles?", "Moles = ⟦mass|Mr⟧", "The number of moles is the mass in grams divided by the relative formula mass.",
     ["Moles = mass × Mr", "That would give a mass, not a number of moles."],
-    ["Moles = Mr ÷ mass", "This is upside down."],
+    ["Moles = ⟦Mr|mass⟧", "This is upside down."],
     ["Moles = mass + Mr", "You divide. You do not add."]],
-   ["How many moles are there in 8.8 g of CO₂? (Mr = 44)", "0.2 mol", "Moles = 8.8 ÷ 44 = 0.2 mol.",
-    ["2 mol", "The decimal point is in the wrong place. 8.8 ÷ 44 = 0.2."],
-    ["0.02 mol", "8.8 ÷ 44 is 0.2, not 0.02."],
+   ["How many moles are there in 8.8 g of CO₂? (Mr = 44)", "0.2 mol", "Moles = ⟦8.8|44⟧ = 0.2 mol.",
+    ["2 mol", "The decimal point is in the wrong place. ⟦8.8|44⟧ = 0.2."],
+    ["0.02 mol", "⟦8.8|44⟧ is 0.2, not 0.02."],
     ["387.2 mol", "You multiplied 8.8 by 44. You must divide."]]
   ],
   apply: ["What is the mass of 0.5 mol of CO₂? (Mr = 44)", "22 g", "Mass = moles × Mr = 0.5 × 44 = 22 g.",
@@ -57,9 +57,9 @@ export const gcseLearnQuestionsC3 = {
    ["0.011 g", "You divided 0.5 by 44. To find a mass, multiply."]]
  },
  "c3-eqmoles": {
-  prior: ["How many moles are in 12 g of carbon? (Ar = 12)", "1 mol", "Moles = 12 ÷ 12 = 1 mol.",
+  prior: ["How many moles are in 12 g of carbon? (Ar = 12)", "1 mol", "Moles = ⟦12|12⟧ = 1 mol.",
    ["12 mol", "You must divide the mass by 12, not use the mass as the moles."],
-   ["0.1 mol", "12 ÷ 12 is 1, not 0.1."],
+   ["0.1 mol", "⟦12|12⟧ is 1, not 0.1."],
    ["144 mol", "You multiplied 12 by 12. You must divide."]],
   parts: [
    ["In 2Mg + O₂ → 2MgO, how many moles of magnesium react with 1 mole of oxygen?", "2 mol", "The big number in front of Mg is 2, so 2 moles of Mg react with 1 mole of O₂.",
@@ -70,7 +70,7 @@ export const gcseLearnQuestionsC3 = {
     ["Convert moles to mass using mass = moles × Mr", "That is step 3 of the method, not step 2."],
     ["Work out the moles of the substance you know", "That is step 1 of the method, not step 2."],
     ["Divide every number by the smallest number", "That is for balancing an equation from masses."]],
-   ["What mass of MgO forms from 6 g of Mg? (Mg = 24, MgO = 40, ratio 1 : 1)", "10 g", "Moles of Mg = 6 ÷ 24 = 0.25. The ratio is 1 : 1, so 0.25 mol of MgO forms. Mass = 0.25 × 40 = 10 g.",
+   ["What mass of MgO forms from 6 g of Mg? (Mg = 24, MgO = 40, ratio 1 : 1)", "10 g", "Moles of Mg = ⟦6|24⟧ = 0.25. The ratio is 1 : 1, so 0.25 mol of MgO forms. Mass = 0.25 × 40 = 10 g.",
     ["6 g", "Mass is not conserved this way. Oxygen joins the magnesium."],
     ["20 g", "You multiplied 0.5 by 40. Moles of Mg is 0.25."],
     ["2.5 g", "You made a slip with the decimal. 0.25 × 40 = 10 g."]],
@@ -122,11 +122,11 @@ export const gcseLearnQuestionsC3 = {
     ["Less solute in the same volume of solution", "That describes a more dilute solution."],
     ["More solvent for the same mass of solute", "More solvent makes the solution more dilute."],
     ["The same solute spread out in a bigger volume", "That would be more dilute."]],
-   ["What is 250 cm³ in dm³?", "0.25 dm³", "Divide the volume in cm³ by 1000. 250 ÷ 1000 = 0.25 dm³.",
+   ["What is 250 cm³ in dm³?", "0.25 dm³", "Divide the volume in cm³ by 1000. ⟦250|1000⟧ = 0.25 dm³.",
     ["250 000 dm³", "You multiplied by 1000. You need to divide."],
-    ["2.5 dm³", "The decimal point is in the wrong place. 250 ÷ 1000 = 0.25."],
+    ["2.5 dm³", "The decimal point is in the wrong place. ⟦250|1000⟧ = 0.25."],
     ["25 dm³", "Divide by 1000, not by 10."]],
-   ["10 g of solute is dissolved in 500 cm³ of solution. What is the concentration?", "20 g/dm³", "500 cm³ = 0.5 dm³. Concentration = 10 ÷ 0.5 = 20 g/dm³.",
+   ["10 g of solute is dissolved in 500 cm³ of solution. What is the concentration?", "20 g/dm³", "500 cm³ = 0.5 dm³. Concentration = ⟦10|0.5⟧ = 20 g/dm³.",
     ["0.02 g/dm³", "You divided by 500 without changing the cm³ to dm³."],
     ["5000 g/dm³", "You multiplied by 500. You must divide the mass by the volume in dm³."],
     ["2 g/dm³", "You divided by 5, not by 0.5."]],
@@ -135,10 +135,10 @@ export const gcseLearnQuestionsC3 = {
     ["40 g", "That is the mass in 1 dm³. You have only 0.25 dm³."],
     ["100 g", "40 × 0.25 is 10, not 100."]]
   ],
-  apply: ["30 g of salt is dissolved in 200 cm³ of solution. What is the concentration?", "150 g/dm³", "200 cm³ = 0.2 dm³. Concentration = 30 ÷ 0.2 = 150 g/dm³.",
+  apply: ["30 g of salt is dissolved in 200 cm³ of solution. What is the concentration?", "150 g/dm³", "200 cm³ = 0.2 dm³. Concentration = ⟦30|0.2⟧ = 150 g/dm³.",
    ["0.15 g/dm³", "You divided 30 by 200 without changing cm³ to dm³."],
    ["6000 g/dm³", "You multiplied the numbers. You must divide the mass by the volume."],
-   ["15 g/dm³", "30 ÷ 0.2 is 150, not 15."]]
+   ["15 g/dm³", "⟦30|0.2⟧ is 150, not 15."]]
  },
  "c4-oxides": {
   prior: ["What is made when magnesium burns in oxygen?", "Magnesium oxide", "Magnesium reacts with oxygen to make magnesium oxide.",

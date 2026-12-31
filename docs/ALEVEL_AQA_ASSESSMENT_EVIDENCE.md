@@ -39,6 +39,52 @@ The site teaches **murein** and **peptidoglycan** as two names for the same comp
 
 An exact-term search across the sample can show what was found in those documents. It cannot determine what an examiner will accept for a different future question. The individual mark schemes themselves make the same distinction. [2024 Paper 1 mark scheme, introductory guidance][24p1ms]
 
+**Accept or reject the null hypothesis.** June 2024 Paper 2 mark scheme (the atrial fibrillation risk-factor question) credits "reject the null hypothesis" for the factors with a significant difference and "accept the null hypothesis" for high LDL, and accepts "not due to chance" for "significant" and "due to chance" for "not significant". The June 2020 Paper 2 scheme also uses "accept the null". The site therefore teaches both wordings (reject when P is at or below the threshold; do not reject, or accept, when P is above it) and no longer bans the phrase. Checked 21 December 2026. [2024 Paper 2 mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74022-MS-JUN24_PDF/0ae7c878dc433df45240c28790aeb4dd05dec71e.pdf)
+
+**Paper 3 examiners' reports used for the Examiner's report boxes (June 2022 to June 2025).** Recurring faults: rote criticisms ("no stats test", "small sample size", "no control") when the question already gave the test, the sample size or a control (every year); ignoring command words such as "suggest and explain", "other than those stated" and "apart from"; weak control definitions ("to compare"); unconverted log values and misuse of dilution factors; misreading the time scale on an axis. The essay reports (2022 to 2025) say introductions and conclusions earn no marks, four well-developed topics are enough, and the modal mark is 15.
+
+## Paper 3 essay: sources for the essay pages (checked 21 December 2026)
+
+Used for "Essay checks and sentence drills", "Building a paragraph", "Planning the essay" and "Writing the essay" (past titles checked against a published list of AQA titles, 2017 to 2025; no June 2026 report was found on 21 December 2026):
+
+- [AQA notes and guidance, Paper 3 essay](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf): level descriptors and caps (three areas: no higher than 15; one significant error or irrelevant section: no higher than 20; no beyond-specification material: no higher than 23), four discrete areas, AO2 theme at A-level depth.
+- AQA Paper 3 reports on the examination: [June 2022](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74023-WRE-JUN22.PDF), [June 2023](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74023-WRE-JUN23.PDF), June 2024 and [June 2025](https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvP4e2k/c6e12a04ae366bad118f5ceec823cd6264809d90.pdf). Yellow boxes paraphrase these; June 2024 was read from a mirrored copy.
+- [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
+- Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
+
+## Exam traps in Learn: sources (22 December 2026)
+
+Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural selection, Speciation and genetic drift. Questions are written for this site; the errors come from:
+
+- June 2022 Paper 1, [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-MS-JUN22.PDF) and report: features of all prokaryotic cells (70S ribosomes credited only as "prokaryotes only have smaller ribosomes"; plasmid, capsule and flagellum rejected), virus replication (assembly and release is one marking point), selection pressure in hospitals (more antibiotics used, or weakened immune systems; over-prescription and unfinished courses ignored).
+- [June 2023 Paper 1 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-WRE-JUN23.PDF): three features of all viruses, "resistance gene" and "immunity" in a natural selection answer.
+- [June 2023 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF): isolation not linked to altitude. [November 2020 Paper 3 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74023-WRE-NOV20.PDF): the main idea of sympatric speciation, and genetic drift. June 2024 Paper 3 mark scheme, question 05.3: genetic drift.
+
+### Paper 1 topics (added later on 22 December 2026)
+
+48 more lessons in Topics 1 to 4. The owner's rule: examiners' reports set the level of difficulty. Each trap names its series on the page. Errors come from the 7402/1 reports, and credit was checked in the mark schemes:
+
+- June 2018: [report](https://cienotes.com/wp-content/uploads/2020/01/AQA-74021-WRE-JUN18.pdf) and [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf).
+- June 2019: [report](https://pastpapers.co/aqa/A-Level/Biology-7401-7402/AQA-74021-WRE-JUN19.pdf) and [mark scheme](https://mmerevise.co.uk/app/uploads/2021/09/AQA-A-Level-Biology-Paper-1-MS.pdf).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74021-WRE-NOV20.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-WRE-JUN22.PDF) and mark scheme (above).
+- June 2023: report (above) and [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74021-WRE-JUN24.PDF) and [mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74021-MS-JUN24_PDF/c8b7a7f1dfbb9ffdf576b17d5881b48f646ee0fb.pdf).
+
+A lesson has no panel where these reports gave no clear evidence for its content.
+
+### Paper 2 topics (added 22 December 2026)
+
+62 more lessons in Topics 5 to 8, from the 7402/2 reports. Credit was checked in the mark scheme for each series:
+
+- June 2018: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-WRE-JUN18.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2018/june/AQA-74022-W-MS-JUN18.PDF).
+- June 2019: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF).
+- November 2020: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-WRE-NOV20.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74022-W-MS-NOV20.PDF).
+- November 2021: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-WRE-NOV21.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74022-MS-NOV21.PDF).
+- June 2022: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-WRE-JUN22.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74022-MS-JUN22.PDF).
+- June 2023: [report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF).
+- June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74022-WRE-JUN24.PDF), [mark scheme](https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-2/MS/June%202024%20MS.pdf).
+
 [spec]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification
 [assessment]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/scheme-of-assessment
 [resources]: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/assessment-resources

@@ -42,10 +42,6 @@
  window.ALevelCatchupFigures.render = function(topic,id,group) {
   if (topic === 'a4' && id === 'species' && group === 0) return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>Great crested grebe courtship</strong></div><img src="/assets/catchup-photos/grebe-courtship.webp" width="960" height="640" alt="Two great crested grebes face one another on the water during a courtship display." style="display:block;max-width:100%;height:auto;margin:auto"><figcaption>Notice the birds facing one another: the photographer identifies this as courtship display. Such behaviour can help potential mates recognise and coordinate with each other; a still image cannot show the whole sequence. Credit: Dr. Raju Kasambe, <a href="https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_Podiceps_cristatus_courtship_display_by_Raju_Kasambe_04.JPG">source</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; resized and converted to WebP.</figcaption></figure>`;
   const reuse = {
-   'traps4/0': [fig['code/0']],
-   'traps4/1': [more['natsel/0'], fig['code/0']],
-   'traps4/2': [fig['meiosis/1'], fig['taxonomy/2']],
-   'traps4/3': [more['biodiv/0']],
    'ctx4/1': [more['natsel/0'], more['investdiv/0']],
    'ctx4/2': [more['biodiv/0']],
    'dnachrom/2': [more['dnachrom/1']],

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="244" viewBox="0 0 300 244" role="img" aria-labelledby="title desc">
+  <title id="title">Ring structure of alpha glucose</title>
+  <desc id="desc">Five unlabelled carbon corners and one oxygen in a ring. Starting at the carbon to the right of the ring oxygen and moving clockwise, the hydroxyl groups point down, down, up and down. The fifth carbon bears a CH₂OH group pointing up. Hydrogen atoms directly bonded to the ring carbons are omitted.</desc>
+  <rect width="300" height="244" rx="12" fill="#f5faf9"/>
+  <g stroke="#284351" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M190 84 H98 L50 126 L99 179 H205 L246 126 L216 95"/>
+    <path d="M98 84 V48 M50 126 V160 M99 179 V149 M205 179 V210 M246 126 V157"/>
+    <path d="M99 179 H205" stroke-width="5"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#1d3442">
+    <text x="204" y="91">O</text>
+    <text x="98" y="39">CH₂OH</text>
+    <text x="50" y="181">OH</text>
+    <text x="99" y="140">OH</text>
+    <text x="205" y="231">OH</text>
+    <text x="246" y="177">OH</text>
+  </g>
+</svg>

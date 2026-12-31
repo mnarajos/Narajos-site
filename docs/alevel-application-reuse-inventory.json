@@ -989,7 +989,7 @@
         {
           "sourcePosition": 6,
           "format": "num",
-          "prompt": "Another goose had a tidal volume of 65 cm³ and a ventilation rate of 22 breaths per minute. Calculate its pulmonary ventilation rate, in cm³ per minute.",
+          "prompt": "Another goose had a tidal volume of 65 cm³ and a breathing rate of 22 breaths per minute. Calculate its pulmonary ventilation rate, in cm³ per minute.",
           "variant": "p3pv",
           "sourceHash": "5670da9d301acce02892a5d979624482f969f812a07b0f2752e3e021e97afc12"
         },
@@ -1003,7 +1003,7 @@
         {
           "sourcePosition": 8,
           "format": "num",
-          "prompt": "In another goose, tidal volume rose from 50 cm³ to 75 cm³ and ventilation rate from 12 to 18 breaths per minute. Calculate the percentage increase in pulmonary ventilation rate.",
+          "prompt": "In another goose, tidal volume rose from 50 cm³ to 75 cm³ and breathing rate from 12 to 18 breaths per minute. Calculate the percentage increase in pulmonary ventilation rate.",
           "variant": "p3pct",
           "sourceHash": "3f96f87aaa785418891d5367b21f26f363daa7bd4517f9128bc02ea28aace4e0"
         },

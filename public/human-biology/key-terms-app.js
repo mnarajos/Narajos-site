@@ -1,5 +1,5 @@
-/* Human Biology key-term rounds: Untimed, Timed, Reverse and Quick 2 minutes.
-   One clue, one word. Typed answers are marked automatically; Reverse is self-marked.
+/* Human Biology key-term rounds: Untimed, Timed and Quick 2 minutes.
+   One clue, one word. Typed answers are marked automatically. Reverse definitions were removed on 21 December 2026 because a written definition cannot be checked.
    Progress is kept in this browser only. */
 (function(){
 "use strict";
@@ -10,12 +10,11 @@ var KEY="narajos-human-keyterms-v1";
 var LEVELS=[{n:"Easy",s:150},{n:"Medium",s:120},{n:"Hard",s:90},{n:"Harder",s:60},{n:"Hardest",s:30}];
 var UNITS={f170:{name:"F170",back:"flashcards"},f171:{name:"F171",back:"flashcards/f171"}};
 var MODES=[["u","Untimed","Cards you miss or pass come back at the end, until you have them all."],
- ["t","Timed","Ten clues against the clock. Aim for 80% or more, then try a faster level."],
- ["r","Reverse","See the key word and recall its meaning, then reveal and mark yourself."]];
+ ["t","Timed","Ten clues against the clock. Aim for 80% or more, then try a faster level."]];
 var decks=DATA.map(function(d){return {unit:d[0],id:d[1],title:d[2],cards:d[3].map(function(c,i){return {id:"kt-"+d[0]+"-"+d[1]+"-"+(i+1),q:c[0],a:c[1],alt:c[2]||[],diff:typeof c[3]==="number"?c[3]:3,deck:d[1]};})};});
 var main=document.getElementById("main"),draw=null,timer=null,run=0,S=load();
 function load(){var s={};try{s=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(_){}
- s.mode=/^[utr]$/.test(s.mode)?s.mode:"u";s.sel=s.sel&&typeof s.sel==="object"?s.sel:{};
+ s.mode=/^[ut]$/.test(s.mode)?s.mode:"u";s.sel=s.sel&&typeof s.sel==="object"?s.sel:{};
  var t=s.tf&&typeof s.tf==="object"?s.tf:{};s.tf={skill:typeof t.skill==="number"?t.skill:2,lv:+t.lv||0,recent:Array.isArray(t.recent)?t.recent:[],best:t.best&&typeof t.best==="object"?t.best:{}};return s;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x];});}
@@ -32,7 +31,7 @@ function check(v,c){if(review.matches(v,c.a,c.alt))return "ok";var n=review.norm
 function stop(){if(timer){clearInterval(timer);timer=null;}run++;}
 function show(html){stop();draw(html);}
 function crumbBtn(id,label){return '<p class="crumb"><button type="button" class="kt-link" id="'+id+'">'+esc(label)+'</button></p>';}
-function chooser(){return '<div class="k-wrap"><p class="crumb"><a href="#flashcards">← Flashcards</a></p><div class="k-compact-hero"><div class="eyebrow">Active recall</div><h1>Key-term rounds</h1><p>One clue, one word. Play untimed, against the clock, or in reverse.</p></div><div class="grid">'+
+function chooser(){return '<div class="k-wrap"><p class="crumb"><a href="#flashcards">← Flashcards</a></p><div class="k-compact-hero"><div class="eyebrow">Active recall</div><h1>Key-term rounds</h1><p>One clue, one word. Play untimed or against the clock.</p></div><div class="grid">'+
  Object.keys(UNITS).map(function(u){var n=unitDecks(u).reduce(function(t,d){return t+d.cards.length;},0);return '<div class="paper area-card"><span class="number">'+UNITS[u].name+'</span><h3>'+UNITS[u].name+' key terms</h3><p>'+n+' clue cards in '+unitDecks(u).length+' decks</p><div class="area-actions"><a class="button primary" href="#keyterms/'+u+'">Choose decks</a></div></div>';}).join("")+'</div></div>';}
 function hub(u){stop();var ds=unitDecks(u),sel=selected(u),mode=S.mode,tf=S.tf;
  var h='<div class="k-wrap"><p class="crumb"><a href="#keyterms">← Key-term rounds</a></p><div class="k-compact-hero"><div class="eyebrow">'+UNITS[u].name+' · Active recall</div><h1>'+UNITS[u].name+' key terms</h1><p>Read the clue and type the word. Not every spec section has a deck yet.</p></div>'+
@@ -48,7 +47,7 @@ function hub(u){stop();var ds=unitDecks(u),sel=selected(u),mode=S.mode,tf=S.tf;
   if(m==="t"){go.innerHTML=LEVELS.map(function(L,i){var b=tf.best[i];return '<button type="button" class="button'+(i===tf.lv?" primary":" secondary")+'" data-l="'+i+'">'+L.n+': 10 words in '+secs(L.s)+(b!==undefined?" · best "+b+"%":"")+'</button>';}).join("");
    Array.prototype.forEach.call(go.querySelectorAll("button"),function(b){b.onclick=function(){var ids=chosen();if(!ids.length)return warn();keep();timed(u,ids,+b.dataset.l);};});return;}
   var n=poolFor(u,chosen()).length;go.innerHTML='<button type="button" class="button primary" id="ktstart">Start'+(n?" ("+n+" cards)":"")+'</button>';
-  document.getElementById("ktstart").onclick=function(){var ids=chosen();if(!ids.length)return warn();keep();(m==="r"?reverse:untimed)(u,ids);};}
+  document.getElementById("ktstart").onclick=function(){var ids=chosen();if(!ids.length)return warn();keep();untimed(u,ids);};}
  function warn(){document.getElementById("ktmsg").textContent="Tick at least one deck.";}
  Array.prototype.forEach.call(main.querySelectorAll("input[name=ktm]"),function(x){x.onchange=paint;});
  Array.prototype.forEach.call(main.querySelectorAll("input[name=ktd]"),function(x){x.onchange=function(){keep();paint();};});
@@ -75,18 +74,6 @@ function untimed(u,ids){var all=shuffle(poolFor(u,ids));if(!all.length)return hu
    document.getElementById("ktpass").onclick=function(){advance(false);};}
   function end(){show('<div class="k-wrap flash-panel"><div class="paper panel"><h1>Deck complete</h1><p>'+all.length+' cards done. '+got+' right the first time.</p><div class="action-row"><button class="button primary" id="ktagain">Play again</button><button class="button secondary" id="ktback">Back to decks</button></div></div></div>');
    document.getElementById("ktagain").onclick=function(){untimed(u,ids);};document.getElementById("ktback").onclick=back;}
-  card();},back);}
-/* ---------- Reverse: see the word, recall the meaning, self-mark ---------- */
-function reverse(u,ids){var all=shuffle(poolFor(u,ids)),back=function(){hub(u);};if(!all.length)return hub(u);
- countdown("Reverse · "+all.length+" cards",function(){var q=all.slice(),done=0,first={};
-  function card(){if(!q.length)return end();var c=q[0];
-   show('<div class="k-wrap flash-panel">'+crumbBtn("ktx","✕ Leave")+'<div class="eyebrow">Reverse · '+esc(UNITS[u].name+" "+c.deck)+' · '+done+' of '+all.length+' done · '+q.length+' left</div><section class="paper"><p class="small muted">What does this key word mean?</p><p class="question kt-term">'+esc(c.a)+'</p><div class="action-row"><button class="button primary" id="ktrev">Reveal</button></div><div id="ktans" hidden><div class="answer-box"><div class="eyebrow">The clue</div><p class="answer">'+esc(c.q)+'</p></div><div class="action-row"><button class="button secondary" id="ktno">Not yet</button><button class="button primary" id="ktyes">Got it</button></div></div></section></div>');
-   document.getElementById("ktx").onclick=back;
-   document.getElementById("ktrev").onclick=function(){this.hidden=true;document.getElementById("ktans").hidden=false;document.getElementById("ktyes").focus();};
-   function mark(ok){if(first[c.id]===undefined){first[c.id]=ok;rec(c,ok);}q.shift();if(ok)done++;else q.push(c);card();}
-   document.getElementById("ktyes").onclick=function(){mark(true);};document.getElementById("ktno").onclick=function(){mark(false);};}
-  function end(){var g=Object.keys(first).filter(function(k){return first[k];}).length;show('<div class="k-wrap flash-panel"><div class="paper panel"><h1>Reverse complete</h1><p>'+all.length+' cards done. '+g+' marked "Got it" the first time.</p><div class="action-row"><button class="button primary" id="ktagain">Play again</button><button class="button secondary" id="ktback">Back to decks</button></div></div></div>');
-   document.getElementById("ktagain").onclick=function(){reverse(u,ids);};document.getElementById("ktback").onclick=back;}
   card();},back);}
 /* ---------- Timed: ten words against the clock; difficulty adapts ---------- */
 function pickRound(pool){var tf=S.tf,used={},out=[],rec0={};tf.recent.forEach(function(k){rec0[k]=1;});

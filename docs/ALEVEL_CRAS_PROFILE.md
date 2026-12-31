@@ -13,17 +13,17 @@ Rules in brief:
 
 | Set | Questions | Mean C / R / A / S | High demand | Low demand | Jumps | Lessons with no question totalling 8+ |
 |---|---|---|---|---|---|---|
-| a1 Biological molecules | 242 | 1.4 / 1.3 / 2.0 / 1.5 | 12% | 52% | 45 | none |
-| a2 Cells | 281 | 1.6 / 1.3 / 2.0 / 1.6 | 12% | 44% | 63 | none |
-| a3 Exchange and transport | 353 | 1.6 / 1.3 / 2.0 / 1.7 | 13% | 35% | 67 | none |
-| a4 Genetic information, variation, and relationships between organisms | 329 | 1.5 / 1.3 / 2.0 / 1.6 | 10% | 40% | 59 | none |
-| a5 Energy transfers in and between organisms | 297 | 1.6 / 1.3 / 1.9 / 1.6 | 11% | 41% | 57 | none |
-| a6 Organisms respond to changes in their internal and external environments | 358 | 1.5 / 1.2 / 1.9 / 1.6 | 8% | 45% | 69 | none |
-| a7 Genetics, populations, evolution, and ecosystems | 262 | 1.5 / 1.3 / 2.0 / 1.6 | 18% | 44% | 48 | none |
-| a8 The control of gene expression | 197 | 1.5 / 1.3 / 2.2 / 1.5 | 17% | 45% | 41 | none |
+| a1 Biological molecules | 256 | 1.5 / 1.4 / 2.0 / 1.5 | 16% | 49% | 51 | none |
+| a2 Cells | 299 | 1.6 / 1.4 / 2.0 / 1.6 | 16% | 42% | 72 | none |
+| a3 Exchange and transport | 377 | 1.6 / 1.4 / 2.0 / 1.7 | 18% | 33% | 76 | none |
+| a4 Genetic information, variation, and relationships between organisms | 356 | 1.6 / 1.4 / 2.0 / 1.6 | 15% | 38% | 73 | none |
+| a5 Energy transfers in and between organisms | 321 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 38% | 71 | none |
+| a6 Organisms respond to changes in their internal and external environments | 389 | 1.5 / 1.3 / 1.9 / 1.6 | 14% | 42% | 84 | none |
+| a7 Genetics, populations, evolution, and ecosystems | 300 | 1.5 / 1.4 / 2.0 / 1.6 | 20% | 44% | 58 | none |
+| a8 The control of gene expression | 213 | 1.5 / 1.4 / 2.2 / 1.5 | 19% | 43% | 46 | none |
 | p3s Practical and maths skills | 91 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
 | p3e Evaluating evidence | 93 | 1.6 / 1.3 / 1.7 / 1.7 | 9% | 35% | 17 | none |
-| p3w Essay | 150 | 1.8 / 1.4 / 1.8 / 1.6 | 23% | 38% | 32 | echecks, efix1, efix2, erel, ewhw |
+| p3w Essay | 153 | 1.7 / 1.4 / 1.8 / 1.6 | 22% | 39% | 32 | echecks, efix1, efix2, erel, ewhw |
 
 ## Lessons where every question has the method fixed by its format (Strategy 1 throughout, 6+ questions)
 

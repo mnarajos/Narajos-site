@@ -14,12 +14,12 @@ export const gcseLearnQuestionsC9 = {
     ["For photosynthesis", "Photosynthesis makes oxygen. It does not need it."],
     ["For making nitrogen", "Oxygen is not used to make nitrogen."],
     ["For making greenhouse gases", "Oxygen is not the gas that warms the Earth."]],
-   ["A sample of air has a volume of 500 cm³. About how much of it is oxygen?", "100 cm³", "Oxygen is about one-fifth of the air, so 500 ÷ 5 = 100 cm³.",
+   ["A sample of air has a volume of 500 cm³. About how much of it is oxygen?", "100 cm³", "Oxygen is about one-fifth of the air, so ⟦500|5⟧ = 100 cm³.",
     ["400 cm³", "That is about the volume of the nitrogen, which is four-fifths."],
     ["250 cm³", "That is half of the sample. Oxygen is only one-fifth."],
     ["50 cm³", "That is one-tenth of the sample. Oxygen is one-fifth."]]
   ],
-  apply: ["A sample of air has a volume of 250 cm³. About how much is nitrogen?", "200 cm³", "Nitrogen is about four-fifths of the air, so 250 ÷ 5 × 4 = 200 cm³.",
+  apply: ["A sample of air has a volume of 250 cm³. About how much is nitrogen?", "200 cm³", "Nitrogen is about four-fifths of the air, so ⟦250|5⟧ × 4 = 200 cm³.",
    ["50 cm³", "That is about the volume of the oxygen, which is one-fifth."],
    ["125 cm³", "That is half of the sample. Nitrogen is four-fifths."],
    ["20 cm³", "That is far too small. Nitrogen is four-fifths of the air."]]

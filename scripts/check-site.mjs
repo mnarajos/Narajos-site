@@ -99,7 +99,7 @@ const required=[
  "teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html","teaching-for-lasting-learning/index.html"
 ];
 for(const p of required)requireTrue(existsSync(path.join(root,p)),"Missing public page: "+p);
-const simSlugs=["enzyme-kinetics","enzyme-inhibition","molecular-biology","bioenergetics","cardiac-cycle"];
+const simSlugs=["enzyme-kinetics","enzyme-inhibition","molecular-biology","gene-expression-mutation","bioenergetics","cardiac-cycle"];
 for(const slug of simSlugs)requireTrue(existsSync(path.join(root,"teaching/simulations",slug,"index.html")),"Missing simulation: "+slug);
 requireTrue(existsSync(path.join(root, "favicon.svg")) && /<svg\b/.test(read("favicon.svg")), "Missing Narajos SVG favicon");
 requireTrue(pngSize("apple-touch-icon.png") === "180x180", "Expected a 180×180 PNG Apple touch icon");
@@ -125,6 +125,12 @@ for(const full of htmlFiles){
  });
  checkSharing(relative, withoutScripts);
  const footers=(withoutScripts.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)||[]).join("\n");
+ const footerLinks=[...footers.matchAll(/<nav class="narajos-footer-links"[^>]*>([\s\S]*?)<\/nav>/g)];
+ requireTrue(footerLinks.length===1,"Expected one shared footer navigation: "+relative);
+ const footerHrefs=[...(footerLinks[0]?.[1]||"").matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+ requireTrue(JSON.stringify(footerHrefs)===JSON.stringify(["/about/","/about/#feedback","/privacy/","/terms/"]),"Incorrect footer links or order: "+relative);
+ requireTrue(html.includes('/assets/site-footer.css'),"Missing shared footer styles: "+relative);
+ requireTrue(html.includes('/assets/coloured-overlay.js') && html.includes('/assets/coloured-overlay.css'),"Missing site-wide coloured overlay: "+relative);
  const copyright=footers.match(/<p\b[^>]*\bclass="[^"]*\bsite-copyright\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
  requireTrue(copyright?.replace(/\s+/g," ").trim()==="© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em>","Missing or incorrect footer copyright: "+relative);
  requireTrue((footers.match(/\/nerr-RA-hoss\//g)||[]).length===1,"Expected one footer pronunciation: "+relative);
@@ -177,7 +183,7 @@ for(const href of ["https://my.chartered.college/impact_article/feedback-is-not-
  requireTrue(about.includes('href="'+href+'"'),"About publication link missing: "+href);
 }
 requireTrue(sharedNav.indexOf('id="nav-courses"') < sharedNav.indexOf('Models and simulations') && sharedNav.indexOf('Models and simulations') < sharedNav.indexOf('id="nav-years"'),"Courses and simulations must precede year links in shared navigation");
-requireTrue(sharedNav.includes('["/about/","About"]') && sharedNav.includes('["/about/#feedback","Feedback & Suggestions"]'),"Shared footer links missing");
+
 for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html","teacher/index.html","alevel/respiration/index.html"]){
  const html=read(p);
  requireTrue(html.includes('href="/about/"') && html.includes('href="/about/#feedback"'),"Resource footer links missing: "+p);
@@ -211,7 +217,7 @@ const simulationDestinations=[
  "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
- "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/",
+ "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
@@ -243,7 +249,7 @@ for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");
 }
-requireTrue(alevel.includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
+requireTrue(read("alevel/flashcard-data.js").includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
 const sitemap=[...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 requireTrue(new Set(sitemap).size===sitemap.length,"Sitemap contains duplicate URLs");
 requireTrue(sitemap.includes("https://narajos.com/science-catch-up/"),"Sitemap must contain the catch-up catalogue");

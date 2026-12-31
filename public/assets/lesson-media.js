@@ -19,6 +19,39 @@
       link: "TED-Ed on YouTube · 2:06–2:13",
       video: { id: "wbh3SjzydnQ", start: 126, end: 133, placement: "enrichment" }
     },
+    "diffusion-agar": {
+      title: "Dyes spreading through agar jelly",
+      prompt: "This time-lapse shows dyes spreading through dishes of agar jelly. The jelly does not flow, so the dyes spread by diffusion. Watch the timer and the edge of each coloured circle. What happens as time passes? Which dye spreads the furthest?",
+      link: "Dr. E on YouTube · whole video, under 40 seconds",
+      video: { id: "VZ1Y_ecT34M", placement: "enrichment" }
+    },
+    "limiting-balloons": {
+      title: "Which flask makes the most gas?",
+      prompt: "Baking soda (sodium hydrogencarbonate) reacts with vinegar (ethanoic acid) and makes carbon dioxide, which fills the balloons. Each flask has a different mass of baking soda. Compare the sizes of the balloons. If adding more baking soda makes no more gas, which reactant is the limiting reactant?",
+      link: "chemistryinaminute on YouTube · whole video",
+      video: { id: "nQ-uy2l5zCw", placement: "enrichment" }
+    },
+    "glow-sticks-temperature": {
+      title: "Glow sticks in hot and cold water",
+      prompt: "A chemical reaction makes the light in a glow stick. One glow stick is in cold water and one is in hot water. Which is brighter at first? Which goes dim first? Use the collisions between particles to explain why.",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "North Carolina School of Science and Mathematics on YouTube · whole video",
+      video: { id: "cpWRf9xNJM8", placement: "enrichment" }
+    },
+    "cracking-paraffin": {
+      title: "Cracking paraffin with a hot catalyst",
+      prompt: "Liquid paraffin contains long-chain alkanes. Its vapour passes over hot pieces of pumice stone, which are the catalyst. Which part of the tube is heated the most? What is collected in the test tube?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Royal Society of Chemistry on YouTube · 3:13–4:14",
+      video: { id: "ZYyKUePdC2Y", start: 193, end: 254, placement: "enrichment" }
+    },
+    "cracking-bromine-test": {
+      title: "Testing the gas made by cracking",
+      prompt: "Bromine water is shaken with gas collected from cracking paraffin. What happens to the colour of the bromine water? What does this show about the gas?",
+      limit: "This is a teacher demonstration. Do not try it yourself.",
+      link: "Royal Society of Chemistry on YouTube · 6:09–6:36",
+      video: { id: "ZYyKUePdC2Y", start: 369, end: 396, placement: "enrichment" }
+    },
     translation: {
       title: "Follow a tRNA through the ribosome",
       prompt: "Follow one tRNA as it enters and leaves. What pairs with the mRNA codon, and what becomes part of the growing polypeptide?",
@@ -44,7 +77,9 @@
   function player(resource) {
     const { id, start, end } = resource.video;
     const frame = document.createElement("iframe");
-    frame.src = `https://www.youtube-nocookie.com/embed/${id}?start=${start}&end=${end}&playsinline=1`;
+    // A resource without start and end times plays the whole video.
+    const clip = end ? `start=${start}&end=${end}&` : "";
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?${clip}playsinline=1`;
     frame.title = resource.title + " · " + resource.link;
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
@@ -81,14 +116,14 @@
         });
       }
       const link = document.createElement("a");
-      link.href = video ? `https://www.youtube.com/watch?v=${video.id}&t=${video.start}s` : resource.href;
+      link.href = video ? `https://www.youtube.com/watch?v=${video.id}` + (video.end ? `&t=${video.start}s` : "") : resource.href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = resource.link + " (new tab)";
       link.setAttribute("aria-label", resource.title + " · " + link.textContent);
       const action = document.createElement("p");
       action.append(link);
-      if (video) {
+      if (video?.end) {
         const end = `${Math.floor(video.end / 60)}:${String(video.end % 60).padStart(2, "0")}`;
         action.append(document.createTextNode(` Stop at ${end}; YouTube continues beyond the clip.`));
       }

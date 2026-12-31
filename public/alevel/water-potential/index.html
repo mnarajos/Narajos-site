@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Water potential of potato tissue – Narajos Keystone"><meta name="twitter:description" content="Explore osmosis and water potential using a guided potato practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
@@ -261,6 +262,9 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .secondary{margin:.5rem 0}.secondary>summary{color:var(--acc)}
 .related-links p{margin:.2rem 0 .6rem}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -366,7 +370,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -588,23 +592,23 @@ function lineFn(r,type){const S=runStats(r);if(S.length<3)return null;const P=S.
 function zeroOf(r,type){const f=lineFn(r,type);if(!f)return null;const cs=r.rows.map(o=>o.c),x0=Math.min(...cs),x1=Math.max(...cs);let pv=f(x0);if(Math.abs(pv)<1e-9)return x0;
  for(let i=1;i<=800;i++){const x=x0+(x1-x0)*i/800,v=f(x);if(pv*v<=0)return x-(x1-x0)/800*v/(v-pv||1);pv=v;}return null;}
 const curRun=()=>{if(cr&&cr.status==="weighing")return{live:true,s:cr.s,rows:cr.rows.map(row=>({c:row.c,cyl:row.cyl.filter(c=>c.m1shown).map(c=>({m0:c.m0,m1:c.m1,skin:c.skin}))}))};return showRun||cRuns[cRuns.length-1];};
-function pctSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=50,x1=W-16,y0=14,y1=H-46,line=o.line||"none",eb=o.eb||"none";
- const tickSize=o.apply?15:10,titleSize=o.apply?15:11;
+function pctSVG(r,o){o=o||{};const W=o.w||(o.apply?290:360),H=o.h||(o.apply?300:290),x0=o.apply?58:50,x1=W-16,y0=14,y1=H-(o.apply?48:46),line=o.line||"none",eb=o.eb||"none";
+ const tickSize=o.apply?16.8:10,titleSize=o.apply?16.8:11;
  const S=runStats(r),cmax=Math.max(...r.rows.map(p=>p.c)),XM=cmax<=.5?.5:1,XS=XM===.5?.1:.2,XN=XM===.5?.05:.1;
  const vals=S.flatMap(o=>o.P.concat(eb==="sd"&&o.sd?[o.mean-o.sd,o.mean+o.sd]:[]));let lo=Math.min(-2,...vals),hi=Math.max(2,...vals);const span=hi-lo,step=span>30?10:span>12?5:2;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
- const mn=step/(step===2?2:5),nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn,maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?8:4)}" y="${Yp(v)+3}" text-anchor="end">${v>0?"+":""}${neg(String(Math.round(v)))}</text>`;}
- for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?26:13)}" text-anchor="middle">${c.toFixed(1)}</text>`;}
+ const mn=step/(step===2?2:5),nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn,maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${x0-(o.apply?7:4)}" y="${Yp(v)+(o.apply?5:3)}" text-anchor="end">${v>0?"+":""}${neg(String(Math.round(v)))}</text>`;}
+ for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:${tickSize}px" x="${X(c)}" y="${y1+(o.apply?19:13)}" text-anchor="middle">${c.toFixed(1)}</text>`;}
  g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/><line class="f-zero" x1="${x0}" y1="${Yp(0)}" x2="${x1}" y2="${Yp(0)}"/>`;
- g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${(x0+x1)/2}" y="${o.apply?H+6:H-16}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.apply?2:13} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Change in mass / %</text>`;
+ g+=`<text class="f-sm" style="font-size:${titleSize}px" x="${o.apply?W/2:(x0+x1)/2}" y="${o.apply?H-6:H-16}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:${titleSize}px" transform="translate(${o.apply?17:13} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Change in mass / %</text>`;
  const f=S.length>=3&&line!=="none"?lineFn(r,line):null;
  if(f){const cs=r.rows.map(p=>p.c),a=Math.min(...cs),b=Math.max(...cs);let d="";for(let i=0;i<=80;i++){const c=a+(b-a)*i/80;d+=(i?" L":"M")+X(c).toFixed(1)+" "+Yp(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
  for(const s of S){const x=X(s.c);if(eb!=="none"&&s.P.length>1){const[a,b]=eb==="sd"?[s.mean-s.sd,s.mean+s.sd]:[s.min,s.max];g+=`<path class="g-eb" d="M${x} ${Yp(a)} V${Yp(b)} M${x-4} ${Yp(a)} H${x+4} M${x-4} ${Yp(b)} H${x+4}"/>`;}
   if(o.reps!==false&&s.P.length>1)s.P.forEach((p,k)=>g+=`<circle class="g-rep" cx="${(x+(k-(s.P.length-1)/2)*3.2).toFixed(1)}" cy="${Yp(p).toFixed(1)}" r="2.3"/>`);
   g+=`<circle class="g-mean" cx="${x}" cy="${Yp(s.mean)}" r="${s.P.length>1?3.6:3}"/>`;}
  if(o.guides&&f){const z=zeroOf(r,line);if(z!=null)g+=`<path class="g-guide" d="M${X(z)} ${Yp(0)} V${y1}"/><circle class="g-umark" cx="${X(z)}" cy="${Yp(0)}" r="3.5"/><text class="f-sm g-gtxt" x="${X(z)+4}" y="${y1-5}">${z.toFixed(2)}</text>`;}
- return`<svg viewBox="${o.apply?"-18 0 382 315":`0 0 ${W} ${H}`}" role="img" aria-label="${esc(o.aria||"Graph of percentage change in mass against sucrose concentration: dots show the mean at each concentration"+(S.some(s=>s.P.length>1)?", small circles each repeat":""))}">${g}</svg>`;}
+ return`<svg${o.apply?' style="max-width:24rem"':""} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Graph of percentage change in mass against sucrose concentration: dots show the mean at each concentration"+(S.some(s=>s.P.length>1)?", small circles each repeat":""))}">${g}</svg>`;}
 function gDraw(){const r=curRun();if(!r||!runStats(r).length){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Reweigh the cylinders to plot the graph.</text>`;$("#gnote").textContent="";return;}
  const gl=guidesLocked();$("#gsvg").innerHTML=pctSVG(r,{line:gLine,eb:gEB,guides:guides&&!gl}).replace(/^<svg[^>]*>|<\/svg>$/g,"");
  const z=gLine!=="none"?zeroOf(r,gLine):null;
@@ -967,9 +971,9 @@ const SECTIONS=[
  {id:"c1",type:"info",title:"The method at a glance",html:STRIP+'<p class="spec">Cut onto a tile, pressing the cork borer and scalpel away from your hand.</p>'},
  {id:"c2",type:"num",title:"Volumes for a dilution",skill:"Calculate the volumes needed to make a solution by dilution",unit:"cm³",tol:.051,
   hint:"What fraction of the final mixture needs to be stock solution, and how does that relate to the final volume?",
-  worked:"<p>10 cm³ of 0.4 mol dm⁻³: sucrose = 0.4 ÷ 1.0 × 10 = 4.0 cm³, plus 6.0 cm³ of water.</p>",
-  v:[{q:"Volume of 1.0 mol dm⁻³ sucrose needed to make 10 cm³ of 0.6 mol dm⁻³?",ans:()=>6,errs:()=>[[4,"That is the volume of water. Which part of the mixture does the question ask for?"],[1.67,"That is stock concentration divided by the wanted concentration. Which way round gives the fraction of stock?"],[.6,"That would make only 1 cm³. How does the requested final volume affect the volume of stock needed?"]],why:()=>"0.6 ÷ 1.0 × 10 = 6.0 cm³ of sucrose, plus 4.0 cm³ of distilled water."},
-   {q:"Fresh question: volume of 1.0 mol dm⁻³ sucrose needed for 10 cm³ of 0.2 mol dm⁻³?",ans:()=>2,errs:()=>[[8,"That is the volume of water."],[5,"That is stock concentration divided by the wanted concentration. Which way round gives the fraction of stock?"]],why:()=>"0.2 ÷ 1.0 × 10 = 2.0 cm³ of sucrose, plus 8.0 cm³ of water."}],
+  worked:"<p>10 cm³ of 0.4 mol dm⁻³: sucrose = ⟦0.4|1.0⟧ × 10 = 4.0 cm³, plus 6.0 cm³ of water.</p>",
+  v:[{q:"Volume of 1.0 mol dm⁻³ sucrose needed to make 10 cm³ of 0.6 mol dm⁻³?",ans:()=>6,errs:()=>[[4,"That is the volume of water. Which part of the mixture does the question ask for?"],[1.67,"That is stock concentration divided by the wanted concentration. Which way round gives the fraction of stock?"],[.6,"That would make only 1 cm³. How does the requested final volume affect the volume of stock needed?"]],why:()=>"⟦0.6|1.0⟧ × 10 = 6.0 cm³ of sucrose, plus 4.0 cm³ of distilled water."},
+   {q:"Fresh question: volume of 1.0 mol dm⁻³ sucrose needed for 10 cm³ of 0.2 mol dm⁻³?",ans:()=>2,errs:()=>[[8,"That is the volume of water."],[5,"That is stock concentration divided by the wanted concentration. Which way round gives the fraction of stock?"]],why:()=>"⟦0.2|1.0⟧ × 10 = 2.0 cm³ of sucrose, plus 8.0 cm³ of water."}],
   help:"Volume of sucrose = (concentration wanted ÷ 1.0) × 10 cm³. The rest is distilled water."},
  {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain the direction of water movement",
   hint:"Compare the water potentials inside and outside the cells in each solution.",
@@ -981,17 +985,17 @@ const SECTIONS=[
   extra:'<p class="spec">Open Osmosis cell to see why: water molecules cross the membrane in both directions all the time.</p>'},
  {id:"c4",type:"num",m:"lab",need:N({}),filt:full,hidePct:true,title:"Percentage change in mass",skill:"Calculate a percentage change in mass",missing:"You need a finished run with the AQA set-up.",unit:"%",tol:.051,
   hint:"Find the change in mass. Which mass should you compare it with to calculate percentage change?",
-  worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = −0.08 ÷ 1.60 × 100 = −5.0%.</p>",
+  worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = ⟦−0.08|1.60⟧ × 100% = −5.0%.</p>",
   q:r=>{const c=cyl(r,.6,0);return`Cylinder 1 in 0.6 mol dm⁻³: initial mass ${c.m0.toFixed(2)} g, final mass ${c.m1.toFixed(2)} g. Calculate the percentage change in mass, to 1 decimal place. Use a minus sign for a loss.`;},
   ans:r=>{const c=cyl(r,.6,0);return Math.round(pctOf(c.m0,c.m1)*10)/10;},
   errs:r=>{const c=cyl(r,.6,0),p=pctOf(c.m0,c.m1);return[[-Math.round(p*10)/10,"Check the sign: the cylinder lost mass, so the change is negative."],[Math.round((c.m1-c.m0)*100)/100,"That is the change in grams. Divide by the initial mass and multiply by 100."],[Math.round((c.m1-c.m0)/c.m1*1000)/10,"Divide by the initial mass, not the final mass."],[Math.round(c.m1/c.m0*1000)/10,"That is the final mass as a percentage of the initial mass. Subtract 100 to get the change."]];},
-  help:"Percentage change = (final mass − initial mass) ÷ initial mass × 100.",why:r=>{const c=cyl(r,.6,0);return`(${c.m1.toFixed(2)} − ${c.m0.toFixed(2)}) ÷ ${c.m0.toFixed(2)} × 100 = ${sgn1(pctOf(c.m0,c.m1))}%. The table now shows every percentage change.`;}},
+  help:"Percentage change = ⟦final mass − initial mass|initial mass⟧ × 100.",why:r=>{const c=cyl(r,.6,0);return`(${c.m1.toFixed(2)} − ${c.m0.toFixed(2)}) ÷ ${c.m0.toFixed(2)} × 100% = ${sgn1(pctOf(c.m0,c.m1))}%. The table now shows every percentage change.`;}},
  {id:"c5",type:"mcq",title:"Why a percentage?",skill:"Explain why percentage change in mass is used",help:"Think about cylinders that start with different masses.",
   hint:"How does each cylinder’s change compare with the mass it started with?",
   v:[{q:"Why is the percentage change in mass plotted, rather than the change in mass in grams?",opts:[K("The cylinders start with slightly different masses, so percentage change makes them comparable"),O("It makes the changes larger, so they are easier to see","Does converting to a percentage change the actual gain or loss in grams?"),O("It cancels out any liquid left on the surface after blotting","Surface liquid adds to the final mass whether you use grams or percentages."),O("Percentage change is the same at every sucrose concentration","It differs: that difference is what the graph shows.")],
     why:"A heavier cylinder gains or loses more grams in the same solution. Dividing by each cylinder's initial mass gives a change that can be compared between cylinders."},
    {q:"Fresh question: two cylinders each gain 0.10 g. One started at 1.25 g, the other at 2.50 g. Which is true?",opts:[K("The 1.25 g cylinder changed by twice the percentage of the 2.50 g cylinder"),O("Both changed by the same percentage, because both gained 0.10 g","Compare each gain with its own starting mass."),O("The 2.50 g cylinder changed by the larger percentage","With the same gain, how does the starting mass affect the proportion?"),O("You cannot compare them without knowing the time","Which values do you need to calculate each percentage change?")],
-    why:"0.10 ÷ 1.25 × 100 = 8%, but 0.10 ÷ 2.50 × 100 = 4%. The same gain in grams is a bigger proportion of a smaller cylinder."}]},
+    why:"⟦0.10|1.25⟧ × 100% = 8%, but ⟦0.10|2.50⟧ × 100% = 4%. The same gain in grams is a bigger proportion of a smaller cylinder."}]},
  {id:"c6",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
   hint:"Which factor changes deliberately, and which others could affect the change or its measurement?",
   q:"Which must be kept the same for every cylinder? Select all that apply.",
@@ -1102,7 +1106,7 @@ const SECTIONS=[
 {id:"apply",area:"apply",name:"Spread, standard deviation and conclusions",model:"lab",help:false,intro:"Stretch questions using new data. No simulation runs are needed.",tasks:[
  {id:"a1",type:"num",panel:{diag:"rep3"},title:"Mean of three repeats",skill:"Calculate a mean",unit:"%",tol:.051,
   hint:"How can the three signed changes be combined into one average?",
-  v:[{q:"Calculate the mean percentage change in mass of the three cylinders. 1 decimal place.",ans:()=>-4.1,errs:()=>[[4.1,"Keep the minus sign: the cylinders lost mass."],[-12.3,"That is the total. Divide by 3."]],why:()=>"(−4.3 + −3.2 + −4.8) ÷ 3 = −12.3 ÷ 3 = −4.1%."}]},
+  v:[{q:"Calculate the mean percentage change in mass of the three cylinders. 1 decimal place.",ans:()=>-4.1,errs:()=>[[4.1,"Keep the minus sign: the cylinders lost mass."],[-12.3,"That is the total. Divide by 3."]],why:()=>"⟦−4.3 + −3.2 + −4.8|3⟧ = ⟦−12.3|3⟧ = −4.1%."}]},
  {id:"a2",type:"num",panel:{diag:"rep3"},title:"Standard deviation by hand",skill:"Calculate a standard deviation",unit:"%",tol:.051,
   hint:"How does each value differ from the mean? What must happen to those differences before averaging them?",
   worked:"<p>Values 2.0, 3.0 and 4.0. Mean = 3.0. Differences from the mean: −1.0, 0, +1.0. Squares: 1.0, 0, 1.0; sum = 2.0. Divide by n − 1 = 2: 1.0. Square root: s = 1.0.</p>",
@@ -1110,14 +1114,14 @@ const SECTIONS=[
   help:"Find each value's difference from the mean, square it, add the squares, divide by n − 1, then take the square root."},
  {id:"a3",type:"num",panel:{diag:"rep5"},title:"Five repeats",skill:"Calculate a standard deviation with more values",unit:"%",tol:.051,
   hint:"Find the mean first. How can you use the differences from it to calculate spread?",
-  v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = 3.0 ÷ 5 = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum 1.06. ÷ 4 = 0.265. √0.265 = 0.5%."}]},
+  v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = ⟦3.0|5⟧ = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum ⟦1.06.|4⟧ = 0.265. √0.265 = 0.5%."}]},
  {id:"a4",type:"mcq",panel:{diag:"bars"},title:"Reading error bars",skill:"Interpret standard deviation error bars",
   hint:"Compare the two mean points with zero. What do the bars measure about the repeats?",
   v:[{q:"Look at the means at 0.2 and 0.3 mol dm⁻³ and their bars. What can you conclude?",opts:[K("The mean changes sign between 0.2 and 0.3. The bars show the spread of the measurements."),O("At least one cylinder gained mass at 0.3 because its bar reaches zero","A standard deviation bar does not show the highest or lowest measured value."),O("Whether the bars overlap tells us whether the means are significantly different","Standard deviation describes spread among measurements. Bar overlap alone does not test for a difference in means."),O("Error bars show the mistakes in each measurement","They show how much the repeats vary.")],
     why:"Mean mass change is +0.7% at 0.2 and −0.9% at 0.3 mol dm⁻³. The opposite signs bracket an estimated zero-change concentration. The bars show one standard deviation on either side of each mean; the bar at 0.3 reaching zero does not show that any cylinder gained mass."}]},
  {id:"a5",type:"num",panel:{diag:"two"},title:"Mean of the old potatoes",skill:"Calculate a mean from grouped data",unit:"mol dm⁻³",tol:.0051,
   hint:"Which values belong to the old, soft potatoes, and how can you combine them into a mean?",
-  v:[{q:"Calculate the mean crossing point for the old, soft potatoes. 2 decimal places.",ans:()=>.3,errs:()=>[[.23,"That is the stored potatoes' mean."],[1.5,"That is the total. Divide by 5."]],why:()=>"(0.30 + 0.28 + 0.32 + 0.29 + 0.31) ÷ 5 = 1.50 ÷ 5 = 0.30 mol dm⁻³."}]},
+  v:[{q:"Calculate the mean crossing point for the old, soft potatoes. 2 decimal places.",ans:()=>.3,errs:()=>[[.23,"That is the stored potatoes' mean."],[1.5,"That is the total. Divide by 5."]],why:()=>"⟦0.30 + 0.28 + 0.32 + 0.29 + 0.31|5⟧ = ⟦1.50|5⟧ = 0.30 mol dm⁻³."}]},
  {id:"a6",type:"mcq",panel:{diag:"two"},title:"A real difference?",skill:"Use means and standard deviations to compare two sets of data",
   hint:"Compare the difference between the means with the spread. What further evidence would make the conclusion stronger?",
   v:[{q:"Stored: 0.23 ± 0.016. Old, soft: 0.30 ± 0.016 mol dm⁻³ (mean ± standard deviation). Which is the best conclusion?",opts:[K("The means differ by much more than the spread, which supports a difference; an appropriate statistical test could assess the evidence"),O("The difference is certainly real, because the means are different","Any two sets of results differ a little. The question is whether the difference is large compared with the spread."),O("No conclusion is possible, because the standard deviations are different","Different spreads do not stop you comparing the means."),O("The old potatoes have the higher water potential, because their crossing point is higher","A higher crossing concentration means a lower (more negative) water potential.")],

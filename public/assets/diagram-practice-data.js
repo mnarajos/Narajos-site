@@ -159,7 +159,7 @@ export const topics = {
       label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
       point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
-      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
+      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. ⟦3.0|0.30⟧ = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])
     ]
   },

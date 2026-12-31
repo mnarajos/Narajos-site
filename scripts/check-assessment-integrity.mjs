@@ -40,11 +40,11 @@ assert.equal(lessonEvidence(proseOnly).independent,0);
 assert(parse("0.1 kg","mm").incompatibleUnit && !parse("","mm").incompatibleUnit);
 
 const html=read("alevel/index.html");
-for(const name of ["CARDS","BRAIN","ALTS"]){
-  const declaration=html.split("\n").find(l=>l.startsWith("var "+name+"="));
-  vm.runInNewContext(declaration,context);
-}
-vm.runInNewContext(html.slice(html.indexOf("var STRICT="),html.indexOf("var FC_GROUPS=")),context);
+// The cards and answer rules are in flashcard-data.js; the matcher is shared; the page wires them together.
+vm.createContext(context);
+vm.runInContext(read("assets/flashcard-match.js"),context);
+vm.runInContext(read("alevel/flashcard-data.js"),context);
+vm.runInContext(html.slice(html.indexOf("var FM="),html.indexOf("function deckName(")),context);
 const phase=context.CARDS.a2.find(card=>card[0]==="The stage of the cell cycle in which DNA replicates");
 const answers=[phase[1],...phase[2]];
 for(const correct of ["S","S phase","interphase","synthesis phase of interphase"])assert(context.fmatch(correct,answers),correct);

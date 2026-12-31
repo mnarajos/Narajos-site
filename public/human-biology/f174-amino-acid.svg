@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="166" viewBox="0 0 300 166" role="img" aria-labelledby="title desc">
+  <title id="title">General structure of an amino acid</title>
+  <desc id="desc">The central carbon is bonded to a hydrogen above, an amino group on the left, a carboxyl group on the right and a variable R group below. The carboxyl carbon has a double bond to oxygen and a single bond to OH.</desc>
+  <rect width="300" height="166" rx="12" fill="#f5faf9"/>
+  <g stroke="#284351" stroke-width="2.8" fill="none">
+    <path d="M74 82 H125 M147 82 H189 M214 82 H240 M136 68 V44 M136 96 V120 M195 69 V46 M203 69 V46"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="21" text-anchor="middle" fill="#1d3442">
+    <text x="51" y="89">H₂N</text><text x="136" y="89">C</text>
+    <text x="200" y="89">C</text><text x="261" y="89">OH</text>
+    <text x="199" y="37">O</text><text x="136" y="36">H</text><text x="136" y="144">R</text>
+  </g>
+</svg>

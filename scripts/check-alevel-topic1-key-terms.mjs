@@ -4,8 +4,9 @@ import vm from "node:vm";
 // Topic 1 key-term cards added 12 December 2026 (AQA 7402 section 3.1) and the near-miss guards that go with them.
 const html=readFileSync("public/alevel/index.html","utf8");
 const ctx={};vm.createContext(ctx);
-for(const name of ["CARDS","BRAIN","ALTS"])vm.runInContext(html.split("\n").find(l=>l.startsWith("var "+name+"=")),ctx);
-vm.runInContext(html.slice(html.indexOf("var STRICT="),html.indexOf("var FC_GROUPS=")),ctx);
+// The cards and answer rules are in flashcard-data.js; the matcher is shared; the page wires them together.
+vm.runInContext(readFileSync("public/assets/flashcard-match.js","utf8"),ctx);vm.runInContext(readFileSync("public/alevel/flashcard-data.js","utf8"),ctx);
+vm.runInContext(html.slice(html.indexOf("var FM="),html.indexOf("function deckName(")),ctx);
 const fmatch=vm.runInContext("fmatch",ctx);
 const cards=ctx.CARDS;
 // Printed in AQA 7402 3.1, so they belong in the Topic 1 deck.

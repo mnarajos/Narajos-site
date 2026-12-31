@@ -1,6 +1,17 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
+import { agarCubes } from "./gcse-learn-figures.js";
+
+// An entry with "build" is a drawn figure placed among a lesson's photographs.
 export const gcseLearnPhotos = {
+  "p5-speed": {after: 2, id: "carousel-horses-at-night", title: "Same speed, different velocities",
+    note: "Horses on opposite sides of a turning carousel move in opposite directions. Even at the same speed, their velocities are different."},
+  "b2-foodtests": [
+    {after: 0, id: "benedicts-glucose-series-0-to-10", title: "Benedict’s test on a series of glucose solutions",
+    note: "Six tubes after the Benedict’s test, numbered 0, 2, 4, 6, 8 and 10. The colour changes from bright blue in the first tube, through green, to olive green in the last. The glucose concentration increases from left to right, and the tube numbered 0 has no glucose."},
+    {after: 3, id: "food-tests-four-positive-results", title: "Four positive food tests",
+    note: "Four tubes, left to right: blue-black (iodine test for starch), yellow-brown (Benedict’s test), purple (biuret test for protein) and cloudy white (ethanol emulsion test for lipid)."}
+  ],
   "b6-fossils": {after: 0, id: "ammonite", title: "A fossil ammonite",
     note: "A coiled ammonite shell from Yorkshire. The hard shell was buried and preserved in rock, so its ribbed spiral shape can still be seen millions of years later."},
   "c2-giantcov": {after: 1, id: "diamond-graphite", title: "Graphite and diamond",
@@ -9,8 +20,57 @@ export const gcseLearnPhotos = {
     note: "A stained blood film. The white blood cell in the middle has a purple nucleus split into lobes. The paler pink red blood cells around it have no nucleus."},
   "b1-pro": {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
     note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
+  "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
+    note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
+  "b1-sav": [
+    {after: 0, build: agarCubes},
+    {after: 1, id: "amoeba-proteus-pseudopodia", title: "A single-celled organism: an amoeba",
+    note: "An amoeba is one cell, less than 1 mm long. Oxygen diffuses in across its cell membrane and reaches the whole cell."},
+    {after: 2, id: "villi-human-small-intestine", title: "Villi in the human small intestine",
+    note: "Each finger-shaped projection is a villus. Together, the villi give the small intestine a large surface area for absorbing food. The colours come from stains."}
+  ],
+  "b2-levels": {after: 0, id: "plant-stem-tissues-low-power", title: "Tissues in a plant stem",
+    note: "A thin slice of a plant stem seen through a light microscope. The stem is an organ. The round groups of thick-walled cells and the larger, paler cells between them belong to different tissues."},
+  "p5-weight": {after: 2, id: "astronaut-leaping-on-moon", title: "Jumping on the Moon",
+    note: "Apollo 16 astronaut John Young jumps while he salutes, in 1972. His mass is the same as on Earth. His weight is smaller, because gravitational field strength is smaller on the Moon."},
+  "c9-early": {after: 0, id: "volcano-eruption-from-space", title: "A volcano erupting",
+    note: "The Cleveland Volcano in Alaska in 2006, seen from the International Space Station. The grey cloud is ash. Volcanoes also release gases, which cannot be seen here."},
+  "c9-pollute": {after: 3, id: "haze-over-eastern-china", title: "Haze over eastern China",
+    note: "A satellite photo from December 2013. The grey haze contains particulates and hides much of the land below."},
+  "p5-newton3": {after: 1, id: "space-shuttle-lift-off", title: "A rocket lifting off",
+    note: "The rocket engines push hot gases downwards. The gases push the rocket upwards with a force of the same size."},
+  "p1-gpe": {after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
+    note: "Water at the top of the waterfall is higher, so it has more gravitational potential energy than the same mass of water at the bottom."},
+  "p6-infrared": {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
+    note: "The heating elements in this toaster are hot enough to glow. They also emit infrared radiation, which we cannot see. It heats the bread."},
+  "c3-moles": {after: 1, id: "one-mole-of-four-substances", title: "One mole of four substances",
+    note: "Each beaker holds one mole. From left: sucrose, labelled in Italian (342 g), copper sulfate, sodium chloride (58.5 g) and water (18 g). The number of moles is the same, but the masses and volumes differ. Blue copper sulfate crystals contain water, so their full formula is CuSO₄·5H₂O."},
+  "c1-g1": {after: 0, id: "potassium-under-oil", title: "Potassium stored in oil",
+    note: "Small balls of potassium in a sealed tube of oil. The largest is about 0.5 cm across. The oil keeps the potassium away from air and water, because it reacts with both."},
+  "c1-g7": {after: 0, id: "chlorine-bromine-iodine-bulbs", title: "Chlorine, bromine and iodine",
+    note: "From left: chlorine gas, bromine liquid with orange-brown vapour above it, and solid iodine with a little purple vapour. The bulbs are sealed because these substances are toxic."},
+  "c6-catalysts": {after: 2, id: "catalytic-converter-cut-open", title: "Inside a catalytic converter",
+    note: "A car's catalytic converter, cut open. The honeycomb gives a large surface area for a thin coating of catalyst. Harmful exhaust gases react there to form less harmful ones, and the catalyst is not used up."},
+  "c7-fractional": {after: 0, id: "oil-refinery-columns", title: "An oil refinery",
+    note: "Most of the shorter towers with pipes and platforms are fractionating columns. The three tallest, plain towers are chimneys."},
   "b3-defence": {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
     note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
+  "c10-recycle": [
+    {after: 1, id: "reduce-reuse-recycle-shelf", title: "Reduce, reuse, recycle",
+    note: "At the Field Studies Council centre at Slapton Ley nature reserve, there were no plastic bags. People were encouraged to bring their own, or use paper bags. The notice asks them to reuse a bread bag for their lunch and then recycle it with soft plastics."},
+    {after: 1, animation: "own-paper-recycling-bin"},
+    {after: 2, id: "kerbside-recycling-boxes", title: "Recycling left for collection",
+    note: "Boxes and bags of recycling at the kerb. It takes energy to collect, sort and transport the materials."}
+  ],
+  "c10-lca": {after: 0, id: "shredded-cardboard-box", title: "Packaging",
+    note: "A cardboard box used as packaging. An LCA includes the materials, energy and transport needed to make and use the packaging."},
+  "p5-braking": [
+    {after: 1, id: "snowy-street-with-motorbike", title: "Ice and friction",
+    note: "The rider had to stop because the ice made the road too slippery to ride on. Less friction between the tyres and the road makes the braking distance longer."},
+    {after: 1, id: "snowy-drive-tyre-tracks", title: "Tyre tracks on snow",
+    note: "Tyre tracks on a snowy drive. Snow and ice reduce the friction between tyres and the road."}
+  ],
+  "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
     note: "Air is mixed into a tank of effluent so that microbes can break down the organic matter. The churned, foamy surface shows the mixing."},
   "p1-resources": {after: 1, id: "offshore-wind-farm", title: "An offshore wind farm",
@@ -40,18 +100,35 @@ export const gcseLearnPhotos = {
     note: "The balance reads to two decimal places, 6.70 g here, so it can detect small changes in mass. Weigh each piece before and after it has been in the solution."},
   "b4-glucose": {after: 2, id: "leaf-starch-iodine", title: "A leaf tested for starch",
     note: "The green colour has been removed so that the iodine colour shows. Blue-black areas contain starch. The yellow-brown areas contain little or no starch."},
-  "b6-repro": {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
+  "b6-repro": [
+    {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
+    note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
     note: "A: plantlets grow along the edge of a leaf, then drop off and grow into new plants. B: cut stems stood in water can grow roots and become new plants; gardeners use this method. C: side shoots grow from the base of a cactus. In each case, the new plants have the same genes as the parent."},
+    {after: 1, id: "garlic-bulb-with-shoots", title: "A sprouting garlic bulb",
+    note: "Shoots are growing from the cloves of this garlic bulb. A clove planted in soil can grow into a new plant that is a clone of its parent."}
+  ],
   "b6-classify": {after: 0, id: "echinoderms-and-cnidarian", title: "Same phylum or different?",
     note: "The sea star (A) and the fossil crinoids (B) belong to the same phylum, the echinoderms, even though crinoids look rather like plants. The sea anemone (C) belongs to a different phylum, the cnidarians."},
-  "b7-factors": {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
+  "b7-factors": [
+    {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
+    {after: 2, id: "seedling-conditions-packet-and-bottle", title: "Controlling conditions for seedlings",
+    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."}
+  ],
   "b7-adapt": [
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
       note: "The coot (A) has a flat lobe along each toe. The goose (B) has skin joining its toes. Both make the foot a wider paddle that pushes against the water: two different structural adaptations for the same job."},
     {after: 0, id: "sheep-resting-in-shade", title: "Sheep resting in the shade",
-      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."}
+      note: "Shorn sheep and lambs rest together in the shade of a hedge, with sunshine on the grass beyond. Staying in the shade helps animals to avoid overheating."},
+    {after: 2, id: "cacti-and-succulents-on-windowsill", title: "Plants adapted to dry places",
+    note: "Cacti and other succulents. Their thick, fleshy stems or leaves store water, which helps them survive where water is scarce."}
   ],
+  "p1-kegpe": [
+    {after: 0, animation: "own-zip-wire-ride"},
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+  ],
+  "p6-uses": {after: 4, animation: "own-uv-torch-fluorescence-in-tub"},
   "p5-resultant": [
     {after: 1, animation: "own-slinky-drop"},
     {after: 1, animation: "own-drone-hovering-and-descending"}
@@ -61,8 +138,12 @@ export const gcseLearnPhotos = {
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
     {after: 2, animation: "own-bumblebee-on-blossom"}
   ],
-  "c2-metallic": {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
+  "c2-metallic": [
+    {after: 2, id: "bronze-lion-statue", title: "A bronze statue",
     note: "Bronze is an alloy, mostly copper with some tin, and is harder than pure copper. The green surface layer formed slowly as the copper reacted with the air and rain."},
+    {after: 2, id: "steel-and-cast-iron-pans", title: "Two pans made from iron alloys",
+    note: "A: a stainless steel pan, which is an alloy of iron with other elements such as chromium. B: a cast iron pan, which is iron with a lot of carbon. Both are alloys that are harder than pure iron."}
+  ],
   "c1-mixtures": {after: 1, id: "separating-mixtures-filter-evaporate-crystals", title: "Three stages of separating a solid from a solution",
     note: "A blue liquid is poured through filter paper in a funnel (A). A blue solution sits in an evaporating dish on a tripod and gauze (B). Blue crystals have formed in a dish (C)."},
   "c8-chroma": {after: 0, id: "paper-chromatography-setup-and-result", title: "Paper chromatography",
@@ -85,10 +166,20 @@ export const gcseLearnPhotos = {
     note: "Tall grasses and flowering plants grow together in a meadow. Houses stand beside it, and one is still being built."},
   "b7-maintain": {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
-  "b6-variation": {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
-    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."},
-  "b1-micro": {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
+  "b6-variation": [
+    {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
+    note: "A small frog with yellow-orange skin and dark markings. Frogs of the same species can differ in colour, partly because of the genes they inherit. A frog can also lighten or darken its skin to match its background."},
+    {after: 2, id: "moth-on-pebbledash-wall", title: "A moth against a wall",
+    note: "A moth with mottled brown wings rests on a pebbledash wall. Its colours are close to those of the wall, so it is hard to see."}
+  ],
+  "b1-micro": [
+    {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
     note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
+    {after: 3, id: "toluidine-blue-drop-on-slide", title: "A drop of stain on a slide",
+    note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
+    {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
+    note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."}
+  ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
   "b2-ptissues": {after: 1, id: "plant-section-vascular-bundles", title: "A slice across a plant",

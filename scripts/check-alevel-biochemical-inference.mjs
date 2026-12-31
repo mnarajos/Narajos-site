@@ -6,7 +6,7 @@ import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 const source=readFileSync('public/alevel/index.html','utf8');
 function questions(start,end){const a=source.indexOf(`{id:"${start}"`),b=source.indexOf(`{id:"${end}"`,a);return source.slice(a,b).split('\n').map(l=>l.trim()).filter(l=>l.startsWith('{"t":')).map(l=>JSON.parse(l.replace(/,$/,'')));}
-const tests=questions('tests','lipids'),passage=questions('pass1','pass1b');assert.equal(tests.length,16);assert.equal(passage.length,12);
+const tests=questions('tests','lipids'),passage=questions('pass1','pass1b');assert.equal(tests.length,18);assert.equal(passage.length,12);
 const inference=tests[10],semi=tests[11],clinical=passage[3];
 assert.deepEqual([inference.a,inference.a2,semi.a,clinical.a],[0,0,0,0]);assert.match(inference.q,/glucose, sucrose or both at detectable concentrations/);assert.match(inference.q,/correctly performed/);assert.equal(inference.opts[0],'Sucrose, with no detectable glucose');assert.match(inference.why,/not proof of complete absence/);assert.match(semi.why,/validated range/);assert.match(semi.why,/not an exact measurement/);assert.match(clinical.why,/does not.*establish a diagnosis/i);assert.doesNotMatch(clinical.why,/must be hydrolysing|rules that out/i);
 const {server,base}=await servePublic(),app=base+'/alevel/';const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});

@@ -19,7 +19,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/gcse/cards-*.js` — curated Biology, Chemistry and Physics recall-card banks (241 starter cards, 24 topics)
 - `public/gcse/flashcards-app.js` — GCSE topic, paper, mixed, weak and due-card review modes
 - `public/alevel/index.html` — A-level Biology revision, plus an optional stepwise catch-up companion using the already-authored AQA concept notes (existing question progression and post-error reteach preserved)
-- `public/alevel/spaced-review-app.js` — spaced-review dashboard built on its existing flashcard bank
+- `public/assets/flashcard-runner.js` — shared flashcard review screens (Type it, Flip it, hints, end screen); A-level Biology uses it for its spaced-review dashboard
 - `public/human-biology/key-terms.js`, `key-terms-app.js` — one-clue, one-word key-term decks (603 cards over 46 decks, one for every F170 section and F171 subtopic heading) with Untimed, Timed (five levels, adaptive difficulty), Reverse and Quick 2 minutes rounds; check with `node scripts/check-human-key-terms.mjs`
 - `public/human-biology/` — Cambridge OCR AAQ revision app: paper-first F170/F171 navigation, original diagram, calculation and application challenges, and separate recall cards. F170 has 28 learning sections, 112 flashcards and 28 explanation-only prompts; exam-question bank currently has 156 F170 and 130 F171 challenges. The independent F172–F177 pathway has 78 introductory knowledge checks (13 per unit), including original diagram questions. Across the eight units the app supports ten answer formats. Every F170 and F171 specification subtopic heading now has at least one varied-format question, but the banks remain starters: coverage of each individual content statement, examination skill and misconception is not complete.
 - `public/human-biology/companion.js` — optional short catch-up recaps for F170–F177, including dedicated F171 immune dysfunction and vaccine explanations, without accounts or assessed coursework support
@@ -68,13 +68,77 @@ These checks are not a replacement for browser testing.
 
 `node scripts/check-dark-mode.mjs` runs browser contrast checks with a dark device preference across the site's pages, representative learning routes and interactive states. It also checks phone and desktop views and explicit theme overrides. It requires the same Playwright and axe-core dependencies as the other browser checks.
 
+### CI scope and browser environment
+
+The 21 December 2026 CI commission keeps the existing browser tests for code
+changes. Prose/docs-only PRs retain the separate **Browser checks gate** fast path.
+For PRs that trigger the browser workflow, a cheap scope check can also approve
+**new, unreferenced bank assets** plus documentation. This is limited to newly
+added numbered WebP photos and inert SVGs in the two bank directories. Modifying,
+deleting or renaming an asset, changing runtime data/code/tests/workflows, finding
+a runtime bank-directory reference, or failing to establish non-use keeps the full browser suite.
+Main-branch and manual runs still use full coverage. Editorial/scientific review
+of a bank asset remains necessary; passing CI does not place or approve it for a
+lesson.
+
+The scope decision and the final Chromium result check fail closed. A failed or
+missing scope result, missing suite, unexpected skip, cancellation or test failure
+cannot be treated as an approved skip. The existing **Browser checks gate** still
+reads the overall browser workflow result; its workflow and main-protection
+settings are maintained separately and are not replaced by this selection logic.
+
+Browser jobs use the official Playwright 1.57.0 Ubuntu Noble image pinned by digest,
+Node 22, Playwright 1.57.0 and axe-core 4.10.3. The image contains full Chromium
+(including the binary used by real browser zoom), headless Chromium, Firefox,
+WebKit and their system dependencies. Jobs check readiness before long tests.
+The image is large and needs pulling on a fresh runner; it trades repeated APT
+installs and variable system packages for a reproducible environment. Keep the
+image digest, JavaScript package version and readiness check aligned when upgrading.
+`--ipc=host` supplies enough shared memory for Chromium on the isolated CI runner.
+The CI container uses UID/GID 1001 to match the runner-owned checkout and home
+folder; running Firefox as root against a runner-owned home fails its startup check.
+
+Local policy checks need Node 22 and Python 3 (for the SVG fast-path eligibility
+check):
+
+```sh
+node scripts/check-browser-change-scope.mjs
+```
+
+For a full, isolated local browser run with the same installed binaries, Docker
+can copy the checkout into a disposable container; it leaves host dependencies
+and generated files alone:
+
+```sh
+docker run --rm --ipc=host --mount "type=bind,src=$PWD,dst=/source,readonly" \
+  mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd \
+  bash -lc 'mkdir /work; tar -C /source --exclude=.git --exclude=node_modules -cf - . | tar -C /work -xf -
+    cd /work
+    npm install --no-save playwright@1.57.0 axe-core@4.10.3
+    node scripts/check-browser-environment.mjs chromium
+    node scripts/check-browser.mjs'
+```
+
+Use an isolated worktree per chat. Refresh an older PR when shared code or CI fixes
+it depends on have changed, when it conflicts, and once after this CI rollout to
+pick up the new workflow. Age alone is not a reason for repeated rebases. Prefer
+merging current main into the owned branch; do not rewrite or force-push another
+chat's commits. Recheck the final head and overlap with current main before merging.
+
+A failing test should have its log inspected before a retry. Stale navigation
+selectors should follow the maintained accessible control. A virtual-clock timeout
+is not evidence that student timing should change. Retire a test only when its
+behaviour is obsolete or another reliable test demonstrably covers the same risk;
+keep the real zoom/keyboard and dedicated Hint timing checks. This first CI change
+removes no browser tests and introduces no automatic retry-to-green policy.
+
 ### Manual release checks
 
 1. On mobile and desktop, navigate between the homepage, the revision applications, Retrieval questions and the simulation catalogue.
 2. Start an unfinished GCSE lesson and A-level lesson/flashcard session; try the logo, an internal link, Back, refresh and browser navigation. Confirm that cancelling the leave dialog preserves the current activity.
 3. In Retrieval questions, change the year and topic, swap a question, refresh, verify the current set returns, and print the question and answer sheets.
 4. Check that all five simulations keep their primary controls visible and scrollable in portrait mobile and desktop views.
-5. Open GCSE Flashcards: test paper and topic decks, missed-card repetition, typed answers, reverse definitions, Foundation filtering, interruption and session recovery.
+5. Open GCSE Flashcards: test paper and topic decks, missed-card repetition, typed answers, Foundation filtering, interruption and session recovery.
 6. Open A-level Spaced Review: complete an untimed/timed/reverse deck and check its results contribute to review history.
 7. In Human Biology, test F170–F177 pathways, all ten question formats (including ordering, matching, diagram, numeric and manual 6/9-mark rubric), wrong-answer repeats, F170 flashcards, session recovery and leave confirmation; verify no coursework task features.
 8. Check that the A-level DNA-replication flashcard accepts `S`, `S phase` and `synthesis phase` as appropriate.

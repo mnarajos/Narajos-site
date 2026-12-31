@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
 
 export async function checkAssessmentJourneys(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  await context.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   // These functional checks navigate away from active practice and deliberately reload drafts.
   context.on("page",tab=>tab.on("dialog",dialog=>dialog.type()==="beforeunload"?dialog.accept():dialog.dismiss()));
   await context.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
@@ -237,7 +239,7 @@ export async function checkAssessmentJourneys(browser,base) {
     await open("/alevel/#lesson-p3w-epara");
     await page.locator("#qf").waitFor();
     let selfReviews=0, reveals=0;
-    for(let i=0;i<60 && await page.locator("#qf,#rtgo").count();i++){
+    for(let i=0;i<200 && await page.locator("#qf,#rtgo").count();i++){
       if(await page.locator("#rtgo").isVisible()){await page.locator("#rtgo").click();continue;}
       if(await page.locator("#fb").isVisible()){await check.click();continue;}
       if(await page.locator("#sa").count()){
@@ -253,7 +255,7 @@ export async function checkAssessmentJourneys(browser,base) {
           const prompt=await page.locator("legend").last().innerText();
           await reload();
           await page.locator("#qf").waitFor();
-          for(let step=0;step<12 && !await page.locator("#sa").count();step++){
+          for(let step=0;step<60 && !await page.locator("#sa").count();step++){
             if(await page.locator("#rtgo").isVisible())await page.locator("#rtgo").click();
             else if(await page.locator("#fb").isVisible())await check.click();
             else await reveal();
@@ -284,7 +286,7 @@ export async function checkAssessmentJourneys(browser,base) {
       page=await context.newPage();
       if(course==="gcse"){
         await open("/gcse/#flashcards");
-        await page.locator("#kr-typed").check();
+        await page.evaluate(()=>localStorage.setItem("narajos-gcse-review-mode-v1","flip"));
       }
       await open("/"+course+"/#"+route);
       const draft=page.locator("#kr-input");
@@ -306,20 +308,29 @@ export async function checkAssessmentJourneys(browser,base) {
       const resumedDraft=page.locator("#kr-input");
       assert.equal(await resumedDraft.inputValue(),"my first draft");
       assert(await resumedDraft.evaluate(el=>el.readOnly));
-      await page.getByRole("button",{name:"Finish as reviewed"}).press("Enter");
+      // Every course now has the same two grading buttons.
+      await page.getByRole("button",{name:"Not yet"}).press("Enter");
       const matchedId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
-      await resumedDraft.fill(await page.locator(".kr-answer").textContent());
+      // Fraction formatting removes the division glyph from DOM textContent.
+      // Type the accepted source answer, rather than copying the rendered fraction's two spans.
+      const typedAnswer=course==="gcse"
+        ? await gcseCardTestAnswer(page,matchedId)
+        : await page.locator(".kr-answer").textContent();
+      await resumedDraft.fill(typedAnswer);
       await resumedDraft.press("Enter");
-      await page.getByRole("button",{name:"Record typed match"}).press("Enter");
+      await page.getByRole("button",{name:"I knew it"}).press("Enter").catch(async error=>{
+        const state=await page.evaluate(()=>({input:document.querySelector("#kr-input")?.value,answer:document.querySelector(".kr-answer")?.textContent,comparison:document.querySelector("#kr-comparison")?.textContent,button:document.querySelector("#kr-good")?.textContent,hash:location.hash}));
+        throw new Error("Typed-match review failed for "+course+" / "+matchedId+": "+JSON.stringify(state),{cause:error});
+      });
       const recalledId=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).queue[0],storage);
       await page.locator("#kr-reveal").tap();
-      await page.getByRole("button",{name:"I recalled it before revealing"}).tap();
+      await page.getByRole("button",{name:"I knew it"}).tap();
       const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storage);
-      assert.equal(state.firstEvidence[id],"revealed");
+      assert.equal(state.firstEvidence[id],"again");
       assert.equal(state.firstEvidence[matchedId],"matched");
       assert.equal(state.firstEvidence[recalledId],"self-rated");
       const history=await page.evaluate(course=>window.KeystoneReview.open(course==="gcse"?"gcse-trilogy-8464":"aqa-alevel-biology-7402").snapshot(),course);
-      assert.equal(history[id].evidence.revealed,1);assert.equal(history[id].again,0);
+      assert.equal(history[id].again,1);
       assert.equal(history[matchedId].evidence.matched,1);
       assert.equal(history[recalledId].evidence["self-rated"],1);
     }

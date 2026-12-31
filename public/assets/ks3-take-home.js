@@ -103,7 +103,7 @@ export const ks3TakeHome = {
   "An iron strip gets a copper coating in copper sulfate solution because iron displaces copper, which is evidence that iron is more reactive than copper."
  ],
  "journey-speed": [
-  "Average speed = total distance ÷ total time, measured in metres per second (m/s) if the distance is in metres and the time in seconds.",
+  "Average speed = ⟦total distance|total time⟧, measured in metres per second (m/s) if the distance is in metres and the time in seconds.",
   "With equal times, the greater distance gives the higher average speed: 10 m in 5 s is 2 m/s and 20 m in 5 s is 4 m/s.",
   "A shorter journey can still be faster: 10 m in 2 s is 5 m/s, while 20 m in 10 s is 2 m/s."
  ],

@@ -167,6 +167,22 @@
     explain: "A recessive condition can be carried by unaffected parents. A dominant one is usually visible in each generation.",
     misconception: "One pedigree feature on its own rarely proves the pattern.",
     hintCue: "Can an unaffected parent pass on the condition?" });
+  X("a2-family-models", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:H R:M A:M S:H", {
+    type: "written", stem: "Assume single-gene autosomal inheritance, full expression and no new mutation. Could dominant inheritance, recessive inheritance or both explain the pedigree? For each possible pattern, explain how these parents could have both an affected and an unaffected child.",
+    figure: {src: "/human-biology/f172-family-a.svg", width: 400, height: 204,
+      alt: "An unaffected father and an affected mother have an affected son and an unaffected daughter."},
+    markPoints: ["Both autosomal models fit the family.", "In the dominant model the mother must have one affected allele and one unaffected allele. The father has two unaffected alleles.", "In the recessive model the affected mother has two recessive alleles. The unaffected father must carry one recessive allele to have an affected child."],
+    model: "Both fit. For a dominant condition, the affected mother could pass the dominant allele to her son and the other allele to her daughter. For a recessive condition, both children receive a recessive allele from their mother. A carrier father could give their son a second recessive allele and their daughter the dominant allele.",
+    explain: "An affected parent and child are consistent with dominant inheritance. Testing the carrier-father possibility shows why that observation alone cannot settle the pattern.",
+    misconception: "Seeing the trait in successive generations does not rule out recessive inheritance.",
+    hintCue: "Try assigning two alleles to each parent under each model." });
+  X("a2-family-exclusion", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
+    type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Which inheritance pattern can you rule out, and why?",
+    markPoints: ["Autosomal recessive inheritance can be ruled out.", "If the condition were recessive, both affected parents would have two recessive alleles. Every child would inherit two recessive alleles and be affected."],
+    model: "Recessive inheritance cannot fit. Each affected parent would have only the recessive allele to pass on, so an unaffected child would be impossible under this model.",
+    explain: "Two affected parents can have an unaffected child under the dominant model if both parents are heterozygous and each passes on the recessive allele.",
+    misconception: "Affected parents need not have two copies of a dominant condition allele.",
+    hintCue: "Under a recessive model, which alleles could each affected parent pass on?" });
   S("a2-mutation", "2.2.1", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
     "A DNA sequence changes from TAC CGA to TAC CTA. What type of mutation is this?",
     [["Substitution", ""],
@@ -382,4 +398,64 @@
     explain: "Weigh the possible lasting effect against the practical limits of delivery.",
     misconception: "Gene therapy does not always reach every target cell.",
     hintCue: "Which points make the therapy less effective?" });
+
+  // ---- NEA gap fixes (21 Dec): variants and evolution, comparisons with national statistics (1.3.1, 1.3.2)
+  S("a1-variants-evolution", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M",
+    "Why do gene variants and recombination matter for evolution?",
+    [["They produce genetic variation that natural selection can act on", ""],
+     ["They make all offspring identical to their parents", "Recombination and variants increase differences between individuals."],
+     ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
+     ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
+    "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
+  S("a1-national-limits", "1.3.2", "apply", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M",
+    "A sixth-form class compares its mean height with a national average. Which is a limit of the comparison?",
+    [["Age, sex and ethnicity of the class may differ from the national group", ""],
+     ["National statistics are always wrong for small groups", "National data are useful, but they may not match the group being studied."],
+     ["Height is never affected by environment", "Environment, such as diet, can affect height."],
+     ["A larger national sample makes the class result invalid", "A large national sample is a strength; the issue is whether the groups are comparable."]],
+    "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
+
+  // ---- Genetics gaps (2.1.2, 2.2, 2.3.1), added 21 Dec
+  S("a2-chi-expected", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#expected", "C:M R:M A:M S:M",
+    "A 9:3:3:1 cross gives 480 offspring. How many are expected in the group with 1 part?",
+    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "There are 16 parts, not 10."], ["1 offspring", "1 is the number of parts."]],
+    "480 \u00f7 16 = 30 for one part.", "How many parts are there altogether?");
+  S("a2-chi-conclude", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M",
+    "A chi-squared value is 3.1 and the critical value at p = 0.05 is 7.82. What is the conclusion?",
+    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A value below the critical value does not reject the ratio."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
+    "3.1 is below 7.82, so chance can explain the difference.", "Is the value above or below the critical value?");
+  S("a2-mutation-type", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M",
+    "A DNA sequence AAT CGC becomes AAT CGC CGC. Which mutation is this?",
+    [["Duplication", ""], ["Deletion", "Nothing has been lost."], ["Substitution", "No single base has been swapped."], ["Inversion", "No section is reversed."]],
+    "The section CGC has been repeated.", "What has happened to CGC?");
+  S("a2-mutation-frameshift", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M",
+    "Why can deleting one base change many amino acids?",
+    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "Later bases remain, but they are grouped differently."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
+    "The triplets after the deletion shift along by one base.", "How are bases grouped?");
+  S("a2-acquired-cell", "2.2.2", "core", "produce", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M",
+    "Which mutation could be passed to a child?",
+    [["One in a sperm cell", ""], ["One in a skin cell", "Skin cells are body cells."], ["One in a lung cell", "Lung cells are body cells."], ["One in a muscle cell", "Muscle cells are body cells."]],
+    "Only mutations in gametes, or the cells that make them, can be inherited.", "Which cells pass DNA to a child?");
+  S("a2-disorder-class", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#classes", "C:M R:M A:M S:M",
+    "Which is a complex disorder, involving several genes and the environment?",
+    [["Type 2 diabetes", ""], ["Cystic fibrosis", "Cystic fibrosis is caused by a single gene."], ["Down syndrome", "Down syndrome is chromosomal."], ["Huntington's disease", "Huntington's disease is caused by a single gene."]],
+    "Type 2 diabetes is affected by many genes and by lifestyle.", "Which one depends partly on lifestyle?");
+  S("a2-xlinked-dominant", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M",
+    "A man with an X-linked dominant condition and an unaffected woman have children. Who is expected to be affected?",
+    [["All daughters and no sons", ""], ["All sons and no daughters", "Sons receive his Y, not his X."], ["Every child of either sex", "Sons do not receive the affected X."], ["No children at all", "Daughters receive the affected X."]],
+    "Daughters receive the father's X and sons receive his Y.", "Which chromosome does a son get from his father?");
+
+  // ---- Specification coverage questions, added 22 Dec
+  S("a2-mutagen", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M",
+    "Which factor increases the rate of acquired mutations in skin cells?",
+    [["Ultraviolet radiation from sunlight", ""], ["A diet that is low in fibre", "Fibre intake does not mutate skin cells."], ["Antibodies made after a vaccine", "Antibodies do not change DNA."], ["A low resting heart rate", "Heart rate does not change DNA."]],
+    "Ultraviolet radiation damages DNA in skin cells, which raises the mutation rate.", "Which factor can damage DNA?");
+  S("a2-mutation-phenotype", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M",
+    "A mutation changes one amino acid in an enzyme. How could this change the phenotype?",
+    [["The enzyme's shape and action change", ""], ["The gene is copied into every other cell type", "A mutation is not copied into unrelated cells."], ["The cell gains an extra chromosome", "One changed amino acid does not add a chromosome."], ["The amino acid becomes a DNA base", "Amino acids are not turned into bases."]],
+    "A different amino acid can change the protein's shape and how it works, which can change a characteristic.", "What decides how well an enzyme works?");
+  S("a3-biochemical-test", "3.1.2", "core", "produce", "f172/a3#kinds", "C:M R:M A:M S:M",
+    "Which type of genetic test measures the activity of an enzyme made by a gene?",
+    [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],
+    "Biochemical tests measure the product of a gene, such as an enzyme's activity.", "Which test looks at the gene's product, not the DNA?");
 })();

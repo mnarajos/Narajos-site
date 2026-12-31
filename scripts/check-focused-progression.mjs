@@ -7,15 +7,21 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(
 try{
  const page=await browser.newPage({viewport:{width:375,height:812}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/teacher/');
- assert(await page.getByRole('button',{name:'GCSE',exact:true}).isVisible());
- assert(await page.locator('#lesson-step').isHidden());
+ // A first visit asks only for the year group; revision sets come after the taught lessons.
+ assert(await page.locator('#first-hint').isVisible());assert(await page.locator('#lesson-step').isHidden());
+ await page.getByRole('button',{name:'Year 11',exact:true}).click();assert(await page.locator('#first-hint').isHidden());
+ assert.equal(await page.locator('#lesson').inputValue(),'o1');await page.selectOption('#lesson','fq-bond');
+ // One set-up for both activities: Year and Topic stay in view; other topics sit behind Add topics.
+ assert(await page.locator('#year-step').isVisible());assert(await page.locator('#lesson-step').isVisible());
+ assert.equal(await page.locator('#courses').count(),0);
+ await page.locator('#quiz-sources summary').click();
  assert(await page.locator('#source-list input[value="fq-bond"]').isChecked());
  assert((await page.evaluate(()=>sugg.map(q=>q.l))).every(k=>k==='fq-bond'));
  const original=await page.locator('#qlist .txt').allTextContents();
- await page.selectOption('#quiz-count','10');
+ await page.click('#quiz-count [data-v="10"]');
  const extended=await page.locator('#qlist .txt').allTextContents();assert(original.every(q=>extended.includes(q)));
- await page.locator('#qlist input').first().uncheck();await page.selectOption('#quiz-count','15');assert(!(await page.locator('#qlist input').first().isChecked()));
- await page.locator('#qlist input').first().check();await page.selectOption('#quiz-count','10');
+ await page.locator('#qlist input').first().uncheck();await page.click('#quiz-count [data-v="15"]');assert(!(await page.locator('#qlist input').first().isChecked()));
+ await page.locator('#qlist input').first().check();await page.click('#quiz-count [data-v="10"]');
  await page.check('#include-related');
  assert((await page.evaluate(()=>sugg.map(q=>q.l))).includes('c1'));
  assert.match(await page.locator('#related-help').textContent(),/Atomic structure/);
@@ -23,19 +29,56 @@ try{
  assert((await page.evaluate(()=>sugg.map(q=>q.l))).every(k=>k==='fq-bond'));
  await page.locator('#source-list input[value="c1"]').check();
  assert.deepEqual([...new Set(await page.evaluate(()=>sugg.map(q=>q.l)))].sort(),['c1','fq-bond']);
- await page.reload();assert(await page.locator('#source-list input[value="c1"]').isChecked());
+ await page.reload();await page.locator('#quiz-sources summary').click();assert(await page.locator('#source-list input[value="c1"]').isChecked());
  await page.locator('#saved-sets summary').click();await page.fill('#set-name','Mixed quiz');await page.click('#save-set');
  const saved=await page.locator('#saved-set').inputValue();assert(saved);
- await page.getByRole('button',{name:'KS3',exact:true}).click();
+ await page.getByRole('button',{name:'Year 7',exact:true}).click();
  await page.selectOption('#saved-set',saved);await page.click('#load-set');assert(await page.locator('#source-list input[value="c1"]').isChecked());
  await page.click('#start');assert.equal(await page.evaluate(()=>R.timer),null);await page.click('#close');
 
- await page.getByRole('button',{name:'A-level Biology',exact:true}).click();
+ await page.getByRole('button',{name:'Year 12 · A-level Biology',exact:true}).click();
  assert(await page.locator('#source-list input[value="fq-a1"]').count());assert(await page.locator('#source-list input[value="fq-a8"]').count());
  await page.locator('#source-list input[value="fq-a8"]').check();
- await page.reload();assert(await page.locator('#source-list input[value="fq-a8"]').isChecked());
- await page.getByRole('button',{name:'KS3',exact:true}).click();assert(await page.locator('#source-list input').count()>0);
+ await page.reload();await page.locator('#quiz-sources summary').click();assert(await page.locator('#source-list input[value="fq-a8"]').isChecked());
+ await page.getByRole('button',{name:'Year 7',exact:true}).click();assert(await page.locator('#source-list input').count()>0);
  await page.getByRole('button',{name:'Do Now',exact:true}).click();assert(await page.locator('#year-step').isVisible());
+
+ // Each year group reopens on its own last topic.
+ await page.getByRole('button',{name:'Year 10',exact:true}).click();await page.selectOption('#lesson','r6');
+ await page.getByRole('button',{name:'Year 8',exact:true}).click();await page.getByRole('button',{name:'Year 10',exact:true}).click();
+ assert.equal(await page.locator('#lesson').inputValue(),'r6');
+ // Folded options show their state and can be reset.
+ await page.getByRole('button',{name:'Remember only',exact:true}).click();assert((await page.evaluate(()=>sugg.filter(q=>!q.gen).map(q=>q.ty))).every(t=>t==='R'));
+ await page.locator('#options summary').click();await page.click('#know [data-v="older"]');assert.match(await page.locator('#options-count').textContent(),/1 changed/);
+ await page.click('#reset-options');assert.equal(await page.locator('#options-count').textContent(),'');assert.equal(await page.evaluate(()=>S.types.length),4);
+ // On the board a clicker (Page Down) moves one step on, once.
+ await page.click('#start');await page.keyboard.press('PageDown');
+ assert.match(await page.locator('#where').textContent(),/answers|Question 1/);await page.keyboard.press('Escape');assert(!(await page.locator('#stage').evaluate(e=>e.classList.contains('open'))));
+ // The lessons added on 21 December exist, with a reteach card for every question.
+ assert.equal(await page.evaluate(()=>QS.filter(q=>/^(f7[1-4]|sp[1-6]|pe\d+|wv\d)$/.test(q.l)&&!reteachFor(q)).length),0);
+ assert(await page.evaluate(()=>['f71','sp1','pe1','wv9'].every(k=>Object.values(TODAY).flat().includes(k))));
+ // Teacher view lists answers; a board link opens on the board without showing the answer page; a settings link restores the choice.
+ await page.click('#teacherview');assert.match(await page.locator('#where').textContent(),/Teacher view/);assert(await page.locator('.tv .tv-a').count()>0);await page.keyboard.press('Escape');
+ // An A-level Do Now uses biology only; a Do Now link reopens with the same questions ticked.
+ await page.getByRole('button',{name:'Year 12 · A-level Biology',exact:true}).click();assert(await page.evaluate(()=>sugg.every(q=>lessonOf(q.l).sci==='Biology')));
+ await page.getByRole('button',{name:'Year 10',exact:true}).click();await page.selectOption('#lesson','el2');
+ const ticked=await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q));const dn=await page.evaluate(()=>settingsLink(false));
+ await page.goto(dn);assert.deepEqual(await page.evaluate(()=>chosen().filter(q=>!q.gen).map(q=>q.q)),ticked);
+ const link=await page.evaluate(()=>{S.year=11;S.lesson='wv5';S.mode='quiz';S.count=10;S.sources=null;return settingsLink(true);});
+ await page.goto(link);assert(await page.locator('#stage').evaluate(e=>e.classList.contains('open')));assert.match(await page.locator('#where').textContent(),/MWB quiz/);
+ assert.equal(await page.evaluate(()=>location.search),'');assert.deepEqual(await page.evaluate(()=>[S.year,S.lesson,S.mode,S.count]),[11,'wv5','quiz',10]);
+ await page.keyboard.press('Escape');
+ // Board on a second screen: the board window follows this one and never shows the answer before Reveal; notes stay here.
+ const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
+ await desk.goto(base+'/teacher/?y=10&t=el2&a=quiz');
+ const board=await shared.newPage();board.on('pageerror',e=>errors.push(e.message));await board.goto(base+'/teacher/?mirror=1');
+ await board.getByText('Board window',{exact:true}).waitFor();await desk.waitForFunction(()=>hasMirror);
+ await desk.click('#start');const first=await desk.evaluate(()=>R.list[0]);
+ await board.locator('#sbody .bigq').filter({hasText:first.q.slice(0,30)}).waitFor();
+ assert(await desk.locator('#notes').isVisible());assert.match(await desk.locator('#notes').textContent(),/not on the board/);
+ assert(!(await board.locator('#sbody').textContent()).includes('Watch for'));assert(await board.locator('#ctrl').isHidden());assert.equal(await board.locator('.bigans').count(),0);
+ await board.keyboard.press('PageDown');await desk.locator('#count.open').waitFor();await desk.getByRole('button',{name:'Reveal answer',exact:true}).click();
+ await board.locator('.bigans').waitFor();await board.close();await desk.keyboard.press('Escape');await shared.close();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
  console.log('Topic selection, related questions, courses, recovery and mobile checks passed.');
 }finally{await browser.close();server.close();}

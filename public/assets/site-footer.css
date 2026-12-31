@@ -1,0 +1,70 @@
+/* One footer layout for course pages, teaching tools and simulations. */
+html body footer.narajos-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 24px 20px;
+  border-top: 1px solid var(--line, var(--border, #d8d5d0));
+  background: transparent;
+  color: var(--ink, var(--text, #24323e));
+  font: 400 15px/1.5 system-ui, sans-serif;
+  text-align: left;
+  flex: none;
+}
+.narajos-footer .narajos-footer-inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.narajos-footer .narajos-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.narajos-footer .site-copyright {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.narajos-footer .narajos-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.narajos-footer .narajos-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.narajos-footer .narajos-footer-links a:hover { text-decoration-thickness: 2px; }
+.narajos-footer a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.narajos-footer .narajos-footer-notes { margin-bottom: 16px; }
+.narajos-footer .narajos-footer-notes:not(:has(:not([hidden]):is(p, button, details, a))) { display: none; }
+.narajos-footer .narajos-footer-notes > p { margin: 0 0 8px; }
+@media (max-width: 600px) {
+  html body footer.narajos-footer { padding: 20px 16px; }
+  .narajos-footer .narajos-footer-row { flex-direction: column; align-items: flex-start; }
+  .narajos-footer .narajos-footer-links { gap: 0 20px; }
+}
+@media (prefers-color-scheme: dark) {
+  html body footer.narajos-footer { color: inherit; border-color: color-mix(in srgb, currentColor 20%, transparent); }
+}
+
+.narajos-footer .course-settings > summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .6rem;
+  cursor: pointer;
+}

@@ -5628,13 +5628,13 @@
       "id": "SCI-1037",
       "term": "exon",
       "sense": "General",
-      "definition": "A section of RNA retained in the mature transcript after splicing.",
+      "definition": "A base sequence in a gene that codes for a sequence of amino acids.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
-      "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "note": "Exons are represented in mature RNA after splicing. Some exon sequences are untranslated.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
       "aliases": [],
       "links": []
     },
@@ -6341,7 +6341,6 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology",
         "aaq"
       ],
       "note": "",
@@ -6353,13 +6352,13 @@
       "id": "SCI-1038",
       "term": "gene mutation",
       "sense": "General",
-      "definition": "A change in a gene's DNA base sequence.",
+      "definition": "A change in the DNA base sequence of a gene that produces a new allele.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
       ],
       "note": "",
-      "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf",
       "aliases": [],
       "links": []
     },
@@ -8553,7 +8552,7 @@
       "id": "SCI-0521",
       "term": "malignant tumour",
       "sense": "General",
-      "definition": "A cancerous growth that can invade surrounding tissues and spread.",
+      "definition": "A cancerous mass formed by uncontrolled cell division. It can invade nearby tissues, and its cells can spread to other parts of the body in the blood or lymph.",
       "subject": "Biology",
       "courses": [
         "ks3",
@@ -16444,6 +16443,346 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1123",
+      "term": "tumour",
+      "sense": "cell division",
+      "definition": "A mass of abnormal cells formed by uncontrolled cell division.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/1cb18b1577c3a68737742f0fc171ad140f07c32e.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1124",
+      "term": "mutagenic agent",
+      "sense": "mutation",
+      "definition": "A factor that increases the rate at which mutations occur.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/d27eb3053110af21b067506deafc043397441660.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1125",
+      "term": "locus",
+      "sense": "genetics",
+      "definition": "The fixed position of a gene on a chromosome.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1126",
+      "term": "universal genetic code",
+      "sense": "protein synthesis",
+      "definition": "The same codon specifies the same amino acid in almost all organisms.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1127",
+      "term": "non-overlapping genetic code",
+      "sense": "protein synthesis",
+      "definition": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1128",
+      "term": "degenerate genetic code",
+      "sense": "protein synthesis",
+      "definition": "More than one codon can specify the same amino acid.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1129",
+      "term": "proteome",
+      "sense": "gene expression",
+      "definition": "The full range of proteins that a cell or organism can produce.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/21bd8032de54852a99cd6e118c09f0849f7a196b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1130",
+      "term": "DNA probe",
+      "sense": "genetic analysis",
+      "definition": "A short single strand of DNA with a base sequence complementary to the target DNA sequence.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1131",
+      "term": "autosomal linkage",
+      "sense": "inheritance",
+      "definition": "Two or more genes are carried on the same non-sex chromosome. Their alleles tend to be inherited together.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5dc276802d32b2bed2c83109fcbfb3a9ce5b8724.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1132",
+      "term": "all-or-nothing principle",
+      "sense": "action potentials",
+      "definition": "An action potential occurs only when the threshold is reached. Above threshold, a stronger stimulus does not make the action potential larger.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/8313ba556e79d6002b8485ec7d5d32fc59f3b322.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1133",
+      "term": "double circulatory system",
+      "sense": "mammalian circulation",
+      "definition": "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1134",
+      "term": "dilute aqueous solution",
+      "sense": "solutions",
+      "definition": "A solution in water with a low concentration of dissolved solute.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/e3dcb4e72a6c8a2f6cfc37281cc757bf056f2b07.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1138",
+      "term": "inelastic deformation",
+      "sense": "forces and elasticity",
+      "definition": "A change in shape or length that remains when the force is removed.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/5e2fe0ed4db0ab732d0a74ccde6bba73b4a3850b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1141",
+      "term": "homologous chromosomes",
+      "sense": "chromosome pairs",
+      "definition": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1144",
+      "term": "gene pool",
+      "sense": "population genetics",
+      "definition": "All the alleles present in a population.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/4235e1401b041bcb3c191eace986e79c5415a11b.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1145",
+      "term": "non-coding DNA",
+      "sense": "gene expression",
+      "definition": "DNA sequences that do not code for a polypeptide or an amino acid sequence.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "Some non-coding sequences are transcribed into functional RNA.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3ac3a80ac3ea8b8b5773cb57cd3590804676633f.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1146",
+      "term": "aqueous (aq)",
+      "sense": "chemical state symbols",
+      "definition": "Dissolved in water.",
+      "subject": "Chemistry",
+      "courses": [
+        "gcse"
+      ],
+      "note": "The state symbol (aq) shows that a substance is in aqueous solution.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/3e162af89b21f261094f0eda4d8001ab57b64a0f.pdf",
+      "aliases": [
+        "aqueous",
+        "(aq)",
+        "aq"
+      ],
+      "links": []
+    },
+    {
+      "id": "SCI-1147",
+      "term": "vaporisation",
+      "sense": "changes of state",
+      "definition": "The change of state from liquid to gas.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Boiling and evaporation are both forms of vaporisation.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/1140303f78f9b9cc62cddcb73c6eacb41ee0a470.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1148",
+      "term": "genetic diversity",
+      "sense": "variation within a population",
+      "definition": "The number of different alleles of each gene in a population.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/51b894653e3a5c407b99c38b1078a53527edbac2.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1149",
+      "term": "reaction time",
+      "sense": "responding to a stimulus",
+      "definition": "The time between a stimulus and the start of the response to it.",
+      "subject": "Physics",
+      "courses": [
+        "gcse"
+      ],
+      "note": "In an experiment, identify the stimulus and the response being timed.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/0055f8f1d01dad14f4d7ea73bc56fa7dece322a5.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1150",
+      "term": "dose",
+      "sense": "drug testing",
+      "definition": "In drug testing, the concentration of a drug used and how often it is given.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "AQA uses this wording in the cited drug-testing question. The amount given at one time is also called a dose; frequency forms part of the dosing schedule.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1151",
+      "term": "efficacy",
+      "sense": "drug testing",
+      "definition": "How well a drug produces its intended treatment effect.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1152",
+      "term": "toxicity",
+      "sense": "drug testing",
+      "definition": "The capacity of a substance to cause harm to an organism.",
+      "subject": "Biology",
+      "courses": [
+        "gcse"
+      ],
+      "note": "Drug trials assess harmful effects at the dose being tested.",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/77037ca9cde84149f1174b4909e0f43ff44f75ea.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1153",
+      "term": "gene",
+      "sense": "AQA AS and A-level Biology",
+      "definition": "A sequence of DNA bases that codes for a polypeptide or a functional RNA.",
+      "subject": "Biology",
+      "courses": [
+        "alevel-biology"
+      ],
+      "note": "",
+      "source": "https://cdn.sanity.io/files/p28bar15/green/d3e81bab7e9d8c6c8990ae174e85221615a2815a.pdf",
       "aliases": [],
       "links": []
     }

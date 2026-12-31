@@ -64,7 +64,7 @@ export const schoolTakeHome = {
  ],
  "chromatography": [
   "In paper chromatography the solvent is the mobile phase and the paper is the stationary phase; substances move different distances because they distribute differently between the phases.",
-  "Rf = distance moved by the spot ÷ distance moved by the solvent front, both measured from the baseline (to the centre of the spot).",
+  "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧, both measured from the baseline (to the centre of the spot).",
   "Gas tests: carbon dioxide turns limewater cloudy, oxygen relights a glowing splint, and hydrogen gives a squeaky pop with a lit splint."
  ],
  "greenhouse": [
@@ -101,10 +101,11 @@ export const schoolTakeHome = {
  "respiration-exercise": [
   "Aerobic respiration: glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
   "Breathing rate rises with exercise, so the lungs take in more oxygen and remove more carbon dioxide.",
-  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid; yeast respire anaerobically too, but their products differ."
+  "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid.",
+  "Anaerobic respiration in yeast cells is called fermentation: glucose → ethanol + carbon dioxide. It is used to make bread and alcoholic drinks."
  ],
  "density-and-gas-pressure": [
-  "Density = mass ÷ volume, so equal volumes of different substances can have different masses.",
+  "Density = ⟦mass|volume⟧, so equal volumes of different substances can have different masses.",
   "At fixed volume, heating a gas increases the average speed of its particles.",
   "Faster particles hit the container walls more often and transfer more momentum per collision, so the pressure rises."
  ],
@@ -142,7 +143,7 @@ export const schoolTakeHome = {
   "In alpha decay the nucleus loses two protons and two neutrons, so its mass number falls by 4 and its atomic number by 2."
  ],
  "circuit-resistance": [
-  "Resistance = potential difference ÷ current; connect the ammeter in series with the component and the voltmeter in parallel across it.",
+  "Resistance = ⟦potential difference|current⟧; connect the ammeter in series with the component and the voltmeter in parallel across it.",
   "As the current through a filament increases, the filament warms and its resistance rises, so the same increase in potential difference gives a smaller increase in current.",
   "Power is energy transferred each second, P = VI; power × time gives the energy transferred."
  ],
@@ -168,14 +169,14 @@ export const schoolTakeHome = {
   "Step-up transformers raise the potential difference for transmission and step-down transformers lower it again for use."
  ],
  "solution-concentration": [
-  "Mass concentration = mass of dissolved substance ÷ volume of the solution.",
+  "Mass concentration = ⟦mass of dissolved substance|volume of the solution⟧.",
   "In g/dm³ the mass is in grams and the volume is in dm³; 1 dm³ = 1,000 cm³, so convert cm³ to dm³ first.",
   "Rearrange to find the mass in a given volume: mass = concentration × volume."
  ],
  "current-potential-difference": [
   "Measure the current through a component with an ammeter in series, and the potential difference across it with a voltmeter in parallel.",
   "Take several pairs of readings, then plot the graph and describe the pattern.",
-  "Resistance = potential difference ÷ current for each pair of readings."
+  "Resistance = ⟦potential difference|current for each pair of readings⟧."
  ],
  "dynamic-equilibrium": [
   "In a closed system at dynamic equilibrium, the forward and reverse reactions continue at equal rates.",
@@ -197,6 +198,11 @@ export const schoolTakeHome = {
   "A buffer sets the pH, and a water bath keeps the temperature constant.",
   "Keep the volumes and concentrations of amylase and starch the same, and change only the pH."
  ],
+ "resistance-wire-length": [
+  "Connect the ammeter in series with the wire and the voltmeter in parallel with the wire.",
+  "Resistance = potential difference ÷ current. Doubling the length of the wire doubles its resistance, so resistance is directly proportional to length.",
+  "Keep the temperature constant by using a low current and opening the switch between readings."
+ ],
  "ruler-drop": [
   "A ruler falls further during a longer reaction time.",
   "Repeat the catch under consistent conditions, with the same start position and the same person dropping the ruler, and calculate a mean.",
@@ -215,7 +221,7 @@ export const schoolTakeHome = {
  "reacting-masses": [
   "Use the balanced equation to compare the amounts of substances in moles.",
   "The limiting reactant is the reactant that runs out first, so it sets the maximum amount of product.",
-  "Convert masses to moles with moles = mass ÷ relative formula mass."
+  "Convert masses to moles with moles = ⟦mass|relative formula mass⟧."
  ],
  "temperature-evidence": [
   "Measure the temperature change of the mixture as energy is transferred between the reaction and the surroundings.",
@@ -283,7 +289,7 @@ export const schoolTakeHome = {
   "Examples of stores are kinetic, gravitational potential, chemical, thermal and elastic potential."
  ],
  "energy-transfer": [
-  "Power is the energy transferred per second, measured in watts: power = energy ÷ time.",
+  "Power is the energy transferred per second, measured in watts: power = ⟦energy|time⟧.",
   "Efficiency is the fraction of the input energy that is transferred usefully.",
   "Efficiency can never be more than 1 (100%), because some energy always spreads to the surroundings."
  ],

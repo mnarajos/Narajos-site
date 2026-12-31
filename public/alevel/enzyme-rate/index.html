@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Trypsin and milk (RP1) – Narajos"><meta property="og:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta property="og:url" content="https://narajos.com/alevel/enzyme-rate/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trypsin and milk (RP1) – Narajos"><meta name="twitter:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -295,6 +296,9 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 @media(prefers-color-scheme:dark){.cbg{fill:#1f2a33}.tank{fill:#2b3238}.water{fill:#24465e}.shelf{fill:#5c4f3a}.gl{fill:#2a2f35}}
 @media(max-width:40rem){#bench .lab-t,#close .lab-t{font-size:15px}#bench .lab-s,#close .lab-s{font-size:13px}.stp{width:2.4rem;height:2.4rem}.sline{flex-basis:.5rem}}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -334,7 +338,7 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
     </ul>
   </details>
 </main>
-<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
 <script>
 {
@@ -564,7 +568,7 @@ function checkData(){const r=coreRun();if(!r)return;const dv=ST.dval||{},dc=ST.d
  r.d.rows.forEach(row=>{const T=row.T,C=rowCalc(row);if(!C.n)return;const c=dc[T]=dc[T]||{};
   const m=parseNum(dv[T+"m"]),q=parseNum(dv[T+"r"]);
   if(!c.m&&dv[T+"m"]!=null&&dv[T+"m"]!==""){if(Math.abs(m-C.mean)<=.6)c.m=1;else{const all=row.times.filter(t=>t!=null);msgs.push(row.times.includes(null)&&Math.abs(m-(all.reduce((a,b)=>a+b,0)+600)/3)<2?`${T} °C: leave out the tube that did not clear; it has no time to average.`:`${T} °C: check your mean (add the times, divide by how many there are).`);}}
-  if(!c.r&&dv[T+"r"]!=null&&dv[T+"r"]!==""){const ref=1/(c.m?m:C.mean);if(Math.abs(q-ref)/ref<=.02){c.r=1;}else if(Math.abs(q-C.mean)<1)msgs.push(`${T} °C: rate = 1 ÷ mean time, not the mean time itself.`);else msgs.push(`${T} °C: rate = 1 ÷ mean time. For example, 1 ÷ 80 = 0.0125 s⁻¹.`);}});
+  if(!c.r&&dv[T+"r"]!=null&&dv[T+"r"]!==""){const ref=1/(c.m?m:C.mean);if(Math.abs(q-ref)/ref<=.02){c.r=1;}else if(Math.abs(q-C.mean)<1)msgs.push(`${T} °C: rate = ⟦1|mean time⟧, not the mean time itself.`);else msgs.push(`${T} °C: rate = ⟦1|mean time⟧. For example, ⟦1|80⟧ = 0.0125 s⁻¹.`);}});
  ST.dmsg=msgs.length?msgs.slice(0,2).join(" "):"";save();renderData();if(typeof renderTasks==="function")renderTasks();}
 function dataDone(){const r=coreRun();return!!r&&ST.dataRun===r.id&&r.d.rows.every(row=>!rowCalc(row).n||rowOK(row.T));}
 function graphSVG(rows){const W=420,H=260,x0=58,y0=218,x1=405,y1=18,ymax=Math.max(.016,Math.ceil(Math.max(0,...rows.map(row=>{const C=rowCalc(row);return C.n?1/C.min:0;}))/.004)*.004);
@@ -888,7 +892,7 @@ const SECTIONS=[
   res:r=>`All 15 tubes recorded. Open the Data tab.`},
  {id:"c10",type:"control",title:"Mean time and rate",skill:"Calculate means and rates",panel:"data",m:"x",need:{ev:"all15",scen:"core"},missing:"Record all 15 tubes first.",
   hint:"Which tubes have an observed clearing time? How can you combine those times before finding the rate?",
-  q:"In the Data tab, work out each mean time and rate = 1 ÷ mean time, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
+  q:"In the Data tab, work out each mean time and rate = ⟦1|mean time⟧, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
   why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate."},
  {id:"c11",type:"mcq",title:"Tubes that did not clear",skill:"Handle a result with no end point",panel:"data",hint:"What was actually observed, and what should be checked before using a reading in a mean?",v:[
   {q:"A tube at 60 °C did not clear within 10 minutes. What should you do?",opts:[K("Record “did not clear within 600 s”, and leave it out of the mean"),O("Record 600 s and include it in the mean","It did not clear at 600 s, so 600 s is not its time; including it makes the mean wrong."),O("Delete it without recording it","Record it: the end point is later than the observation period; several factors could explain that outcome."),O("Record 0 s","0 s would mean it cleared at once.")],why:"Record what happened and say how the mean was worked out. It still contains information: the endpoint was not observed by 600 s. A mean of only cleared tubes does not represent all three, and denaturation is one possible explanation."},

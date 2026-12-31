@@ -39,7 +39,7 @@ jobs:
         run: node scripts/build-bacteria-sim.mjs --check
       - name: Install browser test dependencies
         run: |
-          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npm install --no-save playwright@1.57.0 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - run: node scripts/check-bacteria-simulation.mjs
       - run: node scripts/check-bacteria-a11y.mjs

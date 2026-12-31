@@ -9,7 +9,8 @@ const {server,base}=await servePublic();
 const screenshots=process.env.ALEVEL_NAV_SCREENSHOTS;
 const axeScript=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const source=await readFile(new URL('../public/alevel/index.html',import.meta.url),'utf8');
-const cards=JSON.parse(/^var CARDS=(.+);$/m.exec(source)[1]);
+const cardData={};(await import('node:vm')).runInNewContext(await readFile(new URL('../public/alevel/flashcard-data.js',import.meta.url),'utf8'),cardData);
+const cards=cardData.CARDS;
 let browser;
 try {
   if(screenshots) await mkdir(screenshots,{recursive:true});

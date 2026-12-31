@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {servePublic} from "./browser-test-site.mjs";
 
-// A-level flashcard decks, reverse cards, timed rounds, Brainstorm and skills practice
+// A-level flashcard decks, timed rounds, Brainstorm and skills practice
 // save where you stopped: leaving shows no "Leave this activity?" box and returning resumes.
 const {server,base}=await servePublic({resume:true});
 const browser=await chromium.launch();

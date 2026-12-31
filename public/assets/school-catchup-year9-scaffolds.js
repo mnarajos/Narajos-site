@@ -119,7 +119,7 @@ export function efficiencyExample() {
     ${text(55,62,"30 J",ink,20)}${text(196,62,"90 J",ink,20)}
     ${text(55,103,"Useful light",teal,20)}${text(200,103,"Other transfers",ink,20)}
     ${text(160,140,"Total input: 120 J",ink,20)}`,320,160),
-    "The useful part is one quarter of the whole: 30 ÷ 120 = 0.25, or 25%.");
+    "The useful part is one quarter of the whole: ⟦30|120⟧ = 0.25, or 25%.");
 }
 
 export function groupOneExamples() {

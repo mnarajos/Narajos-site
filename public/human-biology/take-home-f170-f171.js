@@ -45,7 +45,7 @@
     "A flat count can hide cells dividing and dying at the same rate."
   ],
   "f170/1.1.2": [
-    "Magnification = image size ÷ actual size.",
+    "Magnification = ⟦image size|actual size⟧.",
     "Resolution is the ability to tell two nearby points apart; enlarging a blurred image does not improve it.",
     "Thin sections and stains help you see structures, but a preparation that kills cells cannot show movement."
   ],

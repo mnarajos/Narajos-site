@@ -16,7 +16,6 @@ async function open(width,url){
  // Keep the test clock paused between explicit advances, including while Playwright reads the controls.
  await page.clock.install({time:new Date('2026-01-01T12:00:00Z')});
  await page.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
- await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';const state=JSON.parse(localStorage.getItem(key)||'{}');state.quick=false;localStorage.setItem(key,JSON.stringify(state));});
  await page.goto(url);await page.locator('#qf legend').waitFor();
  return {page,errors};
 }

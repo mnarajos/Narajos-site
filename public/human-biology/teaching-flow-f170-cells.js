@@ -227,7 +227,17 @@
       { type: "set", id: "arrangement", heading: "Use the arrangement of the cells", reteachInput: "compare", qs: set1 },
       { type: "input", key: "worked", heading: "A ring of smooth muscle", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
-      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply },
+      { type: "input", key: "muscle-loss", heading: "Why can a muscle become weaker after disuse?", paragraphs: [
+        "When a limb is used much less for several weeks, its skeletal muscle fibres may lose contractile proteins and become thinner. This decrease in fibre size is called atrophy. With fewer filaments working in parallel, the muscle can produce less maximum force.",
+        "For example, after several weeks in a leg cast, a person may find climbing a step harder. The thigh muscles must straighten the knee against the weight of the body. With less force available, the same step takes more effort."
+      ] },
+      { type: "ask", id: "grip-after-disuse", heading: "Explain the change in grip", q: window.KeystoneHumanTeaching.written(
+        "After a period of disuse, a person’s forearm muscle fibres are thinner. They can still close their fingers but struggle to hold a heavy shopping bag. Explain both observations.",
+        ["Link the smaller fibres to a loss of force-producing material.", "Explain why movement remains possible.", "Relate the reduced maximum grip force to the load."],
+        "The fibres still contain actin and myosin, so they can contract and close the fingers. Thinner fibres have less contractile material acting in parallel. The grip can exert enough force to close the fingers without a load, but too little to keep the heavy bag from slipping.",
+        ["What can the remaining filaments do? How does the force needed change when the hand has to support a load?"]
+      ) }
     ]);
   })();
 

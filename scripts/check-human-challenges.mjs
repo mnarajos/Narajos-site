@@ -28,6 +28,7 @@ load("human-biology/knowledge-revise-f175.js");
 load("human-biology/knowledge-mark-notes.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
+load("human-biology/lesson-sets-f170-explain.js");
 load("human-biology/lesson-sets-f171.js");
 load("human-biology/lesson-sets-nea.js");
 load("human-biology/photo-questions.js");
@@ -38,11 +39,25 @@ load("human-biology/progressions.js");
 load("human-biology/challenge-variety.js");
 load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
+load("human-biology/exam-unit-depth.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
+load("human-biology/scaffolds-f170-f171.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
+// Graded support: every written apply and stretch question in F170 and F171 has at least two hints and a sentence frame, none repeating a mark point.
+{
+  const scaffolds=window.KeystoneHumanScaffolds||{},byId=new Map(db.questions.map(q=>[q.id,q]));
+  for(const id of Object.keys(scaffolds))assert(byId.has(id),"Scaffold for a question that does not exist: "+id);
+  for(const q of db.questions.filter(q=>["f170","f171"].includes(q.unit)&&["apply","stretch"].includes(q.level)&&q.type==="written")){
+    const extra=scaffolds[q.id]||{},hints=[q.hintCue,...(q.hints||[]),...(extra.hints||[])].filter((h,i,a)=>typeof h==="string"&&h.trim()&&a.indexOf(h)===i);
+    assert(hints.length>=2,q.id+" needs at least two hints");
+    assert(Array.isArray(extra.frame)&&extra.frame.length>=2&&extra.frame.every(f=>/…/.test(f)),q.id+" needs a sentence frame with a gap in each line");
+    const points=(q.markPoints||[]).map(p=>p.toLowerCase());
+    for(const h of [...hints,...extra.frame])assert(!points.includes(h.toLowerCase()),q.id+" support repeats a mark point");
+  }
+}
 assert(companion,"Human Biology companion not available");
 assert.equal(companion.count().units,8,"Both examined and six knowledge-only units need catch-up entry points");
 for(const u of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
@@ -691,8 +706,31 @@ load("human-biology/teaching-f171.js");
 load("human-biology/teaching-knowledge.js");
 load("human-biology/teaching-sequence.js");
 load("human-biology/teaching-flow-kit.js");
+load("human-biology/f170-impulse-trace.js");
 load("human-biology/f171-confidentiality.js");
 load("human-biology/f170-mitochondrial-origin.js");
+load("human-biology/teaching-flow-f170-systems.js");
+load("human-biology/f170-pregnancy-age.js");
+load("human-biology/f170-stomach-disease.js");
+load("human-biology/f170-f171-spec-gaps.js");
+load("human-biology/gap-lesson-kit.js");
+load("human-biology/f170-coverage-lessons.js");
+load("human-biology/f171-coverage-lessons.js");
+load("human-biology/nea-coverage-lessons.js");
+load("human-biology/teaching-flow-f171-evidence.js");
+load("human-biology/f172-copying-and-expression.js");
+load("human-biology/f172-linkage-mapping.js");
+load("human-biology/f172-complex-risk.js");
+load("human-biology/f173-graticule-lesson.js");
+load("human-biology/f173-sample-evidence.js");
+load("human-biology/teaching-flow-f173-gaps.js");
+load("human-biology/f173-reference-variation.js");
+load("human-biology/f173-laboratory-disciplines.js");
+load("human-biology/f174-growth-reference.js");
+load("human-biology/f174-food-label-comparisons.js");
+load("human-biology/f174-nutrient-excess.js");
+load("human-biology/f175-pre-eclampsia.js");
+load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
  ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],

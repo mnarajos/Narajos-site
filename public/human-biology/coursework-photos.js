@@ -50,7 +50,7 @@
       source: commons + "Chilled_and_Warm_Himalayan_rabbit_kits.JPG", credit: "SableSteel",
       licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
       alt: "Two newborn rabbits held in an open hand. The one on the left has grey-brown patches on its fur. The one on the right is pale pink with no patches.",
-      caption: "Two Himalayan rabbit kits. The one on the left was out of the nest at about 21 °C and has dark patches. The one on the right stayed in the nest at about 35 °C and is still pale. Temperature changed how the same gene was expressed."
+      caption: "Two Himalayan rabbit kits. The one on the left was out of the nest at about 21 °C and has dark patches. The one on the right stayed in the nest at about 35 °C and is still pale. The pigment-producing enzyme is temperature-sensitive. Fur colour shows the effect on pigment production."
     },
     bloodTube: {
       src: "/assets/micrographs/hb-blood-tube.webp", width: 720, height: 270,

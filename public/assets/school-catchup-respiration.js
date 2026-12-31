@@ -54,9 +54,19 @@ export function mountRespirationRevise(host, model, lesson) {
     readBlocked ||= remembered.readBlocked;
   }
   const pilot = original.respirationRevise && typeof original.respirationRevise === "object" && !Array.isArray(original.respirationRevise)
-    ? original.respirationRevise : {version: 1, tasks: {}};
+    ? original.respirationRevise : {version: 2, tasks: {}};
   if (!original.respirationRevise) pilot.legacyDone = Boolean(original.done);
   if (!pilot.tasks || typeof pilot.tasks !== "object" || Array.isArray(pilot.tasks)) pilot.tasks = {};
+  // Version 2 inserted the yeast question as task 3 (20 December 2026).
+  // Saved answers from version 1 move up one place from task 3 onwards, so
+  // each stays with the question it answered.
+  if (pilot.version === 1) {
+    const moved = {};
+    for (const [n, task] of Object.entries(pilot.tasks)) moved[Number(n) >= 3 ? Number(n) + 1 : n] = task;
+    pilot.tasks = moved;
+    if (Number.isInteger(pilot.active) && pilot.active >= 3) pilot.active += 1;
+    pilot.version = 2;
+  }
 
   // Learn's current step and notes belong to the guided activity. Never
   // import its answer or revealed explanation as a Revise attempt.
@@ -141,7 +151,7 @@ export function mountRespirationRevise(host, model, lesson) {
   }
 
   function persist() {
-    pilot.version = 1;
+    pilot.version = 2;
     pilot.active = active;
     // Probe and reread before every write: a read failure must never replace
     // an unseen previous attempt with an empty record.

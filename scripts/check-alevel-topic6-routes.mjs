@@ -73,7 +73,7 @@ try {
   assert.match(await page.locator('#psg').textContent(), /0\.1 seconds as the lobes snap/, 'flytrap timing remains and the passage describes the snap');
   for (const [hash, evidence] of [
     ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
-    ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],
+    ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock =\s*final volume\s*dilution factor/i],
     ['#practice-nerve', /speed and frequency/i], ['#practical-10', /choice chamber/i], ['#practical-11', /calibration/i],
     ['#exam-passages', /passage/i]
   ]) {
@@ -174,7 +174,7 @@ try {
       assert.equal(new URL(p.url()).hash, '#practical-11');
       if (viaTeaching) {
         await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
-        assert.equal(new URL(p.url()).hash, '#catchup-p3s-dilutions');
+        assert.equal(new URL(p.url()).hash, '#catchup-p3s-graphstats');
         await p.getByRole('link',{name:'Return to your question', exact:true}).press('Enter');
       } else {
         await p.getByRole('link',{name:'Return to your topic question', exact:true}).press('Enter');
@@ -190,7 +190,7 @@ try {
     const original = await legend.innerText();
     await input.fill('47');
     await nerve.click();
-    await p.getByText(/Speed = distance ÷ time/).first().waitFor();
+    await p.getByText(/Speed =\s*distance\s*time/).first().waitFor();
     await p.getByRole('link',{name:'Return to your topic question', exact:true}).click();
     assert.equal(await legend.innerText(), original);
     assert.equal(await input.inputValue(), '47');
