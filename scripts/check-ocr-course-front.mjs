@@ -31,6 +31,9 @@ try{
    for(const href of await page.locator(hash+' a[href^="/ocr-biology-a/"]').evaluateAll(a=>a.map(x=>x.pathname)))assert(existsSync('public'+href+'index.html'),href);
    await sound(`${hash} at ${width}px, ${colorScheme}`);
   }
+  await page.goto(base+root+'#module-2');await page.locator('#module-2 .lesson-icon').first().waitFor();
+  for(const row of await page.locator('#module-2 .lesson-list li').all())assert.equal(await row.locator('.lesson-icon[data-icon="challenge"]').count(),1);
+  for(const kind of ['video','practice','practical','simulation','maths'])assert(await page.locator(`#module-2 .lesson-icon[data-icon="${kind}"]`).count()>0,kind);
   await page.goto(base+root+'maths/');await page.locator('a[href^="#practice-"]').first().waitFor();
   const skills=await page.locator('a[href^="#practice-"]').evaluateAll(a=>a.map(x=>x.hash.slice(10)));assert.equal(skills.length,10);
   await sound(`Maths skills at ${width}px, ${colorScheme}`);

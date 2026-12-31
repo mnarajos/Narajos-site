@@ -70,6 +70,10 @@
       item.querySelector('.status')?.classList.add('ocr-sr');
       const revise = /\/module[456]\//.test(path) ? path + 'revise/' : '/ocr-biology-a/cells/revise/?lesson=' + path.split('/').at(-2);
       link.insertAdjacentHTML('afterend', '<a class="ocr-pill" href="' + revise + '">Revise<span class="ocr-sr">: ' + link.textContent + '</span></a>');
+      const icons = (window.OcrLessonLinks || {})[path];
+      if (icons) item.insertAdjacentHTML('beforeend', '<span class="lesson-row-icons"><span class="ocr-sr">This lesson also has: </span>' + icons.map(([kind, href, name]) =>
+        '<a class="lesson-icon" data-icon="' + kind + '" data-tip="' + name + '" href="' + href + '">' + window.OcrCourse.icon(kind, 'currentColor', 'ocr-row-icon') +
+        '<span class="ocr-sr">' + name + ': ' + link.textContent + '</span></a>').join('') + '</span>');
       if (!entries.some(entry => entry.path === path)) entries.push({path, title: link.textContent, context: code + ': ' + name,
         keywords: item.closest('.course-topic').querySelector('h3').textContent, actions: [['Learn', path], ['Revise', revise]]});
     });

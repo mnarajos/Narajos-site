@@ -26,9 +26,14 @@ html:root body.ocr-front { --skin-accent: #8a1f5c; background: var(--bg); }
 .ocr-front .course-topic { margin: 1.4rem 0; padding: 0; border: 0; background: none; }
 .ocr-front .course-topic h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
 .ocr-front .lesson-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.ocr-front .lesson-list li { display: flex; align-items: center; gap: .5rem; margin: 0; padding-right: .7rem; border: 1px solid var(--line); border-left: 4px solid var(--m); border-radius: 12px; background: var(--card); }
-.ocr-front .lesson-list li > a:first-child { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 60px; padding: .6rem 0 .6rem 1rem; color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-front .lesson-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .5rem; margin: 0; padding-right: .7rem; border: 1px solid var(--line); border-left: 4px solid var(--m); border-radius: 12px; background: var(--card); }
+.ocr-front .lesson-list li > a:first-child { grid-column: 1; min-width: 0; display: flex; align-items: center; min-height: 52px; padding: .6rem 0 .6rem 1rem; color: var(--ink); font-weight: 700; text-decoration: none; }
 .ocr-front .lesson-list li > a:first-child:hover { text-decoration: underline; }
+.ocr-front .lesson-list .ocr-pill { grid-column: 2; grid-row: 1 / span 2; }
+.ocr-front .lesson-list li > .ocr-sr { grid-column: 1; }
+/* The same icons as AQA's topic lists: what else the lesson has, each one a link. */
+.ocr-front .lesson-row-icons { grid-column: 1; grid-row: 2; justify-self: start; margin: 0 0 .5rem .65rem; grid-auto-columns: 34px; cursor: default; }
+.ocr-front .lesson-icon { width: 34px; height: 34px; --icon-paper: var(--card); }
 .ocr-front .ocr-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--acc); border-radius: 8px; background: var(--card); color: var(--acc); font-weight: 700; text-decoration: none; }
 .ocr-front a:focus-visible { outline: 3px solid #a34b1c; outline-offset: 3px; }
 

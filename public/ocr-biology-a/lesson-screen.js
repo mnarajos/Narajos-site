@@ -25,7 +25,7 @@
     };
     if (!place()) document.addEventListener('DOMContentLoaded', place, {once: true});
   };
-  window.OcrCourse = {buildHeader};
+  window.OcrCourse = {buildHeader, icon: svg};
   const main = document.querySelector('main');
   const nav = main && main.querySelector('nav.ocr-routes');
   const header = document.querySelector('body > header');
@@ -60,15 +60,23 @@
     quiet(element);
     element.classList.remove('btn');
     element.classList.add('ocr-more-link');
+    element.dataset.kind = kind;
     element.insertAdjacentHTML('afterbegin', svg(kind, 'currentColor', 'ocr-more-icon'));
     list.append(element);
   };
   const extra = nav.nextElementSibling && nav.nextElementSibling.matches('p') ? nav.nextElementSibling : null;
   /* The icon follows what the link is. A link back to the parent lesson sits with the other back link. */
-  const kindOf = text => /simulation/i.test(text) ? 'simulation' : /practice|questions/i.test(text) ? 'practice' : /investigation|practical/i.test(text) ? 'practical' : /passage|exam/i.test(text) ? 'exam' : 'learn';
+  const SIMULATIONS = /\/(?:(?:enzymes|osmosis|membranes|chromatography)\/practical|mitosis\/root-tip|tests\/calibration)\/$/;
+  const kindOf = link => {
+    const text = link.textContent, path = link.pathname;
+    if (SIMULATIONS.test(path)) return 'simulation';
+    if (/evidence|thermal/.test(path) || /evidence challenge/i.test(text)) return 'challenge';
+    if (/\/(?:practical|root-tip)\/learn\/$/.test(path)) return 'practical';
+    return /practice|questions/i.test(text) ? 'practice' : /video/i.test(text) ? 'video' : /investigation|practical/i.test(text) ? 'practical' : /passage|exam/i.test(text) ? 'exam' : 'learn';
+  };
   if (extra) [...extra.querySelectorAll('a')].forEach(link => {
     if (link.textContent.trim().startsWith('\u2190')) { quiet(link); main.querySelector('.ocr-back').replaceChildren(link); }
-    else add(link, kindOf(link.textContent));
+    else add(link, kindOf(link));
   });
   nav.querySelectorAll('[data-route="questions"]').forEach(button => add(button, 'practice'));
   nav.querySelectorAll('[data-exam-traps]').forEach(button => add(button, 'exam'));
@@ -113,6 +121,7 @@
     'active': [['zn9ypKnhQZA', 'Co-transport']],
     'enzyme-factors': [['53lF5xi-eWk', 'Factors affecting enzyme activity']],
     'enzyme-inhibitors': [['53lF5xi-eWk', 'Enzyme concentration and inhibitors']],
+    'replication': [['QNZmc5aJgSI', 'DNA replication']],
     'meiosis': [['EoA82wF_dhQ', 'Meiosis']],
     'meiosis-variation': [['EoA82wF_dhQ', 'Meiosis and genetic variation']],
     'mitindex': [['nKRT0zWEEGw', 'Root-tip squash and mitotic index']],
@@ -125,6 +134,7 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'ocr-more-link';
+    link.dataset.kind = 'video';
     link.textContent = name;
     link.insertAdjacentHTML('afterbegin', svg('video', 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">Video: </span>');
     link.insertAdjacentHTML('beforeend', '<span class="ocr-sr"> (opens YouTube in a new tab)</span>');
@@ -151,6 +161,7 @@
     link.href = kind === 'maths' ? '/ocr-biology-a/maths/?from=' + slug + '#practice-' + target : target;
     if ([...list.children].some(other => other.getAttribute('href') === target)) return;
     link.className = 'ocr-more-link';
+    link.dataset.kind = kind;
     link.innerHTML = svg(kind, 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">' + {maths: 'Maths skill: ', practical: 'Practical: ', practice: 'Independent practice: '}[kind] + '</span>';
     link.append(name);
     list.append(link);
@@ -291,4 +302,6 @@
   if (lesson) observer.observe(lesson, { childList: true, subtree: true });
   nav.addEventListener('click', () => setTimeout(tidy, 0));
   tidy();
+  /* The star on the module page opens the lesson at its Challenge (address ending #challenge). */
+  if (location.hash === '#challenge') window.addEventListener('load', () => nav.querySelector('[data-route="challenge"]')?.click(), {once: true});
 })();
