@@ -75,10 +75,10 @@ w("f170-exercise-flow","2.1.2.vessels","apply","During exercise, less blood flow
 /* ---------- F170 2.1.2: liver ---------- */
 s("f170-liver-ammonia","2.1.2.liver","core","Liver cells change toxic ammonia into another substance, which the kidneys excrete. What is it?","Urea",[["Glycogen","Glycogen is a store of glucose. The kidneys do not excrete it."],["Bile","Bile goes to the small intestine, not to the kidneys."],["Insulin","Insulin is a hormone made in the pancreas."]],
  "Urea.","Ammonia is very toxic. Liver cells change it into urea, which is less toxic, and the blood carries the urea to the kidneys.","The liver makes urea. The kidneys remove it from the blood.","Which waste substance is dissolved in urine?"),
-s("f170-hepatic-artery-blocked","2.1.2.liver","apply","A clot blocks the hepatic artery. The hepatic portal vein is still open. What is the first problem for the liver cells?","They have too little oxygen for aerobic respiration.",
+s("f170-hepatic-artery-blocked","2.1.2.liver","apply","A clot blocks the hepatic artery. The hepatic portal vein is still open. Which change follows directly for liver cells?","They receive less oxygen from arterial blood.",
  [["They receive no glucose or amino acids from the gut.","These substances arrive in the hepatic portal vein, which is still open."],["They cannot pass any blood into the hepatic vein.","Blood from the hepatic portal vein can still leave."],["They have too much oxygen from the blood of the gut.","Blood from the gut has already given up some of its oxygen."]],
- "The liver cells do not receive enough oxygen for aerobic respiration.","The hepatic artery brings blood with plenty of oxygen. Blood in the hepatic portal vein has already given up some of its oxygen to the gut.",
- "The two blood supplies bring different things, so one cannot replace the other.","What does the hepatic artery bring that the hepatic portal vein does not?"),
+ "They receive less oxygen from arterial blood.","The hepatic artery brings blood with plenty of oxygen. Blood in the hepatic portal vein has already given up some of its oxygen to the gut.",
+ "Portal blood still delivers some oxygen. Blocking the artery removes the arterial contribution.","Which vessel brings oxygenated blood directly from the aorta?"),
 /* ---------- F170 2.1.2: gut ---------- */
 sort("f170-excretion-egestion","2.1.2.gut","core","Sort each example: is it excretion or egestion?",["Excretion","Egestion"],
  [["Urea leaves the body in urine",0],["Carbon dioxide is breathed out",0],["A little urea leaves the body in sweat",0],["Undigested fibre leaves the body",1],["Faeces leave through the anus",1]],
