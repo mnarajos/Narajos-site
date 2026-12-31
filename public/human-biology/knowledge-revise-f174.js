@@ -201,6 +201,13 @@
      ["Heat from the stomach", "Enzymes work at body temperature; hydrolysis uses water."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
+  X("protein-digestion-evidence", "1.3.1", "apply", "transfer", "f174/a3#digestion", "C:M R:M A:L S:M", {
+    type: "written", stem: "In a model intestine, little amino acid crosses the lining when protein is added. Free amino acids cross readily. Explain how reduced protein digestion could account for both observations.",
+    markPoints: ["Reduced enzyme activity means less protein is hydrolysed to amino acids, so fewer amino acids are available to cross the lining.", "Free amino acids are already small enough to be absorbed and do not require protein digestion."],
+    markNotes: [{accept:["less amino acid is released from the protein"],notEnough:["the intestine is damaged"]},{accept:["adding the products bypasses digestion and shows that uptake can occur"],notEnough:["the amino acids need to be digested first"]}],
+    model: "If protein digestion is slow, fewer amino acids are released for absorption. Adding free amino acids bypasses that step. Their movement across the lining shows that it can absorb the products when they are available.",
+    explain: "Compare what the lining receives in the two conditions. Only one requires the protein to be broken down first.",
+    misconception: "A low amount crossing the lining can reflect a shortage of available products, even when the lining can absorb them.", hintCue: "Which substance needs to be digested first?" });
   X("villus-surface", "1.3.2", "apply", "transfer", "f174/a3#villi", "C:M R:M A:M S:M", {
     type: "written", stem: "Two equal lengths of small intestine receive the same glucose solution. One has much shorter villi. Explain why this section may absorb less glucose in a minute even when its digestive enzymes work normally.",
     markPoints: ["Shorter villi provide less exposed surface if other features are comparable.", "Less surface is available for glucose to cross into the blood in the same time. Glucose is already a product of digestion."],
