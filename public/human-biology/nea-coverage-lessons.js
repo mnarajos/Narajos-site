@@ -223,24 +223,25 @@
       ] },
     { k: "f174/4.2.2.biomarkers", p: "a4", t: "What can biomarkers in blood, urine, saliva and tissue show?",
       g: "Name the biomarkers used in nutrition and compare the samples they are measured in.",
-      h: ["A biomarker is a measurable sign of what is happening in the body.", "Blood gives the widest range of measurements.", "Urine and saliva are easy to collect but vary more."],
+      h: ["A biomarker is a measurable sign of what is happening in the body.", "Blood gives the widest range of measurements.", "Choose the sample for the substance or tissue change you need to measure."],
       s: [
         ["i", "markers", "Biomarkers in blood", [
           "A biomarker is something that can be measured to show what is happening in the body. Blood tests measure blood sugar (glucose), cholesterol and triglycerides (fats), vitamin levels, electrolytes (ions such as sodium and potassium) and hormones.",
-          "A fasting sample is often used for glucose and fats, because a recent meal would raise them. One blood glucose reading shows that moment only. HbA1c, haemoglobin with glucose attached, shows the average glucose over the past two to three months."]],
-        ["c", "fasting", "Why is a fasting blood sample used to measure triglycerides?", "A recent meal would raise the level.",
+          "Choose the measurement to match the question. A blood glucose result shows the level at the time of sampling. Cholesterol and triglycerides are different blood lipids. A laboratory may request fasting for a triglyceride comparison because a recent meal can affect the result. HbA1c, haemoglobin with glucose attached, shows the average glucose over the past two to three months.",
+          "Compare each result with the reference interval for that test and its units. For example, if a laboratory reports a vitamin below its interval, the result supports a low circulating level. It does not identify the cause. Intake and absorption can both affect vitamin status."]],
+        ["c", "fasting", "Why might a laboratory request fasting before comparing triglyceride results?", "A recent meal can affect the level.",
           [["Fasting makes the blood easier to take.", "Fasting does not change how the sample is taken."], ["Triglycerides are only made at night.", "Triglycerides are in the blood throughout the day."], ["Food removes fats from the blood.", "A meal adds fats to the blood."]],
           "Fats from a meal enter the blood, so a fasting sample gives a fair baseline.", "What does a meal add to the blood?"],
         ["i", "samples", "Comparing samples", [
-          "Blood gives accurate values for many biomarkers, but taking it needs a trained person and a needle. Urine is easy and painless to collect and can show glucose or ketones, but its concentration changes with how much the person has drunk. Saliva is easy to collect and can be used for some hormones, though the levels are low and vary through the day.",
+          "Blood can be tested for many circulating biomarkers, but taking it needs a trained person and a needle. Urine is easy and painless to collect and can show glucose or ketones, but its concentration changes with how much the person has drunk. Saliva is easy to collect and can be used for some hormones, but a hormone such as cortisol varies through the day. Collect at comparable times when monitoring a change across days.",
           "A tissue biopsy is a small piece of tissue removed for examination, for example from the lining of the small intestine in suspected coeliac disease. It gives direct evidence of damage but is invasive, so it carries a small risk."],
           [C(mic + "hb-coeliac-biopsy.webp", 720, 638, "A stained micrograph of small-intestine lining from a person with coeliac disease. The surface folds are short and blunt instead of tall villi, and many small dark cells fill the tissue.", "A biopsy from the lining of the small intestine of a person with coeliac disease, seen with a microscope. The villi are short and blunt, which is direct evidence of damage.", "Coeliac_path.jpg", "Samir, English Wikipedia", ["CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "Resized and converted to WebP")]],
         ["c", "biopsy", "Which sample gives direct evidence of damage to the lining of the small intestine?", "A tissue biopsy.",
           [["A saliva sample.", "Saliva does not show the intestinal lining."], ["A urine sample.", "Urine does not show the intestinal lining."], ["A finger-prick blood test.", "A blood test may suggest a problem but does not show the lining."]],
           "A biopsy lets the tissue itself be examined.", "Which sample is a piece of the tissue?"],
-        ["w", "urine-blood", "Give one advantage and one disadvantage of a urine test compared with a blood test.",
+        ["w", "urine-blood", "Compare urine and blood sampling. Include an advantage and a limitation of using urine.",
           ["Advantage: painless, easy to collect, no needle or trained person needed.", "Disadvantage: concentration varies with fluid intake, or fewer biomarkers can be measured accurately."],
-          "A urine sample is painless and easy to collect without a needle. However, its concentration changes with how much the person has drunk, so it is less accurate than a blood test.", "Think about collecting the sample, then accuracy."]
+          "A urine sample is painless and easy to collect without a needle. Hydration can change the concentration of substances in urine. A urine concentration cannot be read as the concentration in blood.", "Think about collecting the sample, then what the result measures."]
       ] },
     { k: "f174/4.3.1.management", p: "a4", t: "How are nutritional disorders treated, and who helps?",
       g: "Describe treatments for malnutrition, diabetes, obesity and fatty liver disease, and the roles of staff, clinics and support groups.",

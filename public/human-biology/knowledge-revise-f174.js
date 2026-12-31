@@ -15,6 +15,7 @@
     ...(id === "a1-protein" ? {catchup: "1.1"} : {}),
     ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(source.startsWith("f174/4.2.2.biomarkers#") ? {catchup: "4.2.2.biomarkers"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -496,14 +497,94 @@
     "Which information would a dietitian collect with a food diary?",
     [["What a person eats and drinks each day", ""], ["The detailed structure of the person's liver", "A scan or biopsy shows liver structure."], ["The person's blood group", "Blood typing finds the blood group."], ["The pressure in the arteries", "A cuff measures blood pressure."]],
     "A food diary records dietary information over time.", "What is written in a food diary?");
+  X("marker-glucose", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic wants to know whether a person’s blood glucose is low during a brief episode of dizziness. Explain which glucose measurement answers that question.",
+    markPoints: ["Measure blood glucose during the episode.", "HbA1c reflects a longer period and can miss a brief low."],
+    markNotes: [{"accept": ["A contemporaneous blood glucose reading."], "notEnough": ["Measure glucose several days later."]}, {"accept": ["An average cannot establish the level during the episode."], "notEnough": ["HbA1c never changes."]}],
+    model: "A blood glucose reading during the episode measures the level at the time of interest. HbA1c reflects recent months and cannot establish a brief low.",
+    explain: "Match the time covered by the test to the time in the question.",
+    misconception: "Dizziness by itself does not establish low glucose.",
+    hintCue: "Is the clinic asking about a moment or a longer period?"
+  });
+  X("marker-lipids", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "After a change in diet, a second blood test gives a lower triglyceride result. Assess the claim that blood cholesterol must also have fallen.",
+    markPoints: ["Triglycerides and cholesterol are different lipids.", "Compare cholesterol measurements from before and after the change."],
+    markNotes: [{"accept": ["The test reported only triglycerides."], "notEnough": ["Both are fats."]}, {"accept": ["Two comparable cholesterol results are needed to establish its direction of change."], "notEnough": ["Assume both change by the same amount."]}],
+    model: "The result shows a change in triglycerides. It cannot establish the trend in cholesterol without cholesterol measurements from both occasions.",
+    explain: "Name the analyte that the test actually measured.",
+    misconception: "A lipid measurement does not stand for every lipid.",
+    hintCue: "Which measurement is missing?"
+  });
+  X("marker-meal", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A first triglyceride sample was collected fasting. The second was collected just after a meal and gave a higher result. Assess whether this shows a lasting rise.",
+    markPoints: ["A recent meal may affect triglycerides.", "Compare repeat measurements under similar conditions before concluding the rise persists."],
+    markNotes: [{"accept": ["The samples were collected under different conditions."], "notEnough": ["Eating makes every blood test invalid."]}, {"accept": ["Use the same preparation requested by the laboratory for the comparison."], "notEnough": ["Two readings always prove a trend."]}],
+    model: "The higher value may reflect the different sampling conditions. Comparable repeat measurements would provide stronger evidence of a lasting rise.",
+    explain: "Separate a short-term influence from a sustained change.",
+    misconception: "Some lipid tests can use non-fasting samples. Comparability matters here.",
+    hintCue: "What differed apart from the date?"
+  });
+  X("marker-vitamin", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory flags a blood vitamin B12 result below its reference interval. Assess the claim that this proves the person eats too little B12.",
+    markPoints: ["The result supports a low circulating B12 level.", "Reduced absorption is another possible explanation."],
+    markNotes: [{"accept": ["The measured value is low relative to the laboratory interval."], "notEnough": ["The diet must lack all vitamins."]}, {"accept": ["Dietary and other evidence is needed to distinguish intake from absorption."], "notEnough": ["Low intake is impossible."]}],
+    model: "The blood result supports a low B12 level. Both low intake and reduced absorption could contribute, so the test alone does not establish dietary intake.",
+    explain: "Separate the measured substance from an explanation for its level.",
+    misconception: "A blood concentration is not a food intake record.",
+    hintCue: "How might a vitamin fail to reach the blood despite adequate intake?"
+  });
+  X("marker-electrolyte", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory gives a blood potassium reference interval of 3.5–5.0 mmol/L. Two samples from the same person give 3.2 and then 3.8 mmol/L. Interpret the change using this interval.",
+    markPoints: ["The first value is below the laboratory interval.", "The second value is within the interval."],
+    markNotes: [{"accept": ["3.2 is below 3.5 mmol/L."], "notEnough": ["Both results are low."]}, {"accept": ["The concentration increased into the stated interval."], "notEnough": ["This proves the cause has been corrected."]}],
+    model: "Potassium increased from below the interval to within it. These two results describe a change in blood concentration but do not explain its cause.",
+    explain: "Use the interval for the specified electrolyte and sample.",
+    misconception: "An in-range value does not identify why a previous value was low.",
+    hintCue: "Compare each value to both ends of the interval."
+  });
+  X("marker-hormone", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A hormone varies over the day. Saliva was collected at 08:00 on Monday and 20:00 on Friday. Explain how to improve a comparison intended to show a change across the week.",
+    markPoints: ["Collect samples at a comparable time on each day.", "Time of day could explain a difference between the original results."],
+    markNotes: [{"accept": ["Use the same time and collection method on both days."], "notEnough": ["Collect a larger tube only on Friday."]}, {"accept": ["Matching time reduces variation due to the daily hormone pattern."], "notEnough": ["All hormones are constant throughout the day."]}],
+    model: "Sample at the same time using the same method. A difference between morning and evening may reflect the daily hormone pattern rather than a change across the week.",
+    explain: "Control a sampling condition known to influence the biomarker.",
+    misconception: "Ease of collection does not remove time-of-day effects.",
+    hintCue: "Which two time scales are mixed together?"
+  });
+  X("marker-urine", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two urine samples contain different concentrations of the same dissolved substance. The person drank much more water before the second sample. Explain why the lower second concentration does not establish a fall in blood concentration.",
+    markPoints: ["More dilute urine can give a lower concentration of the substance.", "The measurements are from urine and do not directly measure concentration in blood."],
+    markNotes: [{"accept": ["More water per amount of solute can lower the urine concentration."], "notEnough": ["Water destroys the substance."]}, {"accept": ["A blood measurement is needed to test the claim about blood."], "notEnough": ["Urine is always unreliable."]}],
+    model: "A more dilute urine sample can give a lower concentration. Neither sample directly measured blood, so this comparison cannot establish a fall in blood concentration.",
+    explain: "Identify both the specimen and what can change its concentration.",
+    misconception: "A concentration in one body fluid cannot simply be copied to another.",
+    hintCue: "Which fluid was actually measured?"
+  });
+  X("marker-tissue", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A team needs to see whether the villi in a person’s small intestine are shortened. Justify using a tissue sample for this question and describe one disadvantage.",
+    markPoints: ["A biopsy preserves tissue structure for examination.", "Obtaining tissue is invasive and carries some risk."],
+    markNotes: [{"accept": ["The villi themselves can be examined under a microscope."], "notEnough": ["It measures blood vitamin levels."]}, {"accept": ["It is more invasive than collecting a blood or saliva sample."], "notEnough": ["It always damages the whole intestine."]}],
+    model: "A sample of intestinal lining lets the team examine the villi directly. Taking the biopsy is invasive, so the benefit of seeing the tissue must justify the procedure.",
+    explain: "The question concerns tissue structure rather than a circulating concentration.",
+    misconception: "A low nutrient level alone does not show villus shape.",
+    hintCue: "What feature must the sample preserve?"
+  });
   S("a4-hba1c", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M",
     "What does an HbA1c result show?",
     [["Average blood glucose over recent months", ""], ["Blood glucose at that moment only", "A single glucose reading shows that."], ["The amount of insulin in the blood that day", "HbA1c is haemoglobin with glucose attached."], ["The level of cholesterol in blood", "Cholesterol is measured separately."]],
     "Glucose attaches to haemoglobin over the life of red cells, so HbA1c reflects the average.", "Does HbA1c show a moment or an average?");
   S("a4-saliva-sample", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M",
     "What is one advantage of a saliva sample for measuring a hormone?",
-    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
-    "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
+    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Ease of collection does not depend on saliva having the highest concentration."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
+    "Saliva can be collected without a needle. For hormones with a daily pattern, sampling time matters.", "Think about collecting the sample.");
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",
     [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is the treatment for type 1 diabetes."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
