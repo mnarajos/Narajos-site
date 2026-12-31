@@ -370,7 +370,7 @@
           "In the UK, the Human Fertilisation and Embryology Authority (HFEA) licenses and inspects fertility clinics, sets rules such as limits on the number of embryos transferred, and publishes each clinic's success rates so that patients can compare them. NICE recommends which treatments should be offered, and the local integrated care board (ICB) decides how many NHS cycles are funded.",
           "The law requires written consent for the use and storage of eggs, sperm and embryos. Ethical questions include what happens to unused embryos, and the right of people born from donated eggs or sperm to find out who the donor was."]],
         ["c", "hfea", "Which body licenses and inspects UK fertility clinics?", "The HFEA.",
-          [["NICE.", "NICE publishes guidance on treatments."], ["The ICB.", "The ICB decides local NHS funding."], ["The GP surgery.", "A GP refers patients but does not license clinics."]],
+          [["NICE.", "NICE publishes guidance on treatments."], ["The integrated care board (ICB).", "In England, the board makes local NHS funding decisions."], ["The GP surgery.", "A GP refers patients but does not license clinics."]],
           "The HFEA is the regulator for fertility treatment and embryo research.", "Which body's name includes fertilisation and embryology?"],
         ["w", "success-rates", "Explain how published HFEA success rates help a couple who are choosing a clinic.",
           ["They can compare clinics using the same measure.", "They can look at rates for people of a similar age or treatment.", "So their choice is informed, though a rate is an average and not a promise."],

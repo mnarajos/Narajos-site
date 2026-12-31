@@ -514,7 +514,7 @@
   });
   X("antenatal-access", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
     type: "written",
-    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the ICB could take with maternity providers and how it could improve access.",
+    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the integrated care board (ICB) could take with maternity providers and how it could improve access.",
     markPoints: ["Arrange provision closer to the population affected or another relevant service change.", "A more manageable journey could reduce missed appointments."],
     markNotes: [{"accept": ["Commission outreach appointments in the area."], "notEnough": ["Write a new national clinical guideline."]}, {"accept": ["Shorter journeys could make appointments easier to attend."], "notEnough": ["It would improve everything."]}],
     model: "The ICB could work with providers to arrange a local clinic. A shorter journey could help more people attend the appointments offered.",
@@ -578,13 +578,13 @@
     stem: "A local service commissions more antenatal appointments. A patient assumes this determines which check they personally need. Explain who plans the service and how the individual decision is made.",
     markPoints: ["The ICB plans or commissions local capacity with providers.", "The clinical team and patient discuss the relevant guidance, individual circumstances and preferences."],
     markNotes: [{"accept": ["The board arranges services for the local population."], "notEnough": ["NICE books individual appointments."]}, {"accept": ["An individual decision uses clinical judgement and informed choice."], "notEnough": ["Having a funded appointment establishes consent."]}],
-    model: "The ICB helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
+    model: "The integrated care board (ICB) helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
     explain: "Decisions about local capacity and individual care answer different questions.",
     misconception: "Funding a service does not decide what every patient needs.",
     hintCue: "Who knows the individual patient’s circumstances?"
   });
   S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
-    "What does an integrated care board do for maternity care?",
+    "What does an integrated care board (ICB) do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
     "ICBs arrange NHS services for their area.", "Is its role local or national?");
   S("a3-counsellor", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M",
