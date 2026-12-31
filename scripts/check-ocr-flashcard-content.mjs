@@ -60,10 +60,12 @@ const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.ru
 for (const [typed, answer] of [
   ['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose'],
   ['DNA polymerase', 'RNA polymerase'], ['RNA polymerase', 'DNA polymerase'],
-  ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport']
+  ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport'],
+  ['trachea', 'tracheole'], ['tracheae', 'tracheole'], ['tracheole', 'trachea'], ['tracheoles', 'trachea']
 ]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
 }
+assert.equal(matcher.match('tracheoles', ['tracheole']), 'exact', 'the plural of tracheole is accepted');
 for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-core-coverage')) {
   for (const alternative of item.acceptedAlternatives) {
     assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);

@@ -215,7 +215,12 @@
     "SCI-1853",
     "SCI-1343",
     "SCI-1854",
-    "SCI-1855"
+    "SCI-1855",
+    "SCI-1342",
+    "SCI-1463",
+    "SCI-1553",
+    "SCI-1856",
+    "SCI-1857"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -830,6 +835,38 @@
       "id": "SCI-1855",
       "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
       "lessonId": "buccal-cavity",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1342",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "spiracle",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1463",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-trachea",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1553",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheole",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1856",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheal-fluid",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1857",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-cuticle",
       "evidence": "OCR H420 specification 3.1.1(f)",
       "new": true
     }

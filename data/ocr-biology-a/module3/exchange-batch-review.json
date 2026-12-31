@@ -1439,14 +1439,12 @@
       "concept": {
         "id": "insects",
         "title": "Gas exchange in single-celled organisms and insects",
-        "spec": "OCR Biology A H420 3.1.1",
-        "needs": [
-          "sav"
-        ],
+        "spec": "OCR H420 3.1.1(f,h)",
+        "needs": [],
         "key": [
           "Single-celled organisms exchange gases by diffusion across their <b>cell-surface membrane</b>: they have a large surface area to volume ratio and a short diffusion distance.",
           "Insects have a <b>tracheal system</b>. Air enters through <b>spiracles</b>, moves along <b>tracheae</b>, then into narrow <b>tracheoles</b> that reach the cells. Oxygen diffuses directly into the cells.",
-          "Rhythmic <b>abdominal pumping</b> ventilates the tracheae. During flight, <b>lactate</b> in muscle makes the water potential more negative, so water moves out of the tracheoles by osmosis and more air reaches the cells.",
+          "Rhythmic <b>abdominal pumping</b> ventilates the tracheae. In a model of intense flight, <b>lactate</b> in muscle makes the water potential more negative, so water moves out of the tracheoles by osmosis and more air reaches the cells.",
           "Insects limit water loss with a <b>waterproof, waxy cuticle</b>, <b>spiracles that can close</b>, and hairs around the spiracles that trap moist air."
         ],
         "gate": "Every gas exchange system balances more exchange against more water loss. Insects show the trade-off clearly.",
@@ -1544,11 +1542,12 @@
         {
           "t": "two",
           "tier": "F",
-          "q": "An insect is resting. What happens to its spiracles most of the time?",
+          "q": "Which action by an insect’s spiracles can reduce water loss?",
           "opts": [
             "They are closed",
             "They are wide open",
-            "They are removed"
+            "They are removed",
+            "They pump liquid water into the tracheae"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1559,7 +1558,7 @@
             "Resting insects need no oxygen at all"
           ],
           "a2": 0,
-          "why": "Spiracles are closed when gas exchange needs are low, which reduces water loss.",
+          "why": "Closing spiracles reduces water loss by evaporation.",
           "fixed": true
         },
         {
@@ -1574,6 +1573,7 @@
             "Many branching tracheoles",
             "Rhythmic abdominal pumping"
           ],
+          "setOk": true,
           "a": [
             0,
             1,
@@ -1588,7 +1588,8 @@
           "opts": [
             "It ventilates the tracheae",
             "The spiracles are sealed shut",
-            "Blood is pumped into the tracheoles and spiracles"
+            "Blood is pumped into the tracheoles and spiracles",
+            "Water is pumped over gills"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1640,11 +1641,12 @@
         {
           "t": "two",
           "tier": "H",
-          "q": "During flight, the fluid at the ends of the tracheoles is drawn into the muscle cells. Why is this an advantage?",
+          "q": "In a model of intense flight, the fluid at the ends of the tracheoles is drawn into the muscle cells. Why is this an advantage?",
           "opts": [
             "Faster oxygen supply",
             "Less carbon dioxide is produced",
-            "The muscle cells need less oxygen during flight"
+            "The muscle cells need less oxygen during flight",
+            "Oxygen can no longer diffuse into muscles"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1655,7 +1657,7 @@
             "It stops lactate leaving the muscle cells"
           ],
           "a2": 0,
-          "why": "Lactate makes the water potential of the muscle cells more negative, so water leaves the tracheoles by osmosis. Air fills the ends, and diffusion through air is faster.",
+          "why": "In this model, lactate makes the water potential of the muscle cells more negative, so water leaves the tracheoles by osmosis. Air fills the ends, and diffusion through air is faster.",
           "fixed": true
         },
         {
@@ -1671,6 +1673,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",
@@ -1729,7 +1732,7 @@
           "err": true,
           "tier": "H",
           "q": "A student wrote this about insects. Tap the word that is wrong.",
-          "text": "During flight, lactate builds up in the muscle cells and fluid is drawn out of the ends of the tracheoles. This decreases the rate of gas exchange.",
+          "text": "In a model of intense flight, lactate builds up in the muscle cells and fluid is drawn out of the ends of the tracheoles. This decreases the rate of gas exchange.",
           "asks": [
             [
               "Tap the word that is wrong.",
@@ -1906,14 +1909,14 @@
           "in-flight": {
             "route": "challenge",
             "title": "During flight",
-            "intro": "<p>During flight, the ends of the tracheoles contain less water than at rest.</p>",
+            "intro": "<p>In a model of intense flight, lactate builds up in the flight muscles and the ends of the tracheoles contain less water than at rest.</p>",
             "prompt": "Explain why less water in the tracheoles helps the insect during flight. (3 marks)",
             "kind": "written",
             "hints": [
               "Start with lactate in the muscle."
             ],
             "criteria": "<p>Mark points:</p><ul><li>Lactate builds up in the flight muscles, which lowers the water potential of the muscle cells.</li><li>Water moves out of the tracheoles into the muscle by osmosis.</li><li>Air (oxygen) moves further into the tracheoles / gas diffuses faster in air than in water, so more oxygen reaches the muscle.</li></ul>",
-            "model": "Flight muscles produce lactate, which makes their water potential more negative. Water moves from the tracheoles into the muscles by osmosis, so air fills more of each tracheole and oxygen reaches the muscle cells faster.",
+            "model": "In this model, flight muscles produce lactate, which makes their water potential more negative. Water moves from the tracheoles into the muscles by osmosis, so air fills more of each tracheole and oxygen reaches the muscle cells faster.",
             "next": "in-trade"
           },
           "in-trade": {

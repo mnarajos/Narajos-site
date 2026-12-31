@@ -19152,7 +19152,8 @@
       "definition": "An opening on the body of an insect that lets air enter or leave its internal tubes.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -20994,7 +20995,8 @@
       "definition": "One of the tubes that carries air into an insect from an opening in its body.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -22376,7 +22378,8 @@
       "definition": "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -26954,6 +26957,34 @@
       "term": "buccal cavity",
       "sense": "OCR A-level Biology",
       "definition": "The mouth cavity of a bony fish; changes in its volume help move water over the gills.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1856",
+      "term": "tracheal fluid",
+      "sense": "OCR A-level Biology",
+      "definition": "Fluid at the ends of some insect tracheoles, across which gases can diffuse.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1857",
+      "term": "insect cuticle",
+      "sense": "OCR A-level Biology",
+      "definition": "A waxy outer covering of an insect that helps reduce water loss.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

@@ -35,6 +35,11 @@ window.OcrFlashcards = {
           "id": "fish-gas-exchange",
           "label": "Gas exchange in bony fish",
           "learn": "/ocr-biology-a/module3/fish/"
+        },
+        {
+          "id": "insect-gas-exchange",
+          "label": "Gas exchange in insects",
+          "learn": "/ocr-biology-a/module3/insects/"
         }
       ]
     },
@@ -1480,6 +1485,37 @@ window.OcrFlashcards = {
         "buccal cavity",
         []
       ]
+    ],
+    "insect-gas-exchange": [
+      [
+        "An opening in an insect’s body surface that can open and close",
+        "spiracle",
+        [],
+        3
+      ],
+      [
+        "In an insect, a larger air tube that branches into tracheoles",
+        "trachea",
+        [
+          "tracheae"
+        ],
+        3
+      ],
+      [
+        "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+        "tracheole",
+        []
+      ],
+      [
+        "Fluid at the ends of some insect tracheoles, across which gases can diffuse.",
+        "tracheal fluid",
+        []
+      ],
+      [
+        "A waxy outer covering of an insect that helps reduce water loss.",
+        "insect cuticle",
+        []
+      ]
     ]
   },
   "rules": {
@@ -1917,6 +1953,12 @@ window.OcrFlashcards = {
           [
             "hypermethylation"
           ]
+        ],
+        [
+          "tracheole",
+          [
+            "tracheoles"
+          ]
         ]
       ],
       "avoid": [
@@ -2204,6 +2246,12 @@ window.OcrFlashcards = {
       [
         "co-transport",
         "co-transporter"
+      ],
+      [
+        "trachea",
+        "tracheae",
+        "tracheole",
+        "tracheoles"
       ]
     ],
     "hintAuto": [

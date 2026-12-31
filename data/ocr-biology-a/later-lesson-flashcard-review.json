@@ -314,6 +314,48 @@
       "answer": "buccal cavity",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "spiracle",
+      "answer": "spiracle",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-2"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-trachea",
+      "answer": "trachea",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-1"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheole",
+      "answer": "tracheole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheal-fluid",
+      "answer": "tracheal fluid",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-cuticle",
+      "answer": "insect cuticle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
     }
   ]
 }
