@@ -234,6 +234,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-endo-two-pieces":{"frame": ["Mitochondria have …", "Their ribosomes …", "Proteins are not evidence, because …"], "hints": ["Describe the shape of their DNA.", "Where else in a cell are proteins found?"]},
  "lp-f170-rod-features":{"frame": ["A rod cell has many …, so …", "It also has many …, which …"], "hints": ["What absorbs the light?", "Which organelle releases energy?"]},
  "lp-f170-blood-heat":{"frame": ["More blood flows …", "So more heat …"], "hints": ["Think about the skin.", "Where can heat leave the body?"]},
+ "lp-f170-brain-base-ab":{"frame":["A is …","B is …","The position of … supports this because …"],"hints":["Look at where the short stalk begins and ends.","Which label is inside the brain?"]},
  "lp-f170-plane-scan-choice":{"frame": ["A vertical section cuts …, so it shows …", "A transverse section shows only …"], "hints": ["How are the three parts arranged?", "How many levels does each section show?"]},
  "lp-f170-later-balanced":{"frame": ["An advantage for Priya is …, because …", "A disadvantage is …, because …"], "hints": ["Use her job or her sister.", "What happens to the follicles with age?"]},
  "lp-f170-sensor-check":{"frame": ["The sensor measures …", "When glucose falls quickly, …", "So her blood glucose …"], "hints": ["Which fluid does the sensor measure?", "Does this fluid change at the same time as the blood?"]},
