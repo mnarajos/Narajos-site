@@ -31,6 +31,8 @@ The coordinator tested the 21 release batches together. All 219 lesson routes op
 
 **Written-feedback review.** #1913 adds 21 optional marking notes to ten existing F172, F173 and F175 written questions, covering pedigrees, mitosis, chromatography, fertilisation and booking appointments. On main at `df508fac`, these were the ten coursework written questions with mark points that lacked notes. #1892 separately covers the F171 hearing-study question. Counts of questions and objectives stay the same.
 
+**F174 lesson-level check.** Before #1915, both 3.1.2 and 4.3.3 opened ten questions from their wider topic. Only one in each opening session linked directly to the lesson. #1915 gives metabolic rates ten focused questions across seven broad objectives. F174 owns the outstanding 4.3.3 set on interpreting evidence about complementary support. F173 rows 4.1-r01, 5.2-r01/r02 and 5.3-r01 are centre-only under the recorded school decision. They require no student-facing content batch.
+
 **Remaining work in priority order**
 
 1. **F174 content owner.** Verify the released growth-chart and molecular-drawing routes after #1902. Each has nine new questions and one reused question. Verify the nutrient excess route after #1903. It includes an independent energy-balance calculation and explanations of coronary oxygen supply and insulin compensation.
