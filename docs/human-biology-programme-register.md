@@ -46,10 +46,10 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 
 | Lesson and owner | Before and after | Evidence to verify after release |
 | --- | --- | --- |
-| F175 development, #1925 | Ten mixed area questions → ten lesson questions. Two reused, eight new, six broad objectives. | Check gestational dating, the first movement felt, and organ formation versus maturity. |
+| F175 development, #1925 | Ten mixed area questions → ten lesson questions. Two reused, eight new, six broad objectives. | Production verified after #1925 merged at `83dbebeb`. At 320 and 1280 pixels the live Revise link opened ten development questions and the keyboard-accessible model explained why a scan may detect movement before it is felt. |
 | F173 centrifugation, #1926 | Ten mixed area questions → ten lesson questions. One reused, nine new, six broad objectives. | Follow Learn → Revise, read the original packed-cell volume scale, and review the written interpretation of a mixed pellet. |
 
-**Coursework lesson relevance.** The initial audit found 25 numbered coursework lessons opening whole-area practice. For example, the ten questions opened from colorimetry included iodine, anions and chromatography. In the combined local build, all 219 F170–F175 lesson routes open 10–20 questions. Five numbered coursework lessons still open whole-area practice, all in F173: haematology, microbiology, immunoassays, investigation skills and recording. These counts measure route selection. The unit ledgers record statement-level evidence; production verification is recorded separately.
+**Coursework lesson relevance.** The initial audit found 25 numbered coursework lessons opening whole-area practice. For example, the ten questions opened from colorimetry included iodine, anions and chromatography. In the combined local build, all 219 F170–F175 lesson routes open 10–20 questions. Four numbered coursework lessons still open whole-area practice, all in F173: microbiology, immunoassays, investigation skills and recording. These counts measure route selection. The unit ledgers record statement-level evidence; production verification is recorded separately.
 
 | Unit and lessons | PR | Retained + new questions per lesson | What students practise independently |
 | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 | F173 titration | #1928 | 2+8 | Interpret delivered volume, concentration and endpoint evidence. |
 | F173 cations; anions | #1931 | 2+8 each | Identify ions from observations, interpret controls and distinguish a positive result from contamination. |
 | F173 instrumental ion analysis; GC/LC–MS | #1934, #1935 | 2+8; 3+7 | Interpret calibration and elemental evidence; use a chromatogram alongside a conflicting spectrum. |
+| F173 haematology | #1937 | 3+7 | Compare cell morphology in a credited stained blood film, choose counts or microscopy, interpret haemoglobin and iron stores and reason from ABO agglutination (2.3-r01–r05). The photograph also appears in F170 Learn. |
 | F173 chemical tests | #1936 | 3+7 | Interpret sugar, lipid and protein tests and distinguish a failed positive control from a failed blank. Biuret results and control interpretation now have independent evidence (3.3.1-r03–r04). |
 | F174 liver functions; nutritional management | #1919, #1916 | 5+7; 5+6 | Connect organ functions and drug metabolism; compare nutritional management and the dietitian’s role. |
 | F175 imaging; preconception | #1900 | 5+5; 3+7 | Use visible evidence and judge screening and outcome claims. The credited images and dye X-ray are familiar from Learn; unseen-image transfer remains open. |
@@ -66,7 +67,7 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 
 | Next batch and owner | Practice to check first |
 | --- | --- |
-| 1. F173 haematology, 2.3-r01–r05 | F173 content owner: check the lesson route and reuse existing questions on blood counts, blood films, iron measurements, blood groups and test selection. |
+| 1. F173 immunoassays, 2.5-r01–r04 | F173 content owner: review antibody specificity, what a result shows, and how a control changes its interpretation. |
 
 **Further examined-unit feedback.** #1921 adds an MND communication example and one ordinary Revise question about adapting support over time (F171 2.2-r06). #1922 corrects the existing F170 nucleolus feedback (1.1.3-r01) to distinguish subunit assembly, export and protein synthesis. #1923 revises the F171 promotion lesson, corrects its preventive-strategy models, and adds a written question about interpreting a food allergy test alongside the clinical history (2.3-r01, r03 and r05–r07). The ordinary lesson queue grows from 10 to 12: one reallocated written comparison and one new written response. Counting related variants once, the ten earlier items covered six broad objectives: choosing support for habits, judging campaign limits, identifying the population for screening, matching strategies to purposes, distinguishing allergy from intolerance, and explaining preventive aims and early detection. The revised twelve add two demands: comparing screening with vaccination and explaining why a positive skin test needs a symptom history. #1924 connects an existing F170 written question to temperature Revise. Students explain how increased skin blood flow can warm the skin while core temperature falls (2.2.2-r02). The section opens eleven questions locally. These changes await release verification.
 
