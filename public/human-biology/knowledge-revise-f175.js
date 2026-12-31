@@ -14,6 +14,7 @@
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pe" ? {catchup: "2.4"} : {}),
     ...(id === "a4-clomiphene" ? {catchup: "4.1.treatments"} : {}),
+    ...(source.startsWith("f175/3.2.images#") ? {catchup: "3.2.images"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -566,13 +567,53 @@
     "Which statement about acupuncture and fertility is most accurate?",
     [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "It is used alongside medical care."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
     "Complementary therapies may reduce stress, but evidence for improved fertility is limited.", "How strong is the evidence?");
+  function pelvicScan(file, width, height, alt, caseId, contributor, adaptation) {
+    return {src: "/assets/micrographs/" + file + ".webp", width, height, alt,
+      credit: "Case courtesy of " + contributor, source: "https://radiopaedia.org/cases/" + caseId,
+      site: "https://radiopaedia.org/", siteName: "Radiopaedia", licenceName: "CC BY-NC-SA 3.0",
+      licence: "https://creativecommons.org/licenses/by-nc-sa/3.0/", adaptation};
+  }
+  X("scan-ovarian-evidence", "3.2", "apply", "transfer", "f175/3.2.images#findings", "C:M R:M A:M S:M", {
+    type: "written", stem: "This ovarian scan shows a lump. Describe one visible feature that argues against a simple fluid-filled cyst. Explain why this finding needs further investigation.",
+    figure: pelvicScan("radiopaedia-ovarian-tumour-ultrasound", 760, 516, "A dark rounded area contains an uneven grey projection marked by small white crosses.", 78844, "Alexandra Stanislavsky", "Cropped and converted to WebP"),
+    markPoints: ["Uneven grey tissue projects into the dark fluid-filled region.", "A solid component needs assessment. Its appearance alone cannot establish whether it is malignant."],
+    markNotes: [{accept:["mixed solid and fluid regions"],notEnough:["a lump"]},{accept:["a tumour is possible but the scan cannot establish its type"],notEnough:["this proves cancer"]}],
+    model: "Grey tissue projects into the dark fluid-filled space. A simple cyst would contain clear fluid throughout. The solid component needs assessment because the scan alone cannot establish its nature.",
+    explain: "Use the pattern inside the lump as evidence.", misconception: "A solid area can occur in both benign and malignant growths.", hintCue: "Compare the echoes inside the lump." });
+  X("scan-uterine-mass", "3.2", "apply", "transfer", "f175/3.2.images#findings", "C:M R:M A:M S:M", {
+    type: "written", stem: "The scan is centred on a rounded mass attached to the uterus. Explain how its internal appearance supports a solid fibroid over a simple cyst.",
+    figure: pelvicScan("radiopaedia-fibroid-ultrasound", 688, 816, "Two crosses mark the edges of a rounded area containing streaks of different shades of grey.", 12850, "Maulik S Patel", "Cropped to one view and converted to WebP"),
+    markPoints: ["Grey echoes are visible within the mass.", "Solid tissue reflects ultrasound internally, whereas clear fluid in a simple cyst usually looks dark throughout."],
+    markNotes: [{accept:["streaks or texture within the lump"],notEnough:["round outline"]},{accept:["the echoes fit tissue rather than clear fluid"],notEnough:["all fibroids look identical"]}],
+    model: "The mass has streaks of grey within it. These internal echoes fit solid tissue, as in a fibroid. Clear fluid in a simple cyst would return few internal echoes.",
+    explain: "Both solid and fluid-filled masses can be round.", misconception: "Outline alone does not show what a lump contains.", hintCue: "Look between the two crosses." });
+  X("scan-lining", "3.2", "apply", "transfer", "f175/3.2.images#scarring", "C:M R:M A:M S:M", {
+    type: "written", stem: "In this section across the uterus, describe the appearance of the pale lining. Explain which step in reproduction could be affected if scarring caused this change.",
+    figure: pelvicScan("radiopaedia-scarred-uterus-across-ultrasound", 760, 513, "Within grey tissue, two paler areas lie side by side with a darker band between them.", 14540, "Maulik S Patel", "Cropped and converted to WebP"),
+    markPoints: ["The pale lining appears divided by a darker band.", "Scarring can reduce the area of healthy lining available for an embryo to implant."],
+    markNotes: [{accept:["two separate pale regions"],notEnough:["the uterus is abnormal"]},{accept:["implantation could be less likely"],notEnough:["the ovary cannot release an egg"]}],
+    model: "The pale lining appears in two parts separated by a darker band. If scarring affects the lining, there may be less healthy surface for an embryo to implant.",
+    explain: "Implantation takes place in the uterine lining.", misconception: "The image shows the uterus, so it gives no direct evidence about ovulation.", hintCue: "Where would an embryo normally attach?" });
+  X("scope-surface", "3.2", "apply", "transfer", "f175/3.2.images#laparoscopy", "C:M R:M A:M S:M", {
+    type: "written", stem: "Describe where the uterus lies in this image. Explain why a smooth outer surface cannot establish that its lining is healthy.",
+    figure: {src:"/assets/micrographs/hb-laparoscopy-uterus-oviducts-ovaries.webp",width:760,height:735,alt:"A rounded pink dome lies between two narrow curved structures, with paler oval structures below.",credit:"Hic et nunc",source:"https://commons.wikimedia.org/wiki/File:Female_reproductive_system.jpg",licence:"https://creativecommons.org/licenses/by-sa/3.0/",licenceName:"CC BY-SA 3.0",adaptation:"Resized and converted to WebP"},
+    markPoints: ["The uterus is the large central dome between the two oviducts.", "The camera shows the outer surface. The lining inside the uterine cavity is outside this view."],
+    markNotes: [{accept:["the central rounded organ above the two ovaries"],notEnough:["a pink organ"]},{accept:["the endometrium is hidden by the wall"],notEnough:["the picture is unclear"]}],
+    model: "The central organ is the uterus. The camera shows its outer surface, so scarring of the lining inside the cavity could go unseen.",
+    explain: "Consider which surface faces the camera.", misconception: "A normal exterior does not establish a normal interior.", hintCue: "Where is the camera relative to the uterine cavity?" });
+  X("scope-spill-limit", "3.2", "apply", "transfer", "f175/3.2.images#laparoscopy", "C:M R:M A:M S:M", {
+    type: "written", stem: "During laparoscopy, dye introduced into the uterus emerges from both oviducts. Explain what this shows and why it cannot establish that fertilisation will occur.",
+    markPoints: ["Dye travelled through both oviducts, supporting an open passage on each side.", "The test does not show whether an egg is released or whether viable sperm reach and fertilise it."],
+    markNotes: [{accept:["both tubes were open to dye during the test"],notEnough:["the whole reproductive system works"]},{accept:["patency does not test egg or sperm function"],notEnough:["pregnancy is uncertain without a reason"]}],
+    model: "The dye passed through both oviducts. This supports an open passage on each side, but the test does not show whether ovulation occurs or whether sperm can fertilise the egg.",
+    explain: "An open route is one requirement for natural fertilisation.", misconception: "A dye test examines passage through the tubes, not gamete function.", hintCue: "Which processes involving eggs and sperm did the test observe?" });
   S("a3-polycystic-image", "3.2", "core", "recognise", "f175/3.2.images#findings", "C:M R:M A:M S:L",
     "An ultrasound image of an ovary shows many small black circles around its edge. What does this suggest?",
     [["A polycystic ovary", ""], ["A fibroid", "A fibroid is one large, solid, grey lump joined to the uterus."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."], ["A cyst caused by endometriosis", "That is usually one smooth, round shape filled with even grey."]],
-    "The small black circles are follicles that have stopped growing.", "Are there many shapes or just one?");
+    "The small dark spaces are fluid-filled follicles. This single scan shows their appearance at one point in time.", "Are there many shapes or just one?");
   S("a3-pcos-limit", "3.2", "core", "produce", "f175/3.2.images#findings", "C:M R:M A:M S:M",
     "Why is an ultrasound image not enough on its own to diagnose PCOS?",
-    [["Hormone levels and periods must be checked too", ""], ["Ultrasound cannot show the inside of an ovary", "Ultrasound does show follicles inside an ovary."], ["PCOS affects the oviducts and not the ovaries", "In PCOS, follicles in the ovaries stop growing."], ["Follicles look white, so they are easy to miss", "Follicles contain clear fluid, so they look black."]],
+    [["The scan needs to be interpreted alongside other clinical findings", ""], ["Ultrasound cannot show the inside of an ovary", "Ultrasound does show follicles inside an ovary."], ["PCOS affects the oviducts and not the ovaries", "The ovaries are relevant to PCOS."], ["Follicles look white, so they are easy to miss", "Follicles contain clear fluid, so they look black."]],
     "Some people have ovaries that look polycystic but do not have the syndrome.", "What else is part of the syndrome?");
   S("a3-laparoscopy-dye", "3.2", "core", "produce", "f175/3.2.images#laparoscopy", "C:M R:M A:M S:M",
     "During a laparoscopy, how can a doctor tell that an oviduct is open?",
