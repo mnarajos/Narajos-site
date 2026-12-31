@@ -2405,35 +2405,6 @@ window.ALevelCardLessons = {
       }
      ]
     }
-   },
-   {
-    "title": "Is the fraction pure?",
-    "text": [
-     "A fraction may contain other components. Measuring a marker activity, such as an enzyme found mainly in one organelle, shows how enriched the fraction is in that organelle. Enrichment does not prove the fraction is pure."
-    ],
-    "question": {
-     "ask": "A pellet has high activity of a mitochondrial enzyme. What can you conclude?",
-     "hint": "Does enriched mean nothing else is there?",
-     "why": "High marker activity shows the pellet is enriched in mitochondria, but other components may also be present.",
-     "options": [
-      {
-       "text": "The pellet is enriched in mitochondria, but may not be pure",
-       "right": true
-      },
-      {
-       "text": "The pellet contains mitochondria and nothing else",
-       "why": "A marker shows enrichment, not purity."
-      },
-      {
-       "text": "All the mitochondria from the tissue are in this pellet",
-       "why": "Some may be in other pellets or the supernatant. Other fractions would need testing."
-      },
-      {
-       "text": "The other organelles in the pellet have been destroyed",
-       "why": "The result says nothing about other organelles being destroyed."
-      }
-     ]
-    }
    }
   ]
  }
