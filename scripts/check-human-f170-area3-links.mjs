@@ -23,8 +23,11 @@ async function openPair(page,item){
   assert.equal(await routes.getByText('Learn',{exact:true}).getAttribute('aria-current'),'page');
   const revise=routes.getByRole('link',{name:/Revise/i});
   assert.equal(await revise.innerText(),'Revise');
-  assert.match(await revise.getAttribute('aria-label'),item.label);
-  await revise.focus();await page.keyboard.press('Enter');await page.locator('.k-question-view').waitFor();
+  const focused=item.section==='3.3.1';
+  if(focused)assert.equal(await revise.getAttribute('href'), '#challenge/f170/'+item.section+'?from='+item.origin);
+  else assert.match(await revise.getAttribute('aria-label'),item.label);
+  const activity=focused?page.getByRole('link',{name:item.label}).filter({visible:true}):revise;
+  await activity.focus();await page.keyboard.press('Enter');await page.locator('.k-question-view').waitFor();
   const state=await saved(page,item.scope);assert.equal(state.scope,item.scope);assert.equal(state.returnTo,item.origin);
   assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByText('Revise',{exact:true}).getAttribute('aria-current'),'page');
   if(item.scope.startsWith('p-')){

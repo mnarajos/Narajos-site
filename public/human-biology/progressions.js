@@ -363,14 +363,14 @@ var tissueRoutes={
  "2.1.2":{scope:"p-phys-heart-septum",title:"The cardiac septum"},
  "2.1.3":{scope:"p-phys-bone-dexa",title:"DEXA and osteoporosis"},
  "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"},
- "2.2.1":{scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
+ "2.2.1":{sectionRevise:true,scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
  "2.2.2":{scope:"p-phys-homeostasis-cross",title:"Oxygen delivery to working muscle"},
- "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"},
+ "2.2.3":{sectionRevise:true,scope:"focus-ventilation",title:"Calculating pulmonary ventilation"},
  "3.1.1":{scope:"p-endo-insulin-loop",title:"Insulin and blood glucose"},
- "3.1.2":{scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"},
+ "3.1.2":{sectionRevise:true,scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"},
  "3.2.1":{scope:"p-endo-reflex-arc",title:"Sensory and motor reflex pathways"},
  "3.2.2":{scope:"p-endo-brain",title:"Brain regions and their functions"},
- "3.3.1":{scope:"cell-testis-photo-evidence",title:"Recognising testicular tissue"},
+ "3.3.1":{sectionRevise:true,scope:"cell-testis-photo-evidence",title:"Recognising testicular tissue"},
  "3.3.2":{scope:"p-endo-repro-hormones",title:"Reproductive hormones and ovulation"},
  "3.3.3":{scope:"p-endo-menopause",title:"Ovarian ageing and menopause"}
 };

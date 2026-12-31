@@ -22,8 +22,11 @@ async function openPair(page, item) {
   assert.equal(await nav.getByText('Learn', {exact:true}).getAttribute('aria-current'), 'page');
   const link = nav.getByRole('link', {name:/Revise/i});
   assert.equal(await link.innerText(), 'Revise');
-  assert.match(await link.getAttribute('aria-label'), item.label, `${item.section} names the selected objective accessibly`);
-  await link.focus(); await page.keyboard.press('Enter');
+  const focused=['2.2.1','2.2.3'].includes(item.section);
+  if(focused)assert.equal(await link.getAttribute('href'), '#challenge/f170/'+item.section+'?from='+item.origin);
+  else assert.match(await link.getAttribute('aria-label'), item.label, `${item.section} names the selected objective accessibly`);
+  const activity=focused?page.getByRole('link',{name:item.label}).filter({visible:true}):link;
+  await activity.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state = await saved(page,item.scope);
   assert.equal(state.returnTo,item.origin,'opening Revise preserves the Learn step');
@@ -42,6 +45,23 @@ async function openPair(page, item) {
 }
 
 try {
+  for(const section of ['2.2.1','2.2.3','3.1.2','3.3.1']){
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    try{
+      await page.goto(root+'#catchup/f170/'+section);
+      const revise=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true});
+      await revise.press('Enter');
+      await page.locator('.k-question-view').waitFor();
+      const storage='narajos-human-challenge-v2-session-topic-f170/'+section;
+      const read=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),storage);
+      const session=await read();
+      assert.equal(session.scope,section);
+      assert.equal(session.returnTo,'catchup/f170/'+section);
+      assert.equal(session.queue.length,10);
+      await page.reload();await page.locator('.k-question-view').waitFor();
+      assert.deepEqual((await read()).queue,session.queue);
+    }finally{await page.close();}
+  }
   for(const item of cases){
     for(const returnPath of ['grouped','dedicated']){
       const page=await browser.newPage({viewport:{width:390,height:844}});
