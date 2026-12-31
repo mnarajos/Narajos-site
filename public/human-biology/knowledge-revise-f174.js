@@ -107,15 +107,15 @@
   X("label-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
     catchup: "2.1.2", type: "number", stem: "A 150 g can of fruit contains 12 g of sugars in total. What percentage of the contents by mass is sugar?",
     correct: 8, tolerance: 0, answerUnit: "%", model: "8%",
-    explain: "12 ÷ 150 × 100 = 8%. The whole can is the reference mass.", misconception: "12 g per can is not 12 g per 100 g.", hintCue: "Which mass is the whole?" });
+    explain: "12 ÷ 150 × 100% = 8%. The whole can is the reference mass.", misconception: "12 g per can is not 12 g per 100 g.", hintCue: "Which mass is the whole?" });
   X("label-daily", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
     catchup: "2.1.2", type: "number", stem: "A roll supplies 0.72 g of salt. What percentage of a 6 g daily reference intake for salt does the roll supply?",
     correct: 12, tolerance: 0, answerUnit: "%", model: "12%",
-    explain: "0.72 ÷ 6 × 100 = 12%. The denominator is the daily reference.", misconception: "The mass of the roll would be needed for percentage by mass, a different comparison.", hintCue: "What does 100% represent here?" });
+    explain: "0.72 ÷ 6 × 100% = 12%. The denominator is the daily reference.", misconception: "The mass of the roll would be needed for percentage by mass, a different comparison.", hintCue: "What does 100% represent here?" });
   X("label-change", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:L S:M", {
     catchup: "2.1.2", type: "number", stem: "In a fictional reference table, group A needs 8 mg of a mineral per day and group B needs 10 mg. By what percentage is the value for group A lower than that for group B?",
     correct: 20, tolerance: 0, answerUnit: "%", model: "20%",
-    explain: "The difference is 2 mg. Divide by the starting value for group B: 2 ÷ 10 × 100 = 20%.", misconception: "Dividing by 8 mg gives the increase in the opposite direction.", hintCue: "Which group provides the starting value?" });
+    explain: "The difference is 2 mg. Divide by the starting value for group B: 2 ÷ 10 × 100% = 20%.", misconception: "Dividing by 8 mg gives the increase in the opposite direction.", hintCue: "Which group provides the starting value?" });
   X("label-safe", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
     catchup: "2.1.2", type: "written", stem: "Compare a safe intake for a mineral with a recommended maximum.",
     markPoints: ["A safe intake is an amount judged sufficient for almost everyone in a group with little risk of harm.", "A maximum gives an upper limit. Reaching that limit is not a dietary target."],
