@@ -294,7 +294,7 @@ try {
     await unavailable.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError');}})});
     await unavailable.goto(app+'#immunity-humoral?route=learn');
     assert.match(await unavailable.locator('#immunity-pilot .osm-storage').innerText(),/kept on this page only/i);
-    assert.equal(await unavailable.locator('#immunity-pilot .osm-teaching summary').innerText(),'Reteach');
+    assert.equal(await unavailable.locator('#immunity-pilot .osm-reteach').innerText(),'Reteach');
   } finally {await unavailable.close();}
   assert.deepEqual(errors,[],'no runtime errors');
   console.log('Immunity Learn, Challenge, indirect ELISA and Independent Practice: desktop/320px, Poppins, checks, support and returns passed.');

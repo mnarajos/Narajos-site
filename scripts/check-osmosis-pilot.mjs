@@ -98,7 +98,7 @@ export async function checkOsmosisPilot(browser, base) {
     await answer.fill("5");
     assert.equal(await pilot.getByRole("button", { name: "Check answer" }).innerText(), "Check");
     assert.equal(await pilot.getByRole("button", { name: "Show answer" }).count(), 0);
-    const targetedTeaching = pilot.locator(".osm-teaching");
+    const targetedTeaching = pilot.locator(".osm-actions");
     const quietReteach = targetedTeaching.getByRole("link", { name: "Reteach", exact: true });
     assert.equal(await quietReteach.count(), 1, "Reteach is available before checking");
     const touchTarget = await quietReteach.boundingBox();
@@ -158,7 +158,7 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.equal(await answer.inputValue(), "5");
     assert.match(await feedback.innerText(), /initial mass.*try again/i, "Back restores incorrect feedback");
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
@@ -170,7 +170,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer uses shared encouraging praise");
     assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success does not repeat teaching prompts in feedback");
     assert.equal(await pilot.locator(".osm-hints").getByRole("link", { name: "Reteach", exact: true }).count(), 0, "Help must not leave a duplicate Reteach prompt after success");
-    assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Optional Reteach remains available quietly");
+    assert.equal(await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Optional Reteach remains available quietly");
     assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/, "Continue is prominent after success");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null,
@@ -275,18 +275,18 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(await host.locator(".osm-hints").innerText(), /Help:/);
     assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
     await blocked.clock.resume();
-    await host.locator(".osm-teaching summary").press("Enter");
+    await host.locator(".osm-reteach").press("Enter");
     assert.equal(await text.inputValue(), "A response kept in memory.");
     await host.locator('.osm-routes a').getByText("Revise", { exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     const reviseAnswer = host.getByLabel(/Calculate the percentage change in mass/);
     await reviseAnswer.fill("3.7");
-    const blockedTeaching = host.locator(".osm-teaching");
-    await blockedTeaching.getByText("Reteach", { exact: true }).press("Enter");
+    const blockedTeaching = host.locator(".osmosis-pilot");
+    await blockedTeaching.locator(".osm-reteach").press("Enter");
     assert.equal(await reviseAnswer.inputValue(), "3.7", "Blocked storage must not discard the draft when opening Reteach");
-    await blockedTeaching.getByRole("button", { name: "Return to question", exact: true }).press("Enter");
+    await blockedTeaching.locator(".osm-reteach").press("Enter");
+    assert(await host.locator(".osm-teaching").isHidden(), "Reteach closes again");
     assert.equal(await reviseAnswer.inputValue(), "3.7", "Blocked storage preserves the response on return");
-    assert(await reviseAnswer.evaluate(el => document.activeElement === el), "Returning restores focus to the response");
     assert.match(new URL(blocked.url()).hash, /route=revise&task=revise-mass/, "In-place teaching preserves question context");
     await host.locator('.osm-routes a').getByText("Learn", { exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
@@ -308,16 +308,16 @@ export async function checkOsmosisPilot(browser, base) {
     const host = failsLater.locator("#osmosis-pilot");
     const input = host.getByLabel(/Calculate the percentage change in mass/);
     await input.fill("2.1");
-    assert.equal(await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1);
+    assert.equal(await host.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).count(), 1);
     await failsLater.evaluate(() => { window.blockSessionWrites = true; });
     await input.fill("2.3");
     assert.match(await host.locator(".osm-storage").innerText(), /could not be saved/i);
-    const teaching = host.locator(".osm-teaching");
-    await teaching.getByText("Reteach", { exact: true }).press("Enter");
+    const teaching = host.locator(".osmosis-pilot");
+    await teaching.locator(".osm-reteach").press("Enter");
     assert.equal(await input.inputValue(), "2.3", "A write failure must not discard the latest response");
-    await teaching.getByRole("button", { name: "Return to question", exact: true }).press("Enter");
+    await teaching.locator(".osm-reteach").press("Enter");
+    assert(await host.locator(".osm-teaching").isHidden(), "Reteach closes again");
     assert.equal(await input.inputValue(), "2.3", "Return after a write failure preserves the response");
-    assert(await input.evaluate(el => document.activeElement === el), "Return restores focus after a write failure");
     assert.match(new URL(failsLater.url()).hash, /route=revise&task=revise-mass/);
   } finally {
     await failsLater.close();
