@@ -33,7 +33,13 @@
         "A"
       ],
       "a": 0,
-      "why": "A pairs with T, and C pairs with G. This is complementary base pairing."
+      "why": "A pairs with T, and C pairs with G. This is complementary base pairing.",
+      "fb": [
+        null,
+        "C pairs with G in DNA.",
+        "G pairs with C in DNA.",
+        "Two adenine bases do not form a standard complementary base pair."
+      ]
     },
     {
       "t": "order",

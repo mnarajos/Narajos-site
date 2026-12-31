@@ -32,7 +32,13 @@
         "DNA bases"
       ],
       "a": 0,
-      "why": "Amino acids are joined in the order given by the code."
+      "why": "Amino acids are joined in the order given by the code.",
+      "fb": [
+        null,
+        "Glucose is a monosaccharide and a respiratory substrate; it is not a building unit of a polypeptide.",
+        "Fatty acids are components of lipids; they are not building units of a polypeptide.",
+        "DNA bases form part of nucleotides; they are not building units of a polypeptide."
+      ]
     },
     {
       "t": "order",

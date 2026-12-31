@@ -290,7 +290,13 @@
       "a": 0,
       "why": "Root tips and shoot tips contain meristem tissue, where cells divide. That is why a root tip is used in this practical.",
       "hintPrompt": "Locate the regions responsible for increasing a plant’s length. What must cells do there to produce growth?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Mature leaf cells are specialised and usually divide little; the middle of an old leaf is not a main region of rapid division.",
+        "Mature xylem vessels are dead cells that transport water; they do not divide.",
+        "Petals can attract pollinators; mature petal cells are not generally a region of rapid division."
+      ]
     },
     {
       "t": "gen",
@@ -767,7 +773,7 @@
         "prompt": "Calculate the mitotic index for the clearly classified cells. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.25,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Which described cells are in mitosis, and which clearly classified cells belong in the denominator?"
         ],
@@ -783,7 +789,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.15,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Divide the number of cells in mitosis by the total number of cells counted."
         ],
@@ -799,7 +805,7 @@
         "prompt": "Calculate the mitotic index. Enter the proportion as a decimal.",
         "kind": "number",
         "answer": 0.2,
-        "tolerance": 1e-06,
+        "tolerance": 0.000001,
         "hints": [
           "Use all 70 clearly classified cells as the denominator."
         ],

@@ -30,7 +30,13 @@
         "a vitamin"
       ],
       "a": 0,
-      "why": "A protein-coding gene specifies the amino acid sequence of a polypeptide."
+      "why": "A protein-coding gene specifies the amino acid sequence of a polypeptide.",
+      "fb": [
+        null,
+        "Carbohydrates include sugars and polysaccharides; a gene does not directly code for a carbohydrate.",
+        "Lipids include fats and oils; a gene does not directly code for a lipid.",
+        "Vitamins are nutrients needed in small amounts; a gene does not directly code for a vitamin."
+      ]
     },
     {
       "t": "match",

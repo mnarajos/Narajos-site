@@ -39,7 +39,13 @@
       "a": 0,
       "why": "Proteins are chains of amino acids, folded into a specific shape.",
       "hintPrompt": "Recall what protein digestion produces before those products are absorbed. Those products can be joined again during protein synthesis.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Glucose is a monosaccharide.",
+        "Fatty acids are components of triglycerides.",
+        "Glycerol is a component of triglycerides."
+      ]
     },
     {
       "t": "tap",

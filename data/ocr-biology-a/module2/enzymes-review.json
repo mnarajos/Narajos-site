@@ -38,7 +38,13 @@
       "a": 0,
       "why": "Enzymes are biological catalysts: they speed up reactions without being used up.",
       "hintPrompt": "Think about the same reaction with and without its biological catalyst. Which aspect of the reaction would you compare?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Enzymes lower the activation energy of the reactions they catalyse.",
+        "ATP can supply energy for cellular processes.",
+        "Haemoglobin carries oxygen in red blood cells."
+      ]
     },
     {
       "t": "mcq",
@@ -315,7 +321,13 @@
         "Glucose"
       ],
       "a": 0,
-      "why": "Enzymes are biological catalysts."
+      "why": "Enzymes are biological catalysts.",
+      "fb": [
+        null,
+        "Water acts as a solvent in cells.",
+        "Lipids can act as energy stores.",
+        "Glucose can be used as a respiratory substrate."
+      ]
     },
     {
       "t": "sort",
