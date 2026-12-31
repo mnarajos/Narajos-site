@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
+    ...(["a2-disorder-class", "a2-xlinked-dominant"].includes(id) ? {catchup: "2.3.1.pedigrees"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -540,6 +541,52 @@
     "Which mutation could be passed to a child?",
     [["One in a sperm cell", ""], ["One in a skin cell", "Skin cells are body cells."], ["One in a lung cell", "Lung cells are body cells."], ["One in a muscle cell", "Muscle cells are body cells."]],
     "Only mutations in gametes, or the cells that make them, can be inherited.", "Which cells pass DNA to a child?");
+  X("pedigree-recessive-test", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "Two unaffected parents have an affected daughter. Compare how autosomal recessive and X-linked recessive inheritance fit this family. Assume XX/XY inheritance, full expression and no new mutation.",
+    markPoints: ["Autosomal recessive inheritance fits if each parent passes on a recessive allele.", "X-linked recessive inheritance does not fit because the unaffected father gives the daughter an X with the usual allele."],
+    markNotes: [{accept:["Both unaffected parents can be carriers of an autosomal allele."],notEnough:["The mother is a carrier, without accounting for the father."]},{accept:["An affected daughter under this X-linked recessive model would need a condition allele from her father too."],notEnough:["Girls cannot have X-linked recessive conditions."]}],
+    model: "Two carriers of an autosomal recessive allele could each pass it to their daughter. Under the X-linked recessive model, her unaffected father gives her a usual X. She cannot have two recessive copies in this family.",
+    explain: "Test both models against the same parent–child relationship.", misconception: "The father’s phenotype matters to this inference. Being female alone does not exclude an X-linked recessive condition.", hintCue: "What allele could this father pass under each model?" });
+  X("pedigree-generation", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#classes", "C:M R:M A:L S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "A child has three copies of chromosome 21. A student wants to calculate the chance for a sibling using a cross between two carriers of a recessive allele. Explain why this cross is unsuitable.",
+    markPoints: ["The child has a change in chromosome number.", "The proposed cross follows two alleles at a single gene and does not model an extra chromosome."],
+    markNotes: [{accept:["This is a chromosomal disorder."],notEnough:["It is genetic."]},{accept:["A one-gene carrier cross cannot give a recurrence probability for this chromosome finding."],notEnough:["It is always inherited from a carrier parent."]}],
+    model: "Three copies of chromosome 21 is a chromosome-number change. A recessive carrier cross follows alleles of one gene. Its probabilities cannot be used to calculate the sibling’s chance from this finding.",
+    explain: "Choose a model that represents the genetic change described.", misconception: "Genetic conditions do not all follow a single-gene inheritance ratio.", hintCue: "What is counted in the finding, and what is tracked in the cross?" });
+  X("pedigree-dominant-mother", "2.3.1", "apply", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "An affected mother has one copy of an X-linked dominant allele. The father is unaffected. Compare the chance of inheriting the allele for a daughter and for a son.",
+    markPoints: ["Each has a one-in-two chance of inheriting the allele.", "A child of either sex receives one of the mother’s two X chromosomes."],
+    markNotes: [{accept:["The probability is 50% for each."],notEnough:["Half her children will definitely be affected."]},{accept:["Eggs can carry either the usual X or the X carrying the condition allele."],notEnough:["All daughters receive the condition allele from an affected parent."]}],
+    model: "The chance is one half for a daughter and one half for a son. Both receive one maternal X, and only one of the mother’s two X chromosomes carries the condition allele.",
+    explain: "The parent carrying the allele matters. A mother can pass an X chromosome to a child of either sex.", misconception: "The all-daughters pattern concerns transmission from an affected father.", hintCue: "Trace the maternal X for each child." });
+  X("pedigree-carrier", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:L R:M A:L S:L", {
+    catchup: "2.3.1.pedigrees", type: "short", stem: "An unaffected person has one usual allele and one recessive condition allele. Identify the genetic term for this person.",
+    accepted: ["carrier", "a carrier", "unaffected carrier", "heterozygous carrier"], model: "Carrier",
+    explain: "For a single-gene recessive condition, a carrier has the condition allele and a usual allele at that locus.", misconception: "An unaffected person can still pass on a recessive allele.", hintCue: "Give the genetic term for the person." });
+  X("pedigree-sons", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:L S:M", {
+    catchup: "2.3.1.pedigrees", type: "number", stem: "A mother carries an X-linked recessive allele. The father is unaffected. Their first two sons are unaffected. Under the simple XX/XY model, calculate the percentage chance that their next son inherits the condition allele.",
+    correct: 50, tolerance: 0, answerUnit: "%", model: "50%",
+    explain: "A son receives his X from his mother. One of her two X chromosomes carries the allele, so the chance for each son is 1 ÷ 2 × 100 = 50%.",
+    misconception: "The question already specifies a son. There is no need to multiply by the chance of having a son.", hintCue: "Which of the mother’s two X chromosomes could this son inherit?" });
+  X("pedigree-daughter", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "Assume this condition is X-linked recessive, with full expression and no new mutation. Explain why the unaffected daughter in the diagram must carry the condition allele.",
+    figure: {src:"/human-biology/f172-family-a.svg",width:400,height:204,alt:"An unaffected father and an affected mother have an affected son and an unaffected daughter."},
+    markPoints: ["The affected mother has the recessive allele on both X chromosomes and must pass one to her daughter.", "The unaffected father passes his usual X to his daughter, so she has one copy of each allele."],
+    markNotes: [{accept:["Every egg from this mother carries the condition allele."],notEnough:["Her brother is affected."]},{accept:["The daughter is heterozygous because her paternal X carries the usual allele."],notEnough:["An open symbol always means no condition allele."]}],
+    model: "The affected mother passes an X carrying the recessive allele to every child. The daughter also receives the usual X from her unaffected father. She is therefore an unaffected carrier.",
+    explain: "Trace one X from each parent to the daughter.", misconception: "An open symbol shows an unaffected phenotype. It does not reveal both alleles.", hintCue: "Which X chromosomes can the affected mother pass on?" });
+  X("pedigree-father-son", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "A father and his son both have the same X-linked recessive condition. Explain why their shared phenotype does not mean the father passed the condition allele to his son. Assume no new mutation.",
+    markPoints: ["Under the XX/XY model the son inherits his father’s Y chromosome.", "The son’s X chromosome carrying the condition allele comes from his mother."],
+    markNotes: [{accept:["The father does not transmit his X to his son."],notEnough:["It skips generations."]},{accept:["His mother passed on an X chromosome carrying the allele, whether or not she is affected."],notEnough:["It must be on the Y chromosome."]}],
+    model: "The son gets a Y chromosome from his father. His X chromosome, including the recessive allele, comes from his mother. Both males can therefore be affected without father-to-son transmission of that X.",
+    explain: "Similar phenotypes do not establish a particular transmission route.", misconception: "A condition seen in two males need not be Y-linked.", hintCue: "Trace the son’s two sex chromosomes separately." });
+  X("pedigree-small-family", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "An affected father and unaffected mother have one affected daughter and one unaffected son. Assess the claim that these observations prove X-linked dominant inheritance. Assume full expression and no new mutation.",
+    markPoints: ["X-linked dominant inheritance fits because the father passes his X to the daughter and his Y to the son.", "Autosomal dominant inheritance could also fit: a heterozygous father could pass the condition allele to the daughter and the usual allele to the son."],
+    markNotes: [{accept:["The affected daughter and unaffected son are both consistent with the paternal X being involved."],notEnough:["Only daughters can inherit a dominant allele."]},{accept:["Another valid inheritance model explained using these two children."],notEnough:["There are only two children, without explaining an alternative."]}],
+    model: "The children fit an X-linked dominant model. They also fit an autosomal dominant model if a heterozygous father passed different alleles to the two children. These observations alone do not distinguish the models.",
+    explain: "To assess a claim of proof, test whether an alternative can account for every observation.", misconception: "An autosomal allele can appear in only one sex in a small family by chance.", hintCue: "Could an autosomal allele have gone to just one of these children?" });
   S("a2-disorder-class", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#classes", "C:M R:M A:M S:M",
     "Which is a complex disorder, involving several genes and the environment?",
     [["Type 2 diabetes", ""], ["Cystic fibrosis", "Cystic fibrosis is caused by a single gene."], ["Down syndrome", "Down syndrome is chromosomal."], ["Huntington's disease", "Huntington's disease is caused by a single gene."]],
