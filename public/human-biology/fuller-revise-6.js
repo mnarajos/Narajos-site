@@ -7,6 +7,22 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 kit.add([
+w("f171-unstable-oximeter","4.1.goodpractice","apply","A pulse oximeter display fluctuates while a patient’s fingers are cold. A student records the highest number. Explain why that choice is unreliable and how to obtain a more dependable reading.",
+ [["The fluctuating values do not give a stable estimate of oxygen saturation.",["Cold fingers can give a poor signal."],["The highest number looks normal."]],
+  ["Repeat on a warm, still finger and wait for a stable display.",["Allow the hand to warm and record a settled reading."],["Use the highest of three values."]]],
+ "Cold fingers can give a poor signal. Selecting the highest value could overestimate saturation. Use a warm, still finger and wait until the displayed value settles.",
+ "The highest-of-three rule applies to valid peak flow attempts. A pulse oximeter needs a stable signal.","A high reading is not evidence that the signal was reliable.","Which feature of the display tells you whether the measurement has settled?"),
+w("f171-strip-timing","4.1.goodpractice","apply","Two students test the same urine sample with identical reagent strips. One reads the colour at the time on the label. The other reads it several minutes later. Why might their results differ, and how could they check?",
+ [["The colour can continue to change, so the later colour may give a misleading comparison with the chart.",["The colour chart is intended for the stated reading time."],["The urine must have changed."]],
+  ["Test again with fresh strips, timing both readings as directed.",["Use the same sample and compare both fresh strips at the specified time."],["Wait until both strips are as dark as possible."]]],
+ "The chart applies at the stated time. A later colour can give a different result even for the same sample. Use fresh strips and time both comparisons with the chart as directed.",
+ "Changing the reading time introduces a difference in the method. The direction of its effect depends on the test.","A darker or later colour need not be the more accurate reading.","Which part of the procedure differed?"),
+w("f171-sharing-new-purpose","5.3","apply","A clinic shares appointment details with a transport provider to arrange patient journeys. The provider now asks for the same list to advertise another service. Outline what the clinic should check before deciding whether to share the list again.",
+ [["Advertising has a different purpose from arranging journeys.",["The original arrangement covered transport bookings."],["The provider already knows the patients."]],
+  ["The clinic must check whether there is authority for this new use of identifiable details.",["Check whether any consent given actually covers advertising; withhold the list without appropriate authority."],["A sharing agreement exists."]]],
+ "The earlier disclosure was for booking journeys. The clinic must check whether it has authority to disclose identifiable details for advertising. The earlier agreement alone does not establish that authority.",
+ "Check the purpose as well as the recipient. The same recipient can ask for information for a different reason.","Previous access does not give unrestricted permission for later use.","Compare what the provider wanted the list for on each occasion."),
+
 /* ---------- 1.2.1 MS, arthritis, melanoma and rickets ---------- */
 sort("f171-tissue-causes","1.2.1.tissues","core","Does the immune system attack the body in this disease?",["Yes","No"],
  [["Multiple sclerosis",0],["Rheumatoid arthritis",0],["Melanoma",1],["Rickets",1]],
