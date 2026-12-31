@@ -182,6 +182,18 @@
     misconception: "Any low count after chemotherapy proves that the treatment caused it.",
     hintCue: "What do you know about his sperm production before treatment?"
   });
+  X("a3-pregnancy-history", "3.2", "apply", "transfer", "f175/a3.investigations#investigations", "C:M R:M A:L S:M", {
+    type: "written", catchup: "a3.investigations",
+    stem: "A patient has had a child and later a miscarriage. They now have difficulty conceiving. Explain what the earlier pregnancies tell the clinic and why they cannot establish the cause of the current difficulty.",
+    markPoints: ["Conception occurred on both occasions, including the pregnancy that ended in miscarriage.", "Fertility can change over time. Earlier pregnancies do not show whether ovulation, sperm production or gamete transport is affected now."],
+    markNotes: [
+      {accept: ["A miscarriage means a pregnancy began and was subsequently lost."], notEnough: ["Only the birth shows conception. Consider what a miscarriage is."]},
+      {accept: ["The history alone cannot identify a current cause in either partner."], notEnough: ["The miscarriage caused infertility. The order of events alone cannot establish that."]}
+    ],
+    model: "Both pregnancies show that conception occurred at the time. The miscarriage records a later loss. Neither outcome tells the clinic whether sperm and oocyte can meet now or what might have changed.",
+    explain: "Separate becoming pregnant from maintaining a pregnancy, and past fertility from current fertility.",
+    misconception: "A previous birth rules out later difficulty conceiving.", hintCue: "What had already happened before the miscarriage?"
+  });
   X("a3-progesterone-dates", "3.2", "apply", "transfer", "f175/a3#progesterone-timing", "C:M R:M A:M S:M", {
     type: "written", stem: "Two patients have low progesterone on cycle day 23. Their next periods begin on days 30 and 40 respectively. Compare how useful these samples are for assessing whether ovulation occurred.",
     markPoints: ["The first sample was taken seven days before the next period, close to the usual time for assessing the progesterone rise after ovulation.", "The second was taken 17 days before the next period. It may have missed the rise, so a low value is less informative."],
@@ -209,12 +221,12 @@
      ["They replace the need for any investigation", "History guides investigations; it does not replace them."]],
     "Lifestyle factors affect fertility and can be improved, so they are part of the history.", "Which factors can a person change?");
   S("a3-blocked", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:M A:M S:M",
-    "A woman had a pelvic infection years ago and now cannot conceive, although she ovulates. Which cause fits best?",
+    "A patient ovulates and has a history of pelvic inflammatory disease. Which possible effect of that disease could make conception less likely?",
     [["Scarred, blocked oviducts", ""],
      ["Anovulation", "She ovulates, so anovulation is ruled out."],
-     ["Low sperm count", "Her history points to the female tract."],
+     ["Low sperm count", "Her infection history gives no information about a partner’s sperm count."],
      ["Pre-eclampsia", "That occurs in pregnancy."]],
-    "Infection can scar the oviducts, so gametes cannot meet even though ovulation happens.", "What can infection damage?");
+    "Scarring can block an oviduct and prevent sperm reaching an oocyte on that side. A history of infection alone does not establish a blockage.", "What can infection damage?");
   S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
     "A couple's semen analysis is normal. Why does the clinic still investigate further?",
     [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],

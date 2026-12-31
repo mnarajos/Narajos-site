@@ -21,11 +21,11 @@ Priority reflects the examined units first, together with specific high-value tr
 | [F172](human-biology-curriculum/f172.md) | 67 | 2 | 6 | 46 | 2 | 0 | 11 | 0 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 94 | 5 | 5 | 49 | 1 | 0 | 24 | 4 | 6 |
 | [F174](human-biology-curriculum/f174.md) | 68 | 3 | 0 | 48 | 0 | 0 | 15 | 2 | 0 |
-| [F175](human-biology-curriculum/f175.md) | 63 | 10 | 4 | 34 | 0 | 0 | 13 | 0 | 2 |
+| [F175](human-biology-curriculum/f175.md) | 64 | 10 | 4 | 35 | 0 | 0 | 13 | 0 | 2 |
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
 | [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 1 | 12 | 1 | 0 | 13 | 19 | 0 |
-| **All rows** | **825** | **128** | **76** | **409** | **12** | **0** | **95** | **95** | **10** |
+| **All rows** | **826** | **128** | **76** | **410** | **12** | **0** | **95** | **95** | **10** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 
