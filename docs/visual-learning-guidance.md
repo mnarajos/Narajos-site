@@ -62,6 +62,7 @@ Learning improves when material the idea does not need is left out (5).
 
 - For each object ask: "If I remove this, does the explanation break?" If not, remove it.
 - True is not the same as needed. The voltage-gated Na⁺ channel is present in a resting axon, but it does not explain the resting potential.
+- **Never cut what the specification needs.** If the full explanation has two parts, show them one after the other. The worked example below got this wrong first.
 - Random movement in the background is also extra. Keep it slow and smooth.
 
 ### Pointing the way (signalling)
@@ -130,9 +131,12 @@ Watch once without pausing or reading the caption, on a phone-sized screen, then
 | First design | Problem | Now |
 | --- | --- | --- |
 | A meter below the picture | Split attention: ions above, number below | The value is written inside the axon, under the channel |
-| A pump and a channel, both moving | Two processes compete | One channel. The pump has its own animation in the same lesson |
-| Na⁺ and K⁺ | Na⁺ is not needed for this idea | K⁺ only |
+| A pump and a channel, side by side throughout | Two processes compete | One at a time in the centre: the channel, then the view slides to the pump. Both are shown together only at the end |
+| Na⁺ and K⁺ from the start | Na⁺ is not needed until the pump | Na⁺ appears when the pump does |
 | + and − marks spread across the membrane | Appeared far from where the eye was | They build outwards from the channel |
+
+One version in between left the pump out altogether. It was easy to follow, but wrong for the
+lesson: the pump is one of the points AQA credits. Reduce what competes, not what is required.
 
 ## How sure is this?
 
