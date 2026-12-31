@@ -66,18 +66,24 @@ Of the 23 rows without a linked ordinary question in the latest F170 check, seve
 | Unit | Released rows in scope | Matched by released citations | Matched including pending citations | Rows to check individually |
 | --- | ---: | ---: | ---: | ---: |
 | F172 Genetics | 67 | 24 | 53 | 14 |
-| F173 Biomedical techniques | 84 | 53 | 65 | 19 |
-| F174 Nutrition | 68 | 42 | 48 | 20 |
+| F173 Biomedical techniques | 84 | 53 | 66 | 18 |
+| F174 Nutrition | 68 | 42 | 51 | 17 |
 | F175 Reproduction | 58 | 27 | 51 | 7 |
-| **Total** | **277** | **146** | **217** | **60** |
+| **Total** | **277** | **146** | **221** | **56** |
 
-Ten F172 rows now cite questions on the released DNA, inheritance patterns, testing and counselling lessons. The preimplantation item contributes evidence to two rows but remains one recognition question. The ability to explain the limits of testing remains open. F173’s confocal selection and F174’s mechanical digestion and hydrolysis items were also traced to ordinary live pools. The new written applications on #1905 and #1897 await release.
+Ten F172 rows now cite questions on the released DNA, inheritance patterns, testing and counselling lessons. The preimplantation item contributes evidence to two rows but remains one recognition question. The written explanation on #1901 awaits production verification. F173’s confocal selection and F174’s mechanical digestion and hydrolysis items were also traced to ordinary live pools. The new written applications on #1905 and #1897 await release.
 
 Eight F175 rows now cite released questions from their actual lesson pools. The cleavage item asks for a written explanation of why smaller cells form. Several fertility items ask students to select a cause or a step, and the IVF team item samples only the embryologist. These are partial matches where the requirement is broader.
 
 In F172, the released gene-expression lesson tests twin evidence for environmental effects (1.3.1-r01) and the oxygen response (1.3.1-r05) through selections. In F175, the fertilisation and early development routes supply evidence for four rows on gamete fusion, development and assisted reproduction (1.2-r02–r05). The menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
 
 The denominator excludes ten F173 and two F175 rows reserved for centre assessment. It excludes any row newly proposed on a branch. A missing match can mean a missing citation, a question reachable elsewhere, or a genuine gap. A match may cover only one part of a requirement.
+
+**Next coursework review batch, in order.** The 56 unmatched rows include changes awaiting release. The coordinator will recheck those rows on production before commissioning duplicates.
+
+1. **F173 owner** — Check independent coverage for 1.1.1-r01/r02, including monitoring one patient, comparing methods in research and selecting complementary tests. Review #1905 against those decisions. For 1.2-r04, the live items cover specimen identity. #1905 adds a written distinction between confidentiality and identity.
+2. **F174 owner** — For 3.3.1-r02, the live leptin item asks students to select a cautious conclusion. Check for a written opportunity to explain the uncertainty. The insulin trace and glucagon item already address 3.3.2-r01.
+3. **F172 and F175 owners** — Verify #1901 and #1900 as they land. The F172 question distinguishes information for embryo selection from a live-birth outcome. The F175 development lesson reuses two original placental-exchange questions.
 
 **Unit-owner priorities.** F172: verify the ten-question mapping set on production after #1901. The candidate lesson’s Revise link includes the written marker comparison (1.3.1-r03). At 320 and 1280 pixels students could compare 20% separation with 9% separation, infer which marker appears closer and recover their written draft. The released lesson still opens broader practice. F173: after #1905, verify the written same-tube potassium comparison and the distinction between preventing leakage and slowing glucose loss (1.2-r01–r03). F174: after #1902, verify that Learn 1.1 opens the 13-question set, including written recall of the elements in starch and why they cannot identify starch on their own. F175: verify interpretation of two cycle records (1.1-r04) on release of #1933. For each, retain a question ID, the lesson route and the precise inference the student makes before deciding whether another item is needed.
 
