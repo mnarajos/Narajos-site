@@ -19,7 +19,7 @@
   const questions = [
     {
       title: '1. Follow a signal', type: 'choice',
-      prompt: 'A signal binds to a site on the outside of an intact cell and an internal response follows. A different protein carries glucose across the membrane. A change prevents the signal binding, but glucose uptake continues. Which conclusion fits?',
+      prompt: 'A cell normally responds when a signal binds to its surface. After a change to the membrane, the signal no longer binds. Glucose uptake continues at the same rate. Which conclusion fits?',
       options: ['The signal passes through the lipid core to cause a response.', 'The signal-binding site may have changed while the glucose carrier still works.', 'Most transport proteins have stopped working.', 'The signal is broken down inside the cell before it can act.'], answer: 1,
       feedback: ['An external signal can bind to an accessible receptor and trigger a response inside without entering the cell.', 'The observations are consistent with a changed receptor binding site and a working, separate carrier. They do not establish that every other membrane function is normal.', 'Glucose uptake continues, so the evidence does not support failure of transport proteins.', 'The change prevents the signal binding at the surface, so breakdown inside the cell is not the issue.'],
       hint: 'Consider the binding site: does binding at the surface require transport across the membrane?',
@@ -30,15 +30,15 @@
     },
     {
       title: '2. Interpret cholesterol measurements', type: 'written',
-      prompt: 'Two models of the blood-facing membrane of an endothelial cell differ in cholesterol content and are tested at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
+      prompt: 'Two membrane models differ only in cholesterol content. A small polar molecule is used as a tracer. Use both measurements to explain one benefit and one possible cost of higher membrane cholesterol at 37 °C.',
       table: true,
       hint: 'Describe each change first. What could tracer leakage and lateral lipid mobility each tell you?',
       words: [['tracer', 'A detectable substance used to follow movement.'], ['lateral lipid mobility', 'The ability of lipids to move sideways within the plane of the membrane.']],
       help: 'The higher-cholesterol model leaks less tracer, supporting a stronger barrier to this tracer. Its lower lateral mobility indicates greater restriction of lipid movement, which could limit flexibility or rearrangement.',
       reteach: 'Cholesterol lies among phospholipid tails, with its small polar end near the heads. At body temperature it can restrain nearby tail movement and reduce leakage of small polar molecules. At low temperatures it also limits tight packing. The effects depend on conditions.',
       image: '/human-biology/f170-cholesterol-membrane.svg', alt: 'Cholesterol among phospholipid tails, with illustrations of membrane movement and leakage at different temperatures.',
-      points: ['Leakage falls from 8 to 3 units per minute, supporting a better barrier to this tracer.', 'Lateral lipid mobility falls from 10 to 6, indicating more restricted movement and a possible cost to flexibility or rearrangement.', 'The measurements describe a membrane model, not narrowing of a person’s arteries.'],
-      model: 'The higher-cholesterol model leaks less tracer, which could help maintain a barrier. Its lipids also move laterally more slowly, consistent with greater ordering that could limit membrane flexibility. These findings concern cholesterol in the cell membrane.'
+      points: ['Leakage falls from 8 to 3 units per minute, supporting a better barrier to this tracer.', 'Lateral lipid mobility falls from 10 to 6, indicating more restricted movement and a possible cost to flexibility or rearrangement.'],
+      model: 'Tracer leakage falls from 8 to 3 units per minute, so the membrane is a better barrier to this molecule. Lipid mobility falls from 10 to 6 relative units. More restricted sideways movement could make it harder for the lipids to rearrange.'
     },
     {
       title: '3. Infer membrane sidedness', type: 'choice',
@@ -95,7 +95,7 @@
       type: "written",
       prompt: "Identify each type of membrane protein, B and C, by its position in the membrane. Describe one visible feature supporting each answer.",
       points: ["B is intrinsic (integral) and spans the bilayer in this example.", "C is extrinsic (peripheral) and attached at the cytoplasmic surface."],
-      model: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
+      model: "B is an intrinsic protein: it spans the bilayer. C is an extrinsic protein: it sits on the inner surface, attached to B.",
       hint: "Trace each protein relative to the two rows of heads.",
       words: [],
       help: "B passes through the hydrophobic core. C sits on the inner surface in contact with B. These positions distinguish an intrinsic protein from an extrinsic one.",
