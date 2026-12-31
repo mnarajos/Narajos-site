@@ -53,6 +53,15 @@ written("two-tissue-section", "1.2.2", "apply", 3, "outline", "Two tissues in a 
    alt:"Cross-section of two tubes. A points to a curved band containing many small pale spaces. B points to a darker layer following a folded opening on the right. C points farther out in the thick wall.",
    credit:"Author’s own photograph", source:"/terms/", licenceName:"Site terms", licence:"/terms/", adaptation:"Lettered section."}
  });
+written("oocyte-transport", "3.3.1", "core", 3, "describe", "Oocyte transport",
+ "Describe the route of an oocyte after ovulation. Identify where fertilisation usually occurs and where the resulting embryo can implant.",
+ [["The ovary releases the oocyte, which enters an oviduct.", ["from the ovary into a fallopian tube"], ["the ovary releases it into the uterus"]],
+  ["Fertilisation usually occurs in the oviduct.", ["sperm and egg usually meet in a uterine tube"], ["in the ovary"]],
+  ["The embryo travels to the uterus and can implant in its lining.", ["implantation in the endometrium"], ["fertilisation and implantation happen in the same place"]]],
+ "one for the route after release, one for the usual fertilisation site and one for the implantation site.",
+ "The oocyte leaves the ovary and enters an oviduct. It can be fertilised there. The developing embryo then travels to the uterus and can implant in the uterine lining.",
+ "Keep track of what is moving: fertilisation changes the oocyte into a zygote, which begins dividing.",
+ "The ovary releases the oocyte. The uterus is the usual site of implantation.", "Trace the journey in time order.");
 written("reproductive-section", "3.3.1", "apply", 2, "outline", "Identify tissue in a micrograph",
  "This section is from a reproductive organ of a rhesus monkey. Identify the organ and describe one visible feature that supports your answer.",
  [["Ovary.", ["ovarian tissue", "ovarian cortex"], ["female reproductive system"]],
