@@ -27,12 +27,12 @@ var additions=[
 {
  id:"var-f171-health-aspects-sort",unit:"f171",area:1,section:"1.1",type:"sort",level:"core",
  register:"1.1-r02",
- stem:"The WHO describes health as physical, mental and social wellbeing. Sort each statement about a patient.",
+ stem:"Which aspect of health does each statement describe most directly?",
  groups:["Physical","Mental","Social"],
  rows:[["Gets out of breath climbing stairs",0],["Feels anxious most days",1],["Has stopped meeting friends",2],["Has a broken wrist",0],["Has lost interest in hobbies and feels low",1],["Can no longer take part in team activities at college",2]],
  model:"Physical: breathlessness, broken wrist. Mental: anxiety, low mood. Social: not meeting friends, not taking part in team activities.",
- explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health is about relationships and taking part in everyday life.",
- misconception:"Social health is not the same as being popular. It is about being able to take part in relationships and activities.",
+ explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health concerns relationships and participation. A broken wrist can affect all three aspects: the injury is physical, missing team practice affects participation, and the person may feel frustrated.",
+ misconception:"Missing a group activity tells us about participation. Ask how the person feels before drawing a conclusion about their mood.",
  hintCue:"Is the statement about the body, about feelings, or about other people and activities?"
 },
 {
@@ -150,10 +150,10 @@ var additions=[
  id:"var-f171-route-sort",unit:"f171",area:1,section:"1.3.1",type:"sort",level:"apply",
  register:"1.3.1-r07",cras:"Complexity: three routes to tell apart, with the same pathogen in two groups.",
  stem:"Sort each example by how the infection is passed on.",
- groups:["Vector","Blood","Mother to baby (perinatal)"],
+ groups:["Vector","Blood","Mother to baby"],
  rows:[["Malaria passed on by a mosquito bite",0],["Lyme disease passed on by a tick bite",0],["HIV passed on by sharing needles",1],["Infection after a transfusion of unscreened donated blood",1],["HIV passed from mother to baby during birth",2],["Toxoplasma crossing the placenta during pregnancy",2]],
  model:"Vector: mosquito, tick. Blood: shared needles, unscreened transfusion. Mother to baby: HIV at birth, Toxoplasma across the placenta.",
- explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. Perinatal routes pass from mother to baby before, during or soon after birth.",
+ explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. The two mother-to-baby examples differ in timing. One occurs during pregnancy and the other during birth. Perinatal refers to the period around birth.",
  misconception:"The same pathogen can have more than one route: HIV appears in two groups.",
  hintCue:"Is another animal involved? Is blood moved between people? Is it passed from mother to baby?"
 },
@@ -207,7 +207,7 @@ var additions=[
  groups:["By eye or on a scan (macroscopic)","With a microscope (microscopic)"],
  rows:[["Plasmodium inside red blood cells on a blood film",1],["A bull's-eye rash on the skin",0],["A liver cyst on an ultrasound scan",0],["Candida cells in a swab sample",1],["White patches inside the mouth",0],["Fluke eggs in a faeces sample",1]],
  model:"Macroscopic: rash, liver cyst on a scan, white patches in the mouth. Microscopic: Plasmodium in blood, Candida cells in a swab, fluke eggs in faeces.",
- explain:"Microscopic findings usually identify the organism itself, so they are stronger evidence of the cause than a visible sign.",
+ explain:"Microscopic describes the scale of the observation. A report can describe what was visible without establishing the cause of the person’s symptoms.",
  misconception:"A scan shows large structures inside the body; it does not need a microscope, so a cyst on a scan is macroscopic.",
  hintCue:"Is the finding big enough to see without magnification?"
 },
@@ -235,14 +235,25 @@ var additions=[
  hintCue:"Which finding did the doctor detect, rather than the patient describe?"
 },
 {
- id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"stretch",
- register:"1.3.2-r11",cras:"Abstractness and Complexity: interpret a scan for a patient with no symptoms and link it to exposure.",
- stem:"An ultrasound scan shows a fluid-filled cyst in the liver of a sheep farmer who feels well. Explain how this supports hydatid disease, and what limits the conclusion.",
- markPoints:["The cyst is a sign seen on a scan and matches the cysts formed by tapeworm larvae.","Working with sheep and farm dogs increases exposure to tapeworm eggs.","Feeling well does not rule it out, because cysts grow slowly and may cause no symptoms for years.","Other types of cyst look similar, so a blood test or further imaging is needed to confirm."],
- model:"The scan shows a cyst, which fits hydatid disease, and farm work with sheep and dogs increases exposure to tapeworm eggs. Feeling well does not rule it out because cysts grow slowly. Other cysts look similar, so further tests such as a blood test are needed.",
- explain:"Strong answers weigh the evidence for the disease against what the evidence cannot show.",
- misconception:"No symptoms does not mean no disease.",
- hintCue:"Give one point for the conclusion, then one point against it."
+ id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
+ register:"1.3.2-r11",tariff:4,listGroup:"sentences",listTitle:"Interpreting a liver scan",tariffNote:"One mark for each relevant point.",
+ stem:"A sheep farmer feels well. An ultrasound scan shows a fluid-filled liver cyst. Explain why hydatid disease is possible and why neither the scan nor the person’s occupation confirms it.",
+ markPoints:["A liver cyst is an observable sign compatible with hydatid disease.","The job title alone does not establish this person’s exposure history.","A cyst may be present for years without symptoms.","Other conditions can also cause liver cysts."],
+ model:"A liver cyst can occur in hydatid disease, and the person may feel well while it grows. Other causes can produce a similar scan finding. Knowing the patient works on a farm does not tell us their individual exposure history.",
+ explain:"Interpret the scan, the absence of symptoms and the occupational history separately before combining them.",
+ misconception:"A job title is background information. It cannot establish the cause of a lesion.",
+ hintCue:"What did the scan actually show?"
+},
+{
+ id:"f171-toxo-evidence",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.protozoa",type:"written",level:"apply",
+ register:"1.3.2-r09",tariff:3,listGroup:"sentences",listTitle:"Separating signs from reported symptoms",tariffNote:"One mark for each classification and one for qualifying the conclusion.",
+ stem:"A clinician notes enlarged lymph nodes. The patient describes tiredness. Explain how the clinician should classify these findings and why they are insufficient to confirm toxoplasmosis.",
+ markPoints:["Enlarged lymph nodes are a sign observed on examination.","Tiredness is a symptom experienced and reported by the patient.","Both findings can occur in other conditions, so they do not establish the cause."],
+ markNotes:[{accept:["The clinician can detect the enlarged nodes on examination."],notEnough:["Both findings are signs because they appear in the notes."]},{accept:["Only the patient can report how tired they feel."],notEnough:["The clinician wrote it down, so it is a sign."]},{accept:["Another illness could produce the same pair of findings."],notEnough:["It cannot be toxoplasmosis. The evidence leaves that possibility open."]}],
+ model:"The enlarged nodes are a sign the clinician observed. Tiredness is a symptom the patient reported. Both can occur in toxoplasmosis and in other illnesses, so this combination cannot confirm the diagnosis.",
+ explain:"Classifying a finding explains how the evidence was obtained. Diagnosis also depends on how well it distinguishes between possible causes.",
+ misconception:"A finding that fits a condition may fit several others.",
+ hintCue:"Who could observe each finding?"
 },
 
 /* ---------- F171 5.3 Confidentiality and data sharing ---------- */
