@@ -708,7 +708,7 @@ window.KeystoneHumanLessons = {
       goal: "Use the shape and contents of a blood cell to predict what it can do.",
       activate: ["What is a structural adaptation?", "A feature can help a cell perform a particular job. Explain the step between the feature and the job."],
       explain: [
-        "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin, which binds oxygen. Its flexible membrane helps it pass through narrow capillaries.",
+        "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin. The amount of functioning haemoglobin sets the maximum amount of oxygen the cell can bind. Its flexible membrane helps it pass through narrow capillaries.",
         "White blood cells have nuclei. A nuclear outline can help you recognise a cell. To explain its function, look for the equipment it uses to recognise, engulf or release material."
       ],
       teachingDiagram: {src:"/human-biology/red-cell-section.svg",width:220,height:260,compact:true,
@@ -743,7 +743,7 @@ window.KeystoneHumanLessons = {
         ["Particles can still be taken inside.", "Less digestive enzyme reaches the enclosed material.", "Engulfed material may remain visible for longer or be broken down more slowly."],
         "Entry could look normal. Once inside, particles would receive fewer digestive enzymes, so their breakdown could be slower. Counting only how many particles enter could miss the defect.",
         ["Separate the evidence for entry from the evidence for breakdown."]),
-      practice: "1.1.1",
+      practice: false,
       further: [
         ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],
