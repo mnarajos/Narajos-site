@@ -9,7 +9,7 @@
  const lessons = window.KeystoneHumanLessons;
  if (!lessons) return;
  lessons['f174/3.1.2'] = {
-  practice: 'a3',
+  practice: false,
   revision: 1,
   title: 'Physical activity, energy needs and lifestyle change',
   goal: 'Explain why physical activity changes the energy a person needs, and describe what lifestyle change can and cannot show in a treatment plan.',
@@ -17,7 +17,7 @@
   prior: ['f174/a1', 'Review energy from nutrients'],
   explain: [
    'Cells use energy to stay alive. The heart keeps beating, you keep breathing and your body stays warm. Metabolic rate is the rate at which the body uses energy. It is energy used per unit of time, for example kilojoules (kJ) per hour.',
-   'Moving makes muscles contract. Contracting muscles use energy. Cells release this energy by respiration and transfer it to ATP. Muscle cells break ATP down to ADP and phosphate, and this releases the energy for contraction. Muscles store very little ATP, so respiration must rebuild it as fast as it is used. In very hard activity, anaerobic respiration also contributes and makes lactate. So when a person is more active, respiration speeds up, oxygen use rises and metabolic rate rises. Walking quickly uses more energy in an hour than sitting. How much more depends on how hard, how long and how heavy the person is.',
+   'Working muscles use more energy for contraction. Respiration supplies the extra energy, so the body uses more energy per minute during activity. Walking quickly uses more energy in an hour than sitting. The total energy used depends on the intensity and duration of activity and the person’s mass.',
    'Dietary reference values (DRVs) are estimates of the energy and nutrients that a group of people typically needs. They change with age, gender, activity, pregnancy and lactation. Two adults of the same age and gender can have different energy estimates because one is more active. A DRV is an estimate for a group. It is not a measurement for one person.',
    'Energy use varies with activity, body size, body composition, age and hormone levels. With other factors similar, a person with more metabolically active tissue will generally use more energy in total. Muscle tissue uses more energy at rest than fat tissue does. To compare rates fairly, use like terms: the same time period, the same units and, where it helps, energy per kilogram of body mass.',
    'Lifestyle changes can be part of treatment and diet plans for obesity and non-alcoholic fatty liver disease (NAFLD). A plan may combine changes to what a person eats with more physical activity. More activity increases the energy used. If a person eats less energy than they use over time, stored energy can fall. A plan only works if the person can keep it up, so staff consider age, health and personal circumstances.',
@@ -31,7 +31,7 @@
   modelTitle: 'Compare energy needs on like terms',
   model: [
    'Adults A and B have the same age, gender and mass of 70 kg. A has a seated job and an estimated need of 8,400 kJ per day. B has a physically active job and an estimated need of 11,000 kJ per day. The difference is 11,000 − 8,400 = 2,600 kJ per day. As a percentage increase: ⟦2,600|8,400⟧ × 100% = 31% to the nearest whole number. These numbers are fictional and are not recommended intakes.',
-   'Put both on like terms. Per hour, A uses ⟦8,400|24⟧ = 350 kJ and B uses ⟦11,000|24⟧ = 458 kJ to the nearest whole number. Per kilogram per hour, A = ⟦350|70⟧ = 5.0 kJ and B = 6.5 kJ to one decimal place.',
+   'Put both on like terms. Per hour, A uses ⟦8,400|24⟧ = 350 kJ per hour and B uses ⟦11,000|24⟧ = 458 kJ per hour to the nearest whole number. Per kilogram per hour, A = ⟦350|70⟧ = 5.0 and B = 6.5 kJ per kilogram per hour to one decimal place.',
    'Adult C has a mass of 55 kg, the same seated job as A and an estimated need of 6,600 kJ per day. C needs less per day than A. Per kilogram per hour, C = ⟦6,600|24 × 55⟧ = 5.0 kJ, the same as A. The lower daily total reflects body size, not a lower rate per kilogram.'
   ],
   guided: window.KeystoneHumanTeaching.choice(

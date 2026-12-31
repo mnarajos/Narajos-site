@@ -180,13 +180,13 @@ try{
  await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow&tier=f');
  assert(await ph.evaluate(()=>S.tier==='F'&&sugg.every(q=>q.t!=='HT')&&settingsLink(false).includes('tier=f')));
  await ph.tap('#tierpick [data-v=H]');await ph.getByRole('button',{name:'Year 12',exact:true}).click();assert(await ph.locator('#tierpick').isHidden());
- // Triple adds its own Biology topics. Combined never lists or uses them; Foundation still leaves out Higher questions; the choice travels with a link.
+ // Triple adds its own Biology, Chemistry and Physics topics. Combined never lists or uses them; Foundation still leaves out Higher questions; the choice travels with a link.
  await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow');
  assert.deepEqual(await ph.evaluate(()=>[9,10,11].flatMap(y=>{S.year=y;return [...topicKeys(),...sourceOptions()].filter(k=>lessonOf(k).triple).concat(topicKeys().flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.count=20;return generate().filter(q=>lessonOf(q.l).triple).map(q=>q.id);})));})),[]);
  await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow');await ph.tap('#sciencepick [data-v=T]');
- assert.equal(await ph.evaluate(()=>[...document.querySelectorAll('#lesson option')].filter(o=>lessonOf(o.value).triple).length),25);
+ assert.equal(await ph.evaluate(()=>[...document.querySelectorAll('#lesson option')].filter(o=>lessonOf(o.value).triple).length),76);
  assert.deepEqual(await ph.evaluate(()=>['H','F'].flatMap(t=>[9,10,11].flatMap(y=>{S.tier=t;S.year=y;return topicKeys().filter(k=>lessonOf(k).triple).flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.sources=null;S.seq=mode==='quiz'?'build':'ind';S.count=5;const l=generate();
-  return [...l,...l.map(similar),...l.map(followUp),extQ].filter(q=>q&&(t==='F'&&q.t==='HT'||lessonOf(q.l).sci!=='Biology')).map(q=>q.id).concat(l.length<5?['short '+k]:[]);}));}))),[]);
+  return [...l,...l.map(similar),...l.map(followUp),extQ].filter(q=>q&&(t==='F'&&q.t==='HT'||lessonOf(q.l).sci!==lessonOf(k).sci)).map(q=>q.id).concat(l.length<5?['short '+k]:[]);}));}))),[]);
  await ph.goto(base+'/teacher/?y=11&t=tb-kidfail&a=quiz&sci=triple');
  assert(await ph.evaluate(()=>S.triple&&S.lesson==='tb-kidfail'&&settingsLink(false).includes('sci=triple')&&!!document.querySelector('.chip.triple')&&document.documentElement.scrollWidth<=innerWidth));
  await ph.reload();assert(await ph.evaluate(()=>S.triple&&S.lesson==='tb-kidfail'));
