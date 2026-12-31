@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 226" width="364" height="226" role="img" aria-label="Two rows of liver cells, hepatocytes. Between them blood flows one way along a wide sinusoid. Below, bile flows the opposite way in a narrow canaliculus." font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#111"><rect width="364" height="226" fill="#fff"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect x="14" y="20" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="40" cy="45" r="8" fill="#7a5a33"/><rect x="70" y="20" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="96" cy="45" r="8" fill="#7a5a33"/><rect x="126" y="20" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="152" cy="45" r="8" fill="#7a5a33"/><rect x="182" y="20" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="208" cy="45" r="8" fill="#7a5a33"/><rect x="14" y="126" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="40" cy="151" r="8" fill="#7a5a33"/><rect x="70" y="126" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="96" cy="151" r="8" fill="#7a5a33"/><rect x="126" y="126" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="152" cy="151" r="8" fill="#7a5a33"/><rect x="182" y="126" width="52" height="50" rx="8" fill="#d9b48a" stroke="#7a5a33" stroke-width="2"/><circle cx="208" cy="151" r="8" fill="#7a5a33"/><rect x="14" y="74" width="220" height="48" fill="#f3c5c2"/><circle cx="46" cy="88" r="7" fill="#b4202a"/><circle cx="98" cy="94" r="7" fill="#b4202a"/><circle cx="150" cy="88" r="7" fill="#b4202a"/><circle cx="202" cy="94" r="7" fill="#b4202a"/><path d="M22 110 H222" stroke="#333" stroke-width="2.5" marker-end="url(#a)" fill="none"/><rect x="14" y="184" width="220" height="12" fill="#9fb84a"/><path d="M226 210 H26" stroke="#333" stroke-width="2.5" marker-end="url(#a)" fill="none"/><line x1="226" y1="44" x2="252" y2="44" stroke="#111" stroke-width="1.3"/><text x="256" y="50" text-anchor="start" >hepatocyte</text><line x1="228" y1="96" x2="252" y2="96" stroke="#111" stroke-width="1.3"/><text x="256" y="94" text-anchor="start" >sinusoid</text><text x="256" y="114" text-anchor="start" >(blood)</text><line x1="230" y1="190" x2="252" y2="190" stroke="#111" stroke-width="1.3"/><text x="256" y="188" text-anchor="start" >canaliculus</text><text x="256" y="208" text-anchor="start" >(bile)</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 226" width="364" height="226" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-size="16" fill="#172420">
+  <title id="title">Blood and bile pathways in the liver</title>
+  <desc id="desc">Blood flows right through a wide sinusoid beside hepatocytes. Bile flows left through a narrow canaliculus between adjacent hepatocytes. Arrows show the overall directions of flow.</desc>
+  <defs>
+    <g id="cell"><rect width="52" height="36" rx="5" fill="#f2d8af" stroke="#735838"/><ellipse cx="26" cy="18" rx="7" ry="6" fill="#946d54"/></g>
+    <g id="row"><use href="#cell"/><use href="#cell" x="52"/><use href="#cell" x="104"/><use href="#cell" x="156"/></g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#24332e"/></marker>
+  </defs>
+  <rect width="364" height="226" fill="white"/>
+  <use href="#row" x="12" y="18"/>
+  <rect x="12" y="54" width="208" height="46" fill="#f8d4d2" stroke="#945251"/>
+  <g fill="#ae3941"><ellipse cx="48" cy="66" rx="8" ry="4"/><ellipse cx="103" cy="65" rx="8" ry="4"/><ellipse cx="163" cy="67" rx="8" ry="4"/></g>
+  <path d="M35 84H198" fill="none" stroke="#24332e" stroke-width="2" marker-end="url(#arrow)"/>
+  <use href="#row" x="12" y="100"/>
+  <rect x="12" y="136" width="208" height="13" fill="#d4e5a7" stroke="#667547"/>
+  <path d="M198 142.5H35" fill="none" stroke="#24332e" stroke-width="2" marker-end="url(#arrow)"/>
+  <use href="#row" x="12" y="149"/>
+  <g stroke="#24332e" fill="none"><path d="M210 36H240"/><path d="M217 76H240"/><path d="M217 142.5H240"/></g>
+  <text x="244" y="41">Hepatocyte</text>
+  <text x="244" y="77">Sinusoid</text><text x="244" y="96">(blood)</text>
+  <text x="244" y="145">Canaliculus</text><text x="244" y="164">(bile)</text>
+  <text x="12" y="211" font-size="14">Simplified view · arrows show flow</text>
+</svg>
