@@ -129,6 +129,18 @@
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
+  X("potassium-repeat", "1.2", "apply", "produce", "f173/a1#samples", "C:M R:L A:M S:M", {
+    type: "written",
+    stem: "A blood sample contains damaged red cells. Two measurements of plasma potassium from that tube are equally high. Assess whether their agreement establishes that the patient’s plasma potassium was high before collection.",
+    markPoints: ["Damaged red cells can release potassium into the plasma after collection.", "Both measurements share that change, so agreement cannot establish the level before collection."],
+    markNotes: [
+      {accept: ["potassium from inside red cells can raise the measured plasma concentration"], notEnough: ["the blood was damaged, without explaining how this affects potassium"]},
+      {accept: ["retesting the same tube repeats a possible handling error", "both readings describe the same altered sample, leaving the original value uncertain"], notEnough: ["the patient’s potassium must have been normal"]}
+    ],
+    model: "Potassium released from damaged red cells could raise the concentration in the tube. Both measurements sampled that same plasma. They agree about the tube, but the patient’s original level could have been lower.",
+    explain: "Agreement between repeats tests consistency. It cannot correct a change that happened before either measurement.",
+    misconception: "Repeat measurements can agree even when both are affected by the same handling error.",
+    hintCue: "What happened to the sample before it was measured twice?" });
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
