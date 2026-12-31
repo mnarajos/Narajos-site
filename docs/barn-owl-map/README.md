@@ -99,12 +99,13 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 `prototype.html` tests one idea: that the map can be the game board. It is in plain shapes on purpose.
 
 - **The board.** 25 squares, each 1 km across, each a button. Two barns with a pair of owls in each. Squares more than 2 km from every nest are hatched and labelled "too far". A ruler under the last column reads "1 km".
-- **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass. Goal: both pairs still here after ten years.
+- **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass. Goal: 2 pairs after ten years, which means keeping both pairs.
 - **Round 2, homes.** Four meadows are already in place. Five pieces, each a nest box or a meadow. Goal: four pairs after ten years.
 - **Run 10 years.** A film of ten years, two beats a year, with Pause, Next year and Skip. Then the verdict, the record of the ten years, and "Watch again".
 - **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs.
 - **"Held back by".** After a second miss, one of four lines: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; too little food for this many pairs.
 - **The model** is a copy of the live page's model with the road taken out. The random draws the road would use are kept, so a run matches the page's model with its road switched off. Claude compared 500 runs (5 boards, seeds 400 to 499) with the page's model: 0 differences in pairs, chicks, deaths, departures and owls each year. The comparison script is not in the repository, so treat this as a claim to check.
+- **Words.** Uncommon words are explained in the live page's own wording: the field vole in round 1's first lines, and field vole, rough grass, meadow, hectare, pair and nest box in a fold called "Words".
 - **Not in it:** the road, chance, awards, the artwork, questions, and saved progress.
 
 ## 6. What tuning the prototype showed
@@ -154,9 +155,9 @@ Measured at 390 by 844 pixels.
 
 | Measure | Before (30 December) | Live page after #1899 | Prototype | Target |
 | --- | --- | --- | --- | --- |
-| Words on the first screen | About 90 | About 91 | 80 | 30 or fewer |
+| Words on the first screen | About 90 | About 91 | 90 | 30 or fewer |
 | Scrolling to reach Run | 1.6 to 2.0 screens | None | None | None |
-| The verdict | No verdict; a result of 263 words and 32 numbers | 25 words after a win, 27 after a second miss (rounds 1 and 2) | 17 words and 3 numbers after a win; 25 words and 4 numbers after a second miss | 40 words or fewer, 6 numbers or fewer |
+| The verdict | No verdict; a result of 263 words and 32 numbers | 25 words after a win, 27 after a second miss (rounds 1 and 2) | 15 words and 4 numbers after a win; 23 words and 5 numbers after a second miss | 40 words or fewer, 6 numbers or fewer |
 | Scrolling to try again | 1.9 screens | Choices 364 pixels below the top of the verdict | None | None |
 | Sets of choices that earn an award with the goal missed | 2 of 10 in round 1 | None, over every affordable set | No awards | None |
 | The film | 12.7 s; cannot be stepped | 9.45 s; pause, step, skip, replay | 9.4 s; pause, step, skip, replay | 10 s or less; pause, step, replay |
@@ -165,14 +166,14 @@ Measured at 390 by 844 pixels.
 | Students who can explain why nest boxes alone failed | Not tested | Not tested | Not tested | 4 of 5 |
 | A whole round by keyboard, and by screen reader | Automatic accessibility check passed; not played through | Keyboard tested by script (Tab order; arrow keys on the 20 tiles); screen reader not tested | Not tested: the 25 squares are 25 separate Tab stops | Playable by each |
 
-The prototype misses the first target by a wide margin: 80 words against 30. The 30 was Claude's own figure, and it may not fit with a word beside every symbol.
+The prototype misses the first target by a wide margin: 90 words against 30. Of the 90, 25 are round 1's first lines, which explain what a field vole is, as the owner asks for every uncommon word. The 30 was Claude's own figure. It may not fit with that rule, or with a word beside every symbol.
 
 ## 8. Limits
 
 - Claude built the page, reviewed it, and built the prototype. The counts can be trusted. The judgements need a second reviewer.
 - No student has used the page or the prototype.
 - Screen sizes were emulated in Chrome: 390 by 844, 360 by 640 and 320 by 640. No physical phone, no Chromebook, no screen reader, no Firefox or Safari.
-- On small screens the Run bar covers the bottom of the map until the student scrolls: about a sixth of it at 360 by 640, and about a fifth at 320 by 640.
+- On small screens the pieces are below the first screen, and the Run bar covers the bottom edge of the map until the student scrolls: about a twentieth of the map at 360 by 640, and about a tenth at 320 by 640.
 - Several model values are estimates. They are listed in `docs/barn-owl-simulation.md`.
 - The research behind the review was read as abstracts and summaries, not full papers.
 
@@ -185,7 +186,7 @@ Each needs an answer with what was tried, the evidence, a severity on the site's
 3. **The verdict.** Is one typical ten years honest and understandable, when a winning board in round 1 still loses a pair in about one run in five? What should be shown?
 4. **Wrong ideas.** What wrong idea could a student aged 11 to 18 leave with? Consider the hatched "too far" squares, a meadow of 20 hectares drawn as filling a square of 100 hectares, and owls always shown at the nest.
 5. **The science.** Check every sentence a student reads in the prototype against the figures recorded in `docs/barn-owl-simulation.md`.
-6. **The first screen.** It has 80 words against a target of 30. What should go? Is 30 the right target?
+6. **The first screen.** It has 90 words against a target of 30. What should go? Is 30 the right target?
 7. **"Held back by".** Is the line right for the boards you try? Does it give the answer away?
 8. **The rounds.** Is the order in section 4.2 right, with one new idea each? What should round 1 be, if 98% of boards win it?
 9. **Keyboard and screen reader.** Can a whole round be played by each? What should the 25 squares do?

@@ -103,6 +103,17 @@ details ul{margin:0;padding-left:20px}details li{margin:4px 0}
 <section class="card" id="card" aria-live="off"></section>
 
 <details>
+  <summary>Words</summary>
+  <ul>
+    <li><strong>Field vole:</strong> a small mammal, like a mouse with a short tail, that lives in long grass.</li>
+    <li><strong>Rough grass:</strong> long grass that grows in clumps and is not mown or grazed.</li>
+    <li><strong>Meadow:</strong> in this game, 20 hectares of rough grass.</li>
+    <li><strong>Hectare:</strong> an area of land equal to a square 100 m by 100 m.</li>
+    <li><strong>Pair:</strong> a male and a female that nest together.</li>
+    <li><strong>Nest box:</strong> a wooden box put up for birds to nest in.</li>
+  </ul>
+</details>
+<details>
   <summary>What this prototype is for</summary>
   <p>It tests one idea from the review of the barn owl game: that the map can be the game board. On the website now, a student chooses amounts with buttons. Here a student places pieces on the map, and the map marks the squares that are too far from every nest.</p>
   <ul>
@@ -194,8 +205,8 @@ window.__model = {runOnce, chanceEnv, typicalRun, RANGE, BARNS, idx};
 /* ============================== the game ============================== */
 const MEADOW = 20; // hectares of rough grass in one meadow
 const ROUNDS = [
- {key:"food", title:"Round 1: food", brief:"Barn owls eat field voles. Voles live in rough grass. Plant your 4 meadows.", pieces:4, tools:["meadow"], goal:2, fixed:[],
-  goalText:"both pairs still here after 10 years"},
+ {key:"food", title:"Round 1: food", brief:"Barn owls eat field voles. A field vole is like a mouse with a short tail, and it lives in rough grass. Plant your 4 meadows.", pieces:4, tools:["meadow"], goal:2, fixed:[],
+  goalText:"2 pairs after 10 years"},
  {key:"homes", title:"Round 2: homes", brief:"The meadows are in place and both barns are full. Young owls have nowhere to nest. Place 5 pieces.", pieces:5, tools:["box", "meadow"], goal:4, fixed:[6, 18, 12, 10],
   goalText:"4 pairs after 10 years"}
 ];
@@ -333,7 +344,7 @@ function filmStart(R, done, paused){ filmStop(); film = {run:R.run, env:chanceEn
   $("pgoalbox").scrollIntoView({block:"start", behavior:scrollMode()}); }
 function run(){ if (film) return; const i = G.round, rd = ROUNDS[i], R = result(i);
   G.ran[rd.key] = true; if (!R.met) G.miss[rd.key] = (G.miss[rd.key] || 0) + 1;
-  const finish = () => { render(); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pgoalbox").scrollIntoView({block:"start", behavior:scrollMode()}); say(`${R.met ? "Goal met" : "Not yet"}. ${pairWord(R.run.last)} after 10 years.`); };
+  const finish = () => { render(); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pgoalbox").scrollIntoView({block:"start", behavior:"auto"}); say(`${R.met ? "Goal met" : "Not yet"}. ${pairWord(R.run.last)} after 10 years.`); };
   if (reducedMotion()) return finish();
   filmStart(R, finish, false); }
 
