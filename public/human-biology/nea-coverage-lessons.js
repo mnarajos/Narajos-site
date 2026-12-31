@@ -15,7 +15,7 @@
         ["i", "blend", "What does the heterozygote look like?", [
           "Consider a single flower-colour gene in snapdragons. In this cross, RR flowers are red and WW flowers are white. RW flowers are pink. This intermediate phenotype is called incomplete dominance. An intermediate value lies between the two extremes and need not be exactly halfway.",
           "The alleles remain distinct. An RW plant can pass on R or W. Compare this with human blood group AB: red cells carry both A and B antigens. The two distinguishable products show codominance."]],
-        ["c", "wavy", "A red RR plant is crossed with a white WW plant. Which flower colour is expected in their offspring?", "Pink, because every offspring receives R and W.",
+        ["c", "wavy", "A red RR plant is crossed with a white WW plant. Which flower colour is expected in their offspring?", "All offspring have pink flowers.",
           [["Red, because R is written first.", "Letter order does not set dominance."], ["Half red and half white.", "Each offspring receives one allele from each parent."], ["Separate red and white patches.", "The heterozygote in this example has one intermediate colour."]],
           "Every offspring is RW and has the intermediate phenotype.", "Which allele can each parent pass on?"],
         ["i", "cross", "What changes when two pink plants are crossed?", [
