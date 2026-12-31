@@ -237,7 +237,7 @@ function generate(id,level,seed){
   }
  }else if(id==="precise"){
   var pairs2=[
-   ["A patient takes several medicines at once. State a limitation of this.","There is an increased risk of side effects or interactions between medicines.","There may be side effects.","The medicines cure each condition faster.","It is called polypharmacy.","Side effects can happen with one medicine too. The limitation is the increased risk when several are taken together."],
+   ["A patient takes several medicines. State a risk that arises specifically from taking them together.","One medicine can change the effect of another and increase the risk of harm.","There may be side effects.","The medicines cure each condition faster.","It is called polypharmacy.","A single medicine can cause side effects. The answer needs to explain what taking medicines together adds, such as a harmful interaction."],
    ["Explain why an antibiotic may stop working against some bacteria.","Some bacteria are resistant to the antibiotic, so they survive and multiply.","The bacteria become immune to the antibiotic.","The antibiotic kills the virus instead.","The patient becomes immune to the antibiotic.","Immunity belongs to the body's immune system. Bacteria become resistant, not immune."],
    ["State how an immunosuppressant drug affects the immune system.","It reduces the activity of the immune system.","It stops the immune system working.","It reduces pain.","It kills all white blood cells.","Immunosuppressants reduce or regulate immune activity. They do not switch it off completely."],
    ["Name the sign of tissue damage seen in the gut of someone with Crohn's disease.","Inflammation of the gut lining","Swelling","A rash","An infection","Inflammation is the precise term, and naming the gut says where the damage is."],
@@ -253,7 +253,7 @@ function generate(id,level,seed){
   var pr=pick(pairs2);
   if(level<3)q=choice(pr[0]+" Which answer is precise enough to earn the mark?",pr.slice(1,5),pr[5],"A true but vague answer often does not earn the mark.");
   else q=choice(pr[0]+" A student wrote: “"+pr[2]+"” Why does this not earn the mark?",[pr[5],"It is too short; it needs more words.","It does not use a full sentence.","It should mention the patient's name."],pr[5],"Marks depend on precise science, not length.");
-  if([4,7].includes(pairs2.indexOf(pr)))q.assessmentRevision=1;
+  if([0,4,7].includes(pairs2.indexOf(pr)))q.assessmentRevision=1;
   q.hintCue=level<3?"Several answers may sound right. Which one uses the exact scientific word and says exactly what happens?":"Compare the student's words with the precise term an examiner looks for.";
 
  }else if(id==="casestudy"){
