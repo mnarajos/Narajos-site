@@ -136,9 +136,9 @@ var additions=[
 {
  id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",catchup:"3.1.2.temperature",type:"written",level:"apply",
  register:"2.2.2-r02",cras:"Apply the link between circulation and heat transfer in a recovery period.",
- stem:"After a run, Sam rests in air cooler than his skin. His core temperature is still raised. Explain how a change in the blood vessels supplying his skin can help him lose heat.",
- markPoints:["Arterioles supplying the skin widen.","More warm blood flows through vessels near the skin surface.","Heat transfers from the skin to the cooler surroundings."],
- model:"The arterioles supplying Sam’s skin widen. More warm blood reaches the skin, carrying heat from his core. Heat can then pass from his skin to the cooler air.",
+ stem:"Sam rests in a cool room after exercise. For a time, his skin gets warmer while his core temperature falls. Explain how a change in blood flow could account for both observations.",
+ markPoints:["Arterioles supplying the skin widen.","More warm blood flows to the skin, warming it.","Heat transfers from the skin to the cooler surroundings."],
+ model:"The arterioles supplying Sam’s skin widen. More warm blood reaches his skin from the core, so the skin warms. Heat passes from his skin to the cooler air, helping his core temperature fall.",
  explain:"Follow the heat from the core to the skin in the blood, then from the skin to the surroundings.",
  misconception:"The vessels stay in place. Widening the arterioles increases blood flow through the skin.",
  hintCue:"How could more heat from Sam’s core reach the skin?"
