@@ -115,12 +115,25 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
-   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||q.catchup?.startsWith(scope+"."));
+   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||(unit==="f170"&&q.catchup===scope)||q.catchup?.startsWith(scope+"."));
   }),topic);
   app.pause();app.route(href,h=>{main.innerHTML=h;});
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue,state.queue);
   app.discard();
  }
+}
+// Isolate a lesson scope so a random ten-question draw cannot hide a missing exact match.
+{
+ const gametes=db.questions.find(q=>q.id==="f170-gamete-contributions");
+ const lesson=gametes.catchup;
+ assert.equal(lesson,"3.3.1");
+ assert.equal(gametes.section,"1.1.1");
+ try {
+  gametes.catchup="99.1";
+  app.route("challenge/f170/99.1?from=catchup/f170/99.1",html=>{main.innerHTML=html;});
+  const session=JSON.parse(data.get("narajos-human-challenge-v2-session-topic-f170/99.1"));
+  assert.deepEqual(session.queue,[gametes.id],"An exact lesson mapping must work across specification sections");
+ } finally { gametes.catchup=lesson;app.discard(); }
 }
 /* F171: a topic page lists lessons in the order of the specification, so no heading is repeated. Older questions open the lesson that teaches them. */
 {
