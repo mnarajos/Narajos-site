@@ -318,6 +318,16 @@
     explain: "An allergy is an immune response; lactose intolerance is a shortage of an enzyme.",
     misconception: "Both cause symptoms after eating, but only an allergy involves the immune system.",
     hintCue: "Which one involves an enzyme shortage?" });
+  X("a2-coeliac-iron", "2.2.2", "apply", "transfer", "f174/a2#handling", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with coeliac disease eats enough iron but has low iron stores. Use a visible feature of their small-intestine lining to explain how this could happen.",
+    figure: {src: "/assets/micrographs/hb-coeliac-biopsy.webp", width: 720, height: 638,
+      alt: "Stained section of the small intestine. The surface has broad, low projections with shallow spaces between them.",
+      source: "https://commons.wikimedia.org/wiki/File:Coeliac_path.jpg", credit: "Samir, English Wikipedia",
+      licence: "https://creativecommons.org/licenses/by-sa/3.0/", licenceName: "CC BY-SA 3.0", adaptation: "Resized and converted to WebP"},
+    markPoints: ["The villi appear short and blunt compared with the usual tall projections.", "This reduces the surface available to absorb iron, so less of the iron eaten may enter the blood."],
+    markNotes: [{accept: ["broad, flattened folds"], notEnough: ["the tissue looks unhealthy"]}, {accept: ["with less absorptive surface, iron uptake may be too low to maintain stores"], notEnough: ["the intestine cannot digest iron"]}],
+    model: "The villi look short and blunt. This leaves less surface for iron absorption. Even with enough iron in the diet, too little may enter the blood to maintain iron stores.",
+    explain: "Iron intake describes what is eaten. Absorption determines how much enters the body.", misconception: "The image shows the shape of the lining. It cannot measure iron uptake or establish the only cause of low iron stores.", hintCue: "Trace the surface of the lining. How does its shape affect its function?" });
   X("a2-lactose-response", "2.2.2", "apply", "transfer", "f174/a2#handling", "C:M R:M A:M S:M", {
     type: "written", stem: "A person with low lactase activity has less bloating after drinking milk in which the lactose has already been broken down. Explain why. Explain also why undigested lactose can cause diarrhoea.",
     markPoints: ["Less undigested lactose reaches bacteria in the large intestine. They produce less gas by fermentation, so bloating can decrease.", "Undigested lactose keeps more water in the intestine by osmosis, so stools can become watery."],
