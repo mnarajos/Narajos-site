@@ -413,6 +413,17 @@
     markNotes: [{"accept": ["H₂N–CH(R)–COOH"], "notEnough": ["a list of four groups without their bonds"]}, {"accept": ["NH₃⁺ and COO⁻ correctly attached in the charged form"], "notEnough": ["COOH attached through oxygen"]}],
     model: "One condensed drawing is H₂N–CH(R)–COOH. Check each bond around the central carbon. Equivalent orientations and correctly charged forms are valid.", explain: "The central carbon has four bonds, to H, R, the amino group and the carboxyl group. The amino group attaches through N and the carboxyl group through C.",
     misconception: "Attaching COOH through an oxygen changes the connectivity.", hintCue: "Trace each bond away from the central carbon." });
+  X("starch-elements", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:L S:M", {
+    catchup: "1.1", type: "written", stem: "Describe the elemental composition of starch. Explain why finding the same elements in an unknown substance would be insufficient to identify it as starch.",
+    markPoints: ["Carbon, hydrogen and oxygen are present.", "Element names alone do not show whether glucose units are joined into long chains."],
+    markNotes: [
+      {accept: ["C, H and O in any order"], notEnough: ["glucose, which is a molecule"]},
+      {accept: ["glucose also contains these elements but is a single sugar", "other molecules can contain the same elements arranged differently"], notEnough: ["the test is unreliable"]}
+    ],
+    model: "Starch contains carbon, hydrogen and oxygen. A glucose molecule also contains all three. The list of elements cannot show whether many glucose units are joined into a starch chain.",
+    explain: "Distinguish what atoms are present from how they are joined.",
+    misconception: "Glucose is a building unit of starch. It is not a chemical element.",
+    hintCue: "Compare one glucose molecule with a chain of glucose units." });
   X("glucose-formula", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
     catchup: "1.1", type: "short", stem: "In ring glucose, how many of the six carbon atoms lie outside the ring?", accepted: ["1", "one", "1 carbon", "one carbon"],
     model: "1", explain: "Five carbons and one oxygen form the six-membered ring. The carbon in CH₂OH lies outside it.",

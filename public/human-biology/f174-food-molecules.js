@@ -6,7 +6,7 @@
     title: "How do you draw glucose and an amino acid?",
     goal: "Draw a glucose molecule and a general amino acid, then use their structures to distinguish the sources of starch and protein.",
     revision: 1, practice: false,
-    explain: ["Starch in foods such as rice and potatoes consists of long chains of glucose units. Glucose contains carbon, hydrogen and oxygen. Digestion can release glucose for respiration. A formula gives the numbers of atoms, but a structural drawing also shows how they connect."],
+    explain: ["Starch in foods such as rice and potatoes consists of long chains of glucose units. Both glucose and starch contain carbon, hydrogen and oxygen. The elements alone cannot distinguish a single glucose molecule from a chain of glucose units. Digestion can release glucose for respiration. A formula gives the numbers of atoms, but a structural drawing also shows how they connect."],
     takeHome: [
       "Glucose has six carbons. In its usual ring form five carbons and one oxygen form the ring, and a sixth carbon lies outside it.",
       "An amino acid has a central carbon bonded to an amino group, a carboxyl group, a hydrogen and a variable side chain.",
