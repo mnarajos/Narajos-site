@@ -12,8 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
-    samAligned: false, knowledgeOnly: true,
-    ...(source.startsWith("f174/3.2.1.aminogroups") ? {catchup: "3.2.1.aminogroups"} : {})
+    samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
   const LONGER = {
@@ -381,6 +380,10 @@
      ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
      ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
     "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
+
+  for (const question of K.questions) {
+    if (question.source?.startsWith("f174/3.2.1.aminogroups#")) question.catchup = "3.2.1.aminogroups";
+  }
 
   // ---- Specification coverage questions, added 22 Dec
   S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
