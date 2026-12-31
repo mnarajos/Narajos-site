@@ -380,6 +380,13 @@
      ["It tells parents which conditions their other children have", "It tests the newborn only."]],
     "For conditions such as PKU, early diet changes can prevent damage, so finding them early matters.",
     "Why does timing matter?");
+  X("embryo-result-limit", "3.2.3", "apply", "transfer", "f172/a3#timing", "C:M R:L A:M S:M", {
+    type: "written", stem: "An IVF clinic tests an embryo for a condition that runs in a family. The result indicates that the embryo is unaffected. Explain how the result could guide transfer and why it cannot guarantee a live birth.",
+    markPoints: ["The result can help the family and clinic choose an embryo less likely to develop the condition tested for.", "After transfer, the embryo must still implant and continue developing before a live birth can occur."],
+    markNotes: [{accept:["the finding can inform selection for this particular inherited condition"],notEnough:["the test cured the embryo"]},{accept:["a transferred embryo may not implant, or the pregnancy may not continue"],notEnough:["it might not work, without saying which later step is uncertain"]}],
+    model: "The result can guide the choice of an embryo with a low risk of the family’s condition. Testing occurs before transfer. A transferred embryo still needs to implant and develop, so the result cannot establish that a baby will be born.",
+    explain: "A genetic finding and the outcome of a future pregnancy answer different questions.",
+    misconception: "Testing provides information about the embryo. It does not change its inherited variants.", hintCue: "What still has to happen after the embryo is transferred?" });
   S("a3-pgd", "3.2.3", "apply", "produce", "f172/a3#timing", "C:H R:H A:H S:M",
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],

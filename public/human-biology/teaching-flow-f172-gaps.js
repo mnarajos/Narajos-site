@@ -164,7 +164,9 @@
       ["Which test looks at whole chromosomes?"], "Read the paragraph on kinds of test.")),
     input("timing", "Testing before birth and in newborns", [
       "In pregnancy, a screening test estimates the chance that a fetus has a condition. It does not give a definite answer. A diagnostic test, such as testing cells from around the fetus, can confirm or rule out the condition but may carry a small risk.",
-      "Newborn screening, such as the heel-prick test, looks for selected conditions where early treatment prevents harm. Phenylketonuria (PKU) is one example: a special diet started early prevents damage. In preimplantation testing, embryos made by IVF are tested before one is chosen for transfer to the uterus."
+      "Newborn screening, such as the heel-prick test, looks for selected conditions where early treatment prevents harm. Phenylketonuria (PKU) is one example: a special diet started early prevents damage.",
+      "In IVF, eggs are collected and fertilised in a laboratory. Cells from an embryo can be tested for a known inherited condition before transfer to the uterus. The result can guide the choice of embryo and reduce the chance of passing on that condition.",
+      "Testing is an extra step during IVF. There may be no suitable embryo to transfer. Even if one is transferred, it may not implant. A test for one condition cannot rule out unrelated conditions."
     ]),
     ask("screen", mc("screen", "Interpret", "A prenatal screening result shows a higher chance of a chromosomal condition. What should happen next?", 3,
       "Offer a diagnostic test to confirm or rule it out.",
