@@ -292,13 +292,13 @@
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
   X("glucose-sketch", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
-    catchup: "1.1", type: "written", stem: "Draw the alpha-glucose ring on paper. Label its ring oxygen, external carbon group and hydroxyl groups. Record one feature you checked.",
+    catchup: "1.1", type: "written", stem: "Draw the alpha-glucose ring on paper. Label its ring oxygen, external carbon group and hydroxyl groups. Describe one feature you checked.",
     markPoints: ["Five carbons and one oxygen form the ring.", "The external CH₂OH and four ring OH groups occupy the correct positions."],
     markNotes: [{"accept": ["O occupies one ring corner"], "notEnough": ["oxygen anywhere"]}, {"accept": ["OH directions are equivalent when the drawing is rotated"], "notEnough": ["four OH labels without bonds"]}],
     model: "With O at the upper right, CH₂OH points up from the carbon to its left. From the carbon to its right, clockwise, the OH groups point down, down, up and down. An equivalent rotated drawing is valid.", explain: "Five carbons and one oxygen form the ring. The external CH₂OH and four ring OH groups occupy the correct positions.",
     misconception: "Counting six carbons in the ring leaves an extra carbon when you add CH₂OH.", hintCue: "Start with the ring framework." });
   X("amino-sketch", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
-    catchup: "1.1", type: "written", stem: "Draw a general amino acid on paper using R for the side chain. In the box, name the groups that attach through nitrogen and carbon.",
+    catchup: "1.1", type: "written", stem: "Draw a general amino acid on paper using R for the side chain. Describe the groups attached through nitrogen and carbon.",
     markPoints: ["The central carbon has four bonds, to H, R, the amino group and the carboxyl group.", "The amino group attaches through N and the carboxyl group through C."],
     markNotes: [{"accept": ["H₂N–CH(R)–COOH"], "notEnough": ["a list of four groups without their bonds"]}, {"accept": ["NH₃⁺ and COO⁻ correctly attached in the charged form"], "notEnough": ["COOH attached through oxygen"]}],
     model: "One condensed drawing is H₂N–CH(R)–COOH. Check each bond around the central carbon. Equivalent orientations and correctly charged forms are valid.", explain: "The central carbon has four bonds, to H, R, the amino group and the carboxyl group. The amino group attaches through N and the carboxyl group through C.",
@@ -330,7 +330,7 @@
     model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
     misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
   X("source-pair", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
-    catchup: "1.1", type: "written", stem: "Give one starchy food and one protein-rich food. Name the building unit of each nutrient.",
+    catchup: "1.1", type: "written", stem: "Describe a food source and a building unit for each nutrient: starch and protein.",
     markPoints: ["A valid starchy source is paired with glucose.", "A valid protein source is paired with amino acids."],
     markNotes: [{"accept": ["rice or bread, with glucose as the starch unit"], "notEnough": ["potato with no building unit"]}, {"accept": ["lentils or fish, with amino acids as the protein units"], "notEnough": ["eggs with no building unit"]}],
     model: "Potatoes contain starch built from glucose. Eggs contain proteins built from amino acids. Other correctly paired examples are valid.", explain: "A valid starchy source is paired with glucose. A valid protein source is paired with amino acids.",
@@ -362,13 +362,13 @@
     model: "At nine months the median is below 8.5 kg. By twelve months it is above 8.5 kg. The reference changed with age while the child’s measured weight stayed the same.", explain: "At nine months the child is above the median curve; at twelve months she is below it.", misconception: "Falling relative to a centile curve need not mean losing weight.",
     hintCue: "Compare each dot with the solid 50th percentile curve." });
   X("growth-choice", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
-    catchup: "4.2.1", type: "written", stem: "A record gives a girl’s length in centimetres at nine months. Why is the girls’ weight-for-age chart unsuitable, and which reference should be used?",
+    catchup: "4.2.1", type: "written", stem: "A record gives a girl’s length in centimetres at nine months. Justify a suitable reference chart and explain why weight-for-age is unsuitable.",
     markPoints: ["The record gives length while the weight chart requires a mass in kilograms.", "Use a length-for-age chart appropriate for her age and sex."],
     markNotes: [{accept: ["length is not mass"], notEnough: ["the number is too big"]}, {accept: ["girls’ length-for-age reference"], notEnough: ["any girls’ chart"]}],
     model: "Plot the length on a girls’ length-for-age chart for this age. Centimetres measure a different quantity from the kilograms on a weight chart.", explain: "The record gives length while the weight chart requires a mass in kilograms.", misconception: "A chart for the right age and sex can still have the wrong measurement axis.",
     hintCue: "Which quantity would go on the vertical axis?" });
   X("growth-cause", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
-    catchup: "4.2.1", type: "written", stem: "A child’s weight crosses a centile curve downwards. Why is that observation alone insufficient to conclude that her diet supplies too little energy?",
+    catchup: "4.2.1", type: "written", stem: "A child’s weight crosses a centile curve downwards. Explain why this observation alone cannot establish that her diet supplies too little energy.",
     markPoints: ["The chart records growth relative to a reference and does not measure dietary intake.", "Feeding history or other evidence, such as illness and repeat measurements, would help investigate the change."],
     markNotes: [{accept: ["weight pattern rather than intake"], notEnough: ["the dot is lower"]}, {accept: ["review feeding history or recent illness"], notEnough: ["assume the child eats too little"]}],
     model: "The plot shows a change in relative weight. It does not identify its cause. A feeding history and checks on illness or measurement quality can help interpret it.", explain: "The chart records growth relative to a reference and does not measure dietary intake.", misconception: "Crossing one curve does not diagnose a dietary cause.",
@@ -380,7 +380,7 @@
     model: "The point is too far right. Because reference weights rise across these ages, it may appear unusually low for age even though the weight measurement itself is correct.", explain: "The weight was compared with the reference for older children.", misconception: "A plotting error can change the comparison without changing the child’s actual mass.",
     hintCue: "Which coordinate is wrong?" });
   X("growth-same-end", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
-    catchup: "4.2.1", type: "written", stem: "Two girls weigh 8.5 kg at twelve months. One has gained 1.2 kg since six months and the other has gained 0.5 kg. What does their shared final weight establish, and what does it leave out?",
+    catchup: "4.2.1", type: "written", stem: "Two girls weigh 8.5 kg at twelve months. One has gained 1.2 kg since six months and the other has gained 0.5 kg. Interpret the shared final weight in light of the different gains.",
     markPoints: ["They are at the same weight-for-age position on the same reference at twelve months.", "Their earlier weights and gains differ, so the final point cannot describe each growth trajectory."],
     markNotes: [{accept: ["same age and weight gives the same plotted point"], notEnough: ["they grew equally fast"]}, {accept: ["different changes over time"], notEnough: ["same point means identical histories"]}],
     model: "The girls can share a final centile while having reached it along different paths. Use serial measurements to compare their growth.", explain: "They are at the same weight-for-age position on the same reference at twelve months.", misconception: "Equal current weights do not imply equal growth rates.",
