@@ -685,9 +685,25 @@
     [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Ribosomes read mRNA and join amino acids."]],
     "Translation makes a polypeptide using the mRNA.", "It happens at a ribosome.");
   X("d-triplet", "1.1", "apply", "produce", DNA, "C:M R:M A:L S:M", {
-    type: "number", stem: "A ribosome reads mRNA three bases at a time. How many amino acids are coded by 12 bases?",
+    type: "number", stem: "A translated stretch of mRNA contains 12 bases in complete codons. None is a stop codon. How many amino acids does this stretch specify?",
     correct: 4, tolerance: 0, answerUnit: "", model: "4",
-    explain: "12 bases make four groups of three.", misconception: "One base does not code for one amino acid.", hintCue: "Divide into groups of three." });
+    explain: "12 ÷ 3 = 4 complete codons. Each of these specifies one amino acid.", misconception: "One base does not code for one amino acid.", hintCue: "Divide into groups of three." });
+  X("dna-copy-model", "1.1", "apply", "transfer", "f172/1.1#replication", "C:M R:M A:M S:M", {
+    type: "written", stem: "A model marks the two strands of one DNA molecule with stars. New strands have no stars. Describe where the two stars should appear after one round of replication and explain why.",
+    markPoints: ["Each resulting DNA molecule contains one starred strand.", "The original strands separate and each pairs with a newly made complementary strand."],
+    markNotes: [{accept:["one original strand in each copy"],notEnough:["there will be two stars"]},{accept:["each original acts as a template for a new partner"],notEnough:["the stars are copied"]}],
+    model: "There should be one star in each double-stranded molecule. Each original strand acts as a template for a new unstarred partner.",
+    explain: "Follow the original physical strands as well as the information they carry.", misconception: "Keeping both stars together would put both original strands in one copy.", hintCue: "Which strand acts as a template for each new partner?" });
+  X("dna-products", "1.1", "apply", "transfer", "f172/1.1#expression", "C:M R:M A:M S:M", {
+    type: "written", stem: "A non-dividing cell makes new mRNA for one gene. Explain why finding the mRNA supports transcription and why it cannot establish that a new polypeptide has been made.",
+    markPoints: ["A DNA strand of the gene served as the template for the RNA message.", "The mRNA must also be translated at a ribosome to make a polypeptide."],
+    markNotes: [{accept:["the gene was copied into RNA"],notEnough:["all the DNA replicated"]},{accept:["the message alone does not show that amino acids were joined"],notEnough:["the ribosome copies DNA"]}],
+    model: "The new message provides evidence that the gene was transcribed. It does not show whether a ribosome read the message and joined the amino acids.",
+    explain: "Use the product observed to decide which process it supports.", misconception: "An mRNA molecule is evidence of an available message, not proof of protein production.", hintCue: "Which product would translation make?" });
+  X("dna-stop-count", "1.1", "apply", "produce", "f172/1.1#expression", "C:M R:M A:M S:M", {
+    type: "number", stem: "A ribosome reads 18 bases in complete codons. The last codon is the stop signal. How many amino acids do these codons add to the chain?",
+    correct: 5, tolerance: 0, answerUnit: "amino acids", model: "5 amino acids",
+    explain: "18 ÷ 3 gives six codons. Five specify amino acids and the sixth ends translation.", misconception: "Counting the stop signal as an amino acid gives six instead of five.", hintCue: "What does the final codon contribute?" });
   C("d-telomere", "1.1", "core", TEL, "What is a telomere?",
     "Repeated DNA with proteins at a chromosome end",
     [["A gene that codes for a digestive enzyme", "Telomeres are protective repeats at the ends."], ["The point where two genes are copied", "A telomere is at the end of a chromosome."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
