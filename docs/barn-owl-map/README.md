@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game. Section 16 is the agreed words for the parts of the game.
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game. Section 16 is the agreed words for the parts of the game. Section 17 is round 3 of the prototype, built that evening.
 
 ## 1. What is in this folder
 
@@ -633,3 +633,27 @@ The owner asked: "Round vs level vs stage? Do we need consensus nomenclature". C
 - In planning notes the parts of the plan are "phases". Older sections of this plan and of `docs/barn-owl-simulation.md` keep the words they were written with.
 - **Nothing on the live page changes yet.** Its switch reads "Play", "Level 1", "Level 2", where Play holds three rounds and each level is a lesson of five steps. At the rebuild (section 10, step 5) each level would hold its own rounds and its own lesson, called "Why it works".
 - The options not chosen: drop "level" from the screen and have one ladder of rounds; or leave the page as it is and only write the definitions down. One cost of the choice made: "Level 3" also names a course on the site, Level 3 Human Biology.
+
+## 17. Round 3 in the prototype: people need the land too (31 December 2026, evening)
+
+The owner chose option A of section 15.7 ("Go with your leans", 17:01). It is built in `prototype.html` only. Nothing on the website changes.
+
+- **The land.** Round 2's land as a student might have solved it: the six meadows, and three nest boxes near the far meadows, each with a pair. A village of one square stands beside the barns, with a meadow on each side of it. Start: 5 breeding pairs. Goal: still 5 pairs after ten years.
+- **The reading screen.** "People need this land too. The village is growing, and the farm is sowing a strip of wildflowers for bees and butterflies." Then the two pieces drawn with their words, and the limit: "The village needs 2 fields of new houses, joined to the village. The farm has 1 wildflower strip to sow."
+- **The pieces**, placed in order: two fields of houses, then one wildflower strip. Houses go only on a square beside the village or beside houses already placed. Neither piece can go on a nest site. Run waits until all three are placed, because people's needs are not optional.
+- **The rule, which adds no number to the model.** Houses or wildflowers on a meadow take its 20 hectares of rough grass. Houses also take the 1 hectare every square has. Nothing else changes.
+- **The verdict** compares with the land before people's pieces: "With no new houses or wildflowers: 5 pairs." When the goal is met it adds: "Nothing the owls need was taken. Their rough grass and their nest sites are still there." After a second miss: "Check: a meadow has gone under houses or wildflowers. Its voles went too."
+- **As in the other rounds**, a tap is not answered until the round's first ten years have run. Afterwards: "Houses on a meadow: its rough grass is gone." or "Houses on a crop field."
+
+**Every board, worked out** (170 boards; the typical ten years of 100, as in section 5):
+
+| Meadows lost to houses or wildflowers | Boards | Goal met |
+| --- | --- | --- |
+| None | 33 | 33 |
+| One | 90 | 11 |
+| Two | 43 | 2 |
+| Three | 4 | 0 |
+
+So a board that takes no meadow always keeps its five pairs, however close the houses are to a nest, and wherever the wildflower strip goes. A board that takes a meadow usually loses a pair. It does not always: 13 boards lose a meadow and still end with five pairs, mostly where other meadows are near. The fold under the game says what the model leaves out: real houses bring traffic, and a real wildflower strip holds a few small mammals.
+
+**Limits.** The two meadows beside the village are the squares a student is most likely to tap first, which is the point, but no student has tried it. The village and the three nest boxes are placed by Claude, not carried over from the student's own round 2. The legend has five lines in this round. The script used for the table above is not in the repository. Checked by script at 390 by 844, 360 by 640 and 320 by 568 (dark): no errors, no sideways scrolling; rounds 1 and 2 behave as before, and the model still matches the live page's (500 runs, 0 differences).
