@@ -107,8 +107,8 @@
 
   build("f173/3.4.electrophoresis", "What can electrophoresis separate?",
     "Explain how electrophoresis separates DNA, proteins, cells and ions, and the role of PCR with DNA.",
-    ["In electrophoresis, a voltage is applied across a gel or a liquid. Charged particles move towards the oppositely charged electrode, and they move at different speeds. DNA is negatively charged, so it moves towards the positive electrode. In a gel, short pieces pass through more easily and travel further than long ones. A ladder of known lengths is run alongside to estimate size.",
-     "When there is very little DNA, the polymerase chain reaction (PCR) first makes many copies of the section wanted. Proteins separate by their charge and size, which can show an abnormal protein in blood. Ions and other small charged particles separate in a very fine tube. Whole cells can also be separated by the charge on their surface. Gel electrophoresis is fairly cheap, but similar sizes may not separate clearly."],
+    ["In electrophoresis, a voltage is applied across a gel or a liquid. Charged particles move towards the oppositely charged electrode, and they move at different speeds. DNA is negatively charged, so it moves towards the positive electrode. In a gel, short pieces pass through more easily and travel further than long ones. A ladder of known lengths is run alongside to estimate size. A sample band level with a 500-base-pair ladder band is approximately 500 base pairs long.",
+     "When there is very little DNA, the polymerase chain reaction (PCR) first makes many copies of the section wanted. For proteins that keep their natural charge, migration depends on charge as well as size. A DNA ladder cannot give a reliable size for those proteins. Ions and other small charged particles separate in a very fine tube. Whole cells can also be separated by the charge on their surface. Gel electrophoresis is fairly cheap, but similar sizes may not separate clearly."],
     ["Charged particles move towards the opposite charge.", "In a DNA gel, shorter pieces travel further.", "PCR copies DNA before electrophoresis when there is little of it."],
     (kit, e) => [
       { type: "input", key: "gel", heading: "Separating DNA in a gel", paragraphs: [e[0]], photos: () => [fig("diagram-bank/dna-gel-four-lanes.svg", 360, 330,
@@ -116,7 +116,7 @@
         "A ladder of known lengths and three samples.")] },
       choice(kit, "same-pattern", "Which two samples on this gel have the same band pattern?", "A and C, with bands level.",
         [["A and B, with two bands each.", "The number matches, but the positions do not."], ["B and C, with two bands each.", "Their bands are at different distances."]],
-        "Bands at the same distance are pieces of the same length.", "Look at how far the bands travelled.", "Revisit the gel."),
+        "Bands at the same distance suggest similar fragment lengths. They do not show the order of the bases.", "Look at how far the bands travelled.", "Revisit the gel."),
       { type: "input", key: "other", heading: "PCR, proteins, ions and cells", paragraphs: [e[1]] },
       choice(kit, "why-pcr", "Why is PCR used before electrophoresis of a very small DNA sample?", "To make enough DNA to be seen.",
         [["To give the DNA a positive charge.", "DNA stays negatively charged."], ["To separate the DNA pieces by size.", "The gel does the separating; PCR makes copies."], ["To cut the DNA into shorter pieces.", "PCR copies DNA; enzymes that cut DNA are a different tool."]],

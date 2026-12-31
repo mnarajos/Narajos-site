@@ -17,6 +17,7 @@
     ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
     ...(source.startsWith("f173/3.4.blots#") ? {catchup: "3.4.blots"} : {}),
+    ...(source.startsWith("f173/3.4.electrophoresis#") ? {catchup: "3.4.electrophoresis"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -630,6 +631,55 @@
     "Two equal sample volumes are run under the same conditions. What does a larger peak area for the same substance suggest?",
     [["More of that substance", ""], ["A longer retention time", "Retention time is read along the horizontal axis."], ["A stronger hold on the column", "How strongly it is held affects time, not area."], ["A different substance", "Identity is judged from retention time against a standard."]],
     "Peak area relates to the amount of substance.", "What does a bigger signal mean?");
+  X("gel-reference", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:L R:L A:L S:L", {
+    type: "short", stem: "What is the reference mixture of known DNA fragment lengths run alongside sample lanes called?",
+    accepted: ["ladder", "DNA ladder", "size ladder", "DNA size ladder", "molecular weight marker", "size marker", "DNA size marker", "molecular size marker"], model: "DNA ladder (size marker)",
+    explain: "Compare the position of a sample band with bands of known fragment length.", misconception: "The wells hold the samples; they do not give a fragment length.", hintCue: "What is the reference lane called?" });
+  X("gel-shortest", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type: "written", stem: "Compare sample lanes A and B. Explain which contains the shortest visible DNA fragment, using the wells as your reference.",
+    figure: {src:"/assets/diagram-bank/dna-gel-four-lanes.svg",width:360,height:330,alt:"Wells are at the top. From top to bottom, the ladder has four bands. A has bands level with the first and third, B with the second and fourth, and C with the first and third."},
+    markPoints: ["Lane B has a band farther from its well than either band in lane A.", "Shorter DNA fragments move more easily through the gel and travel farther during the same run."],
+    markNotes: [{accept:["the lowest B band is farthest from the start"],notEnough:["B has two bands"]},{accept:["the gel slows longer DNA more"],notEnough:["short DNA has a positive charge"]}],
+    model: "Lane B contains the shortest visible fragment. Its lowest band travelled farthest from its well. Shorter DNA fragments pass through the gel mesh more easily.",
+    explain: "Compare distances from the wells, not the number of bands.", misconception: "Two lanes with two bands need not contain the same fragment lengths.", hintCue: "Which sample band ended farthest from the wells?" });
+  X("gel-size", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:L S:M", {
+    type: "number", stem: "On one DNA gel, ladder fragments of 900, 600 and 300 base pairs travel 12, 20 and 33 mm respectively. A sample band travels 20 mm. Estimate its length in base pairs.",
+    correct:600,tolerance:0,answerUnit:"base pairs",model:"600 base pairs",
+    explain:"Compare bands from the same run. The 600-base-pair reference travelled the same 20 mm.",misconception:"Distance in millimetres is not fragment length in base pairs.",hintCue:"Find the reference with the same travel distance." });
+  X("gel-resolution", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type:"written",stem:"A mixture contains two fragments of very similar length but shows one broad band. Explain how both fragments could be present.",
+    markPoints:["Similar lengths can migrate similar distances.", "If the bands overlap, the gel cannot resolve them separately."],
+    markNotes:[{accept:["similar mobility through the gel"],notEnough:["both are DNA"]},{accept:["two signals can appear as one band"],notEnough:["one fragment must have disappeared"]}],
+    model:"The fragments move nearly the same distance. Their bands can overlap, so a single visible band may contain both lengths.",
+    explain:"Resolution limits how small a difference the method can distinguish.",misconception:"One visible band does not guarantee one molecular species.",hintCue:"What if two bands occupy almost the same position?" });
+  X("gel-sequence-limit", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two DNA bands align on a size-separating gel. Explain whether this establishes that the fragments have the same base sequence.",
+    markPoints:["The alignment supports similar fragment lengths.", "Different base sequences can have the same number of base pairs."],
+    markNotes:[{accept:["similar sizes within the resolution of the gel"],notEnough:["the bands look identical"]},{accept:["base order can differ at the same length"],notEnough:["they contain the same bases without considering order"]}],
+    model:"The bands are consistent with fragments of similar length. Two fragments can have the same length but a different order of bases, so alignment alone cannot establish identical sequences.",
+    explain:"Size separation does not read base order.",misconception:"Matching positions are evidence about migration, not sequence identity.",hintCue:"What property does this gel separate?" });
+  X("electro-ions", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A positive ion and a negative ion are free to move in still liquid between two electrodes. Describe the direction each moves when a voltage is applied.",
+    markPoints:["The positive ion moves towards the negative electrode.", "The negative ion moves towards the positive electrode."],
+    markNotes:[{accept:["cation towards the cathode"],notEnough:["both move towards the positive electrode"]},{accept:["anion towards the anode"],notEnough:["charge only affects speed"]}],
+    model:"The positive ion moves towards the negative electrode. The negative ion moves towards the positive electrode. Opposite charges attract.",
+    explain:"DNA is one negatively charged example; other particles can have the opposite charge.",misconception:"Electrophoresis does not move every particle in the same direction.",hintCue:"Which electrode attracts each charge?" });
+  X("electro-cell", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two groups of whole cells have similar diameters but different surface charges. Explain why they could move differently during electrophoresis.",
+    markPoints:["An electric field acts on the charged cell surfaces.", "Different surface charges can give different migration speeds or directions despite similar cell size."],
+    markNotes:[{accept:["the cells carry net surface charge"],notEnough:["the cells contain DNA"]},{accept:["their electrical mobilities can differ"],notEnough:["the heavier cells settle first"]}],
+    model:"The electric field acts on the cell surfaces. Differences in surface charge can change migration even when the cells have similar diameters.",
+    explain:"Here the moving objects are intact cells.",misconception:"Settling under gravity is a different process.",hintCue:"Which part of an intact cell interacts with the surrounding liquid?" });
+  X("electro-protein", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two proteins of the same size carry different net charges under the test conditions. Explain why a DNA size ladder alone cannot predict where each protein will finish.",
+    markPoints:["Protein migration under these conditions depends on charge as well as size.", "A DNA ladder relates the migration of DNA fragments to their lengths, not the migration of those proteins."],
+    markNotes:[{accept:["the proteins need not move alike even at the same size"],notEnough:["they both contain amino acids"]},{accept:["suitable protein references would be needed for comparison"],notEnough:["use a longer DNA ladder"]}],
+    model:"The proteins can move differently because their charges differ. The DNA ladder gives reference positions for DNA fragments. It does not calibrate protein migration under these conditions.",
+    explain:"A useful reference must fit both the material and the separation method.",misconception:"Size is not the only influence on the migration of these proteins.",hintCue:"Which property differs between the proteins?" });
+  X("electro-target-copy", "3.4", "core", "produce", "f173/3.4.electrophoresis#other", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which technique makes many copies of a chosen DNA region before electrophoresis when there is very little starting material?",
+    accepted:["PCR","polymerase chain reaction","the polymerase chain reaction"],model:"Polymerase chain reaction (PCR)",
+    explain:"PCR increases the amount of target DNA available to detect. Electrophoresis separates fragments.",misconception:"A gel separates existing DNA without copying it.",hintCue:"What does the abbreviation for this copying technique stand for?" });
   S("a3-electro", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M",
     "Which way does DNA move during electrophoresis, and why?",
     [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
