@@ -15,6 +15,7 @@
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
     ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
+    ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -371,9 +372,109 @@
     "A mixture of broken-open cells is spun gently. Which organelles would you expect to concentrate in the first pellet?",
     [["Mainly nuclei, the largest parts", ""], ["Mainly ribosomes, the smallest", "The smallest parts need the fastest spins."], ["Only water and dissolved ions", "Dissolved substances stay in the liquid."], ["Mainly mitochondria alone", "Mitochondria need a faster spin."]],
     "Nuclei are large and settle relatively readily in this mixture. The first pellet can contain other material.", "Which parts are largest?");
+  X("flow-side", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "short",
+    stem: "Name the scatter signal most closely associated with internal granularity in a cell.",
+    accepted: ["side scatter", "side-scattered light", "side scattered light", "SSC", "side light scatter"],
+    model: "Side scatter",
+    explain: "Granules and other internal structures influence light scattered to the side.",
+    misconception: "Forward scatter is more closely related to size.",
+    hintCue: "Think of the detector position relative to the laser beam."
+  });
+  X("flow-cluster", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Compare groups P and Q using both axes. What do the positions suggest about the cells?",
+    figure: {"src": "/human-biology/f173-flow-sample-groups.svg", "width": 344, "height": 224, "alt": "Forward scatter increases rightwards and side scatter increases upwards. Groups P and Q span similar horizontal positions. Group P lies above Q."},
+    markPoints: ["The groups overlap horizontally, suggesting broadly similar sizes.", "P lies higher, suggesting greater internal complexity."],
+    markNotes: [{"accept": ["Their forward scatter covers much the same range."], "notEnough": ["They are exactly the same size."]}, {"accept": ["P has more side scatter, consistent with greater granularity."], "notEnough": ["P contains more cells."]}],
+    model: "The similar forward scatter suggests comparable sizes. P shows higher side scatter, consistent with greater internal complexity.",
+    explain: "Read each axis separately before giving the biological interpretation.",
+    misconception: "Vertical position is a scatter measurement, not a count.",
+    hintCue: "Which coordinate differs most?"
+  });
+  X("flow-overlap", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Two cell types overlap on a forward-scatter versus side-scatter plot. Explain how a fluorescent antibody could help distinguish them if only one type carries its target.",
+    markPoints: ["The antibody binds the target on the cells that carry it.", "Fluorescence separates marker-positive events from the others even when scatter is similar."],
+    markNotes: [{"accept": ["Labelled antibody binds selectively to the marker."], "notEnough": ["The antibody makes cells larger."]}, {"accept": ["The detector measures a separate signal from the label."], "notEnough": ["The two groups must move apart on the scatter axes."]}],
+    model: "The antibody binds its marker on one type. Fluorescence provides another measurement even when the two types scatter light similarly.",
+    explain: "Select a marker that addresses what scatter alone cannot distinguish.",
+    misconception: "Scatter and fluorescence are separate measurements.",
+    hintCue: "Which signal comes from the label?"
+  });
+  X("flow-double", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Two attached cells pass the laser together and are recorded as one event. Explain the effect on the event count and its interpretation.",
+    markPoints: ["Two cells contribute one event.", "The combined signal may be mistaken for that of a single cell."],
+    markNotes: [{"accept": ["The number of recorded events is lower than the cell count in this example."], "notEnough": ["The machine records two normal cells."]}, {"accept": ["A stronger signal may come from a pair rather than a larger individual cell."], "notEnough": ["The signal is necessarily exactly doubled."]}],
+    model: "The pair contributes one event. A signal produced by two cells could then be interpreted as a property of one cell.",
+    explain: "Interpreting each dot as one cell depends on measuring cells individually.",
+    misconception: "One event need not always represent one cell.",
+    hintCue: "What does the instrument actually record?"
+  });
+  X("flow-fraction", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "number",
+    stem: "A sample gives 1,200 single-cell events. Of these, 180 are positive for marker M. Calculate the percentage of measured cells positive for M.",
+    correct: 15,
+    tolerance: 0,
+    answerUnit: "%",
+    model: "15%",
+    explain: "180 ÷ 1,200 × 100 = 15%. The denominator includes all measured cells.",
+    misconception: "Dividing by the negative cells gives a ratio of positives to negatives instead.",
+    hintCue: "Which count represents the whole sample?"
+  });
+  X("flow-denominator", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Sample A has 90 marker-positive cells among 300 measured. Sample B has 120 among 600. Compare their marker-positive proportions.",
+    markPoints: ["A is 30% positive.", "B is 20% positive, so the proportion is higher in A."],
+    markNotes: [{"accept": ["90 in 300 is three tenths."], "notEnough": ["A has fewer positives."]}, {"accept": ["One fifth in B is below three tenths in A."], "notEnough": ["B is higher because 120 exceeds 90."]}],
+    model: "A is 90 ÷ 300 = 30% positive. B is 120 ÷ 600 = 20%, so the higher proportion is in A.",
+    explain: "Different totals require comparison using a common denominator.",
+    misconception: "A higher event count can coincide with a lower proportion.",
+    hintCue: "How many positive events would each have per hundred?"
+  });
+  X("flow-shared", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A blood sample contains two cell types that both carry marker M. Assess the claim that every M-positive event belongs to the first type.",
+    markPoints: ["Either type can bind the antibody.", "A distinguishing marker or other independent evidence is needed."],
+    markNotes: [{"accept": ["The marker is shared."], "notEnough": ["The brighter cell must be the first type."]}, {"accept": ["An antibody to a marker unique to one of these two types could separate them."], "notEnough": ["Measuring more M-positive events proves their identity."]}],
+    model: "Both types can be M-positive. Another marker that distinguishes the types would be needed to identify the first type among those events.",
+    explain: "Judge a marker by which candidate cells can carry it.",
+    misconception: "Detecting a marker is not always a unique identification.",
+    hintCue: "What do the two possible cell types share?"
+  });
+  X("flow-tissue", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A team wants to locate abnormal cells within intact layers of a tissue. Explain one limitation of using flow cytometry for that aim.",
+    markPoints: ["Flow cytometry normally measures cells separated in suspension.", "Separation loses the original spatial relationships."],
+    markNotes: [{"accept": ["Cells pass through the beam individually."], "notEnough": ["The laser cannot detect cells."]}, {"accept": ["The measurement cannot locate the cell within its original layer."], "notEnough": ["No information about individual cells is obtained."]}],
+    model: "To run the tissue cells through the instrument they are separated. Their signals may identify a group, but do not show its original location within the tissue.",
+    explain: "Choose a technique that preserves the feature being investigated.",
+    misconception: "Many single-cell measurements do not reconstruct tissue architecture.",
+    hintCue: "What is lost when the cells are separated?"
+  });
+  X("flow-frequency", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A marker-positive group falls from 20% of measured white cells to 10%. Assess whether its number per millilitre must have fallen.",
+    markPoints: ["The values are proportions of measured white cells.", "The white-cell concentration or a count per known volume is needed."],
+    markNotes: [{"accept": ["The denominator may have changed between samples."], "notEnough": ["Ten percentage points means ten cells."]}, {"accept": ["If the total concentration doubled, the marker-positive concentration could stay the same."], "notEnough": ["A smaller percentage always means fewer per millilitre."]}],
+    model: "The group makes up a smaller fraction. Without the total white-cell concentration, its number per millilitre cannot be determined.",
+    explain: "A fraction and a concentration answer different questions.",
+    misconception: "A percentage has no volume denominator.",
+    hintCue: "What measurement would turn the fraction into a count per millilitre?"
+  });
   S("a3-flow", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M",
-    "In flow cytometry, what does forward scatter show?",
-    [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
+    "In flow cytometry, which property does forward scatter help estimate?",
+    [["Cell size", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
     "Light scattered forwards relates to cell size.", "What property affects how light passes round a cell?");
   X("hplc-interval", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:L R:M A:L S:L", {
     catchup: "3.4.hplc",
