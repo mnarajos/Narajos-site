@@ -141,6 +141,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
 .still .scene *{animation-play-state:paused!important}
 .points{margin:10px 0 4px;font-size:1.05rem}
 .seg button[aria-disabled="true"]{opacity:.55}
+.who{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.95rem}
 .res{margin:6px 0;padding-left:20px}.aw-h{font-size:1rem;margin:12px 0 4px}
 .awards{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .awards li{padding:8px 10px;border:1px solid var(--line);border-radius:.55rem}
@@ -378,7 +379,7 @@ function sceneSVG(o, pairs, voleYear){
   if (o.road) {
     if (o.screened) s += hedge(92, 28);
     s += `<rect y="116" width="${W}" height="13" fill="#5B6068"/><path d="M0,122.5 H${W}" stroke="#E9E4D4" stroke-width="1.2" stroke-dasharray="12 9"/>`;
-    s += `<g transform="translate(272,0)"><rect x="0" y="102" width="34" height="20" rx="2" fill="#C8CED6"/><rect x="34" y="108" width="13" height="14" rx="2" fill="#8A3B34"/><rect x="38" y="110" width="7" height="5" fill="#CFE3F0"/><circle cx="8" cy="124" r="4" fill="#1D2226"/><circle cx="26" cy="124" r="4" fill="#1D2226"/><circle cx="41" cy="124" r="4" fill="#1D2226"/></g>`;
+    s += `<g transform="translate(272,0)"><rect x="0" y="102" width="34" height="20" rx="2" fill="#C8CED6"/><rect x="34" y="108" width="13" height="14" rx="2" fill="#8A3B34"/><rect x="38" y="110" width="7" height="5" fill="#CFE3F0"/><circle cx="8" cy="124" r="4" fill="#1D2226"/><circle cx="26" cy="124" r="4" fill="#1D2226"/><circle cx="41" cy="124" r="4" fill="#1D2226"/><path d="M47,117 L88,107 L88,129 Z" fill="#FFE9A8" opacity="0.32"/><circle cx="46.5" cy="118" r="1.6" fill="#FFF6D0"/><rect x="0" y="116" width="1.6" height="3.5" fill="#E2574C"/></g>`;
     if (o.screened) { s += hedge(121, 16); s += `<path d="M130,118 C154,70 184,62 214,64 C246,66 274,80 296,104" fill="none" stroke="#FFF3C8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.9"/>` + owlFlying(210, 62, 0.62); }
     else { s += `<path d="M150,134 C180,120 210,112 262,106" fill="none" stroke="#FFF3C8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.9"/>` + owlFlying(246, 103, 0.62); }
   }
@@ -461,6 +462,8 @@ function mapSVG(o, sc, R){
     if (occ >= 0.5) s += `<circle cx="${x + 12}" cy="${y - 11}" r="8.4" fill="#FFFDF8" stroke="#1D2A2E" stroke-width="1"/>` + owlFace(x + 12, y - 11, 6.6); }
   s += `<rect x="0" y="${MB}" width="${W}" height="22" fill="#F7FAF2"/><path d="M${W - 76},${MB + 15} h${K} M${W - 76},${MB + 11} v8 M${W - 76 + K},${MB + 11} v8" stroke="#1D2A2E" stroke-width="1.5" fill="none"/>` + label("1 km", W - 100, MB + 18, 10, 700, "#1D2A2E");
   s += `<path d="M10,${MB + 19} l5,-15 l5,15 l-5,-4 Z" fill="#1D2A2E"/>` + label("north", 42, MB + 18, 10, 700, "#1D2A2E");
+  // a printed-map finish: soft shading towards the edges and a little paper grain
+  s += `<defs><radialGradient id="gMapEdge" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#3A4A2E" stop-opacity="0"/><stop offset="1" stop-color="#3A4A2E" stop-opacity="0.22"/></radialGradient><filter id="fPaper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.08 0"/></filter></defs><rect y="${top}" width="${W}" height="${5 * K}" fill="url(#gMapEdge)" pointer-events="none"/><rect y="${top}" width="${W}" height="${5 * K}" filter="url(#fPaper)" pointer-events="none"/>`;
   return s + `</svg>`;
 }
 
@@ -470,9 +473,7 @@ function mapSVG(o, sc, R){
 const f1 = (v) => v.toFixed(1), pr = (v) => `${f1(v)} ${Math.abs(v - 1) < 0.05 ? "pair" : "pairs"}`;
 const STEPS1 = [
  {key:"today", title:"The land today", words:["field vole","rough grass","hectare","pair","population","species","carrying capacity","competition","intraspecific competition"], controls:[], fixed:{grass:25, boxes:0},
-  brief:["Barn owls eat mostly <b>field voles</b>, small mammals like mice. Voles live in <b>rough grass</b>: long grass that grows in clumps and is not mown or grazed.",
-         "This land has 25 hectares of rough grass and two old barns. (A hectare is a square 100 m by 100 m.) A <b>pair</b> of owls, a male and a female, nests in each barn."],
-  predict:{q:"How many pairs can this land support?", opts:["About 1 pair","About 2 pairs, the two here now","About 6 pairs","None: the owls die out"], right:0},
+  brief:["Barn owls eat mostly <b>field voles</b>, small mammals that live in <b>rough grass</b>: long grass that is not mown or grazed. This land has 25 hectares of it and two old barns, with a <b>pair</b> of owls nesting in each. Run ten years to see how many pairs the land supports."],
   qs:[{id:"t1", q:(c) => `Two pairs started here. After ten years the land supported about ${pr(c.now)}. What is the most likely reason?`,
        opts:[["There were too few voles to feed two pairs", true, "Only 25 hectares of rough grass means few voles, so the two pairs compete for food."],
              ["There were too few places to nest", false, "Count the barns on the map. There are two, enough for two pairs, so nest sites were not short."],
@@ -777,9 +778,11 @@ const STEPS2 = [
    Each round: spend points, watch one possible future, then see how the land did in 20 possible futures. */
 const COST = {grass:{25:0, 50:1, 100:2, 150:4}, boxes:{0:0, 4:1, 6:2}, screened:{false:0, true:2}, link:{false:0, true:2}, place:{far:0, near:0}};
 const AWARDS = {
-  meadow:{name:"Vole meadow", how:"100 hectares or more of rough grass", why:"Rough grass is where field voles live, and voles are the owls' food.", test:(set, c) => c.grass >= 100},
+  meadow:{name:"Vole meadow", how:"100 hectares or more of rough grass", why:"Rough grass is where field voles live, and voles are the owls' food.", test:(set, c) => c.grass >= 100,
+    who:["Charles Elton", "1900 to 1991, English ecologist", "He studied why the numbers of voles and other small mammals rise and crash. In 1932 he set up the Bureau of Animal Population at Oxford, and in 1942 he published the book Voles, Mice and Lemmings."]},
   full:{name:"Full house", how:"three pairs or more in at least 15 of 20 futures", why:"The land now has enough food and enough places to nest.", test:(set) => set.met >= 15},
-  safe:{name:"Safe hands", how:"no more than 1 of 20 futures ends with no pairs", why:"A larger population is rarely wiped out by bad luck.", test:(set) => set.lost <= 1},
+  safe:{name:"Safe hands", how:"no more than 1 of 20 futures ends with no pairs", why:"A larger population is rarely wiped out by bad luck.", test:(set) => set.lost <= 1,
+    who:["Georgina Mace", "1953 to 2020, British conservation scientist", "She studied what makes small populations likely to die out. She then led the work that gave the Red List of Threatened Species its rules for judging how close a species is to extinction."]},
   thrifty:{name:"Thrifty warden", how:"earn Full house with points left over", why:"You spent only on what the owls were short of.", test:(set, c, left) => set.met >= 15 && left > 0},
   crossing:{name:"Safe crossing", how:"fewer than 5 owls killed on the road in ten years", why:"Tall hedges make owls fly up and over the traffic.", test:(set) => set.road < 5},
   neighbour:{name:"Good neighbour", how:"link the land, and no more than 1 of 20 futures ends with no pairs", why:"Owls arriving from linked land replace those lost by chance.", test:(set, c) => c.link && set.lost <= 1}
@@ -875,7 +878,7 @@ function runPlay(quiet){
   $("headline").innerHTML = `Three pairs or more in <strong>${set.met} of 20</strong> futures (${pct(set.met, 20)}%)`;
   let h = `<ul class="res"><li>Ended with no pairs: <strong>${set.lost} of 20</strong> futures (${pct(set.lost, 20)}%)</li>` + (st.road ? `<li>Owls killed on the road in ten years: <strong>about ${Math.round(set.road)}</strong></li>` : "") + `<li>Mean: <strong>${f1(set.mean)}</strong> pairs</li></ul>`;
   h += `<h3 class="aw-h">Awards this round: ${won.length} of ${st.awards.length}</h3><ul class="awards">` + st.awards.map((id) => { const A = AWARDS[id], got = won.includes(id);
-    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span> <strong>${A.name}</strong>${got ? (had[id] ? "" : ` <span class="pill yes">New</span>`) + `<br>${A.why}` : `<br>To earn it: ${A.how}.`}</li>`; }).join("") + `</ul>`;
+    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span> <strong>${A.name}</strong>${got ? (had[id] ? "" : ` <span class="pill yes">New</span>`) + `<br>${A.why}` + (A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : "") : `<br>To earn it: ${A.how}.`}</li>`; }).join("") + `</ul>`;
   const all = Object.keys(AWARDS), mine = all.filter((id) => S.awards[id]);
   h += `<p class="note">Your collection: ${mine.length} of ${all.length} awards${mine.length ? " (" + mine.map((id) => AWARDS[id].name).join(", ") + ")" : ""}. Change your spending and run again to try for others.</p>`;
   h += `<div class="row">` + (S.step < STEPS.length - 1 ? `<button type="button" class="btn" data-step="${S.step + 1}">Next round</button>` : `<button type="button" class="btn" data-level="0">Level 1: find out why it works</button>`) + `</div>`;
@@ -1051,11 +1054,16 @@ let playing = null;
 function stopPlay(){ if (playing) { clearTimeout(playing.t); playing = null; $("after").hidden = false; } }
 function weatherSVG(w){
   if (w !== "hard" && w !== "wet") return "";
-  const r = rngFrom(w === "hard" ? 5 : 9); let s = `<svg class="wx" viewBox="0 0 360 224" aria-hidden="true">`;
-  if (w === "hard") { s += `<rect width="360" height="224" fill="#C9DCEE" opacity="0.22"/><path d="M0,150 C60,144 120,152 180,147 C240,142 300,151 360,146 L360,224 L0,224 Z" fill="#F4F8FC" opacity="0.72"/><g class="fall">`;
-    for (let i = 0; i < 60; i++) s += `<circle cx="${(r() * 360).toFixed(0)}" cy="${(r() * 224 - 24).toFixed(0)}" r="${(1 + r() * 1.4).toFixed(1)}" fill="#fff" opacity="0.9"/>`; }
-  else { s += `<rect width="360" height="224" fill="#17212C" opacity="0.3"/><g class="fall">`;
-    for (let i = 0; i < 70; i++) { const x = r() * 380, y = r() * 224 - 24; s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - 4).toFixed(0)}" y2="${(y + 13).toFixed(0)}" stroke="#CFE3F0" stroke-width="1" opacity="0.6"/>`; } }
+  const r = rngFrom(w === "hard" ? 5 : 9); let s = `<svg class="wx" viewBox="0 0 360 224" aria-hidden="true"><defs><linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8EA"/></linearGradient></defs>`;
+  if (w === "hard") { // blue cold light, drifts of snow over the grass, snow on the far hills, and falling flakes of different sizes
+    s += `<rect width="360" height="224" fill="#B7CCE6" opacity="0.26"/><path d="M0,114 C70,108 150,116 230,110 C290,106 330,112 360,109 L360,124 L0,124 Z" fill="#F2F6FB" opacity="0.6"/>`;
+    s += `<path d="M0,176 C40,166 90,172 140,168 C200,163 250,174 300,167 C330,163 348,168 360,166 L360,224 L0,224 Z" fill="url(#gSnow)" opacity="0.9"/><path d="M0,198 C60,188 110,196 170,191 C230,186 290,197 360,189 L360,224 L0,224 Z" fill="#FFFFFF" opacity="0.92"/><g class="fall">`;
+    for (let i = 0; i < 70; i++) s += `<circle cx="${(r() * 360).toFixed(0)}" cy="${(r() * 230 - 24).toFixed(0)}" r="${(0.7 + r() * 1.9).toFixed(1)}" fill="#fff" opacity="${(0.55 + r() * 0.4).toFixed(2)}"/>`; }
+  else { // a dark wet evening: heavy sky, slanting rain, and puddles catching the last light
+    s += `<rect width="360" height="224" fill="#141D28" opacity="0.36"/><rect width="360" height="70" fill="#0E151D" opacity="0.25"/>`;
+    for (const [x, y, w2] of [[70, 208, 26], [190, 214, 34], [296, 206, 22]]) s += `<ellipse cx="${x}" cy="${y}" rx="${w2}" ry="3.2" fill="#8FA9C4" opacity="0.5"/><ellipse cx="${x - 4}" cy="${y - 0.6}" rx="${w2 * 0.45}" ry="1" fill="#E6EEF6" opacity="0.6"/>`;
+    s += `<g class="fall">`;
+    for (let i = 0; i < 90; i++) { const x = r() * 390, y = r() * 230 - 24, len = 10 + r() * 8; s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - len * 0.32).toFixed(0)}" y2="${(y + len).toFixed(0)}" stroke="#D5E6F2" stroke-width="${(0.7 + r() * 0.6).toFixed(1)}" opacity="${(0.35 + r() * 0.4).toFixed(2)}"/>`; } }
   return s + `</g></svg>`;
 }
 function playRun(o, seed, heading, done){

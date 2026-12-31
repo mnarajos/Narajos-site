@@ -931,7 +931,8 @@ export async function checkHumanCatchup(browser, base) {
 
     // These F172/F173 lessons are one-page lessons: their diagrams sit with the teaching, none inside a question.
     for (const [route, files] of [
-      ["f172/a3", ["f172-variant-significance.svg", "f172-genetic-consent.svg"]],
+      ["f172/a3", ["f172-variant-significance.svg"]],
+      ["f172/a3.counselling", ["f172-genetic-consent.svg"]],
       ["f172/a4", ["f172-gene-therapy-methods.svg", "f172-somatic-target.svg"]],
       ["f173/a3", ["benedicts-controls.svg", "f173-chromatography-partition.svg"]]
     ]) {
