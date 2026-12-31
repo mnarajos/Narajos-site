@@ -259,7 +259,7 @@ var additions=[
  hintCue:"Which part controls breathing without you thinking about it?"
 },
 {
- id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
+ id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",catchup:"3.2.2.cord",type:"written",level:"apply",
  register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
  stem:"Give one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
  markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
