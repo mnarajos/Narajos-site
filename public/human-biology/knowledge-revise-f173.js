@@ -394,7 +394,7 @@
     catchup: "3.4.centrifugation", type: "number", stem: "The scale shows anticoagulated blood after centrifugation. Calculate the percentage of the sample occupied by packed red cells.",
     figure: {src:"/human-biology/f173-separated-blood-column.svg",width:320,height:238,alt:"Volume scale in mL. The bottom layer extends from zero to 2 mL. A narrow middle band lies just above it. The top layer ends at 5 mL."},
     correct: 40, tolerance: 0, answerUnit: "%", model: "40%",
-    explain: "The bottom layer occupies 2 mL of the 5 mL sample. The percentage is 2 ÷ 5 × 100 = 40%.", misconception: "Use the total sample as the denominator, including all three layers.", hintCue: "Read both volumes from the same scale." });
+    explain: "The bottom layer occupies 2 mL of the 5 mL sample. The percentage is 2 ÷ 5 × 100% = 40%.", misconception: "Use the total sample as the denominator, including all three layers.", hintCue: "Read both volumes from the same scale." });
   X("spin-glucose", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:M", {
     catchup: "3.4.centrifugation", type: "written", stem: "A student expects the upper layer of a centrifuged blood sample to contain no glucose because most cells have settled. Explain the error.",
     markPoints: ["Glucose is dissolved in the plasma.", "Settling the cells separates them from the liquid but does not remove its dissolved glucose."],
@@ -476,7 +476,7 @@
     tolerance: 0,
     answerUnit: "%",
     model: "15%",
-    explain: "180 ÷ 1,200 × 100 = 15%. The denominator includes all measured cells.",
+    explain: "180 ÷ 1,200 × 100% = 15%. The denominator includes all measured cells.",
     misconception: "Dividing by the negative cells gives a ratio of positives to negatives instead.",
     hintCue: "Which count represents the whole sample?"
   });
