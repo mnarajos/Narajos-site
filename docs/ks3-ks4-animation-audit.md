@@ -80,7 +80,7 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `axon-resting-potential` (added 31 December 2026) | A-level "Neurones and the resting potential" (Key ideas, after the numbered explanation) | "Maintaining the resting potential" |
 | `membrane-sodium-potassium-pump` (added 30 December 2026) | A-level "Neurones and the resting potential" (Key ideas, second chunk) | "Maintaining the resting potential" |
 | `axon-voltage-gated-channels` (added 30 December 2026) | A-level "Action potentials" (Key ideas, first chunk) | "An action potential over time" |
-| `axon-action-potential-propagation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, first chunk) | "Conduction along a myelinated axon" |
+| `axon-action-potential-propagation` (added 31 December 2026) | A-level "Action potentials" (Key ideas, first chunk, after `axon-voltage-gated-channels`) | "An action potential over time" |
 | `axon-conduction-side-by-side` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
 | `axon-myelin-insulation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
 | `synapse-calcium-channels` (added 30 December 2026) | A-level "Synaptic transmission" ("Release acetylcholine") | "Calcium triggers transmitter release" |
