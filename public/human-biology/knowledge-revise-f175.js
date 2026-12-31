@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(["a4-rate", "a4-eligible"].includes(id) ? {catchup: "4.2"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -223,6 +224,50 @@
      ["Ovulation", "Oocytes were collected, so ovulation was not needed."],
      ["Egg collection", "Oocytes were collected to make the embryos."]],
     "Fertilisation and transfer happened; implantation is a separate later step that may not occur.", "Which step comes after transfer?");
+  // OCR F175 §4.2: interpret the outcome, group and denominator in a report.
+  X("outcome-transfer", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "number", stem: "In a fictional service, 80 cycles started. Of these, 60 reached one transfer each and 15 resulted in a live birth. What percentage of cycles reaching transfer resulted in a live birth?",
+    correct: 25, tolerance: 0, answerUnit: "%", model: "25%",
+    explain: "15 ÷ 60 × 100 = 25%. The question concerns only cycles that reached transfer.", misconception: "Using 80 includes cycles that did not reach transfer.", hintCue: "Which group is the percentage describing?" });
+  X("outcome-embryos", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "number", stem: "In one reporting period, 24 procedures each transferred one embryo and eight each transferred two. Eight births were recorded. What was the number of births per 100 embryos transferred?",
+    correct: 20, tolerance: 0, answerUnit: "births per 100 embryos", model: "20 births per 100 embryos",
+    explain: "24 + (8 × 2) = 40 embryos. Eight births per 40 embryos is 20 per 100.", misconception: "There were 32 procedures, but that is not the embryo count.", hintCue: "Count the embryos in both groups." });
+  X("outcome-weighted", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "number", stem: "Two groups report live births after 6 of 20 and 12 of 80 started cycles. Follow-up is complete. What percentage of all started cycles resulted in a live birth?",
+    correct: 18, tolerance: 0, answerUnit: "%", model: "18%",
+    explain: "Add the live-birth cycles (6 + 12) and the starts (20 + 80). The combined rate is 18 ÷ 100 × 100 = 18%.", misconception: "Averaging the two percentages directly gives the unequal groups equal weight.", hintCue: "Combine the counts before finding the percentage." });
+  X("outcome-endpoints", "4.2", "apply", "produce", "f175/4.2#measure", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "written", stem: "A leaflet compares pregnancies per cycle at one clinic with live births per cycle at another. Explain why the comparison cannot establish which had the higher live-birth rate.",
+    markPoints: ["Pregnancy and live birth are different outcomes. Some pregnancies do not result in a live birth.", "Both clinics need to report live-birth outcomes for comparable groups of cycles and follow-up."],
+    markNotes: [{accept: ["a pregnancy need not lead to a live birth"], notEnough: ["both use percentages"]}, {accept: ["use the same outcome and group"], notEnough: ["compare the larger percentage"]}],
+    model: "The pregnancy count includes outcomes that may never become live births. Compare live births per started cycle over comparable follow-up in both services.", explain: "Both clinics need to report live-birth outcomes for comparable groups of cycles and follow-up.",
+    misconception: "A common denominator cannot correct different numerators.", hintCue: "What event was counted at each clinic?" });
+  X("outcome-starts", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "written", stem: "Two clinics each report 20 live-birth cycles from 100 starts. One has fewer transfers and reports the higher rate per transfer. What can a person about to start a cycle conclude from these figures?",
+    markPoints: ["Both observed rates per start are 20%.", "With the same births, fewer transfers give a higher per-transfer rate. Cycles stopping before transfer are excluded."],
+    markNotes: [{accept: ["equal observed rates among starts"], notEnough: ["they had the same transfers"]}, {accept: ["smaller transfer denominator raises the rate"], notEnough: ["the clinic guarantees better results"]}],
+    model: "Both groups recorded 20 live-birth cycles per 100 starts. The higher per-transfer figure describes a selected group and does not establish an advantage for someone starting a cycle.", explain: "With the same births, fewer transfers give a higher per-transfer rate. Cycles stopping before transfer are excluded.",
+    misconception: "A person's outcome cannot be read directly from either group percentage.", hintCue: "Which cycles still count from the point of starting treatment?" });
+  X("outcome-small", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "written", stem: "Services X and Y report 3 live-birth cycles in 10 starts and 30 in 100 starts. Why would one additional live-birth outcome among the existing starts change X’s percentage more?",
+    markPoints: ["The denominator at X is smaller.", "One more live-birth cycle changes X from 30% to 40%, but Y from 30% to 31%."],
+    markNotes: [{accept: ["X has fewer starts"], notEnough: ["X is better"]}, {accept: ["one in ten changes the rate more than one in a hundred"], notEnough: ["both rise by one percentage point"]}],
+    model: "One cycle accounts for 10 percentage points at X and one point at Y. A percentage based on fewer cycles is more sensitive to a single outcome.", explain: "One more live-birth cycle changes X from 30% to 40%, but Y from 30% to 31%.",
+    misconception: "Equal observed percentages do not imply equal precision.", hintCue: "What fraction of each group is one cycle?" });
+  X("outcome-age", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "written", stem: "Two clinics report live births per egg collection in the same year. Their patients have different age distributions. Why would comparing results within similar age groups be more informative?",
+    markPoints: ["Age can affect the chance of a live birth.", "Comparing similar age groups reduces the influence of patient mix on the difference between clinic rates."],
+    markNotes: [{accept: ["age affects the outcome"], notEnough: ["the clinics are different"]}, {accept: ["reduce differences due to the mix of ages"], notEnough: ["matching age makes the groups identical"]}],
+    model: "Part of the overall difference could reflect the ages of the people treated. Comparing similar age groups makes that explanation less influential, although other differences can remain.", explain: "Comparing similar age groups reduces the influence of patient mix on the difference between clinic rates.",
+    misconception: "Matching age does not establish that the clinic caused a difference.", hintCue: "Besides the service, what differs between the groups?" });
+  X("outcome-eligibility", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2", type: "written", stem: "A fictional service considers an applicant eligible when both a referral and a completed assessment are recorded. A patient has both. Can the patient infer their individual chance of a live birth from this decision? Explain.",
+    markPoints: ["The patient meets the stated criteria to be considered.", "The decision concerns access and gives no individual probability of a live birth."],
+    markNotes: [{accept: ["eligible under the stated rule"], notEnough: ["everyone is eligible"]}, {accept: ["access does not predict an individual outcome"], notEnough: ["eligibility guarantees success"]}],
+    model: "Both records satisfy this service’s stated access rule. The eligibility decision gives no numerical estimate of how the patient will respond to treatment.", explain: "The decision concerns access and gives no individual probability of a live birth.",
+    misconception: "These criteria apply only to the fictional service in this question.", hintCue: "What outcome does the rule determine?" });
+
   X("a4-rate", "4.2", "apply", "produce", "f175/a4#compare", "C:M R:M A:M S:M", {
     type: "number", stem: "A clinic starts 200 cycles. 160 reach embryo transfer and 48 lead to a birth. What is the birth rate per cycle started, as a percentage?",
     correct: 24, tolerance: 0, answerUnit: "%", model: "24%",
