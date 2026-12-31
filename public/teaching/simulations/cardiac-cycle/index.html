@@ -227,6 +227,8 @@
   @media(max-width:1000px){ .read{grid-template-columns:1fr;overflow:visible;padding:10px} #read-canvas{height:150px} .read-trace{padding:8px 10px}
     .read #qh,.read #fb,.read .rt-box,.read .hint{scroll-margin-top:250px} }   /* keep them clear of the trace, which stays on screen */
   .read table.count{border-collapse:collapse;margin:.6rem 0 1rem;font-size:.95rem}.read table.count th,.read table.count td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+  .more>summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}.more>summary::before{content:"▶";font-size:10px;margin-right:7px;transition:transform .15s}.more[open]>summary::before{transform:rotate(90deg)}
+  .more>summary:focus-visible{outline:3px solid #df7928;outline-offset:2px}.more>*:not(summary){margin-bottom:10px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media(max-width:600px){ .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px} .tabs .tab{width:100%;min-width:0;min-height:44px;padding:6px 8px;justify-content:center;text-align:center} }
   @media (max-width:1000px){
@@ -321,30 +323,10 @@
       <div class="sub">Sets the length of one cycle. Cardiac output = stroke volume × heart rate.</div>
     </div>
 
-    <div class="ctrl">
-      <div class="head"><label for="s-speed">Playback speed</label><span class="read" id="r-speed">0.5×</span></div>
-      <input type="range" id="s-speed" min="10" max="150" value="50" step="5">
-      <div class="sub">Slows the animation down so you can follow each phase. It does not change the heart rate.</div>
-    </div>
-
     <!-- MECHANICAL controls -->
     <div class="scene-mech scene-col">
-      <div class="sectlabel">Show on the heart</div>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-flow" checked><span class="slider-ui"></span></span> Blood flow arrows</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-press"><span class="slider-ui"></span></span> Pressure values on chambers</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-sound"><span class="slider-ui"></span></span> 🔊 Heart sounds (audio)</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-whoosh"><span class="slider-ui"></span></span> 🌊 Blood-flow whoosh (audio)</label>
       <label class="toggle-row lvl3"><span class="switch"><input type="checkbox" id="t-pvloop"><span class="slider-ui"></span></span> Show pressure–volume loop</label>
 
-      <details class="line-picks">
-        <summary class="sectlabel">Lines on the graph</summary>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-pv" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#c0334d"></span> Ventricular pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-ao" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#8a3ffb"></span> Aortic pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-atr" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#d98a45"></span> Atrial pressure</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-vol" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#1a9e8f"></span> Ventricular volume</label>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-mark" checked><span class="slider-ui"></span></span> Valve-event markers</label>
-      </details>
 
       <div class="sectlabel" style="margin-top:3px">Play one phase (slowly, on a loop)</div>
       <div class="focus-grid">
@@ -357,8 +339,7 @@
 
     <!-- ELECTRICAL controls -->
     <div class="scene-elec scene-col">
-      <div class="sectlabel">Conduction</div>
-      <label class="toggle-row"><span class="switch"><input type="checkbox" id="e-labels" checked><span class="slider-ui"></span></span> Labels</label>
+      <div class="sectlabel lvl3">Conduction</div>
       <div class="ctrl lvl3">
         <div class="head"><label for="e-avn">AVN delay</label><span class="read" id="r-avn">normal</span></div>
         <input type="range" id="e-avn" min="0" max="100" value="40" step="1">
@@ -369,6 +350,35 @@
     </div>
 
     <div class="legend" id="legend"></div>
+
+    <details class="more" id="more">
+      <summary>Display, sound, and speed</summary>
+    <div class="ctrl">
+      <div class="head"><label for="s-speed">Playback speed</label><span class="read" id="r-speed">0.5×</span></div>
+      <input type="range" id="s-speed" min="10" max="150" value="50" step="5">
+      <div class="sub">Slows the animation down so you can follow each phase. It does not change the heart rate.</div>
+    </div>
+      <div class="scene-mech scene-col">
+      <div class="sectlabel">Show on the heart</div>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-flow" checked><span class="slider-ui"></span></span> Blood flow arrows</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-press"><span class="slider-ui"></span></span> Pressure values on chambers</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-sound"><span class="slider-ui"></span></span> Heart sounds</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-whoosh"><span class="slider-ui"></span></span> Sound of blood flow</label>
+      <details class="line-picks">
+        <summary class="sectlabel">Lines on the graph</summary>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-pv" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#c0334d"></span> Ventricular pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-ao" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#8a3ffb"></span> Aortic pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-atr" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#d98a45"></span> Atrial pressure</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-vol" checked><span class="slider-ui"></span></span> <span class="ln-key" style="background:#1a9e8f"></span> Ventricular volume</label>
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="l-mark" checked><span class="slider-ui"></span></span> Valve-event markers</label>
+      </details>
+      </div>
+      <div class="scene-elec scene-col">
+      <label class="toggle-row"><span class="switch"><input type="checkbox" id="e-labels" checked><span class="slider-ui"></span></span> Labels</label>
+      </div>
+    </details>
+
 
     <details class="notes">
       <summary>Key words</summary>
@@ -1677,7 +1687,6 @@ function buildLegend(){
   const box=document.getElementById("legend");
   if(S.scene==="mech"){
     box.innerHTML=
-      CARDIAC_TRACES.map(series=>'<div class="row">'+NarajosGraphSeries.swatch(series.colour,series.dash)+'<span>'+series.name+'</span></div>').join("")+
       lg("bx","#d6394f","Oxygenated blood (left)")+
       lg("bx","#3f77c4","Deoxygenated blood (right)");
   } else {
