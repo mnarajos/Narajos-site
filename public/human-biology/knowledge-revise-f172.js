@@ -467,7 +467,7 @@
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
   X("population-percentage", "1.3.2", "core", "produce", "f172/1.3.2.nationaldata#compare", "C:L R:M A:L S:M", {
     type:"number",stem:"In a fictional sample of 60 volunteers, 15 have blood group B. Calculate the percentage of volunteers with group B.",
-    correct:25,tolerance:0,answerUnit:"%",model:"25%",explain:"15 ÷ 60 × 100 = 25%. The denominator is everyone in the sample.",misconception:"15 is a count. The percentage also depends on the group total.",hintCue:"How many volunteers could have been counted?" });
+    correct:25,tolerance:0,answerUnit:"%",model:"25%",explain:"15 ÷ 60 × 100% = 25%. The denominator is everyone in the sample.",misconception:"15 is a count. The percentage also depends on the group total.",hintCue:"How many volunteers could have been counted?" });
   X("population-gap", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
     type:"number",stem:"In fictional data, 18 of 90 local participants and 120 of 800 survey participants have group O blood. By how many percentage points is the local proportion higher?",
     correct:5,tolerance:0,answerUnit:"percentage points",model:"5 percentage points",explain:"18 ÷ 90 = 20%. The survey proportion is 120 ÷ 800 = 15%. Subtracting gives 5 percentage points.",misconception:"The bigger survey can have a larger count but a smaller proportion.",hintCue:"Convert each count using its own denominator." });
