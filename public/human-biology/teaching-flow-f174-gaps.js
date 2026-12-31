@@ -113,7 +113,7 @@
       ], { review: [1], figures: [RECAP.iron] }),
       ask("anaemia", anaemia),
       { type: "set", id: "deficiency", heading: "Link a deficiency to its signs", reteachInput: "deficiency", qs: deficiency },
-      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [fig("f174-coeliac-villi", 340, "Healthy small intestine has tall villi with a large surface. In coeliac disease the villi are flattened, leaving a small surface.", "Schematic, not to scale: flattened villi absorb fewer nutrients.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
+      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [Object.assign(fig("f174-coeliac-villi", 530, "Two sections of small intestine lining. The healthy lining has tall, narrow villi. In coeliac disease the villi are short and wide, with many immune cells in the tissue.", "In coeliac disease the villi are short and wide, so there is less surface to absorb nutrients."), { width: 320 })], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
       { type: "set", id: "handling", heading: "Tell the conditions apart", reteachInput: "handling", qs: handling },
       input("excess", "Excess, PKU and dehydration", [lesson.explain[2]], { review: [3], figures: [RECAP.water, RECAP.body] }),
       ask("recap", recap, "Check the lesson"),
