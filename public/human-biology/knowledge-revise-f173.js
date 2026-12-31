@@ -14,6 +14,8 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
+    ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -272,6 +274,161 @@
      ["Fe\u00b3\u207a, which forms a brown hydroxide", "Iron(III) gives a red-brown precipitate."],
      ["Mg\u00b2\u207a, which forms a clear solution", "Magnesium gives a white precipitate, not a clear solution."]],
     "A pale blue precipitate of copper(II) hydroxide does not dissolve in excess sodium hydroxide.", "What colour is the precipitate?");
+  X("ion-potassium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "A clean loop gives no flame colour. A single salt gives a lilac flame on the same loop. Identify its metal ion.",
+    accepted: ["potassium", "potassium ion", "potassium ions", "K+", "K⁺"],
+    model: "Potassium (K⁺).",
+    explain: "Potassium ions give a lilac flame. Sodium gives yellow.",
+    misconception: "A flame colour identifies the metal ion rather than the anion.",
+    hintCue: "Which metal ion gives lilac?"
+  });
+  X("ion-aluminium", "3.2.1", "core", "produce", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "An unknown contains aluminium or magnesium ions. Its white hydroxide precipitate dissolves in excess sodium hydroxide. Which metal ion is present?",
+    accepted: ["aluminium", "aluminum", "aluminium ion", "aluminum ion", "Al3+", "Al³⁺"],
+    model: "Aluminium (Al³⁺).",
+    explain: "Both candidates form a white solid. Dissolving in excess distinguishes aluminium here.",
+    misconception: "Colour alone cannot distinguish these candidates.",
+    hintCue: "Use the second observation."
+  });
+  X("ion-ammonia", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which gas turns damp red litmus blue in the ammonium test?",
+    accepted: ["ammonia", "ammonia gas", "NH3", "NH₃"],
+    model: "Ammonia (NH₃).",
+    explain: "Ammonium is the ion in the sample. Ammonia is the gas detected by the paper.",
+    misconception: "Ammonium itself is not the gas.",
+    hintCue: "Name the gas, rather than the dissolved ion."
+  });
+  X("ion-white-limit", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A sample may contain calcium or magnesium ions. A white precipitate remains in excess sodium hydroxide. Assess the claim that the sample contains calcium.",
+    markPoints: ["Calcium fits the observations.", "Magnesium gives the same result, so this test does not distinguish them."],
+    markNotes: [{"accept": ["calcium is consistent with a persistent white solid"], "notEnough": ["calling the result negative because the solid stays"]}, {"accept": ["magnesium also matches both observations"], "notEnough": ["identifying calcium from white alone"]}],
+    model: "Calcium is possible, but magnesium also gives a white precipitate that remains in excess. Another distinguishing observation is needed.",
+    explain: "Check every proposed identification against both observations.",
+    misconception: "A match with one ion does not exclude another match.",
+    hintCue: "How would magnesium behave?"
+  });
+  X("ion-iron-time", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two iron solutions give brown precipitates when photographed ten minutes after adding sodium hydroxide. Explain which earlier observation would help distinguish iron(II) from iron(III).",
+    markPoints: ["Record the initial colour as the solid forms.", "Iron(II) starts green and browns in air; iron(III) is red-brown from the start."],
+    markNotes: [{"accept": ["observe the freshly formed solid"], "notEnough": ["comparing only the two late photographs"]}, {"accept": ["green changing to brown versus initially red-brown"], "notEnough": ["brown without saying when it appears"]}],
+    model: "Compare the fresh precipitates. An initially green solid that browns supports iron(II); an immediately red-brown solid supports iron(III).",
+    explain: "The sequence of colours carries more information than the final image.",
+    misconception: "A brown solid seen only at the end cannot identify the starting ion uniquely.",
+    hintCue: "When should the colour first be recorded?"
+  });
+  X("ion-flame-blank", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An empty loop gives a yellow flame. The same loop gives yellow with the unknown. Explain why the sample result is inconclusive and how to check it.",
+    markPoints: ["Contamination on the loop could give the yellow colour.", "Clean or replace the loop and confirm the blank gives no colour before retesting."],
+    markNotes: [{"accept": ["sodium could already be on the wire"], "notEnough": ["assuming all yellow light came from the unknown"]}, {"accept": ["repeat with a loop that first gives a colourless blank"], "notEnough": ["repeating with the same unchecked loop"]}],
+    model: "The empty loop already gave the sodium colour. Repeat with a clean loop that gives no colour on its own.",
+    explain: "The blank shows whether the apparatus contributes the observation.",
+    misconception: "Repeating with the same contaminated loop preserves the error.",
+    hintCue: "What produced the colour before the sample was added?"
+  });
+  X("ion-mixture", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A mixed sample gives a strong yellow flame. Assess the claim that it contains sodium but no potassium.",
+    markPoints: ["Yellow supports the presence of sodium.", "A strong sodium colour may mask lilac, so potassium cannot be excluded."],
+    markNotes: [{"accept": ["yellow is consistent with sodium ions"], "notEnough": ["identifying sodium metal in the sample"]}, {"accept": ["yellow can obscure a weaker lilac flame"], "notEnough": ["assuming no potassium because no lilac is visible"]}],
+    model: "The yellow flame supports sodium. Potassium could also be present because a weak lilac flame can be masked.",
+    explain: "A positive signal for one ion need not exclude other ions.",
+    misconception: "The brightest colour does not identify every ion in a mixture.",
+    hintCue: "Would a faint second colour be visible?"
+  });
+  X("ion-green", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The possible ions are iron(II), nickel(II) and copper(II). A green precipitate forms. Interpret this observation before the sample has stood in air.",
+    markPoints: ["Iron(II) and nickel(II) both fit green.", "Copper(II) is less consistent because its hydroxide is pale blue."],
+    markNotes: [{"accept": ["both nickel(II) and iron(II) remain possible"], "notEnough": ["choosing one green hydroxide without further evidence"]}, {"accept": ["copper(II) would give blue"], "notEnough": ["excluding copper without linking this to its expected observation"]}],
+    model: "The initial green solid narrows the possibilities to iron(II) or nickel(II). It does not distinguish them. Copper(II) would give a pale blue solid.",
+    explain: "Use the stated candidates to narrow the identification.",
+    misconception: "Green alone is insufficient evidence for iron(II).",
+    hintCue: "Which two candidates share the observation?"
+  });
+  X("ion-iodide", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Dilute nitric acid followed by silver nitrate gives a pale yellow precipitate. The sample contains chloride or iodide. Identify the anion.",
+    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-"],
+    model: "Iodide (I⁻).",
+    explain: "Silver iodide is pale yellow; silver chloride is white.",
+    misconception: "Iodine is the element; iodide is the dissolved ion.",
+    hintCue: "Name the ion in the original solution."
+  });
+  X("ion-carbonate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Adding dilute acid releases a gas that turns limewater cloudy. Which ion fits this observation in a choice between sulfate and carbonate?",
+    accepted: ["carbonate", "carbonate ion", "carbonate ions", "CO3²⁻", "CO3^2-", "CO3 2-", "CO₃²⁻", "CO32-"],
+    model: "Carbonate.",
+    explain: "Carbonate reacts with dilute acid to produce carbon dioxide, which turns limewater cloudy.",
+    misconception: "The question asks for the dissolved ion rather than the gas.",
+    hintCue: "Which candidate releases carbon dioxide with acid?"
+  });
+  X("ion-phosphate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Warming a sample with acidified ammonium molybdate produces a yellow precipitate. Which anion does this support?",
+    accepted: ["phosphate", "phosphate ion", "phosphate ions", "PO4^3-", "PO43-", "PO₄³⁻"],
+    model: "Phosphate.",
+    explain: "Use both the reagent and the colour. A yellow precipitate in the molybdate test supports phosphate.",
+    misconception: "A pale yellow silver halide forms with a different reagent.",
+    hintCue: "Which test uses molybdate?"
+  });
+  X("ion-halide-acid", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A technician acidifies a sample with hydrochloric acid before adding silver nitrate. A white precipitate appears. Explain why this cannot establish that the original sample contained chloride.",
+    markPoints: ["Hydrochloric acid introduces chloride ions.", "They can form white silver chloride even if the original sample contained none."],
+    markNotes: [{"accept": ["the acid itself supplied chloride"], "notEnough": ["claiming all acids contain chloride"]}, {"accept": ["silver ions can precipitate chloride introduced with the acid"], "notEnough": ["saying only that the wrong acid was used"]}],
+    model: "Chloride from the acid can form the white solid. Repeat on a fresh portion using dilute nitric acid.",
+    explain: "Consider what each reagent adds to the sample.",
+    misconception: "A white precipitate can be genuine even when the conclusion about the sample is wrong.",
+    hintCue: "Where else could the chloride have come from?"
+  });
+  X("ion-carbonate-interference", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Barium chloride gives a white precipitate in a sample that was not acidified. The possible ions are carbonate and sulfate. Explain why acidification matters here.",
+    markPoints: ["Carbonate and sulfate can both give a white barium precipitate.", "Acid first removes carbonate so it cannot mimic a sulfate result."],
+    markNotes: [{"accept": ["either candidate can make a white barium salt"], "notEnough": ["identifying sulfate from white alone"]}, {"accept": ["acid reacts with carbonate before barium is added"], "notEnough": ["saying acid makes the precipitate easier to see"]}],
+    model: "The white solid could contain barium carbonate. Acidifying a fresh portion before the barium test removes the carbonate interference.",
+    explain: "Use the order of reagents to reject an alternative explanation.",
+    misconception: "The colour by itself does not distinguish these two solids.",
+    hintCue: "Which candidate reacts with acid?"
+  });
+  X("ion-failed-control", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A known sulfate solution and an unknown both stay clear in a sulfate test. Assess the conclusion that the unknown contains no sulfate.",
+    markPoints: ["The known positive failed to give its expected white precipitate.", "The test has not demonstrated detection, so repeat with working reagents and controls."],
+    markNotes: [{"accept": ["known sulfate should have produced a precipitate"], "notEnough": ["treating the known sulfate solution as a blank"]}, {"accept": ["repeat the test after confirming the positive control works"], "notEnough": ["declaring the unknown sulfate-free"]}],
+    model: "The known sulfate should have given a white solid. Its failure leaves the unknown result inconclusive.",
+    explain: "A negative unknown can be interpreted only when the test is working at the relevant concentration.",
+    misconception: "Two clear tubes do not validate each other.",
+    hintCue: "What was the known solution expected to do?"
+  });
+  X("ion-nitrate", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two portions of an unknown are warmed with sodium hydroxide. Only the portion with aluminium foil releases a gas that turns damp red litmus blue. Interpret the difference.",
+    markPoints: ["The gas is ammonia.", "Ammonia production only with aluminium supports nitrate; ammonium would give ammonia with the alkali alone."],
+    markNotes: [{"accept": ["gas is ammonia or NH₃"], "notEnough": ["giving ammonium as the gas"]}, {"accept": ["only the foil-containing portion released ammonia, supporting nitrate"], "notEnough": ["claiming nitrate solely because litmus turned blue"]}],
+    model: "The litmus result indicates ammonia. Its appearance only with aluminium supports nitrate as its source.",
+    explain: "Compare the portion without foil before attributing the gas to nitrate.",
+    misconception: "Detecting ammonia alone does not establish its source.",
+    hintCue: "Which reagent differs between the portions?"
+  });
+  X("ion-halide-light", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student compares a sample photographed in yellow light with a chloride reference photographed in daylight. Describe how to improve the colour comparison and explain why.",
+    markPoints: ["Observe or photograph both under the same neutral lighting, ideally side by side.", "Different lighting can change the apparent colour and lead to a false match."],
+    markNotes: [{"accept": ["view both samples side by side in the same neutral light"], "notEnough": ["comparing two images under their original different lights"]}, {"accept": ["lighting can make the same precipitate appear different"], "notEnough": ["saying only that photographs can be unreliable"]}],
+    model: "Place the reference and sample side by side under the same light against the same background. Then a colour difference is less likely to come from the lighting.",
+    explain: "Control viewing conditions when the decision depends on a subtle colour difference.",
+    misconception: "Enlarging two differently lit images does not remove the difference in lighting.",
+    hintCue: "Which viewing condition should be matched?"
+  });
+
   S("a3-anion-chloride", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M",
     "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
     [["Chloride, which forms silver chloride", ""],
