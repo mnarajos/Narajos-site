@@ -440,6 +440,13 @@
      ["Water reabsorption increases", "That is ADH."],
      ["Fat stores release leptin before a meal", "Leptin comes from fat tissue and reduces appetite."]],
     "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
+  X("ghrelin-observation", "3.3.1", "apply", "transfer", "f174/a3#liver", "C:M R:M A:L S:M", {
+    type: "written", stem: "Before lunch, Jo has a higher blood ghrelin concentration and reports stronger hunger than after lunch. Explain how this fits ghrelin’s role and why the two readings cannot establish that ghrelin alone caused the change.",
+    markPoints: ["Ghrelin helps stimulate hunger, so the higher concentration coincides with the stronger hunger Jo reported.", "Eating changed other factors too. The two observations cannot isolate the effect of ghrelin."],
+    markNotes: [{accept:["lower ghrelin after lunch means a weaker hunger signal, consistent with the report"],notEnough:["ghrelin breaks down food"]},{accept:["stomach fullness could also affect hunger after eating","two measurements show an association without separating the effects of the meal"],notEnough:["the readings prove ghrelin has no effect"]}],
+    model: "Ghrelin helps stimulate hunger, which fits Jo’s higher level and stronger hunger before lunch. Eating also changes how full the stomach is. The two readings cannot separate the effect of ghrelin from the other effects of the meal.",
+    explain: "Use the direction of the change, then consider what else changed between readings.",
+    misconception: "A hormone concentration measures the signal present. It does not directly measure the strength of the response.", hintCue: "What happened between the two observations?" });
   S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
     "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
     [["Their response to leptin may be reduced; more evidence is needed", ""],

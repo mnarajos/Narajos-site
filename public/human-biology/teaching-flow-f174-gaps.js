@@ -187,7 +187,8 @@
     )),
     input("liver", "The liver in metabolism", [
       "The liver stores glucose as glycogen. When blood glucose falls, glucagon from the pancreas makes the liver break glycogen down and release glucose; insulin has the opposite effect. It stores fat-soluble vitamins (A, D, E and K) and iron. Excess amino acids are deaminated: the amino group is removed and turned into ammonia, then into urea, which the kidneys excrete. The liver makes bile, which is stored in the gall bladder and emulsifies fats in the small intestine. It also breaks down alcohol and many drugs.",
-      "Hormones help control intake and balance. Ghrelin from the stomach increases hunger; leptin from fat tissue reduces appetite. When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."
+      "Ghrelin from the stomach helps signal hunger. Leptin from fat tissue signals energy stores and usually reduces appetite. A blood test measures the amount of a hormone present. It cannot show by itself how strongly a person responded to it.",
+      "When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."
     ], { figures: [fig("f174-deamination-urea", 360, "Excess amino acid, amino group removed, ammonia, urea made in the liver, then excreted in urine by the kidneys.", "Urea is made in the liver and excreted by the kidneys."), fig("f174-adh-feedback", 344, "Blood water potential falls, more ADH is released, the kidneys reabsorb more water, urine is concentrated, and water potential rises back.", "ADH is part of a negative feedback loop.")] }),
     ask("x-urea", mc("x-urea", "Link", "Where is urea made, and from what?", 1,
       "In the liver, from the amino groups of excess amino acids.",
