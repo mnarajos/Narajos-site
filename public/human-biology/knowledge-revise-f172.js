@@ -421,6 +421,10 @@
     type: "written",
     stem: "The alleles A and b are both present in a parent, on different copies of a chromosome. A gamete carries A and b together on one chromosome. Explain how crossing over could account for this.",
     markPoints: ["Homologous chromosomes exchange corresponding sections during meiosis.", "The exchange can bring existing A and b together on one chromosome."],
+    markNotes: [
+      {accept: ["Non-sister chromatids of a homologous pair can exchange matching segments."], notEnough: ["Chromosomes swap. Specify which parts exchange."]},
+      {accept: ["A segment carrying b can join the chromatid carrying A."], notEnough: ["A new allele is made. Both alleles already existed."]}
+    ],
     model: "An exchange between the two gene positions can bring A and b together. Neither allele needs to have changed its DNA sequence.",
     explain: "Distinguish a new pairing of alleles from a new version of either gene.",
     misconception: "A new combination alone is not evidence of a mutation.",
@@ -441,6 +445,10 @@
     type: "written",
     stem: "One generation has 20 copies of an allele among 100 gene copies. The next has 30 among 200. Interpret the change in allele frequency.",
     markPoints: ["The proportion falls from 20% to 15%.", "The allele is less frequent even though its copy count increases."],
+    markNotes: [
+      {accept: ["20/100 is 20%, and 30/200 is 15%."], notEnough: ["There are ten more copies. Account for the number of gene copies sampled."]},
+      {accept: ["Its share falls by five percentage points despite the larger count."], notEnough: ["The allele is more common because 30 exceeds 20."]}
+    ],
     model: "The count increased but the total grew faster. The allele accounts for 20% of the first generation’s gene copies and 15% of the next.",
     explain: "Compare the same quantity in each generation.",
     misconception: "An increase in the number of copies alone does not establish an increase in frequency.",
@@ -450,6 +458,10 @@
     type: "written",
     stem: "In a bird population, beak depth is partly inherited. During repeated droughts, deeper-beaked birds leave more surviving chicks. Explain how this could change the population over generations.",
     markPoints: ["The surviving chicks can inherit alleles contributing to deeper beaks.", "Birds carrying those alleles contribute more offspring, so the alleles may become more frequent."],
+    markNotes: [
+      {accept: ["Offspring can inherit the variants that contribute to beak depth."], notEnough: ["Drought makes chicks develop the beaks they need."]},
+      {accept: ["More descendants carry those variants into subsequent generations."], notEnough: ["The adults survive. Link survival to offspring inheriting the variants."]}
+    ],
     model: "The difference in reproductive success matters because offspring can inherit the alleles. Across generations these alleles may make up a larger share of the population.",
     explain: "Connect differential reproduction to transmission.",
     misconception: "A drought does not give every bird the allele it needs.",
@@ -459,6 +471,10 @@
     type: "written",
     stem: "After a summer outdoors, one person’s skin is darker. Explain why that observation alone is insufficient evidence of evolution.",
     markPoints: ["The observation describes an individual’s phenotype during their lifetime.", "Evolution requires evidence of a change in population allele frequencies across generations."],
+    markNotes: [
+      {accept: ["The colour changed in one person during a single summer."], notEnough: ["The skin looks different. Explain the scale of the observation."]},
+      {accept: ["Compare inherited allele frequencies in a population across generations."], notEnough: ["Check whether the tan persists into winter. That still follows one individual."]}
+    ],
     model: "Tanning is a change in an individual’s skin. It gives no information about the proportion of an allele passed between generations in the population.",
     explain: "Match the claim to the level of the evidence.",
     misconception: "A visible change need not be inherited.",
@@ -468,6 +484,10 @@
     type: "written",
     stem: "Animals carrying allele T survive a cold winter more often. No offspring have been counted. Explain what further evidence would support the claim that selection favours T.",
     markPoints: ["Compare how many surviving offspring carriers and non-carriers contribute.", "Establish that the allele is transmitted so that higher reproductive success can increase its representation."],
+    markNotes: [
+      {accept: ["Compare surviving offspring per carrier with surviving offspring per non-carrier."], notEnough: ["Count adults after winter. Adult survival is already known."]},
+      {accept: ["Check whether offspring inherit T, connecting reproductive success to transmission."], notEnough: ["Assume all offspring of a carrier receive T."]}
+    ],
     model: "Compare reproductive success between the groups and check transmission to offspring. Extra winter survivors might leave no more offspring than the other animals.",
     explain: "Survival can matter through its effect on reproductive success.",
     misconception: "Survival counts alone do not establish which alleles reach the next generation.",
@@ -477,6 +497,10 @@
     type: "written",
     stem: "A rare allele becomes more common in a small population. Assess the claim that this proves it improves survival.",
     markPoints: ["The frequency trend is compatible with selection but does not identify its cause.", "Chance differences in transmission are possible; compare survival or reproductive success in carriers and non-carriers."],
+    markNotes: [
+      {accept: ["A rise in frequency shows a change, but alone gives no survival comparison."], notEnough: ["An increase proves better survival."]},
+      {accept: ["Random inheritance can change frequencies, especially in a small group. Compare outcomes for carriers and non-carriers."], notEnough: ["Chance. Explain what might vary by chance."]}
+    ],
     model: "An increase alone does not show that carriers survived better. Chance can change frequency. Comparing outcomes for carriers and non-carriers would help test the claim.",
     explain: "Separate an observed population change from an explanation for it.",
     misconception: "Rare alleles need not be harmful or beneficial.",
@@ -486,6 +510,10 @@
     type: "written",
     stem: "A heritable fur colour helps mice avoid predators on dark ground. The same colour stands out on pale ground. Explain why the allele need not increase in both places.",
     markPoints: ["Camouflage depends on the background, affecting the chance of surviving predation.", "Differences in survival can change which mice leave offspring, so the reproductive advantage may differ between habitats."],
+    markNotes: [
+      {accept: ["The same fur is harder to see on dark ground and easier to see on pale ground."], notEnough: ["It is a good allele. Specify the surroundings."]},
+      {accept: ["If predators catch more visible mice before they breed, fewer of their alleles reach the next generation."], notEnough: ["Mice change fur colour when they move. The question concerns an inherited difference."]}
+    ],
     model: "Dark fur may help mice survive and reproduce on dark ground. If it makes them easier to spot on pale ground, the same allele may confer no advantage there.",
     explain: "An allele’s effect on reproductive success can depend on the environment.",
     misconception: "An allele that is favourable in one habitat need not spread everywhere.",
