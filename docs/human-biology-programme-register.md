@@ -1,8 +1,10 @@
-# F170/F171 programme coordination register
+# Human Biology programme coordination register
 
-## Learn and Revise lesson coverage after release `e6ac4335`
+## Released Learn and Revise coverage
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
+
+**F171 production evidence at `e1a7fd34`.** Chromium followed all 54 Learn → Revise links. The released ledger explicitly named an eligible question on a linked route for 117 of 148 rows. Existing PR citations matched live questions for another 25 rows. Two further checks found a written PKD physiology and daily-life pair (1.2.1-r10) and a matching item for recognising case–control design (5.2-r04). The latter does not test independent selection of controls. The remaining four rows under this exact-ID check are 1.3.1-r04, 1.3.2-r09/r11 and 2.1-r04. Relevant questions may still cover part of those rows; #1892 and #1943 contain fuller evidence to verify after deployment. The earlier 148/148 figure below refers to the **combined candidate build**.
 
 Chromium followed the visible Revise link on all 219 Learn pages on production and in the combined local build. It counted the opening question queue, or the numbered questions for the standalone membrane-components activity. The earlier engine-only count missed that standalone link and overstated production coverage by one.
 
