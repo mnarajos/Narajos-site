@@ -136,7 +136,7 @@ window.OcrLipidsCopy = {
         "hints": [
           "Energy = 30 × 39. Mass of carbohydrate = energy ÷ 17. Then subtract 30."
         ],
-        "correct": "30 × 39 = 1,170 kJ; ⟦1,170|17⟧ = 68.8 g of carbohydrate; 68.8 − 30 = 38.8, so about 39 g more.",
+        "correct": "30 × 39 = 1,170 kJ; Mass of carbohydrate needed: ⟦1,170|17⟧ = 68.8 g. Extra mass: 68.8 − 30 = 38.8 g. That is about 39 g more.",
         "retry": "Find the energy first, then the mass of carbohydrate, then the difference.",
         "model": "About 39 g more.",
         "next": "li-why"

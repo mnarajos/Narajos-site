@@ -22,7 +22,9 @@ for(const task of review.family.tasks){if(task.options)assert.equal(new Set(task
 const taskFields=[['options'],['prompt','options'],['prompt','points']];for(let i=0;i<source.teachingFamily.tasks.length;i++)unchangedExcept(source.teachingFamily.tasks[i],review.family.tasks[i],taskFields[i],`Practice task ${i+1} lost source fields`);
 const originals=[...source.revise,...source.photoQuestions];assert.equal(review.questions.length,originals.length);assert.equal(review.questionEvidence.length,originals.length);
 review.questionEvidence.forEach((item,i)=>{assert.equal(item.sourceIndex,i+1);assert.match(item.evidence,/OCR H420/);});
-const changed={3:['fb'],4:['pairs','why'],8:['text'],6:['q','setOk','opts2'],7:['why'],9:['q','cards','opts','opts2','hint','why'],10:['pairs','why'],12:['q','fb','why'],13:['q','opts','fb'],14:['q','opts','fb','why'],15:['q','fb'],16:['q','why'],17:['marks'],18:['q','why']};
+const changed={1:['opts','fb'],3:['fb'],4:['pairs','why'],8:['text'],6:['q','setOk','opts2'],7:['why'],9:['q','cards','opts','opts2','hint','why'],10:['pairs','why'],12:['q','fb','why'],13:['q','opts','fb'],14:['q','opts','fb','why'],15:['q','fb'],16:['q','why'],17:['marks'],18:['q','why']};
+assert.equal(review.questions[0].opts[3],'Contains the cell’s genetic material');
+assert.equal(review.questions[0].fb.length,review.questions[0].opts.length);
 assert.equal(review.questions[2].fb[2],'A fixed pattern would not describe fluid movement.');
 assert.match(review.questions[12].q,/likely effect/);
 assert.match(review.questions[12].opts[0],/^Likely higher/);

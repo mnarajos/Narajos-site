@@ -36,7 +36,13 @@
         "Fertilisation"
       ],
       "a": 0,
-      "why": "In animals, meiosis produces haploid nuclei. Mitosis followed by cytokinesis produces cells for growth and repair."
+      "why": "In animals, meiosis produces haploid nuclei. Mitosis followed by cytokinesis produces cells for growth and repair.",
+      "fb": [
+        null,
+        "Mitosis is involved in growth and tissue repair; it does not normally produce human gametes.",
+        "Binary fission is cell division in prokaryotes; it does not produce human gametes.",
+        "Fertilisation is the fusion of gametes; it is not a type of cell division."
+      ]
     },
     {
       "t": "sort",

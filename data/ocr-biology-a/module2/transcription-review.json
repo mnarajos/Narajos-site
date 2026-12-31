@@ -30,7 +30,13 @@
         "A glucose molecule"
       ],
       "a": 0,
-      "why": "An mRNA copy carries the coding information from the nucleus to ribosomes."
+      "why": "An mRNA copy carries the coding information from the nucleus to ribosomes.",
+      "fb": [
+        null,
+        "Proteins are made from amino acids; they do not carry a copy of a gene’s base sequence to the site of translation.",
+        "A chromosome contains DNA and associated proteins; a whole chromosome is not normally exported from the nucleus.",
+        "Glucose is a monosaccharide used as a respiratory substrate; it does not carry a copy of a gene’s code."
+      ]
     },
     {
       "t": "order",

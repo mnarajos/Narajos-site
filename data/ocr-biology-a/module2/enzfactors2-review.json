@@ -38,7 +38,13 @@
       "a": 0,
       "why": "Sufficiently high temperatures can disrupt interactions that maintain an enzyme’s shape, changing its active site and denaturing it.",
       "hintPrompt": "Think about the interactions that maintain an active site’s shape. How could very high temperature affect substrate binding?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "An enzyme is not used up in the reaction it catalyses.",
+        "High temperatures can change an enzyme’s tertiary structure and active site.",
+        "A substrate is a molecule an enzyme acts on."
+      ]
     },
     {
       "t": "mcq",

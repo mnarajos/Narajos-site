@@ -36,7 +36,13 @@
       "a": 0,
       "why": "Plants store starch. Animals store glycogen. Plant cell walls are made of cellulose.",
       "hintPrompt": "Recall the substance detected by iodine in a leaf tested after photosynthesis.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Glycogen is a storage polysaccharide in animals and fungi.",
+        "Protein is not a carbohydrate.",
+        "Lactose is a disaccharide, not a plant storage polysaccharide."
+      ]
     },
     {
       "t": "mcq",

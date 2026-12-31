@@ -36,7 +36,13 @@
         "It has a different number of chromosomes from other body cells"
       ],
       "a": 0,
-      "why": "Stem cells are undifferentiated: they can divide and differentiate into other cell types."
+      "why": "Stem cells are undifferentiated: they can divide and differentiate into other cell types.",
+      "fb": [
+        null,
+        "Producing only the same cell type describes a more limited range.",
+        "Nucleus size alone does not establish whether a cell can differentiate.",
+        "Chromosome number does not define a stem cell; stem cells and other body cells generally have the same number."
+      ]
     },
     {
       "t": "match",

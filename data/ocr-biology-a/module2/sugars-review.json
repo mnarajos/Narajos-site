@@ -40,7 +40,13 @@
       "a": 0,
       "why": "Glucose is a simple sugar. At A-level, single sugars like glucose are called monosaccharides.",
       "hintPrompt": "Recall the food molecule named in the word equation for respiration.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Starch is a polysaccharide, made from many sugar units.",
+        "Protein is made from amino acids.",
+        "Fat is a lipid."
+      ]
     },
     {
       "t": "match",

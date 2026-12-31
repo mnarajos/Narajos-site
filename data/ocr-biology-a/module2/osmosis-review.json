@@ -35,7 +35,13 @@
         "Oxygen"
       ],
       "a": 0,
-      "why": "Osmosis is the movement of water through a partially permeable membrane."
+      "why": "Osmosis is the movement of water through a partially permeable membrane.",
+      "fb": [
+        null,
+        "Glucose is a solute that can cross membranes; its movement is not osmosis.",
+        "Salt contains ions that can cross membranes; their movement is not osmosis.",
+        "Oxygen can move across membranes by diffusion; that movement is not osmosis."
+      ]
     },
     {
       "t": "mcq",

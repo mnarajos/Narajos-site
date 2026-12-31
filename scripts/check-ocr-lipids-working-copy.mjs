@@ -8,7 +8,11 @@ assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 const photoQuestions=structuredClone(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length));photoQuestions[0].hint=source.photoQuestions[0].hint;photoQuestions[0].why=source.photoQuestions[0].why;assert.deepEqual(photoQuestions,source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
-assert.deepEqual(draft.challenge,source.challenge);
+// The worked calculation is clarified in the OCR copy; retain the source snapshot.
+const comparableChallenge=structuredClone(draft.challenge);
+assert.match(comparableChallenge.tasks['li-energy'].correct,/Extra mass: 68\.8 − 30 = 38\.8 g/);
+comparableChallenge.tasks['li-energy'].correct=source.challenge.tasks['li-energy'].correct;
+assert.deepEqual(comparableChallenge,source.challenge);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 
 assert.ok(draft.remaining.length);

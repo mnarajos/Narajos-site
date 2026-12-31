@@ -35,7 +35,13 @@
       "a": 0,
       "why": "Starch is made of many glucose molecules. At A-level, the small units are called monomers and the large molecule is a polymer.",
       "hintPrompt": "Recall the products of starch digestion, rather than a molecule involved in digesting it.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Amino acids are the monomers of proteins.",
+        "Fatty acids are components of triglycerides.",
+        "Water is used in hydrolysis, but is not a monomer of starch."
+      ]
     },
     {
       "t": "mcq",
