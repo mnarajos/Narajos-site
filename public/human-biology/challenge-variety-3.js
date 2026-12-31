@@ -323,14 +323,14 @@ var additions=[
  hintCue:"Divide the part by the whole, then multiply by 100."
 },
 {
- id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"stretch",
- register:"2.1-r04",cras:"Abstractness and Strategy: judge what evidence can and cannot show about a cause.",
- stem:"A bacterium is found in a patient with a disease. Explain why this alone does not prove the bacterium causes the disease.",
- markPoints:["The bacterium might be harmless or present in healthy people too.","To show it causes the disease it should be found in every case and grown in pure culture.","It should then cause the disease when given to a healthy host and be recovered from that host."],
- model:"The bacterium might be harmless or also be found in healthy people. To show it causes the disease, it must be found in every case, grown in pure culture, cause the disease in a healthy host and be recovered again.",
- explain:"Finding an organism is correlation. Koch's postulates set out steps that show it causes the disease, but they have limits, for example some pathogens cannot be grown in culture.",
- misconception:"Finding a microbe in a patient does not prove it is the cause of the illness.",
- hintCue:"Could the same bacterium be present in people who are not ill?"
+ id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"apply",
+ register:"2.1-r04",tariff:3,listGroup:"sentences",listTitle:"Interpreting a finding in healthy people",tariffNote:"One mark for each part of the interpretation.",
+ stem:"A historical report describes the same bacterium in people with a disease and in healthy volunteers. Explain how the healthy volunteers’ results limit what can be concluded about the cause.",
+ markPoints:["Healthy volunteers can carry the bacterium without showing the disease.","Its presence alone therefore cannot distinguish illness from healthy carriage.","It could still contribute to illness in some people; the report alone leaves that question open."],
+ model:"Some healthy people carried the bacterium. Its presence in a patient therefore cannot by itself establish that it caused their illness. The finding also leaves open a role in people who do become ill.",
+ explain:"Healthy carriage limits a strict reading of Koch’s postulates. This observation alone neither confirms nor rules out a causal role.",
+ misconception:"Finding the bacterium in someone healthy does not show that it can never contribute to illness.",
+ hintCue:"What differs between the two groups despite the shared finding?"
 },
 
 /* ---------- F171 2.2 Management ---------- */

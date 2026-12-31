@@ -554,9 +554,9 @@ var notes={
  [["hair follicle cells divide rapidly", "cells lining the gut also divide quickly"],["healthy cells are damaged too"]],
  [["damage to hair follicle cells causes hair loss", "damage to gut lining cells causes nausea"],["side effects happen"]]],
 "var3-f171-koch-limit":[
- [["the bacterium might be harmless", "it may also be present in healthy people"],["it might not be the cause"]],
- [["it must be found in every case of the disease", "it must be grown in pure culture"],["it must be tested more"]],
- [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
+ [["Healthy carriage is possible."], ["All carriers must be ill."]],
+ [["The same observation in both groups is insufficient evidence of the cause."], ["Finding it in one patient proves the cause."]],
+ [["It may still matter in some patients."], ["It must be harmless to everyone."]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
  [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
@@ -593,10 +593,10 @@ var notes={
  [["eating wild watercress shows possible exposure only", "it does not prove infection"],["the watercress caused it"]],
  [["eggs in a faeces sample would confirm it", "a blood test for the infection would help confirm it"],["do more tests"]]],
 "var-f171-hydatid-scan":[
- [["a fluid-filled cyst seen on a scan is a sign that matches cysts formed by tapeworm larvae"],["the scan shows disease"]],
- [["working with sheep and farm dogs increases exposure to tapeworm eggs", "the farmer's work is a possible source"],["he works with animals"]],
- [["cysts grow slowly and may cause no symptoms for years", "feeling well does not rule it out"],["he feels fine so it is not serious"]],
- [["other cysts look similar", "a blood test or further imaging is needed to confirm"],["more tests are needed (with no reason)"]]],
+ [["The scan finding is consistent with a hydatid cyst."], ["The scan proves the diagnosis."]],
+ [["The occupation gives no individual history of contact."], ["All sheep farmers work with dogs."]],
+ [["A person can have a cyst without feeling unwell."], ["Feeling well excludes disease."]],
+ [["Other causes could give the same appearance."], ["Do more tests, without saying why."]]],
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],
