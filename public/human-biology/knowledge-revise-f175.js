@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a2-obstetrician" ? {catchup: "2.2.careplan"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -401,6 +402,45 @@
     "From about which time after fertilisation is the developing baby called a fetus?",
     [["From week 9", ""], ["From day 1", "At day 1 there is a zygote."], ["From week 2", "At week 2 implantation is finishing."], ["From week 30", "The fetal stage starts long before this."]],
     "The embryo stage lasts to the end of week 8.", "When does the embryo stage end?");
+  const careLesson = "2.2.careplan";
+  function careResponse(id, step, stem, point, secondPoint, model, misconception, hintCue) {
+    X("care-" + id, "2.2", "apply", "produce", "f175/" + careLesson + "#" + step, "C:M R:M A:M S:M", {
+      catchup: careLesson, type: "written", stem, markPoints: [point, secondPoint],
+      markNotes: [{accept: [point], notEnough: [misconception]}, {accept: [secondPoint], notEnough: []}],
+      model, explain: model, misconception, hintCue
+    });
+  }
+  careResponse("history", "parts", "A booking record mentions diabetes in an earlier pregnancy. Explain why the midwife keeps this information even when the patient feels well.",
+    "Previous gestational diabetes raises the risk of it recurring.", "History helps the team decide which checks to discuss even before symptoms appear.",
+    "Earlier gestational diabetes raises the chance of it happening again. The team can discuss appropriate testing during this pregnancy.", "The history proves diabetes has returned.", "How can a previous condition inform the next check?");
+  careResponse("scan", "people", "One scan estimates fetal size. Explain what a later scan could add to a discussion about growth.",
+    "One measurement estimates size at one point in time.", "The team can assess growth between the scans.",
+    "The first estimate describes size at one time. A later measurement allows the team to assess change over the interval.", "A single scan measures growth rate.", "How many time points are needed for a change?");
+  careResponse("language", "people", "A leaflet says ‘monitor fetal growth’. Describe how a midwife could explain this phrase and check that the explanation was clear.",
+    "Use everyday language to explain that the team is checking how the baby grows.", "Ask the patient to explain what they understand the scan will show.",
+    "The midwife could say, ‘We will check how your baby is growing.’ Asking the patient to describe the purpose in their own words can reveal anything that needs explaining again.", "Hand over the leaflet again.", "How could the midwife find out what the patient understood?");
+  careResponse("access", "people", "An extra visit could detect a change earlier. The patient says the visit means losing a shift at work. Discuss the benefit and the personal cost in this example.",
+    "Earlier detection can allow earlier follow-up.", "Losing a shift could reduce the patient’s income.",
+    "An earlier check may reveal a change that needs follow-up. Missing a shift could reduce income. Discussing appointment times could help the patient weigh the options.", "More appointments are always better.", "What might change for the patient outside the clinic?");
+  careResponse("choice", "people", "A patient is worried about an offered test. Explain how the team can support a decision before asking for consent.",
+    "The discussion covers the purpose, possible benefits and risks.", "Invite questions and give the patient the opportunity to decide.",
+    "Explain what the test could show and any relevant risks or discomfort. Give the patient time for questions and a choice about proceeding.", "Booking a test means the patient has agreed.", "What information does the patient need to choose?");
+  careResponse("classes", "parts", "Describe one way an antenatal class and a clinical investigation could help a patient in different ways.",
+    "A class provides preparation or support, such as learning what to expect during birth.", "An investigation provides information about health, such as a scan showing fetal size.",
+    "A class can prepare someone for birth and give them a chance to ask questions. An investigation such as an ultrasound scan provides information about the pregnancy.", "A class diagnoses complications.", "What is the purpose of each activity?");
+  careResponse("referral", "people", "A midwife refers a patient to an obstetrician after repeated high blood pressure readings. Explain what the referral adds to routine care.",
+    "The high readings raise concern and need specialist assessment.", "An obstetrician can consider further tests or management alongside routine care.",
+    "Repeated high readings need assessment. The obstetrician can review the findings and discuss further investigations alongside routine midwifery care.", "Referral alone confirms pre-eclampsia.", "What is the difference between assessing a risk and confirming a diagnosis?");
+  X("care-effects", "2.2", "core", "complete", "f175/2.2.careplan#people", "C:M R:M A:L S:L", {
+    catchup: careLesson, type: "sort", stem: "Classify the main effect described in each example.", groups: ["Physical", "Psychological", "Practical"],
+    rows: [["Soreness after a blood sample",0],["Worry while waiting for results",1],["Rearranging childcare for a visit",2],["Reassurance after discussing a result",1]],
+    model: "Soreness is physical. Worry and reassurance concern feelings. Childcare arrangements are practical.",
+    explain: "Classify the particular effect described. A single investigation can have several different effects.", misconception: "Every effect of a blood test is physical.", hintCue: "Does the example describe the body, a feeling or a practical arrangement?" });
+  X("care-roles", "2.2", "core", "complete", "f175/2.2.careplan#people", "C:M R:M A:L S:L", {
+    catchup: careLesson, type: "sort", stem: "Match each activity to the professional carrying out that role.", groups: ["Midwife","Sonographer","Obstetrician"],
+    rows: [["Leading routine antenatal checks in a low-risk pregnancy",0],["Recording the history at a routine booking visit",0],["Obtaining ultrasound images at the scan appointment",1],["Providing specialist medical assessment of a pregnancy complication",2]],
+    model: "The midwife leads routine midwifery care. A sonographer obtains scan images. An obstetrician provides specialist medical assessment.",
+    explain: "The team combines routine support, imaging and specialist medical care.", misconception: "Every antenatal appointment requires an obstetrician.", hintCue: "Which activity involves imaging?" });
   S("a2-obstetrician", "2.2", "core", "produce", "f175/2.2.careplan#people", "C:M R:M A:M S:M",
     "Which professional is a doctor specialising in higher-risk pregnancy?",
     [["Obstetrician", ""], ["Sonographer", "A sonographer carries out scans."], ["Health visitor", "A health visitor supports young families."], ["Embryologist", "An embryologist works in a fertility laboratory."]],

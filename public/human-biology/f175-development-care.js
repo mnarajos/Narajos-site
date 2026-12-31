@@ -45,7 +45,7 @@
       choice(kit, "history-why", "Why does a care plan start with the medical history?", "It shows risks that change care.",
         [["It replaces the need for tests.", "History guides which tests are needed; it does not replace them."], ["It fixes the date of the birth.", "History does not fix when a baby is born."], ["It lists the staff on duty.", "A medical history is about the patient, not the staff."]],
         "Past illness and pregnancies show who may need extra checks.", "What could an earlier condition mean for this pregnancy?", "Revisit the parts of the plan."),
-      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1]], photos: () => [image("ultrasound-scan-room",
+      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1], "For example, a growth scan can show how the fetus has grown since an earlier measurement. Waiting for results may cause worry, and an extra visit may mean time away from work. Explain the purpose in everyday language, invite questions and check what the patient understood."], photos: () => [image("ultrasound-scan-room",
         "In a dim room, a sonographer in navy scrubs holds an ultrasound probe on the abdomen of a pregnant woman lying back. A monitor shows a grey-blue scan image.",
         "A sonographer carries out an ultrasound scan.")] },
       choice(kit, "who-scan", "Who usually carries out a routine ultrasound scan?", "A sonographer.",
