@@ -266,6 +266,110 @@
      ["To diagnose the baby's sex", "Sex is not found from the mother's history."],
      ["To replace the need for any scans", "History guides care; it does not replace scans."]],
     "The history identifies topics that may need follow-up, such as earlier complications.", "What can earlier pregnancies tell the team?");
+  X("booking-blood-count", "2.1", "core", "produce", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "short",
+      "stem": "Which routine booking blood test measures haemoglobin concentration?",
+      "accepted": [
+          "full blood count",
+          "a full blood count",
+          "FBC",
+          "complete blood count",
+          "CBC"
+      ],
+      "model": "Full blood count.",
+      "explain": "A low haemoglobin concentration prompts assessment for anaemia.",
+      "misconception": "Blood grouping identifies red-cell antigens. It does not measure haemoglobin.",
+      "hintCue": "Name the laboratory test rather than the condition it helps detect."
+  });
+  X("booking-rhesus", "2.1", "core", "produce", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "short",
+      "stem": "Alongside the ABO group, which blood group status is routinely recorded at booking?",
+      "accepted": [
+          "rhesus D",
+          "rhesus D status",
+          "RhD",
+          "Rh D",
+          "rhesus",
+          "rhesus status",
+          "Rh status",
+          "Rh factor",
+          "rhesus factor"
+      ],
+      "model": "Rhesus D status.",
+      "explain": "Knowing whether the patient is RhD negative helps the team plan follow-up for possible incompatibility.",
+      "misconception": "The result describes the patient’s blood group. It does not establish the foetus’s blood group.",
+      "hintCue": "Think of the positive or negative part of a blood group record."
+  });
+  X("booking-bmi", "2.1", "core", "produce", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "short",
+      "stem": "Which index can the midwife calculate from the patient’s height and weight at booking?",
+      "accepted": [
+          "body mass index",
+          "BMI"
+      ],
+      "model": "Body mass index (BMI).",
+      "explain": "Booking BMI contributes to assessment of the patient’s care needs.",
+      "misconception": "These are the patient’s measurements. They cannot measure foetal growth.",
+      "hintCue": "Give the index, not its units."
+  });
+  X("booking-pressure", "2.1", "apply", "transfer", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "written",
+      "stem": "A patient has one blood pressure reading at booking. A student writes that the patient’s blood pressure is rising. What further evidence would support that statement?",
+      "markPoints": [
+          "Comparable readings taken at different times are needed.",
+          "A later reading or series showing an increase relative to the booking reading would support a rise."
+      ],
+      "model": "Repeat the measurement under comparable conditions. A higher later reading compared with the booking value would show an increase between those visits.",
+      "explain": "A single reading gives a starting value. A change needs at least two time points.",
+      "misconception": "Being above a reference value is different from rising over time.",
+      "hintCue": "What comparison does the word rising require?"
+  });
+  X("booking-urine", "2.1", "apply", "transfer", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "written",
+      "stem": "A urine test at booking detects protein. Why does the team follow up this result before drawing a conclusion?",
+      "markPoints": [
+          "Protein in urine is a finding with more than one possible explanation.",
+          "Repeat testing or assessment alongside other findings such as blood pressure helps the team interpret it."
+      ],
+      "model": "The result flags a finding that needs checking. The team can repeat the test and consider blood pressure and other findings before deciding what it means.",
+      "explain": "A screening result guides further assessment.",
+      "misconception": "A single positive urine result cannot identify a specific disorder on its own.",
+      "hintCue": "Distinguish the observation from its possible causes."
+  });
+  X("booking-family", "2.1", "apply", "transfer", "f175/2.1#personal-needs", "C:M R:M A:M S:M", {
+      "type": "written",
+      "stem": "The baby’s biological father has a family history of an inherited disorder. Why record it even though the pregnant patient has no affected relatives?",
+      "markPoints": [
+          "A child inherits alleles from both biological parents.",
+          "This history can guide discussion or further assessment of risk. It cannot establish whether the foetus is affected."
+      ],
+      "model": "The father can pass on an allele, so his family history contributes to the risk assessment. The family history alone cannot determine which alleles this foetus inherited.",
+      "explain": "A family history provides a reason to investigate.",
+      "misconception": "An unaffected maternal family does not exclude inheritance from the father.",
+      "hintCue": "Think about the source of the child’s alleles."
+  });
+  X("booking-privacy", "2.1", "apply", "transfer", "f175/2.1#personal-needs", "C:M R:M A:M S:M", {
+    type: "written", stem: "A patient comes to booking with their partner. Explain why the midwife offers time alone with the patient and how that conversation could inform the care plan.",
+    markPoints: ["Privacy can help the patient raise a sensitive concern, such as feeling unsafe at home.", "The team can discuss support or safeguarding appropriate to the concern. Other reasoned examples are valid."],
+    model: "A patient may feel unable to talk about safety at home while their partner is present. In private they can raise a concern, and the midwife can explain the support and safeguarding options.",
+    explain: "Connect the reason for privacy to a practical consequence for this patient’s care.",
+    misconception: "Offering privacy is appropriate even when nobody has disclosed a problem.",
+    hintCue: "Think about what could affect the patient’s willingness to speak openly." });
+  X("booking-infection", "2.1", "core", "produce", "f175/2.1#booking-tests", "C:M R:M A:M S:M", {
+      "type": "short",
+      "stem": "The routine antenatal infection screen includes HIV and syphilis. Which hepatitis virus is also included?",
+      "accepted": [
+          "hepatitis B",
+          "hepatitis B virus",
+          "HBV",
+          "B",
+          "hep B"
+      ],
+      "model": "Hepatitis B virus.",
+      "explain": "Identifying infection allows appropriate follow-up and care to reduce transmission to the baby.",
+      "misconception": "Different hepatitis viruses are distinct infections. The routine antenatal screen includes hepatitis B.",
+      "hintCue": "Give the type of hepatitis."
+  });
   S("a3-weight", "3.2", "apply", "produce", "f175/a3#causes", "C:M R:M A:M S:M",
     "An athlete with very low body fat has stopped having periods. Which explanation fits?",
     [["Low body weight can stop ovulation", ""],
