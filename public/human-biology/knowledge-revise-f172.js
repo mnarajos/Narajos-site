@@ -433,7 +433,7 @@
     tolerance: 0.001,
     answerUnit: "%",
     model: "15%",
-    explain: "There are 60 × 2 = 120 gene copies. The percentage is 18 ÷ 120 × 100 = 15%.",
+    explain: "There are 60 × 2 = 120 gene copies. The percentage is 18 ÷ 120 × 100% = 15%.",
     misconception: "Dividing by 60 counts people in the denominator, but the numerator counts gene copies.",
     hintCue: "How many copies of this gene are present altogether?"
   });
