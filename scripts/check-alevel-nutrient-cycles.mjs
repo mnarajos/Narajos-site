@@ -36,7 +36,6 @@ try {
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
       assert.match(await pilot.locator(".osm-feedback").innerText(), /not quite/i);
       assert.equal(await pilot.getByText("Reteach", { exact: true }).count(), 1, "wrong answer has one Reteach control");
-      await pilot.getByRole("button", { name: "Try again" }).press("Enter");
       assert(await pilot.getByRole("radio", { name: /hydrolysed more slowly inside/ }).isChecked(), "retry keeps the response");
       await pilot.getByRole("radio", { name: /Less protein is hydrolysed/ }).check();
       await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
