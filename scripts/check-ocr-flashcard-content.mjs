@@ -44,7 +44,7 @@ for (const item of later.cards) {
   vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
   const lesson = entries.find(term => term.id === item.lessonId);
   assert(lesson && lesson.term.toLowerCase() === item.answer, `${item.answer}: source lesson term`);
-  assert.match(item.evidence, /^OCR H420 specification [456]\./);
+  assert.match(item.evidence, /^OCR H420 specification [3456]\./);
   let expected;
   if (item.kind === 'copied') {
     const split = item.sourceCard.lastIndexOf('-');
