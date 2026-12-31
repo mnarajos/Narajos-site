@@ -26,7 +26,7 @@ try{
   await page.waitForSelector('#lesson .osm-task');assert.match(await page.locator('#lesson').innerText(),/antigen/i);
   await page.goto(base+'/ocr-biology-a/module4/phagocytosis/');await page.getByRole('button',{name:/^Revise/}).click();
   await page.waitForURL(url=>url.pathname==='/ocr-biology-a/module4/phagocytosis/revise/'&&url.searchParams.get('lesson')==='phagocytosis');await page.waitForSelector('#qf',{timeout:45000});
-  assert.match(await page.locator('.ocr-prototype-head').innerText(),/Antigens and phagocytosis.*In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module4/phagocytosis/');
+  assert.match(await page.locator('.ocr-prototype-head').innerText(),/Antigens and phagocytosis[\s\S]*In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module4/phagocytosis/');
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:RP4|AQA)\b/);
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');
   assert(await page.evaluate(()=>localStorage.getItem('narajos.ocr-a.biology.module4.phagocytosis.learn.v1')),'Phagocytosis Learn progress should have its own lesson-specific key');

@@ -25,11 +25,23 @@
     };
     if (!place()) document.addEventListener('DOMContentLoaded', place, {once: true});
   };
-  window.OcrCourse = {buildHeader, icon: svg};
+  const MODULES = {2: 'Foundations', 3: 'Exchange and transport', 4: 'Biodiversity and disease', 5: 'Communication and energy', 6: 'Genetics and ecosystems'};
+  window.OcrCourse = {buildHeader, icon: svg, modules: MODULES};
   const main = document.querySelector('main');
   const nav = main && main.querySelector('nav.ocr-routes');
   const header = document.querySelector('body > header');
-  if (!nav || !header) return;
+  if (!main || !header) return;
+  if (!nav) {
+    /* An activity linked from a lesson: the same header, a way back, then its title. Its own task engine makes the routes. */
+    const line = main.querySelector('p.course'), back = line && line.previousElementSibling, note = line && line.nextElementSibling;
+    if (!back || !back.matches('p') || !back.querySelector('a')) return;
+    document.body.classList.add('ocr-screen', 'ocr-activity');
+    buildHeader(header);
+    back.classList.add('ocr-back');
+    if (note && note.textContent.trim() === 'In development') { note.classList.add('ocr-status'); note.textContent = 'Lesson in development'; main.querySelector('h1').after(note); }
+    main.querySelectorAll('a').forEach(link => { link.innerHTML = link.innerHTML.replace(' · In development', '<span class="ocr-sr"> · In development</span>'); });
+    return;
+  }
   document.body.classList.add('ocr-screen');
 
   buildHeader(header);
@@ -38,7 +50,6 @@
   const course = main.querySelector('p.course');
   const status = course && course.nextElementSibling;
   /* Back goes to the module's list of lessons, as AQA goes back to its topic. */
-  const MODULES = {2: 'Foundations', 3: 'Exchange and transport', 4: 'Biodiversity and disease', 5: 'Communication and energy', 6: 'Genetics and ecosystems'};
   const number = (location.pathname.match(/\/module(\d)\//) || [0, 2])[1];
   course.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="/ocr-biology-a/#module-' + number + '">\u2190 Module ' + number + ': ' + MODULES[number] + '</a></p>');
   if (status && status.textContent.trim() === 'In development') status.classList.add('ocr-status');

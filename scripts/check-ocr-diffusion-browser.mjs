@@ -19,7 +19,7 @@ try{
   await page.waitForSelector('#lesson .osm-task');assert.match(await page.locator('#lesson').innerText(),/diffus/i);
   await page.goto(base+'/ocr-biology-a/module2/diffusion/');await page.getByRole('button',{name:/^Revise/}).click();
   await page.waitForURL(url=>url.pathname==='/ocr-biology-a/cells/revise/'&&url.searchParams.get('lesson')==='diffusion');await page.waitForSelector('#qf',{timeout:45000});
-  assert.match(await page.locator('.ocr-prototype-head').innerText(),/Diffusion.*In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/diffusion/');
+  assert.match(await page.locator('.ocr-prototype-head').innerText(),/Diffusion[\s\S]*In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/diffusion/');
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:RP4|AQA)\b/);
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);

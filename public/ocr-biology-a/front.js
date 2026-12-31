@@ -30,6 +30,9 @@
     ['Qualitative testing', [['Biochemical tests', 'module2/tests/'], ['DNA extraction', 'module2/nucleic/extraction/']]],
   ];
 
+  /* The Flashcards icon on AQA's topic pages (alevel/lesson-hub.js). */
+  const FLASH_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3.5" width="13" height="13" rx="2" fill="#f2c94c"/><rect x="3.5" y="7.5" width="13" height="13" rx="2" fill="var(--icon-paper)"/><path d="M7 12h6M7 15.5h3.5"/></svg>';
+
   const names = modules.map(module => module.querySelector('h2').textContent.split(': '));
   const card = index => {
     const [code, name] = names[index], ready = READY.includes(modules[index].id);
@@ -59,12 +62,12 @@
     module.classList.add('ocr-m' + (index + 1));
     const heading = document.createElement('h1');
     heading.tabIndex = -1;
-    heading.innerHTML = '<span class="ocr-code">' + code + '</span> ' + name;
+    heading.innerHTML = '<span class="ocr-code">' + code + ':</span> ' + name;
     title.replaceWith(heading);
     heading.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="#">← OCR A course</a></p>');
     const papers = PAPERS.filter(paper => paper[3].includes(index + 1)).map(paper => paper[1]);
     heading.insertAdjacentHTML('afterend', '<p class="ocr-note">' + papers.join(', ').replace(/, ([^,]*)$/, ' and $1') + '</p>' +
-      (READY.includes(module.id) ? '<p><a class="ocr-pill" href="/ocr-biology-a/flashcards/">Flashcards</a></p>' : '<p class="ocr-note">More lessons are coming soon.</p>'));
+      (READY.includes(module.id) ? '<p><a class="ocr-pill" href="/ocr-biology-a/flashcards/">' + FLASH_ICON + 'Flashcards</a></p>' : '<p class="ocr-note">More lessons are coming soon.</p>'));
     module.querySelectorAll('.lesson-list li').forEach(item => {
       const link = item.querySelector('a'), path = link.getAttribute('href');
       item.querySelector('.status')?.classList.add('ocr-sr');
@@ -78,6 +81,31 @@
         keywords: item.closest('.course-topic').querySelector('h3').textContent, actions: [['Learn', path], ['Revise', revise]]});
     });
     module.querySelectorAll('.course-topic > p.status').forEach(status => { if (status.previousElementSibling.matches('.lesson-list')) status.remove(); else status.textContent = 'Coming soon'; });
+  });
+
+  /* Parts of the module: headings one level under the title, and a "Jump to" list as on AQA. */
+  modules.forEach(module => {
+    const parts = [...module.querySelectorAll('.course-topic h3')].map(old => {
+      const part = document.createElement('h2');
+      part.innerHTML = old.innerHTML;
+      part.tabIndex = -1;
+      old.replaceWith(part);
+      return part;
+    });
+    if (parts.length < 3) return;
+    const jump = document.createElement('details');
+    jump.className = 'ocr-jump';
+    jump.innerHTML = '<summary>Jump to\u2026</summary><ul>' + parts.map(part => '<li><a href="#' + module.id + '">' + part.innerHTML + '</a></li>').join('') + '</ul>';
+    jump.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      const part = parts[[...jump.querySelectorAll('a')].indexOf(link)];
+      jump.open = false;
+      part.scrollIntoView();
+      part.focus({preventScroll: true});
+    });
+    parts[0].closest('.course-topic').before(jump);
   });
 
   const practicals = screen('practicals', '<h1 tabindex="-1">Practicals</h1>' + PRACTICALS.map(([group, items]) =>

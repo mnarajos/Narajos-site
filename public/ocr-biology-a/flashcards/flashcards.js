@@ -5,7 +5,8 @@
   const cards = data.cards || {};
   const groups = data.groups || [];
   const main = document.getElementById('main');
-  const back = '<p class="crumb"><a href="/ocr-biology-a/">\u2190 OCR A Biology</a></p>';
+  window.OcrCourse?.buildHeader(document.querySelector('body > header'));
+  const back = '<p class="crumb"><a href="/ocr-biology-a/">\u2190 OCR A course</a></p>';
   if (!Object.values(cards).some(deck => deck.length)) {
     main.insertAdjacentHTML('afterbegin', back);
     return;
