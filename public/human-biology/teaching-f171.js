@@ -582,7 +582,7 @@
   };
   comparison("digestive", "Crohn’s disease and hiatus hernia",
     "The small intestine absorbs nutrients through its lining. At the stomach entrance a barrier normally limits reflux into the oesophagus.",
-    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea, pain and fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
+    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea and pain. Urgency at night may interrupt sleep and contribute to daytime fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
      "In a sliding hiatus hernia the upper stomach and its junction with the oesophagus move through the diaphragm. Reflux can cause heartburn or a sour taste. Some hernias cause no symptoms."],
     "Urgent bowel movements may interrupt travel or work. Families may adjust meals or journeys, and flare-ups may require treatment and time away from school.",
     ["After a meal someone reports burning behind the breastbone. Backflow can expose the oesophageal lining to acidic stomach contents.",

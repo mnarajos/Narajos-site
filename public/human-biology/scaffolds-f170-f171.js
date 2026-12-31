@@ -10,6 +10,7 @@ window.KeystoneHumanScaffolds={
  "f170-capillary-damage-case":{"frame": ["A thicker wall means that the diffusion distance …", "So oxygen and glucose …", "The muscle cells therefore …"], "hints": ["Which substances must cross the capillary wall to reach a muscle cell?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},
  "f170-liver-canaliculi-block":{"frame": ["Bile cannot reach the …, so …", "Bile builds up in …, so …"], "hints": ["Think about digestion first, then about what happens behind the blockage."]},
+ "lp-f171-ms-ra-hands":{"frame":["Nia may find it difficult because …","In Jo’s hand …"],"hints":["Which structures carry the signals for Nia’s hand movements?","What effect could swollen joints have on bending the fingers?"]},
  "lp-f171-melanoma-spread":{"frame":["Cells from the skin tumour could …","When Sam climbs the stairs …"],"hints":["How could cells reach a distant organ?","How does the demand for oxygen change as muscles work harder?"]},
  "lp-f171-controls-source":{"frame":["I would recruit …","I would select them this way because …"],"hints":["Where were the cases found?","Which information is the study comparing?"]},
  "lp-f171-recall-history":{"frame":["The longer interview may …","As a result, the link could appear …"],"hints":["Which method invites more detail?","How would under-reporting in one group affect the comparison?"]},
