@@ -12,8 +12,9 @@ async function answer(page,q,right){
  for(let i=0;i<q.parts.length;i++){const p=q.parts[i],box=`[data-k="${q.id}.${i}"]`;
   if(p.t==='mcq')await page.check(`${box} input[value="${right?p.a:(p.a+1)%p.opts.length}"]`);
   if(p.t==='multi')for(const v of right?p.a:p.opts.map((_,n)=>n).filter(n=>!p.a.includes(n)).slice(0,p.pick))await page.check(`${box} input[value="${v}"]`);
-  if(p.t==='num')await page.fill(`${box} input`,right?String(p.a):Object.keys(p.slips)[0]);
-  if(p.t==='gap'){const sel=page.locator(`${box} select`);for(let g=0;g<p.a.length;g++)await sel.nth(g).selectOption(right?p.a[g]:p.bank.find(b=>!p.a.includes(b)));}
+  if(p.t==='num')await page.fill(`${box} input`,right?String(p.a):Object.keys(p.slips).find(k=>typeof p.slips[k]==='string'));
+  if(p.t==='word')await page.fill(`${box} input`,right?p.a[0]:'chlorophyll');
+  if(p.t==='gap'){const boxes=page.locator(`${box} input`);for(let g=0;g<p.a.length;g++)await boxes.nth(g).fill(right?p.a[g]:'nitrogen');}
  }
 }
 try{
@@ -33,11 +34,12 @@ try{
     const total=qs.reduce((n,q)=>n+q.parts.reduce((m,p)=>m+(p.marks||1),0),0);assert.equal(total,30,`${id} set ${set.id} ${H?'Higher':'Foundation'} is 30 marks`);
     for(const q of qs){assert(M.lessons.some(l=>l[0]===q.l),`${q.id}: lesson ${q.l} is listed`);assert(q.tip,`${q.id}: has a next-time line`);
      if(!H)assert.notEqual(q.l,'limitht',`${q.id}: Foundation has no Higher-only lesson`);
-     for(const p of q.parts){assert(['recall','practical','calc','graph'].includes(p.skill),`${q.id}: skill`);
+     for(const p of q.parts){assert(['recall','practical','calc','graph','apply'].includes(p.skill),`${q.id}: skill`);
       if(p.t==='mcq'||p.t==='multi'){const right=[].concat(p.a);p.opts.forEach((o,n)=>assert(right.includes(n)?!p.fb[n]:p.fb[n],`${q.id}: "${o}" ${right.includes(n)?'is right, so has no reason':'needs a reason'}`));
        const longest=Math.max(...p.opts.map(o=>o.length));if(p.t==='mcq'&&p.opts[p.a].length===longest&&longest>24)assert(p.opts.some((o,n)=>n!==p.a&&o.length>=longest-10),`${q.id}: the right answer does not stand out by length`);}
       if(p.t==='num'){assert(p.work&&Object.keys(p.slips).length,`${q.id}: working and slips`);assert(!(String(p.a) in p.slips),`${q.id}: the answer is not a slip`);}
-      if(p.t==='gap'){p.a.forEach(a=>assert(p.bank.includes(a),`${q.id}: ${a} is in the word list`));assert.equal((p.text.match(/\[\d\]/g)||[]).length,p.a.length);}
+      if(p.t==='gap'){assert.equal((p.text.match(/\[\d\]/g)||[]).length,p.a.length);assert(p.why,`${q.id}: why`);if(p.link)assert.equal(p.marks,1,`${q.id}: a linked question is one mark`);}
+      if(p.t==='word')assert(p.a.length&&p.why,`${q.id}: accepted answers and a reason`);
      }}
    }
    for(const q of set.q)for(const x of [q,q.f].filter(Boolean)){
@@ -46,10 +48,18 @@ try{
   }
  }
 
+ // Typed words need the right spelling; linked gaps are all or nothing; a named slip can earn part marks.
+ const marks=await page.evaluate(()=>{const g=window.GcseMilestone.create({esc:String,rich:String,say(){},render(){},getTier:()=>'FH'}),q=id=>window.GcseMilestoneData['b4-photo'].sets[0].q.find(x=>x.id===id).parts;
+  const eq=q('a2')[0],cell=q('a10')[0],inv=q('a14')[0],ins=q('a4')[0];
+  return [g._mark(eq,['Water ','glucose','oxygen']),g._mark(eq,['water','oxygen','glucose']),g._mark(eq,['water','glucos','oxygen']),g._mark(eq,['water','glucose','glucose']),
+   g._mark(cell,['cellulose','wall']),g._mark(cell,['cellulose','walls']),g._mark(cell,['cellulose','membrane']),g._mark(cell,['celulose','wall']),
+   g._mark(inv,'100'),g._mark(inv,'100 units'),g._mark(inv,'200'),g._mark(inv,'1600'),g._mark(ins,'Insoluble'),g._mark(ins,'insolible')];});
+ assert.deepEqual(marks,[3,3,2,2, 1,1,0,0, 2,2,1,0, 1,0]);
+
  // Time allowed: 75 minutes for 70 marks, to the nearest minute. 30 marks is 32 minutes; extra time is 8.
  await link.click();
  await page.getByRole('heading',{name:'Milestone: Photosynthesis'}).waitFor();
- assert.match(await page.locator('.ms-facts').innerText(),/30 marks · 16 questions · Higher[\s\S]*32 minutes/);
+ assert.match(await page.locator('.ms-facts').innerText(),/30 marks · 17 questions · Higher[\s\S]*32 minutes/);
  await page.locator('#ms-go').click();
  assert.equal(await page.locator('#ms-clock').innerText(),'32:00');
  assert.equal(await page.locator('#question-help, #hint').count(),0,'no hints in a Milestone');
@@ -64,6 +74,7 @@ try{
   await page.locator('.ms-score').waitFor();
   assert.match(await page.locator('.ms-score').innerText(),/^30 out of 30$/,tier+' all right');
   assert.equal(await page.locator('.ms-lessons .band2').count(),tier==='higher'?4:3);
+  assert.equal(await page.locator('.ms-stretch a').count(),3,'a high score is sent to harder work');
  }
 
  // Wrong answers: each gets its own reason; weak lessons lead to Learn, and the links open.
@@ -72,7 +83,8 @@ try{
  for(const q of M.sets[0].q){await page.locator(`[data-k="${q.id}.0"]`).waitFor();await answer(page,q,false);await page.locator('#msf button[type=submit]').click();}
  await page.locator('.ms-score').waitFor();
  assert.match(await page.locator('.ms-score').innerText(),/^0 out of 30$/);
- assert.equal(await page.locator('.ms-qrev').count(),16);
+ assert.equal(await page.locator('.ms-qrev').count(),17);
+ assert.equal(await page.locator('.ms-stretch').count(),0,'no stretch signpost for a low score');
  assert(await page.getByText('Mitochondria are where aerobic respiration happens.').isVisible(),'the reason for the chosen wrong option is shown');
  assert(await page.getByText('You included the anomalous result.').isVisible(),'a calculation slip is named');
  assert.equal(await page.locator('.ms-do li').count(),4,'three lessons and a retest');
@@ -92,7 +104,7 @@ try{
  await page.getByRole('button',{name:'Yes: add 25% (8 minutes)'}).click();
  assert.equal(await page.locator('#ms-clock').innerText(),'8:00');
  await page.locator('#msf button[type=submit]').click();await answer(page,M.sets[0].q[1],true);
- await page.locator('.ms-map button[data-n="15"]').click();await page.locator('#msf button[type=submit]').click();
+ await page.locator('.ms-map button[data-n="16"]').click();await page.locator('#msf button[type=submit]').click();
  await page.getByRole('heading',{name:/answers are blank/}).waitFor();await page.getByRole('button',{name:'Finish anyway'}).click();
  await page.locator('.ms-score').waitFor();
  assert.match(await page.locator('.ms-score').innerText(),/^4 out of 30$/);

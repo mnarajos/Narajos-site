@@ -29,16 +29,22 @@ function create(ctx){
  /* ---------- Marking ---------- */
  function norm(v){return String(v==null?"":v).trim().toLowerCase().replace(/,/g,"").replace(/\s+/g," ");}
  function numOf(v){var m=/^-?\d+(?:\.\d+)?/.exec(norm(v).replace(/^\+/,""));return m?parseFloat(m[0]):NaN;}
+ function slipOf(p,v){var s=p.slips&&p.slips[norm(v).replace(/[^\d.\-].*$/,"")];return s?(typeof s==="string"?{m:0,why:s}:s):null;}
+ /* A typed word counts when it is spelt as an accepted answer. */
+ function canon(p,g){if(p.a.indexOf(g)>-1)return g;for(var k in p.alt||{})if(p.alt[k].indexOf(g)>-1)return k;return g;}
+ function near(a,b){if(Math.abs(a.length-b.length)>2)return false;var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=1;j<=b.length;j++)d[0][j]=j;
+  for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]>0&&d[a.length][b.length]<=2;}
  function markPart(p,v){
   if(p.t==="mcq")return v===p.a?pm(p):0;
   if(p.t==="multi")return (v||[]).filter(function(i){return p.a.indexOf(i)>-1;}).length*(pm(p)/p.a.length);
-  if(p.t==="num")return Math.abs(numOf(v)-p.a)<=(p.tol||0)?pm(p):0;
-  if(p.t==="gap"){var got=v||[],sw=p.swap||[],n=0,pair=sw.map(function(i){return p.a[i];}),seen=[];
-   p.a.forEach(function(w,i){if(sw.indexOf(i)<0){if(got[i]===w)n++;}else if(pair.indexOf(got[i])>-1&&seen.indexOf(got[i])<0){seen.push(got[i]);n++;}});
-   return n*(pm(p)/p.a.length);}
+  if(p.t==="num"){if(Math.abs(numOf(v)-p.a)<=(p.tol||0))return pm(p);var sl=slipOf(p,v);return sl&&sl.m||0;}
+  if(p.t==="word")return p.a.indexOf(norm(v))>-1?pm(p):0;
+  if(p.t==="gap"){var got=(v||[]).map(norm),sw=p.swap||[],n=0,pair=sw.map(function(i){return p.a[i];}),seen=[];
+   p.a.forEach(function(w,i){var g=canon(p,got[i]);if(sw.indexOf(i)<0){if(g===w)n++;}else if(pair.indexOf(g)>-1&&seen.indexOf(g)<0){seen.push(g);n++;}});
+   return p.link?(n===p.a.length?pm(p):0):n*(pm(p)/p.a.length);}
   return 0;}
- function blank(p,v){if(p.t==="mcq")return typeof v!=="number";if(p.t==="multi")return !(v&&v.length);if(p.t==="num")return norm(v)==="";
-  if(p.t==="gap")return !v||p.a.some(function(_,i){return !v[i];});return true;}
+ function blank(p,v){if(p.t==="mcq")return typeof v!=="number";if(p.t==="multi")return !(v&&v.length);if(p.t==="num"||p.t==="word")return norm(v)==="";
+  if(p.t==="gap")return !v||p.a.some(function(_,i){return !norm(v[i]);});return true;}
  function score(qs,ans){var n=0;qs.forEach(function(q){q.parts.forEach(function(p,i){n+=markPart(p,ans[q.id+"."+i]);});});return n;}
  function blanks(qs,ans){var n=0;qs.forEach(function(q){q.parts.forEach(function(p,i){if(blank(p,ans[q.id+"."+i]))n++;});});return n;}
 
@@ -83,15 +89,16 @@ function create(ctx){
     h+='<label class="opt"><input type="'+(multi?"checkbox":"radio")+'" name="'+k+'" value="'+o+'"'+(on?" checked":"")+'><span class="otext">'+rich(esc(p.opts[o]))+'</span></label>';});
    return h+'</fieldset>';}
   if(p.t==="num")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-num" id="in-'+k+'" inputmode="decimal" autocomplete="off" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p></div>';
-  if(p.t==="gap"){var n=-1,text=esc(p.text).replace(/\[(\d)\]/g,function(_,g){n++;var cur=v&&v[g]||"";
-    return '<select class="ms-gap" data-g="'+g+'" aria-label="Gap '+(+g+1)+'"><option value="">choose</option>'+p.bank.map(function(b){return '<option'+(b===cur?" selected":"")+'>'+esc(b)+'</option>';}).join("")+'</select>';});
-   return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(p.q)+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p>'+(p.note?'<p class="ms-how">'+esc(p.note)+'</p>':'')+'</div>';}
+  if(p.t==="word")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-word" id="in-'+k+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p><p class="ms-how">Type your answer. Spelling counts.</p></div>';
+  if(p.t==="gap"){var text=p.text.split("\n").map(function(line){return '<span class="ms-eqline">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,function(_,g){
+     return '<input class="ms-word gap" data-g="'+g+'" aria-label="Gap '+(+g+1)+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v&&v[g]||"")+'">';})+'</span>';}).join("");
+   return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(p.q)+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p><p class="ms-how">Type each word. Spelling counts.</p></div>';}
   return "";}
  function read(q,c){q.parts.forEach(function(p,i){var k=q.id+"."+i,box=$('[data-k="'+k+'"]');if(!box)return;
    if(p.t==="mcq"){var r=$("input:checked",box);if(r)c.ans[k]=+r.value;}
    if(p.t==="multi")c.ans[k]=$$("input:checked",box).map(function(x){return +x.value;});
-   if(p.t==="num")c.ans[k]=$("input",box).value;
-   if(p.t==="gap")c.ans[k]=$$("select",box).map(function(s){return s.value;});});}
+   if(p.t==="num"||p.t==="word")c.ans[k]=$("input",box).value;
+   if(p.t==="gap")c.ans[k]=$$("input",box).map(function(s){return s.value;});});}
  function stopClock(){if(tick){clearInterval(tick);tick=null;}}
  function run(id){var c=store.cur,M=DATA[id];if(!c||c.id!==id)return start(id);
   T={id:id,qs:questions(M,c.set,c.H)};document.body.dataset.view="lesson";
@@ -136,7 +143,7 @@ function create(ctx){
 
  /* ---------- Feedback ---------- */
  function fmtMarks(n){return Math.round(n*10)/10;}
- var SKILL={calc:"calculations",graph:"reading graphs",practical:"practical work",recall:"recalling facts"};
+ var SKILL={calc:"calculations",graph:"reading graphs",practical:"practical work",recall:"recalling facts",apply:"new contexts"};
  function reviewPart(q,p,i,r){var k=q.id+"."+i,v=r.ans[k],got=markPart(p,v),full=got===pm(p),isBlank=blank(p,v),h='<div class="ms-rev '+(full?"good":"bad")+'">';
   h+='<p class="ms-revq">'+(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">'+fmtMarks(got)+' / '+pm(p)+'</span></p>';
   function line(cls,lab,t){return '<p class="ms-ans '+cls+'"><b>'+lab+'</b> '+t+'</p>';}
@@ -145,11 +152,15 @@ function create(ctx){
   if(p.t==="multi"){(v||[]).forEach(function(o){var ok=p.a.indexOf(o)>-1;h+=line(ok?"right":"wrong",ok?"✓ Your answer:":"✗ Your answer:",rich(esc(p.opts[o])))+(!ok&&p.fb[o]?'<p class="ms-why">'+rich(esc(p.fb[o]))+'</p>':'');});
    if(isBlank)h+=line("wrong","✗","No answer");
    p.a.filter(function(o){return (v||[]).indexOf(o)<0;}).forEach(function(o){h+=line("right","✓ Also correct:",rich(esc(p.opts[o])));});}
-  if(p.t==="num"){var slip=p.slips&&p.slips[norm(v).replace(/[^\d.\-].*$/,"")];
-   if(full)h+=line("right","✓ Your answer:",esc(v));else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(slip?'<p class="ms-why">'+esc(slip)+'</p>':'')+line("right","✓ Working:",esc(p.work));}
-  if(p.t==="gap"){var g=v||[],sw=p.swap||[],pair=sw.map(function(n){return p.a[n];}),used=[];
-   var filled=esc(p.text).replace(/\[(\d)\]/g,function(_,n){n=+n;var ok=sw.indexOf(n)<0?g[n]===p.a[n]:pair.indexOf(g[n])>-1&&used.indexOf(g[n])<0;if(ok&&sw.indexOf(n)>-1)used.push(g[n]);return '<span class="ms-fill '+(ok?"right":"wrong")+'">'+(ok?"✓ ":"✗ ")+esc(g[n]||"blank")+'</span>';});
-   h+='<p class="ms-ans">'+filled+'</p>'+(full?'':line("right","✓ Correct:",esc(p.text.replace(/\[(\d)\]/g,function(_,n){return p.a[n];})))+'<p class="ms-why">'+esc(p.why)+'</p>');}
+  function spell(g,want){g=norm(g);return want.some(function(w){return near(g,w);})?'<p class="ms-why">Check your spelling. You typed “'+esc(g)+'”.</p>':'';}
+  if(p.t==="num"){var slip=slipOf(p,v);
+   if(full)h+=line("right","✓ Your answer:",esc(v));else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(slip?'<p class="ms-why">'+esc(slip.why)+'</p>':'')+line("right","✓ Working:",esc(p.work));}
+  if(p.t==="word"){if(full)h+=line("right","✓ Your answer:",esc(v));
+   else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(isBlank?"":spell(v,p.a))+line("right","✓ Correct:",esc(p.a[0]))+'<p class="ms-why">'+esc(p.why)+'</p>';}
+  if(p.t==="gap"){var g=(v||[]).map(norm),sw=p.swap||[],pair=sw.map(function(n){return p.a[n];}),used=[],sp="";
+   var filled=esc(p.text).replace(/\n/g," ").replace(/\[(\d)\]/g,function(_,n){n=+n;var c=canon(p,g[n]||""),ok=sw.indexOf(n)<0?c===p.a[n]:pair.indexOf(c)>-1&&used.indexOf(c)<0;if(ok&&sw.indexOf(n)>-1)used.push(c);
+    if(!ok&&g[n])sp=sp||spell(g[n],sw.indexOf(n)<0?[p.a[n]]:pair);return '<span class="ms-fill '+(ok?"right":"wrong")+'">'+(ok?"✓ ":"✗ ")+esc(g[n]||"blank")+'</span>';});
+   h+='<p class="ms-ans">'+filled+'</p>'+(full?'':sp+line("right","✓ Correct:",esc(p.text.replace(/\n/g," ").replace(/\[(\d)\]/g,function(_,n){return p.a[n];})))+'<p class="ms-why">'+esc(p.why)+(p.link?" Both words must be right for the mark.":"")+'</p>');}
   return h+'</div>';}
  function feedback(id,focus){var M=DATA[id],r=store.last&&store.last[id];if(!r)return start(id,focus);
   var qs=questions(M,r.set,r.H),byL={},bySkill={},wrongQ=[];
@@ -167,7 +178,8 @@ function create(ctx){
   var weak=Object.keys(bySkill).filter(function(s){var S=bySkill[s];return S.of-S.got>=2&&S.got/S.of<=0.5;}).sort(function(a,b){return (bySkill[b].of-bySkill[b].got)-(bySkill[a].of-bySkill[a].got);}).slice(0,2);
   if(weak.length)h+='<p class="ms-pattern"><b>A pattern:</b> you lost most marks on '+weak.map(function(s){var S=bySkill[s];return SKILL[s]+' ('+fmtMarks(S.got)+' of '+S.of+')';}).join(" and ")+'.'+(weak.indexOf("calc")>-1?' <a href="#practice">Skills practice</a> will help.':'')+'</p>';
   var todo=rows.filter(function(x){return x.band<2;}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
-  h+='<section class="ms-do" aria-labelledby="ms-do-h"><h2 id="ms-do-h">Do next</h2>'+(todo.length?'<ol>'+todo.map(function(x){return '<li>'+(x.band?'<a href="#lesson-'+M.topic+'-'+x.id+'">Revise: '+esc(x.name)+'</a>':'<a href="#subtopic-'+M.topic+'-'+x.id+'?route=learn">Learn again: '+esc(x.name)+'</a>')+'</li>';}).join("")+'<li>Come back in a few days and <a href="#milestone-'+id+'">take the Milestone again</a>.</li></ol>':'<p>Every lesson is secure for now. Try the Milestone again in a few weeks to check it has stuck.</p>')+'</section>';
+  h+='<section class="ms-do" aria-labelledby="ms-do-h"><h2 id="ms-do-h">Do next</h2>'+(todo.length?'<ol>'+todo.map(function(x){return '<li>'+(x.band?'<a href="#lesson-'+M.topic+'-'+x.id+'">Revise: '+esc(x.name)+'</a>':'<a href="#subtopic-'+M.topic+'-'+x.id+'?route=learn">Learn again: '+esc(x.name)+'</a>')+'</li>';}).join("")+'<li>Come back in a few days and <a href="#milestone-'+id+'">take the Milestone again</a>.</li></ol>':'<p>Every lesson is secure for now. Take the Milestone again in a few weeks to check it has stuck.</p>')+'</section>';
+  if(r.score/r.total>=0.8&&M.stretch)h+='<section class="ms-stretch" aria-labelledby="ms-st-h"><h2 id="ms-st-h">Ready for harder questions</h2><p>You know this content well. A Milestone mostly checks what you know. The exam also asks you to use it in situations you have not seen.</p><ul>'+M.stretch.map(function(x){return '<li><a href="'+x[0]+'">'+esc(x[1])+'</a>: '+esc(x[2])+'</li>';}).join("")+'</ul></section>';
   h+='<section aria-labelledby="ms-go-h"><h2 id="ms-go-h">'+(wrongQ.length?"Go over these ("+wrongQ.length+")":"Every answer was right")+'</h2>'+wrongQ.map(function(q){return qReview(q,r,qs);}).join("")+'</section>';
   var right=qs.filter(function(q){return wrongQ.indexOf(q)<0;});
   if(right.length&&wrongQ.length)h+='<details class="ms-right"><summary>The '+right.length+' you got right</summary>'+right.map(function(q){return qReview(q,r,qs);}).join("")+'</details>';

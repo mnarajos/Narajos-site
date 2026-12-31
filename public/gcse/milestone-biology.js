@@ -2,31 +2,33 @@
    A Milestone is a timed 30-mark test on one block of lessons. Sets never share a question.
    Questions run from easier to harder. Each wrong option carries its own reason (fb).
    Question: {id, l: lesson id, stem, fig, tip, parts:[...], f: Foundation replacement for a Higher-only question}
-   Part types: mcq {opts,a,fb}, multi {pick,opts,a:[..],fb}, gap {text with [0] [1], bank, a:[..], swap:[i,j]}, num {a,slips,work,unit}
-   skill: recall | practical | calc | graph
+   Part types: mcq {opts,a,fb}, multi {pick,opts,a:[..],fb}, num {a,slips,work,unit; a slip may earn part marks: {m,why}},
+   gap {text with [0] [1], a:[..], alt:{answer:[other accepted spellings]}, swap:[i,j], link:true = every gap right for the marks}.
+   Gaps are typed and the spelling must be right. In a gap text, a line break keeps each side of an equation together.
+   word {a:[accepted answers]} is one typed answer.
+   skill: recall | practical | calc | graph | apply
    Sources: AQA 8464 specification 4.4.1; rate-calculation slips from the report on Paper 1H, November 2021, question 01. */
 window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
 "b4-photo":{
  title:"Photosynthesis",topic:"b4",
+ stretch:[["#lesson-b4-ctxp1","New contexts: Biology Paper 1","ideas you know, in situations you have not met"],["#lesson-b4-traps","Exam traps: Bioenergetics","where marks are often lost"],["#practical-5","Required practical: photosynthesis","the method, the variables and the results"]],
  lessons:[["photo","Photosynthesis"],["rate","Rate of photosynthesis"],["limitht","Interacting factors, light, and greenhouses"],["glucose","Uses of glucose"]],
  sets:[{id:"A",q:[
  {id:"a1",l:"photo",tip:"Chloroplasts for photosynthesis. Mitochondria for respiration.",parts:[
   {t:"mcq",skill:"recall",q:"In which part of a plant cell does photosynthesis happen?",
    opts:["Chloroplasts","Mitochondria","Nucleus","Cell wall"],a:0,
    fb:[null,"Mitochondria are where aerobic respiration happens.","The nucleus contains the genetic material and controls the cell.","The cell wall strengthens the cell."]}]},
- {id:"a2",l:"photo",tip:"Learn the word equation both ways round: what goes in, what comes out.",parts:[
+ {id:"a2",l:"photo",tip:"Learn the word equation, and learn to spell each word.",parts:[
   {t:"gap",skill:"recall",marks:3,q:"Complete the word equation for photosynthesis.",
-   text:"carbon dioxide + [0] → [1] + [2]",note:"Light transfers the energy for this reaction.",
-   bank:["glucose","nitrogen","oxygen","starch","water"],a:["water","glucose","oxygen"],swap:[1,2],
+   text:"carbon dioxide + [0]\n→ [1] + [2]",arrow:"light",a:["water","glucose","oxygen"],swap:[1,2],
    why:"Carbon dioxide and water are the reactants. Glucose and oxygen are the products."}]},
  {id:"a3",l:"photo",tip:"Endothermic: energy is taken in. Exothermic: energy is given out.",parts:[
   {t:"mcq",skill:"recall",q:"Photosynthesis is an endothermic reaction. What does this tell you?",
    opts:["Energy is transferred to the chloroplasts by light","Energy is transferred to the environment as heat","The plant makes energy from carbon dioxide","The reaction only happens in warm conditions"],a:0,
    fb:[null,"That describes an exothermic reaction, such as respiration.","Energy cannot be made. Light transfers energy to the chloroplasts.","Endothermic is about energy being taken in, not about how warm it is."]}]},
  {id:"a4",l:"glucose",tip:"Starch is insoluble, so it is used for storage.",parts:[
-  {t:"mcq",skill:"recall",q:"Plants convert glucose into starch for storage. Which property makes starch good for storage?",
-   opts:["It is insoluble","It is soluble","It absorbs light","It strengthens cell walls"],a:0,
-   fb:[null,"Starch is insoluble. That is why it can be stored.","Chlorophyll absorbs light. Starch is a store of glucose.","Cellulose strengthens cell walls. Starch is for storage."]}]},
+  {t:"word",skill:"recall",q:"Plants convert glucose into starch for storage. Starch can be stored because it does not dissolve. Which word means ‘does not dissolve’?",
+   a:["insoluble"],why:"Glucose is converted into insoluble starch for storage."}]},
  {id:"a5",l:"glucose",tip:"Five uses of glucose: respiration, starch, fat or oil, cellulose, amino acids.",parts:[
   {t:"multi",skill:"recall",marks:2,pick:2,q:"Give two uses of the glucose made in photosynthesis.",
    opts:["Respiration","Making cellulose","Making nitrate ions","Absorbing carbon dioxide","Making oxygen"],a:[0,1],
@@ -51,16 +53,14 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"mcq",skill:"practical",q:"The lamp gets hot. The student puts a beaker of water between the lamp and the pondweed. Why?",
    opts:["To stop the temperature of the pondweed changing","To give the pondweed more carbon dioxide","To make the light brighter for the pondweed","To stop oxygen escaping from the pondweed"],a:0,
    fb:[null,"The beaker of water does not add carbon dioxide. It absorbs heat from the lamp.","The water does not make the light brighter. It absorbs heat from the lamp.","The beaker is outside the tube of pondweed. It absorbs heat from the lamp."]}]},
- {id:"a10",l:"glucose",tip:"Cellulose strengthens the cell wall.",parts:[
-  {t:"gap",skill:"recall",marks:2,q:"Complete the sentence.",
-   text:"Glucose is used to make [0], which strengthens the [1].",
-   bank:["cell membrane","cell wall","cellulose","chlorophyll","nucleus","starch"],a:["cellulose","cell wall"],
+ {id:"a10",l:"glucose",tip:"Cellulose strengthens the cell wall. Learn the spelling of cellulose.",parts:[
+  {t:"gap",skill:"recall",marks:1,link:true,q:"Complete the sentence. Both words must be right for the mark.",
+   text:"Glucose is used to make [0], which strengthens the cell [1].",a:["cellulose","wall"],alt:{wall:["walls"]},
    why:"Glucose is used to produce cellulose, which strengthens the cell wall."}]},
  {id:"a11",l:"glucose",stem:"Plants use glucose to make amino acids for protein synthesis.",
   tip:"Proteins need nitrate ions, absorbed from the soil.",parts:[
-  {t:"mcq",skill:"recall",q:"Which ions do plants also need to make proteins?",
-   opts:["Nitrate ions","Sodium ions","Chloride ions","Hydrogen ions"],a:0,
-   fb:[null,"To produce proteins, plants also use nitrate ions.","To produce proteins, plants also use nitrate ions.","To produce proteins, plants also use nitrate ions."]},
+  {t:"word",skill:"recall",q:"Which ions do plants also need to make proteins?",unit:"ions",
+   a:["nitrate","nitrates","nitrate ions","nitrate ion"],why:"To produce proteins, plants also use nitrate ions."},
   {t:"mcq",skill:"recall",q:"How do these ions get into the plant?",
    opts:["They are absorbed from the soil","They are made in photosynthesis","They diffuse in through the stomata","They are made from stored starch"],a:0,
    fb:[null,"Photosynthesis makes glucose and oxygen only.","Gases such as carbon dioxide enter through the stomata. Nitrate ions are absorbed from the soil.","Starch is a store of glucose. Nitrate ions come from the soil."]}]},
@@ -89,10 +89,15 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"mcq",skill:"practical",q:"What is the reason?",
    opts:["No photosynthesis, so the stored starch was used up","Iodine solution only works when the leaf is in light","Plants only make starch during the hours of darkness","Darkness changes the starch in a leaf to chlorophyll"],a:0,
    fb:[null,"Iodine solution works in any light. The leaf has no starch left.","Starch is made from glucose, which needs light for photosynthesis.","Starch is not changed into chlorophyll. It is used up in respiration."]}]},
+ {id:"a17",l:"glucose",stem:"A scientist gives a plant carbon dioxide that contains radioactive carbon atoms. A few days later, radioactive carbon is found in the plant's cell walls.",
+  tip:"In a new context, ask which idea it is about. Here: carbon dioxide → glucose → cellulose.",parts:[
+  {t:"mcq",skill:"apply",q:"Explain how the radioactive carbon got into the cell walls.",
+   opts:["It was used to make glucose, then cellulose","It was absorbed from the soil by the roots","Cell walls take in carbon dioxide to respire","Carbon dioxide strengthens cell walls itself"],a:0,
+   fb:[null,"The radioactive carbon was in carbon dioxide, which enters through the leaves, not the roots.","Respiration releases carbon dioxide. It does not build it into cell walls.","Cellulose strengthens cell walls. The plant makes it from glucose."]}]},
  {id:"a14",l:"limitht",tier:"H",stem:"Light intensity is inversely proportional to the square of the distance from the lamp.",
   tip:"Double the distance: divide the light intensity by 2², which is 4.",parts:[
   {t:"num",skill:"calc",marks:2,q:"At 10 cm from a lamp, the light intensity is 400 units. Calculate the light intensity at 20 cm.",a:100,unit:"units",
-   slips:{"200":"Doubling the distance does not halve the light intensity. It divides it by 2², which is 4.","1600":"Further away means lower light intensity. Divide by 4.","800":"Further away means lower light intensity. Divide by 4."},
+   slips:{"200":{m:1,why:"1 mark: you knew the light intensity falls as the distance rises. But doubling the distance does not halve it. It divides it by 2², which is 4."},"1600":"Further away means lower light intensity. Divide by 4.","800":"Further away means lower light intensity. Divide by 4."},
    work:"The distance doubles, so the light intensity is divided by 2² = 4. 400 ÷ 4 = 100 units"}],
   f:{id:"a14f",l:"photo",stem:"A leaf has green parts and white parts. The white parts contain no chlorophyll. The plant is left in bright light for a day. The leaf is then tested with iodine solution.",
    tip:"No chlorophyll means no photosynthesis, so no starch.",parts:[
@@ -132,9 +137,8 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    fb:[null,"The rate stays the same, so nothing has been denatured. The extra light is wasted money.","The rate stays the same. It does not stop. The extra light is wasted money.","Light does not use up carbon dioxide. The extra light gives no extra growth, so it is wasted money."]}],
   f:{id:"a16f",l:"glucose",stem:"Sunflower seeds contain a store of oil.",
    tip:"Glucose can be turned into fat or oil for storage, and it is used in respiration.",parts:[
-   {t:"mcq",skill:"recall",q:"What does the plant make the oil from?",
-    opts:["Glucose","Nitrate ions","Oxygen","Chlorophyll"],a:0,
-    fb:[null,"Nitrate ions are used to make proteins. Oil is produced from glucose.","Oxygen is a product of photosynthesis. Oil is produced from glucose.","Chlorophyll absorbs light. Oil is produced from glucose."]},
+   {t:"word",skill:"recall",q:"Which substance, made in photosynthesis, does the plant make the oil from?",
+    a:["glucose"],why:"Glucose is used to produce fat or oil for storage."},
    {t:"mcq",skill:"recall",q:"The cells in the seed need energy. Which process releases energy from glucose?",
     opts:["Respiration","Photosynthesis","Osmosis","Diffusion"],a:0,
     fb:[null,"Photosynthesis takes energy in. Respiration releases it.","Osmosis is the movement of water. Respiration releases energy.","Diffusion is the movement of particles. Respiration releases energy."]}]}}

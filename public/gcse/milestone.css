@@ -18,7 +18,9 @@
 .ms-part{margin:0 0 1.2rem}
 .ms-marks{font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap}
 .ms-num{width:7.5rem;min-height:44px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}
-.ms-gaptext{line-height:2.6;font-size:1.05rem}
+.ms-gaptext{font-size:1.05rem}.ms-eqline{display:block;margin:.5rem 0;line-height:2.4}
+.ms-arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:.25rem}.ms-arrow small{font-size:.75rem;color:var(--muted)}
+.ms-word{width:11rem;max-width:100%;min-height:44px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}.ms-word.gap{width:7.2rem;margin:0 .25rem}
 .ms-gap{display:inline-block;width:auto;min-height:44px;max-width:100%;padding:.3rem .4rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}
 .ms-nav{display:flex;justify-content:space-between;gap:.75rem;margin:1rem 0}.ms-nav .btn{min-width:7rem}
 .ms-map{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0 .25rem}
@@ -39,6 +41,7 @@
 .ms-lessons li{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;padding:.6rem .8rem;margin:.45rem 0;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:.55rem;background:var(--card)}
 .ms-lessons .band2{border-left-color:var(--good)}.ms-lessons .band0{border-left-color:var(--bad)}
 .ms-ln{font-weight:700}.ms-lm{font-weight:700;white-space:nowrap}.ms-lnext{grid-column:1/-1}
+.ms-stretch{margin:1rem 0;padding:.5rem 1rem;border:2px solid var(--acc);border-radius:.75rem;background:var(--acc-soft)}.ms-stretch h2{margin:.4rem 0}.ms-stretch li{margin:.35rem 0}
 .ms-pattern,.ms-do{margin:1rem 0;padding:.5rem 1rem;border-radius:.75rem;background:var(--warn-soft)}
 .ms-do h2{margin:.4rem 0}.ms-do li{margin:.35rem 0}
 .ms-qrev{margin:1rem 0;padding:.3rem 1rem .6rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
