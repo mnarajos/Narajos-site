@@ -61,7 +61,12 @@
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "source", heading: "Where variation comes from, and what happens next", paragraphs: [
-        ...lesson.explain,
+        lesson.explain[0]
+      ] },
+      { type: "input", key: "frequency", heading: "What changes across generations?", paragraphs: [
+        lesson.explain[1],
+        "Allele frequency is the fraction of gene copies carrying an allele. For example, 12 copies among 80 is 15%. In the next generation, 30 among 200 is still 15%. The number of copies rose, but their share stayed the same.",
+        "A trend alone cannot identify its cause. Evidence for selection includes individuals with a heritable difference leaving more surviving offspring in that environment.",
         "An example in humans is the allele that causes sickle cell disease when two copies are present. People with one copy are less likely to be severely ill with malaria, so in regions where malaria is common the allele has stayed more frequent."
       ] },
       { type: "ask", id: "who-evolves", q: kit.choice("who-evolves", "Interpret", "A new allele arises by mutation in one person. When does it contribute to evolution?", 2, [
@@ -71,9 +76,9 @@
       , ["Never, because one allele is too small a change.", "A single allele can spread through a population over generations."]], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") },
       { type: "ask", id: "population", heading: "Try it yourself", q: T.written(
         "Explain why a population can evolve but one person cannot.",
-        ["An individual keeps the same alleles through life.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
-        "A person keeps the alleles they were born with. A population evolves when allele frequencies change over generations, for example if people with an allele leave more offspring.",
-        ["Does one person's allele set change? What changes between generations?"]) }
+        ["A change in one person alone does not show a population trend.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
+        "Even a DNA change in one body cell does not show a change across generations. A population evolves when allele frequencies change over generations, for example if people with an allele leave more offspring.",
+        ["What would you need to compare across generations?"]) }
     ]);
   })();
 

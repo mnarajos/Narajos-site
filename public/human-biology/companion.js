@@ -425,7 +425,7 @@ const focusedLessons={
  "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
  "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
  "f173/3.1.strips":{area:"a3",section:"3.1",title:"What do reagent test strips tell us, and how far can we trust them?",practice:"a3",lines:["Say what a strip measures, how it is read, its limits and what a result can point to."]},
- "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
+ "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How can we identify positive ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
  "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
  "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
  "f173/3.2.2.instruments":{area:"a3",section:"3.2.2",title:"How can instruments identify and measure ions?",practice:"a3",lines:["Compare AAS, AES and ICP-MS."]},
