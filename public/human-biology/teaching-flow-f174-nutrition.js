@@ -254,7 +254,7 @@
 
     finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], lesson.model[0], "An adult BMI chart gives a reference range for comparing a person’s mass relative to their height. Two readings can fall in the same range even if BMI has changed. Compare the readings themselves to follow change over time."], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], "An adult weighs 64 kg and is 160 cm tall. Convert the height to metres: 160 ÷ 100 = 1.60 m. Square the height: 1.60 × 1.60 = 2.56 m². BMI = ⟦64|2.56⟧ = 25 kg/m².", lesson.model[0], "An adult BMI chart gives a reference range for comparing a person’s mass relative to their height. Two readings can fall in the same range even if BMI has changed. Compare the readings themselves to follow change over time."], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "bmi", heading: "Use BMI with care", reteachInput: "bmi", qs: bmi },
       { type: "input", key: "records", table: true, heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "records", heading: "Match the evidence to the question", reteachInput: "records", qs: records },

@@ -325,7 +325,7 @@
   // ------------------------------------------------------------ Area 4 nutrition and metabolic conditions
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "An adult is 180 cm tall, weighs 81 kg and has a waist circumference of 85 cm. Calculate BMI to 1 decimal place.",
-    correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
+    correct: 25, tolerance: 0, answerUnit: "kg/m²", model: "25.0 kg/m²",
     explain: "Use height and mass. Convert 180 cm to 1.8 m, then square the height. BMI = ⟦81|1.8 × 1.8⟧ = 25.0 kg/m².",
     misconception: "Waist circumference is a separate measurement. Dividing by 1.8 without squaring it gives 45.",
     hintCue: "Square the height first." });
