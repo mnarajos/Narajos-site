@@ -96,7 +96,7 @@ try {
     await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
-      ['p2','traps',7,'A resistor has a potential difference of 2 V','Potential difference and resistance','#numin','20']
+      ['p2','traps',7,'A resistor has a potential difference of 6.7 V','Potential difference and resistance','#numin','67']
     ]) {
       await reach(topic,set,position);
       const legend = page.locator('#qf legend');
@@ -111,7 +111,7 @@ try {
       if (checked) await activate(page.locator('#act'));
       const fb = page.locator('#fb');
       const feedback = checked ? await fb.innerText() : '';
-      if (checked) assert.match(feedback,/20\s*Ω/);
+      if (checked) assert.match(feedback,/67\s*Ω/);
       await activate(learn);
       await frame.getByRole('heading',{name:lesson,exact:true}).waitFor();
       await activate(close);
