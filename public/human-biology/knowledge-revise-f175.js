@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f175/2.5.regulators#") ? {catchup: "2.5.regulators"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -445,6 +446,96 @@
     "Which professional is a doctor specialising in higher-risk pregnancy?",
     [["Obstetrician", ""], ["Sonographer", "A sonographer carries out scans."], ["Health visitor", "A health visitor supports young families."], ["Embryologist", "An embryologist works in a fertility laboratory."]],
     "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.", careLesson);
+  X("antenatal-guidance-body", "2.5", "core", "produce", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which organisation publishes the national evidence-based antenatal care guideline used by maternity teams in England? Give its name or initials.",
+    accepted: ["NICE", "the National Institute for Health and Care Excellence", "National Institute for Health and Care Excellence"],
+    model: "National Institute for Health and Care Excellence (NICE)",
+    explain: "NICE reviews the evidence and publishes recommendations for care.",
+    misconception: "An integrated care board plans services for a local population.",
+    hintCue: "The question asks who publishes the guideline."
+  });
+  X("antenatal-evidence", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A maternity team proposes a new routine check because one patient benefited. Explain why a guideline panel would consider a wider range of evidence.",
+    markPoints: ["One experience cannot show how often the check helps across eligible patients.", "Wider evidence helps weigh benefits against harms or burdens."],
+    markNotes: [{"accept": ["That person may differ from other patients."], "notEnough": ["The patient’s experience has no value."]}, {"accept": ["Comparisons can show whether offering the check improves outcomes overall."], "notEnough": ["More people always means the check works."]}],
+    model: "One person’s benefit does not establish the usual effect. Evidence from other patients and comparisons helps the panel judge benefits and possible harms.",
+    explain: "Connect the evidence available to the decision about routine care.",
+    misconception: "An individual success is insufficient to recommend a check for everyone.",
+    hintCue: "What would the panel need to know about other patients?"
+  });
+  X("antenatal-access", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the ICB could take with maternity providers and how it could improve access.",
+    markPoints: ["Arrange provision closer to the population affected or another relevant service change.", "A more manageable journey could reduce missed appointments."],
+    markNotes: [{"accept": ["Commission outreach appointments in the area."], "notEnough": ["Write a new national clinical guideline."]}, {"accept": ["Shorter journeys could make appointments easier to attend."], "notEnough": ["It would improve everything."]}],
+    model: "The ICB could work with providers to arrange a local clinic. A shorter journey could help more people attend the appointments offered.",
+    explain: "Give a commissioning action and link it to the stated barrier.",
+    misconception: "A national recommendation alone does not supply a local appointment.",
+    hintCue: "What is preventing attendance here?"
+  });
+  X("antenatal-choice", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A recommended antenatal check is offered. After discussing its benefits and limits, a patient with capacity declines. Assess the claim that the guideline requires the team to carry it out.",
+    markPoints: ["The recommendation guides the offer and discussion of care.", "The patient can decline after an informed discussion."],
+    markNotes: [{"accept": ["The team should explain the relevant benefits and limitations."], "notEnough": ["Guidance has no role."]}, {"accept": ["A recommendation does not provide consent for the procedure."], "notEnough": ["The ICB can consent for the patient."]}],
+    model: "The recommendation supports offering the check. The patient’s informed choice still matters, so the offer does not authorise the team to proceed without consent.",
+    explain: "Distinguish offering a service from obtaining consent.",
+    misconception: "A recommendation is not an individual decision.",
+    hintCue: "Who makes the decision about accepting the check?"
+  });
+  X("antenatal-law", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student says the NICE antenatal guideline created England’s integrated care boards. Explain how legislation and clinical guidance have different roles here.",
+    markPoints: ["Legislation established the legal framework for ICBs.", "Clinical guidance sets out evidence-based recommendations for care."],
+    markNotes: [{"accept": ["The Health and Care Act 2022 provided for ICBs."], "notEnough": ["The guidance created local boards."]}, {"accept": ["NICE guidance helps staff decide which checks to offer."], "notEnough": ["NICE pays maternity providers directly."]}],
+    model: "Legislation provides the legal basis for ICBs. NICE guidance gives recommendations that maternity teams use when discussing and delivering care.",
+    explain: "Distinguish the legal basis of an organisation from clinical recommendations.",
+    misconception: "The organisation writing a guideline does not thereby create local NHS bodies.",
+    hintCue: "Which source establishes the organisation?"
+  });
+  X("antenatal-offer-rate", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A service reviews 80 eligible patients. A check was offered to 68, and 60 accepted. Calculate the percentage of eligible patients recorded as having been offered the check.",
+    correct: 85,
+    tolerance: 0,
+    answerUnit: "%",
+    model: "85%",
+    explain: "68 ÷ 80 × 100 = 85%. Count all recorded offers, including those that were not accepted.",
+    misconception: "60 ÷ 80 measures acceptance among eligible patients, which answers a different question.",
+    hintCue: "Which count includes everyone who received an offer?"
+  });
+  X("antenatal-measure", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic reports that 70 patients attended before an extra clinic opened and 84 attended afterwards. Assess whether these counts establish that a higher proportion of eligible patients attended.",
+    markPoints: ["The number eligible in each period is needed.", "Compare attendance divided by the eligible total for each period."],
+    markNotes: [{"accept": ["The eligible population may also have increased."], "notEnough": ["84 is larger than 70."]}, {"accept": ["Compare percentages using a consistent definition of eligibility."], "notEnough": ["Calculate the increase in visits alone."]}],
+    model: "Attendance increased in number. To judge the proportion, compare the number attending with the eligible population in each period.",
+    explain: "Define the comparison before judging whether access improved.",
+    misconception: "A larger count need not mean a larger proportion.",
+    hintCue: "What group could have changed in size?"
+  });
+  X("antenatal-quality", "2.5", "apply", "transfer", "f175/2.5.regulators#nice", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A maternity service finds several eligible records with no documented offer of a recommended check. Explain how it could use this finding to improve care.",
+    markPoints: ["Investigate whether offers were missed or documentation was incomplete.", "Address the cause and review later records to see whether offers are reliably made and recorded."],
+    markNotes: [{"accept": ["Review the records and discuss the process with staff."], "notEnough": ["Assume all patients refused."]}, {"accept": ["Change the process and repeat the audit against the same criterion."], "notEnough": ["The audit alone fixes the problem."]}],
+    model: "Check whether offers were missed or simply not recorded. Address the cause, then review later records to see whether practice has improved.",
+    explain: "Use the recommendation as a comparison and follow up the change.",
+    misconception: "An empty field does not establish a patient’s choice.",
+    hintCue: "What does the missing entry actually show?"
+  });
+  X("antenatal-delivery", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A local service commissions more antenatal appointments. A patient assumes this determines which check they personally need. Explain who plans the service and how the individual decision is made.",
+    markPoints: ["The ICB plans or commissions local capacity with providers.", "The clinical team and patient discuss the relevant guidance, individual circumstances and preferences."],
+    markNotes: [{"accept": ["The board arranges services for the local population."], "notEnough": ["NICE books individual appointments."]}, {"accept": ["An individual decision uses clinical judgement and informed choice."], "notEnough": ["Having a funded appointment establishes consent."]}],
+    model: "The ICB helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
+    explain: "Decisions about local capacity and individual care answer different questions.",
+    misconception: "Funding a service does not decide what every patient needs.",
+    hintCue: "Who knows the individual patient’s circumstances?"
+  });
   S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
     "What does an integrated care board do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
