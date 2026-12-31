@@ -22,6 +22,18 @@ w("f170-graft-antigens","1.1.4.surface","apply","A patient receives a kidney fro
   ["The patient’s immune system recognises them as foreign.",["white blood cells detect them as not self"],["the body does not like it"]],
   ["It attacks the donor cells.",["the immune response damages the kidney"],["the kidney fails (without the immune system)"]]],
  "The donor cells have different antigens on their surface. The patient’s immune system recognises them as foreign and attacks the cells of the new kidney.","Use the words ‘antigens’, ‘recognises’ and ‘foreign’.","The kidney may work perfectly. The problem is recognition.","What is on the surface of the donor cells? What recognises it?"),
+/* ---------- 1.1.5 Cell division ---------- */
+w("f170-red-cell-cycle","1.1.5","apply","A patient needs replacement red blood cells after blood loss. Explain why early erythroblasts in the bone marrow can divide but mature erythrocytes in the blood cannot.",
+ [["An early erythroblast has a nucleus and can copy its chromosomes before mitosis.",["A nucleated red-cell precursor can replicate its DNA before dividing."],["It is in bone marrow. Location alone does not explain division."]],
+  ["A mature erythrocyte has lost its nucleus and chromosomes, so it cannot carry out mitosis.",["The mature red cell has no nuclear DNA to copy and distribute to daughter cells."],["It has more room for haemoglobin. That explains oxygen carriage."]]],
+ "Early erythroblasts retain a nucleus. They can copy their chromosomes and separate the copies during mitosis. Mature erythrocytes have lost their nucleus, so they cannot divide to replace the lost cells.",
+ "Link the change during maturation to what mitosis requires.","A mature erythrocyte is alive even though it cannot divide.","What would each cell need to copy and pass to its daughter cells?"),
+w("f170-meiosis-dna-count","1.1.5.meiosis","apply","A human cell has 23 chromosomes just after meiosis I. A student concludes that its chromosomes contain only 23 DNA molecules. Explain the error and state how many nuclear DNA molecules each cell receives after meiosis II.",
+ [["Homologous chromosomes have separated, but each chromosome still has two sister chromatids.",["The first division separates partners in a homologous pair. Sister chromatids remain joined."],["The chromosomes have separated. Which units are still joined?"]],
+  ["There are 46 nuclear DNA molecules after meiosis I because each chromatid contains one.",["23 duplicated chromosomes × 2 DNA molecules each = 46."],["46 chromosomes. Count the DNA molecules separately."]],
+  ["Sister chromatids separate during meiosis II, leaving 23 nuclear DNA molecules per resulting cell.",["Each resulting nucleus gets one DNA molecule from each of the 23 duplicated chromosomes."],["23 in the two resulting cells together. Give the number per cell."]]],
+ "After meiosis I each of the 23 chromosomes still has two chromatids, each containing one DNA molecule. That makes 46. Meiosis II separates the sisters, so each resulting cell receives 23 nuclear DNA molecules.",
+ "Track what separates at each division. DNA is copied before meiosis I, with no further copying between the divisions.","A haploid cell can still have chromosomes made of two chromatids.","How many chromatids belong to each chromosome at the end of meiosis I?"),
 /* ---------- 1.1.5 How does DNA carry and copy information? ---------- */
 sort("f170-dna-pairs","1.1.5.dna","core","Which of these base pairs are found in DNA?",["Found in DNA","Not found in DNA"],
  [["A with T",0],["C with G",0],["A with C",1],["G with T",1],["A with G",1]],
