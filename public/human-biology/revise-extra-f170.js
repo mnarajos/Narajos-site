@@ -133,6 +133,25 @@
     hintCue: "Which change would you look for within an individual descendant?"
   });
 
+  db.questions.push({
+    id: "f170-adult-tissue-renewal", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Replacing worn-out cells", tariffNote: "Credit a valid site and each of the two cell fates.",
+    stem: "Name one tissue that contains adult stem cells. Explain how its stem cells can keep replacing specialised cells throughout adult life.",
+    markPoints: ["A suitable site is bone marrow, skin or the lining of the intestine.",
+      "Some descendants remain stem cells, maintaining a supply of cells that can divide.",
+      "Other descendants differentiate into specialised cells that replace those lost from the tissue."],
+    markNotes: [
+      {accept: ["The basal layer of the epidermis or the intestinal crypts.", "Accept another valid adult stem-cell site."], notEnough: ["The abdomen. Name a tissue within that region."]},
+      {accept: ["Self-renewal maintains the stem-cell population."], notEnough: ["The cells divide. Explain how the supply of stem cells is maintained."]},
+      {accept: ["In bone marrow, some descendants develop into new blood cells."], notEnough: ["More stem cells are made. Explain where the specialised replacement cells come from."]}
+    ],
+    model: "In the intestinal lining, stem cells divide. Some descendants remain stem cells and can divide again. Others differentiate into cells that replace those shed from the lining.",
+    explain: "Self-renewal maintains the stem-cell supply. Differentiation provides the specialised replacement cells.",
+    misconception: "Every descendant must specialise immediately.",
+    hintCue: "Which two kinds of cell must the tissue keep producing?"
+  });
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides to make two identical cells", "A cell switches on some genes and specialises", "A cell loses its genes and stops working", "A cell grows larger but stays unspecialised"], 1,
