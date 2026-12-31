@@ -62,7 +62,7 @@ export async function checkGCSECatchup(browser, base) {
             else text.style.removeProperty("font-family");
           });
           const labels = texts.map(text => ({
-            name: text.textContent, box: text.getBBox(), size: parseFloat(getComputedStyle(text).fontSize) * scale
+            name: text.textContent, fraction: text.closest('.frac-drawn'), box: text.getBBox(), size: parseFloat(getComputedStyle(text).fontSize) * scale
           }));
           for (const label of labels) {
             const b = label.box;
@@ -71,6 +71,8 @@ export async function checkGCSECatchup(browser, base) {
               failures.push(`${fontName} clipped: ${label.name}`);
           }
           for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) {
+            // The top and bottom of one drawn fraction sit close to its line, so their line boxes meet although the letters do not.
+            if (labels[i].fraction && labels[i].fraction === labels[j].fraction) continue;
             const a = labels[i].box, b = labels[j].box;
             if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height)
               failures.push(`${fontName} overlapping: ${labels[i].name} / ${labels[j].name}`);

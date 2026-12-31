@@ -69,7 +69,7 @@ sort("f171-ms-or-ra","2.2.autoimmune","core","Sort each description by the disea
 s("f171-remission-stop","2.2.autoimmune","apply","Dan has rheumatoid arthritis. He has had no pain for five months, and he says that he is cured. What should his nurse say?","The disease is in remission and can return.",
  [["The disease has been cured by the drugs.","No treatment can cure this disease at present."],["The disease is cured, but he still needs exercise.","The disease is still there, even with no pain."],["The disease cannot come back after five months.","It can come back at any time."]],
  "The disease is in remission and can return.","In remission, the symptoms ease or disappear for a time.","No symptoms does not always mean no disease.","What is the word for a period without symptoms?"),
-w("f171-ot-home","2.2.autoimmune","apply","Meena has rheumatoid arthritis in her hands. An occupational therapist visits her home. Explain two changes that could help her to stay independent.",
+w("f171-ot-home","2.2.autoimmune","apply","Meena has rheumatoid arthritis in her hands. An occupational therapist visits her home. Outline two changes that could help her to stay independent.",
  [["Tools with thick handles, so that she can grip them with stiff fingers.",["a jar opener, because twisting hurts her hands"],["special tools (without a reason)"]],
   ["Lever taps or door handles, so that she does not have to twist or grip.",["she can push a lever with her arm"],["new taps (without a reason)"]],
   ["Clothes with zips or Velcro and not small buttons, so that she can dress herself.",["she can dress without help"],["new clothes (without a reason)"]]],
