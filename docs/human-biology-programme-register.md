@@ -42,6 +42,7 @@ The coordinator tested the 21 release batches together. All 219 lesson routes op
 | --- | --- | --- |
 | 3.2.2-r02 | [Hypothalamus–pituitary complex](https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg) | OpenStax College, *Anatomy & Physiology*, 2013, CC BY 3.0. Assess the relative positions on a second illustration if a suitable panel can stand alone. |
 | 3.2.2-r06 | [Rabbit spinal cord, transverse section](https://commons.wikimedia.org/wiki/File:Rabbitspinalcord100x1.jpg) | John Alan Elson, 2009. Use the CC BY-SA 4.0 option. Check whether the central and outer regions are distinguishable without stain colour. Identify the specimen as rabbit in any student-facing use. |
+| 2.1.2-r18 | [Dissected kidney illustration](https://commons.wikimedia.org/wiki/File:Anatomy_and_physiology_of_animals_Dissected_kidney.jpg) | Ruth Lawson, Otago Polytechnic, CC BY 3.0. The preview shows a labelled drawing of a section. Use an unlabelled assessment copy to ask for the renal pyramids and visible evidence of their location. Check the original for readable detail and record any edits before use. The available bank photo `own-183` already appears with labels in F170 Learn and would repeat the same specimen. |
 
 Six routes lack an exact lesson-source or catch-up tag after integration. This is a search aid. Question counts, matching tags and the number of distinct assessed objectives are separate measures. Continue to record distinct objectives and question IDs in the unit ledgers.
 
