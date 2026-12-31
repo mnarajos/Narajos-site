@@ -13,6 +13,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-kidney-drainage":{"frame":["From the tip …","Urine then flows …"],"hints":["Start with the cup around the tip.","Which tube carries urine away from the kidney?"]},
  "lp-f170-colon-transit":{"frame":["When the contents move faster …","This leaves …"],"hints":["Think about the time spent in the colon.","Where does the water go?"]},
  "lp-f170-gut-route-recall":{"frame":["Start at …","After swallowing …","Then …"],"hints":["Follow the food itself.","Which intestine comes first?"]},
+ "lp-f170-tendon-force":{"frame":["With an intact attachment …","After the tendon detaches …"],"hints":["The nerve stimulus still makes the muscle contract. Which link in the chain has changed?"]},
  "lp-f170-whole-bone":{"frame":["The section shows …","The hard tissue …, while the red marrow …"],"hints":["Which tissues are visible?","What is produced in red marrow?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},
  "f170-liver-canaliculi-block":{"frame": ["Bile cannot reach the …, so …", "Bile builds up in …, so …"], "hints": ["Think about digestion first, then about what happens behind the blockage."]},
