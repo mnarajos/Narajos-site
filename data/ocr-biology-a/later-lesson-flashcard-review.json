@@ -526,6 +526,88 @@
       "answer": "interstitial",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.2(d)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrium",
+      "answer": "atrium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "ventricle",
+      "answer": "ventricle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "aorta",
+      "answer": "aorta",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "systole",
+      "answer": "systole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "diastole",
+      "answer": "diastole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-output",
+      "answer": "cardiac output",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "sourceCard": "a3-17"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "stroke-volume",
+      "answer": "stroke volume",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrioventricular-valve",
+      "answer": "atrioventricular valve",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "sourceCard": "a3-18"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "semilunar-valve",
+      "answer": "semilunar valve",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-cycle",
+      "answer": "cardiac cycle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
     }
   ]
 }

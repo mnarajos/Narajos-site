@@ -1991,7 +1991,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -14767,7 +14768,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -20626,7 +20628,8 @@
       "definition": "The valve between an atrium and a ventricle.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -22190,7 +22193,8 @@
       "definition": "A heart chamber that receives blood and passes it to a ventricle.",
       "subject": "Biology",
       "courses": [
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
@@ -27175,6 +27179,90 @@
       "term": "interstitial",
       "sense": "OCR A-level Biology",
       "definition": "Between the cells of a tissue.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1871",
+      "term": "ventricle",
+      "sense": "OCR A-level Biology",
+      "definition": "A chamber of the heart that pumps blood out of the heart.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1872",
+      "term": "aorta",
+      "sense": "OCR A-level Biology",
+      "definition": "The main artery carrying blood from the left ventricle towards the rest of the body.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1873",
+      "term": "systole",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of the heartbeat in which a chamber contracts.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1874",
+      "term": "diastole",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of the heartbeat in which a chamber relaxes and can fill with blood.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1875",
+      "term": "semilunar valve",
+      "sense": "OCR A-level Biology",
+      "definition": "A heart valve between a ventricle and an artery that helps prevent blood flowing back into the ventricle.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1876",
+      "term": "cardiac cycle",
+      "sense": "OCR A-level Biology",
+      "definition": "The sequence of contraction and relaxation of the heart during one heartbeat.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

@@ -1729,6 +1729,37 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-heart",
+      "aqaConcept": "heart",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/heart/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/heart/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/heart/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/heart/revise/index.html",
+        "public/ocr-biology-a/module3/heart/revise/questions.js",
+        "public/ocr-biology-a/module3/heart/revise/photos.js",
+        "public/ocr-biology-a/module3/heart/learn.js",
+        "public/ocr-biology-a/module3/heart/vocabulary.js",
+        "public/ocr-biology-a/module3/heart/trial.js",
+        "public/ocr-biology-a/module3/heart/practice/index.html",
+        "public/ocr-biology-a/module3/heart/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js",
+        "public/alevel/independent-practice/heart-dissection-evidence/index.html",
+        "public/alevel/independent-practice/heart-dissection-evidence/marking.js"
+      ]
     }
   ],
   "exceptions": [

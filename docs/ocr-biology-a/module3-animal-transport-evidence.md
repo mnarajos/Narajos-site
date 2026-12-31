@@ -21,3 +21,7 @@ The vessel draft retains the AQA 26-question bank, seven Challenge tasks and the
 ## Additional AQA overlap: cardiac coordination
 
 The original lesson list named the AQA heart lesson but did not separately list AQA Topic 6 `heartrate`, which already teaches myogenic activity, SAN, AVN delay, bundle of His and Purkyne tissue. Its complete source, 12 Revise questions, seven Challenge tasks, word help, exam materials, cardiac figures and linked interactive cardiac-cycle simulation are pinned in `heartrate-source.json`. Prepare a cardiac-coordination/ECG lesson from that copy instead of rewriting the shared material. OCR-named ECG patterns are an addition. The source simulation is interactive, not a video file; its course fit and accessibility still need review before it is linked.
+
+## Heart preparation
+
+The heart draft retains the AQA 20-question bank, seven Challenge tasks, original chamber/cycle diagrams and whole heart-dissection independent practice. It adds seven OCR Learn cards and OCR-tagged word help. SCI-1871–1876 are new OCR-only meanings; existing atrium, cardiac-output, stroke-volume and atrioventricular-valve meanings and the two AQA source clues are reused. A fourth valve-state option was added, the deliberate A/B/equal set was marked, and an AQA-specific feedback label was removed. The pressure exam skill and source video are pinned but not yet adapted/reviewed; Claude owns course links. Apply Claude's latest #1965 presentation guidance before review.

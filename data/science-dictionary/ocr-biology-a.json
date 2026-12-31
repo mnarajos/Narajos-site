@@ -241,7 +241,17 @@
     "SCI-1869",
     "SCI-1502",
     "SCI-0676",
-    "SCI-1870"
+    "SCI-1870",
+    "SCI-1541",
+    "SCI-1871",
+    "SCI-1872",
+    "SCI-1873",
+    "SCI-1874",
+    "SCI-0123",
+    "SCI-0880",
+    "SCI-1438",
+    "SCI-1875",
+    "SCI-1876"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -1028,6 +1038,72 @@
       "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
       "lessonId": "interstitial",
       "evidence": "OCR H420 specification 3.1.2(d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1541",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrium",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1871",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "ventricle",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1872",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "aorta",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1873",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "systole",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1874",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "diastole",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-0123",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-output",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-0880",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "stroke-volume",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1438",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrioventricular-valve",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1875",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "semilunar-valve",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1876",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-cycle",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
       "new": true
     }
   ]

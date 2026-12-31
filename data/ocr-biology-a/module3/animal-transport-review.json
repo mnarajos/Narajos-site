@@ -1773,10 +1773,8 @@
       "concept": {
         "id": "heart",
         "title": "The heart and the cardiac cycle",
-        "spec": "3.3.4.1",
-        "needs": [
-          "circulation"
-        ],
+        "spec": "OCR H420 3.1.2(e,f)",
+        "needs": [],
         "key": [
           "The heart has two atria and two ventricles. <b>Atrioventricular valves</b> lie between the atria and ventricles; <b>semi-lunar valves</b> lie at the bases of the aorta and pulmonary artery.",
           "Valves open and close because of <b>pressure differences</b>: blood pushes a valve open when the pressure behind it is higher, and shut when the pressure in front is higher. This keeps blood flowing one way.",
@@ -1877,7 +1875,8 @@
           "opts": [
             "The semi-lunar valve only",
             "The atrioventricular valve only",
-            "Both valves"
+            "Both valves",
+            "Neither valve"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -2010,6 +2009,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 2,
           "q2": "What is the best reason?",
@@ -2069,7 +2069,7 @@
             "Volume of blood pumped by the heart in one minute",
             "Between a vein and an atrium"
           ],
-          "why": "AQA uses CO for cardiac output: CO = stroke volume × heart rate. That is the volume pumped per minute."
+          "why": "Cardiac output is the volume pumped by one ventricle per minute.<br>Cardiac output = stroke volume × heart rate"
         },
         {
           "t": "pick",

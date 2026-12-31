@@ -50,6 +50,11 @@ window.OcrFlashcards = {
           "id": "blood-vessels-and-tissue-fluid",
           "label": "Blood vessels and tissue fluid",
           "learn": "/ocr-biology-a/module3/vessels/"
+        },
+        {
+          "id": "heart-and-cardiac-cycle",
+          "label": "Heart and cardiac cycle",
+          "learn": "/ocr-biology-a/module3/heart/"
         }
       ]
     },
@@ -1637,6 +1642,60 @@ window.OcrFlashcards = {
       [
         "Between the cells of a tissue.",
         "interstitial",
+        []
+      ]
+    ],
+    "heart-and-cardiac-cycle": [
+      [
+        "A heart chamber that receives blood and passes it to a ventricle.",
+        "atrium",
+        []
+      ],
+      [
+        "A chamber of the heart that pumps blood out of the heart.",
+        "ventricle",
+        []
+      ],
+      [
+        "The main artery carrying blood from the left ventricle towards the rest of the body.",
+        "aorta",
+        []
+      ],
+      [
+        "The part of the heartbeat in which a chamber contracts.",
+        "systole",
+        []
+      ],
+      [
+        "The part of the heartbeat in which a chamber relaxes and can fill with blood.",
+        "diastole",
+        []
+      ],
+      [
+        "Stroke volume × heart rate",
+        "cardiac output",
+        [],
+        2
+      ],
+      [
+        "The volume of blood ejected by one ventricle with each heartbeat.",
+        "stroke volume",
+        []
+      ],
+      [
+        "The valve between an atrium and a ventricle",
+        "atrioventricular valve",
+        [],
+        2
+      ],
+      [
+        "A heart valve between a ventricle and an artery that helps prevent blood flowing back into the ventricle.",
+        "semilunar valve",
+        []
+      ],
+      [
+        "The sequence of contraction and relaxation of the heart during one heartbeat.",
+        "cardiac cycle",
         []
       ]
     ]
