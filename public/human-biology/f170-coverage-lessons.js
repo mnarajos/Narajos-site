@@ -240,18 +240,18 @@
       ] },
     { k: "f170/2.1.2.bonemuscle", p: false, t: "How do muscle and bone work as organs?",
       g: "Describe muscle and bone as organs, explain how bone repairs, and explain the effects of muscle deterioration.",
-      h: ["A muscle is an organ; tendons attach it to bone.", "Bone repair: fibrocytes and osteocytes move into the break; the blood brings calcium ions and glucose.", "Deteriorating muscle makes less force."],
+      h: ["A muscle is an organ; tendons attach it to bone.", "Repair cells enter the break. Osteoblasts form bone matrix. Blood supplies calcium ions and glucose.", "Deteriorating muscle makes less force."],
       s: [
         ["i", "organs", "Muscle and bone as organs", [
           "A muscle is an organ. It contains muscle tissue, connective tissue that wraps the fibres, nerves, and blood vessels lined with epithelial tissue. Tendons, made of tough connective tissue, attach muscle to bone. Ligaments join one bone to another. When the muscle contracts it pulls on the bone, which gives movement and helps balance.",
-          "A bone is an organ too, and bone tissue is living. Cells called osteoblasts build a hard, calcified matrix, which contains collagen fibres and calcium salts. When the matrix surrounds an osteoblast, the cell becomes an osteocyte, which helps to maintain the bone. Bones support the body, store calcium and make blood cells in the bone marrow."],
+          "A bone is an organ too, and bone tissue is living. Cells called osteoblasts build a hard, calcified matrix, which contains collagen fibres and calcium salts. When the matrix surrounds an osteoblast, the cell becomes an osteocyte, which helps to maintain the bone. A whole bone also contains blood vessels and marrow. Its mineralised tissue supports the body and stores calcium. Red marrow makes blood cells."],
           [F(hb + "bone-functions.svg", 280, 350, "A schematic long bone is attached to muscle by a tendon. A cutaway shows red marrow inside the bone. A note says that calcium moves between bone and blood and that red marrow makes blood cells.", "A tendon attaches muscle to bone. Bone stores calcium and its marrow makes blood cells.")]],
         ["i", "repair", "How a broken bone repairs", [
-          "When a bone breaks, a blood clot forms at the break. Two types of cell then migrate (move) into the gap: fibrocytes and osteocytes. The fibrocytes lay down collagen fibres that bridge the break. The bone cells, which start as osteoblasts and become osteocytes, build new bone on this framework.",
+          "When a bone breaks, a blood clot forms at the break. Repair cells move into the damaged area. Fibre-forming cells produce collagen that helps bridge the break. Osteoblasts lay down new bone matrix. Some become surrounded by this matrix and mature into osteocytes, which maintain it.",
           "The new bone needs calcium ions to form its hard matrix. The cells also need a lot of energy, so they need glucose and oxygen for aerobic respiration. The blood brings all of these, so a healing bone needs a good blood supply."]],
-        ["c", "fibrocytes", "What do fibrocytes do when a broken bone repairs?", "They lay down fibres across the break.",
+        ["c", "fibrocytes", "How do fibre-forming cells help repair a broken bone?", "They lay down fibres across the break.",
           [["They carry calcium ions to the break.", "The blood brings the calcium ions."], ["They contract to pull the bone together.", "Muscle cells contract. Fibrocytes do not."], ["They carry oxygen to the bone cells.", "Red blood cells carry oxygen."]],
-          "Fibrocytes move into the gap and lay down fibres. Bone cells then build new bone on the fibres.", "What does ‘fibro-’ in the name suggest?"],
+          "Fibrocytes are relatively inactive connective-tissue cells. During repair, active fibroblasts produce collagen. Osteoblasts form new bone matrix.", "What forms the early framework at the break?"],
         ["c", "supply", "Why does a healing bone need a good blood supply?", "It brings calcium and glucose.",
           [["It brings red blood cells to harden the bone.", "Calcium hardens the bone. Red blood cells carry oxygen."], ["It carries impulses to the bone.", "Nerves, not blood, carry impulses."], ["It makes the bone matrix softer.", "Repair makes new bone harder as calcium is added."]],
           "The repairing cells need calcium to harden bone and glucose for energy.", "What do the repairing cells need?"],

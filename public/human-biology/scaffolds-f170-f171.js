@@ -8,6 +8,7 @@ window.KeystoneHumanScaffolds={
  "f170-plasma-transport-case":{"frame": ["The liquid is …", "The results show that it transports …", "There is no haemoglobin because …"], "hints": ["Ask where the blood cells went when the tube was spun."]},
  "f170-vein-structure-explain":{"frame": ["Veins carry blood … at … pressure.", "Valves …", "The wide lumen …"], "hints": ["Think about what could make blood flow the wrong way."]},
  "f170-capillary-damage-case":{"frame": ["A thicker wall means that the diffusion distance …", "So oxygen and glucose …", "The muscle cells therefore …"], "hints": ["Which substances must cross the capillary wall to reach a muscle cell?"]},
+ "lp-f170-whole-bone":{"frame":["The section shows …","The hard tissue …, while the red marrow …"],"hints":["Which tissues are visible?","What is produced in red marrow?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},
  "f170-liver-canaliculi-block":{"frame": ["Bile cannot reach the …, so …", "Bile builds up in …, so …"], "hints": ["Think about digestion first, then about what happens behind the blockage."]},
  "f170-stomach-features-explain":{"frame": ["The top sphincter …", "The bottom sphincter …", "The gastric pits release …"], "hints": ["What would happen to the oesophagus without the top ring of muscle?"]},

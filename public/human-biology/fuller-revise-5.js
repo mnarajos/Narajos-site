@@ -133,6 +133,11 @@ s("f170-why-halve","1.1.5.meiosis","core","Why must gametes have half the number
  [["So that each gamete carries only dominant alleles","Gametes carry dominant and recessive alleles. Think about what happens at fertilisation."],["So that the child is the same as one parent","The child gets chromosomes from both parents."],["So that the gametes can divide by mitosis","Gametes do not divide by mitosis to make a child."]],
  "So that a fertilised egg has the normal number","23 from the egg and 23 from the sperm make 46.","If gametes had 46, a fertilised egg would have 92.","What happens to the number when two gametes join?"),
 /* ---------- 2.1.2 Muscle and bone as organs ---------- */
+w("f170-whole-bone","2.1.2.bonemuscle","apply","A section through a bone shows a hard outer wall and red marrow inside. Explain how these observations support describing the whole bone as an organ.",
+ [["Different tissues make up the whole bone.",["Mineralised bone tissue and red marrow are different tissues."],["It is large."]],
+  ["The mineralised tissue provides support, while red marrow produces blood cells.",["The hard tissue bears load and blood cells form in the marrow."],["Both parts just support the body."]]],
+ "The section shows two different tissues with different roles. The hard bone tissue supports loads, while red marrow makes blood cells. Together they form parts of the same organ.",
+ "Use the evidence about both tissues and their functions.","Bone tissue is one component of a whole bone.","What does each visible part do?"),
 match("f170-bone-words","2.1.2.bonemuscle","core","Match each word to its meaning.",[["Tendon","Joins muscle to bone"],["Ligament","Joins bone to bone"],["Osteoblast","A cell that builds bone matrix"],["Osteocyte","A cell that maintains bone"]],
  "An osteoblast becomes an osteocyte when the matrix surrounds it.","‘Blast’ for build can help you to remember the osteoblast.","Which two join structures? Which two are cells?"),
 s("f170-osteoporosis","2.1.2.bonemuscle","apply","A woman of 74 has osteoporosis. She falls from a chair and breaks her hip. Why did it break so easily?","Her bones are less dense.",
