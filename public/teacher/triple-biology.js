@@ -3,7 +3,6 @@
 // Wrong answers to watch for draw on AQA's reports on the examination (Papers 1 and 2, 2018 to 2023) where a report covers the point.
 "use strict";
 {
- // Each question: [purpose, format, level, tier, question, answer, wrong answer to watch for, why, also accept]
  const UNITS={
   cell:{name:"Triple · Cell biology",y:9,years:[9,10,11],after:"b1"},
   inf:{name:"Triple · Infection and response",y:10,years:[10,11],after:"inf"},
@@ -11,17 +10,7 @@
   inh:{name:"Triple · Inheritance, variation and evolution",y:11,years:[11],after:"b7"},
   eco:{name:"Triple · Ecology",y:11,years:[11],after:"b7"}
  };
- const add=(k,unit,name,needs,connect,card,rows)=>{
-  const u=UNITS[unit];
-  LESSONS.push({k,y:u.y,unit:u.name,name,sci:"Biology",today:true,triple:true,after:u.after,connect});
-  NEEDS[k]=needs; RETEACH[k]=card; RT_DEFAULT[k]=k;
-  rows.forEach(([ty,f,lv,t,q,a,w,why,acc],i)=>{
-   const x={id:k+"_"+(i+1),l:k,ty,f,m:f==="who"?"q":"b",lv,t,idea:k+i,q,a};
-   if(w)x.w=w; if(why)x.why=why; if(acc)x.acc=acc; QS.push(x);
-  });
-  for(const y of u.years)TODAY[y].push(k);
- };
- const steps=(...s)=>({t:"steps",steps:s});
+ const add=tripleBank("Biology",UNITS), steps=tripleSteps;
 
  // ---------- Cell biology ----------
  add("tb-culture","cell","Culturing microorganisms",["b1"],
