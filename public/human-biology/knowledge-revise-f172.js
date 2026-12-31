@@ -835,6 +835,14 @@
     "Its chromosomes can be seen separately",
     [["Its chromosomes have stopped existing", "They are at their most visible."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
     "Chromosomes can be seen separately only in a dividing cell.", "When are chromosomes visible?");
+  X("chromosome-groups", "2.3.2", "apply", "transfer", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "written", stem: "The diagram shows the sex chromosomes from one cell. The cell also contains 44 autosomes. Interpret the diagram to give the karyotype and the condition associated with it.",
+    figure: {src: "/human-biology/f172-sex-chromosome-groups.svg", width: 300, height: 168,
+      alt: "In the group labelled X there are two separate chromosome symbols. In the group labelled Y there is one. The autosomes are omitted."},
+    markPoints: ["Two X chromosomes and one Y give XXY. With 44 autosomes the karyotype is 47,XXY.", "This chromosome pattern is associated with Klinefelter syndrome."],
+    markNotes: [{accept:["47 chromosomes including two X chromosomes and one Y"],notEnough:["47 with no sex chromosome pattern"]},{accept:["Klinefelter syndrome"],notEnough:["Down syndrome because there are 47 chromosomes"]}],
+    model: "The X group has two chromosomes and the Y group has one. Adding these three to 44 gives 47,XXY, the karyotype associated with Klinefelter syndrome.",
+    explain: "Identify which group has an extra chromosome. A total of 47 alone does not identify the condition.", misconception: "Trisomy 21 would require an extra chromosome in group 21.", hintCue: "Read each labelled group before adding the autosomes." });
   X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
     type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
     correct: 3, tolerance: 0, answerUnit: "", model: "3",
