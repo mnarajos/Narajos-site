@@ -117,6 +117,41 @@
     explain: "45 g is 0.45 of 100 g, so 0.45 × 20 = 9 g of sugars.",
     misconception: "Reading 20 g as the portion value forgets the label is per 100 g.",
     hintCue: "Scale from 100 g to the portion size." });
+  X("a2-rickets", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with vitamin D deficiency has calcium in their diet but develops rickets. Explain why their growing bones can still soften.",
+    markPoints: ["Less calcium is absorbed from the gut when vitamin D is in short supply.", "Less calcium is available to mineralise the growing bones, so they can soften or bend."],
+    markNotes: [{accept: ["less calcium passes from the intestine into the blood"], notEnough: ["the child needs more calcium"]},
+      {accept: ["less mineral is deposited in growing bone"], notEnough: ["bones are unhealthy"]}],
+    model: "Vitamin D helps the gut absorb calcium. Even with calcium in food, less may reach the growing bones, leaving them poorly mineralised and soft.",
+    explain: "Calcium intake and calcium absorption are different steps.", misconception: "Vitamin D helps make calcium available. It does not turn into calcium.", hintCue: "Trace the calcium from food to growing bone." });
+  X("a2-night-vision", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with a confirmed vitamin A deficiency sees well in daylight but struggles at dusk. Explain the difference.",
+    markPoints: ["Vitamin A is needed to make the light-sensitive pigment in rod cells.", "Rods support vision in low light, so a shortage of their pigment makes dim-light vision worse."],
+    markNotes: [{accept: ["less visual pigment is available in retinal rods"], notEnough: ["vitamin A is good for eyes"]},
+      {accept: ["rods become less sensitive to weak light"], notEnough: ["it gets dark at dusk"]}],
+    model: "The retina needs vitamin A to make the pigment in rod cells. With less pigment, rods are less sensitive to weak light, so the difficulty is most noticeable at dusk.",
+    explain: "The light conditions help link the symptom to the affected cells.", misconception: "The symptom alone would not establish vitamin A deficiency.", hintCue: "Which retinal cells work in dim light?" });
+  X("a2-folate-timing", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain how folic acid taken before pregnancy can lower the chance of spina bifida.",
+    markPoints: ["Folate supports cell division when the neural tube is forming and closing.", "Closure happens early, so taking folic acid beforehand can make folate available during that stage."],
+    markNotes: [{accept: ["folate supports early development and closure of the neural tube"], notEnough: ["the baby needs vitamins"]},
+      {accept: ["the neural tube closes before some people know they are pregnant"], notEnough: ["earlier is always better"]}],
+    model: "Cells divide as the neural tube forms and closes early in pregnancy. Taking folic acid before pregnancy helps supply folate at that time and reduces the risk of incomplete closure.",
+    explain: "Timing matters because the tube closes early in development.", misconception: "Lower risk does not mean every case of spina bifida can be prevented.", hintCue: "When does the structure affected in spina bifida develop?" });
+  X("a2-oedema", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with kwashiorkor has lost muscle but their body mass has hardly changed. Explain how swelling could account for these measurements.",
+    markPoints: ["Oedema means extra fluid has collected in the tissues.", "The extra fluid adds mass and can mask the loss of muscle."],
+    markNotes: [{accept: ["the swollen tissues contain retained water"], notEnough: ["the child looks bigger"]},
+      {accept: ["fluid gain offsets tissue loss on the scales"], notEnough: ["the scales are inaccurate"]}],
+    model: "Fluid collects in the tissues in kwashiorkor. Its mass can offset the mass of muscle lost, so a similar body mass can hide worsening malnutrition.",
+    explain: "A scale measures the combined mass of tissues and body water.", misconception: "Swelling alone does not show that muscle has grown.", hintCue: "What else contributes to body mass besides muscle?" });
+  X("a2-iron-oxygen", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with iron-deficiency anaemia breathes normally at rest. Explain why their blood can still carry less oxygen.",
+    markPoints: ["Iron is needed to make haemoglobin, so a shortage can reduce the amount of haemoglobin in the blood.", "Less haemoglobin is available to bind and carry oxygen."],
+    markNotes: [{accept: ["the blood contains less haemoglobin because iron is in short supply"], notEnough: ["the blood is weak"]},
+      {accept: ["there are fewer haemoglobin binding sites for oxygen"], notEnough: ["less air enters the lungs"]}],
+    model: "Iron is needed to make haemoglobin. With less haemoglobin available, a given volume of blood can carry less oxygen even when air is reaching the lungs normally.",
+    explain: "Breathing brings air to the lungs. Oxygen transport in blood also depends on haemoglobin.", misconception: "Iron deficiency affects oxygen transport even without an airway problem.", hintCue: "Which substance in red blood cells binds oxygen?" });
   S("a2-scurvy", "2.2.1", "core", "recognise", "f174/a2#deficiency", "C:M R:M A:M S:L",
     "Why does a lack of vitamin C cause poor wound healing?",
     [["Vitamin C is needed to make collagen", ""],
@@ -333,7 +368,7 @@
     misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
     hintCue: "What is missing in each condition?" });
   X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
-    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Suggest two explanations.",
+    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Explain two possible reasons for this.",
     markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],
     model: "The diary may be inaccurate, or iron may be poorly absorbed or lost, or the sample conditions may affect the result.",
     explain: "A record shows intake; a biomarker shows status. Absorption, loss and measurement link the two.",
