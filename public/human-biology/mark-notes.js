@@ -405,7 +405,7 @@ var notes={
 "f171-malaria-anaemia-v2":[[["fewer red cells, so less haemoglobin"],["blood is damaged"]],
  [["less oxygen carried to tissues"],["tired"]]],
 "f171-wearable-records-v3":[[["frequent readings show trends between clinic visits"],["it is convenient"]],
- [["accuracy, fit, missing data or irregular use limit what it shows"],["it might be wrong (no reason)"]]],
+ [["The three gaps leave pulse unknown on those nights. A clear explanation of fit or sensor accuracy is also acceptable."],["The pulse was normal on the blank nights. No reading was recorded."]]],
 "f171-chronic-asthma-monitor-v3":[[["results can be compared over time"],["to check them"]],
  [["shows whether control or treatment response is changing"],["to see if they are better"]]],
 "phys-peakflow-technique-v2":[[["full breath in lets a maximal breath out"],["breathe in"]],
@@ -600,7 +600,7 @@ var notes={
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],
- [["information can be shared only with the patient's consent", "the patient could give the employer a fit note themselves"],["only if it is important"]],
+ [["the employer’s call gives no authority to disclose", "the patient could give the employer a fit note themselves"],["only if it is important"]],
  [["the employer's request is not a legal requirement", "there is no risk of serious harm that would justify sharing"],["employers have no rights"]]],
 "var-f170-atp-secretion":[
  [["less ATP is available in the cell", "the cell has less energy"],["the cell cannot work"]],

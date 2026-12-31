@@ -1,0 +1,43 @@
+/* Equation cards on A-level and Human Biology pages. The first rules repeat the card rules in school-catchup.css. */
+.equation-card { margin: .9rem 0; padding: .85rem 1rem; border: 1px solid var(--line, #e3e4e2); border-radius: 12px; background: #fff; }
+.eq-rows { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); row-gap: .55rem; line-height: 1.45; }
+.eq-next { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
+.eq-block { display: grid; row-gap: .55rem; }
+.eq-middle { align-self: center; }
+.eq-fraction { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.eq-stack { display: grid; min-width: 0; text-align: center; }
+.eq-top { padding: 0 .4rem .5rem; border-bottom: 2px solid #24323e; }
+.eq-bottom { padding: .5rem .4rem 0; }
+.eq-top .eq-block { justify-content: center; }
+.eq-top .eq-next { text-align: left; }
+.eq-percent { flex: none; font-weight: 650; }
+.eq-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eq-sign { font-weight: 650; }
+.eq-unit { display: block; color: var(--muted, #586677); font-size: .92em; }
+.eq-0, .eq-number { color: #24323e; }
+.eq-1, .eq-1 * { color: #1d5fa8; }
+.eq-2, .eq-2 * { color: #a84a13; }
+.eq-3, .eq-3 * { color: #8a2a78; }
+.eq-4, .eq-4 * { color: #146c69; }
+.eq-name, .eq-symbol, .eq-value { font-weight: 650; }
+.eq-whole { white-space: nowrap; }
+.eq-working { display: block; margin-block: .2em; }
+.eq-working .frac > span, .eq-line .frac > span { align-self: stretch; padding-inline: .7em; }
+.equation-card { color: #24323e; }
+.equation-card p { margin: 0; }
+.equation-card .eq-label { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid #e3e4e2; }
+.equation-card .eq-line { font-size: 1.25em; }
+.eq-bracket { border-left: 2px solid #24323e; border-right: 2px solid #24323e; border-radius: 8px; padding-inline: .5rem; justify-self: start; }
+/* Dark mode: the same pale colours that the GCSE cards use. */
+@media (prefers-color-scheme: dark) {
+  [data-skin-dark] .equation-card { color: #e8ecef; background: var(--skin-panel, #16202e); border-color: var(--line, #30322f); }
+  [data-skin-dark] .equation-card .eq-unit { color: var(--muted, #bec5cf); }
+  [data-skin-dark] .equation-card :is(.eq-0, .eq-number) { color: #c3d0dc; }
+  [data-skin-dark] .equation-card :is(.eq-1, .eq-1 *) { color: #a3c7ef; }
+  [data-skin-dark] .equation-card :is(.eq-2, .eq-2 *) { color: #f2c1a5; }
+  [data-skin-dark] .equation-card :is(.eq-3, .eq-3 *) { color: #e8b3de; }
+  [data-skin-dark] .equation-card :is(.eq-4, .eq-4 *) { color: var(--skin-accent, #9ce8e2); }
+  [data-skin-dark] .equation-card .eq-top { border-bottom-color: #c3d0dc; }
+  [data-skin-dark] .equation-card .eq-label { border-top-color: var(--line, #30322f); }
+  [data-skin-dark] .equation-card .eq-bracket { border-color: #c3d0dc; }
+}
