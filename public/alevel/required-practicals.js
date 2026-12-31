@@ -164,7 +164,8 @@
     const field = element("fieldset", "", "rp-options");
     field.append(element("legend", config.prompt));
     const name = "rp-choice-" + ++fieldId;
-    const inputs = config.options.map((option, index) => {
+    const inputs = NarajosOptionOrder.stable(config.options, config.prompt).map(index => {
+      const option = config.options[index];
       const label = element("label");
       const input = element("input");
       input.type = "radio";
@@ -176,7 +177,8 @@
     });
     const feedback = (index) => Array.isArray(config.feedback) ? config.feedback[index] : config.feedback;
     return answerForm(host, config, field, () => {
-      const index = inputs.findIndex(input => input.checked);
+      const selected = inputs.find(input => input.checked);
+      const index = selected ? Number(selected.value) : -1;
       return index < 0 ? { value: null, message: "Choose an answer first." } : { value: index };
     }, (index) => ({
       correct: index === config.correct,
