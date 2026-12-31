@@ -26,6 +26,35 @@ function create(ctx){
   var last=done[done.length-1],k=M.sets.map(function(s){return s.id;}).indexOf(last);
   return {id:M.sets[(k+1)%M.sets.length].id,seen:true};}
 
+ /* ---------- Progress across Milestones (kept on this device) ---------- */
+ var WEEK=7*24*3600*1000,SUBJECT={b:"Biology",c:"Chemistry",p:"Physics"};
+ function day(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
+ function lastOf(id){return store.last&&store.last[id]||null;}
+ function retestAt(id){var l=lastOf(id);return l?l.when+WEEK:0;}
+ function todoOf(id){return store.todo&&store.todo[id]||[];}
+ function todoLeft(id){return todoOf(id).filter(function(x){return !x.done;}).length;}
+ function status(id){var c=store.cur&&store.cur.id===id,l=lastOf(id);
+  if(c)return {k:"going",text:"In progress · "+clock(store.cur.left)+" left",go:"Carry on"};
+  if(!l)return {k:"new",text:"Not started",go:"Start"};
+  var due=Date.now()>=retestAt(id);
+  return {k:due?"due":"done",text:"Last time: "+fmtMarks(l.score)+" out of "+l.total+" on "+day(l.when)+(due?" · Ready to take again":" · Take it again from "+day(retestAt(id))),go:due?"Take it again":"Open"};}
+ function nextUp(skip){var ids=Object.keys(DATA),i;
+  for(i=0;i<ids.length;i++)if(store.cur&&store.cur.id===ids[i])return {id:ids[i],why:"Carry on where you stopped."};
+  for(i=0;i<ids.length;i++)if(ids[i]!==skip&&lastOf(ids[i])&&todoLeft(ids[i]))return {id:ids[i],why:"Finish your Do next list first.",feedback:true};
+  for(i=0;i<ids.length;i++)if(ids[i]!==skip&&lastOf(ids[i])&&Date.now()>=retestAt(ids[i]))return {id:ids[i],why:"It is a week since you took this. Take it again to see what has stuck."};
+  for(i=0;i<ids.length;i++)if(ids[i]!==skip&&!lastOf(ids[i]))return {id:ids[i],why:"You have not tried this one yet."};
+  return null;}
+ function todoHTML(id){var t=todoOf(id);if(!t.length)return "";
+  return '<ul class="ms-todo" data-todo="'+id+'">'+t.map(function(x,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(x.done?" checked":"")+'> <span class="sr-only">Done: </span></label><a href="'+x.h+'">'+esc(x.l)+'</a></li>';}).join("")+'</ul>';}
+ function wireTodo(){$$(".ms-todo input").forEach(function(b){b.addEventListener("change",function(){var id=b.closest(".ms-todo").dataset.todo;store.todo[id][+b.dataset.i].done=b.checked;save();});});}
+ function overview(focus){var ids=Object.keys(DATA),up=nextUp(),h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestones</h1><p class="lead">A Milestone is a timed test on one part of the course: 30 marks in 32 minutes. Then you get feedback and a short list of what to do next.</p>';
+  if(up)h+='<section class="ms-up" aria-labelledby="ms-up-h"><h2 id="ms-up-h">Next for you</h2><p><a class="btn primary big" href="#milestone-'+up.id+(up.feedback?"-feedback":"")+'">'+esc(DATA[up.id].title)+'</a></p><p class="ms-how">'+up.why+'</p></section>';
+  ["b","c","p"].forEach(function(sc){var mine=ids.filter(function(id){return id.charAt(0)===sc;});if(!mine.length)return;
+   h+='<section aria-labelledby="ms-s-'+sc+'"><h2 id="ms-s-'+sc+'">'+SUBJECT[sc]+'</h2><ul class="ms-list">'+mine.map(function(id){var st=status(id);
+    return '<li class="st-'+st.k+'"><a class="ms-name" href="#milestone-'+id+'">'+esc(DATA[id].title)+'</a><span class="ms-st">'+st.text+'</span>'+(lastOf(id)?'<a class="ms-fbl" href="#milestone-'+id+'-feedback">My feedback'+(todoLeft(id)?' · '+todoLeft(id)+' to do':'')+'</a>':'')+'</li>';}).join("")+'</ul></section>';});
+  h+='<p class="ms-how">More Milestones are being written. Your marks stay on this device.</p>';
+  ctx.render(h,focus);}
+
  /* ---------- Marking ---------- */
  function norm(v){return String(v==null?"":v).trim().toLowerCase().replace(/,/g,"").replace(/\s+/g," ");}
  function numOf(v){var m=/^-?\d+(?:\.\d+)?/.exec(norm(v).replace(/^\+/,""));return m?parseFloat(m[0]):NaN;}
@@ -70,9 +99,10 @@ function create(ctx){
  /* ---------- Start page ---------- */
  function start(id,focus){var M=DATA[id],H=higher(),set=nextSet(id),qs=questions(M,set.id,H),tot=total(qs),secs=Math.round(tot*PER_MARK/60)*60;
   var cur=store.cur&&store.cur.id===id?store.cur:null,last=store.last&&store.last[id];
-  var h='<p class="crumb"><a href="#topic-'+M.topic+'">← Back to the topic</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>';
+  var h='<p class="crumb"><a href="#milestones">← All Milestones</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>';
   if(cur){h+='<p class="lead">You have a Milestone in progress, with '+clock(cur.left)+' left'+(cur.phase==="x"?" of your extra time":"")+'.</p><p><button class="btn primary big" type="button" id="ms-go">Carry on</button></p><p><button class="btn" type="button" id="ms-new">Start again</button></p>';}
   else{h+='<ul class="ms-facts"><li><b>'+tot+' marks</b> · '+qs.length+' questions · '+(H?"Higher":"Foundation")+'</li><li><b>'+mins(secs)+'</b>, the same time for each mark as your GCSE papers</li><li>No hints. You see your marks and feedback at the end.</li><li>Extra time in exams? You can add it when the countdown ends.</li></ul>'+
+   (last&&Date.now()<retestAt(id)?'<p class="ms-note">You took this on '+day(last.when)+'. It is best to take it again from '+day(retestAt(id))+', after your Do next list.</p>':'')+
    (set.seen?'<p class="ms-note">You have seen these questions before. New sets are being written.</p>':'')+
    '<p><button class="btn primary big" type="button" id="ms-go">Start the countdown</button></p>';}
   if(last)h+='<section class="ms-last" aria-labelledby="ms-last-h"><h2 id="ms-last-h">Last time: '+fmtMarks(last.score)+' out of '+last.total+'</h2><p><a class="btn" href="#milestone-'+id+'-feedback">See my feedback</a></p></section>';
@@ -141,7 +171,9 @@ function create(ctx){
  function finish(){var c=store.cur;if(!c)return;stopClock();var qs=T.qs,sc=score(qs,c.ans);
   var res={set:c.set,H:c.H,order:c.order,ans:c.ans,score:sc,reg:c.reg==null?sc:c.reg,usedExtra:c.reg!=null&&c.phase!=="over",total:total(qs),when:Date.now()};
   store.last=store.last||{};store.last[c.id]=res;store.done=store.done||{};(store.done[c.id]=store.done[c.id]||[]).push({set:c.set,score:sc,total:res.total,when:res.when});
-  var id=c.id;store.cur=null;save();T=null;document.body.dataset.view="page";
+  var id=c.id,M=DATA[id],byL={};qs.forEach(function(q){q.parts.forEach(function(p,i){var L=byL[q.l]=byL[q.l]||{got:0,of:0};L.got+=markPart(p,c.ans[q.id+"."+i]);L.of+=pm(p);});});
+  store.todo=store.todo||{};store.todo[id]=M.lessons.filter(function(l){return byL[l[0]]&&byL[l[0]].got/byL[l[0]].of<0.8;}).map(function(l){var pc=byL[l[0]].got/byL[l[0]].of;return {pc:pc,l:(pc>=0.4?"Revise: ":"Learn again: ")+l[1],h:pc>=0.4?"#lesson-"+M.topic+"-"+l[0]:"#subtopic-"+M.topic+"-"+l[0]+"?route=learn",done:false};}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
+  store.cur=null;save();T=null;document.body.dataset.view="page";
   if(location.hash==="#milestone-"+id+"-feedback")feedback(id);else location.hash="#milestone-"+id+"-feedback";}
 
  /* ---------- Feedback ---------- */
@@ -170,7 +202,7 @@ function create(ctx){
   var qs=questions(M,r.set,r.H),byL={},bySkill={},wrongQ=[];
   qs.forEach(function(q){var lost=false;q.parts.forEach(function(p,i){var got=markPart(p,r.ans[q.id+"."+i]);
     var L=byL[q.l]=byL[q.l]||{got:0,of:0};L.got+=got;L.of+=pm(p);var S=bySkill[p.skill]=bySkill[p.skill]||{got:0,of:0};S.got+=got;S.of+=pm(p);if(got<pm(p))lost=true;});if(lost)wrongQ.push(q);});
-  var h='<p class="crumb"><a href="#topic-'+M.topic+'">← Back to the topic</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>'+
+  var h='<p class="crumb"><a href="#milestones">← All Milestones</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>'+
    '<p class="ms-score"><b>'+fmtMarks(r.score)+'</b> out of '+r.total+'</p>';
   if(r.usedExtra)h+='<p class="ms-time">In the normal time: <b>'+fmtMarks(r.reg)+'</b> · With 25% extra time: <b>'+fmtMarks(r.score)+'</b></p>';
   else h+='<p class="ms-time">All in the normal time.</p>';
@@ -181,23 +213,27 @@ function create(ctx){
     (x.band===2?'✓ Secure for now':x.band===1?'<a href="'+rev+'">Revise this lesson</a>':'<a href="'+learn+'">Learn it again, with the video</a>, then <a href="'+rev+'">Revise</a>')+'</span></li>';}).join("")+'</ul></section>';
   var weak=Object.keys(bySkill).filter(function(s){var S=bySkill[s];return S.of-S.got>=2&&S.got/S.of<=0.5;}).sort(function(a,b){return (bySkill[b].of-bySkill[b].got)-(bySkill[a].of-bySkill[a].got);}).slice(0,2);
   if(weak.length)h+='<p class="ms-pattern"><b>A pattern:</b> you lost most marks on '+weak.map(function(s){var S=bySkill[s];return SKILL[s]+' ('+fmtMarks(S.got)+' of '+S.of+')';}).join(" and ")+'.'+(weak.indexOf("calc")>-1?' <a href="#practice">Skills practice</a> will help.':'')+'</p>';
-  var todo=rows.filter(function(x){return x.band<2;}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
-  h+='<section class="ms-do" aria-labelledby="ms-do-h"><h2 id="ms-do-h">Do next</h2>'+(todo.length?'<ol>'+todo.map(function(x){return '<li>'+(x.band?'<a href="#lesson-'+M.topic+'-'+x.id+'">Revise: '+esc(x.name)+'</a>':'<a href="#subtopic-'+M.topic+'-'+x.id+'?route=learn">Learn again: '+esc(x.name)+'</a>')+'</li>';}).join("")+'<li>Come back in a few days and <a href="#milestone-'+id+'">take the Milestone again</a>.</li></ol>':'<p>Every lesson is secure for now. Take the Milestone again in a few weeks to check it has stuck.</p>')+'</section>';
+  var nx=nextUp(id),again='Take this Milestone again from <b>'+day(retestAt(id))+'</b>, with <a href="#milestone-'+id+'">'+(M.sets.length>1?"new questions":"the same questions for now")+'</a>.';
+  h+='<section class="ms-do" aria-labelledby="ms-do-h"><h2 id="ms-do-h">Do next</h2>'+(todoOf(id).length?'<p class="ms-how">Tick each one when you have done it.</p>'+todoHTML(id)+'<p>'+again+'</p>':'<p>Every lesson is secure for now. '+again+'</p>')+
+   (nx&&!nx.feedback?'<p>Next Milestone: <a href="#milestone-'+nx.id+'">'+esc(DATA[nx.id].title)+'</a></p>':'')+'</section>';
   if(r.score/r.total>=0.8&&M.stretch)h+='<section class="ms-stretch" aria-labelledby="ms-st-h"><h2 id="ms-st-h">Ready for harder questions</h2><p>You know this content well. A Milestone mostly checks what you know. The exam also asks you to use it in situations you have not seen.</p><ul>'+M.stretch.map(function(x){return '<li><a href="'+x[0]+'">'+esc(x[1])+'</a>: '+esc(x[2])+'</li>';}).join("")+'</ul></section>';
   h+='<section aria-labelledby="ms-go-h"><h2 id="ms-go-h">'+(wrongQ.length?"Go over these ("+wrongQ.length+")":"Every answer was right")+'</h2>'+wrongQ.map(function(q){return qReview(q,r,qs);}).join("")+'</section>';
   var right=qs.filter(function(q){return wrongQ.indexOf(q)<0;});
   if(right.length&&wrongQ.length)h+='<details class="ms-right"><summary>The '+right.length+' you got right</summary>'+right.map(function(q){return qReview(q,r,qs);}).join("")+'</details>';
-  ctx.render(h,focus);}
+  ctx.render(h,focus);wireTodo();}
  function qReview(q,r,qs){return '<article class="ms-qrev"><h3>Question '+(qs.indexOf(q)+1)+'</h3>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return reviewPart(q,p,i,r);}).join("")+'<p class="ms-tip"><b>Next time:</b> '+esc(q.tip)+'</p></article>';}
 
  /* ---------- Hooks for the course page ---------- */
- function route(h,focus){var m=/^milestone-([bcp]\d+-[a-z0-9]+?)(-feedback)?$/.exec(h);if(!m||!DATA[m[1]])return false;
+ function route(h,focus){if(h==="milestones"){pause();document.body.dataset.sci="";document.body.dataset.view="page";overview(focus);return true;}
+  var m=/^milestone-([bcp]\d+-[a-z0-9]+?)(-feedback)?$/.exec(h);if(!m||!DATA[m[1]])return false;
   pause();document.body.dataset.sci=m[1].charAt(0);document.body.dataset.view="page";
   if(m[2])feedback(m[1],focus);else start(m[1],focus);return true;}
  function pause(){if(tick&&store.cur&&T){var q=T.qs[store.cur.i];if($("#msf"))read(q,store.cur);save();}stopClock();T=null;}
  function topicLinks(t){var ids=Object.keys(DATA).filter(function(id){return DATA[id].topic===t;});if(!ids.length)return "";
   return '<nav class="ms-links" aria-label="Milestones">'+ids.map(function(id){return '<a class="btn" href="#milestone-'+id+'">'+icon()+'Milestone: '+esc(DATA[id].title)+'</a>';}).join("")+'</nav>';}
- return {route:route,leave:pause,isActive:function(){return !!tick;},topicLinks:topicLinks,_mark:markPart,_data:DATA,_perMark:PER_MARK};
+ function homeLink(){var ids=Object.keys(DATA),n=ids.filter(function(id){return lastOf(id)&&(todoLeft(id)||Date.now()>=retestAt(id));}).length;
+  return '<a href="#milestones">Milestones'+(n?' <span class="ms-badge">'+n+'</span><span class="sr-only"> with something to do</span>':'')+'</a>';}
+ return {homeLink:homeLink,route:route,leave:pause,isActive:function(){return !!tick;},topicLinks:topicLinks,_mark:markPart,_data:DATA,_perMark:PER_MARK};
 }
 window.GcseMilestone={create:create};
 })();

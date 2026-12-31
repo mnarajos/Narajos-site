@@ -106,10 +106,25 @@ try{
  assert.equal(await page.locator('.ms-stretch').count(),0,'no stretch signpost for a low score');
  assert(await page.getByText('Mitochondria are where aerobic respiration happens.').isVisible(),'the reason for the chosen wrong option is shown');
  assert(await page.getByText('You included the anomalous result.').isVisible(),'a calculation slip is named');
- assert.equal(await page.locator('.ms-do li').count(),4,'three lessons and a retest');
+ assert.equal(await page.locator('.ms-todo li').count(),3,'three things to do, weakest lesson first');
+ assert.match(await page.locator('.ms-do').innerText(),/Take this Milestone again from \d+ [A-Z][a-z]+/);
  assert.equal(await page.locator('.ms-lessons a[href="#subtopic-b4-photo?route=learn"]').count(),1);
  await page.locator('.ms-lessons a[href="#lesson-b4-rate"]').click();await page.locator('#qf').waitFor();
  await page.goto(base+'/gcse/?tier=higher#subtopic-b4-glucose?route=learn');await page.getByRole('heading',{name:'Uses of glucose',level:1}).waitFor();
+
+ // The Milestones page: what is next, the saved to-do list with ticks, and a retest a week later.
+ await page.goto(base+'/gcse/?tier=higher#milestone-b4-photo-feedback');await page.locator('.ms-todo input').first().check();
+ await page.goto(base+'/gcse/?tier=higher');await page.getByRole('link',{name:/^Milestones/}).click();
+ await page.getByRole('heading',{name:'Milestones',level:1}).waitFor();
+ assert.equal(await page.locator('.ms-list li').count(),Object.keys(data).length);
+ assert.match(await page.locator('.ms-list li').first().innerText(),/Photosynthesis\s+Last time: 0 out of 30 on \d+ [A-Z][a-z]+ · Take it again from \d+ [A-Z][a-z]+\s+My feedback · 2 to do/);
+ assert.match(await page.locator('.ms-up').innerText(),/Photosynthesis\s+Finish your Do next list first\./);
+ await page.locator('.ms-up a').click();assert(await page.locator('.ms-todo input').first().isChecked(),'the tick was kept');
+ for(const box of await page.locator('.ms-todo input').all())await box.check();
+ await page.goto(base+'/gcse/?tier=higher#milestones');assert.match(await page.locator('.ms-up').innerText(),/You have not tried this one yet\./);
+ await page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k));s.last['b4-photo'].when-=8*24*3600*1000;localStorage.setItem(k,JSON.stringify(s));},KEY);await page.reload();
+ assert.match(await page.locator('.ms-list li').first().innerText(),/Ready to take again/);
+ assert.match(await page.locator('.ms-up').innerText(),/Photosynthesis\s+It is a week since you took this\./);
 
  // Pausing keeps the answers and the time. When time runs out the pupil chooses: 25% extra time, or finish.
  await page.evaluate(k=>localStorage.removeItem(k),KEY);await page.goto(base+'/gcse/?tier=higher#milestone-b4-photo');await page.reload();
@@ -131,7 +146,7 @@ try{
 
  // The first set has been sat; with no second set yet the pupil is told the questions repeat.
  await page.goto(base+'/gcse/?tier=higher#milestone-b4-photo');
- assert.equal(await page.locator('.ms-note').count(),M.sets.length>1?0:1);
+ assert.equal(await page.locator('.ms-note').count(),M.sets.length>1?1:2);
  assert.match(await page.locator('.ms-last h2').innerText(),/^Last time: 4 out of 30$/);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone layout fits');
  assert.deepEqual(errors,[]);await context.close();

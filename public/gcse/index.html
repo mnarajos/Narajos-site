@@ -7937,7 +7937,7 @@ function showHome(focus){
  });
  // Flashcards has its own card, set apart from the three subjects; the other shortcuts share one row.
  h+='</nav>'+front.label("Quick practice",true)+front.flashcards("#flashcards",{count:typeof KGFC!=="undefined"&&KGFC.dueCount?KGFC.dueCount():0,href:"#flashreview"})+
-  front.label("Or go straight to")+'<nav class="cf-row" style="--cf-columns:2" aria-label="Study resources"><a href="#practicals">Practicals</a><a href="#papers">By paper</a></nav>'+
+  front.label("Or go straight to")+'<nav class="cf-row" style="--cf-columns:3" aria-label="Study resources"><a href="#practicals">Practicals</a><a href="#papers">By paper</a>'+GM.homeLink()+'</nav>'+
   '<exam-countdown data-course="gcse" data-layout="panel"'+(isTriple()?' data-triple-exams':'')+' hidden></exam-countdown>'+
   (window.NarajosTopicFinder?front.label("Looking for something?")+window.NarajosTopicFinder.markup:"")+'</div>';
  render(h,focus);FRONT=false;
@@ -9093,7 +9093,7 @@ function route(focus,previousHash){
   return KGFC.route(h,previousHash);
  }
  KGFC.leave();
- if(/^milestone-/.test(h)){L=null;LIVE=null;RV=null;if(GM.route(h,focus))return;}
+ if(/^milestone(s$|-)/.test(h)){L=null;LIVE=null;RV=null;if(GM.route(h,focus))return;}
  GM.leave();
  var sm=/^(?:topic|subtopic|lesson|papers?|mix|practicals)-([bcp])/.exec(h),sk0=/^practice-([a-z]+)$/.exec(h);
  if(!sm&&sk0){var sk1=SKILLS.filter(function(x){return x.id===sk0[1];})[0];if(sk1&&sk1.t)sm=[0,sk1.t.charAt(0)];}

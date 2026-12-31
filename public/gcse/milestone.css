@@ -54,3 +54,11 @@
 .ms-why{margin:.2rem 0 .5rem .6rem}
 .ms-tip{margin:.6rem 0 .3rem}
 .ms-right{margin:1rem 0}.ms-right summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--acc)}
+.ms-up{margin:1rem 0;padding:.4rem 1rem .6rem;border:2px solid var(--acc);border-radius:.75rem;background:var(--card)}.ms-up h2{margin:.5rem 0}
+.ms-list{list-style:none;padding:0;margin:.4rem 0}
+.ms-list li{display:grid;gap:.15rem;padding:.6rem .8rem;margin:.45rem 0;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:.55rem;background:var(--card)}
+.ms-list .st-due,.ms-list .st-going{border-left-color:var(--acc)}.ms-list .st-done{border-left-color:var(--good)}
+.ms-name{font-weight:700;min-height:28px}.ms-st{color:var(--muted)}.ms-fbl{justify-self:start}
+.ms-todo{list-style:none;padding:0;margin:.4rem 0}.ms-todo li{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.ms-todo input{width:1.5rem;height:1.5rem;accent-color:var(--acc)}.ms-todo li:has(input:checked) a{text-decoration:line-through;color:var(--muted)}
+.ms-badge{display:inline-block;min-width:1.4em;padding:0 .35em;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.8rem;text-align:center}
