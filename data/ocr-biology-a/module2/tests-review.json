@@ -38,7 +38,13 @@
       "a": 0,
       "why": "Iodine solution turns from orange-brown to blue-black with starch.",
       "hintPrompt": "Recall the reagent used on a leaf at the end of the photosynthesis practical.",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Benedict’s solution tests for reducing sugars.",
+        "Biuret reagent tests for proteins.",
+        "Ethanol is used in the emulsion test for lipids."
+      ]
     },
     {
       "t": "match",

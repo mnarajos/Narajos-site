@@ -33,7 +33,13 @@
         "Diffusion"
       ],
       "a": 0,
-      "why": "Respiration releases energy from glucose. Some of this energy is used to make ATP."
+      "why": "Respiration releases energy from glucose. Some of this energy is used to make ATP.",
+      "fb": [
+        null,
+        "Photosynthesis transfers light energy into chemical energy.",
+        "Digestion breaks down large molecules into smaller molecules.",
+        "Diffusion is the net movement of particles down a concentration gradient."
+      ]
     },
     {
       "t": "tap",

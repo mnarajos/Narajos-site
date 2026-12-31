@@ -47,7 +47,13 @@
         "Nucleotides"
       ],
       "a": 0,
-      "why": "Proteins are polymers of amino acids."
+      "why": "Proteins are polymers of amino acids.",
+      "fb": [
+        null,
+        "Glucose is a monosaccharide.",
+        "Fatty acids are components of triglycerides.",
+        "Nucleotides are the monomers of nucleic acids."
+      ]
     },
     {
       "t": "mcq",

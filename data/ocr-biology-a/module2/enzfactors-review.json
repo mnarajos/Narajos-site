@@ -33,7 +33,13 @@
       "a": 0,
       "why": "High temperatures change the shape of the active site, so the substrate no longer fits. Enzymes are not alive, so they are denatured, not killed.",
       "hintPrompt": "Think about the interactions that maintain an active site’s shape. How could very high temperature affect substrate binding?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "High temperatures can change an enzyme’s tertiary structure and active site.",
+        "Enzymes are not living organisms, so they cannot be killed.",
+        "A substrate is a molecule an enzyme acts on."
+      ]
     },
     {
       "t": "mcq",
