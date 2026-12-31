@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(["a4-sort", "a4-obesity"].includes(id) || source.startsWith("f174/4.3.1.management#") ? {catchup: "4.3.1.management"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -544,6 +545,40 @@
     "What is one advantage of a saliva sample for measuring a hormone?",
     [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
     "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
+  X("manage-deficiency", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A person gets enough energy from food but poorly absorbs iron. Explain why simply increasing the energy intake may leave the deficiency unchanged.",
+    markPoints:["Energy intake does not measure the amount of iron absorbed.", "Management needs to address the iron deficiency and its cause."],
+    markNotes:[{accept:["the extra food may supply little usable iron"],notEnough:["all malnutrition means too few calories"]},{accept:["investigate the absorption problem"],notEnough:["increase calories alone"]}],
+    model:"The person already gets enough energy. Extra energy does not correct poor iron absorption. The team needs to address the iron deficit and investigate why iron is poorly absorbed.",
+    explain:"Match support to the nutrient and cause.",misconception:"A person can have a nutrient deficiency at any body weight.",hintCue:"Which substance is failing to reach the body in sufficient amounts?" });
+  X("manage-insulin", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A student says that an appropriate diet can replace insulin treatment in type 1 diabetes. Explain the biological problem with this claim.",
+    markPoints:["The pancreas makes too little insulin.", "Food choices can change the glucose entering the blood but cannot replace the missing hormone."],
+    markNotes:[{accept:["loss of insulin-producing cells"],notEnough:["the blood contains sugar"]},{accept:["insulin still needs to be supplied"],notEnough:["avoid sugar completely"]}],
+    model:"Type 1 diabetes leaves the body without enough insulin. Food choices affect how much glucose enters the blood, but they do not supply the missing insulin.",
+    explain:"Diet and hormone replacement have different functions.",misconception:"Avoiding sweet foods cannot restore insulin production.",hintCue:"What would still be missing after a change of diet?" });
+  X("manage-diabetes-type", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two people use insulin. Explain why this treatment alone does not establish that both have type 1 diabetes.",
+    markPoints:["Type 1 diabetes requires replacement of insufficient insulin.", "Some people with type 2 diabetes also require insulin when their own insulin and other management are insufficient."],
+    markNotes:[{accept:["insulin replaces a hormone in type 1"],notEnough:["they both have high glucose"]},{accept:["insulin can also be used in type 2"],notEnough:["type 2 is always managed by diet alone"]}],
+    model:"Insulin is essential in type 1 diabetes. People with type 2 diabetes may also need it if their bodies cannot maintain glucose control. Treatment alone cannot distinguish the types.",
+    explain:"The underlying problem matters as well as the treatment.",misconception:"Using insulin is not exclusive to type 1 diabetes.",hintCue:"Can someone with type 2 need more insulin than their body can supply?" });
+  X("manage-obesity-options", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"Compare the roles of peer support and bariatric surgery in managing obesity.",
+    markPoints:["Peer support can help a person sustain changes in eating or activity.", "Bariatric surgery changes the digestive system and is an option for selected patients after specialist assessment."],
+    markNotes:[{accept:["shared experiences may help someone follow a plan"],notEnough:["a group guarantees weight loss"]},{accept:["some procedures reduce stomach capacity"],notEnough:["everyone with obesity needs surgery"]}],
+    model:"Peer support can help someone maintain changes they have chosen. Bariatric surgery physically alters the digestive system and requires specialist assessment of potential benefits and risks.",
+    explain:"Support and surgery act in different ways and can be used together.",misconception:"A support group cannot determine eligibility for surgery.",hintCue:"Which approach changes anatomy?" });
+  X("manage-liver-outcome", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
+    type:"written",stem:"A person with fatty liver disease takes a medicine to lower blood cholesterol. Their cholesterol falls. Explain why this result alone does not establish that liver fat has fallen.",
+    markPoints:["The result measures cholesterol in blood.", "Fat stored in the liver is a different outcome and needs evidence about the liver itself."],
+    markNotes:[{accept:["lower blood cholesterol may reduce cardiovascular risk"],notEnough:["all fats are the same"]},{accept:["a suitable liver assessment is needed"],notEnough:["assume both changed by the same amount"]}],
+    model:"The result shows that blood cholesterol fell. It does not measure fat stored in liver cells. A change in liver fat would need separate evidence, such as a comparison of suitable scans.",
+    explain:"A measured improvement in one outcome cannot quantify another.",misconception:"Blood cholesterol and liver fat are different measurements.",hintCue:"Which tissue was measured?" });
+  X("manage-dietitian", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which healthcare professional specialises in assessing nutrient needs and devising a therapeutic diet?",
+    accepted:["dietitian","dietician","registered dietitian","registered dietician","clinical dietitian"],model:"Dietitian",
+    explain:"A dietitian can assess intake and agree a nutritional plan as part of the clinical team.",misconception:"Peer support offers encouragement but does not replace specialist nutritional assessment.",hintCue:"Which professional specialises in dietary treatment?" });
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",
     [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is the treatment for type 1 diabetes."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
