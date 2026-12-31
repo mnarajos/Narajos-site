@@ -168,6 +168,18 @@
     markNotes: [{accept:["broccoli provides vitamin C needed for wound healing"],notEnough:["fruit is healthy"]},{accept:["beans provide iron needed for oxygen transport in haemoglobin"],notEnough:["iron gives the body energy"]}],
     model: "Peppers provide vitamin C, which helps the body make collagen. Lentils provide iron, which is needed to make haemoglobin in red blood cells.",
     explain: "Give a source and a function for each nutrient. Other suitable foods and functions are valid.", misconception: "Iron is part of haemoglobin. It does not supply energy.", hintCue: "Think of a food and a body protein linked to each nutrient." });
+  X("a1-vitamin-supply", "1.2", "apply", "transfer", "f174/a1#micro", "C:M R:M A:L S:M", {
+    type: "written", catchup: "a1",
+    stem: "A student eats foods containing vitamin D and spends time outdoors. Explain why sunlight can contribute to their vitamin D supply but cannot meet their need for vitamin C.",
+    markPoints: ["Skin exposed to sunlight can produce vitamin D, adding to the dietary supply.", "The body cannot produce vitamin C, so the student must obtain it from their diet."],
+    markNotes: [
+      {accept: ["UVB in sunlight allows vitamin D to be made in skin."], notEnough: ["Sunlight contains vitamin D. Explain what the skin does."]},
+      {accept: ["Foods such as peppers can supply the vitamin C the body cannot make."], notEnough: ["Vitamin C helps make collagen. Explain why it must be eaten."]}
+    ],
+    model: "Sunlight enables the skin to make vitamin D. The body cannot make vitamin C, so it needs a dietary source such as peppers.",
+    explain: "Trace where each vitamin comes from. Naming its function alone does not explain its source.",
+    misconception: "Sunlight supplies both vitamins directly.", hintCue: "Which vitamin can the skin make?"
+  });
   X("a1-fortification", "1.2", "apply", "transfer", "f174/a1#fortification", "C:M R:M A:M S:M", {
     type: "written", stem: "A producer adds calcium to an oat drink. Explain how this could benefit someone who replaces dairy milk with the drink and why the amount they drink matters.",
     markPoints: ["Added calcium can help replace a dietary source of calcium needed for bones or teeth.", "The amount of calcium obtained depends on the volume consumed as well as the calcium content."],

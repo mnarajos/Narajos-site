@@ -149,7 +149,8 @@
       "Fat releases about 37 kJ/g and carbohydrate about 17 kJ/g, so 10 g of fat gives about twice as much energy.",
       ["Multiply each mass by its energy per gram."], "Read the energy values in the paragraph.")),
     input("micro", "Vitamins and minerals", [
-      "Vitamins are organic molecules with complex structures. The body needs small amounts. Carrots supply a pigment the body can turn into vitamin A for vision in dim light. Peppers supply vitamin C for making collagen. Oily fish provides vitamin D, which helps the intestine absorb calcium.",
+      "Vitamins are organic molecules with complex structures. The body needs small amounts. Carrots supply a pigment the body can turn into vitamin A for vision in dim light. The body cannot make vitamin C. Foods such as peppers supply it for making collagen.",
+      "Oily fish supplies vitamin D, which helps the intestine absorb calcium. The skin can also make vitamin D when exposed to sunlight.",
       "B vitamins help the body use nutrients. For example, vitamin B12 from eggs or fish helps the body make red blood cells.",
       "Minerals are chemical elements. Milk supplies calcium for bones, teeth and blood clotting. Lentils supply iron for haemoglobin. White fish supplies iodine for making the thyroid hormone thyroxine. The body cannot make these elements, so the diet must supply them."
     ]),
