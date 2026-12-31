@@ -31,12 +31,12 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    a:["insoluble"],why:"Glucose is converted into insoluble starch for storage."}]},
  {id:"a5",l:"glucose",tip:"Five uses of glucose: respiration, starch, fat or oil, cellulose, amino acids.",parts:[
   {t:"multi",skill:"recall",marks:2,pick:2,q:"Give two uses of the glucose made in photosynthesis.",
-   opts:["Respiration","Making cellulose","Making nitrate ions","Absorbing carbon dioxide","Making oxygen"],a:[0,1],
-   fb:[null,null,"Nitrate ions are absorbed from the soil. They are not made from glucose.","Carbon dioxide diffuses into the leaf. Glucose is not used for this.","Oxygen is a product of photosynthesis, made alongside glucose."]}]},
+   opts:["Respiration","Making cellulose","Making nitrate ions","Making oxygen"],a:[0,1],
+   fb:[null,null,"Nitrate ions are absorbed from the soil. They are not made from glucose.","Oxygen is a product of photosynthesis, made alongside glucose."]}]},
  {id:"a6",l:"rate",stem:"A student investigates photosynthesis in pondweed. The student moves a lamp from 10 cm away to 30 cm away from the pondweed.",
   tip:"Further from the lamp means lower light intensity, so a lower rate.",parts:[
   {t:"mcq",skill:"practical",q:"What happens to the number of bubbles produced each minute?",fixed:true,
-   opts:["It decreases","It increases","It stays the same"],a:0,
+   opts:["It decreases","It increases","It stays the same"],setOk:true,a:0,
    fb:[null,"Further away means lower light intensity, so photosynthesis is slower.","Light intensity changes with distance, so the rate changes."]},
   {t:"mcq",skill:"practical",q:"What is the reason?",
    opts:["Light intensity is lower, so photosynthesis is slower","The water is colder, so the enzymes are denatured","Less carbon dioxide can reach the pondweed","The pondweed respires faster in dim light"],a:0,
