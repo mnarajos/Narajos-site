@@ -463,4 +463,59 @@
     markPoints: ["Each gamete contributes 23 chromosomes, giving 46.", "The cortical reaction changes the outer coat and helps block other sperm."],
     model: "The sperm and the oocyte each give 23 chromosomes, making 46. After fusion the cortical reaction changes the oocyte’s outer coat, which helps to stop other sperm entering.",
     explain: "Give the numbers, then name the reaction.", misconception: "A gamete does not carry 46.", hintCue: "Two parts: a sum and a reaction." });
+
+  // ------------------------------------------------ Fertility, split into two lessons (30 Dec)
+  const ST = "f175/a3#steps", BL = "f175/a3#blocked", CA = "f175/a3#causes";
+  C("t3-s-ovulation", "3.2", "warmup", ST, "What is ovulation?",
+    "Release of an oocyte from an ovary",
+    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "That is part of the male route."]],
+    "Ovulation is the release of an oocyte.", "It happens at the ovary.");
+  C("t3-s-none", "3.2", "core", ST, "What is anovulation?",
+    "No oocyte is released",
+    [["No sperm are being made", "This is about ovulation."], ["No embryo is able to implant", "This is about ovulation."], ["No lining forms in the uterus", "This is about ovulation."]],
+    "Anovulation means ovulation does not happen.", "Look for the word ovulation.");
+  C("t3-s-count", "3.2", "core", ST, "How can a very low sperm count reduce fertility?",
+    "Fewer sperm can reach the oocyte",
+    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not affect this."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
+    "With fewer sperm, fewer are likely to reach the oocyte.", "Think about the journey.");
+  C("t3-s-implant", "3.2", "core", ST, "What is implantation?",
+    "The embryo attaching to the uterus lining",
+    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "That is part of the male route."]],
+    "In implantation the embryo attaches to the lining of the uterus.", "It happens in the uterus.");
+  C("t3-s-where", "3.2", "core", ST, "Where does fertilisation usually take place?",
+    "In an oviduct",
+    [["In an ovary", "The oocyte is released from the ovary first."], ["In the uterus", "The embryo reaches the uterus later."], ["In the vagina", "Sperm travel on from here."]],
+    "Fertilisation usually takes place in an oviduct.", "Between the ovary and the uterus.");
+  C("t3-s-first", "3.2", "core", ST, "What must happen before a sperm can fertilise an oocyte?",
+    "The oocyte must be released",
+    [["An embryo must first implant", "Implantation comes after fertilisation."], ["The uterus must shed its lining", "This is menstruation."], ["The oocyte must reach the vagina", "They usually meet in an oviduct."]],
+    "Without ovulation there is no oocyte to fertilise.", "What comes first?");
+  C("t3-s-one", "3.2", "apply", BL, "One oviduct is blocked and the other is open. What may still be possible?",
+    "Conception using the open oviduct",
+    [["Conception using only the blocked oviduct", "The block stops the gametes meeting."], ["No ovulation can happen from either ovary", "A blocked oviduct does not stop ovulation."], ["No sperm can be made by the partner", "The block does not affect sperm production."]],
+    "The sperm and oocyte may still meet in the open oviduct.", "Look at the open side.");
+  C("t3-s-lining", "3.2", "apply", ST, "Why can a problem with the lining of the uterus reduce fertility?",
+    "An embryo may not be able to implant",
+    [["Sperm can no longer be made in the testes", "The lining does not control sperm production."], ["The follicles in the ovary can no longer grow", "The lining does not grow follicles."], ["The vas deferens becomes blocked by the lining", "The vas deferens is in the male."]],
+    "Implantation takes place in the lining of the uterus.", "What happens at the lining?");
+  C("t3-s-motile", "3.2", "apply", ST, "Sperm cannot swim well. Which step is most affected?",
+    "Sperm reaching the oocyte",
+    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "The main problem comes earlier."]],
+    "Sperm need to move to reach the oocyte.", "Why do sperm have a tail?");
+  C("t3-s-meet", "3.2", "apply", BL, "Which step needs an open route through an oviduct?",
+    "A sperm meeting the oocyte",
+    [["The ovary maturing a new follicle", "This happens inside the ovary."], ["The testes producing new sperm", "This happens in the testes."], ["The pituitary releasing its hormones", "Hormones travel in the blood."]],
+    "Gametes meet in an oviduct.", "Which step happens there?");
+  C("t3-c-test", "3.2", "core", CA, "Which test helps to show whether ovulation has happened?",
+    "A blood progesterone test",
+    [["A test of the blood sugar level", "This does not show ovulation."], ["A test of the volume of the lungs", "This does not show ovulation."], ["A test of how well the eyes see", "This does not show ovulation."]],
+    "Progesterone rises after ovulation.", "Which hormone rises afterwards?");
+  C("t3-c-image", "3.2", "core", CA, "Why are images of the oviducts and uterus used in fertility tests?",
+    "To look for blockages or other changes",
+    [["To count the sperm that are made each day", "Sperm are counted in a semen sample."], ["To measure the level of hormone in the blood", "Hormones are measured by blood tests."], ["To find which alleles the person has inherited", "That needs a genetic test."]],
+    "Imaging shows structure.", "What can a picture show?");
+  C("t3-c-medicine", "3.2", "apply", CA, "Why does a medicine that stimulates ovulation not solve blocked oviducts?",
+    "It does not remove the blockage",
+    [["It stops the ovary releasing any oocytes", "It helps ovulation."], ["It lowers the number of sperm that are made", "It acts on the person with anovulation."], ["It causes the lining of the uterus to be lost", "That is not how it works here."]],
+    "The sperm and oocyte still cannot meet.", "What is the problem in the oviduct?");
 })();
