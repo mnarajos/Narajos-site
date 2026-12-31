@@ -223,6 +223,11 @@ for(const q of db.questions){
  if(q.type==="sort")assert(q.groups.length>=2&&q.rows.length>=4&&q.rows.every(r=>Number.isInteger(r[1])&&r[1]>=0&&r[1]<q.groups.length),"Invalid sort: "+q.id);
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
+ // OCR's exam command words all come from the list in Appendix B of the specification (31 December 2026).
+ if(q.type==="written"&&["f170","f171"].includes(q.unit)){
+  assert(/\b(analyse|annotate|calculate|choose|compare|complete|describe|discuss|draw|explain|give examples|identify|label|outline|state)\b/i.test(q.stem),"Use a command word from OCR's list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|evaluate|predict|justify|define|name|give)\b(?! your answer)/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's list: "+q.id);
+ }
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
  if(q.type==="written"){
   assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
