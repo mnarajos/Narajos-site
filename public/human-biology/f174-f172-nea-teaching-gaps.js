@@ -10,10 +10,10 @@
     const lesson = {
       title: "What does the liver do with the amino groups of amino acids?",
       goal: "Distinguish transamination from deamination and explain why the liver makes urea.",
-      revision: 1, practice: "a3",
+      revision: 1, practice: false,
       explain: [
-        "The body cannot store spare amino acids as protein. In the liver, an amino acid can be changed in two ways. In transamination, the amino group is passed to another molecule, making a different amino acid, so the liver can supply the amino acids the body needs. In deamination, the amino group is removed from the amino acid.",
-        "Deamination releases ammonia, which is toxic. The liver quickly converts ammonia into urea. Urea is carried in the blood to the kidneys and lost in urine. The remaining carbon part of the amino acid can be used in respiration or converted to carbohydrate or fat. The detail of each reaction is not needed."
+        "Amino acids can be used to build proteins. The body has no dedicated store of surplus amino acids. In transamination, the amino group is passed to another molecule, making a different amino acid, so the nitrogen can be reused. This helps the body make some amino acids. Essential amino acids must come from food. In deamination, the amino group is removed from the amino acid.",
+        "Deamination releases ammonia, which is toxic. The liver quickly converts ammonia into urea. Urea is carried in the blood to the kidneys and lost in urine. The remaining carbon part of the amino acid can be used in respiration or converted to carbohydrate or fat."
       ],
       takeHome: [
         "Transamination moves an amino group to another molecule and makes a different amino acid.",
@@ -26,7 +26,7 @@
     kit.finish([
       { type: "input", key: "two", heading: "Moving it or removing it", paragraphs: [
         ...lesson.explain,
-        "A useful check is to ask whether the amino group stays in the body's amino acids or leaves. If it moves on to make another amino acid, that is transamination. If it is removed and ends up as urea, that is deamination."
+        "Follow the nitrogen. If it appears in a different amino acid, it has been reused. If it appears in urea, it is on its way out of the body. The carbon left behind can have a different fate."
       ] },
       { type: "ask", id: "which", q: kit.choice("which", "Interpret", "After a high-protein meal, blood urea rises. Which process in the liver mainly explains this?", 1, [
         ["Transamination, which makes new proteins from urea.", "Transamination does not make urea, and urea is not used to build protein."],
