@@ -35,6 +35,10 @@
       "Oils, nuts and seeds are rich in lipids. A triglyceride contains one glycerol molecule joined to three fatty acids. Unlike a starch molecule, it has no long chain of repeating glucose units.",
       "Cells can store triglycerides and use their fatty acids as fuel. Phospholipids have a different structure and form the bilayer of cell membranes."
     ]},
+    {type: "input", key: "amounts", heading: "Why do the amounts of different nutrients matter?", paragraphs: [
+      "A gram of fat supplies about 37 kJ. A gram of carbohydrate supplies about 17 kJ. A smaller mass of fat can therefore supply the same energy as a larger mass of carbohydrate.",
+      "Energy is only one requirement. During growth, cells also need amino acids to build new proteins. Adding oil can increase a meal’s energy content, but it does not supply those amino acids."
+    ]},
     {type:"ask",id:"draw",heading:"Try it yourself",q:window.KeystoneHumanTeaching.written(
       "Cover the diagrams. On paper draw the alpha glucose ring and a general amino acid from memory. Replace R with CH₃ to show the amino acid alanine. In the box, explain one structural feature that distinguishes the amino acid from glucose, and name a dietary molecule that supplies each unit.",
       ["Check the glucose ring has one oxygen, five carbons, the external CH₂OH and correctly placed OH groups.", "Check alanine has NH₂, COOH, H and CH₃ bonded to the central carbon.", "Identify the nitrogen-containing amino group and connect dietary protein with amino acids and starch with glucose."],

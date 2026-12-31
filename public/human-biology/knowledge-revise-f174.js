@@ -439,6 +439,18 @@
     markNotes: [{"accept": ["the body synthesises sufficient quantities of one"], "notEnough": ["one is unnecessary"]}, {"accept": ["the other must be obtained from food"], "notEnough": ["one comes from plants"]}],
     model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
     misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
+  X("meal-energy-protein", "1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written",
+    stem: "A meal is changed by removing some beans and adding enough oil to keep its energy content the same. Explain how the change affects the supply of building materials for growth.",
+    markPoints: ["Removing beans reduces the protein available for digestion to amino acids.", "The added oil replaces energy but does not replace those amino acids for making new body proteins."],
+    markNotes: [
+      {accept: ["less dietary protein supplies fewer amino acids"], notEnough: ["beans are healthy"]},
+      {accept: ["the body needs amino acids for growth even if energy intake stays the same"], notEnough: ["the person will definitely stop growing"]}
+    ],
+    model: "The meal supplies less protein from beans, so digestion releases fewer amino acids. Oil supplies energy as fat. It cannot replace those amino acids for building new proteins.",
+    explain: "The question concerns the change to one meal. The rest of the diet also contributes to growth.",
+    misconception: "Equal energy content does not guarantee an equal supply of amino acids.",
+    hintCue: "Which products of digestion do cells use to build proteins?" });
   X("triglyceride-food", "1.1", "apply", "produce", "f174/1.1#lipids", "C:M R:L A:L S:L", {
     catchup: "1.1", type: "written",
     stem: "Describe a triglyceride molecule and give one example of a food rich in triglycerides.",
