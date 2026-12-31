@@ -310,6 +310,12 @@
     explain: "An allergy is an immune response; lactose intolerance is a shortage of an enzyme.",
     misconception: "Both cause symptoms after eating, but only an allergy involves the immune system.",
     hintCue: "Which one involves an enzyme shortage?" });
+  X("a2-lactose-response", "2.2.2", "apply", "transfer", "f174/a2#handling", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with low lactase activity has less bloating after drinking milk in which the lactose has already been broken down. Explain why. Explain also why undigested lactose can cause diarrhoea.",
+    markPoints: ["Less undigested lactose reaches bacteria in the large intestine. They produce less gas by fermentation, so bloating can decrease.", "Undigested lactose keeps more water in the intestine by osmosis, so stools can become watery."],
+    markNotes: [{accept:["less lactose is available for gut bacteria to ferment into gas"],notEnough:["the milk has less protein"]},{accept:["water is drawn into the gut contents by osmosis"],notEnough:["gas turns into water"]}],
+    model: "When lactose is broken down before the person drinks the milk, less reaches the large intestine for bacteria to ferment. Less gas can mean less bloating. When lactose remains undigested, it holds water in the gut by osmosis and can cause watery stools.",
+    explain: "Link gas production to bloating and water retention to diarrhoea.", misconception: "Lactase acts on milk sugar. It does not remove milk proteins.", hintCue: "What happens to lactose that reaches the large intestine, and how does dissolved lactose affect water movement?" });
   S("a2-anaphylaxis", "2.2.2", "apply", "produce", "f174/a2#handling", "C:M R:H A:M S:M",
     "A person with a peanut allergy has swelling of the throat after eating. What is the immediate treatment?",
     [["An injection of adrenaline", ""],

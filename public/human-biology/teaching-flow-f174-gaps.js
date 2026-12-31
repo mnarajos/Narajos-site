@@ -16,12 +16,17 @@
 
   // ------------------------------------------------------------ a2 nutrition-related conditions (new one-page lesson)
   (function () {
+    const foodResponses = [
+      "Lactase breaks down lactose, the sugar in milk, in the small intestine. If lactase activity is low, some lactose stays in the gut and holds water there by osmosis. This can cause diarrhoea. In the large intestine, bacteria ferment the remaining lactose and produce gas, which can cause bloating.",
+      "In coeliac disease, an immune response to gluten damages the villi. The smaller surface area reduces nutrient absorption.",
+      "In a food allergy, the immune system reacts to a food protein. A severe reaction can narrow the airways and cause blood vessels to widen and leak fluid. Blood pressure can fall sharply, reducing blood flow to organs. This is anaphylactic shock, a medical emergency."
+    ];
     L["f174/a2"] = {
       revision: 1,
       goal: "Explain how too little, too much or the wrong handling of a nutrient can cause a condition.",
       explain: [
         "A deficiency happens when the body gets too little of a nutrient for a function that needs it. Too little iron means less haemoglobin can be made, so blood carries less oxygen (anaemia). Vitamin D helps the gut absorb calcium; a shortage in children softens growing bones (rickets). Vitamin C is needed to make collagen; a shortage causes scurvy, with bleeding gums and poor wound healing. During starvation, the body uses stored fat and breaks down muscle protein to supply energy. Muscle mass falls and the person becomes weaker. Kwashiorkor is a form of severe malnutrition in which fluid collects in the tissues (oedema). This swelling can hide loss of muscle mass.",
-        "Some conditions come from how the body handles a food. Lactase normally breaks milk sugar (lactose) into sugars that can be absorbed in the small intestine. With low lactase activity, some lactose remains in the gut. It draws in water, which can cause diarrhoea. Bacteria in the large intestine ferment the remaining lactose and release gas, which can cause bloating. In coeliac disease, the immune system reacts to gluten and damages the villi, so fewer nutrients are absorbed. In a food allergy, the immune system reacts to a food protein. A severe reaction can narrow the airways and cause blood vessels to widen and leak fluid. Blood pressure can fall sharply, reducing blood flow to organs (anaphylactic shock). Anaphylaxis is a medical emergency. An intolerance does not involve this immune response.",
+        foodResponses.join(" "),
         "Too much can also harm. A long-term excess of energy intake over use is stored as fat, raising the risk of obesity, type 2 diabetes, fatty liver and coronary heart disease. In phenylketonuria (PKU), the enzyme that normally converts the amino acid phenylalanine to tyrosine has little or no activity, so phenylalanine builds up and harms the brain unless the diet limits it. Dehydration happens when water lost is greater than water taken in, for example in diarrhoea or hot weather.",
         "Nutrition labels help compare foods. Values are usually given per 100 g and per portion. Traffic-light labels show red, amber or green for fat, saturated fat, sugars and salt. Dietary reference values describe how much most people need, and needs change with age, sex, pregnancy and activity."
       ],
@@ -113,7 +118,7 @@
       ], { review: [1], figures: [RECAP.iron] }),
       ask("anaemia", anaemia),
       { type: "set", id: "deficiency", heading: "Link a deficiency to its signs", reteachInput: "deficiency", qs: deficiency },
-      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [Object.assign(fig("f174-coeliac-villi", 530, "Two sections of small intestine lining. The healthy lining has tall, narrow villi. In coeliac disease the villi are short and wide, with many immune cells in the tissue.", "In coeliac disease the villi are short and wide, so there is less surface to absorb nutrients."), { width: 320 })], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
+      input("handling", "Intolerance, coeliac disease and allergy", foodResponses, { review: [2], figures: [Object.assign(fig("f174-coeliac-villi", 530, "Two sections of small intestine lining. The healthy lining has tall, narrow villi. In coeliac disease the villi are short and wide, with many immune cells in the tissue.", "In coeliac disease the villi are short and wide, so there is less surface to absorb nutrients."), { width: 320 })], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
       { type: "set", id: "handling", heading: "Tell the conditions apart", reteachInput: "handling", qs: handling },
       input("excess", "Excess, PKU and dehydration", [lesson.explain[2]], { review: [3], figures: [RECAP.water, RECAP.body] }),
       ask("recap", recap, "Check the lesson"),
