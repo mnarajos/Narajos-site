@@ -6,12 +6,12 @@ The current commission covers F170–F175. Aim for **10–20 questions presented
 
 ### Release priorities
 
-The latest complete live route inventory is below. Counts describe the first session a student reaches from Learn. A requirement can still have a gap in recall, application or visual interpretation even when a session contains ten questions.
+The table combines the complete live route inventory with targeted production rechecks after each release. Counts describe the first session a student reaches from Learn. A requirement can still have a gap in recall, application or visual interpretation even when a session contains ten questions.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
 | F170 | 77 | 72 | 1.1.4.surface (4), 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each) |
-| F171 | 54 | 51 | 1.2.1.pkd, 1.2.1.airways and 1.3.1.protozoa (8 each) |
+| F171 | 54 | 54 | — |
 | F172 | 24 | 24 | — |
 | F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
@@ -19,7 +19,7 @@ The latest complete live route inventory is below. Counts describe the first ses
 
 | Priority | Owner | Next decision and evidence required |
 | --- | --- | --- |
-| 1 | Coordinator with F170 and F171 owners | Release the fixes for the eight short routes through #1884 and #1892. From each live Learn page, follow Revise, count distinct prompts, and reopen the saved session. |
+| 1 | Coordinator with F170 and F171 owners | Release the five short F170 routes through #1884. Follow each live Learn link, count distinct questions and reopen the saved session. F171 #1892 is live. |
 | 2 | F172–F175 owners, coordinator for shared files | All 88 coursework links met the count target. At the last live relevance check, 46 numbered lessons still opened whole-area practice. Verify the narrowed sets as they land, starting with the branches whose reviews and checks are complete. Sample an answer that requires applying knowledge in a new context. |
 | 3 | F170 and F171 owners | Recheck statement evidence after release. The last cross-check found an ordinary linked item for 206 of 230 F170 rows and 144 of 148 F171 rows. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
 | 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
@@ -54,6 +54,8 @@ The remaining 24 rows include several with practice confirmed on pending branche
 **F174 adult BMI (4.2.1-r01).** On production after #1912, the Learn lesson displays one BMI equation card. Submitting 20 kg/m² for 80 kg and 2.00 m gives the correct result, but part of the squared height appears outside the denominator. With #1902 combined with main `d8832c70`, the full product 2.00 × 2.00 appears in the denominator. At 320 and 1280 pixels the card appeared once and the feedback fitted the page. Verify the corrected fraction on production after #1902.
 
 **F174 release reconciliation against `0a94f21a`.** #1897 (food processing), #1902 (growth and biomarkers), #1915 (metabolic rate) and #1916 (complementary support) retain the released amino-acid and liver lesson mappings. Each branch passed the combined bank/register check and generated-page validation. Browser rechecks covered food-processing responses at 390 and 1280 pixels, growth-chart readings and explanations at four widths, and the complementary-support ten-question set at 320 and 1280 pixels. Hosted checks and production checks remain separate release steps.
+
+**F171 release #1892 (`7ed42549`).** On production, the PKD, airways and protozoa lessons each opened ten distinct questions from Learn. Reload restored each queue in order. During deployment the first PKD check still returned eight. A fresh visit after the successful production build returned ten. With these three fixes, 214 of the 219 inventoried lesson routes meet the count target.
 
 **F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. Written comparison and production verification remain open.
 
