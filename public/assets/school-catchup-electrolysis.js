@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { createHintHelp } from "./school-catchup-revise-support.js";
 
 import { electrolysisQuestions } from "./school-catchup-electrolysis-questions.js";
@@ -209,7 +210,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
     const options = [...q.options];
     const shift = [...id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
     options.splice((shift + active - 1) % (options.length + 1), 0, {label: q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = el("label"), input = el("input");
       input.type = "radio";
       input.name = "answer";
