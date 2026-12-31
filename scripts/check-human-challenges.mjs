@@ -229,6 +229,11 @@ for(const q of db.questions){
   assert(/\b(analyse|annotate|calculate|choose|compare|complete|describe|discuss|draw|explain|give examples|identify|label|outline|state)\b/i.test(q.stem),"Use a command word from OCR's list: "+q.id);
   assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|evaluate|predict|justify|define|name|give)\b(?! your answer)/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's list: "+q.id);
  }
+ // F172 to F175 are assessed by assignment, so they use the assignment list in the same appendix.
+ if(q.type==="written"&&["f172","f173","f174","f175"].includes(q.unit)){
+  assert(/\b(adapt|analyse|assess|calculate|classify|compare|conclude|describe|discuss|evaluate|examine|explain|interpret|investigate|justify|research|summarise)\b/i.test(q.stem),"Use a command word from OCR's assignment list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|predict|define|name|state|outline|identify)\b/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's assignment list: "+q.id);
+ }
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
  if(q.type==="written"){
   assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
