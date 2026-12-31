@@ -7,6 +7,14 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 kit.add([
+w("f170-valves-pressure","2.1.2","apply","The left ventricle starts to contract. Its pressure rises above left atrial pressure but is still below aortic pressure. Explain what happens at each valve of the left ventricle and why blood has not yet entered the aorta.",
+ [["Ventricular pressure exceeds atrial pressure, so the mitral valve closes.",["Higher pressure on the ventricular side shuts the left atrioventricular valve, preventing backflow."],["The mitral valve closes (without the pressure comparison)."]],
+  ["Aortic pressure still exceeds ventricular pressure, so the aortic valve stays closed and blood cannot flow out yet.",["The semilunar valve opens only when left ventricular pressure exceeds aortic pressure."],["Contraction immediately forces blood into the aorta."]]],
+ "Pressure is now higher in the left ventricle than in the left atrium, so the mitral valve closes. Pressure in the aorta is still higher than in the ventricle. The aortic valve therefore remains closed and no blood leaves the ventricle yet.",
+ "Compare the pressure on the two sides of each valve separately.",
+ "The two valves can both be closed briefly while ventricular pressure rises.",
+ "Which chamber or vessel is on the other side of each valve?",
+ {tariff:2,listGroup:"sentences",listTitle:"Pressure at two heart valves",tariffNote:"Credit one pressure comparison linked to its valve response on each side of the ventricle."}),
 /* ---------- 1.1.4 How a membrane's components work together ---------- */
 sort("f170-head-tail","1.1.4.surface","core","Sort each description of a phospholipid.",["Head","Tail"],
  [["Faces the water",0],["Is hydrophilic",0],["Is on the outside of the bilayer",0],["Faces inwards",1],["Is hydrophobic",1]],

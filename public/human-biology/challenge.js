@@ -92,8 +92,12 @@ function pointQueue(point){
  })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
  // One variant per question family, so a set does not repeat the same question in new numbers.
  var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ // Keep room for a section application even when the core bank alone could fill the set.
+ var application=extra.find(function(q){return q.level==="apply"&&(!q.family||!families[q.family]);});
  extra.forEach(function(q){
-  if(ids.length>=14||(q.family&&families[q.family]))return;
+  var limit=application&&q.level==="core"?13:14;
+  if(ids.length>=limit||(q.family&&families[q.family]))return;
+  if(application&&q.level==="core"&&application.family&&q.family===application.family)return;
   if(q.family)families[q.family]=1;ids.push(q.id);
  });
  ids.push(point.challenge);
