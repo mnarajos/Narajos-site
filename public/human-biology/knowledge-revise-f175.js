@@ -468,19 +468,19 @@
   const ST = "f175/a3#steps", BL = "f175/a3#blocked", CA = "f175/a3#causes";
   C("t3-s-ovulation", "3.2", "warmup", ST, "What is ovulation?",
     "Release of an oocyte from an ovary",
-    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "That is part of the male route."]],
+    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "The vas deferens carries sperm; this is part of the male reproductive route."]],
     "Ovulation is the release of an oocyte.", "It happens at the ovary.");
   C("t3-s-none", "3.2", "core", ST, "What is anovulation?",
     "No oocyte is released",
-    [["No sperm are being made", "This is about ovulation."], ["No embryo is able to implant", "This is about ovulation."], ["No lining forms in the uterus", "This is about ovulation."]],
+    [["No sperm are being made", "Sperm are made in the testes; the term concerns the ovary."], ["No embryo is able to implant", "Implantation happens after fertilisation; this term describes a different stage."], ["No lining forms in the uterus", "The uterine lining changes during the cycle; this term refers to a different process."]],
     "Anovulation means ovulation does not happen.", "Look for the word ovulation.");
   C("t3-s-count", "3.2", "core", ST, "How can a very low sperm count reduce fertility?",
     "Fewer sperm can reach the oocyte",
-    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not affect this."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
+    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not control how the oviduct moves an oocyte."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
     "With fewer sperm, fewer are likely to reach the oocyte.", "Think about the journey.");
   C("t3-s-implant", "3.2", "core", ST, "What is implantation?",
     "The embryo attaching to the uterus lining",
-    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "That is part of the male route."]],
+    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "The vas deferens carries sperm; this is part of the male reproductive route."]],
     "In implantation the embryo attaches to the lining of the uterus.", "It happens in the uterus.");
   C("t3-s-where", "3.2", "core", ST, "Where does fertilisation usually take place?",
     "In an oviduct",
@@ -500,7 +500,7 @@
     "Implantation takes place in the lining of the uterus.", "What happens at the lining?");
   C("t3-s-motile", "3.2", "apply", ST, "Sperm cannot swim well. Which step is most affected?",
     "Sperm reaching the oocyte",
-    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "The main problem comes earlier."]],
+    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "Implantation happens after fertilisation; poor sperm movement affects an earlier step."]],
     "Sperm need to move to reach the oocyte.", "Why do sperm have a tail?");
   C("t3-s-meet", "3.2", "apply", BL, "Which step needs an open route through an oviduct?",
     "A sperm meeting the oocyte",
@@ -508,7 +508,7 @@
     "Gametes meet in an oviduct.", "Which step happens there?");
   C("t3-c-test", "3.2", "core", CA, "Which test helps to show whether ovulation has happened?",
     "A blood progesterone test",
-    [["A test of the blood sugar level", "This does not show ovulation."], ["A test of the volume of the lungs", "This does not show ovulation."], ["A test of how well the eyes see", "This does not show ovulation."]],
+    [["A test of the blood sugar level", "Blood sugar testing measures glucose, not whether ovulation has occurred."], ["A test of the volume of the lungs", "Lung volume measures breathing, not whether ovulation has occurred."], ["A test of how well the eyes see", "An eye test measures vision, not whether ovulation has occurred."]],
     "Progesterone rises after ovulation.", "Which hormone rises afterwards?");
   C("t3-c-image", "3.2", "core", CA, "Why are images of the oviducts and uterus used in fertility tests?",
     "To look for blockages or other changes",
@@ -516,6 +516,6 @@
     "Imaging shows structure.", "What can a picture show?");
   C("t3-c-medicine", "3.2", "apply", CA, "Why does a medicine that stimulates ovulation not solve blocked oviducts?",
     "It does not remove the blockage",
-    [["It stops the ovary releasing any oocytes", "It helps ovulation."], ["It lowers the number of sperm that are made", "It acts on the person with anovulation."], ["It causes the lining of the uterus to be lost", "That is not how it works here."]],
+    [["It stops the ovary releasing any oocytes", "The medicine stimulates ovulation instead of stopping it."], ["It lowers the number of sperm that are made", "The medicine acts on the ovaries; it does not lower a partner’s sperm production."], ["It causes the lining of the uterus to be lost", "The medicine stimulates ovulation; loss of the uterine lining does not explain the blockage."]],
     "The sperm and oocyte still cannot meet.", "What is the problem in the oviduct?");
 })();

@@ -701,11 +701,11 @@
   const GT = "f172/a3#tests", GK = "f172/a3#kinds", GTM = "f172/a3#timing", GC = "f172/a3#consent", GP = "f172/a3#privacy";
   C("t3-gt-variant", "3.1.2", "warmup", GT, "What is a genetic variant?",
     "A difference in the DNA sequence",
-    [["A type of white blood cell", "A variant is a difference in DNA."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A variant is not a treatment."]],
+    [["A type of white blood cell", "A white blood cell is a cell; the term refers to genetic information."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A medicine is a treatment, not genetic information."]],
     "A variant is a difference in the DNA sequence.", "Think about DNA.");
   C("t3-gt-wider", "3.1.2", "core", GT, "Which test checks more of the DNA?",
     "A test surveying a large region",
-    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests differ in how much they cover."]],
+    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests can cover different amounts of DNA."]],
     "A test that surveys a larger region checks more of the DNA.", "One test is targeted.");
   C("t3-gt-effect", "3.1.2", "core", GT, "A test finds a variant. What may still be unknown?",
     "What effect it will have on health",
@@ -717,7 +717,7 @@
     "The test reports only on what it looked for.", "What was looked for?");
   C("t3-gt-other", "3.1.2", "apply", GT, "A test for variant A is negative. What does it show about variant B, which was not tested?",
     "Nothing, as it was not tested",
-    [["Variant B is also absent from the sample", "It was not looked for."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
+    [["Variant B is also absent from the sample", "A result for variant A cannot establish that B is absent."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
     "A result applies only to what was tested.", "Was B checked?");
   C("t3-gt-new", "3.1.2", "apply", GT, "A test finds a variant whose effect has not been studied. What is the safest conclusion?",
     "Its effect is not yet known",
@@ -741,7 +741,7 @@
     "A diagnostic test confirms or rules out a condition.", "Diagnosis means finding out.");
   C("t3-gk-ancestry", "3.2.1", "core", GK, "What does an ancestry test estimate?",
     "Where a person's ancestors came from",
-    [["Whether a person has a condition at present", "Ancestry tests are not health tests."], ["How many years a person is likely to live", "A genetic ancestry test does not estimate this."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
+    [["Whether a person has a condition at present", "A current diagnosis needs clinical evidence; an ancestry estimate does not provide it."], ["How many years a person is likely to live", "An ancestry estimate does not predict a person’s lifespan."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
     "Ancestry tests estimate where ancestors came from.", "The word ancestry means family origins.");
   C("t3-gk-low", "3.2.2", "apply", GTM, "A screening result shows a low chance of a condition. What does this mean?",
     "It is unlikely but not ruled out",
@@ -749,7 +749,7 @@
     "Screening estimates a chance, so a low chance is not certainty.", "Screening gives a chance.");
   C("t3-gk-dna", "3.1.2", "core", GK, "Which type of test looks at the DNA itself?",
     "A molecular test",
-    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "That is not a genetic test."], ["A lung volume test", "That is not a genetic test."]],
+    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "Blood pressure is a measure of force in arteries, not a DNA test."], ["A lung volume test", "Lung volume measures how much air the lungs hold, not DNA."]],
     "Molecular tests look at DNA.", "DNA is a molecule.");
   C("t3-gc-consent", "3.3.1", "warmup", GC, "What is informed consent?",
     "Agreeing to a test after understanding it",
@@ -761,11 +761,11 @@
     "The person decides what to do.", "Whose test is it?");
   C("t3-gc-private", "3.3.1", "core", GP, "What does confidentiality mean for a genetic result?",
     "It is shared only with consent",
-    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer has no right to it."]],
+    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer is not automatically entitled to someone’s genetic result."]],
     "Confidential results are shared only with consent.", "Think about who may see it.");
   C("t3-gc-family", "3.1.1", "core", GC, "How might a counsellor assess the chance of inheriting a condition?",
     "Using family history and a family tree",
-    [["Using the person's blood pressure and pulse rate", "These do not show inheritance."], ["Using the person's height and mass on one day", "These do not show inheritance."], ["Using a test of how much air the lungs can hold", "This does not show inheritance."]],
+    [["Using the person's blood pressure and pulse rate", "Blood pressure and pulse describe current measurements, not family inheritance."], ["Using the person's height and mass on one day", "Height and mass alone do not show the pattern of inheritance."], ["Using a test of how much air the lungs can hold", "Lung volume measures breathing, not family inheritance."]],
     "Family history and family trees help to assess risk.", "Inheritance runs in families.");
   C("t3-gc-before", "3.1.1", "apply", GC, "Why might someone want counselling before a genetic test?",
     "To decide whether to have it",
@@ -781,6 +781,6 @@
     "Stored genetic data raise concerns about privacy.", "Who might see the data?");
   C("t3-gc-employer", "3.3.2", "apply", GP, "Why might people worry about employers seeing their genetic results?",
     "They could be treated unfairly",
-    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Genes are not lost."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
+    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Seeing a result does not remove genes."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
     "This could lead to discrimination.", "Think about job decisions.");
 })();
