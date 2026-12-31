@@ -555,6 +555,12 @@
     correct: 13, tolerance: 0, answerUnit: "weeks", model: "13 weeks",
     explain: "Fertilisation is the later starting point. The time since fertilisation is 15 − 2 = 13 weeks.",
     misconception: "Adding two weeks would give a longer interval from the later starting point.", hintCue: "Which starting point gives the shorter interval?" });
+  X("development-exchange", "1.3", "apply", "transfer", "f175/1.3.development#later", "C:M R:M A:L S:M", {
+    catchup: "1.3.development", type: "written", stem: "Fetal blood leaving the placenta contains more oxygen and less carbon dioxide than when it arrived. Explain both changes.",
+    markPoints: ["Oxygen moves from maternal blood across the placenta into fetal blood.", "Carbon dioxide moves from fetal blood across the placenta into maternal blood."],
+    markNotes: [{accept: ["Oxygen diffuses from the maternal side to the fetal side."], notEnough: ["The fetus needs oxygen."]}, {accept: ["Carbon dioxide diffuses out of fetal blood towards the maternal blood."], notEnough: ["The two blood supplies mix."]}],
+    model: "The two blood supplies normally stay separate. Oxygen crosses from maternal to fetal blood. Carbon dioxide crosses in the opposite direction, so fetal blood leaves with less of it.",
+    explain: "Trace each substance from its source to its destination.", misconception: "Substances can cross the placenta while the blood in each circulation stays separate.", hintCue: "For each gas, think about which blood gains it." });
   X("development-movement", "1.3", "apply", "transfer", "f175/1.3.development#later", "C:M R:M A:M S:M", {
     catchup: "1.3.development", type: "written", stem: "A scan showed fetal movement before the pregnant person first felt it at 19 weeks. Explain why the two observations agree.",
     markPoints: ["The fetus can move before the pregnant person can feel the movement.", "The scan detected movement directly; the later date records when it was first felt."],
