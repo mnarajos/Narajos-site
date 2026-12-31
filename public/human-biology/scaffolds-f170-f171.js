@@ -114,6 +114,7 @@ window.KeystoneHumanScaffolds={
  "f171-monitoring-repeats-v3":{"frame": ["If the method changed between visits, the difference might be due to … rather than …", "Using the same procedure means that any change shows …"]},
  "f171-pkd-physiology-v3":{"frame": ["Cysts replace functioning kidney tissue, so the kidneys … less well.", "This means that … could build up in the body because …"]},
  "f171-malaria-anaemia-v2":{"frame": ["Malaria destroys … so there are fewer …", "Haemoglobin carries …, so less … reaches the tissues."]},
+ "f171-diary-comparison":{"frame":["The lower recorded volume could reflect …","For a fair comparison, the records would need …"],"hints":["Which part of Tuesday is unknown?"]},
  "f171-wearable-records-v3":{"frame": ["A benefit is that readings are taken … so …", "A limitation is that the data may be … because …"]},
  "f171-chronic-asthma-monitor-v3":{"frame": ["Measuring at each review allows results to be …", "This helps the clinician to see whether …"]},
  "phys-peakflow-technique-v2":{"frame": ["A full breath in first means the patient can …", "A tight seal means that all the air …"]},

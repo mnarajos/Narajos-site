@@ -2230,6 +2230,25 @@ additions.push({
  correctionHint:"Can the retina repair itself?",
  hintCue:"Ask whether the damage can be reversed."
 });
+additions.push({
+  id: "f171-diary-comparison", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r03", level: "apply", type: "written",
+  tariff: 2, listTitle: "Comparing two drinks diaries", listGroup: "sentences",
+  tariffNote: "One mark for explaining the limitation and one for a fair comparison.",
+  stem: "A patient’s drinks diary records 1.6 L on Monday and 0.9 L on Tuesday. Monday covers the whole day. Tuesday ends at noon. Explain why the totals cannot establish a fall in daily intake and how to compare the days fairly.",
+  markPoints: [
+    "Tuesday’s afternoon and evening intake is unknown, so the smaller recorded total could reflect the shorter recording period.",
+    "Compare complete records over the same period, or compare morning intake on both days and limit the conclusion to mornings."
+  ],
+  markNotes: [
+    {accept: ["Drinks after noon may be missing from Tuesday’s total."], notEnough: ["Tuesday is 0.7 L lower. That compares the records without checking their coverage."]},
+    {accept: ["Obtain Tuesday’s afternoon and evening entries before comparing full days."], notEnough: ["Double Tuesday’s total. There is no evidence that the person drank the same amount after noon."]}
+  ],
+  model: "The Tuesday diary stops at noon, so 0.9 L could omit drinks later that day. Record a complete Tuesday before comparing daily totals.",
+  explain: "If Monday’s morning entries can be separated, the two mornings can be compared straight away. That comparison answers a narrower question.",
+  misconception: "An unrecorded afternoon does not establish zero intake.",
+  hintCue: "What period does each total cover?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
