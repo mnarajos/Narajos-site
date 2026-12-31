@@ -1681,6 +1681,29 @@ window.HumanExamTraps = {
    "why": "A value on its own only describes. Compare it with the normal range or with the other patient.",
    "write": "Patient 1’s blood glucose is 8.7 mmol/L, which is higher than the normal range of 4.0 to 5.9.",
    "from": "OCR examiners’ report, June 2026, Unit F171: many reasons gained no credit because they described one patient’s results and did not compare them."
+  },
+  {
+   "exam": "A clinic scale shows 64.2 kg on three consecutive weighings. For this check, use one display step (0.1 kg) as the uncertainty of a reading. Explain what the identical readings tell you.",
+   "marks": 2,
+   "pupil": "The scale is exact because all three readings agree.",
+   "ask": "Which statement uses both pieces of evidence?",
+   "opts": [
+    "The repeats vary by 0.1 kg and their mean has zero uncertainty.",
+    "The range is zero and each reading has an uncertainty of ±0.1 kg.",
+    "The uncertainty is zero and the scale can detect any change in mass.",
+    "The range is 0.2 kg because a reading can lie above or below 64.2 kg."
+   ],
+   "a": 1,
+   "fb": [
+    "The display gave the same value each time, so the observed readings did not vary.",
+    null,
+    "A change smaller than a display step can leave the displayed mass unchanged.",
+    "This combines two uncertainty bounds. The observed range uses only the largest and smallest recorded values."
+   ],
+   "hint": "Calculate the spread of the readings, then apply the rule given for one reading.",
+   "why": "Agreement tells you about repeatability. Even identical readings can all differ from the true mass.",
+   "write": "The range is 64.2 − 64.2 = 0 kg. The stated uncertainty of each reading is still ±0.1 kg.",
+   "from": "OCR examiners’ report, June 2026, Unit F171, Q6(b)(i). Candidates confused the spread of several readings with the uncertainty assigned to one reading. The scale example is original."
   }
  ],
  "f171/4.2.1.growth": [
