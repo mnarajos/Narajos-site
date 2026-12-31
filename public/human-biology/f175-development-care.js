@@ -18,20 +18,20 @@
 
   build("f175/1.3.development", "a1", "How does a zygote develop into a fetus?",
     "Describe the order of development from zygote to fetus and recognise key stages.",
-    ["Fertilisation produces a zygote, a single cell. It divides again and again (cleavage) as it travels along the oviduct, forming a ball of cells and then a hollow blastocyst. About a week after fertilisation the blastocyst starts to implant in the lining of the uterus. From implantation to the end of week 8 after fertilisation it is called an embryo. During this time the main organs begin to form and the heart starts to beat.",
-     "From week 9 it is called a fetus. The fetus mainly grows and its organs mature. The mother usually feels movements at about 16 to 24 weeks of pregnancy. The lungs are among the last organs to be ready. A baby born after 37 completed weeks of pregnancy is full term. Weeks of pregnancy are counted from the first day of the last period, so they are about two weeks more than weeks after fertilisation."],
-    ["Zygote → blastocyst → embryo → fetus.", "Embryo: organs begin to form. Fetus: growth and maturing.", "Check whether a time is counted from fertilisation or from the last period."],
+    ["A sperm and an egg fuse to form one cell, the zygote. It divides by mitosis. These early divisions are called cleavage. Cell number rises while the cells get smaller. A fluid-filled cavity then forms in the early embryo, now called a blastocyst. About a week after fertilisation, the blastocyst starts to implant in the lining of the uterus (the endometrium).",
+     "During the first eight weeks after fertilisation, the main organs begin to form. From the start of week 9, the developing human is called a fetus. Growth and organ maturation continue. Movement starts before it can be felt. The pregnant person usually first feels movements at 16 to 24 weeks of pregnancy. The lungs continue to mature, so a baby born preterm may need help with breathing."],
+    ["Fertilisation forms the zygote. Cleavage increases cell number before implantation.", "The main organs start to form in the embryo and continue to mature in the fetus.", "Check whether weeks are counted from fertilisation or from the last period."],
     (kit, e) => [
-      { type: "input", key: "early", heading: "The first eight weeks", paragraphs: [e[0]] },
+      { type: "input", key: "early", heading: "The first eight weeks", paragraphs: [e[0], "After IUI, fertilisation usually takes place in an oviduct. With conventional IVF, eggs and sperm are brought together in a laboratory. With ICSI, a sperm is injected into an egg. If fertilisation succeeds, the zygote can undergo cleavage in each case."] },
       choice(kit, "implants", "Which structure implants in the lining of the uterus?", "The hollow blastocyst.",
         [["The single-celled zygote.", "The zygote divides, and its cells keep dividing before they reach the uterus."], ["The developing fetus.", "The fetal stage comes weeks after implantation."], ["The unfertilised egg cell.", "An egg that is not fertilised does not implant."]],
         "The zygote has become a blastocyst by the time it implants.", "What has the zygote turned into after about a week?", "Revisit the first eight weeks."),
-      { type: "input", key: "later", heading: "The fetal stage", paragraphs: [e[1]] },
+      { type: "input", key: "later", heading: "The fetal stage", paragraphs: [e[1], "Pregnancy weeks are counted from the first day of the last menstrual period. If fertilisation occurred two weeks later, 8 completed weeks after fertilisation correspond to 10 completed weeks of pregnancy. Birth before 37 completed weeks of pregnancy is preterm."] },
       choice(kit, "term", "A baby is born at 34 weeks of pregnancy. How is this described?", "Premature, before 37 weeks.",
-        [["Full term, after 30 weeks.", "Full term begins at 37 completed weeks."], ["Still an embryo at birth.", "The embryo stage ended many weeks earlier."], ["Overdue, after 42 weeks.", "34 weeks is earlier than full term, not later."]],
+        [["Full term, after 30 weeks.", "A birth at 34 weeks is preterm because it occurs before 37 completed weeks."], ["Still an embryo at birth.", "The embryo stage ended many weeks earlier."], ["Overdue, after 42 weeks.", "34 weeks is earlier than full term, not later."]],
         "Birth before 37 completed weeks is premature, so the baby may need extra support, for example with breathing.", "Compare 34 with 37.", "Revisit the fetal stage."),
       written("development-written", "Describe two differences between the embryo stage and the fetus stage.",
-        ["Timing: embryo from implantation to the end of week 8 after fertilisation; fetus from week 9.", "Embryo: main organs begin to form. Fetus: growth and maturing of organs."],
+        ["Timing: the embryonic period includes early development before implantation and lasts to the end of week 8 after fertilisation; the fetal period begins in week 9.", "Embryo: main organs begin to form. Fetus: growth and maturing of organs."],
         "The embryo stage lasts until the end of week 8 after fertilisation, and the fetus stage runs from week 9 until birth. In the embryo the main organs begin to form, while in the fetus the body mainly grows and the organs mature.", "Think about when, and what is happening.")
     ]);
 
