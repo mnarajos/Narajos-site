@@ -144,7 +144,7 @@
       "In IUI the sperm and oocyte still have to meet in an oviduct, so blocked oviducts prevent it. IVF bypasses them.",
       ["Where do sperm and oocyte meet in IUI?"], "Read the paragraph comparing the methods.")),
     ask("x-denominator", mc("x-denominator", "Evaluate", "Clinic A reports 40% success per embryo transfer and clinic B reports 30% per cycle started. Which conclusion is justified?", 0,
-      "The figures cannot be compared directly because the denominators differ.",
+      "They cannot be compared: each is out of a different total.",
       [["Clinic A is more successful because 40% is larger.", "Per transfer excludes cycles that never reached transfer, so it gives a higher figure."],
        ["Clinic B is more successful because it counts more cycles.", "The denominators differ, so neither can be called better from these figures."],
        ["Both clinics have the same success rate.", "The figures measure different things and cannot be equated."]],
