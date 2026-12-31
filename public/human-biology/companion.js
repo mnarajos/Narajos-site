@@ -353,7 +353,7 @@ const focusedLessons={
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
  "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
- "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"5.2",lines:["How researchers select groups determines which comparison they can make."]},
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"lesson-5.2-revise",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
@@ -520,6 +520,7 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
+ if(lessonFor(unit,id)?.reviseWith)return "lesson-"+id+"-revise";
  // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
  // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
  const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};

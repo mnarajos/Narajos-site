@@ -63,7 +63,23 @@ export const gcseEquations = {
   atomeconomy: {over: true, percent: true, result: ["atom economy", "", "", {note: "as a percentage (%)"}], terms: [["Mᵣ of the desired product", ""], ["total Mᵣ of all the reactants", ""]]},
   bondenergy: {minus: true, result: ["overall energy change", "", "kilojoules per mole (kJ/mol)"], terms: [["energy to break bonds", "", "kilojoules per mole (kJ/mol)"], ["energy released making bonds", "", "kilojoules per mole (kJ/mol)"]]},
   rate: {over: true, result: ["mean rate of reaction", "", "", {note: "in g/s, cm³/s or mol/s", also: ["mean rate"]}], terms: [["quantity used or formed", "", "", {note: "of a reactant or a product, in g, cm³ or mol", also: ["volume of gas"]}], ["time taken", "", "seconds (s)"]]},
-  rf: {over: true, result: ["Rf value", "", "", {note: "no unit", also: ["Rf"]}], terms: [["distance moved by substance", "", "", {note: "both distances in the same unit"}], ["distance moved by solvent", ""]]}
+  rf: {over: true, result: ["Rf value", "", "", {note: "no unit", also: ["Rf"]}], terms: [["distance moved by substance", "", "", {note: "both distances in the same unit"}], ["distance moved by solvent", ""]]},
+  // A-level Biology (shown by alevel-equation-cards.js). Wording follows the AQA 7402 specification.
+  pvr: {result: ["pulmonary ventilation rate (PVR)", "", "dm³ min⁻¹"], terms: [["tidal volume", "", "dm³"], ["breathing rate", "", "breaths min⁻¹"]]},
+  cardiac: {result: ["cardiac output (CO)", "", "dm³ min⁻¹"], terms: [["stroke volume", "", "dm³"], ["heart rate", "", "beats min⁻¹"]]},
+  npp: {minus: true, result: ["net primary production", "NPP", "kJ m⁻² year⁻¹"], terms: [["gross primary production", "GPP", "kJ m⁻² year⁻¹"], ["respiratory losses", "R", "kJ m⁻² year⁻¹"]]},
+  consumer: {minus: true, bracket: true, result: ["net production of consumers", "N", "kJ m⁻² year⁻¹"], terms: [["ingested food", "I", "kJ m⁻² year⁻¹"], ["faeces and urine", "F", "kJ m⁻² year⁻¹"], ["respiration", "R", "kJ m⁻² year⁻¹"]]},
+  transfer: {over: true, percent: true, result: ["percentage efficiency of energy transfer", "", "", {note: "as a percentage (%)"}], terms: [["net production of a trophic level", "", "kJ m⁻² year⁻¹"], ["net production of the level before", "", "kJ m⁻² year⁻¹"]]},
+  diversity: {over: true, result: ["index of diversity (d)", "", "", {note: "no unit"}], terms: [["N (N − 1)", "", "", {note: "N is the total number of organisms of all species"}], ["Σn (n − 1)", "", "", {note: "n is the number of organisms of one species; Σ means add up every species"}]]},
+  mitotic: {over: true, result: ["mitotic index", "", "", {note: "no unit"}], terms: [["number of cells in mitosis", ""], ["total number of cells counted", ""]]},
+  recapture: {over: true, result: ["estimated population", ""], terms: [["number marked first", ""], ["number caught second", ""], ["number marked in second sample", ""]]},
+  pigment: {over: true, result: ["Rf value", "", "", {note: "no unit"}], terms: [["distance moved by the pigment", "", "", {note: "both distances from the origin, in the same unit"}], ["distance moved by the solvent", ""]]},
+  // Human Biology (shown by human-biology/equation-cards.js).
+  hbmagnification: {over: true, result: ["magnification", "", "", {note: "no unit"}], terms: [["image size", "", "", {note: "both sizes in the same unit"}], ["actual size", ""]]},
+  hbheartrate: {over: true, times: "× 60", result: ["heart rate", "", "beats per minute"], terms: [["number of beats", ""], ["time", "", "seconds (s)"]]},
+  hbcardiac: {result: ["cardiac output", "", "dm³ per minute"], terms: [["stroke volume", "", "dm³"], ["heart rate", "", "beats per minute"]]},
+  hbventilation: {result: ["pulmonary ventilation", "", "dm³ per minute"], terms: [["tidal volume", "", "dm³"], ["breathing rate", "", "breaths per minute"]]},
+  bmi: {over: true, result: ["body mass index (BMI)", "", "kg/m²"], terms: [["mass", "", "kilograms (kg)"], ["height²", "", "", {note: "height in metres (m), multiplied by itself"}]]}
 };
 
 const MARKER = /^\[\[(equation|reminder|recall):([a-z0-9]+)\]\]$/;
@@ -74,7 +90,7 @@ const options = term => term[3] || {};
 /* Every equation becomes two sides. Each quantity keeps one colour in the card, the reminder and the working, and the
    quantity on its own before "=" is dark. Plain numbers have no colour. */
 function sidesOf(equation) {
-  const sides = equation.sides || [{terms: [equation.result]}, {terms: equation.terms, over: equation.over, minus: equation.minus, percent: equation.percent}];
+  const sides = equation.sides || [{terms: [equation.result]}, {terms: equation.terms, over: equation.over, minus: equation.minus, bracket: equation.bracket, percent: equation.percent, times: equation.times}];
   let next = 0;
   return sides.map((side, index) => ({...side, terms: side.terms.map(term => ({
     name: term[0], symbol: term[1], unit: term[2], ...options(term),
@@ -106,8 +122,9 @@ function equationLine(equation, sign) {
   sidesOf(equation).forEach((side, index) => {
     if (index) line.append(" = ");
     if (side.over) line.append(fraction(join(side.terms.slice(0, -1), sign), [show(side.terms.at(-1))], side.terms.slice(0, -1).map(said).join(" × ") + " over " + said(side.terms.at(-1))));
+    else if (side.bracket) line.append(show(side.terms[0]), " − (", ...join(side.terms.slice(1), " + "), ")");
     else line.append(...join(side.terms, side.minus ? " − " : sign));
-    if (side.percent) line.append(" × 100%");
+    if (side.percent || side.times) line.append(" " + (side.times || "× 100%"));
   });
   return line;
 }
@@ -126,11 +143,16 @@ function equationCard(equation) {
   const product = (terms, sign) => el("span", "eq-block", ...terms.map((term, index) => index ? el("span", "eq-next", el("span", "eq-sign", sign), quantity(term)) : quantity(term)));
   sidesOf(equation).forEach((side, index) => {
     let content = product(side.terms, side.minus ? "−" : "×");
+    if (side.bracket) {
+      const inside = product(side.terms.slice(1), "+");
+      inside.classList.add("eq-bracket");
+      content = el("span", "eq-block", quantity(side.terms[0]), el("span", "eq-next", el("span", "eq-sign", "−"), inside));
+    }
     if (side.over) {
       // A division is always a stacked fraction, never a division sign (docs/learning-and-ui-standards.md).
       const stack = el("span", "eq-stack", el("span", "eq-top", product(side.terms.slice(0, -1), "×")), el("span", "eq-said", " divided by "), el("span", "eq-bottom", quantity(side.terms.at(-1))));
       content = el("span", "eq-fraction", stack);
-      if (side.percent) content.append(el("span", "eq-percent", "× 100%"));
+      if (side.percent || side.times) content.append(el("span", "eq-percent", side.times || "× 100%"));
     }
     rows.append(el("span", "eq-sign" + (side.over ? " eq-middle" : ""), index ? "=" : ""), content);
   });
@@ -203,6 +225,8 @@ function lineColourer(equation) {
     return out;
   };
 }
+
+export const cardFor = id => equationCard(gcseEquations[id]);
 
 export const hasEquation = text => /\[\[(equation|reminder|recall):/.test(text || "");
 
