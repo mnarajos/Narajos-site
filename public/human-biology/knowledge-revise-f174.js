@@ -786,6 +786,18 @@
     markNotes:[{accept:["lower blood cholesterol may reduce cardiovascular risk"],notEnough:["all fats are the same"]},{accept:["a suitable liver assessment is needed"],notEnough:["assume both changed by the same amount"]}],
     model:"The result shows that blood cholesterol fell. It does not measure fat stored in liver cells. A change in liver fat would need separate evidence, such as a comparison of suitable scans.",
     explain:"A measured improvement in one outcome cannot quantify another.",misconception:"Blood cholesterol and liver fat are different measurements.",hintCue:"Which tissue was measured?" });
+  X("manage-food-guidance", "4.3.2", "apply", "transfer", "f174/4.3.1.management#people", "C:M R:M A:L S:M", {
+    type: "written", stem: "A town wants residents to understand healthy eating advice. Some residents already understand it but struggle to follow their plan. Explain how a food agency and a peer support group could help with these different needs.",
+    markPoints: ["A food agency can publish practical guidance for the public about healthy food choices.", "Group members can share experience or encouragement that helps someone keep to their plan."],
+    markNotes: [{accept: ["a public campaign could explain how to choose a balanced meal"], notEnough: ["give everyone the same treatment plan"]}, {accept: ["members could share ways of managing a difficulty between meetings"], notEnough: ["the group gives advice"]}],
+    model: "A food agency could explain healthy choices in a public campaign. In a peer group, residents could discuss what makes their plan difficult and share ways to keep going.",
+    explain: "Link each kind of support to a specific need.", misconception: "Knowing what a plan recommends does not mean it is easy to follow.", hintCue: "Which residents need information, and which need help putting it into practice?" });
+  X("manage-team-plan", "4.3.2", "apply", "transfer", "f174/4.3.1.management#people", "C:M R:M A:L S:M", {
+    type: "written", stem: "A diabetes nurse learns that a patient now works nights. Their dietitian's meal plan assumes daytime work. Explain why the two professionals should discuss this change when reviewing the plan with the patient.",
+    markPoints: ["The nurse has relevant information about when the patient can eat.", "Sharing it lets the team agree a realistic plan with the patient and give consistent advice."],
+    markNotes: [{accept: ["the current meal times may clash with work or sleep"], notEnough: ["the patient has diabetes"]}, {accept: ["the dietitian can adjust the plan and the nurse can support the agreed changes"], notEnough: ["teamwork is good"]}],
+    model: "The shift change may make the original meal times difficult. If the nurse shares this information with the dietitian, they can agree suitable times with the patient and both support the same plan.",
+    explain: "Connect the information one professional holds to a decision the team can improve.", misconception: "A new work schedule alone does not show that the patient's nutrient requirements have changed.", hintCue: "What assumption in the existing plan has changed?" });
   X("manage-dietitian", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:L R:L A:L S:L", {
     type:"short",stem:"Which healthcare professional specialises in assessing nutrient needs and devising a therapeutic diet?",
     accepted:["dietitian","dietician","registered dietitian","registered dietician","clinical dietitian"],model:"Dietitian",
