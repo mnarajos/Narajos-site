@@ -143,6 +143,13 @@
     explain: "Agreement between repeats tests consistency. It cannot correct a change that happened before either measurement.",
     misconception: "Repeat measurements can agree even when both are affected by the same handling error.",
     hintCue: "What happened to the sample before it was measured twice?" });
+  X("sample-record-access", "1.2", "apply", "transfer", "f173/a1#traceability", "C:M R:M A:L S:M", {
+    type: "written", stem: "Only authorised staff can open a blood result. The sample label and the request give different dates of birth. Explain what the access restriction protects and why the result should not yet be assigned to the patient.",
+    markPoints: ["Restricting access helps keep the patient’s health information confidential.", "The conflicting identifiers leave the source of the sample uncertain. The laboratory must resolve the discrepancy before linking the result to the patient."],
+    markNotes: [{accept:["only staff with permission can see the result"],notEnough:["the system is safe"]},{accept:["permission to view the record does not establish who supplied the sample"],notEnough:["choose whichever date seems more likely"]}],
+    model: "The restriction protects confidentiality by limiting who can see the result. It cannot tell staff whose blood was tested. The two dates disagree, so assigning the result now could put it in the wrong patient’s record.",
+    explain: "Access permission answers who may see a record. Matching identifiers helps establish whose result belongs there.",
+    misconception: "A plausible result cannot settle an identity mismatch.", hintCue: "Which question does a permission check answer? Which question is still open?" });
   X("glucose-seal", "1.2", "apply", "transfer", "f173/a1#samples", "C:M R:L A:L S:M", {
     type: "written",
     stem: "A tube of whole blood arrives sealed after a delay. Explain what the seal protects against and why a glucose preservative serves a different purpose.",
