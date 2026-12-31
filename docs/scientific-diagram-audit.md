@@ -5853,6 +5853,8 @@ On main `68f1ccde`, normal desktop lesson traversal located these site-authored 
 | `public/human-biology/f173-tissue-prep.svg` | `#catchup/f173/a2`: tissue preparation. | Reviewed — no change in checked teaching views; further checks remain. |
 | `public/human-biology/f174-energy-per-gram.svg` | `#catchup/f174/a1`: energy per gram of nutrient. | Reviewed — no change: labelled approximate comparison is clear in checked teaching views; further accessibility checks remain. |
 | `public/human-biology/f174-coeliac-villi.svg` | `#catchup/f174/a2`: coeliac disease and villi. | Reviewed — no change: clear labelled comparison in checked teaching views; further accessibility checks remain. |
+| `public/human-biology/f170-heart-fibrosis.svg` | `#catchup/f170/2.1.3.sections`: muscle bundles and fibrous tissue. | New, 31 December 2026: traced from the CC0 micrograph (Häggström) by colour threshold; fibre strokes are schematic. No independent science review. |
+| `public/human-biology/f170-heart-fibrosis-letters.svg` | Photo question `f170-photo-heart-drawing`. | New, 31 December 2026: same trace with letters X and Y. |
 | `public/human-biology/f174-villus-lacteal.svg` | `#catchup/f174/a3`: nutrient absorption into blood and lymph. | Deferred — P1: review fat-product transport and the matching lesson and question feedback with a subject specialist. |
 | `public/human-biology/f174-deamination-urea.svg` | `#catchup/f174/a3`: deamination and urea. | Reviewed — no change in checked teaching context; further accessibility and reuse checks remain. |
 | `public/human-biology/f174-adh-feedback.svg` | `#catchup/f174/a3`: ADH and water balance. | Deferred — P2: feedback return link needs teaching and scientific review. |

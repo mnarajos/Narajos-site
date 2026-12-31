@@ -77,7 +77,7 @@
     {type:"input", key:"fibrous", heading:"What changes between bundles of heart muscle?", paragraphs:[
       "In the healthy section, the bands of muscle lie close together. In this section, there are wide areas of fibrous tissue between the bundles of muscle. Fibrous tissue is a type of connective tissue, like the tissue in a scar.","The dark pink areas are muscle. The pale pink areas are fibrous tissue. The muscle looks different from the healthy section because it was cut at a different angle.",
       "Heart muscle contracts to pump blood. Fibrous tissue does not contract like muscle, and a lot of it makes the wall of the heart stiffer. So the heart may fill with less blood. The section shows the structure of the tissue. It cannot show how much blood the heart pumps in a minute."
-    ],photos:[photos.heartFibrosis]},
+    ],photos:[photos.heartFibrosis],afterTable:[{src:"/human-biology/f170-heart-fibrosis.svg",width:320,height:364,compact:true,alt:"Drawing traced from the section above. Bundles of muscle are separated by wide areas of fibrous tissue.",caption:"A drawing of the same section. Fibrous tissue separates the muscle bundles."}]},
     {type:"ask",id:"observation",q:kit.choice("observation","Distinguish","Which statement is a direct observation from the affected heart section?",1,[
       ["The left ventricle pumps less blood each minute.","Cardiac output needs a functional measurement."],
       ["There is fibrous tissue between the bundles of muscle.",""],
