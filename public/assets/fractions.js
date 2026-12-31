@@ -35,7 +35,7 @@
     var e = j;
     for (;;) {
       var s = t[j].s;
-      if (parts.length === 0 && /^[.,;:!?]/.test(s)) return null;
+      if (/^[.,;:!?]/.test(s)) { if (j === e) return null; break; } /* a stop left over from the text before this node */
       if (s === "×") { /* include "× operand" in the numerator */
         var p = prevW(t, j); if (p < floor || p < 0 || stopper(t[p].s)) return null;
         j = p; words++; if (words > LEFT_MAX) return null; start = j; continue;
@@ -71,7 +71,7 @@
     var j = nextW(t, d), end, words = 0, first = true, lead = "";
     if (j < 0 || t[j].k !== "w") return null;
     var s0 = t[j].s;
-    if (ARTICLES.has(bare(s0))) { var n0 = nextW(t, j); if (n0 < 0) return null; j = n0; }
+    if (ARTICLES.has(bare(s0)) && !/^A\b/.test(s0)) { /* a capital A is the symbol for area */ var n0 = nextW(t, j); if (n0 < 0) return null; j = n0; }
     var from = j, trail = "", numericStart = /^[(]?[\d.,−-]/.test(t[j].s);
     for (;;) {
       var s = t[j].s;
@@ -183,12 +183,59 @@
     });
     return f;
   }
+  /* A division written in a drawing becomes a stacked fraction made of SVG text and a line. Widths come from a canvas, so a
+     drawing that is not on screen yet is also converted. Returns false when the text cannot be converted. */
+  var pen;
+  function drawn(node) {
+    var text = node.parentNode, svg = text.closest('svg');
+    if (!svg || text.nodeName.toLowerCase() !== 'text' || text.childNodes.length !== 1 || !text.parentNode || !text.isConnected) return false;
+    var value = node.nodeValue, parts = [], at = 0, m;
+    if (MARK.test(value)) {
+      MARK_ALL.lastIndex = 0;
+      while ((m = MARK_ALL.exec(value))) { if (m.index > at) parts.push(value.slice(at, m.index)); parts.push({ n: m[1], d: m[2] }); at = m.index + m[0].length; }
+      if (at < value.length) parts.push(value.slice(at));
+    } else parts = allParts(value);
+    if (!parts || !parts.some(function (p) { return typeof p !== 'string'; })) return false;
+    var look = getComputedStyle(text), size = parseFloat(look.fontSize) || 16, small = size; /* full size, so it stays readable on a narrow phone */
+    var x = parseFloat(text.getAttribute('x')) || 0, y = parseFloat(text.getAttribute('y')) || 0;
+    pen = pen || document.createElement('canvas').getContext('2d');
+    function wide(s, px) { pen.font = look.fontWeight + ' ' + px + 'px ' + look.fontFamily; return pen.measureText(s).width; }
+    parts = parts.map(function (p) {
+      if (typeof p === 'string') { p = p.trim(); return { s: p, w: p ? wide(p, size) : 0 }; }
+      p.n = p.n.trim().replace(/^\(([^()]*)\)$/, '$1'); p.d = p.d.trim().replace(/^\(([^()]*)\)$/, '$1');
+      return { n: p.n, d: p.d, w: Math.max(wide(p.n, small), wide(p.d, small)) + size * .35 };
+    }).filter(function (p) { return p.w; });
+    var gap = size * .28, total = parts.reduce(function (sum, p) { return sum + p.w; }, gap * (parts.length - 1));
+    var left = look.textAnchor === 'middle' ? x - total / 2 : look.textAnchor === 'end' ? x - total : x;
+    var group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.setAttribute('class', ((text.getAttribute('class') || '') + ' frac-drawn').trim());
+    function put(s, px, cx, cy, anchor) {
+      var t = text.cloneNode(false);
+      t.removeAttribute('id'); t.setAttribute('x', cx.toFixed(1)); t.setAttribute('y', cy.toFixed(1));
+      t.style.textAnchor = anchor; if (px !== size) t.style.fontSize = px.toFixed(1) + 'px';
+      t.textContent = s; group.appendChild(t);
+    }
+    parts.forEach(function (p) {
+      if (p.s) put(p.s, size, left, y, 'start');
+      else {
+        put(p.n, small, left + p.w / 2, y - size * .54, 'middle');
+        var bar = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        bar.setAttribute('d', 'M' + left.toFixed(1) + ' ' + (y - size * .3).toFixed(1) + 'h' + p.w.toFixed(1));
+        bar.setAttribute('class', 'frac-bar'); bar.style.stroke = look.fill; bar.style.strokeWidth = '1.5'; bar.style.fill = 'none';
+        group.appendChild(bar);
+        put(p.d, small, left + p.w / 2, y + size * .64, 'middle');
+      }
+      left += p.w + gap;
+    });
+    text.parentNode.replaceChild(group, text);
+    return true;
+  }
   function convert(node) {
     /* A marker split across elements, such as one with a power in it, cannot be converted. Leave it alone: replacing the
        node with itself would wake the observer for ever and freeze the page. */
     if (!MARK.test(node.nodeValue)) return;
     /* Inside an SVG, or anywhere HTML elements are not allowed, show the plain division sign instead. */
-    if (node.parentNode.closest && node.parentNode.closest('svg')) { node.nodeValue = plain(node.nodeValue); return; }
+    if (node.parentNode.closest && node.parentNode.closest('svg')) { if (!drawn(node)) node.nodeValue = plain(node.nodeValue); return; }
     var text = node.nodeValue, m, frag = document.createDocumentFragment();
     while ((m = MARK.exec(text))) {
       if (m.index) frag.appendChild(document.createTextNode(text.slice(0, m.index)));
@@ -332,7 +379,11 @@
     return false;
   }
   function autoOne(tn) {
-    if (!tn.parentNode || !/[÷\/]/.test(tn.nodeValue) || autoSkip(tn)) return;
+    if (!tn.parentNode || !/[÷\/]/.test(tn.nodeValue)) return;
+    if (tn.nodeValue.indexOf('÷') > -1 && tn.parentNode.closest && tn.parentNode.closest('svg')) { drawn(tn); return; }
+    if (autoSkip(tn)) return;
+    /* A division sign on its own, such as a tile in a question, is written in words. */
+    if (/^\s*÷\s*$/.test(tn.nodeValue)) { tn.nodeValue = tn.nodeValue.replace('÷', 'divided by'); return; }
     var parts = allParts(tn.nodeValue);
     if (!parts) return;
     var f = document.createDocumentFragment();
