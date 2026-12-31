@@ -55,27 +55,27 @@ window.HumanExamTraps = {
    "from": "OCR mark schemes and examiners’ reports, January and June 2026, Unit F170: mitochondria ‘produce’ or ‘create’ energy is not accepted."
   },
   {
-   "exam": "Describe the role of the nucleolus in the production of proteins.",
+   "exam": "A cell needs more ribosomes in its cytoplasm. Explain how its nucleolus helps supply them.",
    "marks": 2,
    "pupil": "The nucleolus makes proteins for the cell.",
    "ask": "Which answer is correct?",
    "opts": [
-    "The nucleolus makes proteins, and the ribosomes transport them",
-    "The nucleolus stores the DNA that codes for proteins",
-    "The nucleolus makes ribosomes, and the ribosomes make proteins",
-    "The nucleolus packages proteins into vesicles for secretion"
+    "The nucleolus makes proteins and sends them into the cytoplasm",
+    "The nucleolus packages finished proteins into small vesicles",
+    "The nucleolus assembles ribosomal subunits that leave through nuclear pores",
+    "The nucleolus joins the subunits and exports whole working ribosomes"
    ],
    "a": 2,
    "fb": [
-    "The nucleolus does not make proteins itself.",
-    "The DNA is in the nucleus as a whole. The nucleolus has a more specific job.",
+    "Proteins are made on ribosomes. The question asks how the cell supplies more ribosomes.",
+    "The Golgi apparatus packages proteins into vesicles. A vesicle does not supply a new ribosome.",
     null,
-    "This is the job of the Golgi apparatus."
+    "The two subunits pass through nuclear pores separately. They join on messenger RNA when a protein is made."
    ],
-   "hint": "Which organelle is the site of protein synthesis? Where is that organelle made?",
-   "why": "Link two organelles. The nucleolus makes ribosomes. The ribosomes leave the nucleus and make proteins.",
-   "write": "The nucleolus makes ribosomes. Ribosomes are the site of protein synthesis.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: the nucleolus is less well known than the nucleus. The mark was for ribosomes being made there."
+   "hint": "What passes through nuclear pores on its way to the cytoplasm?",
+   "why": "The nucleolus assembles the subunits. In the cytoplasm, the subunits can join on messenger RNA to make a protein.",
+   "write": "Ribosomal subunits are assembled in the nucleolus. They pass through nuclear pores into the cytoplasm.",
+   "from": "OCR examiners’ report, January 2026, Unit F170. Distinguish the role of the nucleolus from the role of the nucleus as a whole."
   }
  ],
  "f170/1.1.4.surface": [
