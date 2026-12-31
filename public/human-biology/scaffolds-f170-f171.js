@@ -236,6 +236,7 @@ window.KeystoneHumanScaffolds={
  "lp-f171-snake-bite":{"frame": ["(a) The antibodies bind to …", "This stops the toxin from …", "(b) Each antibody can only …", "The venom has …, so …"], "hints": ["Use the word ‘bind’.", "Can one binding site fit toxins with different shapes?"]},
  "lp-f171-low-but-steady":{"frame": ["At each visit, Sam is …, so …", "A low percentile …"], "hints": ["Compare his three percentiles.", "Are all small children ill?"]},
  "lp-f171-pkd-daily":{"frame": ["She may …, because …", "Her family may …, because …"], "hints": ["Think about the time that the treatment takes.", "How does she get to the hospital?"]},
+ "lp-f171-knee-recovery":{"frame":["The operation changes …","To step up, Ravi also needs …"],"hints":["What changes at the joint?","What supplies the force to step up?"]},
  "lp-f171-exercise-and-medicine":{"frame": ["The classes help her to …", "Exercise does not …", "The medicine …"], "hints": ["What do the classes improve?", "Does exercise remove the disease?"]},
  "lp-f171-room-changes":{"frame": ["The doctor should …, so that …", "The doctor should also …, so that …"], "hints": ["Think about privacy.", "What does the doctor miss while typing?"]},
  "lp-f171-waiting-room":{"frame": ["I choose Plan …", "It answers the question because …", "It is feasible because …"], "hints": ["Does the question need numbers or opinions?", "What can one nurse do in four weeks?"]},

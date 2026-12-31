@@ -214,6 +214,11 @@ w("f171-exercise-and-medicine","2.2.therapies","apply","Aisha has Parkinson’s 
   ["Exercise does not cure the disease or replace the medicine.",["she still has Parkinson’s disease"],["the classes do not work"]],
   ["The medicine controls symptoms that exercise cannot, so they work together.",["medicine reduces symptoms such as shaking"],["the doctor told her to take it"]]],
  "The classes help Aisha to keep her balance and strength, but they do not cure Parkinson’s disease. The medicine controls symptoms, such as shaking. So the two work together, and she should talk to her doctor before she changes her medicine.","Say what each treatment adds, and why one alone is not enough.","Therapies work alongside medicine. They do not replace it.","What do the classes improve? What can they not do?"),
+w("f171-knee-recovery","2.2.therapies","apply","Ravi has rheumatoid arthritis. After a knee replacement, he still needs exercises to climb stairs again. Explain what each treatment contributes to that goal.",
+ [["The operation replaces damaged joint surfaces, which can make knee movement less painful.",["Replacing the damaged surfaces may let the knee move more freely."],["Surgery cures rheumatoid arthritis."]],
+  ["Exercise builds the strength or control needed to support his weight on the stairs.",["Practising the movement helps him use the knee when stepping up."],["Exercise replaces the damaged joint."]]],
+ "The operation replaces damaged joint surfaces, so bending the knee may hurt less. Ravi still needs enough muscle strength to lift his weight onto a step. Exercises help him regain that strength.",
+ "Connect each treatment to a different part of climbing stairs.","Replacing one joint does not stop inflammation in other joints.","What changes at the joint? What moves it?"),
 /* ---------- F171 4.1 Who does what in a diagnosis? ---------- */
 sort("f171-who-does","4.1.practitioners","core","Who usually does each task?",["GP","Nurse","Pathologist"],
  [["Asks about the patient’s medical history",0],["Refers the patient to a specialist",0],["Measures blood pressure and temperature",1],["Takes a blood sample",1],["Looks at a biopsy under a microscope",2],["Finds out if cells are cancer cells",2]],
