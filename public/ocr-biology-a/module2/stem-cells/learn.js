@@ -148,7 +148,7 @@ window.OcrLearn = {
       "title": "Using stem cells",
       "text": [
         "Stem cells could replace damaged tissue. Researchers are studying treatments for <b>Parkinson’s disease</b>, in which nerve cells that release dopamine die. They also use stem cells to study <b>Alzheimer’s disease</b>, and how organisms develop.",
-        "There are risks. Stem cells may keep dividing and form a <b>tumour</b>, or the immune system may <b>reject</b> them. Taking stem cells from an embryo destroys it. Some people believe that this is wrong, because the embryo could become a person."
+        "There are risks. Stem cells may keep dividing and form a <b>tumour</b>, or the immune system may <b>reject</b> them. Taking stem cells from an embryo destroys it. Some people believe that this is wrong, because they see the embryo as a potential human life."
       ],
       "photo": {
         "src": "/assets/catchup-photos/neurons-from-embryonic-stem-cells.webp",
