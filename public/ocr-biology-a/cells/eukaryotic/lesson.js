@@ -475,7 +475,9 @@ window.OcrCellCopy = {
     "misconception": "Saying ribosomes make lipids, or that the Golgi makes proteins rather than modifying them."
   },
   "takeHome": [
-    "Link each organelle’s structure to its function.",
-    "For protein secretion, follow ribosome → rough ER → Golgi → vesicle → secretion."
+    "The nucleus contains the cell’s DNA. Mitochondria are the site of aerobic respiration. Chloroplasts, in plants and algae, are the site of photosynthesis.",
+    "Ribosomes make proteins. The rough ER folds and transports them, and the Golgi apparatus modifies and packages them.",
+    "Vesicles carry the finished proteins to the cell surface membrane, where they are secreted.",
+    "The cytoskeleton supports the cell and moves organelles and vesicles inside it."
   ]
 };

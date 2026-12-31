@@ -86,4 +86,21 @@ try {
     await page.close();
     console.log(name + ' question cards passed at ' + width + 'px, ' + colorScheme + '.');
   }
+  /* The step-by-step lessons: two to four messages, after everything else that teaches. */
+  for (const path of ['cells/microscopy', 'cells/eukaryotic', 'cells/prokaryotic', 'module2/osmosis', 'module2/membranes', 'module2/diffusion', 'module2/active', 'module2/mitindex', 'module2/specialised-cells', 'module2/cell-differentiation']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(base + '/ocr-biology-a/' + path + '/');
+    await page.waitForFunction(() => {
+      const messages = document.querySelector('#take-home')?.closest('section'), lesson = document.querySelector('#lesson');
+      return messages && lesson.offsetHeight > 0 && lesson.compareDocumentPosition(messages) & Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    const count = await page.locator('#take-home li').count();
+    assert(count >= 2 && count <= 4, path + ': two to four take home messages');
+    assert(await page.evaluate(() => {
+      const messages = document.querySelector('#take-home').closest('section'), ideas = document.querySelector('.ocr-guidance');
+      return !ideas || !!(ideas.compareDocumentPosition(messages) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }), path + ': messages come after the key ideas');
+    await page.close();
+  }
+  console.log('Step-by-step lessons: messages come last.');
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }

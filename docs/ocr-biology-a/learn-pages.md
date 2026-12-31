@@ -2,7 +2,7 @@
 
 Owner decisions, 31 December 2026: check the pages against the site guidance on take home messages, supporting pictures and check for understanding questions (00:39); after seeing Chromatography, do the other 21 before launch (00:58).
 
-**Scope:** the 22 Module 2 lessons whose Learn page had no question. The 10 step-by-step lessons are unchanged.
+**Scope:** the 22 Module 2 lessons whose Learn page had no question. The 10 step-by-step lessons keep their steps. Their take home messages now come last, after the key ideas; three have reworded messages (microscopy, eukaryotic cells, cell specialisation); and cell specialisation and cell differentiation open with a photograph (`OPENING` in `lesson-screen.js`).
 
 **Each page:** one opening question; four or five sections, each with a short explanation, a picture where one helps, and one question card; take home messages once, after the last question; the opening question again, with a model answer.
 
@@ -18,3 +18,5 @@ Owner decisions, 31 December 2026: check the pages against the site guidance on 
 **No longer on Learn:** pigments and wavelengths of light (chromatography; OCR 5.2.1); the binary fission and virus assembly drawings (mitosis; the text still covers both); part 1 content that part 2 of enzyme activity repeated.
 
 **Limits:** wording is based on the OCR H420 specification v4.1 and the evidence already recorded in the review files here. No new mark schemes were read for these questions. Answers are kept only while the page is open. Not tested on a physical phone.
+
+**Sampled by the owner, 31 December 2026:** the stem cell ethics wording ("because they see the embryo as a potential human life"), the displayed peptide bond drawing with the atoms that form water circled, the fatty acid drawing, and the cyanide question on non-competitive inhibition.

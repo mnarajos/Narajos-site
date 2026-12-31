@@ -44,9 +44,10 @@
     ],
     "watch": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
     "take": [
-      "A specialised cell has a structure that suits its function, so it does its job well.",
-      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain contractile proteins that allow them to shorten.",
-      "Root hair cells have a large surface area for absorption. Mature xylem vessel elements are hollow and strengthened with lignin. Phloem sieve tube elements have pores in their end walls."
+      "The structure of a specialised cell is related to its function.",
+      "Erythrocytes are biconcave and have no nucleus, so they can carry more oxygen. Neutrophils engulf pathogens and digest them with enzymes.",
+      "Sperm cells have a tail to swim, and many mitochondria to release energy. Squamous epithelial cells are thin, for fast diffusion. Cilia on epithelial cells move mucus.",
+      "Palisade cells have many chloroplasts for photosynthesis. Root hair cells have a large surface area for absorption. Guard cells change shape to open and close stomata."
     ]
   },
   "learnQuestions": {

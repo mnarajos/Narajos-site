@@ -398,6 +398,7 @@ window.OcrCellCopy = {
   },
   "takeHome": [
     "Use the same unit for both lengths.\nmagnification = ⟦image size|actual size⟧\nactual size = ⟦image size|magnification⟧\nimage size = actual size × magnification",
-    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail."
+    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
+    "Electron microscopes have a higher resolution than light microscopes. A TEM shows internal detail in a thin section, and an SEM shows the surface of a specimen."
   ]
 };
