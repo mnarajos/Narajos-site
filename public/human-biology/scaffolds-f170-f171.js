@@ -8,6 +8,8 @@ window.KeystoneHumanScaffolds={
  "f170-plasma-transport-case":{"frame": ["The liquid is …", "The results show that it transports …", "There is no haemoglobin because …"], "hints": ["Ask where the blood cells went when the tube was spun."]},
  "f170-vein-structure-explain":{"frame": ["Veins carry blood … at … pressure.", "Valves …", "The wide lumen …"], "hints": ["Think about what could make blood flow the wrong way."]},
  "f170-capillary-damage-case":{"frame": ["A thicker wall means that the diffusion distance …", "So oxygen and glucose …", "The muscle cells therefore …"], "hints": ["Which substances must cross the capillary wall to reach a muscle cell?"]},
+ "lp-f170-large-intestine-parts":{"frame":["The five parts are …","The pouch is …"],"hints":["Trace the main passage first.","Then add the part attached to its side."]},
+ "lp-f170-colon-transit":{"frame":["When the contents move faster …","This leaves …"],"hints":["Think about the time spent in the colon.","Where does the water go?"]},
  "lp-f170-gut-route-recall":{"frame":["Start at …","After swallowing …","Then …"],"hints":["Follow the food itself.","Which intestine comes first?"]},
  "lp-f170-whole-bone":{"frame":["The section shows …","The hard tissue …, while the red marrow …"],"hints":["Which tissues are visible?","What is produced in red marrow?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},

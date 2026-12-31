@@ -161,7 +161,8 @@
           [["The stomach.", "Little is absorbed in the stomach."], ["The colon.", "The colon mainly reabsorbs water."], ["The oesophagus.", "The oesophagus only moves food to the stomach."]],
           "The ileum has villi, which give a large surface area for absorption.", "Which part has villi?"],
         ["i", "large", "The large intestine", [
-          "The large intestine is made of the caecum, appendix, colon, rectum and anus. The colon reabsorbs water, so the remaining material becomes more solid faeces. Bacteria living in the colon are part of the gut biome. They break down some fibre, make some vitamins and make it harder for disease-causing bacteria to grow.",
+          "Material from the small intestine enters the caecum, then the colon. The appendix is a narrow pouch attached to the caecum. The colon reabsorbs water, so the remaining material becomes more solid faeces.",
+          "Bacteria living in the colon are part of the gut biome. They break down some fibre, make some vitamins and make it harder for disease-causing bacteria to grow.",
           "Faeces are stored in the rectum and leave the body through the anus. This is called egestion. It is not excretion. Excretion is the removal of waste that the body’s cells have made, such as urea and carbon dioxide. Most of the material in faeces was never inside the body’s cells."],
           [F(hb + "f170-colon-water.svg", 280, 256, "A schematic section of colon lining shows net water movement from the intestinal contents across the lining, through tissue fluid and into a blood capillary.", "Water is reabsorbed across the colon lining into the blood.")]],
         ["c", "colon", "What is the main function of the colon?", "Reabsorbing water to form faeces.",
