@@ -352,7 +352,7 @@ const focusedLessons={
  "f175/a4.compare":{area:"a4",section:"a4",title:"Comparing IUI, IVF and ICSI",practice:"a4",lines:["Compare the methods and how clinics are regulated."]},
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"lesson-1.4-revise",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
- "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
+ "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"4.2",lines:["Compare like outcomes for the group that answers the question."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"lesson-5.2-revise",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
