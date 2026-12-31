@@ -118,6 +118,7 @@
             "Walls supported by cartilage",
             "A thick layer of muscle"
           ],
+          "setOk": true,
           "a": [
             0,
             1,
@@ -156,7 +157,8 @@
           "opts": [
             "Thin, flattened cells",
             "Tall cells with cilia",
-            "Muscle cells"
+            "Muscle cells",
+            "Cells with thick cellulose walls"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -194,6 +196,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",
@@ -251,6 +254,7 @@
             "Its concentration is higher in the alveoli",
             "Its concentration is the same in both places"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -893,7 +897,8 @@
           "opts": [
             "It stops",
             "It speeds up",
-            "It stays the same"
+            "It stays the same",
+            "It slows down but does not stop"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -991,6 +996,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",
@@ -1011,7 +1017,8 @@
           "opts": [
             "Net diffusion into the blood along the lamella",
             "Equilibrium at every point",
-            "Diffusion from blood into water along the lamella"
+            "Diffusion from blood into water along the lamella",
+            "No oxygen molecules cross in either direction"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1042,6 +1049,7 @@
             "Net diffusion into blood",
             "Net diffusion into water"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
