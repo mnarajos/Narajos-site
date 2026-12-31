@@ -234,6 +234,12 @@
     explain: "An affected parent and child are consistent with dominant inheritance. Testing the carrier-father possibility shows why that observation alone cannot settle the pattern.",
     misconception: "Seeing the trait in successive generations does not rule out recessive inheritance.",
     hintCue: "Try assigning two alleles to each parent under each model." });
+  X("a2-dominant-family-risk", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
+    type: "number", stem: "Two parents with the same fully expressed autosomal dominant condition have an unaffected child. Assume no new mutation. Calculate the percentage chance that their next child will have the condition.",
+    correct: 75, tolerance: 0, answerUnit: "%", model: "75%.",
+    explain: "The unaffected child received a recessive allele from each parent. Both affected parents must therefore be heterozygous. In Aa × Aa, three of the four equally likely outcomes have at least one dominant allele.",
+    misconception: "25% is the chance of an unaffected child. A previous birth does not change the chance for the next child.",
+    hintCue: "Which allele must each parent have passed to the unaffected child?" });
   X("a2-family-exclusion", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
     type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Explain which inheritance pattern you can rule out.",
     markPoints: ["Autosomal recessive inheritance can be ruled out.", "If the condition were recessive, both affected parents would have two recessive alleles. Every child would inherit two recessive alleles and be affected."],

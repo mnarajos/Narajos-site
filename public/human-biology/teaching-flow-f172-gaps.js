@@ -103,6 +103,7 @@
   add("f172/a2", mc => [
     input("patterns", "Codominance and sex linkage", [
       "When two alleles are codominant, both are expressed in a heterozygote. Blood group AB is an example: a person with alleles for A and B makes both A and B antigens.",
+      "If both parents have group AB, each can pass on A or B. The four equally likely combinations are AA, AB, BA and BB. AB and BA describe the same genotype, so half the children are expected to express both antigens.",
       "Genes on the X chromosome are sex-linked. Males (XY) have one X chromosome, so a single recessive X-linked allele is expressed. Females (XX) need two copies, and with one copy they are usually unaffected carriers. This is why X-linked recessive conditions, such as red–green colour blindness, are more common in males."
     ]),
     ask("xlinked", mc("xlinked", "Apply", "A carrier mother (XᴿXʳ) and an unaffected father (XᴿY) have a son. What is the chance that he has the X-linked recessive condition?", 1,
@@ -113,8 +114,9 @@
       "A son receives Y from his father and one of his mother's two X chromosomes, so the chance of Xʳ is 1 in 2.",
       ["Which parent gives a son his X chromosome?"], "Read the paragraph on sex linkage.")),
     input("pedigree", "Reading a pedigree", [
-      "A pedigree is a family tree showing who has a condition. In autosomal dominant inheritance, affected people usually have an affected parent, and the condition appears in every generation. In autosomal recessive inheritance, two unaffected carriers can have an affected child, so the condition can skip a generation.",
-      "Look at several generations and test whether a pattern fits all of them. In a simple pedigree model, a dominant disorder allele shows its effect in everyone who inherits it. A new mutation can also explain a real case with no affected parent."
+      "A pedigree is a family tree showing who has a condition. In autosomal dominant inheritance, affected people usually have an affected parent, so the condition can appear in successive generations. In autosomal recessive inheritance, two unaffected carriers can have an affected child, so the condition can skip a generation.",
+      "Look at several generations and test whether a pattern fits all of them. In a simple pedigree model, a dominant disorder allele shows its effect in everyone who inherits it. A new mutation can also explain a real case with no affected parent.",
+      "In the top diagram, two unaffected parents have an affected daughter. Under the autosomal recessive model she received one recessive allele from each parent. Both parents must be carriers. Each has a one-half chance of passing on that allele, so the chance for their next child is ½ × ½ = ¼."
     ]),
     ask("pedigree", mc("pedigree", "Interpret", "Assume everyone with a dominant disorder allele shows the condition and no new mutation has occurred. Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
       "Autosomal dominant inheritance.",
