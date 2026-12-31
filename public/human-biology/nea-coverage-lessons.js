@@ -360,11 +360,11 @@
       h: ["The treatment depends on the cause.", "Medicines can start ovulation; surgery can remove fibroids or unblock oviducts.", "The HFEA licenses clinics, and written consent is required."],
       s: [
         ["i", "options", "Medical treatment, surgery and donation", [
-          "The treatment depends on the cause of infertility. If ovulation is not happening, medicines such as clomiphene can start it, and gonadotrophins (hormones such as FSH) stimulate the ovaries directly. Metformin can help some women with polycystic ovary syndrome to ovulate.",
+          "The treatment depends on the cause of infertility. When an ovary does not release an egg, a fertility medicine such as clomiphene may help ovulation occur. FSH acts directly on the ovary to stimulate follicle growth. If an egg is released, it can then meet a sperm. Metformin can help some women with polycystic ovary syndrome to ovulate.",
           "Repairing a blocked oviduct may allow sperm and egg to meet. A fibroid that distorts the uterine cavity may interfere with implantation. Surgery can remove a fibroid or tissue affected by endometriosis. If a person makes no eggs or no sperm, donated eggs or sperm can be used. Medicines are less invasive than surgery, but they can lead to twins or triplets, because more than one egg may be released."]],
-        ["c", "ovulate", "A woman is not ovulating but her oviducts are open. Which treatment is tried first?", "Medicine to start ovulation.",
+        ["c", "ovulate", "A woman is not ovulating but her oviducts are open. Which treatment addresses the failure to release an egg?", "Medicine to start ovulation.",
           [["Surgery on the oviducts.", "The oviducts are open, so surgery is not needed."], ["Using donated sperm.", "The cause here is ovulation, not sperm."], ["Removing the uterus.", "That would make pregnancy impossible."]],
-          "The cause is a lack of ovulation, so a medicine such as clomiphene is tried first.", "What is the cause in this case?"],
+          "Stimulating ovulation may allow the ovary to release an egg. The oviducts are already open.", "What is the cause in this case?"],
         ["i", "rules", "Regulation and ethics", [
           "In the UK, the Human Fertilisation and Embryology Authority (HFEA) licenses and inspects fertility clinics, sets rules such as limits on the number of embryos transferred, and publishes each clinic's success rates so that patients can compare them. In England, NICE publishes clinical guidance and local NHS commissioners decide what treatment is funded.",
           "The law requires written consent for the use and storage of eggs, sperm and embryos. Ethical questions include what happens to unused embryos, and the right of people born from donated eggs or sperm to find out who the donor was."]],
