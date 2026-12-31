@@ -31,12 +31,12 @@
       ["Compare how many particles cross each way."], "Read the paragraph on random movement and the diagram of the channel.");
 
     const set1 = [
-      choice("ion-uptake", "Apply", "An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."],
+      choice("ion-uptake", "Apply", "A membrane pump uses ATP while moving a mineral ion into an animal cell. The ion concentration is higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside. The stated pump uses ATP to drive uptake."],
          ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."],
          ["A membrane transporter uses energy to move the ion against its gradient.", ""],
          ["The ion passes through the lipid bilayer because the ion is small.", "Charged particles need a suitable transport protein, whatever their size."]],
-        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).",
+        "The ion enters the cell through a pump powered by ATP. This energy input identifies active transport.",
         ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"], lesson.guided.supportTeaching),
       choice("equal", "Predict", "A membrane channel opens when the concentration of an uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."],

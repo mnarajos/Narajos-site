@@ -170,6 +170,25 @@
     hintCue: "What would happen if every substance could move freely across the boundary?"
   });
 
+  db.questions.push({
+    id: "f170-passive-routes", unit: "f170", area: 1, section: "1.1.4", catchup: "1.1.4",
+    type: "written", level: "apply", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Comparing two routes into a red cell", tariffNote: "Credit the shared driving force and the route for each substance.",
+    stem: "Glucose and oxygen are both more concentrated outside a red cell. Blocking glucose carriers slows glucose entry but leaves oxygen entry unchanged. Explain these results.",
+    markPoints: ["Each substance can move into the cell down its own concentration gradient without an input of ATP.",
+      "Glucose enters by facilitated diffusion through carrier proteins, so blocking the carriers reduces its rate of entry.",
+      "Oxygen passes directly through the lipid bilayer by simple diffusion, so blocking glucose carriers leaves its route open."],
+    markNotes: [
+      {accept: ["Net movement of both substances is from higher to lower concentration."], notEnough: ["Both move into the cell. Explain why net movement is inward."]},
+      {accept: ["Fewer working carriers can move glucose across the membrane."], notEnough: ["Glucose uses active transport because it needs a protein. A carrier can also allow movement down a gradient."]},
+      {accept: ["Oxygen dissolves in the membrane lipids and can cross independently of the carriers."], notEnough: ["Oxygen is smaller. Identify the route that it takes."]}
+    ],
+    model: "Both substances move down their concentration gradients. Glucose uses facilitated diffusion, so fewer working carriers slow its entry. Oxygen diffuses directly through the bilayer and can still enter at the same rate.",
+    explain: "A gradient explains the direction of net movement. The effect of blocking a particular protein gives evidence about the route.",
+    misconception: "Any transport involving a protein must use ATP.",
+    hintCue: "What is shared by the two movements, and what does the blocker affect?"
+  });
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides to make two identical cells", "A cell switches on some genes and specialises", "A cell loses its genes and stops working", "A cell grows larger but stays unspecialised"], 1,

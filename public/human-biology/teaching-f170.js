@@ -379,7 +379,7 @@ window.KeystoneHumanLessons = {
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Small non-polar molecules such as oxygen can diffuse through the lipid bilayer. In facilitated diffusion, a channel or carrier helps a substance move down its gradient without using ATP.",
         "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
@@ -387,8 +387,9 @@ window.KeystoneHumanLessons = {
         head: ["Particle", "Net movement", "What enables movement"],
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
+          ["Glucose entering a red cell", "Higher to lower glucose concentration", "A carrier protein allows glucose to cross"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Against its concentration gradient", "A transporter and an energy source"]
+          ["Ion moved by an ATP-powered pump", "Against its overall gradient", "Energy from ATP drives the pump"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -398,9 +399,9 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+      guided: choice("A membrane pump uses ATP while moving a mineral ion into an animal cell. The ion concentration is higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside. The stated pump uses ATP to drive uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "The ion enters the cell through a pump powered by ATP. This energy input identifies active transport.", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
         {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
