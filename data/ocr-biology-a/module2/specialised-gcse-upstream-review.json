@@ -1,10 +1,10 @@
 {
   "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
-  "reviewedMain": "63ffb82b6f888e839471f5735eeea867d2aec866",
+  "reviewedMain": "e867e6dc4050a1acd15675dde7e37deed5e3580e",
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
-      "sha256": "01e3a2265a08bfc1e32ee165d1f0c3a36509f9db16c0bf6d0ef79a8179740e58",
+      "sha256": "ad994fd49706812573d0e4eea344382e081d3e9cf584be0bcd7d9216c8d0d8f7",
       "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review."
     },
     "public/gcse/photo-questions.js": {
@@ -32,7 +32,7 @@
       "reason": "Video list changes do not alter the copied specialised-cell or differentiation teaching."
     },
     "public/assets/gcse-learn-chemistry-drawings.js": {
-      "sha256": "c499697ec97b06762be74da8768a1c9465fc55af5db286e302a10f94feae65a9",
+      "sha256": "8d236b0e0a6f984b90aa6806cb9e95844f0c3f91843f28ba519307365c311f85",
       "reason": "Chemistry drawings only."
     },
     "public/assets/gcse-learn-physics-drawings.js": {
