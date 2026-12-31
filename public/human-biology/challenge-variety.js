@@ -249,13 +249,13 @@ var additions=[
 {
  id:"var-f171-data-type-sort",unit:"f171",area:5,section:"5.3",type:"sort",level:"core",
  register:"5.3-r03",
- stem:"Sort each item from a patient record.",
- groups:["Identifies the person (personal data)","About the person's health (health data)"],
+ stem:"Each detail comes from a named patient’s record. Sort the details by what they reveal.",
+ groups:["Personal detail only","Personal detail about health"],
  rows:[["Home address",0],["Date of birth",0],["Email address",0],["Blood test result",1],["List of current medicines",1],["Diagnosis of asthma",1]],
- model:"Personal data: address, date of birth, email. Health data: blood test result, medicines, diagnosis.",
+ model:"The address, date of birth and email are personal details. The test result, medicines and diagnosis also give information about the patient’s health.",
  explain:"All of these are personal data when linked to a named person. Health data is a special category of personal data, so it needs extra protection.",
  misconception:"Health data is not separate from personal data; it is a more sensitive type of it.",
- hintCue:"Does the item tell you who the person is, or about their health?"
+ hintCue:"What can you learn about the patient’s health from this detail alone?"
 },
 {
  id:"var-f171-sharing-rules-match",unit:"f171",area:5,section:"5.3",type:"match",level:"core",
@@ -283,8 +283,8 @@ var additions=[
  register:"5.3-r01, 5.3-r04",cras:"Abstractness: apply confidentiality rules to an everyday request.",
  stem:"A patient's employer phones the GP surgery to ask why the patient has been off work. Explain how the receptionist should respond, and why.",
  markPoints:["The receptionist should not give any health information to the employer.","Staff have a duty of confidentiality, and data protection law protects health data.","No authority to disclose is apparent from this call. The patient could choose to give the employer a fit note.","The employer's request is not a legal requirement and does not involve a risk of serious harm."],
- model:"The receptionist should not share any information, not even whether the person is a patient. Health data is protected by the duty of confidentiality and data protection law. It can be shared with the patient's consent. An employer's request is not a legal duty or a risk of serious harm.",
- explain:"Without consent, sharing is only justified in narrow situations such as a legal duty or preventing serious harm.",
+ model:"The receptionist should keep the diagnosis private and avoid confirming whether the person attends the surgery. Staff owe patients a duty of confidentiality. The call gives no authority to disclose and describes no risk of serious harm. The patient could choose to give the employer a fit note.",
+ explain:"An employer can ask about absence without being entitled to a diagnosis. A legal requirement to disclose particular information would change what staff should do.",
  misconception:"Being the patient's employer does not give a right to see health information.",
  hintCue:"What authority does this employer’s phone call establish?"
 },
