@@ -850,6 +850,7 @@ load("human-biology/maths-skills-lessons.js");
 load("human-biology/nea-coverage-lessons.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");
+load("human-biology/f172-genetics-gaps.js");
 load("human-biology/f172-linkage-mapping.js");
 load("human-biology/f172-complex-risk.js");
 load("human-biology/f173-graticule-lesson.js");

@@ -17,12 +17,23 @@
   }
 
   build("f172/2.1.2.chisquare", "Do the results fit the expected ratio?",
-    "Work out expected numbers from a genetic ratio and use a chi-squared value to decide whether the difference is likely to be due to chance.",
-    ["In a dihybrid cross two genes are followed at once. If the genes assort independently and both parents are heterozygous for both, the expected phenotype ratio is 9:3:3:1. Real counts rarely match exactly. The chi-squared test asks whether the difference is small enough to be due to chance.",
-     "First find each expected number (E) from the ratio. For each group, subtract E from the observed number (O), square the answer and divide by E. Add these to give chi-squared. Degrees of freedom are the number of groups minus 1. If chi-squared is smaller than the critical value at p = 0.05, the difference is not significant: the results fit the ratio. If it is larger, the difference is significant."],
+    "Predict outcomes for two unlinked genes and use chi-squared to compare observed counts with the prediction.",
+    ["In a dihybrid cross two genes are followed at once. Here the two genes are on different autosomes. Their alleles assort independently as gametes form. With random fertilisation, each cell in a square of equally likely gametes represents the same probability. Real offspring counts can differ from the predictions by chance.",
+     "First find each expected number (E) from the ratio. For each group, subtract E from the observed number (O), square the answer and divide by E. Add these to give chi-squared. Degrees of freedom are the number of groups minus 1. Below the critical value at the 5% level, the difference is not significant. At or above it, reject the expected ratio at that level. A non-significant result does not prove the ratio is correct."],
     ["Expected numbers come from the ratio and the total.", "Degrees of freedom = number of groups − 1.", "Smaller than the critical value: the difference may well be due to chance."],
     (kit, e) => [
-      { type: "input", key: "expected", heading: "Expected numbers", paragraphs: [e[0], "Worked example: 160 offspring in a 9:3:3:1 ratio. There are 16 parts, so one part is 10. The expected numbers are 90, 30, 30 and 10."] },
+      { type: "input", key: "square", heading: "What does one box represent?", paragraphs: [e[0],
+        "Each AaFf parent produces four equally likely gametes: AF, Af, aF and af. In the square, follow row Af to column aF. The offspring receives A and a at one gene, f and F at the other. Its genotype is AaFf."],
+        photos: () => [{src: "/human-biology/dihybrid-cross-plain.svg", width: 360, height: 300,
+          alt: "Both parents produce AF, Af, aF and af. In that column order, the AF row reads AAFF, AAFf, AaFF, AaFf. The Af row reads AAFf, AAff, AaFf, Aaff. The aF row reads AaFF, AaFf, aaFF, aaFf. The af row reads AaFf, Aaff, aaFf, aaff.",
+          caption: "Each parent supplies one allele of each gene."}] },
+      choice(kit, "box-genotype", "One gamete is aF. The other is af. Which genotype forms?", "aaFf",
+        [["AaFf", "Neither gamete supplies a capital A."], ["aaFF", "Only one of the gametes supplies a capital F."]],
+        "Both gametes supply a, while one supplies F and the other f.", "Pair the alleles one gene at a time.", "Read the row and column labels."),
+      { type: "input", key: "ratios", heading: "Why do genotype and phenotype counts differ?", paragraphs: [
+        "Suppose A is completely dominant to a, and F to f. Four of the 16 boxes have genotype AaFf, but nine show both dominant traits: each only needs at least one A and one F. Counting the other phenotypes gives three with only the first dominant trait, three with only the second, and one with neither.",
+        "Different parents give different ratios. For AaFf × aaff, the second parent makes only af gametes. Pair af with each of the first parent's four gametes: AaFf, Aaff, aaFf and aaff. The four genotypes are equally likely. Here each has a different phenotype, giving a 1:1:1:1 ratio for both genotypes and phenotypes."] },
+      { type: "input", key: "expected", heading: "Expected numbers", paragraphs: ["Worked example: 160 offspring in a 9:3:3:1 ratio. There are 16 parts, so one part is 10. The expected numbers are 90, 30, 30 and 10."] },
       choice(kit, "expected-number", "In a 9:3:3:1 ratio with 320 offspring, how many are expected in the group with 9 parts?", "180 offspring are expected.",
         [["90 offspring are expected.", "90 is the number for 160 offspring, not 320."], ["9 offspring are expected.", "9 is the number of parts, not the number of offspring."], ["20 offspring are expected.", "20 is the number for one part; this group has 9 parts."]],
         "320 ÷ 16 = 20 for each part, and 9 × 20 = 180.", "How many offspring make one part?", "Revisit expected numbers."),

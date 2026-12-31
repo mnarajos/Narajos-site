@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -416,6 +417,51 @@
     "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
 
   // ---- Genetics gaps (2.1.2, 2.2, 2.3.1), added 21 Dec
+  X("cross-gametes", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#square", "C:M R:M A:M S:M", {
+    type: "number", stem: "How many equally likely gamete types can an Aabb parent produce when the genes are on different autosomes?",
+    correct: 2, tolerance: 0, answerUnit: "gamete types", model: "2 gamete types",
+    explain: "The possible gametes are Ab and ab. Both carry b.", misconception: "Four types require two heterozygous gene pairs.", hintCue: "Which pair of alleles can vary?" });
+  X("cross-double-het", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#square", "C:M R:M A:M S:M", {
+    type: "number", stem: "Use the square. How many boxes contain offspring heterozygous at both genes?",
+    figure: {src: "/human-biology/dihybrid-cross-plain.svg", width: 360, height: 300, alt: "A Punnett square for two parents who are both AaFf. The gametes AF, Af, aF and af are along the top and down the side. Row AF: AAFF, AAFf, AaFF, AaFf. Row Af: AAFf, AAff, AaFf, Aaff. Row aF: AaFF, AaFf, aaFF, aaFf. Row af: AaFf, Aaff, aaFf, aaff."},
+    correct: 4, tolerance: 0, answerUnit: "boxes", model: "4 boxes",
+    explain: "AaFf appears once in each row. Four of the 16 boxes contain that genotype.", misconception: "A capital letter at each gene is enough for both dominant traits, but it does not establish heterozygosity.", hintCue: "Look for two different alleles at each gene." });
+  X("cross-phenotype", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "number", stem: "Both parents are AaFf. The genes assort independently with complete dominance at both. What percentage of offspring should show both recessive traits?",
+    correct: 6.25, tolerance: 0, answerUnit: "%", model: "6.25 %",
+    explain: "At each gene the chance of the recessive pair is one quarter. One quarter × one quarter = one sixteenth, or 6.25%.", misconception: "Adding the probabilities does not give the chance of both outcomes together.", hintCue: "Which genotype shows both recessive traits?" });
+  X("cross-testcross", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "number", stem: "For the cross AaFf × aaff, the genes assort independently. Out of 80 offspring, how many would you expect to have genotype Aaff?",
+    correct: 20, tolerance: 0, answerUnit: "offspring", model: "20 offspring",
+    explain: "Only Af from the first parent combines with af to make Aaff. Its probability is one quarter, giving 80 ÷ 4 = 20.", misconception: "The 9:3:3:1 ratio is for a different cross.", hintCue: "Which gamete must the first parent supply?" });
+  X("cross-contribution", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "number", stem: "A phenotype group contains 18 offspring. The expected count is 24. Calculate its contribution to chi-squared.",
+    correct: 1.5, tolerance: 0, answerUnit: "", model: "1.5",
+    explain: "The difference is −6. Square it to get 36 and divide by the expected count: 36 ÷ 24 = 1.5.", misconception: "Dividing by the observed count gives 2. Use the expected count.", hintCue: "Which count belongs in the denominator?" });
+  X("cross-df", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "number", stem: "A test compares counts in four phenotype groups with a ratio specified in advance. How many degrees of freedom are there?",
+    correct: 3, tolerance: 0, answerUnit: "", model: "3",
+    explain: "Four groups minus one gives three degrees of freedom. Once three counts are fixed, the total fixes the fourth.", misconception: "Use the number of groups, not the total number of offspring.", hintCue: "How many group counts can vary before the total fixes the rest?" });
+  X("cross-group", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain why offspring with genotypes AAFf and AaFF can show the same two traits. Assume complete dominance at each gene.",
+    markPoints: ["Both genotypes have at least one dominant allele at each gene.", "One dominant allele is sufficient for each dominant phenotype under complete dominance."],
+    markNotes: [{accept: ["both have A and F"], notEnough: ["they have the same genes"]}, {accept: ["heterozygotes and dominant homozygotes show the same trait"], notEnough: ["the dominant allele is stronger"]}],
+    model: "Each genotype contains both A and F. One copy of each is sufficient to show both dominant traits, even though the allele pairs differ.",
+    explain: "Group by expressed trait when counting phenotypes.", misconception: "Sharing a phenotype does not require identical genotypes.", hintCue: "What does one copy of a dominant allele do here?" });
+  X("cross-construct", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "written", stem: "Cross AaFf with aaFF. The genes assort independently, with complete dominance at both. Draw a Punnett square on paper. Give the expected genotype and phenotype ratios, naming the groups in each.",
+    markPoints: ["The AaFf parent makes AF, Af, aF and af. The aaFF parent makes only aF.", "The four equally likely offspring genotypes are AaFF, AaFf, aaFF and aaFf, giving 1:1:1:1.", "All show the dominant F trait. Half show the dominant A trait and half the recessive a trait, giving 1:1."],
+    markNotes: [{accept: ["square with the parents' gametes on either axis"], notEnough: ["four boxes without the gametes"]},
+      {accept: ["the four named genotypes in any order with equal probabilities"], notEnough: ["four genotypes without their proportions"]},
+      {accept: ["both dominant traits versus only the F dominant trait in equal proportions"], notEnough: ["1:1 without stating which traits"]}],
+    model: "Pair aF with AF, Af, aF and af in turn. The boxes contain AaFF, AaFf, aaFF and aaFf in a 1:1:1:1 ratio. All four have F. Two also have A. The ratio of both dominant traits to just the dominant F trait is 1:1.",
+    explain: "Different genotypes can fall in the same phenotype group.", misconception: "A 9:3:3:1 ratio cannot be assumed when the parents have different genotypes.", hintCue: "Start by listing each parent's possible gametes separately." });
+  X("cross-evidence", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "written", stem: "A cross gives a chi-squared value of 4.6. The critical value at the 5% level is 7.82. A student says the predicted ratio is proven. Evaluate this claim.",
+    markPoints: ["The calculated value is below the critical value, so the difference is not significant at this level.", "The data are consistent with the ratio. Other explanations could also fit."],
+    markNotes: [{accept: ["4.6 is below 7.82, so do not reject the expected ratio"], notEnough: ["the value is small"]}, {accept: ["chance variation could account for the difference"], notEnough: ["the predicted ratio must be correct"]}],
+    model: "4.6 is below 7.82. The counts give insufficient evidence against the ratio at the 5% level. That allows the prediction to stand but does not establish it as the only possible explanation.",
+    explain: "A statistical test measures disagreement with a prediction.", misconception: "Failure to reject a prediction does not establish certainty.", hintCue: "What does a value below the critical value allow you to conclude?" });
   S("a2-chi-expected", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#expected", "C:M R:M A:M S:M",
     "A 9:3:3:1 cross gives 480 offspring. How many are expected in the group with 1 part?",
     [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "There are 16 parts, not 10."], ["1 offspring", "1 is the number of parts."]],
