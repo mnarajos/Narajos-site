@@ -50,7 +50,7 @@
     accepted: ["cytopathology", "cytological pathology", "diagnostic cytology"], model: "Cytopathology",
     explain: "Cytology is the study of cells. Cytopathology applies this to disease-related changes.", misconception: "Histopathology also examines disease but retains the arrangement of cells in tissue.", hintCue: "Include the disease aspect in the discipline’s name." });
   X("discipline-boundary", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
-    type: "written", stem: "A cell sample contains unusual cells. A clinician now needs to know whether the normal boundary between tissue layers has been disrupted. Choose a discipline and explain what its evidence adds.",
+    type: "written", stem: "A cell sample contains unusual cells. A clinician now needs to know whether the normal boundary between tissue layers has been disrupted. Justify the choice of discipline using the evidence it can provide.",
     markPoints: ["Histopathology examines a section retaining the tissue arrangement.", "The section can show the position of cells relative to the boundary, which loose cells cannot show."],
     markNotes: [{accept:["a histopathologist examines tissue"],notEnough:["look at more cells"]},{accept:["see whether the normal boundary is intact"],notEnough:["see greater detail"]}],
     model: "Histopathology can show where the unusual cells lie within a section. Individual cells provide evidence about appearance but lose their original positions when separated.",
@@ -78,7 +78,7 @@
     model: "The antibody may have been present long before the pain began. The clinician can compare the history, examination and other results before deciding whether the findings are connected.",
     explain: "Detection of an antibody alone does not date the response.", misconception: "Two findings in the same patient need not have the same cause.", hintCue: "Which event can the laboratory result date?" });
   X("discipline-virology", "1.1.2", "apply", "produce", "f173/1.1.2#questions", "C:M R:L A:M S:L", {
-    type: "written", stem: "A referral requests specialist interpretation of evidence for a viral infection. Name the specialism and explain how its remit relates to medical microbiology.",
+    type: "written", stem: "A referral requests specialist interpretation of evidence for a viral infection. Describe the relevant specialism and explain its relationship to medical microbiology.",
     markPoints: ["Virology specialises in viruses and viral infection.", "Medical microbiology investigates infection more broadly, including infections caused by bacteria."],
     markNotes: [{accept:["a virologist"],notEnough:["blood testing"]},{accept:["virology focuses on one group of infectious agents within the broader work on infection"],notEnough:["microbiology studies bacteria only"]}],
     model: "Virology provides the virus-specific expertise. Medical microbiology has a broader remit covering infectious agents, including bacteria.",
@@ -164,7 +164,7 @@
     "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
   // F173 2.2.1: sample quality, visual evidence and interpretation.
   X("cytology-aspirate", "2.2.1", "apply", "produce", "f173/2.2.1#collect", "C:M R:L A:M S:M", {
-    catchup: "2.2.1", type: "written", stem: "A clinician needs cells from inside a lump beneath an intact surface. Choose between surface brushing and fine-needle aspiration. Explain your choice.",
+    catchup: "2.2.1", type: "written", stem: "A clinician needs cells from inside a lump beneath an intact surface. Justify using surface brushing or fine-needle aspiration for this sample.",
     markPoints: ["Fine-needle aspiration can collect cells from the selected site below the surface.", "A brushing would mainly collect cells from the overlying surface."],
     markNotes: [{accept:["target the lump with an aspirate"],notEnough:["a needle is more accurate"]},{accept:["surface cells may not represent the lump"],notEnough:["the brush is smaller"]}],
     model: "The aspirate can sample cells within the lump. Brushing the intact surface could give well-preserved cells from the wrong location.",
@@ -200,7 +200,7 @@
     model: "The central cell has a long, curved outline and pointed ends. Most nearby red cells look round. The shape suggests sickling, although the film alone cannot establish its cause.",
     explain: "Compare cells of the same type and separate the visible change from the interpretation.", misconception: "A cell outline does not reveal a person's genotype.", hintCue: "Trace the outlines of the central cell and two neighbours." });
   X("cytology-section-angle", "2.2.1", "apply", "transfer", "f173/2.2.1#biopsy", "C:M R:M A:M S:M", {
-    catchup: "2.2.1", type: "written", stem: "In one intestinal section a villus looks short. The cut might have crossed the villus at an angle. What evidence would strengthen a claim of genuine shortening?",
+    catchup: "2.2.1", type: "written", stem: "In one intestinal section a villus looks short. The cut might have crossed the villus at an angle. Describe evidence that would strengthen a claim of genuine shortening.",
     markPoints: ["Examine suitably oriented sections showing the full extent from base to tip.", "Short villi across several well-oriented profiles support a change in the tissue."],
     markNotes: [{accept:["check sections along the long axis"],notEnough:["increase the magnification"]},{accept:["the finding persists in multiple correctly oriented villi"],notEnough:["one short profile proves damage"]}],
     model: "Check that the base and tip are visible in the same plane. Repeatedly finding shortened villi in well-oriented sections would make an accidental cut through part of a villus a less likely explanation.",
