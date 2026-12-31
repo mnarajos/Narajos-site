@@ -23,6 +23,8 @@
   "a6/resting/1": ["membrane-sodium-potassium-pump"],
   // Above "An action potential over time".
   "a6/actionpot/0": ["axon-voltage-gated-channels"],
+  // Above "Conduction along a myelinated axon": the non-myelinated axon first, for comparison.
+  "a6/speed/0": ["axon-action-potential-propagation"],
   // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
   "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".

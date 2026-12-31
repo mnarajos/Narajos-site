@@ -102,7 +102,7 @@ var additions=[
 {
  id:"var3-f170-tissue-culture-evaluate",unit:"f170",area:1,section:"1.2.3",type:"written",level:"stretch",
  register:"1.2.3-r01, r04",cras:"Strategy: weigh a benefit against a limit without a structure being given.",
- stem:"Give one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
+ stem:"Outline one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
  markPoints:["Benefit: it is faster or cheaper, uses human cells, or uses fewer animals.","Limitation: cultured cells lack a blood supply and other organs, so they cannot show effects on the whole body."],
  model:"Benefit: it is quicker and uses human cells without using animals. Limitation: cultured cells have no blood supply or other organs, so they cannot show effects on the whole body.",
  explain:"Models are simpler than the real body, which makes them easier to use and less able to predict whole-body effects.",
@@ -136,7 +136,7 @@ var additions=[
 {
  id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",type:"written",level:"apply",
  register:"2.2.2-r02",cras:"Abstractness: apply circulation to temperature control.",
- stem:"Explain how the circulatory system helps the body lose heat when it is too hot.",
+ stem:"Describe how the circulatory system helps the body lose heat when it is too hot.",
  markPoints:["Blood vessels near the skin surface widen.","More blood flows near the skin surface.","More heat is transferred to the surroundings."],
  model:"Blood vessels near the skin widen, so more blood flows near the surface and more heat is transferred to the surroundings.",
  explain:"The circulatory system carries heat around the body, so changing the flow of blood to the skin changes how much heat is lost.",
@@ -187,7 +187,7 @@ var additions=[
 {
  id:"var3-f170-ultrasound-evaluate",unit:"f170",area:2,section:"2.2.3",type:"written",level:"stretch",
  register:"2.2.3-r04",cras:"Strategy: weigh a use against a limit for a test.",
- stem:"Give one use and one limitation of ultrasound as a medical test.",
+ stem:"Outline one use and one limitation of ultrasound as a medical test.",
  markPoints:["Use: it can show soft tissue, such as an unborn baby or the liver, without using ionising radiation.","Limitation: images are poor through bone or gas, or the quality depends on the skill of the operator."],
  model:"Use: it shows soft tissues such as an unborn baby without ionising radiation. Limitation: bone and gas block the image, so some organs cannot be seen well.",
  explain:"Sound waves reflect from boundaries between tissues. Bone and gas reflect most of the waves, so the images behind them are poor.",
@@ -261,7 +261,7 @@ var additions=[
 {
  id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
  register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
- stem:"Give one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
+ stem:"Outline one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
  markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
  model:"Cerebrospinal fluid cushions the brain and spinal cord. A sample may be taken to test for infection such as meningitis.",
  explain:"The fluid surrounds the brain and spinal cord, so changes in it can show problems in the central nervous system.",
@@ -390,7 +390,7 @@ var additions=[
 {
  id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"stretch",
  register:"2.3-r07",cras:"Strategy: compare two measures using one similarity and one difference.",
- stem:"Give one similarity and one difference between screening and vaccination as preventive measures.",
+ stem:"Outline one similarity and one difference between screening and vaccination as preventive measures.",
  markPoints:["Similarity: both are used before a person has symptoms, or both reduce harm from disease.","Difference: vaccination prevents an infection, but screening finds a disease early so treatment can start sooner."],
  model:"Both are used before a person has symptoms. Vaccination prevents an infection, whereas screening finds a disease early so treatment can start sooner.",
  explain:"Comparison needs both a point they share and a point where they differ.",

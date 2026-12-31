@@ -241,7 +241,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Outline one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
   "markPoints": [
     "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
     "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
@@ -381,7 +381,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Suggest two maintenance changes and explain how each could help continued growth.",
+  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Outline two maintenance changes and explain how each could help continued growth.",
   "markPoints": [
     "Transfer some cells to another suitable vessel or provide additional suitable growth surface, reducing crowding.",
     "Supply suitable fresh medium to replenish nutrients; replacement also helps remove accumulated waste."
@@ -451,7 +451,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Outline a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
   "markPoints": [
     "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
     "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
