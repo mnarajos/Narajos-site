@@ -378,7 +378,7 @@
     explain: "Laboratory findings are interpreted alongside clinical evidence.", misconception: "Finding an organism does not by itself show that it caused the symptoms.", hintCue: "What could explain the same finding on healthy skin?" });
   X("findings-coverage", "2.4", "apply", "produce", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
     type: "number", stem: "A batch contains 25 reports. Two are pending and three are invalid. Of the completed, valid reports, five are positive. Calculate the percentage positive among the completed, valid reports.",
-    correct: 25, tolerance: 0.001, answerUnit: "%", model: "25%.", explain: "25 − 2 − 3 = 20 valid reports. 5 ÷ 20 × 100 = 25%.", misconception: "Including pending or invalid reports treats an unknown outcome as negative.", hintCue: "Which reports have an interpretable outcome?" });
+    correct: 25, tolerance: 0.001, answerUnit: "%", model: "25%.", explain: "25 − 2 − 3 = 20 valid reports. 5 ÷ 20 × 100% = 25%.", misconception: "Including pending or invalid reports treats an unknown outcome as negative.", hintCue: "Which reports have an interpretable outcome?" });
   S("findings-observation", "2.4", "core", "complete", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M",
     "A laboratory photograph shows two pale circular patches. Which entry records only what is visible?",
     [["Two pale, roughly circular patches are visible", ""], ["Two different species are present", "Patch count does not establish species count."], ["Both patches contain the same species", "Similar appearance alone does not establish identity."], ["The sample is contaminated", "The picture alone does not explain how the patches arose."]],

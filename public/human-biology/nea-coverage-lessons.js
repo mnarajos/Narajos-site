@@ -65,7 +65,7 @@
         ["i", "reports", "What does the report establish?", [
           "Check that the report and specimen identifiers agree. Read the result together with its status. A pending or invalid result gives no answer about the target. A valid negative result applies to the named target in the sample tested.",
           "Separate what was observed from what it means. Similar-looking patches in a photograph need not have the same identity. Even a confirmed finding in a specimen needs clinical context before it can explain a symptom.",
-          "For a percentage of valid reports, count only reports with a valid outcome. If 12 reports are valid and three of those are positive, the percentage positive is 3 ÷ 12 × 100 = 25%."]],
+          "For a percentage of valid reports, count only reports with a valid outcome. If 12 reports are valid and three of those are positive, the percentage positive is 3 ÷ 12 × 100% = 25%."]],
         ["c", "streak", "Which method is used to obtain single, separate colonies from a mixed sample?", "A streak plate.",
           [["A lawn plate.", "A lawn plate gives even growth over the whole surface."], ["A nutrient broth.", "A broth does not give separate colonies."], ["A blood film.", "A blood film is a haematology method."]],
           "Streaking thins out the sample until single cells are left to grow into colonies.", "Which method spreads the cells further apart?"],
