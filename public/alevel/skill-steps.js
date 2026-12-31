@@ -29,7 +29,7 @@
         steps: [
           equation("mitotic index = " + frac("number of cells in mitosis", "total number of cells"), [["mitotic index = " + frac("total number of cells", "number of cells in mitosis"), "This is upside down. The mitotic index is a fraction of all the cells."], ["mitotic index = " + frac("number of cells in mitosis", "number of cells not in mitosis"), "Divide by all of the cells that were counted."], ["mitotic index = total number of cells − number of cells in mitosis", "This gives the number of cells that are not in mitosis."]], "It is the fraction of all the cells that are in mitosis."),
           put([frac(n, N), [frac(N, n), "This is upside down. The cells in mitosis go on the top."], [frac(n, N - n), "Divide by all of the cells that were counted."], [N + " − " + n, "This gives the number of cells that are not in mitosis."]], "Mitotic index = " + frac(n, N), "Cells in mitosis go on the top. All of the cells go on the bottom."),
-          num("What is the mitotic index? Give it as a decimal.", x, "", "Mitotic index = " + x, [[N / n, "This is the wrong way round. Divide the cells in mitosis by the total."], [n / (N - n), "Divide by the total number of cells, not by the cells that are not in mitosis."], [x * 100, "This is the percentage. Give a decimal."]], "Mitotic index = " + frac("number of cells in mitosis", "total number of cells") + "."),
+          num("What is the mitotic index? Give it as a decimal.", x, "", "Mitotic index = " + x, [[x * 100, "This is the percentage. Give a decimal."], [N / n, "This is the wrong way round. Divide the cells in mitosis by the total."], [n / (N - n), "Divide by the total number of cells, not by the cells that are not in mitosis."]], "Mitotic index = " + frac("number of cells in mitosis", "total number of cells") + "."),
           num("Check the units. The answer must be in minutes. Change " + c + " hours into minutes.", c * 60, "minutes", "Cell cycle = " + c + " × 60 = " + c * 60 + " minutes", [[c * 100, "There are 60 minutes in an hour, not 100."], [c / 60, "Multiply by 60. There are 60 minutes in each hour."]], "1 hour = 60 minutes."),
           num("The fraction of cells in mitosis estimates the fraction of the cycle spent in mitosis. How many minutes is this?", t, "minutes", "Time in mitosis = " + x + " × " + c * 60 + " = " + t + " minutes", [[c * 60 / x, "Multiply by the mitotic index. Do not divide."], [x * c, "This is in hours. Use " + c * 60 + " minutes."]], "Multiply " + c * 60 + " by " + x + ".")]
       };
@@ -94,7 +94,7 @@
       };
     },
     respvol: function () {
-      var D = pick([0.8, 1, 1.6, 2]), R = D / 2, l = pick([10, 15, 20, 25, 30, 40]), t = pick([4, 5, 10, 20]), V = r(3.14 * R * R * l), x = d2(V / t);
+      var D = pick([0.8, 1.2, 1.6, 2]), R = D / 2, l = pick([10, 15, 20, 25, 30, 40]), t = pick([4, 5, 10, 20]), V = r(3.14 * R * R * l), x = d2(V / t);
       return {
         q: "In a respirometer, the coloured liquid moved " + l + " mm in " + t + " minutes. The capillary tube has a diameter of " + D + " mm. Calculate the rate of oxygen uptake in mm³ min⁻¹. Use π = 3.14. Give your answer to 2 decimal places.",
         steps: [
@@ -118,7 +118,7 @@
       };
     },
     chi: function () {
-      var u = pick([20, 25, 40, 50]), E1 = 3 * u, d = pick([3, 4, 5, 6, 8]) * pick([1, -1]), O1 = E1 + d, O2 = u - d, n = 4 * u, s = d * d, a = d2(s / E1), b = d2(s / u), x = d2(s / E1 + s / u);
+      var u = pick([20, 25, 40, 50]), E1 = 3 * u, d = pick([4, 5, 6, 8]) * pick([1, -1]), O1 = E1 + d, O2 = u - d, n = 4 * u, s = d * d, a = d2(s / E1), b = d2(s / u), x = d2(s / E1 + s / u);
       if (Math.abs(a + b - x) > 0.001) return this.chi();
       return {
         q: "A genetic cross is expected to give a 3 : 1 ratio of phenotypes. The observed numbers are " + O1 + " and " + O2 + ". Calculate chi-squared, χ² = Σ" + frac("(O − E)²", "E") + ". Give your answer to 2 decimal places.",
@@ -142,6 +142,7 @@
     },
     dil: function () {
       var c1 = pick([2, 4, 5]), c2 = pick([0.1, 0.2, 0.4, 0.5]), v2 = pick([20, 50, 100]), v1 = r(c2 * v2 / c1), water = r(v2 - v1), unit = " mmol dm⁻³";
+      if (r(c2 * v2) === c1) return this.dil(); /* otherwise the upside-down option has the same value */
       return {
         q: "A student has a " + c1 + unit + " glucose solution. She needs " + v2 + " cm³ of a " + c2 + unit + " solution. Calculate the volumes of glucose solution and distilled water that she should use.",
         steps: [

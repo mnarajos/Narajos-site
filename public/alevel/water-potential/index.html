@@ -261,6 +261,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .player .icon-btn{min-width:44px;min-height:44px;padding:.55rem}.player .icon-btn svg{display:block;width:20px;height:20px;fill:currentColor}
 .secondary{margin:.5rem 0}.secondary>summary{color:var(--acc)}
 .related-links p{margin:.2rem 0 .6rem}
+/* Phones: the five stages sit on one row as numbers, with the current stage named. */
+@media (max-width:560px){.journey{flex-wrap:nowrap;counter-reset:stage}.journey li{counter-increment:stage;display:flex;align-items:center;justify-content:center;min-width:2rem;white-space:nowrap}.journey li:not([aria-current=step]){font-size:0;padding:.25rem}.journey li:not([aria-current=step])::before{content:counter(stage);font-size:.82rem}.journey li[aria-current=step]::before{content:counter(stage) ". ";white-space:pre}}
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
@@ -1145,7 +1147,7 @@ const SECTIONS=[
   v:[{q:"Calculate the mean percentage change in mass of the three cylinders. 1 decimal place.",ans:()=>-4.1,errs:()=>[[4.1,"Keep the minus sign: the cylinders lost mass."],[-12.3,"That is the total. Divide by 3."]],why:()=>"⟦−4.3 + −3.2 + −4.8|3⟧ = ⟦−12.3|3⟧ = −4.1%."}]},
  {id:"a2",type:"num",panel:{diag:"rep3"},title:"Standard deviation by hand",skill:"Calculate a standard deviation",unit:"%",tol:.051,
   hint:"How does each value differ from the mean? What must happen to those differences before averaging them?",
-  worked:"<p>Values 2.0, 3.0 and 4.0. Mean = 3.0. Differences from the mean: −1.0, 0, +1.0. Squares: 1.0, 0, 1.0; sum = 2.0. Divide by n − 1 = 2: 1.0. Square root: s = 1.0.</p>",
+  worked:"<p>Values 2.0, 3.0 and 4.0. Mean = 3.0. Differences from the mean: −1.0, 0, +1.0. Squares: 1.0, 0, 1.0; sum = 2.0. Divide by n − 1 = 2: 1.0. Square root: s = 1.0</p>",
   v:[{q:"Calculate the standard deviation of the three percentage changes (mean −4.1%). 1 decimal place.",ans:()=>.8,errs:()=>[[.7,"Check whether you divided by n − 1 and took the square root."],[.67,"That is the variance. Take the square root."],[1.34,"That is the sum of the squared differences. Divide by n − 1, then take the square root."]],why:()=>"Differences from −4.1: −0.2, +0.9, −0.7. Squares: 0.04, 0.81, 0.49; sum 1.34. Divide by 2: 0.67. Square root: 0.8%."}],
   help:"Find each value's difference from the mean, square it, add the squares, divide by n − 1, then take the square root."},
  {id:"a3",type:"num",panel:{diag:"rep5"},title:"Five repeats",skill:"Calculate a standard deviation with more values",unit:"%",tol:.051,

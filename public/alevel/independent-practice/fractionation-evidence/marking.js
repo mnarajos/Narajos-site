@@ -5,8 +5,8 @@
    recalculates each set. All results are invented for practice. */
 (function () {
   'use strict';
-  // Oxygen used by pellets 1 to 3; image length (mm) and magnification; eyepiece divisions that
-  // match 0.10 mm on the stage micrometer, and the length of the cell in eyepiece divisions.
+  // Oxygen used by pellets 1 to 3; image length (mm) and magnification; eyepiece units that
+  // match 0.10 mm on the stage micrometer, and the length of the cell in eyepiece units.
   var SETS = {
     A: { o2: [8, 62, 5], image: 45, mag: 15000, eye: 40, cell: 18 },
     B: { o2: [6, 54, 4], image: 52, mag: 20000, eye: 50, cell: 23 },
@@ -73,7 +73,7 @@
         '{image} mm = {imageUm} µm. Actual length = ⟦{imageUm}|{mag}⟧ = **{real} µm**',
         'Electrons have a **shorter wavelength** than light, so the **resolution** is higher.',
         'There is a **vacuum** inside an electron microscope, so the specimen **must be dead**.',
-        '0.10 mm = 100 µm. One eyepiece division = ⟦100|{eye}⟧ = {division} µm. Length of cell = {cell} × {division} = **{length} µm**'
+        '0.10 mm = 100 µm. Eyepiece units : µm = {eye} : 100 = 1 : {division}. One eyepiece unit = ⟦100|{eye}⟧ = {division} µm. Length of cell = {cell} × {division} = **{length} µm**'
       ], parts: [
         { id: '3a', marks: 2, learn: micro, points: [
           { short: '{image} mm = {imageUm} µm, or {image} divided by {mag}', small: 'Also tick this for a correct answer with no working.' },
@@ -88,7 +88,7 @@
           'So the specimen must be dead'
         ] },
         { id: '3d', marks: 2, learn: micro, points: [
-          { short: 'One eyepiece division = {division} µm', small: 'Also tick this for a correct answer with no working.' },
+          { short: 'One eyepiece unit = {division} µm', small: 'Also tick this for a correct answer with no working.' },
           '{length} (µm)'
         ] }
       ] }

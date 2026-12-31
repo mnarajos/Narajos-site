@@ -332,6 +332,8 @@
     const energy = window.ALevelEnergyMechanismFigures;
     // Step-by-step lessons name each step's figure; a step without one (such as
     // the opening check of earlier learning) shows none.
+    const keyIdea = index < 0;
+    const slot = keyIdea ? "key" : "step" + index;
     if (family.stepFigures) {
       const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
       if (chosen == null) return null;
@@ -357,6 +359,8 @@
     if (family.figureFamily) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
+      // The Key idea and each step keep any looping animation placed above their still figure (lesson-animations.js).
+      if (box.firstElementChild) box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], family.catchup?.split("-")[1], slot) || "");
       // Keep step diagrams phone-sized on wide screens, like the other Topic 7 figures.
       const diagram = box.querySelector("svg");
       if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
@@ -2790,6 +2794,25 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addQuestionSupport, { once: true });
   else addQuestionSupport();
 
+  function modelEssays(essays) {
+    const section = node("section", null, "al-model-essays");
+    section.append(node("h2", "Model essays"), node("p", "Each one is written to just reach 24 out of 25. No examiner has marked them. Without its last paragraph, an essay like this could score 23 at most, which is still an excellent result."));
+    essays.forEach(essay => {
+      const box = node("details");
+      box.append(node("summary", essay.title));
+      essay.parts.forEach(([label, text]) => box.append(node("h3", label), node("p", text)));
+      const words = essay.parts.reduce((total, [, text]) => total + text.split(/\s+/).length, 0);
+      box.append(node("p", "About " + Math.round(words / 50) * 50 + " words. The headings are to help you read it. Do not write them in the exam. No introduction or conclusion is needed."));
+      section.append(box);
+    });
+    const why = node("p", "What makes it work: four different areas, a clear reason why each one matters, no significant errors, and one paragraph beyond the specification. ");
+    const guide = node("a", "AQA’s essay guidance");
+    guide.href = "https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf";
+    why.append(guide);
+    section.append(why);
+    return section;
+  }
+
   window.ALevelExamSkills = {
     // Standalone course copies use the same journey without AQA-specific return links.
     mountCourseLesson(host, family, { revise = false, homeHref = location.pathname } = {}) {
@@ -2856,6 +2879,7 @@
         host.classList.add("al-paper-practice");
         host.append(breadcrumb(...(paper ? activity.back : parent || activity.back)), node("h1", family.title));
         journey(host, family, { paper: activity });
+        if (family.essays) host.append(modelEssays(family.essays));
         return;
       }
       if (!availableOnPaper(id, paper) || (!Object.hasOwn(families, id) && id !== "drawings" && id !== "plan-investigation")) {

@@ -9,6 +9,8 @@ for(const cfg of configs){
  const path=`/ocr-biology-a/${cfg.module}/${cfg.slug}/`,root='public'+path,out={};
  out['lesson.js']='/* Hidden OCR working copy; further review remains open. */\nwindow.OcrLessonCopy = '+JSON.stringify({concept:j.concept,takeHome:j.takeHome,challenge:j.challenge},null,2)+';\n';
  let html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8').replaceAll('Explore biological monomers and polymers in OCR Biology A.',cfg.description).replaceAll('Monomers, polymers and reactions',cfg.title).replaceAll('/ocr-biology-a/module2/monomers/',path).replaceAll('OCR A-level Biology A · Biological molecules',`OCR A-level Biology A · ${cfg.group}`);
+ // The monomers page's own Learn files are not part of the shared shell.
+ html=['<link rel="stylesheet" href="/ocr-biology-a/lesson-checks.css">','<script src="/ocr-biology-a/lesson-checks.js"></script>','<script src="learn.js"></script>'].reduce((s,tag)=>replace(s,tag,''),html);
  html=replace(html,'/ocr-biology-a/module2/monomers-vocabulary.js',path+'vocabulary.js');
  const addFigures=['catchup-response-figures.js','catchup-farming-figures.js','catchup-enzyme-denaturation.js','catchup-homeostasis-purpose.js','catchup-practicals-figures.js','catchup-metabolism-practicals.js','catchup-regulation-figures.js','catchup-response-recap-figures.js'].map(name=>`<script src="/alevel/${name}"></script>`).join('');
  html=replace(html,'<script src="/alevel/catchup-figures.js"></script>','<script src="/alevel/catchup-figures.js"></script>'+addFigures);
@@ -16,6 +18,7 @@ for(const cfg of configs){
  for(const [file,end,tag] of [['lesson-screen.css','</head>','<link rel="stylesheet" href="/ocr-biology-a/lesson-screen.css">'],['lesson-screen.js','</body>','<script src="/ocr-biology-a/lesson-screen.js"></script>']])if(!html.includes(file))html=replace(html,end,tag+end);
  out['index.html']=html;
  let trial=readFileSync('public/ocr-biology-a/module2/monomers/trial.js','utf8').replaceAll('OcrMonomersCopy','OcrLessonCopy').replaceAll('monomers',cfg.slug).replaceAll('monopoly',cfg.id).replaceAll("'a1'",`'${cfg.topic}'`).replaceAll('#lesson-a1-'+cfg.id,`#lesson-${cfg.topic}-${cfg.id}`).replaceAll('module2.'+cfg.slug,`${cfg.module}.${cfg.slug}`);
+ trial=replace(trial,"else{window.OcrLessonChecks.page(host,notes);}","else{const clone=notes.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-label','Key ideas');host.append(clone);const why=document.createElement('p');why.textContent='Why it matters: '+concept.gate;host.append(why);}");
  trial=replace(trial,'/ocr-biology-a/cells/revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id,path+'revise/?lesson='+cfg.slug+'#lesson-'+cfg.topic+'-'+cfg.id);
  const old=`(window.ALevelCatchupFigures?.render('${cfg.topic}','${cfg.id}',i/2)||'')+(window.ALevelBiomoleculeExtraFigures?.render('${cfg.topic}','${cfg.id}',i/2)||'')`;
  const names=['ALevelCatchupFigures','ALevelBiomoleculeExtraFigures','ALevelResponseFigures','ALevelFarmingFigures','ALevelHomeostasisPurpose','ALevelPracticalsFigures','ALevelMetabolismPracticals','ALevelRegulationFigures'];

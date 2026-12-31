@@ -6,11 +6,11 @@
 (function () {
  'use strict';
  const lesson=window.KeystoneHumanLessons?.['f175/a1'];if(!lesson)return;
- const sperm={src:'/human-biology/f170-sperm-route.svg',width:280,height:400,compact:true,
-  alt:'A simplified pathway follows sperm from the testis to the epididymis, vas deferens and urethra. Seminal vesicle and prostate secretions join the route. The layout is not a body section or to scale.',
-  caption:'Follow sperm from the epididymis along the vas deferens towards the urethra. Secretions added by accessory glands contribute to semen.'};
- const oocyte={src:'/human-biology/f175-oocyte-route.svg',width:280,height:350,compact:true,assessmentSensitive:true,
-  alt:'A simplified pathway shows a secondary oocyte released from an ovary crossing a gap towards fimbriae at the opening of an oviduct. Cilia and muscular contractions help move it along the oviduct towards the uterus. The layout is not a body section or to scale.',
-  caption:'Follow the released oocyte across the gap towards the fimbriae, then along the oviduct. Cilia and muscular contractions help its movement. This schematic is not to scale.'};
+ const sperm={src:'/human-biology/f170-male-side-view.svg',width:340,height:340,compact:true,
+  alt:'A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.',
+  caption:'Follow sperm from the testis into the epididymis, along the vas deferens and out through the urethra. The seminal vesicle and the prostate add fluid. Simplified side view, not to scale; only one testis is shown.'};
+ const oocyte={src:'/human-biology/f170-female-reproductive-anatomy.svg',width:480,height:290,compact:true,assessmentSensitive:true,
+  alt:'Frontal section of the female reproductive system. An oviduct curves from each side of the uterus and ends in a fringed opening near an ovary. The uterus leads down through the cervix to the vagina.',
+  caption:'Follow the released oocyte from the ovary, into the fringed opening of the oviduct and along the oviduct towards the uterus. Cilia and muscular contractions help move it. Simplified, not to scale.'};
  lesson.explainDiagrams={...lesson.explainDiagrams,0:[sperm],1:[oocyte]};
 }());

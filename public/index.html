@@ -32,16 +32,19 @@
 .home-course-name{position:relative;font-size:1.5rem;font-weight:700}
 .home-course-art{position:absolute;right:54px;top:50%;width:auto;height:76%;transform:translateY(-50%);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.3;pointer-events:none}
 .home-course-go{position:absolute;right:18px;bottom:18px;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.home-course--ks3 { --course-colour: #0b7a75; }
-.home-course--gcse { --course-colour: #2f6fb8; }
-.home-course--alevel { --course-colour: #a84a13; }
-.home-course--human { --course-colour: #1f3a5f; }
-/* A-level card: sea green for AQA meets flower pink for OCR A in a soft curve. */
-.home-courses .home-course--alevel { border-radius: 20px; box-shadow: 0 6px 16px rgba(20,30,50,.18); background: radial-gradient(circle at 96% -14%,rgba(255,255,255,.2) 0 24%,transparent 24.5%), radial-gradient(circle at 4% 118%,rgba(255,255,255,.13) 0 30%,transparent 30.5%), radial-gradient(ellipse 62% 130% at 100% 100%,#8a1f5c 0 99%,transparent 100%), #317462; }
+.home-course--ks3 { --course-colour: #984f09; }
+.home-course--gcse { --course-colour: #426e13; }
+.home-course--alevel { --course-colour: #2c6958; }
+.home-course--human { --course-colour: #3f6182; }
+/* Soft shapes over each course colour. */
+.home-courses .home-course { border-radius: 20px; box-shadow: 0 6px 16px rgba(20,30,50,.18); background: radial-gradient(circle at 92% -10%,rgba(255,255,255,.22) 0 26%,transparent 26.5%), radial-gradient(circle at 78% 120%,rgba(255,255,255,.14) 0 34%,transparent 34.5%), radial-gradient(circle at 108% 70%,rgba(0,0,0,.14) 0 30%,transparent 30.5%), var(--course-colour); }
+.home-courses .home-course-art { opacity: .45; }
+ /* A-level card: sea green for AQA meets flower pink for OCR A in a soft curve. */
+.home-courses .home-course--alevel { border-radius: 20px; box-shadow: 0 6px 16px rgba(20,30,50,.18); background: radial-gradient(circle at 96% -14%,rgba(255,255,255,.2) 0 24%,transparent 24.5%), radial-gradient(circle at 4% 118%,rgba(255,255,255,.13) 0 30%,transparent 30.5%), radial-gradient(ellipse 62% 130% at 100% 100%,#8a1f5c 0 99%,transparent 100%), #2c6958; }
 .home-course--alevel .home-course-choices a[href="/alevel/"] { color: #1f5a4b; }
 .home-course--alevel .home-course-choices a[href="/ocr-biology-a/"] { color: #8a1f5c; }
 .home-course:hover, .home-course:focus-visible { color: #fff; }
-.home-course:hover .home-course-name, .home-course:focus-visible .home-course-name { text-decoration: underline; text-underline-offset: 4px; }
+a.home-course:hover .home-course-name, a.home-course:focus-visible .home-course-name { text-decoration: underline; text-underline-offset: 4px; }
 .home-course:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .home-course.home-course--gcse,.home-course.home-course--alevel{padding-right:22px}
 .home-course--gcse p,.home-course--alevel p{position:relative;display:flex;flex-direction:column;margin:0;color:inherit;line-height:inherit}

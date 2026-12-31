@@ -79,6 +79,21 @@ try {
     await page.locator('#gcse-learn-dialog').waitFor({state: 'detached'});
     assert(await button.evaluate(el => el === document.activeElement), name + ': focus returns to Reteach');
   }
+  // A "choose two" question stored without a pick count takes it from its answers and can be marked.
+  await page.goto(base + '/gcse/?course=triple#lesson-c1-transition', {waitUntil:'domcontentloaded'});
+  await page.locator('#qf').waitFor();
+  await page.evaluate(() => window.__k.ev('L.queue=[L.c.qs.find(q=>q.t==="multi"&&!q.n)];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()'));
+  assert.equal((await page.locator('#qf .hint').first().innerText()).trim(), 'Select 2.');
+  // The options are shuffled, so tick the right answers by their stored index, not by position.
+  for (const i of await page.evaluate(() => window.__k.ev('L.queue[0].a'))) await page.locator(`#qf input[name=a][value="${i}"]`).check();
+  await page.locator('#act').click();
+  await page.locator('#qf .opt.right').first().waitFor();
+  assert.equal(await page.locator('#qf .opt.wrong').count(), 0, 'Both ticked answers are marked right');
+  // Show answer on a gap question writes each word into its own box.
+  await page.evaluate(() => window.__k.ev('L.queue=[L.c.qs.find(q=>q.t==="cloze")];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ();showAnswerHelp()'));
+  const filled = await page.evaluate(() => window.__k.ev('Array.from(document.querySelectorAll("#qf select.gap")).every((s,g)=>s.value===L.cur.gaps[g]&&s.disabled)'));
+  assert.equal(filled, true);
+  assert.equal(await page.locator('#qf .dgap:not(.full)').count(), 0);
   assert.deepEqual(errors, [], 'No page errors');
   console.log('GCSE lesson Reteach: ' + lessons.length + ' lessons open their Learn page and return to the question at 320px.');
 } finally {

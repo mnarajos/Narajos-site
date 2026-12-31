@@ -107,3 +107,49 @@
 .practice-page .page-hero.cf-front { padding-block: .2rem .2rem; }
 .practice-page .page-hero.cf-front h1.cf-title { font-size: 1.7rem; }
 .practice-page .page-hero.cf-front .cf-sub { font-size: 1rem; }
+
+/* The course photograph: the same shape, size and place on every course front and GCSE subject page. */
+.cf-photo { position: relative; display: grid; grid-template-columns: 100%; max-width: 46rem; margin: 1rem 0 .9rem; overflow: hidden; border-radius: 10px; background: #dfe3df; }
+.cf-photo::before { content: ""; grid-area: 1 / 1; padding-top: 33.333%; }
+.cf-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cf-photo + .cf-greet { margin-top: 0; }
+/* Hold the banner's place until the script puts the photograph there, so nothing below it moves. */
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo))::before { content: ""; display: block; aspect-ratio: 3 / 1; max-width: 46rem; margin: 1rem 0 .9rem; border-radius: 10px; background: #dfe3df; }
+body:is(.course-alevel, .course-human-biology, .course-ks3) .cf-front:not(:has(.cf-photo)) > .cf-greet { margin-top: 0; }
+.cf-photo-button { position: absolute; z-index: 1; left: .4rem; bottom: .4rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: italic 700 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
+.cf-photo-button span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(20, 24, 20, .72); }
+.cf-photo.is-open .cf-photo-button span { font-style: normal; }
+.cf-photo-button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.cf-photo-note { display: none; position: relative; grid-area: 1 / 1; align-self: end; margin: 0; padding: .55rem .75rem .6rem 3rem; background: rgba(20, 24, 20, .84); color: #fff; font-size: .9rem; line-height: 1.35; }
+.cf-photo-note a { color: #fff; font-size: .8rem; white-space: nowrap; }
+.cf-photo.is-open .cf-photo-note { display: block; }
+@media (hover: hover) { .cf-photo:hover .cf-photo-note { display: block; } }
+/* On a phone a long note makes the banner taller and leaves a strip of photo showing above it. */
+@media (max-width: 600px) { .cf-photo-note { margin-top: 3.5rem; } }
+
+/* Lists of links are plain rows with a line between them, not boxes. Flashcards stays a card. */
+.cf-front nav.cf-row a,
+body[class*="course-"] main ul.topics a.topic,
+body[class*="course-"] main ul.topics li > a,
+body.course-gcse main nav.subject-choices a.hsci,
+body.course-gcse main .gcse-study-shortcuts a {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-width: 0 0 1px !important;
+  border-style: solid !important;
+  border-color: color-mix(in srgb, currentColor 22%, transparent) !important;
+  background: transparent !important;
+}
+body[class*="course-"] main ul.topics,
+body[class*="course-"] main ul.topics li { gap: 0 !important; margin-block: 0 !important; }
+body.course-gcse main nav.subject-choices,
+.cf-front nav.cf-row { gap: 0 !important; }
+body.course-gcse main nav.subject-choices a.hsci { border-left: 4px solid var(--subject) !important; padding-left: .8rem !important; min-block-size: 4rem !important; }
+
+/* Flashcards card: soft shapes in the flashcard orange and the course colour, kept pale under the words. */
+.cf-front a.cf-flash { border-radius: 20px; box-shadow: 0 6px 16px rgba(120, 60, 10, .16); background: radial-gradient(circle at 96% -30%, color-mix(in srgb, var(--cf-orange) 45%, transparent) 0 30%, transparent 30.5%), radial-gradient(circle at 80% 150%, color-mix(in srgb, var(--skin-accent, #317462) 26%, transparent) 0 40%, transparent 40.5%), radial-gradient(circle at -6% 120%, color-mix(in srgb, var(--cf-flash-paper) 80%, transparent) 0 30%, transparent 30.5%), var(--cf-flash-bg); }
+
+/* Dark mode: orange with violet and pink (owner's choice, 30 December 2026). Strengths keep the small text at 4.5:1 or better. */
+@media (prefers-color-scheme: dark) {
+  .cf-front a.cf-flash { background: radial-gradient(circle at 97% -25%, color-mix(in srgb, #ff8a2a 45%, transparent) 0 34%, transparent 34.5%), radial-gradient(circle at 84% 140%, color-mix(in srgb, #8b5cf6 42%, transparent) 0 36%, transparent 36.5%), radial-gradient(circle at -4% 125%, color-mix(in srgb, #e0489a 30%, transparent) 0 30%, transparent 30.5%), linear-gradient(120deg, #3f220f, #2a1c3a); }
+}

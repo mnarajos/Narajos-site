@@ -8,7 +8,7 @@
   const lesson = window.KeystoneHumanLessons?.['f171/1.2.1.aorta'];
   if (!lesson) return;
   const fig = (name,height,alt,caption) => ({src:'/human-biology/'+name+'.svg',width:280,height,compact:true,assessmentSensitive:true,alt,caption});
-  const artery = fig('f171-aorta-local-widening', 335,
+  const artery = fig('f171-aorta-local-widening', 268,
     'Two schematic longitudinal views compare a section of aorta with parallel walls and one with a local bulge. The wider region is an aneurysm; arrows show blood travelling through both. No measurements or patient images are shown.',
     'Compare the vessel outlines and locate the local widening. The arrows show the direction of blood flow; the drawing is illustrative, not a scan or a measurement.');
   const measures = fig('f171-aorta-measurements', 350,

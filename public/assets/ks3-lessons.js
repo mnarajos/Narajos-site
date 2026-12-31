@@ -378,7 +378,7 @@ export const curriculum = {
       { type: "molecules", caption: "Three samples shown as particles", panels: [{ label: "Sample A", groups: ["aa", "aa", "aa"] }, { label: "Sample B", groups: ["ab", "ab", "ab"] }, { label: "Sample C", groups: ["aa", "ab", "aa"] }] },
       "The letters X and Y stand for different types of atom. Joined circles are bonded atoms. Find the sample with both types of atom in every group.",
       ["Use the letter in each circle to identify the type of [atom]. An [element] has one type of atom. Two atoms of that type can still be joined together. The photo below shows a real element.",
-       "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. In science, pure means one substance only. Pure water is a compound. Air is a mixture of several substances. Compare groups of circles to see whether the sample contains one substance or more."],
+       "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. In science, pure means one substance only. Pure water is a compound. Air is a mixture of several substances. Compare groups of circles to see whether the sample contains one substance or more. The photo below shows a mixture."],
       [
         check("What is sample A?", "An element", "All its atoms are one type, even though they are joined in pairs.", [
           ["A compound", "A compound contains different types of atom bonded together. All the atoms in A are the same type."],
@@ -394,7 +394,7 @@ export const curriculum = {
     lesson("forces", "Forces", "If gravity is pulling you down, why aren’t you moving downwards?",
       { type: "forces", caption: "Two horizontal forces on a moving cyclist", left: "40 N backwards", right: "40 N forwards" },
       "Look at the arrows on the cyclist. Compare their sizes and directions.",
-      ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero.",
+      ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero. The photo below shows boats, which also have balanced forces acting on them.",
        "A cyclist already moving straight ahead continues at the same speed when the forces balance. A non-zero resultant force can change the speed or direction. The photo below shows a rocket speeding up."],
       [
         check("What happens to the cyclist’s speed in the diagram?", "It stays the same.", "The opposing forces are equal, so the cyclist does not speed up or slow down.", [
@@ -445,7 +445,7 @@ export const curriculum = {
     lesson("reproduction", "Human and Plant Reproduction", "How do plants make seeds?",
       { type: "flow", caption: "A flowering plant forms seeds", panels: ["Pollen reaches a stigma", "A male sex cell reaches an ovule", "Sex cells join", "A seed develops"] },
       "Follow the pollen from the anther to the stigma.",
-      ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen.",
+      ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen. The photo below shows an insect on a flower.",
        "[Fertilisation] is when the nuclei of a male and a female sex cell join. Sex cells are also called gametes. In a flowering plant, fertilisation happens inside an [ovule]. In humans, the nuclei of a sperm cell and an egg cell join. The photo below shows a human egg cell just before this happens."],
       [
         check("A bee carries pollen from an anther to a stigma. What has taken place?", "Pollination", "Pollen has reached a stigma. The sex cells have not yet joined in this step.", [
@@ -544,7 +544,7 @@ export const curriculum = {
     lesson("health-and-lifestyle", "Health and Lifestyle", "How does the protein in your lunch end up building the muscles in your body?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the three foods and the nutrients each one contains.",
-      ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
+      ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair. The photos below show a food that is a good source of each one.",
        "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs. Fruit and vegetables, such as the broccoli and peppers in the photograph, supply vitamins, minerals and fibre.",
        "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
        "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to transfer energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
@@ -648,7 +648,7 @@ export const curriculum = {
     lesson("earth-structure", "Earth Structure", "Could you tell how a rock formed just by looking at it closely?",
       { caption: "What a pupil sees in two rock samples", headers: ["Sample", "Visible clues"], rows: [["A", "Layers with grains stuck together"], ["B", "Interlocking mineral crystals"]] },
       "Look at both rock photos. Find grains in layers and crystals that fit together.",
-      ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock].",
+      ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock]. The photos below show a sedimentary rock and then an igneous rock.",
        "Existing rock can change under heat or pressure while staying solid. This can make [metamorphic rock]. Layers alone may be ambiguous. Use clues such as the grains or crystals and how they fit together. The photos below show two rocks."],
       [
         check("Which process could make the layered, cemented grains in the sandstone?", "Sediment settles and becomes compacted and cemented.", "Sediment layers can build up. Pressure and cementing turn them into rock.", [
@@ -669,7 +669,7 @@ export const curriculum = {
     lesson("photosynthesis", "Photosynthesis", "Where does a plant get its food if it never eats?",
       { type: "flow", caption: "A leaf exposed to light", panels: ["Carbon dioxide + water", "Leaf in light", "Glucose + oxygen"] },
       "Find the arrows for what goes into the leaf and what comes out.",
-      ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen.",
+      ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen. The photo below shows plants that get their light from a lamp.",
        "[Chlorophyll] in chloroplasts absorbs light. The plant can use the glucose in respiration or to build other substances. Plants still respire when it is dark. The photo below shows where a leaf has stored starch."],
       [
         check("Which two substances does a plant use to make glucose in photosynthesis?", "Carbon dioxide and water", "These are the reactants. Light supplies energy for the process.", [

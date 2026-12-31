@@ -12,5 +12,7 @@
     alt: "A solute binds an outward-facing carrier, the carrier changes shape and the solute is released inside. This example has more solute outside. The steps are reversible and no ATP is directly used for this diffusion.",
     caption: "Follow binding, shape change and release. In this example net movement is down the concentration gradient; individual transfers can occur in either direction. Colours and sizes are schematic."
   };
-  lesson.explainDiagrams = {...lesson.explainDiagrams, 0: [...(lesson.explainDiagrams?.[0] || []), figure]};
+  // The animation sits directly above the still figure, which stays until the teacher decides it can go.
+  const animation = {animation: "membrane-glucose-carrier"};
+  lesson.explainDiagrams = {...lesson.explainDiagrams, 0: [...(lesson.explainDiagrams?.[0] || []), animation, figure]};
 })();

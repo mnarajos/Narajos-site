@@ -41,6 +41,7 @@ load("human-biology/maths-skills-revise.js");
 load("human-biology/fuller-revise-1.js");
 load("human-biology/fuller-revise-2.js");
 load("human-biology/lesson-challenges-1.js");
+load("human-biology/lesson-challenges-2.js");
 load("human-biology/fuller-revise-3.js");
 load("human-biology/fuller-revise-4.js");
 load("human-biology/fuller-revise-5.js");
@@ -55,6 +56,7 @@ load("human-biology/exam-unit-depth.js");
 load("human-biology/f171-long-answers.js");
 load("human-biology/f170-short-answers.js");
 load("human-biology/f171-short-answers.js");
+load("human-biology/state-outline-short-answers.js");
 load("human-biology/f170-lesson-links.js");
 load("human-biology/f171-lesson-links.js");
 load("human-biology/mark-notes.js");
@@ -112,7 +114,7 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
-   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope);
+   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||q.catchup?.startsWith(scope+"."));
   }),topic);
   app.pause();app.route(href,h=>{main.innerHTML=h;});
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue,state.queue);
@@ -186,6 +188,10 @@ for(const q of db.questions){
   const choices=q.classification?3:4;
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
+ for(const start of (db.reviewedFeedback||{})[q.id]||[]){
+  const hits=q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
+  assert(hits.length===1&&hits[0]!==q.correct&&q.optionFeedback[hits[0]],q.id+' reviewed feedback entry "'+start+'" must match one wrong option that has feedback. If you reworded the option, reread its feedback and update the entry in option-feedback.js.');
+ }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
  if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
   assert(Array.isArray(q.optionFeedback)&&q.options.every((_,i)=>i===q.correct||String(q.optionFeedback[i]||"").trim()),q.id+" needs its own feedback line for every wrong option");
@@ -217,6 +223,11 @@ for(const q of db.questions){
  if(q.type==="sort")assert(q.groups.length>=2&&q.rows.length>=4&&q.rows.every(r=>Number.isInteger(r[1])&&r[1]>=0&&r[1]<q.groups.length),"Invalid sort: "+q.id);
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
+ // OCR's exam command words all come from the list in Appendix B of the specification (31 December 2026).
+ if(q.type==="written"&&["f170","f171"].includes(q.unit)){
+  assert(/\b(analyse|annotate|calculate|choose|compare|complete|describe|discuss|draw|explain|give examples|identify|label|outline|state)\b/i.test(q.stem),"Use a command word from OCR's list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|evaluate|predict|justify|define|name|give)\b(?! your answer)/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's list: "+q.id);
+ }
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
  if(q.type==="written"){
   assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
@@ -252,7 +263,7 @@ assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nin
  for(const [unit,least] of [["f170",25],["f171",30]])assert(short.filter(q=>q.unit===unit).length>=least,"The short answers should load: "+unit);
  for(const q of short){
   assert(["f170","f171"].includes(q.unit)&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
-  assert(q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
+  assert(q.unlisted||q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
   if(q.type==="written")assert(q.tariffNote&&(q.needPoints||q.markPoints.length>=q.tariff),"Say how the marks are shared, with at least one point for each mark: "+q.id);
   if(q.type==="multi")assert.equal(q.correct.length,q.tariff,"One mark for each correct choice: "+q.id);
   if(q.type==="number")assert.equal(q.working.length,q.tariff,"Show one line of working for each mark: "+q.id);
@@ -528,7 +539,7 @@ assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialy
  assert.equal(answerThenRate("sa-f171-pin-infection",["met","met","met","","met"]),true,"A test, its reason and any two precautions are enough for 4 marks");
  for(const unit of ["f170","f171"]){
   main.innerHTML="";app.route("challenge/"+unit+"/short-answers",html=>{main.innerHTML=html;});
-  for(const q of db.questions.filter(q=>q.tariff&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+  for(const q of db.questions.filter(q=>q.tariff&&!q.unlisted&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
  }
 }
 const written=forcedQuestion("health-parkinsons-therapy");

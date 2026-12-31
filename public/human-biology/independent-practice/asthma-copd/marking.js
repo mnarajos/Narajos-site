@@ -35,7 +35,7 @@
     id: 'human-biology/asthma-copd',
     title: 'Asthma and COPD',
     course: 'OCR Level 3 Human Biology · F171',
-    time: 'about 30 to 40 minutes, in one sitting.',
+    time: 'about 45 to 60 minutes. You can do Section 6 on another day.',
     materials: 'your exercise book, your usual writing pen, another colour pen for marking, for example purple, and a calculator.',
     printExtras: true,
     problemSets: ['A', 'B', 'C'],
@@ -115,7 +115,7 @@
           { short: 'So pathogens (or bacteria) stay in the airways and cause infection', small: 'Ignore “germs stick to the lungs” without mucus.' }
         ] },
         { id: '4b', marks: 3, any: 'any three, from both sides', needs: { point: [[0], [1, 2, 3]], otherwiseMax: 2 },
-          ask: '“Evaluate” needs both sides. Say what the numbers do show, then look at the word “causes” and at what was counted.', points: [
+          ask: 'This question needs both sides. Say what the numbers do show, then look at the word “causes” and at what was counted.', points: [
           'Supports: more asthma hospital visits in the town with busy traffic',
           'Does not support: a correlation does not show cause',
           'Does not support: other factors could differ (e.g. smoking, damp homes or age)',
@@ -136,7 +136,38 @@
           'Society: cost to the NHS (e.g. medicines, appointments or hospital stays)',
           'Society: lost working days'
         ] }
-      ] }
-    ]
+      ] },
+{
+ "n": 6,
+ "model": [
+  "When the pollen level is low, Dev’s mean peak flow is **about 460 L/min**. When it is very high, his peak flow **falls to 320 L/min**.",
+  "Pollen is one of his triggers. It makes the lining of his airways **inflamed**, the muscle in the walls **contracts**, and **more mucus** is made. So his airways are **narrower** and air **flows out more slowly**.",
+  "He uses his reliever **11 times** in week 4, but only once in week 1. The reliever **relaxes the muscle**, so he can breathe more easily. It does **not remove the inflammation**, so his symptoms come back.",
+  "The results show **a link** between pollen and his asthma. Something else, such as a cold, could also have made it worse."
+ ],
+ "parts": [
+  {
+   "id": "6",
+   "marks": 6,
+   "levels": true,
+   "ask": "“Analyse” means use the results and your biology together. After each result, write “because”.",
+   "learn": {
+    "href": "/human-biology/#catchup/f171/1.2.1.airways",
+    "label": "Learn: asthma and COPD"
+   },
+   "points": [
+    "Uses the data: peak flow falls from 460 to 320 L/min as the pollen level goes from low to very high",
+    "Pollen is a trigger, so the lining of his airways becomes inflamed and swollen",
+    "Muscle in the walls of the bronchioles contracts",
+    "More mucus is made",
+    "So the airways are narrower and air flows out more slowly, which gives a lower peak flow",
+    "He uses his reliever more, from 1 to 11 times, because he has more symptoms",
+    "The reliever relaxes the muscle for a short time, but does not remove the trigger or the inflammation",
+    "The results show a link, but something else may also have changed, such as a cold or exercise"
+   ]
+  }
+ ]
+}
+]
   };
 })();

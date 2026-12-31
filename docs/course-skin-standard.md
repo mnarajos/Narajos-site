@@ -65,6 +65,10 @@ Owner decisions, 24 December 2026, from mock-ups the owner approved. They apply 
 - **Top bar on Key Stage 3 and Science by year pages** (owner decisions, 24 December 2026). These pages carry a one-row course bar like the GCSE, A-level and Human Biology apps: the keystone logo with "Narajos Keystone" and the course name, which lead to the course front ("KS3 Science" to `/ks3/` for Key Stage 3 pages and Years 7 and 8; "GCSE Science" to `/gcse/` for Years 9 to 11; "Science by year" on the page that lists the years), then the Narajos home link, and the dictionary on Key Stage 3. The **Learning Tools** and **Teaching Tools** menus stay on the site's own pages (the homepage, teaching pages and About). `assets/site-nav.js` builds the bar; `scripts/check-about-navigation.mjs` checks it.
 - Dark mode is checked on every front before a change is shown to the owner. `scripts/check-course-fronts.mjs` checks the order, the dates, the wording and contrast in light and dark.
 
+### The course photograph (draft, in preview: not yet agreed for release)
+
+Each course front, and each GCSE subject page, shows one of Dr Narajos's own photographs above the greeting: the photograph the course colours come from. It is the same shape (3 to 1), size and place everywhere, with no writing on it. A round button opens a short note over the photograph saying what it shows; the note also shows on hover. The note says only what can be seen or has been checked, and ends with the credit "Author's own photograph" linked to the Terms. `public/assets/course-front.js` adds it (`photos`), from files in `public/assets/own-photos/banners/` at 900 and 1800 pixels wide. Edits to a photograph (colour changes, a lens flare removed, two photographs combined) are said in the note or on the About page. Lists of links on these pages are plain rows with a line between them; Flashcards stays a card.
+
 ## GCSE Combined and Triple
 
 Owner decisions, 25 December 2026. GCSE is one course with a Combined or Triple setting. The words are "Combined" and "Triple", never "separate sciences". Combined (AQA Trilogy) is the default; Triple (AQA GCSE Biology, Chemistry and Physics) adds to it.
@@ -79,13 +83,18 @@ Owner decisions, 25 December 2026. GCSE is one course with a Combined or Triple 
 - AQA sets the separate papers on the same dates as the Combined Science papers (May/June 2027 timetable, version 1.3), so the exam dates are shared.
 - The shared code is `public/assets/gcse-course-choice.js` and `.css`; `scripts/check-gcse-course-choice.mjs` checks it.
 
+## Where the colours come from
+
+From 28 December 2026, at the teacher's request, each course takes two colours from one of her own photographs; the About page shows the photographs. A-level Biology: sea turtle. GCSE Biology: tarsier. GCSE Chemistry: lavender and damselfly. GCSE Physics: sea and sky. Human Biology: sunset over a bay. KS3: sea urchins. The colours are darkened or lightened until every text pairing reaches 4.5:1. The main colour is for headers, headings, links and tints; the second colour is for the filled action button.
+
 ## Light skins
 
 | | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
 | --- | --- | --- | --- | --- |
 | Page background | `#fff1cc` | `#faf9f6` | `#faf9f6` | `#f6f8fa` |
-| Accent | `#0b7a75` | Biology `#1e7d36`, Chemistry `#6a3fc0`, Physics `#1a66c2` | `#0a6b66` | `#1f3a5f`, orange detail `#e97620` |
-| Header | Solid accent, white text | White, 3px accent line, subject tag | White, thin grey line | Solid navy, white text |
+| Main colour | `#984f09` | Biology `#426e13`, Chemistry `#5b3f9e`, Physics `#0b4f9c` | `#2c6958` | `#3f6182` |
+| Second colour (filled action buttons, header line) | `#6a2c10` | Biology `#6d4a2a`, Chemistry `#1a6a8a`, Physics `#0a6a7a` | `#8a5a00` | `#a63f17` |
+| Header | Solid main colour, white text, 5px second-colour line | The same | The same | The same |
 | Heading font | Fredoka bold | Source Sans 3 bold | Source Sans 3 bold | Source Sans 3 semi-bold |
 | Panel corners | 22px | 8px | 8px | 8px |
 | Option corners | 16px | 6px | 8px | 8px |
@@ -112,8 +121,9 @@ Text is `#e8ecef`, quieter text `#a9b4be`. Filled buttons use the light accent w
 | Page background | `#14232b` | `#151a1e` | `#121a1b` | `#0f1722` |
 | Panels | `#1e3440` | `#1f262c` | `#1b2526` | `#182435` |
 | Borders | `#3f5866` | `#3a444c` | `#364345` | `#34455c` |
-| Accent | `#5fd4c9` | Biology `#63c97a`, Chemistry `#b39bf0`, Physics `#7db5f5` | `#5ccfc4` | `#8fb4e8` |
-| Header | Solid `#0b7a75`, white text | Panel colour, 3px subject line | Panel colour, thin line | Solid `#1f3a5f`, white text |
+| Main colour | `#f0b257` | Biology `#a9cf5c`, Chemistry `#b8a4f0`, Physics `#86b8f7` | `#5ccfc4` | `#9db8e8` |
+| Second colour | `#f3a27c` | Biology `#e0b487`, Chemistry `#7cc8e4`, Physics `#63cfda` | `#e6b450` | `#f39a72` |
+| Header (white text) | `#8a4300` | Biology `#47640f`, Chemistry `#5b3f9e`, Physics `#0b4f9c` | `#28584a` (sampled from the turtle photograph) | `#263750` |
 
 ## Not yet decided
 

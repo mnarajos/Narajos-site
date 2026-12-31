@@ -7,6 +7,51 @@
 (function () {
  "use strict";
  const photos = {
+  "oil-on-vinegar": {
+   dir: "own-photos", file: "oil-and-vinegar-layers", width: 394, height: 786, own: true, max: 200,
+   alt: "A glass bottle labelled oil and vinegar. A pale yellow layer floats on a dark brown layer, with a sharp line between them.",
+   caption: "Oil is made of triglycerides. Vinegar is mostly water. Triglycerides are insoluble in water, so the oil stays as a separate layer."
+  },
+  "lung-section": {
+   dir: "own-photos", file: "lung-section-vessel-bronchiole", width: 960, height: 1280, own: true,
+   alt: "A light-microscope view of a stained lung section with many small white spaces separated by thin walls. A marks a wide tube filled with red material and B marks a white tube with a folded lining.",
+   caption: "A stained section of lung at low power. The many small white spaces are alveoli. A: a blood vessel, full of blood. B: a bronchiole with a folded lining."
+  },
+  "xylem-section": {
+   dir: "own-photos", file: "xylem-cells-thick-red-walls", width: 720, height: 960, own: true,
+   alt: "A light-microscope view of a stem section. Wide, empty cells with thick red walls lie among smaller cells with thin blue-green walls.",
+   caption: "Xylem vessels cut across. They are wide and hollow. Their thick walls, stained red here, are strengthened by lignin."
+  },
+  "cactus": {
+   dir: "own-photos", file: "potted-cactus-with-spines", width: 960, height: 960, own: true,
+   alt: "A ribbed green cactus in a pot, covered in rows of long pale spines.",
+   caption: "A cactus, a xerophyte. Its leaves are spines, which have a small surface area, so less water is lost by transpiration."
+  },
+  "seedlings-lamp": {
+   dir: "own-photos", file: "seedlings-under-purple-lamp", width: 960, height: 1280, own: true, max: 220,
+   alt: "Small green seedlings in a tray of dark compost, lit by purple light.",
+   caption: "Seedlings growing under an artificial light. Extra light increases the rate of photosynthesis only while light intensity is the limiting factor."
+  },
+  "water-striders": {
+   dir: "own-photos", file: "water-striders-on-pond", width: 908, height: 1280, own: true,
+   alt: "More than twenty long-legged insects standing on the surface of green water.",
+   caption: "Water striders on a pond. All the individuals of one species of water strider on this pond make up one population."
+  },
+  "rocky-shore": {
+   dir: "own-photos", file: "rocky-shore-to-sea", width: 1280, height: 960, own: true,
+   alt: "A wide, flat shore of dark, pitted rock that slopes gently away to the sea.",
+   caption: "A rocky shore. Conditions, such as the time spent under water, change from the top of the shore to the sea. A transect samples along that change."
+  },
+  "sheep": {
+   dir: "own-photos", file: "sheep-grazing-hillside", width: 960, height: 512, own: true,
+   alt: "Three white sheep eating grass on a rocky hillside.",
+   caption: "Sheep are primary consumers. For these sheep, I is the chemical energy in the plants they eat."
+  },
+  "oesophagus-section": {
+   dir: "own-photos", file: "trachea-and-oesophagus-section", width: 960, height: 1280, own: true,
+   alt: "A light-microscope view of stained tissue. A marks a curved purple band, B marks a folded lining and C marks a thick pink outer wall.",
+   caption: "A section through the oesophagus and part of the trachea. A: cartilage in the wall of the trachea. B: the folded epithelium that lines the oesophagus. C: muscle in the wall of the oesophagus. Each organ is made of several tissues."
+  },
   "root-tip-mitosis": {
    dir: "own-photos", file: "root-tip-cells-mitosis-stages", width: 960, height: 1280, own: true,
    alt: "A high-power microscope view of rows of cells in a stained root tip. Each cell has a dark-blue nucleus, and a few cells show dark chromosomes at different stages of mitosis instead of a round nucleus.",
@@ -205,6 +250,11 @@
   }
  };
  const placements = {
+  "a1/lipids/1": ["oil-on-vinegar"],
+  "a3/lungs/1": ["lung-section"],
+  "a3/xylem/0": ["xylem-section"],
+  "a3/leafgas/1": ["cactus"],
+  "a5/limiting/1": ["seedlings-lamp"],
   "a4/aseptic/0": ["streak-plate"],
   "a2/hiv/2": ["lateral-flow"],
   "a6/kidney/0": ["kidney-cut"],

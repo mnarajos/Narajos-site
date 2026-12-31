@@ -137,7 +137,11 @@ export const gcseLearnQuestionsC3 = {
    ["A solution has a concentration of 40 g/dm³. What mass of solute is in 0.25 dm³?", "10 g", "Concentration = ⟦mass|volume⟧, so mass = concentration × volume = 40 × 0.25 = 10 g.",
     ["160 g", "You divided by the volume. Multiply the concentration by the volume."],
     ["40 g", "That is the mass in 1 dm³. You have only 0.25 dm³."],
-    ["100 g", "40 × 0.25 is 10, not 100."]]
+    ["100 g", "40 × 0.25 is 10, not 100."]],
+   ["Use the values on the picture of the pool. A test shows that the concentration of chlorine has fallen to 0.0005 g/dm³. What mass of chlorine must be added to reach the concentration that is needed?", "300 g", "Increase in concentration = 0.002 − 0.0005 = 0.0015 g/dm³. Mass = concentration × volume = 0.0015 × 200 000 = 300 g.",
+    ["400 g", "This is the mass for water with no chlorine in it. Some chlorine is already in the pool."],
+    ["100 g", "This is the mass of chlorine that is already in the water."],
+    ["500 g", "You added the two concentrations. Subtract them to find the increase that is needed."]]
   ],
   apply: ["30 g of salt is dissolved in 200 cm³ of solution. What is the concentration?", "150 g/dm³", "Concentration = ⟦mass|volume⟧. 200 cm³ = 0.2 dm³. Concentration = ⟦30|0.2⟧ = 150 g/dm³.",
    ["0.15 g/dm³", "You divided 30 by 200 without changing cm³ to dm³."],
@@ -335,7 +339,11 @@ export const gcseLearnQuestionsC3 = {
    ["The pH of a solution falls from 4 to 2. How does the hydrogen ion concentration change?", "It increases by a factor of 100", "Each decrease of one pH unit increases the concentration by a factor of 10. Two units gives 10 × 10 = 100.",
     ["It increases by a factor of 10", "That is for a decrease of one pH unit. Here it falls by two."],
     ["It increases by a factor of 2", "The change is a factor of 10 for each pH unit, not 2."],
-    ["It decreases by a factor of 100", "A lower pH means a higher concentration of hydrogen ions."]]
+    ["It decreases by a factor of 100", "A lower pH means a higher concentration of hydrogen ions."]],
+   ["Another lake has a pH of 4 today. Compare it with the lake in the photo today. How many times higher is its hydrogen ion concentration?", "1000 times", "7 − 4 = 3 units. 10 × 10 × 10 = 1000. The lower pH has the higher hydrogen ion concentration.",
+    ["30 times", "You multiplied 3 by 10. Multiply by 10 for each unit: 10 × 10 × 10."],
+    ["3 times", "This is the difference in pH. Each unit is a factor of 10."],
+    ["10 times", "This is for a difference of one pH unit. Here the difference is three units."]]
   ],
   apply: ["Which statement is correct?", "Ethanoic acid is weak because it only partly ionises", "A weak acid only partly ionises in solution.",
    ["Ethanoic acid is weak because it is dilute", "Weak describes the amount of ionisation, not the concentration."],

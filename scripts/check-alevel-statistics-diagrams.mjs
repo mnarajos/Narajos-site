@@ -36,7 +36,7 @@ try {
     assert.ok(coordinates.length>0 && coordinates.every(([,y])=>y>=14 && y<=204));
     assert.match(await band.textContent(),/1\.4/);
     assert.match(await band.getAttribute('aria-label'),/1.09–1.21, 0.75–0.94, 0.40–0.77 and 0.35–0.79/);
-    await page.getByText('Estimated risk is lower at 10 than at 0 minutes and those ranges are separated. At 40 and 50 minutes the ranges overlap. The graph does not demonstrate cause.',{exact:true}).click();
+    await page.getByText('Risk is lower at 10 than at 0 minutes, with separate ranges, but the ranges at 40 and 50 minutes overlap',{exact:true}).click();
     await page.getByRole('button',{name:'Check',exact:true}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     await page.close();

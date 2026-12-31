@@ -32,7 +32,7 @@
       prompt: "What can the student conclude from the two spots?", kind: "choice",
       choices: [["possible", "Their matching colour and Rf support a possible match, but do not prove identity"], ["certain", "The spots must be the same pigment because their Rf values match"], ["different", "The spots must be different pigments because they moved less than the solvent front"]], answer: "possible",
       hints: ["Calculate or compare each spot's Rf, then consider whether different substances can travel similarly."],
-      correct: "Correct. Both spots have Rf = ⟦24|60⟧ = 0.40 and the same colour. That supports a possible match under these conditions, but different pigments can give similar results.",
+      correct: "Correct. The spots are the same colour. Each has: Rf = ⟦24|60⟧ = 0.40. That supports a possible match under these conditions, but different pigments can give similar results.",
       retry: "Compare the two distances relative to the same solvent front. A matching Rf supports a possibility; consider whether it proves identity.",
       model: "Both spots have Rf 0.40 and the same colour under matched conditions. They may contain the same pigment, but matching results alone do not prove identity.", next: "revise-rf"
     },
@@ -70,7 +70,7 @@
       prompt: "Evaluate this conclusion and suggest how to improve the evidence. Write your reasoning, then review it against the criteria.", kind: "written",
       hints: ["Compare the spots' movement relative to the same solvent front, then consider whether similar results identify a pigment uniquely."],
       criteria: "Recognise that the similar colour and Rf values are consistent with, but do not prove, a shared pigment; suggest matched known standards and/or further tests, and account for measurement uncertainty or variation.",
-      model: "The spots have similar Rf values (⟦56|80⟧ = 0.70 and ⟦54|80⟧ ≈ 0.68) and the same observed colour. That is consistent with, but does not prove, the same pigment: different substances can give similar results and spot-centre measurements are approximate. Run known standards under the same conditions and repeat measurements; further evidence using another method can strengthen identification.", next: null
+      model: "The spots have the same observed colour and similar Rf values. First spot: ⟦56|80⟧ = 0.70. Second spot: ⟦54|80⟧ ≈ 0.68. That is consistent with, but does not prove, the same pigment: different substances can give similar results and spot-centre measurements are approximate. Run known standards under the same conditions and repeat measurements; further evidence using another method can strengthen identification.", next: null
     }
   };
   const previousTask = { "learn-rf": "learn-setup", "learn-apply": "learn-rf", "revise-apply": "revise-rf", "challenge-evaluate": "challenge-compare" };

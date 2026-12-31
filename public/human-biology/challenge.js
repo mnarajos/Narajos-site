@@ -231,7 +231,7 @@ function filter(unit,scope){
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
- else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope&&q.level!=="stretch";});
+ else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
@@ -306,6 +306,37 @@ function learningDevelopment(title,mode,back,backLabel){
   '<a class="button primary learning-primary" href="#'+esc(back)+'">'+esc(backLabel)+'</a>'+
   '<aside class="support-callout" aria-labelledby="human-support-development-heading"><h3 id="human-support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></section>';
 }
+// What each coursework unit is about, from the public specification. It explains the topic only:
+// nothing here says how to plan, write or improve assessed work.
+const neaAbout={
+ f172:{all:true,about:"How information in DNA is passed on in families, and what happens when it changes.",
+  topics:["DNA, cell division and genes","How features and conditions are inherited","Genetic testing and counselling","Gene therapy and genetic engineering"],
+  life:"Checking a family history, testing for a condition, and newer treatments that change genes.",words:"gene, allele, chromosome, carrier"},
+ f173:{all:true,about:"The laboratory methods that help to find out what is wrong with a patient.",
+  topics:["What biomedical science is","Looking at cells with a microscope and counting them","Testing for biological molecules","Planning an investigation and writing a report"],
+  life:"Blood tests, urine tests and tissue samples sent to a hospital laboratory.",words:"sample, control, reference range, microscopy"},
+ f174:{about:"What the body needs from food, how it uses it, and what can go wrong.",
+  topics:["Nutrients for a healthy body","Diets and disorders","How the body controls its chemical reactions","Diagnosing and treating conditions such as diabetes"],
+  life:"Food labels, advice from a dietitian and checking blood glucose.",words:"nutrient, enzyme, metabolism, hormone"},
+ f175:{about:"How a pregnancy starts and develops, how it is looked after, and help when it does not happen.",
+  topics:["Conception and pregnancy","Antenatal care","Infertility","Assisted reproduction, such as IVF"],
+  life:"Scans and tests in pregnancy, and fertility clinics.",words:"zygote, embryo, fetus, antenatal"},
+ f176:{about:"How the brain and nerves work, and what happens when they are damaged.",
+  topics:["Parts of the nervous system","How neurones communicate","Pain, chemical messengers and drugs","Brain injuries, disorders and scans"],
+  life:"Pain relief, care after a stroke or head injury, and brain scans.",words:"neurone, synapse, neurotransmitter, MRI"},
+ f177:{about:"How a new medicine gets from a first idea to being used by patients.",
+  topics:["What medicines do","Stages of developing a drug","Laboratory testing, then trials in people","What affects whether a drug is developed"],
+  life:"Clinical trials, side effects and why new medicines take years.",words:"pre-clinical, clinical trial, placebo, side effect"}
+};
+function neaGuide(unit){
+ const u=neaAbout[unit];if(!u)return "";
+ return '<details class="paper panel hb-nea-about"><summary><strong>What this unit is about</strong></summary><p>'+esc(u.about)+'</p>'+
+  '<h2>You will learn about</h2><ul>'+u.topics.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+
+  '<h2>In real life</h2><p>'+esc(u.life)+'</p><p><strong>Key words:</strong> '+esc(u.words)+'</p>'+
+  '<h2>How it is assessed</h2><p>There is no exam. You do a coursework assignment set by OCR. Your school or college marks it, and OCR checks the marking.</p>'+
+  '<p>'+(u.all?"Everyone on the course takes this unit.":"This is an optional unit, so not every school or college teaches it.")+'</p></details>';
+}
+
 function intro(unit,mode="learn",areaCode){
  const f170=unit==="f170",knowledge=isKnowledge(unit),meta=unitMeta(unit),prefix="challenge/"+unit+"/";
  const companion=window.KeystoneHumanCatchup;
@@ -330,6 +361,7 @@ function intro(unit,mode="learn",areaCode){
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'">'+(flash?flash.remind():"")+'<p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&(unit==="f170"||unit==="f171")?'<exam-countdown data-course="human" data-paper="'+esc(unit)+'" hidden></exam-countdown>':'')+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  (!area&&knowledge&&mode==="learn"?neaGuide(unit):"")+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
   (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"")+
@@ -364,8 +396,11 @@ function intro(unit,mode="learn",areaCode){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
    pill(prefix+(knowledge?"all":"unit-revise"),"Mixed questions","layers")+
-   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
+   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+({f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]?'<a class="hb-practice-pill" href="independent-practice/'+{f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]+'/">'+icon("book")+'<span>Independent Practice</span></a>':"")+'</div></section>';
  }
+ // One printable practice set for the whole topic, after its lessons.
+ const practiceSet=area&&mode==="learn"&&{"f170/a1":"cells-microscopy","f170/a2":"organs-systems","f170/a3":"hormones-nerves-reproduction","f170/a4":"microbes","f171/a1":"asthma-copd","f171/a2":"treating-disease","f171/a3":"immune-response","f171/a4":"diagnosis-monitoring","f171/a5":"using-evidence"}[unit+"/"+area.code];
+ if(practiceSet)h+='<section class="hb-step hb-step-practice" aria-label="Practise this topic"><div class="hb-practice-pills"><a class="hb-practice-pill" href="independent-practice/'+practiceSet+'/">'+icon("book")+'<span>Independent Practice</span></a></div></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
   if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+"More ways to practise"+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
@@ -479,7 +514,7 @@ function makeSession(unit,scope,route,origin){
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:8;
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:reviseLessonId(scope)?20:challengeLessonId(scope)?8:10;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -528,6 +563,8 @@ function makeSession(unit,scope,route,origin){
   for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
+ // Revise ends with the written answers, after the quicker checks.
+ if(reviseLessonId(scope)||/^\d+(?:\.\d+)*$/.test(scope))ids=ids.filter(id=>byId[id].type!=="written").concat(ids.filter(id=>byId[id].type==="written"));
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};
  if(point)session.point=point.id;
  if(origin){session.topicContext=true;session.returnTo=origin;}

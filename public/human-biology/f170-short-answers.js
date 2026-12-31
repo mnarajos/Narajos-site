@@ -134,7 +134,7 @@ written("virus-cycle", "4.1.5", "apply", 3, "describe", "How a virus makes more 
  "Plan the answer in three stages: in, copy, out.",
  "A virus does not divide. It cannot copy itself without the ribosomes and other parts of a host cell.", "Think of three stages: how it gets in, what the cell makes, and how the new viruses get out.");
 written("later-pregnancy", "3.3.3.pregnancy", "apply", 3, "describe", "Pregnancy later in life",
- "The table shows how many couples in each age group are expecting a baby within a year of trying.\n\nDescribe and explain the trend. Then give one possible advantage of having a baby later in life.",
+ "The table shows how many couples in each age group are expecting a baby within a year of trying.\n\nDescribe and explain the trend. Then state one possible advantage of having a baby later in life.",
  [["The percentage falls as age increases, from 92% to 57%.", ["a trend with two figures from the table"], ["it goes down (without figures)"]],
   ["Fewer follicles remain in the ovaries, or errors in chromosome separation in eggs become more common.", ["fewer eggs are left", "more eggs have the wrong number of chromosomes"], ["she is older", "the body is weaker"]],
   ["Advantage: for example, the parents may have more support, a settled home or finished training.", ["any benefit that fits the parents’ circumstances"], ["they are more mature (without a reason)"]]],
@@ -209,4 +209,233 @@ Object.keys(existing).forEach(function (id) {
  if (q.markPoints) q.tariffNote = "one for each point.";
  if (e[3]) q.working = e[3];
 });
+
+/* Marks for the older written questions on cells and organisation (topic 1). The marks are ours, not OCR's.
+   They are marked unlisted, so the 1- to 4-mark page does not grow. */
+var shares = {
+ "lp-f170-plasma-carry": "one for one substance, one for two more, one for the reason."
+};
+[
+ "cell-s-phase",
+ "cell-organoid",
+ "visual-f170-airway-block",
+ "f170-gamete-contributions",
+ "f170-lysosome-evidence",
+ "f170-vesicle-directions",
+ "f170-tubule-liver-evidence",
+ "f170-fractionation-transfer",
+ "f170-organelle-export-evidence",
+ "f170-cheek-organelle-evidence",
+ "xp-f170-1-1-1",
+ "xp-f170-1-1-4",
+ "xp-f170-1-1-5",
+ "xp-f170-1-2-1",
+ "xp-f170-1-2-2",
+ "lp-f170-dihybrid-one-carrier",
+ "lp-f170-two-meters",
+ "lp-f170-nucleolus-rough-link",
+ "lp-f170-endo-two-pieces",
+ "lp-f170-rod-features",
+ "lp-f170-chloroplast-origin",
+ "lp-f170-stomach-mucus",
+ "lp-f170-debris-count",
+ "lp-f170-mtdna-explain",
+ "lp-f170-graft-antigens",
+ "lp-f170-plasma-carry",
+ "f170-stem-culture-source",
+ "f170-dna-copy-transfer",
+ "f170-genome-reference-use",
+ "f170-epithelial-repair-support",
+ "f170-culture-maintenance-needs",
+ "cell-protein-route-v3",
+ "cell-stem-benefits-v3",
+ "cell-organoid-v2",
+ "p-cell-stem-benefits-challenge",
+ "p-cell-protein-route-challenge",
+ "p-cell-membrane-transport-challenge",
+ "p-cell-stage-metaphase-challenge",
+ "p-f170-tissue-hierarchy-challenge",
+ "p-cell-epithelium-challenge",
+ "p-cell-organoid-challenge",
+ "var-f170-atp-secretion",
+ "var3-f170-neurone-structure",
+ "var3-f170-tissue-culture-evaluate",
+ "f170-inherit-carrier-cross",
+ "f170-inherit-mrt-evaluate",
+ "f170-neurone-roles-explain",
+ "f170-plasma-transport-case"
+].forEach(function (id) {
+ var q = byId[id];
+ if (!q || q.tariff) return;
+ q.unlisted = true;
+ q.tariff = q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = shares[id] || "one for each point.";
+});
+if (byId["cell-protein-route-v3"]) byId["cell-protein-route-v3"].stem = "A secreted protein has just been made on the rough ER. Outline how it gets to the outside of the cell.";
+
+/* Marks for the older written questions on physiology (topic 2), set in the same way. [marks, how they are shared, points needed]
+   is given where the question asks for fewer or more things than there are points. */
+var physiologyShares = {
+ "xp-f170-2-1-1": [2, "one for each reason."],
+ "f170-liver-double-supply": [2, "one for each vessel with what it carries."],
+ "var2-f170-kidney-failure": [2, "any two of these effects."],
+ "lp-f170-dialysis-wait": [2, "any two of these changes."],
+ "f170-circulation-transports": [4, "one for each thing transported (three), and one for the other function.", 2]
+};
+[
+ "phys-vsd",
+ "phys-ecg-explanation",
+ "phys-homeostasis-cross",
+ "visual-f170-volume-effort",
+ "f170-lung-diffusion-compare",
+ "xp-f170-2-1-1",
+ "xp-f170-2-1-2",
+ "xp-f170-2-1-4",
+ "xp-f170-2-2-1",
+ "lp-f170-exercise-flow",
+ "lp-f170-ecg-two-rhythms",
+ "lp-f170-aneurysm-burst",
+ "lp-f170-ulcer-tired",
+ "lp-f170-ibd-weight",
+ "lp-f170-jaundice-explain",
+ "lp-f170-sketch-trained",
+ "lp-f170-ultrasound-lungs",
+ "lp-f170-stairs-breathing",
+ "lp-f170-blood-heat",
+ "lp-f170-aneurysm-watch",
+ "lp-f170-two-tumours",
+ "lp-f170-cirrhosis-surgery",
+ "lp-f170-emphysema-section",
+ "lp-f170-outlet-weight",
+ "lp-f170-sweat-sketch",
+ "lp-f170-colonoscopy-choice",
+ "lp-f170-dialysis-wait",
+ "lp-f170-living-liver",
+ "f170-physiologist-setting-purpose",
+ "f170-cardiac-delay-timing",
+ "phys-vsd-v2",
+ "phys-transplant-v3",
+ "phys-homeostasis-cross-v2",
+ "phys-peakflow-technique-v2",
+ "p-f170-physiology-function-challenge",
+ "p-phys-heart-septum-challenge",
+ "p-phys-bone-dexa-challenge",
+ "p-phys-transplant-challenge",
+ "p-phys-tissue-order-challenge",
+ "p-phys-homeostasis-cross-challenge",
+ "p-phys-peakflow-technique-challenge",
+ "var2-f170-emphysema-explain",
+ "var2-f170-kidney-failure",
+ "var2-f170-artificial-heart",
+ "var3-f170-skin-blood-flow",
+ "var3-f170-ultrasound-evaluate",
+ "var3-f170-feno-limit",
+ "f170-vein-structure-explain",
+ "f170-capillary-damage-case",
+ "f170-liver-double-supply",
+ "f170-liver-canaliculi-block",
+ "f170-stomach-features-explain",
+ "f170-ileum-removed-case",
+ "f170-kidney-protein-evidence",
+ "f170-diaphragm-paralysis-case",
+ "f170-bone-repair-supply",
+ "f170-bed-rest-muscle-bone",
+ "f170-artificial-vs-transplant",
+ "f170-dialysis-or-transplant-case",
+ "f170-circulation-transports",
+ "f170-lymph-node-removal-case",
+ "f170-ecg-limits-case",
+ "f170-tests-choose-case"
+].forEach(function (id) {
+ var q = byId[id], e = physiologyShares[id];
+ if (!q || q.tariff) return;
+ q.unlisted = true;
+ q.tariff = e ? e[0] : q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = e ? e[1] : "one for each point.";
+ if (e && e[2]) q.needPoints = e[2];
+});
+if (byId["xp-f170-2-1-1"]) byId["xp-f170-2-1-1"].stem = "A healthy person's pulse rate is measured twice and the two results are different. State two reasons why this might happen.";
+/* This question asks for two features and lists three, so any two are enough. */
+if (byId["lp-f170-rod-features"]) Object.assign(byId["lp-f170-rod-features"], { tariff: 2, tariffNote: "any two of these features, each with how it helps." });
+
+/* Marks for the older written questions on control systems and microorganisms (topics 3 and 4), set in the same way.
+   [marks, how they are shared, points needed] is given where the question asks for fewer or more things than there are points. */
+var systemsShares = {
+ "xp-f170-4-1-3": [1, "any one limitation."],
+ "lp-f170-type2-lifestyle": [2, "any two of these changes, each with its reason."],
+ "lp-f170-capsule-infection": [2, "any two of these ways."]
+};
+[
+ "endo-closed-loop",
+ "endo-menopause",
+ "micro-aseptic",
+ "micro-fungus",
+ "micro-probiotics",
+ "f170-phage-entry-evidence",
+ "xp-f170-3-1-1",
+ "xp-f170-3-1-2",
+ "xp-f170-3-3-1",
+ "xp-f170-3-3-2",
+ "xp-f170-3-3-3",
+ "xp-f170-4-1-1",
+ "xp-f170-4-1-2",
+ "xp-f170-4-1-3",
+ "lp-f170-beta-blocker-run",
+ "lp-f170-gamete-patterns-evolved",
+ "lp-f170-type2-lifestyle",
+ "lp-f170-capsule-infection",
+ "lp-f170-semen-parts",
+ "lp-f170-plane-scan-choice",
+ "lp-f170-later-balanced",
+ "lp-f170-sensor-check",
+ "lp-f170-sensor-lag-graph",
+ "lp-f170-cord-virus",
+ "lp-f170-tumour-size",
+ "lp-f170-semen-two-men",
+ "lp-f170-miscarriage-claim",
+ "lp-f170-capsule-enzyme",
+ "lp-f170-old-man-cold",
+ "lp-f170-variation-answer",
+ "lp-f170-pregnant-no-egg",
+ "lp-f170-insulin-not-exercise",
+ "f170-fungal-pore-consequences",
+ "endo-ms-myelin-v2",
+ "endo-menopause-v2",
+ "micro-virus-v3",
+ "micro-aseptic-v2",
+ "micro-microbiota-v3",
+ "p-endo-insulin-loop-challenge",
+ "p-endo-type1-challenge",
+ "p-endo-reflex-arc-challenge",
+ "p-endo-brain-challenge",
+ "p-endo-gametes-challenge",
+ "p-endo-repro-hormones-challenge",
+ "p-endo-menopause-challenge",
+ "p-micro-gram-challenge",
+ "p-micro-hypha-challenge",
+ "p-micro-aseptic-challenge",
+ "p-micro-culture-phases-challenge",
+ "p-micro-virus-challenge",
+ "p-micro-microbiota-challenge",
+ "var-f170-microbiota-mechanism",
+ "var2-f170-type1-written",
+ "var2-f170-thyroxine-written",
+ "var2-f170-periodic-continuous",
+ "var3-f170-csf-written",
+ "f170-autonomic-exercise-case",
+ "f170-periodic-continuous-explain",
+ "f170-pill-hormone-case",
+ "f170-agar-broth-compare",
+ "f170-contaminated-plate-case"
+].forEach(function (id) {
+ var q = byId[id], e = systemsShares[id];
+ if (!q || q.tariff || q.marks) return;
+ q.unlisted = true;
+ q.tariff = e ? e[0] : q.markPoints ? Math.min(q.markPoints.length, 4) : 1;
+ if (q.markPoints) q.tariffNote = e ? e[1] : "one for each point.";
+ if (e && e[2]) q.needPoints = e[2];
+});
+if (byId["micro-aseptic"]) byId["micro-aseptic"].stem = "State TWO reasons aseptic technique is important during a bacterial culture investigation.";
+/* The two effects are asked for separately, so each has its own mark. */
+if (byId["var2-f170-thyroxine-written"]) byId["var2-f170-thyroxine-written"].stem = "A person's thyroid gland makes too little thyroxine. State the effect on their metabolic rate and one symptom.";
 })();

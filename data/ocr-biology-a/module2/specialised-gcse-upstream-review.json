@@ -1,31 +1,47 @@
 {
   "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
-  "reviewedMain": "60c3c6c0450e01b25d7a10c9ea8ceb16a79a93dd",
+  "reviewedMain": "e867e6dc4050a1acd15675dde7e37deed5e3580e",
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
-      "sha256": "cd20719a3e3d9982f37e1b73ce602f800972d0463b93f180139a58effaf306cf",
-      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged."
+      "sha256": "ad994fd49706812573d0e4eea344382e081d3e9cf584be0bcd7d9216c8d0d8f7",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review."
     },
     "public/gcse/photo-questions.js": {
-      "sha256": "ce24abe986684365bdb7a04086a4230715f31862072605893069915938b2889e",
-      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed."
+      "sha256": "3077607a22754be5128737bb8e110fa6025eb3cb546c9bd08c6b702b1fd970e4",
+      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching."
     },
     "public/assets/gcse-learn-text-b1.js": {
-      "sha256": "df4220de5057717bc8aeb30891d0a080839ca5fa5c5d1c26ad91d1d8248594b9",
-      "reason": "B1 wording now says cells in xylem and phloem tubes. The OCR lesson already distinguishes xylem vessel elements and phloem sieve-tube elements."
+      "sha256": "2ec9cb6e5991bd1f447ea12366cb8a6335b992a6cf927b06dbbcf856f4a5dcb7",
+      "reason": "B1 wording now says cells in xylem and phloem tubes. The OCR lesson already distinguishes xylem vessel elements and phloem sieve-tube elements. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching."
     },
     "public/assets/gcse-learn-questions-b1.js": {
       "sha256": "386dd7678502b5479647a38f88610bfefab885dab22d3cf48bc52d9b6d260022",
       "reason": "B1 xylem/phloem feedback now names cells in tubes. The OCR working questions already name xylem vessel elements and phloem sieve-tube elements."
     },
     "public/assets/gcse-learn-photos.js": {
-      "sha256": "774d4b30841399b0860247bbe68847915258ac117e69d90ae1cc044ddb2e37cd",
-      "reason": "Upstream changes add photos for plant responses, cloning, pests, decomposition, food chains and biodiversity; the copied B1 specialised-cell and differentiation photo references are unchanged."
+      "sha256": "4b62973a884ab568b7525ec0c2edc452613f388c4639ad56c526bcf63526519f",
+      "reason": "Upstream changes add photos for plant responses, cloning, pests, decomposition, food chains and biodiversity; the copied B1 specialised-cell and differentiation photo references are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching."
     },
     "public/assets/gcse-learn-figures.js": {
-      "sha256": "88eeb00ab8daf709b4231e327dc43cda4e843519db58e1af2725f28c8fe501d2",
-      "reason": "Changes add and alter ionic-lattice chemistry figures; the copied B1 specialised-cell and differentiation figures are unchanged."
+      "sha256": "d21acf8f9646442fe45fb1819bf81a5c9ac05fec393bbd0f7dc7865c565916da",
+      "reason": "Changes add and alter ionic-lattice chemistry figures; the copied B1 specialised-cell and differentiation figures are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/gcse/lesson-videos.js": {
+      "sha256": "f5fe8c08b3cd7e02be55e32d8df06018644676dad9b557cac0d762772b7c92f1",
+      "reason": "Video list changes do not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/assets/gcse-learn-chemistry-drawings.js": {
+      "sha256": "8d236b0e0a6f984b90aa6806cb9e95844f0c3f91843f28ba519307365c311f85",
+      "reason": "Chemistry drawings only."
+    },
+    "public/assets/gcse-learn-physics-drawings.js": {
+      "sha256": "bf2fb4cc2bcde61a50c15b5cb1649969f4993c899917cc90e07a74584fba5bdb",
+      "reason": "Physics drawings only."
+    },
+    "public/assets/gcse-learn-biology-drawings.js": {
+      "sha256": "26dbf0ce80814c418320c93c015e7c240635019b01114e423faebe0392f5cd4e",
+      "reason": "Changes add a drawing for another topic; the copied muscle cell drawing is unchanged."
     }
   }
 }

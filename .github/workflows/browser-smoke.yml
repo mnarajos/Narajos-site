@@ -103,6 +103,9 @@ jobs:
       - name: Check Key Stage 3 lesson layout, labels and control names
         if: matrix.course == 'learn'
         run: node scripts/check-ks3-language.mjs
+      - name: Check simulation footer and navigation contrast
+        if: matrix.course == 'learn'
+        run: node scripts/check-simulation-footer-contrast.mjs
       - name: Check contrast in device dark mode
         if: matrix.course == 'learn'
         run: node scripts/check-dark-mode.mjs
@@ -383,6 +386,8 @@ jobs:
         run: node scripts/check-cancer-tab.mjs
       - name: Test the polymerase chain reaction simulation
         run: node scripts/check-gene-technologies.mjs
+      - name: Test the barn owl model
+        run: node scripts/check-barn-owls.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Check the A-level CRAS profile is up to date
@@ -397,6 +402,10 @@ jobs:
         run: node scripts/check-muscle-contraction.mjs
       - name: Test synapse step-through simulation
         run: node scripts/check-synapse-simulation.mjs
+      - name: Test summation and inhibitory synapses simulation
+        run: node scripts/check-summation-simulation.mjs
+      - name: Test drug effects at a synapse simulation
+        run: node scripts/check-synapse-drugs-simulation.mjs
       - name: Check workbook sequencing and scoped recall
         run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation

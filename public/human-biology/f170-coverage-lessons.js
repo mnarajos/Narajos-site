@@ -212,7 +212,7 @@
       s: [
         ["i", "route", "The route of air", [
           "The function of the respiratory system is to bring oxygen into the body and to remove carbon dioxide. Air enters through the nose or mouth and passes down the trachea. The trachea divides into two bronchi, one to each lung. Each bronchus branches into smaller and smaller bronchioles, which end in tiny air sacs called alveoli. The millions of alveoli give a very large surface area for gas exchange. The right lung has three lobes and the left lung has two."],
-          [F(hb + "f171-bronchiole-alveoli.svg", 280, 350, "A simplified airway branches into smaller and smaller bronchioles, all one continuous air passage. A selected small branch leads to a cluster of alveoli, shown enlarged.", "Airways branch again and again and end in alveoli.")]],
+          [F(hb + "f171-airways-to-alveoli.svg", 300, 290, "A simplified airway branches from the trachea into two bronchi, then into smaller bronchioles that end in clusters of alveoli. Only a few branches and alveoli are drawn.", "Follow air from the trachea into each bronchus, through smaller bronchioles and into the alveoli (air sacs). Only a few of the many branches and air sacs are shown.")]],
         ["c", "order", "Which is the correct route for air entering the lungs?", "Trachea, bronchi, bronchioles, alveoli.",
           [["Trachea, bronchioles, bronchi, alveoli.", "The bronchi come before the smaller bronchioles."], ["Bronchi, trachea, alveoli, bronchioles.", "Air passes down the trachea first."], ["Trachea, alveoli, bronchi, bronchioles.", "The alveoli are at the end of the route."]],
           "The tubes get smaller along the route and end at the alveoli.", "Which tube is the widest?"],

@@ -20,7 +20,7 @@
  const absorption=figure('f174-glucose-absorption',320,'Glucose from the intestinal lumen crosses an epithelial lining into the blood. Impaired absorption can reduce this transfer even if glucose is available. Transport proteins are omitted.','Follow glucose from the intestinal lumen across the epithelial lining into blood. This schematic omits the transport proteins involved.');
  const journey=figure('f175-fertilisation-development',410,'A sperm and oocyte may meet in the oviduct. If fertilisation occurs, a zygote forms, divides during transport, becomes a blastocyst and may later implant in the uterine lining. The schematic is not to scale.','Follow the conditional sequence from fertilisation in an oviduct to a blastocyst that may implant in the uterus.');
  const hormones=figure('f175-fsh-lh',325,'FSH supports the growth of an ovarian follicle containing an oocyte. An LH surge normally triggers release of the secondary oocyte; the remaining follicle forms the corpus luteum.','Compare the developing follicle with the released oocyte. The LH surge normally triggers ovulation.');
- const gametes=figure('f175-oocyte-route',350,'A secondary oocyte is released from the ovary, passes toward the fimbriae and may be transported along the oviduct towards the uterus.','Locate the oviduct, where fertilisation usually occurs. Transport is assisted by cilia and contractions.');
+ const gametes={src:'/human-biology/f170-female-reproductive-anatomy.svg',width:480,height:290,compact:true,assessmentSensitive:true,alt:'Frontal section of the female reproductive system. An oviduct curves from each side of the uterus and ends in a fringed opening near an ovary. The uterus leads down through the cervix to the vagina.',caption:'Locate the oviduct, where fertilisation usually occurs. The oocyte enters at the fringed opening near the ovary; cilia and muscular contractions help move it towards the uterus.'};
  const ivf={...window.KeystoneHumanLessons['f175/a4'].teachingDiagram,assessmentSensitive:true};
  const obstruction=figure('f175-blocked-gamete-routes',315,'Schematic opposing sperm and oocyte routes are interrupted by an obstructed oviduct. In this fictional example both tubes are blocked. Gametes may still be produced but their chance of meeting is reduced.','Follow both gamete routes to the obstruction. The example represents blocked tubes, one possible cause of reduced fertility.');
  const placentaOrientation=window.KeystoneHumanLessons['f175/a2'].explainDiagrams[0][0];
@@ -41,8 +41,8 @@
  addModel('f174/a3',2,feedback);
  addExplain('f174/a4',bmiCalculation);
  addExplain('f175/a3',fertility);
- addModel('f175/a4',0,bypass);
- addModel('f175/a4',1,bypass);
+ // The IVF bypass and blocked-route drawings are kept in the repository but no longer shown (29 December 2026 figure check).
+ void bypass; void obstruction;
  window.KeystoneF174F175RecapFigures={
   'f174/a1/0':[nutrients], 'f174/a1/1':[iron],
   'f174/a3/1':[feedback], 'f174/a3/2':[feedback],
@@ -51,6 +51,6 @@
   'f175/a1/0':[gametes], 'f175/a1/1':[journey], 'f175/a1/2':[hormones],
   'f175/a2/0':[placentaOrientation,placentaMany,placentaVillus], 'f175/a2/1':[placentaOrientation,placentaMany,placentaVillus],
   'f175/a2/2':[figure('f175-ultrasound-echo',330,'A probe sends sound pulses into the body. Some sound reflects at a tissue boundary and returns as echoes. The scanner uses echoes to form an image.','Follow the sound pulse to the boundary and its echo back to the probe. The scanner uses returning echoes to create an image; the diagram is simplified.')],
-  'f175/a3/0':[obstruction], 'f175/a3/1':[{...window.KeystoneHumanLessons['f175/a3'].teachingDiagram,assessmentSensitive:true},fertility,obstruction], 'f175/a4/0':[ivf], 'f175/a4/1':[bypass], 'f175/a4/2':[ivf]
+  'f175/a3/0':[{...window.KeystoneHumanLessons['f175/a3'].teachingDiagram,assessmentSensitive:true}], 'f175/a3/1':[{...window.KeystoneHumanLessons['f175/a3'].teachingDiagram,assessmentSensitive:true},fertility], 'f175/a4/0':[ivf], 'f175/a4/1':[ivf], 'f175/a4/2':[ivf]
  };
 })();

@@ -110,7 +110,7 @@ var notes={
   },
   "f172": {
     "a1": {
-      "title": "Genetics foundations",
+      "title": "Genes and chromosomes",
       "lines": [
         "DNA carries genetic information. A gene is a DNA sequence that can contribute to a functional product.",
         "Alleles are versions of a gene. Typical human body cells have paired homologous chromosomes.",
@@ -327,6 +327,16 @@ function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed
 const focusedLessons={
  "f170/3.3.3.pregnancy":{area:"a3",section:"3.3.3",title:"How can later pregnancy affect different people?",practice:"3.3.3",lines:["Compare biological changes with individual circumstances."]},
  "f171/5.2.method": {area:"a5",section:"5.2",title:"Choosing a feasible research method",practice:"a5",lines:["Match the evidence collected to the question and the resources available."]},
+ "f172/a1.meiosis":{area:"a1",section:"a1",title:"Meiosis and variation",practice:"a1",lines:["Follow one pair of chromosomes through meiosis."]},
+ "f172/a1.mitosis":{area:"a1",section:"a1",title:"Comparing mitosis and meiosis",practice:"a1",lines:["Compare what the daughter cells receive."]},
+ "f172/a1.dna":{area:"a1",section:"a1",title:"DNA and making proteins",practice:"a1",lines:["Copying DNA, making proteins and protecting chromosome ends."]},
+ "f172/a1.expression":{area:"a1",section:"a1",title:"Gene expression",practice:"a1",lines:["Why cells with the same genes can differ."]},
+"f172/a3.types":{area:"a3",section:"a3",title:"Types of genetic test",practice:"a3",lines:["Compare tests in adults, before birth and in newborns."]},
+"f172/a3.counselling":{area:"a3",section:"a3",title:"Counselling, consent and privacy",practice:"a3",lines:["Explain how people are supported and their data protected."]},
+ "f172/a4.delivery":{area:"a4",section:"a4",title:"Delivering a gene therapy",practice:"a4",lines:["Compare vectors, places of treatment and types of cell."]},
+ "f172/a4.engineering":{area:"a4",section:"a4",title:"Genetic engineering and CRISPR",practice:"a4",lines:["Compare genetic engineering with gene therapy."]},
+ "f172/a2.patterns":{area:"a2",section:"a2",title:"Codominance, sex linkage and pedigrees",practice:"a2",lines:["Predict X-linked outcomes and read a family tree."]},
+ "f172/a2.mutations":{area:"a2",section:"a2",title:"Mutations and chromosome changes",practice:"a2",lines:["Describe mutations and read a karyotype."]},
  "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
@@ -336,6 +346,10 @@ const focusedLessons={
  "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
  "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
  "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
+ "f175/a1.cycle":{area:"a1",section:"a1",title:"The menstrual cycle and fertile window",practice:"a1",lines:["Link each hormone to what it does."]},
+ "f175/a1.fertilisation":{area:"a1",section:"a1",title:"Fertilisation and early development",practice:"a1",lines:["Follow the zygote to implantation."]},
+"f175/a3.investigations":{area:"a3",section:"a3",title:"Causes and tests for infertility",practice:"a3",lines:["Link common causes to the tests used."]},
+ "f175/a4.compare":{area:"a4",section:"a4",title:"Comparing IUI, IVF and ICSI",practice:"a4",lines:["Compare the methods and how clinics are regulated."]},
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
  "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
@@ -545,9 +559,9 @@ function practiceLabel(unit,id,topic){
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
-// Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
+// Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
 var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
-var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM};
+var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
@@ -787,8 +801,9 @@ function areaRows(unit,a,compact=false){
  if(!items.length)return "";
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
  const close=()=>{if(open){out+='</ul>';open=false;}};
+ let numbered="";
  items.forEach(item=>{
-  let label=item.num,title=item.title,sub=item.sub,head="";
+  let label=item.num,title=unit==="f172"&&item.id==="a1"?"Genes and chromosomes":item.title,sub=item.sub,head="";
   if(hasSpec){
    const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
    const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
@@ -812,6 +827,10 @@ function areaRows(unit,a,compact=false){
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
+  // A smaller lesson under a numbered row has no button of its own: that row's Revise includes its questions,
+  // and the lesson keeps its Revise tab.
+  if(!sub)numbered=/^\d+(?:\.\d+)*$/.test(item.id)&&more.targets.revise?item.id:"";
+  const revise=numbered&&item.id.startsWith(numbered+".")?"":more.targets.revise;
   if(compact){
    const prefix=sub?'Lesson':label;
    const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
@@ -819,14 +838,14 @@ function areaRows(unit,a,compact=false){
     (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
     (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
     more.extras.map(x=>hubRowIcon(x,title,true)).join('')+
-    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
+    (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
    return;
   }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
    (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
-   (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
+   (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
    '<p class="hub-row-icons">'+more.extras.map(x=>hubRowIcon(x,title,links)).join("")+'</p></li>';
  });
  close();
@@ -902,7 +921,7 @@ const recapFigureMap = {
  "f170/4.1.1/2": [nutritionRecap("f170-mesosome-artefact", "A conceptual bacterial membrane is shown before and after a possible alteration during chemical fixation. A membrane infolding is a possible preparation artefact; the drawing is not an actual observation and not every preparation causes it.", "Compare the membrane outlines: chemical fixation can create an infolding that was historically called a mesosome. This is a schematic possibility, not proof that all infoldings or preparations are artefacts.", 365)],
  "f175/2.1/1": [["f175/2.1", "explainDiagrams", 1]],
  "f170/3.3.1/2": [["f170/3.3.1", "explainPhotos", 0]],
- "f170/3.3.1/1": [nutritionRecap("f170-sperm-route", "A simplified pathway shows sperm from a testis moving into the epididymis, then along the vas deferens towards the urethra. The seminal vesicle and prostate add fluid to the route. The drawing is not a body section or to scale.", "Follow the sperm route from testis to epididymis and vas deferens. The labelled accessory glands contribute fluid; the simplified layout does not show anatomical positions.", 400)],
+ "f170/3.3.1/1": [nutritionRecap("f170-male-side-view", "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Follow sperm from the testis into the epididymis, along the vas deferens and out through the urethra. The seminal vesicle and the prostate add fluid. Simplified side view, not to scale; only one testis is shown.", 280)],
  "f170/3.1.2/2": [nutritionRecap("f170-glucose-testing-context", "A fasting period precedes one blood sample, providing a more standardised starting condition. A wearable sensor measures glucose in fluid beneath the skin and provides a trend over time; sensor readings can lag behind blood glucose.", "Compare the single fasting blood sample with the sensor trend. Fasting standardises recent food intake; interstitial-fluid readings can differ from or lag behind blood glucose.", 393)],
  "f171/1.2.1.tissues/1": [["f171/1.2.1.tissues", "explainDiagrams", 1]],
  "f171/1.2.1.tissues/2": [["f171/1.2.1.tissues", "explainDiagrams", 2]],
@@ -1187,7 +1206,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   render('<div class="k-wrap k-catchup-concept" data-unit="'+esc(unit)+'">'+breadcrumb+'<h1>'+esc(topic)+'</h1>'+routes+holding+'</div>');
   return;
  }
- if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
+ if(scope!==id&&!focus&&unit!=="f170"&&!/^lesson-/.test(scope||""))label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
  var related=relatedLinks(unit,id,origin,practice,label,resume);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
  var learningContext=unit.toUpperCase()+" · Learn";

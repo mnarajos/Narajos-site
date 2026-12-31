@@ -15,6 +15,23 @@
 "use strict";
 var BY4="https://creativecommons.org/licenses/by/4.0/",SA4="https://creativecommons.org/licenses/by-sa/4.0/",SA3="https://creativecommons.org/licenses/by-sa/3.0/",COMMONS="https://commons.wikimedia.org/wiki/File:";
 var PHOTOS={
+ cavestone:["/assets/own-photos/stalactite-in-cave.webp",720,742,"A long, pale, ridged column of rock hanging from the roof of a lit cave.","own"],
+ oilvinegar:["/assets/own-photos/oil-and-vinegar-layers.webp",394,786,"A stoppered glass bottle. A pale yellow layer floats on a dark brown layer, with a sharp line between them.","own"],
+ wrapped:["/assets/own-photos/broccoli-in-plastic-film.webp",615,563,"A head of broccoli wrapped tightly in clear film.","own"],
+ beeflower:["/assets/own-photos/insect-on-orange-flower.webp",720,1024,"A small striped insect on the centre of a large orange flower.","own"],
+ spines:["/assets/own-photos/potted-cactus-with-spines.webp",960,960,"A ribbed green plant in a pot, covered in rows of long pale spines.","own"],
+ humidity:["/assets/own-photos/thermometer-and-humidity-meter.webp",980,960,"A round digital meter. It reads 22.1 degrees Celsius and 67 percent.","own"],
+ twofields:["/assets/own-photos/one-crop-and-many-species.webp",1280,842,"Two pictures. A is a field of one purple crop in rows. B is a patch with many kinds of wild flower and grass.","own"],
+ threebugs:["/assets/own-photos/harlequin-ladybirds-three-patterns.webp",1216,400,"Three orange ladybirds. One has no spots, one has a few small spots and one has many large spots.","own"],
+ lamplit:["/assets/own-photos/seedlings-under-purple-lamp.webp",960,1280,"Small green seedlings in a tray of dark compost, lit by purple light.","own"],
+ shore:["/assets/own-photos/rocky-shore-to-sea.webp",1280,960,"A wide, flat shore of dark, pitted rock that slopes gently away to the sea.","own"],
+ striders:["/assets/own-photos/water-striders-on-pond.webp",908,1280,"More than twenty long-legged insects standing on the surface of green water.","own"],
+ gulletcut:["/assets/own-photos/trachea-and-oesophagus-section.webp",960,1280,"Light micrograph of stained tissue. A marks a curved purple band, B marks a folded lining and C marks a thick pink outer wall.","own"],
+ lungcut:["/assets/own-photos/lung-section-vessel-bronchiole.webp",960,1280,"Light micrograph of stained tissue with many small white spaces. A marks a wide tube filled with red material. B marks a white tube with a folded lining.","own"],
+ cordstitch:["/assets/own-photos/tendon-stitched-practice.webp",720,480,"A pale, shiny cord of tissue in an animal limb, held together at one point by dark stitches.","own"],
+ bluemould:["/assets/own-photos/mould-hyphae-and-spores.webp",864,704,"A blue-stained mould. Thin branching threads carry clusters of small round dots.","own"],
+ hearttrace:["/assets/own-photos/ecg-printout-two-traces.webp",1280,295,"Two traces on squared paper. Each repeats the same pattern of peaks at regular intervals.","own"],
+ ringcells:["/assets/own-photos/blood-film-malaria.webp",960,1280,"Stained blood film. Some of the round pink cells have small purple rings or dots inside them.","own"],
  lettuce:["/assets/micrographs/wellcome-lettuce-stoma-sem.webp",640,431,"Electron micrograph of a leaf surface. An oval opening lies between two curved cells.",["Open stoma on a lettuce leaf, Wellcome Collection","https://wellcomecollection.org/works/fdcy7brg","Debbie Marshall","CC BY 4.0",BY4,"resized, WebP"]],
  leafsurface:["/assets/own-photos/stomata-two-on-leaf-surface.webp",960,508,"Light microscope view of a leaf surface. Two small ovals, each with a thin slit in the middle, lie between dark bands.","own"],
  hermit:["/assets/own-photos/hermit-crab-and-empty-shell.webp",270,270,"A small dried crab next to an empty, coiled sea snail shell.","own"],
@@ -301,7 +318,16 @@ var CARDS={
   {key:"competition",deck:"b7",clue:"Nettles, brambles and other plants are growing close together here. They all need light, space, water and mineral ions from the soil. What is this interaction called?",answer:"Competition",also:["interspecific competition", "competing"],photos:["mixedplants"]},
   {key:"space",deck:"b7",clue:"These small animals, called barnacles, cover almost every part of the rocks. Each one needs a place to attach itself. What resource are they competing with each other for?",answer:"Space",also:["a space", "space to attach", "room"],photos:["barnacles"]},
   {key:"primcons",deck:"b7",clue:"This bull is eating grass, which is a producer. In a food chain, what name is given to an animal that eats producers?",answer:"Primary consumer",also:["a primary consumer", "primary consumers", "herbivore"],photos:["bull"]},
-  {key:"trachea",deck:"b2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]}
+  {key:"trachea",deck:"b2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]},
+  {key:"compound",deck:"c1",clue:"This stalactite is mostly calcium carbonate, which has atoms of three elements chemically joined in fixed proportions. What type of substance is it?",answer:"Compound",also:["a compound", "compounds"],photos:["cavestone"]},
+  {key:"mixture",deck:"c1",clue:"The oil and vinegar in this bottle are not chemically combined, so they can be separated by physical processes. What are they an example of?",answer:"Mixture",also:["a mixture", "mixtures"],photos:["oilvinegar"]},
+  {key:"polymer",deck:"c2",clue:"This plastic film is made of very large molecules. The atoms in each long chain are joined by strong covalent bonds. What are these molecules called?",answer:"Polymers",also:["polymer", "a polymer"],photos:["wrapped"]},
+  {key:"interdep",deck:"b7",clue:"The insect gets food from the flower, and it may carry pollen to another flower. What is it called when species depend on each other like this?",answer:"Interdependence",also:["interdependent"],photos:["beeflower"]},
+  {key:"adapt",deck:"b7",clue:"The spines on this cactus reduce water loss, so it can survive in dry conditions. What are features like this called?",answer:"Adaptations",also:["adaptation", "an adaptation", "structural adaptation", "structural adaptations"],photos:["spines"]},
+  {key:"abiotic",deck:"b7",clue:"This meter measures temperature and moisture in the air. They are non-living factors that can affect a community. What type of factor are they?",answer:"Abiotic",also:["abiotic factors", "abiotic factor"],photos:["humidity"]},
+  {key:"biodivers",deck:"b7",clue:"There is only one crop in A, but there are many different species in B. What is the variety of all the species in an ecosystem called?",answer:"Biodiversity",also:[],photos:["twofields"]},
+  {key:"variation",deck:"b6",clue:"These ladybirds belong to the same species, but they do not look the same. What are the differences between individuals in a population called?",answer:"Variation",also:["phenotypic variation"],photos:["threebugs"]},
+  {key:"limiting",deck:"b4",clue:"Brighter light can make these seedlings photosynthesise faster if a shortage of light is slowing the rate. What is light called in this case?",answer:"Limiting factor",also:["a limiting factor", "the limiting factor", "limiting"],photos:["lamplit"]}
  ],
  alevel:[
   {key:"mitochond",deck:"a2",clue:"The long organelle across the centre has a folded inner membrane and is the site of aerobic respiration. What is it called?",answer:"mitochondrion",also:["mitochondria"],photos:["folds"]},
@@ -355,7 +381,12 @@ var CARDS={
   {key:"phenotype",deck:"a7",clue:"These geese are the same species but have different colours. Their genotypes, interacting with the environment, produce this. What is an observable characteristic like this called?",answer:"phenotype",also:["phenotypes"],photos:["geese"]},
   {key:"tumour",deck:"a8",clue:"These breast cancer cells divided by mitosis at an uncontrolled rate and formed rounded masses. What is a mass of abnormal cells like this called?",answer:"tumour",also:["tumor", "a tumour", "tumours"],photos:["spheres"]},
   {key:"pluripotent",deck:"a8",clue:"These cells from an early mouse embryo can form every type of body cell, but not the placenta. What word describes stem cells like these?",answer:"pluripotent",also:["pluripotent stem cells"],photos:["colony"]},
-  {key:"prophase",deck:"a2",clue:"In the nucleus at the centre, the chromosomes are condensing and becoming visible as threads. Which stage of mitosis is this?",answer:"prophase",also:[],photos:["coiled"]}
+  {key:"prophase",deck:"a2",clue:"In the nucleus at the centre, the chromosomes are condensing and becoming visible as threads. Which stage of mitosis is this?",answer:"prophase",also:[],photos:["coiled"]},
+  {key:"hydrophob",deck:"a1",clue:"Oil does not mix with the water in vinegar, because the fatty acid chains of triglycerides repel water. What word describes these chains?",answer:"hydrophobic",also:["non-polar"],photos:["oilvinegar"]},
+  {key:"epithelium",deck:"a2",clue:"The folded lining at B is a sheet of cells that covers the inner surface of the oesophagus. What type of tissue is it?",answer:"epithelium",also:["epithelial tissue", "epithelial"],photos:["gulletcut"]},
+  {key:"bronchiole",deck:"a3",clue:"The tube at B is narrower than a bronchus and carries air towards the alveoli. What is it called?",answer:"bronchiole",also:["bronchioles", "a bronchiole"],photos:["lungcut"]},
+  {key:"transect",deck:"a7",clue:"Conditions change from the top of this shore to the sea, so quadrats are placed at regular intervals along a line. What is the line called?",answer:"transect",also:["a transect", "line transect", "belt transect"],photos:["shore"]},
+  {key:"population",deck:"a7",clue:"These water striders live on the same pond. What name is given to all the organisms of one species in a habitat?",answer:"population",also:["a population"],photos:["striders"]}
  ],
  human:[
   {key:"redblood",deck:"1.1.1",clue:"These cells have no nucleus and carry oxygen around the body. What type of blood cell are they?",answer:"Red blood cells",also:["red blood cell","red cell","red cells","erythrocyte","erythrocytes"],photos:["discs"]},
@@ -396,7 +427,12 @@ var CARDS={
   {key:"mri",deck:"f171-4.2.1",clue:"A strong magnetic field and radio waves were used to make this image. No ionising radiation is needed. What is this type of scan called?",answer:"MRI",also:["MRI scan", "magnetic resonance imaging"],photos:["headscan"]},
   {key:"cerebellum",deck:"3.2.2",clue:"This tissue is from the part of the brain that controls balance and coordinates movement. The large yellow cells are neurones. What is this part called?",answer:"Cerebellum",also:["the cerebellum"],photos:["yellowcells"]},
   {key:"trachea",deck:"2.1.2",clue:"Air passes through this wide tube on its way to the bronchi. The curved, blue-grey band is a ring of cartilage, which keeps the tube open. What is the tube called?",answer:"Trachea",also:["the trachea", "windpipe"],photos:["paleband"]},
-  {key:"prophase",deck:"1.1.5",clue:"In the nucleus at the centre, the chromosomes are becoming shorter and thicker, so they can be seen. Which stage of mitosis is this?",answer:"Prophase",also:[],photos:["coiled"]}
+  {key:"prophase",deck:"1.1.5",clue:"In the nucleus at the centre, the chromosomes are becoming shorter and thicker, so they can be seen. Which stage of mitosis is this?",answer:"Prophase",also:[],photos:["coiled"]},
+  {key:"tendon",deck:"2.1.2",clue:"This pale cord joins muscle to bone. It was cut and stitched, so that a medical student could practise the repair. What is this structure called?",answer:"Tendon",also:["a tendon", "tendons"],photos:["cordstitch"]},
+  {key:"cartilage",deck:"1.2.2",clue:"The band at A is a firm but flexible connective tissue. It helps to keep the trachea open. What is it called?",answer:"Cartilage",also:[],photos:["gulletcut"]},
+  {key:"ecgtest",deck:"2.2.3",clue:"Electrodes on the skin recorded the electrical activity of a heart as these traces. What is this test called?",answer:"ECG",also:["electrocardiogram"],photos:["hearttrace"]},
+  {key:"hyphae",deck:"4.1.2",clue:"The thin, branching threads of this mould release enzymes and absorb food. What are the threads called?",answer:"Hyphae",also:["hypha"],photos:["bluemould"]},
+  {key:"malaria",deck:"f171-1.2.2",clue:"Some of these red blood cells contain a protozoan parasite that mosquitoes pass from person to person. Which disease does it cause?",answer:"Malaria",also:[],photos:["ringcells"]}
  ]
 };
 function cards(course){

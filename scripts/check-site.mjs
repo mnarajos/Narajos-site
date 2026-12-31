@@ -99,7 +99,7 @@ const required=[
  "teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html","teaching-for-lasting-learning/index.html"
 ];
 for(const p of required)requireTrue(existsSync(path.join(root,p)),"Missing public page: "+p);
-const simSlugs=["enzyme-kinetics","enzyme-inhibition","cell-fractionation","eye","molecular-biology","gene-expression-mutation","gene-technologies","bioenergetics","cardiac-cycle"];
+const simSlugs=["enzyme-kinetics","enzyme-inhibition","cell-fractionation","eye","molecular-biology","gene-expression-mutation","gene-technologies","bioenergetics","cardiac-cycle","barn-owls","lac-operon","mitosis-apoptosis","gene-control"];
 for(const slug of simSlugs)requireTrue(existsSync(path.join(root,"teaching/simulations",slug,"index.html")),"Missing simulation: "+slug);
 requireTrue(existsSync(path.join(root, "favicon.svg")) && /<svg\b/.test(read("favicon.svg")), "Missing Narajos SVG favicon");
 requireTrue(pngSize("apple-touch-icon.png") === "180x180", "Expected a 180×180 PNG Apple touch icon");
@@ -218,12 +218,12 @@ requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools mu
 const simulated=read("teaching/simulations/index.html");
 const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
 const simulationDestinations=[
- "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
- "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/water-potential/",
- "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
+ "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
+ "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/",
+ "/teaching/simulations/cardiac-cycle/?board=ocr", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
- "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+ "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);

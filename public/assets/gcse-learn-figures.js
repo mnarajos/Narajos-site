@@ -277,7 +277,13 @@ export function statesDensity() {
 }
 
 // The names of the changes of state. Heating runs along the top, cooling along the bottom.
-export function stateChanges() {
+// The chemistry lesson leaves out sublimating, so the top arrow is dropped and the drawing moves up.
+export function chemistryStateChanges() {
+  return stateChanges(false);
+}
+
+export function stateChanges(sublimation = true) {
+  const top = sublimation === false ? 50 : 0;
   const HOT = "#b4540a", COLD = "#2f6db0";
   const word = (x, y, value) => lab(x, y, value).replace('font-size="17"', 'font-size="19"');
   const mini = (x, balls) => `<rect x="${x}" y="112" width="62" height="56" rx="4" fill="${BOXFILL}" stroke="${BOXEDGE}" stroke-width="2"/>${balls.map(([a, b]) => ball([x + a, 112 + b])).join("")}`;
@@ -285,18 +291,21 @@ export function stateChanges() {
   const solid = [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => [11 + c * 13, 9 + r * 12.8]));
   const liquid = [[9, 47], [22, 48], [35, 46], [48, 48], [14, 35], [28, 34], [41, 35], [53, 34], [9, 22], [22, 21], [36, 22], [50, 21], [29, 9]];
   const gas = [[12, 12], [46, 10], [30, 30], [52, 44], [11, 46]];
+  const over = `
+      <path d="M22 108V44Q22 34 34 34H286Q298 34 298 44V96" fill="none" stroke="${HOT}" stroke-width="2.6"/><path d="M298 108L291 94H305Z" fill="${HOT}"/>
+      ${word(160, 26, "Sublimating")}`;
   return picture("The names of the changes of state",
-    diagram("Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, and a long arrow from solid to gas is sublimating. Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.", `
+    diagram(`Boxes of particles for a solid, a liquid and a gas in a row. Orange arrows along the top show heating: solid to liquid is melting, liquid to gas is boiling or evaporating, ${top ? "" : "and a long arrow from solid to gas is sublimating. "}Blue arrows along the bottom show cooling: gas to liquid is condensing and liquid to solid is freezing.`, `
+      <g transform="translate(0 ${-top})">
       ${mini(4, solid)}${mini(129, liquid)}${mini(254, gas)}
       ${word(35, 190, "Solid")}${word(160, 190, "Liquid")}${word(285, 190, "Gas")}
-      <path d="M22 108V44Q22 34 34 34H286Q298 34 298 44V96" fill="none" stroke="${HOT}" stroke-width="2.6"/><path d="M298 108L291 94H305Z" fill="${HOT}"/>
-      ${word(160, 26, "Sublimating")}
+      ${top ? "" : over}
       ${arc(52, 142, 108, -13, HOT)}${arc(178, 268, 108, -13, HOT)}
       ${word(96, 78, "Melting")}${word(222, 78, "Boiling")}
       ${arc(268, 178, 198, 13, COLD)}${arc(142, 52, 198, 13, COLD)}
       ${word(226, 244, "Condensing")}${word(94, 244, "Freezing")}
-      `, 320, 254),
-    "Orange arrows show heating. Blue arrows show cooling. A liquid can also evaporate at a temperature below its boiling point.");
+      </g>`, 320, 254 - top),
+    "Orange arrows show heating. Blue arrows show cooling. " + (top ? "Boiling happens at the boiling point, with bubbles of gas forming all through the liquid. Evaporation happens only at the surface, and can happen below the boiling point." : "A liquid can also evaporate at a temperature below its boiling point."));
 }
 
 // Heating ice until it is warm water: kinetic energy rises on the slopes, potential energy on the flat part.
@@ -1736,15 +1745,31 @@ export function outputOverTwoDays() {
 export const gcseLearnFigures = {
   "p2-static": {after: 0, build: chargingByRubbing},
   "p3-pressuregas": {after: 1, build: gasVolume},
-  "p4-fission": {after: 0, build: fissionDiagram},
+  "p4-fission": [
+    {after: 0, build: fissionDiagram},
+    {after: 2, id: "sun-setting-red", title: "The Sun",
+      note: "The Sun is powered by nuclear fusion. Hydrogen nuclei join to make helium nuclei, and energy is released. The Sun looks red here only because it is low in the sky."}
+  ],
   "p5-levers": {after: 0, build: leverDiagram},
-  "p5-fluidpressure": {after: 2, build: upthrustDiagram},
+  "p5-fluidpressure": [
+    {after: 2, build: upthrustDiagram},
+    {after: 2, id: "outrigger-boats-floating", title: "Boats floating on the sea",
+      note: "Each boat floats because the upthrust from the water equals its weight. When more people get on, the boat sinks a little lower. The upthrust increases until it equals the new weight."}
+  ],
   "p5-atmosphere": {after: 2, build: atmosphereColumn},
   "p5-terminalgraphs": {after: 2, build: skydiverStages},
-  "p6-reflection": {after: 1, build: reflectionRays},
+  "p6-reflection": [
+    {after: 1, build: reflectionRays},
+    {after: 2, id: "calm-and-rippled-water", title: "Smooth and rough surfaces",
+      note: "A: calm water is smooth, so it reflects light evenly and you can see a clear image of the trees. B: rippled water reflects light in many directions, so there is no clear image."}
+  ],
   "p6-sound": {after: 1, build: earParts},
   "p6-detection": {after: 1, build: echoSounding},
-  "p7-devices": {after: 0, build: relayCircuit},
+  "p7-devices": [
+    {after: 0, build: relayCircuit},
+    {after: 2, id: "circuit-breakers-fuse-box", title: "Circuit breakers in a home",
+      note: "Each of the five small black switches is a circuit breaker for one circuit. If the current is too large, the switch opens and the current stops. It can be reset when the fault has been fixed."}
+  ],
   "p7-loudspeakers": {after: 1, build: loudspeakerParts},
   "p7-generator": {after: 0, build: inducedPd},
   "p7-transformers": {after: 1, build: transformerCore},
@@ -1757,38 +1782,74 @@ export const gcseLearnFigures = {
   "c7-addpoly": {after: 2, build: additionPolymer},
   "c7-condpoly": {after: 1, build: condensationPolymer},
   "c7-amino": {after: 0, build: aminoAcid},
-  "c7-acids": {after: 0, build: acidFormulae},
-  "c8-ions": {after: 0, build: flameColours},
+  "c7-acids": [
+    {after: 0, build: acidFormulae},
+    {after: 0, id: "vinegar-bottle", title: "A carboxylic acid in the kitchen",
+      note: "Vinegar is mostly water with some ethanoic acid dissolved in it. The ethanoic acid gives vinegar its sharp taste and smell."}
+  ],
+  "c8-ions": [
+    {after: 0, build: flameColours},
+    {after: 0, id: "fireworks-red-and-white", title: "Colours in fireworks",
+      note: "Fireworks contain metal compounds. When they are heated, different metal ions give different colours. A flame test uses the same idea to identify a metal ion."}
+  ],
   "c8-instrumental": {after: 2, build: lineSpectra},
   "c10-materials": {after: 1, build: polymerChains},
   "c10-npk": {after: 2, build: phosphateRock},
   "b5-bodytemp": {after: 2, build: skinTemperature},
   "b5-kidneyfail": {after: 0, build: dialysisMembrane},
-  "b5-plantuses": {after: 1, build: etheneRipening},
-  "b7-biomass": {after: 1, build: biomassLosses},
-  "b7-sustainfood": {after: 0, build: meshSize},
+  "b5-plantuses": [
+    {after: 1, build: etheneRipening},
+    {after: 1, id: "green-bananas-on-plant", title: "Unripe bananas on the plant",
+      note: "These bananas are still green and hard. Bananas for shops are picked like this, so that they are not damaged during transport. Ethene then ripens them just before they are sold."}
+  ],
+  "b7-biomass": [
+    {after: 0, id: "sheep-grazing-hillside", title: "Sheep eating plants",
+      note: "Only about 10% of the biomass in plants is passed to the animals that eat them, such as these sheep. The next section explains where the rest goes."},
+    {after: 1, build: biomassLosses}
+  ],
+  "b7-sustainfood": [
+    {after: 0, build: meshSize},
+    {after: 0, id: "salmon-pack-sustainable-label", title: "A label on a pack of wild salmon",
+      note: "MSC stands for Marine Stewardship Council. Its standard is for fishing that leaves enough fish to breed. Labels like this help shoppers to choose sustainable fish."}
+  ],
   "p6-lenses": {after: 2, build: convexLens},
   "p5-moments": {after: 1, build: seesawMoments},
   "c10-haber": {after: 1, build: haberLoop},
-  "b7-trophic": {after: 2, build: biomassPyramid},
+  "b7-trophic": [
+    {after: 1, id: "fungi-on-dark-ground", title: "Fungi growing from dead material",
+      note: "The parts that you can see are only part of each fungus. Below them, thin threads secrete enzymes into dead material and absorb the small soluble molecules."},
+    {after: 2, build: biomassPyramid}
+  ],
   "b3-monoclonal": {after: 1, build: hybridomaSteps},
   "b1-culture": {after: 1, build: inhibitionPlate},
   "b5-brain": {after: 1, build: brainRegions},
   "b5-sight": {after: 1, build: sightCorrection},
   "p8-solar": {after: 0, build: solarSystem},
   "p8-stars": {after: 1, build: starLifeCycle},
-  "p8-orbits": {after: 2, build: circularOrbit},
+  "p8-orbits": [
+    {after: 1, id: "moon-in-dark-sky", title: "A natural satellite",
+      note: "The Moon orbits the Earth, so it is a natural satellite. It does not make its own light. We see it because it reflects light from the Sun."},
+    {after: 2, build: circularOrbit}
+  ],
   "p8-redshift": {after: 1, build: redShiftSpectra},
-  "c1-transition": {after: 1, build: transitionCompare},
+  "c1-transition": [
+    {after: 1, build: transitionCompare},
+    {after: 3, id: "bronze-statue-green-layer", title: "A green layer on a bronze statue",
+      note: "This statue of the Roman emperor Constantine is outside York Minster. It is made of bronze, which is mostly copper. Copper metal is orange-brown. The green layer on the surface is made of copper compounds."}
+  ],
   "b5-eye": [
     {after: 0, build: eyeSection},
+    {after: 0, id: "pig-eye-front", title: "The front of a pig's eye",
+      note: "People who are learning about the eye can study animal eyes like this one. The clear cornea covers the dark iris and pupil. It has become slightly cloudy because the animal is no longer alive."},
     {after: 3, build: eyeAccommodation}
   ],
   "b1-diffusion": {after: 0, build: diffusionSpreading},
   "c5-bonds": {after: 2, build: bondEnergyLevels},
   "b2-digestion": [
     {after: 2, build: digestionOrgans},
-    {after: 3, build: bileDroplets}
+    {after: 3, build: bileDroplets},
+    {after: 4, id: "intestine-stitched-practice", title: "An intestine and its blood vessels",
+      note: "This piece of animal intestine has been stitched because it was used to practise surgery. Medical students and doctors practise joining tissue like this before they treat patients. The thin lines that fan out are blood vessels. In a living animal, blood carries absorbed food away from the intestine."}
   ]
 };
 

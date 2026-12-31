@@ -5,6 +5,7 @@ import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
 import { ks3TakeHomeBox } from "./ks3-take-home.js";
 import { scienceParagraph } from "./ks3-words.js";
+import { lessonParagraphs } from "./gcse-equations.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
 import { addKS3Journey } from "./school-catchup-ks3.js";
@@ -173,6 +174,13 @@ function renderIllustration(id) {
 }
 
 // Map explanations to the existing evidence that actually shows the idea.
+// Lessons that teach an equation show it on a card after the paragraph with this index.
+const ks3Equations = {
+  "work-done": {1: "ks3work"},
+  "journey-speed": {0: "ks3speed"},
+  "balanced-moments": {0: "ks3moment"}
+};
+
 // A model shown elsewhere on the page is not a substitute for a nearby figure.
 function explanationVisual(lesson, index) {
   if (lesson.id === "fair-tests") {
@@ -562,6 +570,8 @@ function renderLesson(lesson, year, index) {
     }[lesson.id];
     if (headings?.[index]) explanation.append(element("h3", headings[index]));
     explanation.append(scienceParagraph(text));
+    const equation = Object.hasOwn(ks3Equations, lesson.id) && ks3Equations[lesson.id][index];
+    if (equation) explanation.append(...lessonParagraphs("[[equation:" + equation + "]]"));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
     const realPhoto = ks3Photo(lesson.id, index);

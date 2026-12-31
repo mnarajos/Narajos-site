@@ -1,17 +1,20 @@
 // Photographs for the written GCSE Learn pages. Each entry names a photo registered in catchup-photos.js and the part it follows.
 // The lesson text must refer to the photo, and the note must claim only what the photo shows.
-import { antibodySpecific, outputOverTwoDays, phagocytosisStages } from "./gcse-learn-figures.js";
+import { alphaScattering, aluminiumCell, rfDistances, sodiumShells, strongWeakAcid, twoAtomModels, catalystProfile, chainLengthTrends, firstAlkanes, greenhouseEffect, polymerForces, potableSteps, rustingTubes, crackingMolecules, ionicTransfer, threeBonds, weakForces, concentrationBeakers, gasVolumes, limitingParticles, massByRatio, moleRoutes, solutionMoles, concentrationCollisions, equilibriumRates, pressureEquilibrium, rateGraph, surfaceAreaCubes } from "./gcse-learn-chemistry-drawings.js";
+import { antibodySpecific, outputOverTwoDays, phagocytosisStages, solarSystem } from "./gcse-learn-figures.js";
 import { bloodVesselSections, coronaryNarrowed, doubleCirculation, extractionByReactivity, heartSection, heatingWaterAluminium, oxygenToCarbon, resistorsTwoWays, specificHeatApparatus, thermistorLdrGraphs, wireLengthGraph } from "./gcse-learn-figures.js";
 import { alloyLayers, diamondStructure, graphiteLayers, groupOneShells, measureCellImage, metalStructure, plantCellLabelled, sodiumChlorideDotCross } from "./gcse-learn-figures.js";
-import { ionBallStick, ionCountModel, agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
+import { chemistryStateChanges, ionBallStick, ionCountModel, agarCubes, alphaEquation, animalCellLabelled, aqueousRules, atomLithium, balancedMagnesium, ballStores, breedingLargerFlowers, cellCycleThree, chlorineIsotopes, coilForces, contraceptionSites, controlSystem, distanceTimeThree, endocrineGlands, exoEndoCups, formulaMassSum, fractionatingColumn, heatingIce, hydrogenChlorideDotCross, ionAttraction, ionChargeSteps, ionLattice, irradiationContamination, ivThreeGraphs, leafTissues, limitingOneLine, limitingTwoLines, malariaVector, mendeleevGaps, mosaicLeaf, motorEnergyFlow, muscleCell, neutralisationGraph, openSealedFlask, osmosisMassGraph, osmosisMembrane, pathogenDamage, penetrationThree, photosynthesisInOut, placeboCapsules, reactivityLadder, resistantStrain, respirationCompare, saltNames, saltThreeStages, sameCurrentLoop, selectionSteps, seriesParallelCompare, sexPunnettSquare, stateChanges, statesDensity, vapourGradient, voltmeterParallel } from "./gcse-learn-figures.js";
 import { antibodyTwoResponses, directAlternating, energyUsefulWasted, enzymeTemperatureCurve, flemingDirections, gasCollisions, glucoseAfterMeal, halfLifeGraph, heartRateExercise, heatingTwoFlats, iodineSpottingTile, leadBromideCell, menstrualHormoneRoles, nationalGridFlow, powerTwoMotors, profileEndothermic, profileExothermic, punnettHeterozygous, threeCoreCable, velocityTimeThree } from "./gcse-learn-figures.js";
-import { alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
-import { addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
+import { glucoseIntoCells, alveolusCapillary, bacterialCell, carbonCycle, enzymeDenatured, insulinGeneTransfer, meiosisStages, plantTransport, reflexArc, rootHairIons, synapseChemical, thyroxineFeedback } from "./gcse-learn-biology-drawings.js";
+import { barMagnetField, solenoidField, wireField, addingForces, carFreeBody, emSpectrum, fallingForces, leslieCube, pushWall, refractionBlock, resolveForce, skydiverGraph, springGraph, stoppingBars, trolleyCollision, waveMeasurements, waveSpeed, waveTypes, weightEarthMoon, workDoneBox, accelerationGraph, balancedMotion, forceAndMass, distanceTimeGraph, rulerDrop, vectorArrows, trolleySetup, emHarm, emUses, rippleTank, stringWaves } from "./gcse-learn-physics-drawings.js";
 import { stoppingGraph, stoppingTypicalBars } from "./gcse-learn-physics-triple-drawings.js";
 
 // An entry with "build" is a drawn figure placed among a lesson's photographs.
 import { gcseLearnFigures } from "./gcse-learn-figures.js";
 export const gcseLearnPhotos = {
+  "c1-atoms": {after: 1, id: "stalactite-in-cave", title: "A compound in a cave",
+      note: "The rock hanging from the roof of this cave is a stalactite. It is mostly calcium carbonate, CaCO₃. This compound always has one calcium atom for every carbon atom and every three oxygen atoms."},
   "b5-bodytemp": [{after: 1, animation: "own-thermal-imaging-camera"}, ...[].concat(gcseLearnFigures["b5-bodytemp"])],
   "p5-stopgraphs": [{after: 0, build: stoppingTypicalBars}, {after: 2, build: stoppingGraph}],
   "p1-insulators": [
@@ -169,6 +172,7 @@ export const gcseLearnPhotos = {
   "b5-glucose": [
     {after: 0, id: "blood-glucose-meter-reading", title: "Measuring the blood glucose concentration",
       note: "A drop of blood is put on a test strip. The meter measures the glucose concentration of the blood. This reading is 5.3 mmol/l."},
+    {after: 1, build: glucoseIntoCells},
     {after: 2, build: glucoseAfterMeal}
   ],
   "b5-repro": [
@@ -200,7 +204,9 @@ export const gcseLearnPhotos = {
   "p1-power": [
     {after: 1, id: "filament-lamp-60-watt", title: "The power of a lamp",
       note: "The marking on the glass includes 230 V and 60 W. So the power of this lamp is 60 W."},
-    {after: 3, build: powerTwoMotors}
+    {after: 3, build: powerTwoMotors},
+    {after: 5, id: "bay-with-height-labels", title: "Two heights above sea level",
+      note: "The labels show the height of the beach and of the cliff-top path. The heights are example values for these questions."}
   ],
   "p2-mains": [
     {after: 0, build: directAlternating},
@@ -247,6 +253,8 @@ export const gcseLearnPhotos = {
   ],
   "b2-lungs": [
     {after: 1, build: alveolusCapillary},
+    {after: 2, id: "lung-stitched-practice", title: "Lung tissue used to practise surgery",
+      note: "This is part of an animal lung that was used to practise surgery. An edge of the lung has been closed with staples and blue stitches. The metal tool puts in the staples. Medical students and doctors practise like this before they operate on patients. Lung tissue is soft and spongy because it contains millions of alveoli."},
     {after: 4, id: "emphysema-lung-sem", title: "Lung tissue damaged by emphysema",
       note: "Lung tissue seen with a scanning electron microscope. The walls between the alveoli have broken down and left large spaces. So the surface area for gas exchange is smaller."}
   ],
@@ -337,7 +345,9 @@ export const gcseLearnPhotos = {
   "b1-pro": [
     {after: 1, build: bacterialCell},
     {after: 1, id: "e-coli-sem", title: "A prokaryote: E. coli bacteria",
-    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."}
+    note: "Each rod is one bacterial cell. The scale bar at the bottom is 2 micrometres, so these cells are very small."},
+    {after: 2, id: "cheek-cell-with-bacteria", title: "Comparing sizes",
+      note: "A is the nucleus of a human cheek cell. B marks some bacteria from the mouth. Each bacterium is far smaller than the cheek cell, and is not much bigger than a dot at this magnification."}
   ],
   "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
@@ -364,10 +374,19 @@ export const gcseLearnPhotos = {
   ],
   "p5-newton3": {after: 1, id: "space-shuttle-lift-off", title: "A rocket lifting off",
     note: "The rocket engines push hot gases downwards. The gases push the rocket upwards with a force of the same size."},
-  "p1-gpe": {after: 0, id: "woodland-waterfall", title: "Water at the top of a waterfall",
-    note: "Water at the top of the waterfall is higher, so it has more gravitational potential energy than the same mass of water at the bottom."},
-  "p6-infrared": {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
+  "p1-gpe": [{after: 0, id: "person-on-stone-columns", title: "Standing higher up",
+    note: "At the top of these stone columns, he has more energy in his gravitational potential store than he had at the bottom."},
+    {after: 1, id: "staircase-from-above", title: "The height of a staircase",
+      note: "To find the energy gained by climbing these stairs, use the vertical height from the bottom to the top. Do not use the distance along the stairs."},
+    {after: 3, id: "stairs-climbed-in-a-week", title: "Flights of stairs climbed in one week",
+      note: "A phone counted these flights of stairs. The bar for Saturday shows 109 flights."}
+  ],
+  "p6-infrared": [
+    {after: 0, id: "toaster-elements-glowing", title: "Hot elements in a toaster",
     note: "The heating elements in this toaster are hot enough to glow. They also emit infrared radiation, which we cannot see. It heats the bread."},
+    {after: 0, id: "thermal-camera-screen-neck", title: "A thermal camera picture",
+      note: "A thermal camera detects the infrared radiation that skin emits and shows it as colours. The scale on the right links each colour to a temperature. Here the warmest skin looks white and red, and cooler skin looks yellow and green."}
+  ],
   "c3-moles": {after: 1, id: "one-mole-of-four-substances", title: "One mole of four substances",
     note: "Each beaker holds one mole. From left: sucrose, labelled in Italian (342 g), copper sulfate, sodium chloride (58.5 g) and water (18 g). The number of moles is the same, but the masses and volumes differ. Blue copper sulfate crystals contain water, so their full formula is CuSO₄·5H₂O."},
   "c1-g1": [
@@ -505,8 +524,12 @@ export const gcseLearnPhotos = {
     note: "The weight of the masses stretches this spring. The stretched spring has energy in its elastic potential energy store."},
   "p6-types": {after: 1, id: "transverse-wave-on-a-string", title: "A wave on a string",
     note: "This string vibrates up and down so quickly that it looks blurred. The vibrations are at right angles to the length of the string, so the wave is transverse."},
-  "c4-strong": {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
+  "c4-strong": [
+    {after: 0, id: "hydrochloric-acid-bottle-hazards", title: "A strong acid",
     note: "Hydrochloric acid is a strong acid because it ionises completely in water. The label has two hazard symbols. The one on the left means corrosive."},
+    {after: 4, id: "lake-with-ph-labels", title: "The pH of a lake",
+      note: "The labels show the pH of the water in 1990 and today. They are example values, not measurements of this lake."}
+  ],
   "c2-polymers": {after: 1, id: "broccoli-in-plastic-film", title: "A polymer we use every day",
     note: "The clear film around this broccoli is made of a polymer. Its very long molecules make it a solid at room temperature."},
   "c9-footprint": {after: 1, id: "household-recycling-boxes", title: "Recycling from a home",
@@ -621,6 +644,8 @@ export const gcseLearnPhotos = {
       note: "The balance reads 6.70 g. Measure the mass before the potato goes into the solution, and again afterwards."}
   ],
   "b1-cells": [
+    {after: 0, id: "cheek-cells-labelled", title: "Human cheek cells",
+      note: "These cells came from the lining of a cheek and have been stained. A is a nucleus, B is cytoplasm and C is the cell membrane. There is no cell wall."},
     {after: 1, build: animalCellLabelled},
     {after: 2, build: plantCellLabelled},
     {after: 2, id: "plant-cells-stained", title: "Plant cells under a light microscope",
@@ -684,7 +709,9 @@ export const gcseLearnPhotos = {
   "p4-contam": [
     {after: 1, build: irradiationContamination},
     {after: 3, id: "hot-laboratory-manipulator-arms", title: "Handling radioactive materials from a distance",
-    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."}
+    note: "This room is in a building that held a NASA nuclear reactor. Radioactive materials were kept behind the thick wall. Workers stood on this side, looked through the dark windows and moved the metal arms. Matching arms on the other side of the wall handled the materials."},
+    {after: 3, id: "lead-thyroid-collar-ecmo", title: "A lead collar protects the thyroid",
+    note: "This doctor is working with an ECMO machine, which takes blood out of a patient, adds oxygen to it and returns it. X-rays are used to help guide the tubes into place. The patterned collar contains lead, which absorbs much of the radiation before it reaches his thyroid gland. X-rays are not nuclear radiation, but shielding lowers the dose in the same way."}
   ],
   "p4-model": {after: 2, id: "alpha-cloud-chamber", title: "Tracks left by alpha particles",
     note: "This is a cloud chamber, a container of cold vapour. Each short, thick white streak is a trail of tiny droplets left by an alpha particle. The particles are too small to see, so scientists study the evidence that they leave. This is not the gold foil experiment."},
@@ -769,6 +796,8 @@ export const gcseLearnPhotos = {
   "p5-freebody": {after: 0, id: "aircraft-in-level-flight", title: "Four forces on an aircraft",
     note: "Weight acts down and lift acts up. Thrust from the engines acts forwards and air resistance acts backwards. When an aircraft flies level at a steady speed, lift equals weight and thrust equals air resistance, so the resultant force is zero."},
   "b3-defence": [
+    {after: 0, id: "trotter-closed-cut-practice", title: "A closed cut in skin",
+      note: "This pig's trotter was used to practise closing a wound. The skin was cut and then stitched, so its edges meet in a thin line. Medical students and doctors practise like this before they treat patients. A cut lets pathogens get past the skin. Closing it helps to keep them out while the skin heals."},
     {after: 1, build: phagocytosisStages},
     {after: 1, id: "phagocytosis-tem", title: "Phagocytosis in a white blood cell",
       note: "A white blood cell has taken in another cell. The dark cell sits inside the cytoplasm, where it will be broken down."},
@@ -806,6 +835,8 @@ export const gcseLearnPhotos = {
       note: "A root tip seen through a light microscope. New cells form here by mitosis, and this helps the root to grow. Most of the cells have a round, dark nucleus. In a few cells you can see chromosomes, because the cell is dividing."}
   ],
   "b7-land": [
+    {after: 0, id: "town-and-fields-from-above", title: "Land use seen from above",
+      note: "Much of this land is used for buildings, roads and mown fields. Land used in these ways leaves less habitat for wild plants and animals."},
     {after: 1, id: "bog-moss-isle-of-skye", title: "Bog moss on the Isle of Skye",
       note: "The red mound beside the pool is bog moss, which grows in wet ground. There is little oxygen in the wet ground, so dead moss only partly decays. Over thousands of years it builds up as peat."},
     {after: 2, id: "rondonia-deforestation", title: "Forest clearance seen from space",
@@ -825,10 +856,12 @@ export const gcseLearnPhotos = {
     {after: 0, build: heatingWaterAluminium},
     {after: 3, build: specificHeatApparatus},
     {after: 3, id: "specific-heat-capacity-block-and-heater", title: "Apparatus for the specific heat capacity practical",
-      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."}
+      note: "A: the metal block stands on a balance. B: a dropper is held over the smaller hole. C: the block stands in thick insulation, with a rod in the larger hole and a thermometer in the smaller one. A voltmeter, an ammeter and a stop-clock are beside it."},
+    {after: 4, id: "boulder-with-temperature-labels", title: "A boulder on a sunny day",
+      note: "Boulders at the Giant's Causeway. The mass and the temperatures are example values for these questions."}
   ],
-  "p8-solar": {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
-    note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."},
+  "p8-solar": [{after: 0, build: solarSystem}, {after: 1, id: "night-sky-orion-jupiter", title: "The night sky",
+    note: "Almost every point of light here is a star in our galaxy, the Milky Way. The three in a short row, low on the left, are Orion’s Belt. The brightest point, right of centre, is not a star. It is the planet Jupiter, which we see because it reflects light from the Sun."}],
   "p5-springs": {after: 4, id: "spring-extension-apparatus-and-masses", title: "Measuring the extension of a spring",
     note: "A: the spring hangs from a stand next to an upright rule, with the masses on the bench. B: with a stack of masses hanging from the spring, the pointer on the spring shows its position on the rule."},
   "p6-waverp": {after: 2, id: "ripple-tank-and-string-waves", title: "Two ways to measure wave speed",
@@ -861,6 +894,8 @@ export const gcseLearnPhotos = {
   "b6-repro": [
     {after: 0, id: "insect-and-wind-pollination", title: "Two ways pollen is moved",
     note: "A: a hoverfly on a coneflower. Insects visit flowers and can carry pollen on their bodies. B: oak twigs in spring with small catkins opening among new leaves. Oak flowers are wind-pollinated, so the wind carries the pollen from flower to flower."},
+    {after: 0, id: "passion-flower-labelled", title: "Parts of a flower",
+    note: "A passion flower. A is one of its three stigmas, B is one of its five anthers and C is the ovary."},
     {after: 0, id: "swallowtails-mating", title: "Butterflies mating",
     note: "These two swallowtail butterflies are mating. The male passes sperm to the female. When a sperm fuses with an egg, the offspring gets genes from both parents."},
     {after: 1, id: "asexual-reproduction-plants", title: "Three ways plants make clones",
@@ -874,7 +909,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "conifer-mixed-woodland-light", title: "Light at ground level",
     note: "Under the dense evergreen conifers on the right, the ground is bare. On the left, under lighter trees, many plants grow on the ground. This suggests that light intensity is affecting where the ground plants grow."},
     {after: 2, id: "seedling-conditions-packet-and-bottle", title: "Controlling conditions for seedlings",
-    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."}
+    note: "A: the seed packet gives a sowing temperature of about 15 °C and says to keep the compost damp. B: a cut plastic bottle placed over a seedling keeps moist air around it."},
+    {after: 3, id: "fish-tank-with-water-labels", title: "Conditions in a fish tank",
+      note: "The labels show the temperature, the pH and the dissolved oxygen of the water. They are example values for these questions."}
   ],
   "b7-adapt": [
     {after: 0, id: "bird-feet-lobed-webbed", title: "Two feet for swimming",
@@ -890,7 +927,9 @@ export const gcseLearnPhotos = {
   ],
   "p1-kegpe": [
     {after: 0, animation: "own-zip-wire-ride"},
-    {after: 1, animation: "own-rope-lift-and-swing-by-net"}
+    {after: 1, animation: "own-rope-lift-and-swing-by-net"},
+    {after: 5, id: "waterfall-with-height-labels", title: "The height of a waterfall",
+      note: "A waterfall in Wales. The labels show the height of the top and of the pool. The heights are example values for these questions."}
   ],
   "p6-uses": [
     {after: 1, id: "goldstone-dish-antenna", title: "A dish that sends and receives microwaves",
@@ -906,6 +945,7 @@ export const gcseLearnPhotos = {
     {after: 1, animation: "own-drone-hovering-and-descending"}
   ],
   "b7-communities": [
+    {after: 0, animation: "own-view-across-upland-fields"},
     {after: 1, id: "water-birds-crowding", title: "Different species in the same place",
       note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
@@ -963,6 +1003,8 @@ export const gcseLearnPhotos = {
   "b7-maintain": [
     {after: 0, id: "cattle-field-with-hedgerows", title: "Hedgerows between fields",
     note: "Cattle graze in a field. The fields beyond are separated by hedgerows and lines of trees."},
+    {after: 0, id: "one-crop-and-many-species", title: "One crop, or many species",
+    note: "A: a field planted with one crop, lavender. B: many kinds of flowering plant and grass growing together."},
     {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
       note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
   ],
@@ -995,7 +1037,44 @@ export const gcseLearnPhotos = {
 };
 
 // Forces and waves drawings. Each goes before any photograph that follows the same part.
+const rateDrawings = {
+  "c1-model": [{after: 1, build: alphaScattering}, {after: 1, build: twoAtomModels}],
+  "c1-shells": [{after: 1, build: sodiumShells}],
+  "c4-strong": [{after: 2, build: strongWeakAcid}],
+  "c4-alu": [{after: 1, build: aluminiumCell}],
+  "c8-chroma": [{after: 3, build: rfDistances}],
+  "c7-crude": [{after: 2, build: firstAlkanes}],
+  "c7-props": [{after: 0, build: chainLengthTrends}],
+  "c2-polymers": [{after: 1, build: polymerForces}],
+  "c9-greenhouse": [{after: 0, build: greenhouseEffect}],
+  "c10-corrosion": [{after: 0, build: rustingTubes}],
+  "c10-potable": [{after: 1, build: potableSteps}],
+  "c2-bonds": [{after: 3, build: threeBonds}],
+  "c2-ionic": [{after: 0, build: ionicTransfer}],
+  "c2-states": [{after: 0, build: chemistryStateChanges}],
+  "c2-covalent2": [{after: 1, build: weakForces}],
+  "c7-cracking": [{after: 1, build: crackingMolecules}],
+  "c3-gasvol": [{after: 0, build: gasVolumes}],
+  "c3-molar": [{after: 1, build: solutionMoles}],
+  "c3-moles": [{after: 2, build: moleRoutes}],
+  "c3-eqmoles": [{after: 2, build: massByRatio}],
+  "c3-limiting": [{after: 2, build: limitingParticles}],
+  "c3-conc": [
+    {after: 2, build: concentrationBeakers},
+    {after: 4, id: "pool-with-chlorine-labels", title: "A swimming pool",
+      note: "The labels show the volume of the water and the concentration of chlorine that is needed. The volume is an example value for these questions."}
+  ],
+  "c6-rate": [{after: 2, build: rateGraph}],
+  "c6-factors": [{after: 1, build: surfaceAreaCubes}],
+  "c6-collision": [{after: 0, animation: "collision-energy"}, {after: 2, build: concentrationCollisions}],
+  "c6-catalysts": [{after: 1, build: catalystProfile}],
+  "c6-reversible": [{after: 2, build: equilibriumRates}],
+  "c6-lechat": [{after: 3, build: pressureEquilibrium}]
+};
 const physicsDrawings = {
+  "p4-model": [{after: 2, build: alphaScattering}, {after: 2, build: twoAtomModels}],
+  "p7-fields": [{after: 0, build: barMagnetField}],
+  "p7-electro": [{after: 0, build: wireField}, {after: 1, build: solenoidField}],
   "p5-freebody": [{after: 0, build: carFreeBody}, {after: 2, build: resolveForce}],
   "p5-terminal": [{after: 1, build: fallingForces}, {after: 3, build: skydiverGraph}],
   "p5-springs": [{after: 3, build: springGraph}],
@@ -1014,11 +1093,19 @@ const physicsDrawings = {
   ],
   "p5-work": [{after: 2, build: workDoneBox}],
   "p6-infrared": [{after: 2, build: leslieCube}],
-  "p6-wavespeed": [{after: 1, build: waveSpeed}],
+  "p6-wavespeed": [
+    {after: 1, build: waveSpeed},
+    {after: 4, id: "bay-waves-with-wavelength-label", title: "Waves coming into a bay",
+      note: "The arrow goes from one wave to the next. This distance is the wavelength. The value is an example for these questions."}
+  ],
   "p5-accel": [{after: 4, build: accelerationGraph}],
   "p5-newton1": [{after: 0, build: balancedMotion}],
   "p5-newton": [{after: 2, build: forceAndMass}],
-  "p5-speed": [{after: 3, build: distanceTimeGraph}],
+  "p5-speed": [
+    {after: 3, build: distanceTimeGraph},
+    {after: 5, id: "hill-path-with-distance-labels", title: "A path up a hill",
+      note: "The labels show the distance along the path. The distances are example values for these questions."}
+  ],
   "p5-stopping": [{after: 2, build: rulerDrop}],
   "p5-vectors": [{after: 0, build: vectorArrows}],
   "p5-accelrp": [{after: 0, build: trolleySetup}],
@@ -1026,4 +1113,5 @@ const physicsDrawings = {
   "p6-uses": [{after: 0, build: emUses}],
   "p6-waverp": [{after: 0, build: rippleTank}, {after: 2, build: stringWaves}]
 };
+for (const [lesson, drawings] of Object.entries(rateDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];
 for (const [lesson, drawings] of Object.entries(physicsDrawings)) gcseLearnPhotos[lesson] = [...drawings, ...[].concat(gcseLearnPhotos[lesson] || [])];

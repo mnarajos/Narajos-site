@@ -172,6 +172,7 @@
       { type: "set", id: "reflux", heading: "Link the change to its effect", reteachInput: "reflux", qs: set1 },
       { type: "input", key: "worked", heading: "Trace the change from stomach position to heartburn", visual: true, paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
+      { type: "input", key: "ct", visual: true, heading: "Find a large hiatus hernia on CT", paragraphs: ["This is a different person, with a much larger hernia. Three views of one chest. Find the orange hernia in each."], figures: () => lesson.ctDiagrams || [] },
       { type: "input", key: "daily", heading: "Effects on daily life", paragraphs: [lesson.explain[2]], figures: () => fig(lesson.explainDiagrams, 2) },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

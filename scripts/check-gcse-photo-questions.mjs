@@ -7,7 +7,16 @@ import { servePublic } from './browser-test-site.mjs';
 // register in public/assets/catchup-photos.js, and every question drawn at a phone width with its photograph loaded.
 const scope = {};
 new Function('window', readFileSync('public/gcse/photo-questions.js', 'utf8'))(scope);
-const {photos, questions} = scope.GCSE_PHOTO_QUESTIONS;
+const {photos} = scope.GCSE_PHOTO_QUESTIONS;
+// Questions about a lesson's own drawing (public/gcse/drawing-questions.js) follow the same wording rules.
+new Function('window', readFileSync('public/gcse/drawing-questions.js', 'utf8'))(scope);
+const {files, questions: drawn} = scope.GCSE_DRAWING_QUESTIONS;
+const questions = [...scope.GCSE_PHOTO_QUESTIONS.questions, ...drawn];
+const isDrawing = q => q.fig.startsWith('drawing:');
+for (const [name, file] of Object.entries(files)) {
+  assert.ok(existsSync('public/assets/' + file), name + ': drawing file exists');
+  assert.ok(drawn.some(([, q]) => q.fig === 'drawing:' + name), name + ': used by a question');
+}
 const register = new Function('return ' + /const photos = (\{[\s\S]*?\n\});/.exec(readFileSync('public/assets/catchup-photos.js', 'utf8'))[1])();
 const folder = {author: 'own-photos', meade: 'contributed-photos', gray: 'contributed-photos'};
 
@@ -27,7 +36,7 @@ const count = {};
 for (const [lesson, q] of questions) {
   const name = lesson + ' photo question';
   count[lesson] = (count[lesson] || 0) + 1;
-  assert.ok(photos[q.fig.replace(/^photo:/, '')], name + ': photograph');
+  assert.ok(isDrawing(q) ? files[q.fig.slice(8)] : photos[q.fig.replace(/^photo:/, '')], name + ': picture');
   const parts = q.q.split('\n');
   assert.ok(parts.length >= 2, name + ': the scene and the question are separate paragraphs');
   assert.match(parts.at(-1), /(\?|\.)$/, name + ': the last paragraph is the question');
@@ -59,22 +68,38 @@ try {
     const total = await page.evaluate(([t, c, stem]) => window.__k.ev(`(function(){S.tier="FH";var c=DATA[${JSON.stringify(t)}].byId[${JSON.stringify(c)}];startLesson(${JSON.stringify(t)},c);
       L.queue=[c.qs.find(function(x){return x.q===${JSON.stringify(stem)};})];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ();return c.qs.length;})()`), [topic, id, q.q]);
     assert.ok(total <= 20, `${name}: the lesson keeps to 20 questions at most (${total})`);
+    if (isDrawing(q)) {
+      await page.waitForFunction(() => document.querySelector('#qf .fig lesson-drawing svg'));
+      const shown = await page.evaluate(() => {
+        const svg = document.querySelector('#qf .fig lesson-drawing svg'), box = svg.getBoundingClientRect();
+        return {described: (svg.getAttribute('aria-label') || '').length, width: box.width, height: box.height, parts: document.querySelectorAll('#qf legend .stem-part').length,
+          over: document.documentElement.scrollWidth - document.documentElement.clientWidth, bar: getComputedStyle(document.querySelector('#qf > .actions')).position};
+      });
+      assert.ok(shown.described > 40, name + ': the drawing has a description');
+      assert.ok(shown.width > 200 && shown.height > 40, name + ': the drawing is a readable size');
+      assert.equal(shown.parts, q.q.split('\n').length, name + ': paragraphs');
+      assert.equal(shown.bar, 'static', name + ': the buttons follow the options and do not cover the drawing');
+      assert.ok(shown.over <= 1, name + ': no sideways scrolling at 320 px');
+      continue;
+    }
     const image = page.locator('#qf .fig img');
     assert.equal(await image.count(), 1, name + ': one photograph');
     await page.waitForFunction(() => { const i = document.querySelector('#qf .fig img'); return i && i.complete && i.naturalWidth > 0; });
     const seen = await page.evaluate(() => {
       const i = document.querySelector('#qf .fig img'), box = i.getBoundingClientRect(), credit = document.querySelector('#qf .photo-credit');
       return {ratio: box.width / box.height, natural: i.naturalWidth / i.naturalHeight, height: box.height / parseFloat(getComputedStyle(document.documentElement).fontSize), parts: document.querySelectorAll('#qf legend .stem-part').length,
-        closed: credit && !credit.open, over: document.documentElement.scrollWidth - document.documentElement.clientWidth};
+        closed: credit && !credit.open, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        bar: getComputedStyle(document.querySelector('#qf > .actions')).position};
     });
     assert.ok(Math.abs(seen.ratio - seen.natural) < 0.03, name + ': the photograph keeps its shape');
     assert.ok(seen.height <= 22.1, name + ': the photograph is at most 22rem high, which leaves room for the question');
     assert.equal(seen.parts, q.q.split('\n').length, name + ': paragraphs');
     assert.equal(seen.closed, true, name + ': the credit is there, closed at first');
+    assert.equal(seen.bar, 'static', name + ': the buttons follow the options and do not cover the photograph');
     assert.ok(seen.over <= 1, name + ': no sideways scrolling at 320 px');
   }
   assert.deepEqual(errors, [], 'no page errors');
-  console.log(questions.length + ' GCSE photo questions passed');
+  console.log(questions.length + ' GCSE picture questions passed (' + drawn.length + ' use a lesson drawing)');
 } finally {
   await browser.close();
   server.close();

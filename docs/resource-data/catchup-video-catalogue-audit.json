@@ -1836,8 +1836,8 @@
       "id": "V69KZun35K8",
       "title": "GCSE Physics - Life Cycle of Stars | How Stars are Formed & Destroyed (2027/28 exams)",
       "source": "https://cognito.org/courses/gcse/physics-triple/aqa/higher/notes/U1BDVERlTUQ/8.2-life-cycle-of-stars",
-      "decision": "not-added",
-      "reason": "No sufficiently direct additional match, outside the current Combined Science objectives, or a related selection already serves the lesson; not added solely for completeness."
+      "decision": "added",
+      "reason": "Added on 28 December 2026 for the Triple lesson."
     },
     {
       "id": "hH8FLOhxKks",
@@ -3966,6 +3966,40 @@
       {
         "id": "r7_nj3AZX6w",
         "name": "Growing bacteria",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "c1-transition": [
+      {
+        "id": "A5RpVT1WA8E",
+        "name": "Transition metals",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "p8-solar": [
+      {
+        "id": "mndRVjMovQk",
+        "name": "The solar system",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "p8-stars": [
+      {
+        "id": "V69KZun35K8",
+        "name": "Life cycle of a star"
+      }
+    ],
+    "p8-orbits": [
+      {
+        "id": "okMA18ppu98",
+        "name": "Orbits and satellites",
+        "creator": "Freesciencelessons"
+      }
+    ],
+    "p8-redshift": [
+      {
+        "id": "C90DOE87TYc",
+        "name": "Red-shift and the Big Bang",
         "creator": "Freesciencelessons"
       }
     ]

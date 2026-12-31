@@ -164,6 +164,25 @@
   .ip-framed #ta-scheme{display:none}
   .ip-framed.ta-print-scheme #main>.practice-card,.ip-framed.ta-print-scheme .ip-start{display:none}
   .ip-framed.ta-print-scheme #ta-scheme{display:block}
+  /* No blank last sheet, and a line space between a section's introduction and its first question. */
+  .ip-framed #ta-scheme .ip-scheme-part:last-child{margin-bottom:0}
+  .ip-framed.ta-print-scheme #main{padding-bottom:0;margin-bottom:0}
+  .ip-framed .practice-card>.ip-part{margin-top:.7rem}
 }
 .ta-model .frac-eq{display:inline-block;margin:0;vertical-align:middle}
 #ta-scheme .ip-scheme-part{margin-bottom:1.2rem}
+/* 6- and 9-mark questions: choose a level, then a mark. */
+.ip-level{margin:.8rem 0 .2rem}
+.ip-level-marks{display:flex;flex-wrap:wrap;gap:.5rem}
+.ip-level-marks label{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.2rem .8rem;border:1px solid #6b7f8c;border-radius:8px;cursor:pointer}
+.ip-level-marks input{width:1.15rem;height:1.15rem;margin:0}
+.ip-level-marks label:has(input:checked){border-width:2px;border-color:var(--ip-card-on-line,#41857d);background:var(--ip-card-on,#ebf5f4)}
+.ip-starters{margin:.6rem 0}
+@media print{
+  /* A long question starts on its own sheet when it has answer lines, and its lines run on to the next one. */
+  .ip-framed.ip-print-lines .practice-card:has(.ip-part-long){break-before:page;margin-top:0!important}
+  .ip-framed.ip-print-lines .ip-part-long{break-inside:auto}
+  .ip-print-lines .ip-lines span{break-inside:avoid}
+  /* No blank last sheet when the final page is nearly full. */
+  .ip-framed #main{padding-bottom:0;margin-bottom:0}
+}

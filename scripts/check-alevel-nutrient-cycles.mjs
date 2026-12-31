@@ -158,7 +158,7 @@ try {
       for (const [concept, title, initialLearn, initialChallenge, answerText, legacyTask, legacyHeading] of [
         ["nitrogen", "The nitrogen cycle", "From dead material to ammonium", "Breaking down dead leaves", "Proteins", "challenge-n-evaluate", "Evaluate the explanation"],
         ["phosphorus", "The phosphorus cycle and mycorrhizae", "Follow phosphate through organisms", "Where phosphate is used", "Roots", "challenge-fungi", "Evaluate a phosphate pathway"],
-        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Why add fertiliser?", "To provide mineral ions for crop growth", "challenge-water", "Evaluate a water-quality claim"]
+        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Why add fertiliser?", "To provide mineral ions for crops", "challenge-water", "Evaluate a water-quality claim"]
       ]) {
         await page.goto(`${base}/alevel/#topic-a5`);
         const card = page.locator(".concept").filter({ has: page.locator(`h3 a[href="#nutrient-${concept}?route=learn"]`) });

@@ -50,6 +50,9 @@ canvas{width:100%;display:block;border-radius:9px}
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
 .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim)}
+details.card summary{cursor:pointer;min-height:24px;color:var(--dim)}
+details.card summary h3{display:inline;margin:0}
+details.card[open] summary{margin-bottom:8px}
 .stepbar{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
   padding:9px 12px;margin-block:9px}
 .stepnum{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--accent);text-transform:uppercase}
@@ -151,7 +154,7 @@ ul.facts li{margin-bottom:5px}
         </div>
         <div class="note" id="keynote">A–T pair with 2 hydrogen bonds; C–G with 3.</div>
       </div>
-      <div class="card"><h3 id="tally-label">Running totals</h3><div id="tally"></div></div>
+      <details class="card" id="tally-card"><summary><h3 id="tally-label">Running totals</h3></summary><div id="tally"></div></details>
       <div class="card"><h3>Key points</h3><ul class="facts" id="facts"></ul></div>
     </div>
   </div>
@@ -168,9 +171,13 @@ function size(){
   const w=cv.parentElement.clientWidth; DPR=window.devicePixelRatio||1;
   // Phones: DNA replication is drawn turned a quarter turn, so the strands run down
   // the screen and the whole molecule fits without sideways scrolling.
-  const D = w<560 ? PDIM[S.sub] : null;
-  PORT = !!D; if(D){ PW=D.w; PH=D.h; PTOP=D.top; PSHIFT=D.shift; }
-  const LW = PORT?PW:CW, LH = PORT?PH:CH;
+  // Meselson-Stahl and translation are not turned: their parts are re-arranged instead (FLOW).
+  // Wide screens never reach either branch.
+  const D = w<560 ? (S.sub==="genex" ? GXDIM[S.gxView-1] : PDIM[S.sub]) : null;
+  PORT = !!D && !D.flow; FLOW = !!D && !!D.flow; if(D){ PW=D.w; PH=D.h; PTOP=D.top; PSHIFT=D.shift; }
+  LF = FLOW?1.3:1;
+  Object.assign(MS, FLOW?MS_TALL:MS_WIDE); Object.assign(MSP, FLOW?MSP_TALL:MSP_WIDE);
+  const LW = D?PW:CW, LH = D?PH:CH;
   const h=Math.round(w*LH/LW);
   // resizing a canvas clears and reallocates it, so only do it when the size really changes
   const bw=Math.round(w*DPR), bh=Math.round(h*DPR);
@@ -178,10 +185,15 @@ function size(){
   VS=w/LW; OX=0; OY=0;
   RP.dx = PORT?40:52;
 }
-let PORT=false;
+let PORT=false, FLOW=false, LF=1;   // LF enlarges lettering in the re-arranged phone drawings
 // Portrait drawing size for each model that has one; (x,y) is drawn at (top-y, x+shift).
 const PDIM={ replication:{w:456,h:712,top:522,shift:-152},
-             transcription:{w:522,h:940,top:546,shift:-60} };
+             transcription:{w:522,h:940,top:546,shift:-60},
+             splicing:{w:522,h:940,top:546,shift:-60},
+             meselson:{w:440,h:803,flow:true},
+             translation:{w:440,h:640,flow:true} };
+// Control of gene expression: each of its five views is re-arranged upright on phones.
+const GXDIM=[{w:520,h:1064,flow:true},{w:480,h:680,flow:true},{w:480,h:640,flow:true},{w:480,h:660,flow:true},{w:480,h:590,flow:true}];
 let PW=456, PH=712, PTOP=522, PSHIFT=-152;
 /* Draw upright at a point of the drawing, whichever way the canvas is turned. */
 function up(x,y,fn){ ctx.save(); ctx.translate(x,y); if(PORT) ctx.rotate(-Math.PI/2); fn(); ctx.restore(); }
@@ -197,8 +209,10 @@ function screenLines(sx,sy,text,col,fs,maxW){
   ctx.restore();
 }
 window.addEventListener("resize",size);
+/* Draw in plain drawing units, ignoring any quarter turn. */
+function flat(fn){ ctx.save(); ctx.setTransform(DPR*VS,0,0,DPR*VS,0,0); fn(); ctx.restore(); }
 function enter(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-  const g=ctx.createLinearGradient(0,0,0,CH*VS); g.addColorStop(0,"#14252f"); g.addColorStop(1,"#0d1a24");
+  const g=ctx.createLinearGradient(0,0,0,(FLOW?PH:CH)*VS); g.addColorStop(0,"#14252f"); g.addColorStop(1,"#0d1a24");
   ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(VS,VS);
   if(PORT){ ctx.translate(PTOP,PSHIFT); ctx.rotate(Math.PI/2); } }
 if(!CanvasRenderingContext2D.prototype.roundRect){
@@ -289,13 +303,14 @@ function pill(x,y,txt,col,fs){
   ctx.fillText(txt,x,y+0.5); ctx.restore();
 }
 function label(x,y,txt,col,fs,al){
-  ctx.save(); ctx.font="800 "+(fs||11.5)+"px system-ui";
+  ctx.save(); ctx.font="800 "+((fs||11.5)*LF)+"px system-ui";
   ctx.textAlign=al||"center"; ctx.textBaseline="middle"; ctx.fillStyle=col; ctx.fillText(txt,x,y); ctx.restore();
 }
 function title(t,s){
   ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillStyle="#e9f3fa"; ctx.font="800 19px system-ui"; ctx.fillText(t,470,32);
-  ctx.fillStyle="#8fa8b8"; ctx.font="700 12px system-ui"; ctx.fillText(s,470,54); ctx.restore();
+  const mid=FLOW?PW/2:470;
+  ctx.fillStyle="#e9f3fa"; ctx.font="800 "+(FLOW?21:19)+"px system-ui"; ctx.fillText(t,mid,32);
+  ctx.fillStyle="#8fa8b8"; ctx.font="700 "+(FLOW?14:12)+"px system-ui"; ctx.fillText(s,mid,54); ctx.restore();
 }
 function curl(x,y,age){
   ctx.save(); ctx.globalAlpha=Math.max(0,1-age); ctx.strokeStyle="#ffe14d"; ctx.lineWidth=2.2;
@@ -799,6 +814,10 @@ const HEAVY="#a8703c", LIGHTN="#93c5fd";   // ¹⁵N brown, ¹⁴N pale blue
 const MS={ cols:[168,366,564], yGen:98, yMol:130, tubeTop:296, tubeBot:474, tubeW:62,
   yProp:496 };
 const MSP={ x:686, w:244, cx:808, yTop:160, yBot:414, off:7 };
+const MS_WIDE={...MS}, MSP_WIDE={...MSP};
+// phones: the three generations across, with the copying panel underneath
+const MS_TALL={ cols:[138,260,378], yGen:118, yMol:150, tubeTop:250, tubeBot:420, tubeW:62, yProp:444 };
+const MSP_TALL={ x:14, w:412, cx:220, yTop:567, yBot:717, off:7 };
 const MSTEPS=[
   {d:3.0,cue:"Find the isotope used in the original DNA.",t:"Bacteria are grown for many generations in a medium where the only nitrogen available is the isotope shown. Every base in their DNA is made using it, so both strands of every molecule contain it."},
   {d:3.0,cue:"Check which isotope the new strands will contain.",t:"The bacteria are moved to a medium containing only the other isotope. From now on, every NEW strand must be built from that one \u2014 the original strands cannot change."},
@@ -832,7 +851,7 @@ function drawMSmol(x,yTop,pair,len){
   len=len||52;
   ctx.save(); ctx.lineCap="round"; ctx.lineWidth=5.5;
   for(let k=0;k<2;k++){ ctx.strokeStyle=msIso(pair[k]);
-    const xx=x+(k?7:-7);
+    const xx=x+(k?1:-1)*(FLOW?4.5:7);
     ctx.beginPath(); ctx.moveTo(xx,yTop); ctx.lineTo(xx,yTop+len); ctx.stroke(); }
   ctx.restore(); }
 function drawTube(cx,bands){
@@ -905,19 +924,20 @@ function drawMS(){
   const gen=msGen(st,f), startHeavy=S.msHeavy;
   const first=startHeavy?"\u00b9\u2075N":"\u00b9\u2074N", second=startHeavy?"\u00b9\u2074N":"\u00b9\u2075N";
   title("The Meselson\u2013Stahl experiment","Evidence for semi-conservative replication");
-  label(470,72,"grown on "+first+"  \u2192  then moved to "+second,"#ffd98a",13);
-  label(38,MS.tubeTop+8,"less dense","#7f97a8",10,"left");
-  label(38,MS.tubeTop+22,"(lighter)","#7f97a8",10,"left");
-  label(38,MS.tubeBot-22,"more dense","#7f97a8",10,"left");
-  label(38,MS.tubeBot-8,"(heavier)","#7f97a8",10,"left");
+  label(FLOW?PW/2:470,FLOW?84:72,"grown on "+first+"  \u2192  then moved to "+second,"#ffd98a",13);
+  const dx=FLOW?8:38;
+  label(dx,MS.tubeTop+8,"less dense","#7f97a8",10,"left");
+  label(dx,MS.tubeTop+(FLOW?26:22),"(lighter)","#7f97a8",10,"left");
+  label(dx,MS.tubeBot-(FLOW?26:22),"more dense","#7f97a8",10,"left");
+  label(dx,MS.tubeBot-8,"(heavier)","#7f97a8",10,"left");
   ctx.save(); ctx.strokeStyle="#2c4454"; ctx.lineWidth=1.4;
-  ctx.beginPath(); ctx.moveTo(114,MS.tubeTop); ctx.lineTo(114,MS.tubeBot); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(FLOW?100:114,MS.tubeTop); ctx.lineTo(FLOW?100:114,MS.tubeBot); ctx.stroke(); ctx.restore();
   drawHelixPanel(M.helix);
   for(let g=0;g<=2;g++){
     const cx=MS.cols[g], shown=g<=gen;
-    label(cx,MS.yGen,g===0?"before the move":"generation "+g,shown?"#dbe8f2":"#3d5262",12);
+    label(cx,MS.yGen,g===0?"before the move":"generation "+g,shown?"#dbe8f2":"#3d5262",FLOW?10.5:12);
     if(!shown){ ctx.save(); ctx.globalAlpha=0.18; drawTube(cx,[]); ctx.restore(); continue; }
-    const mols=msMolecules(g), sp=52, mx0=cx-(mols.length-1)*sp/2;
+    const mols=msMolecules(g), sp=FLOW?28:52, mx0=cx-(mols.length-1)*sp/2;
     for(let i=0;i<mols.length;i++) drawMSmol(mx0+i*sp, MS.yMol, mols[i]);
     label(cx,MS.yMol+70,mols.length+(mols.length===1?" molecule":" molecules"),"#8fa8b8",10.5);
     const hyb=g===0?0:2, pure=Math.pow(2,g)-hyb, tot=Math.pow(2,g);
@@ -928,10 +948,13 @@ function drawMS(){
     drawTube(cx,bands);
     const txt = g===0 ? ("all "+first) : g===1 ? "all intermediate"
       : (hyb+" intermediate, "+pure+" "+second);
-    label(cx,MS.yProp,txt,"#c3d4e0",11.5);
+    if(FLOW) txt.split(", ").forEach((part,i)=>label(cx,MS.yProp+i*18,part,"#c3d4e0",10.5));
+    else label(cx,MS.yProp,txt,"#c3d4e0",11.5);
   }
-  if(st>=4) label(470,528,"even after two generations, only TWO molecules contain an original strand","#ffd98a",12.5);
-  else label(470,528,"\u00b9\u2075N strands are brown  \u00b7  \u00b9\u2074N strands are pale blue","#7f97a8",11.5);
+  const last=st>=4, note=last?"even after two generations, only TWO molecules contain an original strand"
+    : "\u00b9\u2075N strands are brown  \u00b7  \u00b9\u2074N strands are pale blue";
+  if(FLOW) screenLines(PW/2,492,note,last?"#ffd98a":"#9fb4c4",15,PW-24);
+  else label(470,528,note,last?"#ffd98a":"#7f97a8",last?12.5:11.5);
 }
 
 /* =======================================================================
@@ -1018,7 +1041,7 @@ function drawTRNA(x,yTop,yBot,anti,aa,col,alpha,bound,noAA,mono){
   if(!noAA){                                   // a tRNA that has handed its amino acid over carries none
     ctx.beginPath(); ctx.arc(x,yTop-18,13,0,6.29); ctx.fillStyle=col; ctx.fill();
     ctx.strokeStyle="rgba(6,16,24,.5)"; ctx.stroke();
-    ctx.fillStyle="#0b1620"; ctx.font="800 9px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#0b1620"; ctx.font="800 "+(FLOW?11:9)+"px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(aa,x,yTop-18); }
   if(mono){ ctx.fillStyle="#8a5f5c"; ctx.strokeStyle="rgba(6,16,24,.5)"; ctx.lineWidth=1.2;
     for(let k=0;k<3;k++){ ctx.beginPath();
@@ -1033,20 +1056,20 @@ function drawRibosome(cx){
   ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(cx,(TL.ySmallTop+TL.ySmallBot)/2,TL.smallRx,(TL.ySmallBot-TL.ySmallTop)/2,0,0,6.29);
   ctx.fill(); ctx.stroke();
-  ctx.fillStyle="#0e2a26"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillStyle="#0e2a26"; ctx.font="800 "+10.5*LF+"px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText("ribosome",cx,TL.ySmallBot-13);
   ctx.restore();
 }
 /* Beyond the AQA specification: the directions everything runs in. */
 function drawDirections(pts,nDrawn,polP,released){
-  ctx.save();
+  if(!FLOW){ ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
   ctx.beginPath(); ctx.roundRect(618,506,300,40,9); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#e6c6f5"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText("BEYOND THE AQA SPECIFICATION",768,520);
   ctx.font="600 9.5px system-ui"; ctx.fillStyle="#cbb0dd";
   ctx.fillText("directions are not examinable on 7402",768,536);
-  ctx.restore();
+  ctx.restore(); }
   // the mRNA is read 5' to 3'
   label(TL.X(0)-24,443,"5\u2032","#c9b6f5",12,"right");
   label(TL.X(TL.n-1)+24,443,"3\u2032","#c9b6f5",12,"left");
@@ -1054,10 +1077,11 @@ function drawDirections(pts,nDrawn,polP,released){
   const ay=443, x0=TL.X(0)-10, x1=TL.X(TL.n-1)+10;      // clear of the small subunit
   ctx.beginPath(); ctx.moveTo(x0,ay); ctx.lineTo(x1,ay);
   ctx.moveTo(x1-9,ay-4); ctx.lineTo(x1,ay); ctx.lineTo(x1-9,ay+4); ctx.stroke(); ctx.restore();
-  label(470,522,"the ribosome reads the mRNA 5\u2032 \u2192 3\u2032","#c9b6f5",10.5);
+  if(!FLOW) label(470,522,"the ribosome reads the mRNA 5\u2032 \u2192 3\u2032","#c9b6f5",10.5);
   // the polypeptide starts at its N-terminus — shown once it is clear of the subunit
   if(nDrawn>0 && pts[0][0] < TL.cx(polP)-TL.largeRx-4){ const q=pts[0];
-    label(q[0]-17,q[1],"N-terminus   H\u2082N\u2013","#e6c6f5",10.5,"right");
+    if(FLOW) label(q[0]+18,q[1]-30,"N-terminus H\u2082N\u2013","#e6c6f5",10.5);
+    else label(q[0]-17,q[1],"N-terminus   H\u2082N\u2013","#e6c6f5",10.5,"right");
     if(released){ const e=pts[pts.length-1];          // the newest residue is the C-terminus
       const txt="\u2013COOH   C-terminus";
       ctx.save(); ctx.font="800 10.5px system-ui";
@@ -1072,7 +1096,7 @@ function drawTL(){
   const {p,chain,bond,slide,from,newestC,anchorC,pC,aC,arrive}=tlProgress(st,f);
   const pInt=Math.round(p), rcx=TL.cx(p), aaY=TL.yBodyTop-18;
   const pSiteAA=[TL.cx(newestC),aaY];
-  const rel = st===6 ? seg(f,0.52,1) : 0, relX=-rel*306, relY=-rel*32;   // floats clear, stays fully visible
+  const rel = st===6 ? seg(f,0.52,1) : 0, relX=-rel*(FLOW?34:306), relY=-rel*(FLOW?24:32);   // floats clear, stays fully visible
   const nAA=Math.max(0,Math.min(chain,TL.nc-1)), nDrawn=Math.max(0,nAA-1);
   // every residue shifts back one slot as a new one joins, so nothing jumps
   const gs=ez(slide);
@@ -1085,12 +1109,18 @@ function drawTL(){
   const noAAat = c => nAA>0 && (c===newestC || c===from);
   if(rel>0) for(const q of pts){ q[0]+=relX; q[1]+=relY; }         // the ribosome is centred on the codon in the P site
   title("Translation","Ribosome \u00b7 mRNA \u2192 polypeptide");
+  // Phones: show a window that travels with the ribosome, large enough to read.
+  // Sentences are collected and written underneath, where they can wrap.
+  const notes=[], say=(x,y,txt,col,fs,al)=>{ if(FLOW) notes.push([txt,col]); else label(x,y,txt,col,fs,al); };
+  const camX = FLOW ? PW*0.54-rcx : 0;
+  ctx.save(); ctx.translate(camX,0);
 
   // free tRNA drifting about
   const spare=[1,2,3,4];
-  for(let k=0;k<4;k++){ const q=wander(k,t,[280,TL.poolY[0],470,TL.poolY[1]],4);
+  for(let k=0;k<4;k++){ const q=wander(k,t,FLOW?[rcx-150,100,rcx+140,110]:[280,TL.poolY[0],470,TL.poolY[1]],4);
     const cd=TL.codon(spare[k%4]), a=CODE[cd];
-    drawTRNAsmall(q[0],q[1],anticodon(cd),a[0],a[1],0.85); }
+    if(FLOW){ ctx.save(); ctx.translate(q[0],q[1]); ctx.scale(1.35,1.35); drawTRNAsmall(0,0,anticodon(cd),a[0],a[1],0.85); ctx.restore(); }
+    else drawTRNAsmall(q[0],q[1],anticodon(cd),a[0],a[1],0.85); }
 
   // ---- mRNA (a short untranslated stretch either side so the ribosome sits on it) ----
   drawBackbone([[TL.X(0)-64,TL.yMrnaBB],[TL.X(TL.n-1)+30,TL.yMrnaBB]],RNAC,6);
@@ -1116,11 +1146,11 @@ function drawTL(){
       const yTop=L(TL.poolY[1]+40,TL.yBodyTop,u)-ex*66;
       drawTRNA(x, yTop, yTop+(TL.yAnti[0]-TL.yBodyTop), anticodon(wrong),
         CODE[wrong][0], CODE[wrong][1], Math.max(0,1-ex*1.3), false);
-      if(f>0.20&&f<0.32) label(rcx+TL.largeRx+18,300,"anticodon not complementary \u2014 it leaves again","#ff9d95",11,"left"); }
+      if(f>0.20&&f<0.32) say(rcx+TL.largeRx+18,300,"anticodon not complementary \u2014 it leaves again","#ff9d95",11,"left"); }
     else if(f<0.82){ const u=seg(f,0.52,0.80);
       drawTRNA(L(TL.cx(pC)-176,TL.cx(pC),u), L(TL.poolY[1]+40,TL.yBodyTop,u),
         L(TL.poolY[1]+66,TL.yAnti[0],u), anticodon(pc), CODE[pc][0], CODE[pc][1], 1, false);
-      if(f>0.72) label(rcx+TL.largeRx+18,300,"anticodon complementary \u2014 it binds","#9fe8bd",11,"left"); } }
+      if(f>0.72) say(rcx+TL.largeRx+18,300,"anticodon complementary \u2014 it binds","#9fe8bd",11,"left"); } }
   if(showP){ drawTRNA(TL.cx(pC),TL.yBodyTop,TL.yAnti[0],anticodon(pc),CODE[pc][0],CODE[pc][1],1,true,noAAat(pC));
     codonHBonds(pC); }
   if(showA && CODE[ac][0]!=="STOP"){
@@ -1135,8 +1165,8 @@ function drawTL(){
     const c0=TL.codon(0);
     drawTRNA(L(TL.cx(0),TL.cx(0)-140,u), L(TL.yBodyTop,TL.poolY[1]+40,u),
       L(TL.yAnti[0],TL.poolY[1]+66,u), anticodon(c0), CODE[c0][0], CODE[c0][1], Math.max(0,1-u*1.15), false, true);
-    if(u>0.25) label(924,TL.poolLbl+34,"the first tRNA leaves without its amino acid","#9fb8c9",10,"right");
-    label(rcx,TL.capY,"the ribosome moves one codon along","#ffd98a",11.5); }
+    if(u>0.25) say(924,TL.poolLbl+34,"the first tRNA leaves without its amino acid","#9fb8c9",10,"right");
+    say(rcx,TL.capY,"the ribosome moves one codon along","#ffd98a",11.5); }
 
   // ---- the polypeptide, forming INSIDE the large subunit and threading out ----
   if(nAA>0){
@@ -1148,24 +1178,35 @@ function drawTL(){
       ctx.fillStyle="#0b1620"; ctx.font="800 9px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText(a[0],q[0],q[1]); ctx.restore(); }
     if(nDrawn>0 && !S.dirs){ const lx=Math.max(80,pts[0][0]-18);
-      if(nAA>=3) label(Math.min(lx,rcx-TL.largeRx-8),pts[0][1]-4,"polypeptide","#c3d4e0",11,"right"); }
+      if(nAA>=3){ if(FLOW) label(pts[0][0]+24,pts[0][1]+32,"polypeptide","#c3d4e0",11);
+        else label(Math.min(lx,rcx-TL.largeRx-8),pts[0][1]-4,"polypeptide","#c3d4e0",11,"right"); } }
     if(rel>0) ctx.restore();
     if(S.dirs) drawDirections(pts,nDrawn,p,rel>0); }   // the instant it detaches
   else if(S.dirs) drawDirections([],0,p,false);
 
-  if(st===3&&f>0.52) label(rcx,TL.capY,"a peptide bond forms inside the ribosome","#ffd98a",11.5);
-  if(st===5) label(rcx,TL.capY,"the ribosome repeats the cycle as the chain grows","#c9b6f5",11);
+  if(st===3&&f>0.52) say(rcx,TL.capY,"a peptide bond forms inside the ribosome","#ffd98a",11.5);
+  if(st===5) say(rcx,TL.capY,"the ribosome repeats the cycle as the chain grows","#c9b6f5",11);
   if(st===6){ const sc=Math.min(TL.nc-1,pInt+1), u=seg(f,0.08,0.46);
     drawTRNA(L(TL.cx(sc)+230,TL.cx(sc),u), L(TL.poolY[1]+40,TL.yBodyTop,u),
       L(TL.poolY[1]+66,TL.yAnti[0],u), "   ", "", "#7f5350", 1, true, true, true);
-    label(470,TL.capY,"when the stop codon is reached, the polypeptide chain is released from the ribosome","#ffd98a",11.5); }
+    say(470,TL.capY,"when the stop codon is reached, the polypeptide chain is released from the ribosome","#ffd98a",11.5); }
 
   // drawn last so nothing can obscure them
-  label(924,90,"free tRNA, each carrying its amino acid","#7f97a8",10.5,"right");
-  label(TL.X(0)-74,TL.yMrnaBB,"mRNA",RNAC,11,"right");
+  if(!FLOW) label(924,90,"free tRNA, each carrying its amino acid","#7f97a8",10.5,"right");
+  if(FLOW){ if(TL.X(0)-70+camX>60) label(TL.X(0)-70,TL.yMrnaBB,"mRNA",RNAC,11,"right");
+    else label(8-camX,TL.yMrnaBB+24,"mRNA",RNAC,11,"left"); }
+  else label(TL.X(0)-74,TL.yMrnaBB,"mRNA",RNAC,11,"right");
   for(let c=0;c<TL.nc;c++){ const cd=TL.codon(c);
     label(TL.cx(c),TL.yCodon,cd,"#8fa8b8",10.5);
-    label(TL.cx(c),TL.yAAname,CODE[cd][0],CODE[cd][1],10.5); }
+    label(TL.cx(c),TL.yAAname+(FLOW?6:0),CODE[cd][0],CODE[cd][1],10.5); }
+  ctx.restore();
+  if(FLOW){
+    screenLines(PW/2,80,"free tRNA, each carrying its amino acid","#9fb4c4",14,PW-24);
+    let y=508; for(const [txt,col] of notes){ screenLines(PW/2,y,txt,col,15,PW-24); y+=40; }
+    screenLines(PW/2,PH-44,"codons read "+(Math.min(pInt+1,TL.nc-1))+" \u00b7 amino acids joined "+nAA+
+      " \u00b7 peptide bonds "+Math.max(0,nAA-1)+" \u00b7 polypeptides made "+T2.cum.poly,"#c3d4e0",14,PW-24);
+    if(S.dirs) screenLines(PW/2,PH-84,"Beyond the AQA specification: read 5\u2032 \u2192 3\u2032","#e6c6f5",14,PW-24);
+    return; }
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
   ctx.fillText("codons read "+(Math.min(pInt+1,TL.nc-1))+"    amino acids joined "+nAA+
@@ -1262,6 +1303,50 @@ function spProtect(g){
     ctx.fillText("ribosome",rx2,ry2); ctx.restore(); }
   if(g>0.72) label(470,yB+70,"the ends are protected, and a ribosome binds at the cap \u2014 so it lasts and can be translated","#9fe8bd",10.5);
 }
+/* ---- phone versions of the two "beyond the specification" panels ---- */
+function spBadgeTall(y){ screenLines(PW/2,y||24,"BEYOND THE AQA SPECIFICATION","#e6c6f5",15,PW-24); }
+function spProtectTall(g){
+  const mid=PW/2, x0=130, x1=380;
+  label(mid,150,"what the cap and tail are for","#e6c6f5",19);
+  const strand=(a,b,y)=>{ ctx.save(); ctx.strokeStyle=EXC; ctx.lineWidth=9; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(a,y); ctx.lineTo(b,y); ctx.stroke(); ctx.restore(); };
+  const yA=280, ap=Math.min(1,g*1.6), eat=ap*60;
+  label(mid,yA-50,"no cap or tail","#c9b6f5",17);
+  strand(x0+eat,x1-eat,yA);
+  enzyme(L(x0-60,x0+eat-40,ap),yA,76,32,"#e0743f","enzyme",14);
+  enzyme(L(x1+60,x1-eat+40,ap),yA,76,32,"#e0743f","enzyme",14);
+  if(g>0.45) screenLines(mid,yA+68,"the ends are exposed \u2014 enzymes break the mRNA down quickly","#ff9d95",16,PW-40);
+  const yB=540, bo=g>0.42?ez(seg(g,0.42,0.72)):0;
+  label(mid,yB-80,"with cap and tail","#c9b6f5",17);
+  strand(x0-6,x1,yB);
+  ctx.save(); ctx.beginPath(); ctx.arc(x0-24,yB,13,0,6.29); ctx.fillStyle="#6ddcc4"; ctx.fill(); ctx.restore();
+  for(let k=0;k<4;k++) drawBase(x1+18+k*28,yB-8,24,"A",-1,1,true,yB);
+  enzyme(L(x0-80,x0-50,Math.min(1,g*2))-bo*20,yB+52,76,32,"#e0743f","enzyme",14);
+  enzyme(L(x1+110,x1+80,Math.min(1,g*2))+bo*20,yB+52,76,32,"#e0743f","enzyme",14);
+  if(bo>0.25){ ctx.save(); ctx.globalAlpha=Math.min(1,bo*2);
+    ctx.fillStyle="rgba(46,116,104,.93)"; ctx.strokeStyle="#6ddcc4"; ctx.lineWidth=1.8;
+    ctx.beginPath(); ctx.ellipse(L(mid,x0+10,bo),yB-36,48,24,0,0,6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#eaf4f8"; ctx.font="800 14px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("ribosome",L(mid,x0+10,bo),yB-36); ctx.restore(); }
+  if(g>0.72) screenLines(mid,yB+120,"the ends are protected, and a ribosome binds at the cap \u2014 so it lasts and can be translated","#9fe8bd",16,PW-40);
+}
+function spAltTall(u){
+  const mid=PW/2;
+  screenLines(mid,120,"the same pre-mRNA \u2014 four of the mRNAs it could give","#e6c6f5",18,PW-40);
+  SPALTS.forEach((r,i)=>{
+    const ry=230+i*120, on=Math.max(0,Math.min(1,u*4.4-i*0.85));
+    if(on<=0.02) return;
+    const w=110, gap=10, x=mid-(r.b.length*(w+gap)-gap)/2;
+    ctx.save(); ctx.globalAlpha=on;
+    label(mid,ry-34,r.t,"#c9b6f5",17);
+    r.b.forEach((bk,j)=>{ const ex=bk[0]==="E", bx=x+j*(w+gap);
+      ctx.fillStyle=ex?EXC:INC; ctx.beginPath(); ctx.roundRect(bx,ry-17,w,34,7); ctx.fill();
+      ctx.fillStyle="#0b1620"; ctx.font="800 15px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText((ex?"exon ":"intron ")+bk[1],bx+w/2,ry); });
+    label(mid,ry+36,"\u2192 a different polypeptide","#9fb8c9",14);
+    ctx.restore(); });
+  if(u>0.82) screenLines(mid,720,"exons are always joined in the order they occur \u2014 what changes is which ones are included","#e6c6f5",16,PW-40);
+}
 function spBadge(txt){
   ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
@@ -1283,17 +1368,19 @@ function spDrawStrand(y,q,alt,scale,lab){
   // backbone, coloured by region
   for(const g of segs){
     const off = -q.join*before(g.a)*TR.dx;
-    const up  = g.rem ? -(q.cut*36 + q.rel*76)*scale : 0;   // excised pieces drop away below
+    const drop = g.rem ? -(q.cut*36 + q.rel*76)*scale : 0;   // excised pieces drop away below
     const al  = g.rem ? Math.max(0,1-q.rel*1.3) : 1;
     if(al<0.02) continue;
     const col = q.lift>0.45 ? (g.rem?INC:EXC) : RNAC;
     ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=7; ctx.lineCap="round";
-    ctx.beginPath(); ctx.moveTo(TR.X(g.a)-13+off,y-up); ctx.lineTo(TR.X(g.b)+13+off,y-up); ctx.stroke(); ctx.restore();
-    for(let i=g.a;i<=g.b;i++) drawBase(TR.X(i)+off, y-up-8, 24, GENE.pre[i], -1, al, true, y-up);
+    ctx.beginPath(); ctx.moveTo(TR.X(g.a)-13+off,y-drop); ctx.lineTo(TR.X(g.b)+13+off,y-drop); ctx.stroke(); ctx.restore();
+    for(let i=g.a;i<=g.b;i++) drawBase(TR.X(i)+off, y-drop-8, 24, GENE.pre[i], -1, al, true, y-drop);
     if(q.lift>0.45 && (!g.rem||q.rel<0.9) && lab){
       const cx2=(TR.X(g.a)+TR.X(g.b))/2+off;
-      label(cx2, y-up+30, g.rem?"intron":"exon", g.rem?INC:"#c9b6f5", 10.5);
-      if(g.rem&&q.rel<0.5) label(cx2, y-up+44, "to be removed", INC, 9.5); }
+      if(PORT) up(cx2,y-drop+60,()=>{ label(0,0,g.rem?"intron":"exon",g.rem?"#aab4be":"#c9b6f5",17);
+        if(g.rem&&q.rel<0.5) label(0,19,"to be removed","#aab4be",13); });
+      else { label(cx2, y-drop+30, g.rem?"intron":"exon", g.rem?INC:"#c9b6f5", 10.5);
+      if(g.rem&&q.rel<0.5) label(cx2, y-drop+44, "to be removed", INC, 9.5); } }
   }
   // the cuts
   if(q.cut>0.02&&q.rel<0.15){ ctx.save(); ctx.strokeStyle="#ffd98a"; ctx.lineWidth=2.4;
@@ -1305,7 +1392,7 @@ function spDrawStrand(y,q,alt,scale,lab){
 function spAltOut(i){ return isIntron(i) || (i>=12&&i<=17); }   // exon 2 skipped as well
 function drawSP(){
   const R=sp(), A=spSteps(), st=R.step, ph=A[st].p, f=Math.min(1,R.t/A[st].d);
-  title("Post-transcriptional processing","Nucleus \u00b7 pre-mRNA \u2192 mRNA");
+  if(!PORT) title("Post-transcriptional processing","Nucleus \u00b7 pre-mRNA \u2192 mRNA");
   if(ph==="transcribe"){                        // hand over to the real transcription animation
     const TB=T_BASE, tot=TB.reduce((x,z)=>x+z.d,0); let t=f*tot;
     const R2=tr();
@@ -1313,11 +1400,16 @@ function drawSP(){
     S.bare=true; drawTR(); S.bare=false;
     return; }
   const q=spState(ph,f), y=L(TR.yTrailBB,SP.yUp,q.lift);
+  // phones: the two extra comparison panels replace the strand, in the same space
+  if(PORT&&(ph==="protect"||ph==="alt")){
+    flat(()=>{ PORT=false; if(ph==="protect") spProtectTall(q.prot); else spAltTall(q.alt); spBadgeTall(); PORT=true; }); return; }
   if(q.dnaAl>0.02){ ctx.save(); ctx.globalAlpha=q.dnaAl;
     duplexPair(TR.bbX,900,TR.yTmplBB,TR.yPairBB,"#a8cfe4",OLD,1); ctx.restore(); }
   spDrawStrand(y,q,false);
-  label(TR.lblX-(q.cap>0.02?62:0), y, q.join>0.6?"mRNA":"pre-mRNA", q.join>0.6?EXC:RNAC, 12, "right");
-  if(q.cut>0.05&&q.rel<0.2) label(470,146,"cut at both ends of each intron","#ffd98a",12);
+  if(PORT) up(TR.X(0)-8, y+78<PTOP-50 ? y+78 : y-88,()=>label(0,0,q.join>0.6?"mRNA":"pre-mRNA",q.join>0.6?EXC:RNAC,17));
+  else label(TR.lblX-(q.cap>0.02?62:0), y, q.join>0.6?"mRNA":"pre-mRNA", q.join>0.6?EXC:RNAC, 12, "right");
+  if(q.cut>0.05&&q.rel<0.2){ if(PORT) screenLines(PW/2,PH-66,"cut at both ends of each intron","#ffd98a",17,PW-24);
+    else label(470,146,"cut at both ends of each intron","#ffd98a",12); }
 
   if(q.cap>0.02){ const u=q.cap, kept=[...Array(TR.n).keys()].filter(i=>!isIntron(i));
     const lx=TR.X(kept[0])-13, rx=TR.X(kept[kept.length-1])+13-q.join*12*TR.dx;
@@ -1333,8 +1425,10 @@ function drawSP(){
       ctx.strokeStyle=EXC; ctx.lineWidth=6; ctx.lineCap="round";
       ctx.beginPath(); ctx.moveTo(rx-4,y); ctx.lineTo(rx+8+(nA-1)*TR.dx+10,y); ctx.stroke(); ctx.restore();
       for(let k=0;k<nA;k++) drawBase(rx+8+k*TR.dx, y-8, 24, "A", -1, Math.min(1,u*2), true, y); }
-    label(lx-38,y-36,"5\u2032 cap","#6ddcc4",10.5);
-    if(nA>2) label(rx+8+(nA-1)*TR.dx/2, y+62, "poly(A) tail \u2014 many adenine nucleotides", "#2c9159",10.5);
+    if(PORT){ up(lx-38,y-62,()=>label(0,0,"5\u2032 cap","#6ddcc4",15));
+      if(nA>2) screenLines(PW/2,PH-36,"poly(A) tail \u2014 many adenine nucleotides","#7fd6a2",16,PW-24); }
+    else { label(lx-38,y-36,"5\u2032 cap","#6ddcc4",10.5);
+    if(nA>2) label(rx+8+(nA-1)*TR.dx/2, y+62, "poly(A) tail \u2014 many adenine nucleotides", "#2c9159",10.5); }
   }
 
   if(q.prot>0.02) spProtect(q.prot);
@@ -1362,6 +1456,10 @@ function drawSP(){
   }
 
   const showCap=q.cap>0.02||q.prot>0.02, showAlt=q.alt>0.02;
+  if(PORT){ if(showCap||showAlt) flat(()=>spBadgeTall(PH-63));
+    screenLines(PW/2,PH-90,"introns removed "+(q.rel>=1?2:0)+" \u00b7 exons kept "+(q.join>0.6?3:0)+
+      " \u00b7 mRNA made "+R.cum.mrna,"#c3d4e0",15,PW-24);
+    return; }
   if(showCap||showAlt) spBadge(showCap&&showAlt ? "cap, tail, and alternative splicing are not on the AQA specification"
     : showCap ? "cap and tail are not on the AQA specification"
     : "alternative splicing is not on the AQA specification");
@@ -1460,7 +1558,7 @@ function gxFactor(cx,cy,active,recept,filled,site){
     else { ctx.moveTo(cx-14,b); ctx.lineTo(cx-14,b-15); ctx.lineTo(cx+14,b-15); ctx.lineTo(cx+14,b); }
     ctx.stroke(); }
   ctx.restore();
-  label(cx,cy,"transcription factor","#eaf4f8",10.5);
+  label(cx,cy,"transcription factor","#eaf4f8",FLOW?9:10.5);
   if(filled){ ctx.save(); ctx.beginPath(); ctx.arc(cx,cy-24,12,0,6.29);
     ctx.fillStyle="#f4a259"; ctx.fill(); ctx.strokeStyle="rgba(8,18,26,.5)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore(); }
 }
@@ -1478,18 +1576,28 @@ function gxTag(x,y,txt,col,r){
   ctx.fillText(txt,x,y); ctx.restore();
 }
 function gxRate(v,txt){
-  const x0=690,w=150,y=74;
+  const x0=FLOW?PW/2-75:690,w=150,y=FLOW?98:74;
   ctx.save(); ctx.fillStyle="rgba(18,34,46,.9)"; ctx.strokeStyle="#3d5262"; ctx.lineWidth=1.4;
   ctx.beginPath(); ctx.roundRect(x0,y-9,w,18,6); ctx.fill(); ctx.stroke();
   ctx.fillStyle=v>0.5?"#7ef2b0":v>0.15?"#ffd98a":"#ff9d95";
   if(v>0.01){ ctx.beginPath(); ctx.roundRect(x0+2,y-7,(w-4)*v,14,5); ctx.fill(); }
   ctx.restore();
-  label(x0+w/2,y-22,"rate of transcription","#9fb8c9",10.5);
+  label(x0+w/2,y-22,S.gxView===5?"translation of the mRNA":"rate of transcription","#9fb8c9",10.5);   /* RNA interference acts after transcription */
   label(x0+w/2,y+22,txt,v>0.5?"#7ef2b0":"#ff9d95",10.5);
 }
+/* A line that wraps on phones; on wider screens it is a single label, as before. */
+function gxLine(x,y,txt,col,fs,maxW){
+  if(!FLOW){ label(x,y,txt,col,fs); return; }
+  ctx.save(); ctx.font="800 "+((fs||11.5)*LF)+"px system-ui";
+  const lines=[]; let line="";
+  for(const w of txt.split(" ").filter(Boolean)){ const t=line?line+" "+w:w;
+    if(line&&ctx.measureText(t).width>(maxW||PW-24)){ lines.push(line); line=w; } else line=t; }
+  lines.push(line); ctx.restore();
+  lines.forEach((t,i)=>label(x,y+i*(fs||11.5)*LF*1.3,t,col,fs));
+}
 /* two-line captions, in the clear band above the DNA */
-function gxNo(x,y,a,b){ label(x,y,a,"#ff9d95",11); label(x,y+15,b,"#ff9d95",11); }
-function gxYes(x,y,a,b){ label(x,y,a,"#7ef2b0",11); if(b) label(x,y+15,b,"#7ef2b0",11); }
+function gxNo(x,y,a,b){ label(x,y,a,"#ff9d95",11); label(x,y+(FLOW?18:15),b,"#ff9d95",11); }
+function gxYes(x,y,a,b){ label(x,y,a,"#7ef2b0",11); if(b) label(x,y+(FLOW?18:15),b,"#7ef2b0",11); }
 /* mRNA that grows one nucleotide at a time */
 function gxMRNA(x0,x1,y,g,n){
   const k=Math.floor(g*n); if(k<1) return;
@@ -1762,6 +1870,7 @@ function gxDrawOverview(st,f,t){
   const q=gx().sel;
   GXHIT=[];
   title("Where gene expression is controlled","Most body cells share the same genes");
+  ctx.save(); if(FLOW){ ctx.translate(-38,0); LF=1.15; }
   ctx.save();
   ctx.fillStyle="rgba(18,34,46,.45)"; ctx.strokeStyle="#5d7a8c"; ctx.lineWidth=2.4;
   ctx.beginPath(); ctx.roundRect(48,110,500,400,24); ctx.fill(); ctx.stroke();
@@ -1805,33 +1914,39 @@ function gxDrawOverview(st,f,t){
   for(const q2 of aa){ ctx.save(); ctx.beginPath(); ctx.arc(q2[0],q2[1],8,0,6.29);
     ctx.fillStyle="#7fb8e8"; ctx.fill(); ctx.strokeStyle="rgba(8,18,26,.5)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore(); }
   gxHit("poly",428,282,492,362); label(458,272,"polypeptide","#7fb8e8",10.5);
-  gxPanel();
+  ctx.restore();
+  if(!FLOW){ gxPanel(); return; }
+  // the same panel, enlarged, under the cell
+  ctx.save(); LF=1; ctx.translate(PW/2,526); ctx.scale(1.38,1.38); ctx.translate(-(572+356/2),-118); gxPanel(); ctx.restore(); LF=1.3;
 }
 /* ---------- view 1: transcription factors ---------- */
 function gxDrawTF(st,f,t){
-  const railY=396, cx=380;
-  title("Transcriptional control \u2014 transcription factors","Nucleus \u00b7 AQA 3.8.2.2");
-  gxRail(railY,110,900); gxPromoter(cx,railY);
+  const M=FLOW, railY=396, cx=M?140:380, capX=M?PW/2:716, midX=M?PW/2:470;
+  const area=(a,b)=>M?b:a, rx=M?464:900, gx0=M?228:470, gx1=M?456:880;
+  title(M?"Transcription factors":"Transcriptional control \u2014 transcription factors",M?"Transcriptional control \u00b7 AQA 3.8.2.2":"Nucleus \u00b7 AQA 3.8.2.2");
+  if(M) gxRate(st>=4?1:0, st>=4?"switched on":"switched off");
+  ctx.save(); if(M) ctx.translate(0,50);
+  gxRail(railY,M?16:110,rx); gxPromoter(cx,railY);
   ctx.save(); ctx.strokeStyle="#9fb8c9"; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(470,railY+46); ctx.lineTo(470,railY+54); ctx.lineTo(880,railY+54); ctx.lineTo(880,railY+46);
+  ctx.beginPath(); ctx.moveTo(gx0,railY+46); ctx.lineTo(gx0,railY+54); ctx.lineTo(gx1,railY+54); ctx.lineTo(gx1,railY+46);
   ctx.stroke(); ctx.restore();
-  label(675,railY+68,"the gene","#9fb8c9",11);
+  label((gx0+gx1)/2,railY+68,"the gene","#9fb8c9",11);
   const restY=180, bindY=371;
   if(st===1){                                   // wrong shape: arrives, contacts, leaves again
     const inU=ez(Math.min(1,f/0.42)), out=f>0.62?ez(seg(f,0.62,1)):0;
-    const d=wander(3,t,[240,140,560,220],4);
-    const fx=L(L(d[0],cx,inU),cx+330,out), fy=L(L(d[1],bindY-2,inU),restY-60,out);
+    const d=wander(3,t,area([240,140,560,220],[90,150,390,220]),4);
+    const fx=L(L(d[0],cx,inU),cx+(M?250:330),out), fy=L(L(d[1],bindY-2,inU),restY-60,out);
     gxFactor(fx,fy,false,false,false,"#8fa8b8");
-    if(f>0.44&&f<0.72) gxNo(cx,242,"this promoter's base sequence is not","complementary to its binding site");
+    if(f>0.44&&f<0.72) gxNo(M?PW/2:cx,242,"this promoter's base sequence is not","complementary to its binding site");
   } else if(st===2){                            // right shape: arrives and binds on contact
     const inU=ez(Math.min(1,f/0.66));
-    const d=wander(1,t,[220,140,540,220],4);
+    const d=wander(1,t,area([220,140,540,220],[90,150,390,220]),4);
     gxFactor(L(d[0],cx,inU),L(d[1],bindY,inU),true,false,false,"#e0a021");
-    if(f>0.66) gxYes(cx,242,"complementary to this promoter","so it binds");
+    if(f>0.66) gxYes(M?PW/2:cx,242,"complementary to this promoter","so it binds");
   } else if(st>=3) gxFactor(cx,bindY,true,false,false,"#e0a021");
-  else { const d=wander(1,t,[220,140,540,220],4); gxFactor(d[0],d[1],true,false,false,"#e0a021"); }
-  label(120,124,"nucleoplasm","#7f97a8",11,"left");
-  if(st<=1) label(470,488,"transcription factors moving at random in the nucleoplasm","#7f97a8",10.5);
+  else { const d=wander(1,t,area([220,140,540,220],[90,150,390,220]),4); gxFactor(d[0],d[1],true,false,false,"#e0a021"); }
+  label(M?20:120,124,"nucleoplasm","#7f97a8",11,"left");
+  if(st<=1) gxLine(midX,488,"transcription factors moving at random in the nucleoplasm","#7f97a8",10.5);
   if(st>=3){                                   // down from the nucleoplasm, onto the factor, then the DNA
     const dock = st===3 ? ez(Math.min(1,f/0.52)) : 1;
     const sit  = st===3 ? ez(Math.max(0,seg(f,0.60,0.96))) : 1;
@@ -1839,60 +1954,68 @@ function gxDrawTF(st,f,t){
     enzyme(px,py,150,34,"#c07ad8","RNA polymerase",11);
     if(st===3){
       if(dock<0.92) label(px,112,"in from the nucleoplasm","#c9a6f0",11);
-      else if(sit<0.55) gxYes(716,250,"it binds to the transcription","factor, not to the DNA");
-      else gxYes(716,250,"and only then does it","settle onto the DNA"); }
+      else if(sit<0.55) gxYes(capX,250,"it binds to the transcription","factor, not to the DNA");
+      else gxYes(capX,250,"and only then does it","settle onto the DNA"); }
   }
-  if(st>=4) gxMRNA(cx+150,880,railY+92,st===4?f:1,12);
-  if(st>=5) label(470,516,"the gene is being expressed","#7ef2b0",12.5);
-  else if(st<=2) label(470,516,"the gene is switched off","#ff9d95",12.5);
-  gxRate(st>=4?1:0, st>=4?"switched on":"switched off");
+  if(st>=4) gxMRNA(M?110:cx+150,M?456:880,railY+92,st===4?f:1,12);
+  if(st>=5) label(midX,516,"the gene is being expressed","#7ef2b0",12.5);
+  else if(st<=2) label(midX,516,"the gene is switched off","#ff9d95",12.5);
+  ctx.restore();
+  if(!M) gxRate(st>=4?1:0, st>=4?"switched on":"switched off");   /* wide screens: drawn last, so it stays in front */
 }
 /* ---------- view 2: oestrogen ---------- */
 function gxDrawOest(st,f,t){
-  const memY=120, envY=322, railY=424, cx=380, tfx=252, tfy=228;
-  title("Transcriptional control \u2014 oestrogen","A steroid hormone \u00b7 AQA 3.8.2.2");
+  const M=FLOW, memY=120, envY=322, railY=424, cx=M?170:380, tfx=M?130:252, tfy=228;
+  const x1=M?464:640, side=M?352:716, roam=(a,b)=>M?b:a;
+  title(M?"Oestrogen":"Transcriptional control \u2014 oestrogen",M?"Transcriptional control \u00b7 AQA 3.8.2.2":"A steroid hormone \u00b7 AQA 3.8.2.2");
+  if(M) gxRate(st>=5?1:0, st>=5?"switched on":"switched off");
+  ctx.save(); if(M) ctx.translate(0,80);
   ctx.save();                                    // phospholipid bilayer, heads and tails
   for(const [yy,dir] of [[memY-13,-1],[memY+13,1]]){
-    for(let x=76;x<=640;x+=17){
+    for(let x=M?16:76;x<=x1;x+=17){
       ctx.strokeStyle="#5d7a8c"; ctx.lineWidth=1.4;
       ctx.beginPath(); ctx.moveTo(x-2,yy+dir*5); ctx.lineTo(x-3,yy+dir*15);
       ctx.moveTo(x+2,yy+dir*5); ctx.lineTo(x+3,yy+dir*15); ctx.stroke();
       ctx.beginPath(); ctx.arc(x,yy,5.5,0,6.29); ctx.fillStyle="#7fa8c9"; ctx.fill(); ctx.stroke(); } }
   ctx.strokeStyle="#3d5262"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(76,envY); ctx.lineTo(cx-58,envY); ctx.moveTo(cx+58,envY); ctx.lineTo(904,envY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(M?16:76,envY); ctx.lineTo(cx-58,envY); ctx.moveTo(cx+58,envY); ctx.lineTo(M?464:904,envY); ctx.stroke();
   ctx.restore();
-  label(96,memY-30,"outside the cell","#7f97a8",11,"left");
-  label(96,memY+30,"cytoplasm","#7f97a8",11,"left");
-  label(cx+152,envY-14,"nuclear pore","#7f97a8",10.5);
-  label(96,envY+26,"nucleus","#7f97a8",11,"left");
-  gxRail(railY,110,900); gxPromoter(cx,railY);
+  label(M?20:96,memY-(M?40:30),"outside the cell","#7f97a8",11,"left");
+  label(M?20:96,memY+(M?40:30),"cytoplasm","#7f97a8",11,"left");
+  label(cx+(M?110:152),envY-14,"nuclear pore","#7f97a8",10.5);
+  label(M?20:96,envY+26,"nucleus","#7f97a8",11,"left");
+  gxRail(railY,M?16:110,M?464:900); gxPromoter(cx,railY);
   const complexY = st===4 ? L(tfy,railY-25,ez(f)) : st>=5 ? railY-25 : tfy;
   const complexX = st===4 ? L(tfx,cx,ez(f)) : st>=5 ? cx : tfx;
   if(st<=2){
     gxFactor(tfx,tfy,false,true,false);
     let ox,oy;
-    if(st===0){ const d=wander(2,t,[300,52,700,88],3); ox=d[0]; oy=d[1]; }
-    else if(st===1){ const u=ez(f); const d=wander(2,t,[300,52,700,88],3);
+    const above=roam([300,52,700,88],[220,52,440,88]);
+    if(st===0){ const d=wander(2,t,above,3); ox=d[0]; oy=d[1]; }
+    else if(st===1){ const u=ez(f); const d=wander(2,t,above,3);
       ox=L(d[0],tfx+120,u); oy=L(d[1],memY+72,u); }
-    else { const u=ez(Math.min(1,f/0.7)); const d=wander(2,t,[300,150,640,206],3);
+    else { const u=ez(Math.min(1,f/0.7)); const d=wander(2,t,roam([300,150,640,206],[250,150,440,206]),3);
       ox=L(L(d[0],tfx+120,0.001),tfx,u); oy=L(d[1],tfy-24,u); }
     gxOestrogen(ox,oy);
     if((oy<memY-32||oy>memY+32) && !(st===2&&f>0.32)) label(ox-22,oy,"oestrogen","#f4a259",11,"right");
-    if(st===1&&f>0.22){ label(660,memY+44,"NON-POLAR, so lipid-soluble","#f4a259",12.5,"left");
-      label(660,memY+66,"it passes straight between the fatty","#f4a259",11,"left");
-      label(660,memY+82,"acid tails by simple diffusion — no","#f4a259",11,"left");
-      label(660,memY+98,"carrier or channel protein is needed","#f4a259",11,"left"); }
-    if(st===2&&f>0.62){ gxYes(716,150,"a receptor site on a","transcription factor");
-      label(716,190,"only target cells have this receptor","#9fb8c9",10.5); }
+    if(st===1&&f>0.22){
+      if(M) gxLine(348,memY+92,"NON-POLAR, so lipid-soluble: it diffuses between the fatty acid tails, with no carrier or channel protein","#f4a259",11,240);
+      else { label(660,memY+44,"NON-POLAR, so lipid-soluble","#f4a259",12.5,"left");
+        label(660,memY+66,"it passes straight between the fatty","#f4a259",11,"left");
+        label(660,memY+82,"acid tails by simple diffusion — no","#f4a259",11,"left");
+        label(660,memY+98,"carrier or channel protein is needed","#f4a259",11,"left"); } }
+    if(st===2&&f>0.62){ gxYes(side,M?250:150,"a receptor site on a","transcription factor");
+      gxLine(side,M?290:190,"only target cells have this receptor","#9fb8c9",10.5,210); }
   } else {
     gxFactor(complexX,complexY,st>=3,true,true);
-    if(st===3&&f>0.4) gxYes(complexX+230,complexY-16,"the shape changes","DNA-binding site now active");
+    if(st===3&&f>0.4) gxYes(M?side:complexX+230,complexY-16,"the shape changes","DNA-binding site now active");
   }
   if(st>=5){ const dock=ez(Math.min(1,f/0.40)), sit=ez(Math.max(0,seg(f,0.44,0.68)));
     enzyme(cx+160,L(L(362,railY-25,dock),railY+11,sit),150,34,"#c07ad8","RNA polymerase",11);
-    gxMRNA(cx+160,884,railY+90,Math.max(0,seg(f,0.68,1)),12);
-    if(sit>0.9) label(716,236,"the complex stimulates RNA polymerase","#c9a6f0",11); }
-  gxRate(st>=5?1:0, st>=5?"switched on":"switched off");
+    gxMRNA(M?120:cx+160,M?456:884,railY+90,Math.max(0,seg(f,0.68,1)),12);
+    if(sit>0.9) gxLine(M?PW/2:716,236,"the complex stimulates RNA polymerase","#c9a6f0",11); }
+  ctx.restore();
+  if(!M) gxRate(st>=5?1:0, st>=5?"switched on":"switched off");   /* wide screens: drawn last, so it stays in front */
 }
 /* ---------- view 3: epigenetics ---------- */
 function gxMinus(P,gap,al){
@@ -1903,25 +2026,25 @@ function gxMinus(P,gap,al){
   ctx.restore();
 }
 function gxDrawEpi(st,f,t){
-  title("Epigenetic control","Histone acetylation and DNA methylation \u00b7 AQA 3.8.2.2");
-  const cx=430;
+  const M=FLOW, cx=M?240:430;
+  title("Epigenetic control",M?"Histones and methylation \u00b7 AQA 3.8.2.2":"Histone acetylation and DNA methylation \u00b7 AQA 3.8.2.2");
   if(st<=1){                                    // build one nucleosome
     const core = st===0 ? 0 : Math.min(1,f/0.22);
     const wrap = st===0 ? 0 : ez(Math.max(0,Math.min(1,(f-0.22)/0.62)));
     gxNuc(cx,286,76,wrap,{len:520,lw:6,charge:1,coreAl:core});
     label(cx,150,st===0?"a DNA double helix":(core<0.99?"a core of eight histone proteins":"the DNA winds almost twice around it"),"#a8cfe4",12.5);
-    if(st===0) label(cx,410,"negatively charged, because of its phosphate groups","#8fd0f0",11.5);
+    if(st===0) gxLine(cx,410,"negatively charged, because of its phosphate groups","#8fd0f0",11.5);
     else { if(core>0.6) label(cx,404,"the histones are positively charged","#c9a6f0",11.5);
-      if(wrap>0.8){ label(cx,432,"opposite charges attract, so the DNA is held on","#a8cfe4",11.5);
-        label(cx,460,"DNA + histones = a NUCLEOSOME","#ffd98a",13); } }
+      if(wrap>0.8){ gxLine(cx,432,"opposite charges attract, so the DNA is held on","#a8cfe4",11.5);
+        label(cx,M?480:460,"DNA + histones = a NUCLEOSOME","#ffd98a",13); } }
     gxRate(1,"high"); return; }
   if(st===2){                                   // repeat into chromatin
     const u=ez(Math.min(1,f/0.62));
     const nb=u<0.34?1:u<0.68?3:5;
-    gxBeadString(cx,282,nb,L(210,118,u),L(76,30,u),{lw:5,charge:1});
+    gxBeadString(cx,282,nb,M?L(140,84,u):L(210,118,u),M?L(58,24,u):L(76,30,u),{lw:5,charge:1});
     label(cx,158,"nucleosomes repeat all along the DNA","#a8cfe4",12.5);
     if(u>0.72){ label(cx,378,"the DNA between them is linker DNA","#a8cfe4",11.5);
-      label(cx,406,"DNA + histones together = CHROMATIN","#ffd98a",13); }
+      gxLine(cx,406,"DNA + histones together = CHROMATIN","#ffd98a",13); }
     gxRate(1,"high"); return; }
   // ---- the two routes ----
   const meC = st===6 ? ez(Math.min(1,f/0.40)) : 0;               // methyl groups going on
@@ -1929,9 +2052,9 @@ function gxDrawEpi(st,f,t){
   const coil = st===4 ? ez(Math.max(0,seg(f,0.46,0.90)))
              : st===5 ? 1-ez(Math.min(1,f/0.7))
              : st===6 ? ez(Math.max(0,seg(f,0.34,0.88))) : (st===7?1:0);
-  const n=5, y=292, gap=100, r=26;
+  const n=5, y=292, gap=M?74:100, r=M?20:26;
   const P=gxBeadPos(cx,y,n,gap,r,coil);
-  const spread=51*(1-coil);
+  const spread=(M?34:51)*(1-coil);
   for(let i=0;i<n;i++) P[i][0]+= i<=2 ? -spread : spread;
   const pm=[(P[2][0]+P[3][0])/2,(P[2][1]+P[3][1])/2];
   const eL=P[2][0]+r*1.37, eR=P[3][0]-r*1.37;                   // the linker carrying the promoter
@@ -1945,79 +2068,90 @@ function gxDrawEpi(st,f,t){
         ctx.restore(); }
       if(coil<0.5) gxMinus(P,gap,0.9*(1-coil*2)); } });
   if(coil<0.4) label(pm[0],y+56,"promoter region","#e0a021",11);
-  label(cx,y+96,"the DNA is negatively charged \u2013   the histones are positively charged +","#9fb8c9",11);
-  if(st===3||st===4) label(cx,y+118, acet>0.5
+  if(M){ label(cx,y+86,"the DNA is negatively charged \u2013","#9fb8c9",11);
+    label(cx,y+104,"the histones are positively charged +","#9fb8c9",11); }
+  else label(cx,y+96,"the DNA is negatively charged \u2013   the histones are positively charged +","#9fb8c9",11);
+  if(st===3||st===4) gxLine(cx,y+(M?130:118), acet>0.5
     ? "acetyl groups (Ac) reduce the positive charge, so the DNA is held less tightly"
     : "no acetyl groups \u2014 the histones are more positive and hold the DNA tightly",
     acet>0.5?"#7ef2b0":"#ff9d95",11);
-  if(st===6||st===7) label(cx,y+118,"methyl groups (Me) are added to cytosine bases in the DNA","#ffd98a",11);
-  if(coil>0.55) label(cx,y+140,"the chromatin condenses and supercoils","#ff9d95",11);
+  if(st===6||st===7) gxLine(cx,y+(M?130:118),"methyl groups (Me) are added to cytosine bases in the DNA","#ffd98a",11);
+  if(coil>0.55) gxLine(cx,y+(M?172:140),"the chromatin condenses and supercoils","#ff9d95",11);
   // one transcription factor, always the right shape: it can reach the promoter or it cannot
   const cyc=(t*0.40)%1, appr=ez(Math.min(1,cyc/0.5)), away=cyc>0.55?ez(seg(cyc,0.55,1)):0;
   const open2 = coil<0.4 && meC<0.25;
   const reach = open2 ? pm[1]-46 : pm[1]-116;
-  const d=wander(0,t,[178,128,318,152],2);
-  const fx=L(d[0],pm[0],appr), fy=L(L(d[1],reach,appr),140,away);
+  const d=wander(0,t,M?[90,150,390,170]:[178,128,318,152],2);
+  const fx=L(d[0],pm[0],appr), fy=L(L(d[1],reach,appr),M?156:140,away);
   gxFactor(fx,fy,true,false,false,"#e0a021");
-  if(st===3){ label(760,160,"its binding site and the promoter","#e0a021",11);
-    label(760,175,"region are the same colour","#e0a021",11); }
+  if(st===3){ if(M) gxLine(cx,y+240,"its binding site and the promoter region are the same colour","#e0a021",11);
+    else { label(760,160,"its binding site and the promoter","#e0a021",11);
+      label(760,175,"region are the same colour","#e0a021",11); } }
   if(cyc>0.5&&cyc<0.9){
-    if(open2) gxYes(760,206,"it binds the promoter region","transcription is activated");
-    else gxNo(760,206,"it cannot bind to the promoter region,","so transcription is not activated"); }
+    const qx=M?cx:760, qy=M?y+204:206;
+    if(open2) gxYes(qx,qy,"it binds the promoter region","transcription is activated");
+    else gxNo(qx,qy,"it cannot bind to the promoter region,","so transcription is not activated"); }
   const rate = 1-0.85*coil;
   gxRate(rate, rate>0.75?"high":rate>0.4?"reduced":"low");
-  if(st===7) label(470,528,"the base sequence has not changed \u2014 both changes are epigenetic","#e6c6f5",12);
+  if(st===7) gxLine(M?cx:470,M?y+244:528,"the base sequence has not changed \u2014 both changes are epigenetic","#e6c6f5",12);
 }
 /* ---------- view 4: siRNA ---------- */
-const GXSI={ x0:196, dx:31, mY:242, sY:364 };
+const GXSI={ get x0(){ return FLOW?26:196; }, get dx(){ return FLOW?25:31; }, mY:242, sY:364 };
 GXSI.seq=GENE.mrna; GXSI.a=5; GXSI.b=12;
 GXSI.si=[...GENE.mrna.slice(5,13)].map(b=>comp(b,true)).join("");
 GXSI.X=i=>GXSI.x0+i*GXSI.dx;
 function gxDrawSi(st,f,t){
-  title("Post-transcriptional control \u2014 RNA interference","RNAi \u00b7 AQA 3.8.2.2");
+  const M=FLOW, midX=M?PW/2:470, eOff=M?80:118;
+  title(M?"RNA interference":"Post-transcriptional control \u2014 RNA interference",M?"Post-transcriptional control \u00b7 AQA 3.8.2.2":"RNAi \u00b7 AQA 3.8.2.2");
   const n=GXSI.seq.length;
   const cut = st>=5 ? (st===5?ez(Math.max(0,seg(f,0.45,1))):1) : 0;
   const bound = st>=4 ? ez(Math.min(1,f/0.72)) : 0;
-  const shift = i => cut*( i<GXSI.a ? -44 : i>GXSI.b ? 44 : (i<9?-14:14) );
+  const shift = i => cut*( i<GXSI.a ? (M?-13:-44) : i>GXSI.b ? (M?13:44) : (i<9?(M?-4:-14):(M?4:14)) );
+  if(M) gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");
+  ctx.save(); if(M) ctx.translate(0,30);
   ctx.save(); ctx.strokeStyle=RNAC; ctx.lineWidth=7; ctx.lineCap="round";
   const runs = cut>0.02 ? [[0,GXSI.a-1],[GXSI.a,8],[9,GXSI.b],[GXSI.b+1,n-1]] : [[0,n-1]];
   for(const [a,b] of runs){ ctx.beginPath();
-    ctx.moveTo(GXSI.X(a)-14+shift(a),GXSI.mY); ctx.lineTo(GXSI.X(b)+14+shift(b),GXSI.mY); ctx.stroke(); }
+    ctx.moveTo(GXSI.X(a)-(M?9:14)+shift(a),GXSI.mY); ctx.lineTo(GXSI.X(b)+(M?9:14)+shift(b),GXSI.mY); ctx.stroke(); }
   ctx.restore();
   for(let i=0;i<n;i++) drawBase(GXSI.X(i)+shift(i),GXSI.mY+8,24,GXSI.seq[i],1,1,true,GXSI.mY);
-  label(GXSI.x0-24,GXSI.mY-30,"mRNA",RNAC,11.5,"right");
+  if(M) label(GXSI.x0-12,GXSI.mY-30,"mRNA",RNAC,11.5,"left"); else label(GXSI.x0-24,GXSI.mY-30,"mRNA",RNAC,11.5,"right");
   const drawSi=(y2,dbl)=>{ ctx.save(); ctx.strokeStyle="#f0a3c8"; ctx.lineWidth=6; ctx.lineCap="round";
     ctx.beginPath(); ctx.moveTo(GXSI.X(GXSI.a)-14,y2); ctx.lineTo(GXSI.X(GXSI.b)+14,y2); ctx.stroke();
     if(dbl){ ctx.beginPath(); ctx.moveTo(GXSI.X(GXSI.a)-14,y2+26); ctx.lineTo(GXSI.X(GXSI.b)+14,y2+26); ctx.stroke(); }
     ctx.restore();
-    label(GXSI.X(GXSI.a)-26,y2+(dbl?13:0),dbl?"siRNA (double-stranded)":"siRNA","#f0a3c8",11,"right"); };
-  if(st===1){ const d=wander(4,t,[300,452,660,486],3); drawSi(d[1],true); }
-  else if(st===2){ const u=ez(Math.min(1,f/0.66)), d=wander(4,t,[300,452,660,486],3);
+    const name=dbl?"siRNA (double-stranded)":"siRNA";
+    if(M) label((GXSI.X(GXSI.a)+GXSI.X(GXSI.b))/2,y2+(dbl?48:24),name,"#f0a3c8",11);
+    else label(GXSI.X(GXSI.a)-26,y2+(dbl?13:0),name,"#f0a3c8",11,"right"); };
+  if(st===1){ const d=wander(4,t,M?[240,440,250,470]:[300,452,660,486],3); drawSi(d[1],true); }
+  else if(st===2){ const u=ez(Math.min(1,f/0.66)), d=wander(4,t,M?[240,440,250,470]:[300,452,660,486],3);
     drawSi(470,true);
-    enzyme(L(886,GXSI.X(GXSI.b)+118,u),483,128,34,"#3fae8f","interference",11);
-    if(u>0.96) gxYes(470,410,"the protein binds the siRNA","");
+    enzyme(L(M?PW+70:886,GXSI.X(GXSI.b)+eOff,u),483,128,34,"#3fae8f","interference",11);
+    if(u>0.96) gxYes(midX,410,"the protein binds the siRNA","");
   } else if(st===3){ const y2=L(470,GXSI.sY+70,ez(f));
-    drawSi(y2,f<0.5); enzyme(GXSI.X(GXSI.b)+118,y2+(f<0.5?13:0),128,34,"#3fae8f","interference",11); }
+    drawSi(y2,f<0.5); enzyme(GXSI.X(GXSI.b)+eOff,y2+(f<0.5?13:0),128,34,"#3fae8f","interference",11); }
   else if(st>=4){ const y2=L(GXSI.sY+70,GXSI.sY,bound);
     drawSi(y2,false);
     for(let i=0;i<GXSI.si.length;i++) drawBase(GXSI.X(GXSI.a+i),y2-8,24,GXSI.si[i],-1,1,true,y2);
     if(bound>0.94) for(let i=0;i<GXSI.si.length;i++)
       drawHBonds(GXSI.X(GXSI.a+i)+shift(GXSI.a+i),GXSI.mY+32,y2-32,2);
-    enzyme(GXSI.X(GXSI.b)+118,y2,128,34,"#3fae8f","interference",11); }
-  if(st===4&&bound>0.94) gxYes(470,150,"complementary base pairing holds it on the mRNA","");
+    enzyme(GXSI.X(GXSI.b)+eOff,y2,128,34,"#3fae8f","interference",11); }
+  if(st===4&&bound>0.94) gxLine(midX,150,"complementary base pairing holds it on the mRNA","#7ef2b0",11);
   if(st===5){ const u=ez(Math.min(1,f/0.4));
-    enzyme(L(872,GXSI.X(9),u),GXSI.mY-64,130,32,"#e0743f","RNA hydrolase",10.5);
-    if(u>0.96) label(470,150,"the mRNA is cut into fragments","#ff9d95",11.5); }
-  if(st>=6) label(470,150,"the mRNA is cut into fragments","#ff9d95",11.5);
-  if(st>=6) label(470,186,"no polypeptide is made \u2014 the gene has been silenced","#ff9d95",12.5);
-  gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");
+    enzyme(L(M?PW+70:872,GXSI.X(9),u),GXSI.mY-64,130,32,"#e0743f","RNA hydrolase",10.5);
+    if(u>0.96) label(midX,150,"the mRNA is cut into fragments","#ff9d95",11.5); }
+  if(st>=6) label(midX,150,"the mRNA is cut into fragments","#ff9d95",11.5);
+  if(st>=6) gxLine(midX,186,"no polypeptide is made \u2014 the gene has been silenced","#ff9d95",12.5);
+  ctx.restore();
+  if(!M) gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");   /* wide screens: drawn last, so it stays in front */
 }
 function drawGX(){
   const R=gx(), A=gxSteps(), st=R.step, f=Math.min(1,R.t/A[st].d), t=gxElapsed();
   [gxDrawOverview,gxDrawEpi,gxDrawTF,gxDrawOest,gxDrawSi][S.gxView-1](st,f,t);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("genes switched on "+R.cum.on+"    genes switched off "+R.cum.off, 76, 552);
+  if(FLOW) ctx.font="700 14px system-ui";
+  ctx.fillText("genes switched on "+R.cum.on+"    genes switched off "+R.cum.off, FLOW?20:76, FLOW?PH-22:552);
   ctx.restore();
 }
 
@@ -2103,6 +2237,8 @@ function seekTo(fr){ const R=STATE(),A=STEPS(); let t=Math.max(0,Math.min(1,fr))
 
 function refresh(){
   const st=STAGES[S.sub];
+  const tc=document.getElementById("tally-card");   // counts stay folded, except Meselson–Stahl where they are the result
+  if(tc.dataset.sub!==S.sub){ tc.dataset.sub=S.sub; tc.open=S.sub==="meselson"; }
   document.getElementById("facts").innerHTML=st.facts.map(f=>"<li>"+f+"</li>").join("");
   document.getElementById("keynote").textContent = st.note;
   document.getElementById("keynote").textContent += (S.sub==="transcription"||S.sub==="translation") ? "  RNA bases are shown in a darker shade than DNA bases." : "";
@@ -2201,7 +2337,8 @@ sT.addEventListener("input",()=>{ seekTo(+sT.value/1000);
 
 function gxPick(e){
   const r=cv.getBoundingClientRect();
-  const x=(e.clientX-r.left)/VS, y=(e.clientY-r.top)/VS;
+  // measured from the canvas as displayed, which can be narrower than the size it was drawn for
+  const x=(e.clientX-r.left)*(FLOW?PW:CW)/r.width+(FLOW?38:0), y=(e.clientY-r.top)*(FLOW?PH:CH)/r.height;
   for(let i=GXHIT.length-1;i>=0;i--){ const h=GXHIT[i];
     if(x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1) return h.k; }
   return null;

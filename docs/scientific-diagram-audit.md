@@ -1,5 +1,21 @@
 # Static scientific diagram audit
 
+## 30 December 2026: glucose drawn as a hexagon (A-level, Human Biology, GCSE)
+
+Every drawing that mentions glucose was looked at. Eight showed glucose units as circles or squares and now use hexagons: disaccharides, hydrolysis of sucrose, carbohydrate digestion and glucose in the liver (A-level); digesting starch, absorbing glucose and insulin targets (Human Biology); dialysis (GCSE). Fructose is a pentagon and galactose a hexagon of a different colour. Left as they are: drawings where circles are carbon atoms or mixed small molecules, stored-fuel symbols in muscle fibres, and the small beads in the amylose helix.
+
+## 30 December 2026: GCSE Chemistry and Physics, drawings a photograph cannot replace
+
+46 GCSE Chemistry and Physics Learn lessons had no drawing. Only those where the idea cannot be seen in a photograph were drawn: alpha scattering and the plum pudding and nuclear models (c1-model, p4-model), sodium's shells (c1-shells), strong and weak acids (c4-strong), the aluminium cell (c4-alu), measuring for Rf (c8-chroma), the field of a bar magnet (p7-fields), and the fields of a wire and a solenoid (p7-electro). Alpha paths are calculated from repulsion by a point nucleus; the nucleus is not to scale. The other lessons keep their photographs.
+
+## 30 December 2026: glucose movement figure (A-level, Human Biology, GCSE)
+
+Changed at the owner's request: glucose and water now have different wavy arrows, each process is named, membrane sides are labelled and glucose is a hexagon. Placed on the A-level homeostasis page, the Human Biology lesson on low and high blood glucose, and (GCSE wording) the GCSE lesson on controlling blood glucose.
+
+## 28 December 2026: rates and equilibrium drawings (GCSE Chemistry Learn)
+
+Six still drawings and one looping animation in six lessons (c6-rate, c6-factors, c6-collision, c6-catalysts, c6-reversible, c6-lechat): gas volume against time in three stages with the initial rate named; one 2 cm cube against eight 1 cm cubes; slow and fast collisions (animation, faster particles collide first and are then bonded); low and high concentration; reaction profile with and without a catalyst; forward and reverse rates meeting; pressure and the ammonia equilibrium. Viewed on phone-width screens and revised from the site owner's feedback. Graph data are made up and particle drawings are not to scale.
+
 ## Resume here — 20 December 2026
 
 The [release checkpoint](#release-reconciliation-after-the-inline-figure-and-rp9-label-updates) records the latest production checks and the current diagram branches. The [change and GIF list](#current-change-and-gif-candidates) groups candidates by teaching purpose. The census is incomplete. Older entries refer to the named revisions; check the newest source-specific entry before changing a diagram.
@@ -137,7 +153,7 @@ These site-authored schematics were added in `942b2c9`; the TLC provenance is al
 
 | Diagram and source | Context and purpose | Status / findings |
 | --- | --- | --- |
-| Milk clearing apparatus (`public/assets/required-practicals/rp1-apparatus.svg`) | RP1 Independent Practice `/alevel/#practical-1-practice`; teaching enzyme endpoint setup. | Updated and verified — P1: moved trypsin and water-bath labels clear of the apparatus outline and each other. Small mobile text remains deferred. |
+| Milk clearing apparatus (`public/assets/required-practicals/rp1-apparatus.svg`) | RP1 Independent Practice `/alevel/#practical-1-practice`; teaching enzyme endpoint setup. | Updated and verified — P1. The milk and trypsin labels now sit beneath the separate tubes. A pupil can distinguish mixing and starting the timer from the visible cross that marks the endpoint. A taller canvas and two-line captions increase the phone label size from 9.5–10.1 to 13.1–14.0 CSS px at 320 px, depending on theme. The apparatus geometry and method question are preserved. Compared the practice figure at 320, 390, 768 and 1280 px, both themes. Checked label clearance, grayscale, correct method feedback and page fit, including native 200% and 400% Chromium zoom. Retain a still for comparing the stages. Manual screen-reader and production checks remain open. [PR #543](https://github.com/mnarajos/Narajos-site/pull/543). |
 | Potato osmosis apparatus (`public/assets/required-practicals/rp3-apparatus.svg`) | RP3 Independent Practice `/alevel/#practical-3-practice`; teaching preparation and mass measurement. | Updated and verified — P1: moved and enlarged tube letters clear of tube rims. Small mobile text remains deferred. |
 | Beetroot apparatus (`public/assets/required-practicals/rp4-apparatus.svg`) | RP4 Independent Practice `/alevel/#practical-4-practice`; teaching temperature treatments and pigment measurement. | Deferred — P1: small mobile labels need a more accessible enlargement or layout. |
 | Glucose calibration apparatus (`public/assets/required-practicals/rp11-apparatus.svg`) | RP11 Independent Practice `/alevel/#practical-11-practice`; teaching standards and colorimetry. | Updated and verified — P2: separated the settling caption from the bath outline. Small mobile text remains deferred. |
@@ -1207,7 +1223,7 @@ ABO review: opened Review key knowledge and inspected the rendered figure at 320
 | `public/human-biology/bacteriophage.svg` | F170 microbiology recap `/human-biology/#catchup/f170/4.1.5/2`; show a tailed bacteriophage attaching and its genome entering a bacterium. | Reviewed — no change; no priority finding. |
 | `public/human-biology/artery-plaque-comparison.svg` | F170 circulation recap `/human-biology/#catchup/f170/2.1.3/1`; compare open lumens. | Updated and verified — P1: moved the narrowed-lumen label clear of the vessel boundary. |
 | `public/human-biology/aorta-comparison.svg` | F171 aneurysm and hypertension independent practice `/human-biology/#catchup/f171/1.2.1.aorta`; interpret two fictional scans without inferring blood pressure. | Updated and verified — P1: moved the slightly enlarged diameter labels beside their respective measurement lines, clear of the vessel outlines. Compared the actual question before and after at 320, 768 and 1280 px; values, vessel shapes, accessible description and assessment demand are unchanged. Human Biology catch-up, visual-integrity and site checks passed. See Git history. |
-| `public/human-biology/alveolar-wall-loss.svg` | F171 COPD and airways teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.airways`, including worked-model uses. | Updated and verified — P2: shortened a line that nearly touched both SVG edges. |
+| `public/human-biology/alveolar-wall-loss.svg` | F171 COPD and airways teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.airways`, including worked-model uses. | Updated and verified — P2: shortened a line that nearly touched both SVG edges. Redrawn 31 December 2026 as two regions traced from the emphysema micrograph. |
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
@@ -2940,6 +2956,19 @@ Gene-therapy placement reconciliation: in `/human-biology/#catchup/f172/a4`, `ge
 
 Inspected these worked steps and surrounding explanations at 320 px, the study chart at 768 px, and the vessel and pulse-oximetry figures at 1280 px on the PR #198 branch. Advanced using the page's existing controls; no source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
 
+### F170 and F171 respiratory measurement diagrams, PR #442
+
+| Source and context | Outcome and evidence |
+| --- | --- |
+| `public/human-biology/peak-flow-method.svg` in F170 2.2.3, F171 4.1 (two uses) and F171 a4/1 | **Updated and verified, P2.** Pupils follow the outward blow through the meter and use the highest acceptable reading. The embedded description formerly referred to a repeat-blow symbol that is absent. It now identifies the written instruction. Enlarged the instruction labels from 15 to 16 SVG units. Keep static for method recall. |
+| `public/human-biology/f171-expired-volume-time.svg` in F171 4.1, worked comparison | **Updated and verified, P2.** At one second A reaches 1.5 L and B reaches 1 L. Their equal initial slopes depict equal peak flows. A pupil could mistake a higher volume for a higher maximum flow. Enlarged the axis labels, ticks and legend and moved the rotated title inward. The continuous and dashed curves distinguish the cases in grayscale. Keep static for comparing slopes and reading values. |
+
+Compared the five lesson placements on main `c8c2b248` and with the candidate assets at 320, 390, 768 and 1280 CSS px in both themes. Read the F171 measurement explanation and question and inspected the phone and desktop figures with their captions. At 320 px the figures display at 248 px wide, giving the 16-unit labels a displayed size of about 14.2 px. The plotted paths, one-second values and assessment content are preserved. The course register maps these distinctions to F171 4.1-r06 and 4.1-r08. Native zoom and manual screen-reader checks remain open.
+
+Historical KS3 and assessment follow-ups merged into this branch are preserved at `739f6cef`. The cumulative inventory in #485 carries the later source-specific outcomes.
+
+**F170 mitosis Challenge, reviewed — no change.** The site-authored `public/assets/practice-diagrams/mitosis-cell.svg` from #1141 supplies `cell-stage-anaphase` in section 1.1.5 (course register 1.1.5-r07). A pupil must notice two separated groups with their pointed ends facing opposite poles. The clear equator distinguishes this arrangement from alignment at metaphase; there are no new nuclei or cleavage furrow. The accessible alternative gives the same spatial evidence while leaving the stage to the pupil. Inspected the current Challenge on main `c8c2b248` using a saved-question session, including the unlabelled drawing, choices and grayscale rendering. Keyboard choice and correct explanatory feedback passed at 320/390/768/1280 px in both themes with no page overflow. Keep static for this identification question. The snapshot shows position; the post-answer explanation supplies movement. Physical-device and manual screen-reader checks remain open.
+
 ## Human Biology tissue and infection worked-model reuse
 
 | Source and instructional context | Outcome |
@@ -2949,6 +2978,17 @@ Inspected these worked steps and surrounding explanations at 320 px, the study c
 | `f171-tick-bacterium.svg`, `/human-biology/#catchup/f171/1.3.1.bacteria`, worked steps 1–2 | Reviewed — no change in these reuses. Separate shapes and labels identify the vector and bacterium, and the text says not every tick carries it. The accompanying credited photograph is outside the diagram audit. |
 
 Inspected the listed worked states and captions at 320 px and the myelin view at 1280 px on the PR #198 branch; checked full phone page views to distinguish capture cropping from actual clipping. Used the existing page controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+### F171 sleep-study and vaccination comparisons, PR #440
+
+| Source in `public/human-biology/` | Student-facing purpose and outcome |
+| --- | --- |
+| `f171-sleep-study-bars.svg` | **Updated and verified.** Compare fictional group means of 35 and 15 minutes on one scale. The observed difference of 20 minutes alone cannot establish a workshop effect. Enlarged category labels, scale and values. |
+| `f171-sleep-study-confounding.svg` | **Updated and verified.** Trace how motivation could influence attendance and changes to routine. The larger caveat calls the arrows possible links. Their directions and the explanation of confounding are preserved. |
+| `f171-vaccine-delivery.svg` | **Updated and verified.** Compare two forms of instruction delivery with direct supply of a selected antigen. Enlarged the explanations and kept a gap after the subunit arrow. |
+| `f171-vaccine-organisms.svg` | **Updated and verified.** Compare the inactivated organism, weakened organism and inactivated toxin. The two organism rows distinguish replication explicitly and the toxoid has its own label and shape. Enlarged the explanations. |
+
+Compared all twelve visible placements in F171 a5, a5/1, 3.2.2 and 3.2.2/1, /2 and /4 on main `c8c2b248` and with the candidates, at 320/390/768/1280 px in light and dark. Inspected the captions, adjacent learning context, axes, branch and arrow destinations and multi-line text. The 16-unit labels display at about 14.2 CSS px at 320 px. Every text box fits its viewBox. All four diagrams are best kept static for comparison. The two historical screening alternative-text edits are already on main via #889. Manual screen-reader and native zoom checks remain open.
 
 ## Human Biology nervous-system and baseline worked-model reuse
 
@@ -5876,6 +5916,13 @@ A new basename-only scan on main `ebb1b4a3`, before this entry, found **167 unma
 | `greenhouse-compare` | Year 11 greenhouse opening; compare the effect of greenhouse gases | Not reviewed — context/source verification remains. |
 | `membrane-simple-diffusion` | A-level a2/diffusion/0; movement through the bilayer | Not reviewed — context/source verification remains. |
 | `membrane-channel-protein` | A-level a2/diffusion/0 and Human Biology membrane-transport teaching; channel-mediated diffusion | Not reviewed — context/source verification remains. |
+| `membrane-cotransport-ileum` | A-level a2/active Key idea and a3/absorption/0; sodium–glucose co-transport in the ileum (potassium omitted, one sodium ion per glucose shown; names and process labels are on the proteins, the numbered explanation is in the caption; blood flow carries glucose away; each step is shown alone with the rest blurred before all three run together) | Not reviewed — context/source verification remains. |
+| `membrane-glucose-carrier` | A-level a2/diffusion/0 and Human Biology f170/1.1.4; facilitated diffusion of glucose through carrier proteins (binding, then shape change, then release; only the net movement is shown until the concentrations are equal, then movement both ways; the owner accepted this simplification on 30 December 2026) | Not reviewed — context/source verification remains. |
+| `membrane-active-transport` | A-level a2/active (step "How the carrier works") and Human Biology f170/1.1.4; active transport of sodium ions out of a cell through carrier proteins (Na⁺ binds, ATP binds, ATP hydrolysed, shape change, release); potassium ions not shown and one Na⁺ per ATP, both simplifications | Not reviewed — context/source verification remains. |
+| `membrane-sodium-potassium-pump` | A-level a6/resting/1; the Na⁺/K⁺ ATPase cycle, 3 Na⁺ out and 2 K⁺ in for each ATP hydrolysed. Order of steps checked against the Post–Albers scheme (https://pmc.ncbi.nlm.nih.gov/articles/PMC9458724/). Simplifications: separate binding sites are drawn for Na⁺ and K⁺, although the real pump reuses sites; the second ATP binding step before K⁺ release is left out | Not reviewed — context/source verification remains. |
+| `axon-voltage-gated-channels` | A-level a6/actionpot/0; voltage-gated Na⁺ and K⁺ channels with a membrane potential graph drawn in step. Sodium ions spreading along the axon raise the potential to threshold; Na⁺ channels open at threshold; K⁺ channels are triggered at threshold but open later (https://openbooks.lib.msu.edu/introneuroscience1/chapter/action-potentials/). Simplifications chosen by the owner: one gate per channel, drawn on the outside of the membrane (real activation gates are on the cytoplasmic side and Na⁺ channels have a separate inactivation gate); the animation ends when the K⁺ channels close | Not reviewed — context/source verification remains. |
+| `axon-action-potential-propagation` | A-level a6/speed/0; positive feedback in depolarisation, then a non-myelinated axon zoomed out. Each section's Na⁺ depolarises the next to threshold (AQA 7402/2 Autumn 2021 Q02.2: in non-myelinated axons depolarisation occurs along the whole length). 1 s of video is 1 ms and the frame is 7 mm, so speed is 1 m/s, within the usual range of about 0.5 to 2 m/s for non-myelinated axons. Simplifications: one gate per channel, drawn outside; Na⁺ shown moving along with the impulse, although in a real axon the charge spreads much faster than any one ion moves; K⁺ channels not shown; width not to scale | Not reviewed — context/source verification remains. |
+| `synapse-calcium-channels` | A-level a6/synapse/0; voltage-gated Ca²⁺ channels in the presynaptic membrane of a cholinergic synapse: depolarisation, Ca²⁺ diffuses in, docked vesicles fuse and release acetylcholine, which diffuses across the cleft and binds to receptors (AQA 7402/2 mark schemes June 2020 and June 2023). Stops at binding; same gate simplification as above | Not reviewed — context/source verification remains. |
 | `osmosis-utube-ks5` | A-level osmosis theory/Exam Skills/Learn movement and Human Biology membrane transport; water-potential terminology | Not reviewed — context/source verification remains. |
 | `osmosis-red-blood-cells-ks5` | A-level osmosis Learn cells and a2/osmosis/1 recap; animal-cell comparison | Not reviewed — context/source verification remains. |
 | `osmosis-plant-cells-ks5` | A-level osmosis Learn cells, a2/osmosis/1 recap and a2/osmchain/1; plant-cell comparison | Not reviewed — context/source verification remains. |
@@ -8654,3 +8701,96 @@ In `public/assets/gcse-learn-figures.js`. They replace `sodiumChlorideTransfer`,
 
 - **`f170-sensor-lag.svg`** (`lp-f170-sensor-lag-graph`). One job: compare two readings at the same time. The sensor line follows the blood line about 10 minutes later. The lines differ in colour and in dash pattern.
 - **`f171-two-children-weight.svg`** (`lp-f171-same-weight-now`). One job: see that two children reach the same weight in different ways. Child B gains almost nothing from 9 to 15 months.
+
+## 28 December 2026: moles and concentration drawings (GCSE Chemistry Learn)
+
+Six drawings in `gcse-learn-chemistry-drawings.js`, one job each.
+- `c3-gasvol`: one mole of H₂, O₂ and CO₂ has the same volume (24 dm³) with different masses.
+- `c3-molar`: full worked method from cm³ to mass for a solution.
+- `c3-moles`: conversion chart, mass, moles, particles.
+- `c3-eqmoles`: mass to mass through the mole ratio (2Mg + O₂ → 2MgO).
+- `c3-limiting`: particles before and after; magnesium limiting, oxygen in excess.
+- `c3-conc`: same volume, twice the solute, twice the concentration. Particles are not to scale.
+
+Shown to Dr Narajos as screenshots and approved on 28 December.
+
+## 28 December 2026: bonding, states and cracking drawings (GCSE Chemistry Learn)
+
+- `c2-bonds`: the three strong bonds, one small picture of each.
+- `c2-ionic`: sodium gives its outer electron to chlorine; the transferred electron stays a cross.
+- `c2-covalent2`: boiling water. Forces between gas molecules are drawn faint because they are far weaker; the molecules stay whole.
+- `c7-cracking`: decane to octane and ethene as structural formulae, alkanes brown, alkene green.
+- `c2-states`: reuses the changes of state drawing without sublimating, which the chemistry course does not ask for.
+
+Shown to Dr Narajos as screenshots, changed on his feedback and approved.
+
+## 29 December 2026: hydrocarbons, polymers, atmosphere and resources drawings (GCSE Chemistry Learn)
+
+- `c7-crude`: first four alkanes; each added CH₂ takes a new colour and keeps it.
+- `c7-props`: propane against decane, with the differences in properties.
+- `c2-polymers`: covalent bonds along chains; dashed intermolecular forces touch no particular atom.
+- `c9-greenhouse`: short and long wavelengths shown by wave spacing; warm ground as in the greenhouse animation.
+- `c10-corrosion`: three-tube rusting experiment with sealed bungs.
+- `c10-potable`: flow chart from fresh water to potable water.
+
+Shown to Dr Narajos as screenshots, changed on his feedback and approved.
+
+## Three A-level figures taken off their lessons (29 Dec 2026)
+
+Teacher decision after a check of the 18 December tube figures against the diagram rules and for cognitive load. The drawings stay in the repository but are no longer shown.
+
+| Figure | Why | What the lesson shows instead |
+| --- | --- | --- |
+| "Mass flow from source to sink" (`a3/phloem/0`) | Straight water arrows (water must be a blue wavy arrow), eight labels and a sentence inside the figure; it repeated the practice diagram. | The "mass flow hypothesis" practice diagram already in the lesson: xylem, a sieve tube with sieve plates, companion cells, blue wavy water arrows and orange sucrose arrows. |
+| "Loop length and water conservation" (`a6/loop/2`) | Straight water arrows and a five-sentence caption. | "Water leaves in the medulla" in the same lesson. The lesson text still says that animals in dry habitats have longer loops. |
+| "Body and kidney vessel routes" (`a3/circulation/1`) | No instructional benefit (teacher). | The lesson text names the vena cava, aorta and renal vessels; "Vessels between heart and lungs" stays. |
+
+Not changed: the Human Biology "Oocyte route" figure, which three lessons and the Dictionary's "oviduct" picture use. Held for discussion with the teacher.
+
+## Weak tube figures replaced by better figures already on the site (30 Dec 2026)
+
+Teacher instruction: search every existing figure first, replace a weak figure where a better one exists, then judge what is left, including for shapes that look ridiculous, misshapen or phallic. The search covered all 472 SVG files, the figure titles in every lesson script, the 446 Dictionary pictures, the practice diagrams and the diagram bank, and each affected lesson was viewed in the page. The old drawings stay in the repository, unmapped.
+
+| Weak figure | Problem | Now shown instead |
+| --- | --- | --- |
+| Human Biology "Sperm route" (`f170-sperm-route.svg`) | A hooked tube beside an oval; stub label lines; a sentence in the figure. | "The male reproductive system from the side" (`f170-male-side-view.svg`), in the gametes lesson and the reproductive tissues recap. |
+| Human Biology "Oocyte route" (`f175-oocyte-route.svg`) | Two drawings and a sentence in one frame; an oval, a tube and a domed end read as a crude shape. | "Female reproductive anatomy" (`f170-female-reproductive-anatomy.svg`, a standalone copy of the schematic in `assets/catchup-visuals.js`). |
+| Human Biology "A blocked route" (`f175-blocked-gamete-routes.svg`) | A circle, a shaft and a domed end: reads as phallic. Four lines of prose. It repeated the obstructed oviduct figure in the same lesson. | Removed. The lesson keeps "Obstructed oviduct" and "Where fertility can fail". |
+| Human Biology "An IVF route" (`f175-ivf-bypass.svg`) | Third IVF figure in one lesson; mostly text; label under the minimum size. | Removed. The lesson keeps "IVF and ICSI" and "Where sperm and oocyte meet". |
+| Human Biology "Airways to air sacs" (`f171-bronchiole-alveoli.svg`) | Bronchioles ended in closed tips; the alveoli were a separate drawing; sentences in the figure. | The A-level "Airways to the alveoli" drawing (`f171-airways-to-alveoli.svg`, a standalone copy of the figure in `alevel/catchup-exchange-extra-figures.js`). |
+| Human Biology side-view hiatus hernia (`f171-hiatus-hernia.svg`) in the hiatus lesson | Bold and coloured labels; the lesson already compared the usual position with a sliding hernia. | Removed from the lesson. It is still used by one photo question. |
+| A-level "Water movement through a leaf" (`a3/xylem/0`) | Straight water arrows, a plain oval for a mesophyll cell and a thick label line. | Removed. "Water loss changes water potential" and "Air conditions and water-vapour loss" in the same lesson cover it. |
+
+The two standalone copies must be regenerated if their source drawings change.
+
+**Kept, no better figure exists:** Human Biology nephron overview and "Obstructed oviduct"; A-level insect tracheal system, "Cohesion in the xylem" and vein valves. Their open faults are in the project note of 29 December.
+
+## Faults fixed in the figures that were kept (30 Dec 2026)
+
+Teacher instruction: fix the faults already identified without waiting to be asked.
+
+| Figure | Change |
+| --- | --- |
+| Human Biology hiatus practice diagram (`assets/practice-diagrams/hiatus.svg`, used by one Challenge question) | Redrawn from the stomach shape of the hiatus position figure. The old drawing was a straight tube ending in a rounded bulb, with a badly filled oesophagus. Labels are lower case, with thin black lines. |
+| Human Biology "Obstructed oviduct" (`oviduct-obstruction.svg`) | Redrawn on the female reproductive anatomy figure, with a solid block in each oviduct and only four labels (ovary, oviduct, uterus, block). The old drawing had a cup for a uterus and three lines of prose. |
+| Human Biology nephron overview | Labels only: the three sentences are gone. Water returns to the blood capillary on a blue wavy arrow and ions on a purple wavy arrow. The "tubule" label no longer touches its line. Labels are lower case. |
+| A-level insect tracheal system | Oxygen now crosses each gap on a thin red wavy arrow that ends inside the cell. |
+| A-level "Cohesion in the xylem" | Thin black label lines beside the vessel; the "cohesion" line meets a hydrogen bond at a clear angle and no longer runs on from it. "Molecules greatly enlarged" moved to the caption. |
+| A-level vein valves | In-figure sentences cut to "valve open" and "valve closed"; the note that the veins are cut lengthways moved to the caption. |
+
+Dictionary pictures retaken: "oviduct" (now the anatomy figure) and "trachea (insects)". The "in vitro fertilisation" picture is still a crop of the retired IVF route drawing.
+
+**Not done:** the "Two kinds of evidence" figure in the hiatus lesson. The teacher wants a real Radiopaedia scan of a hiatus hernia with labels, and a separate small card for the reported symptom ("symptoms are what a patient reports"), with no "schematic" note. Radiopaedia could not be reached from this session. A candidate is the barium swallow case "Gastro-oesophageal reflux disease and hiatus hernia on barium swallow" (rID 190928, CC BY-NC-SA 3.0). `f171-reflux-daily-life.svg` is not used by any page.
+
+## Remaining label faults and the hiatus hernia scans (30 December 2026)
+
+- Fixed: capital initials on common-noun labels in several A-level and Human Biology figures; label clashes on the hiatus position and pulmonary valve figures; sentences inside the sickle vessel and aorta widening figures; IVF and ICSI figure redrawn.
+- Replaced the drawn "two kinds of evidence" figure with a labelled, traced barium swallow and a separate symptom card. Added three labelled CT views of a large hiatus hernia as their own lesson step.
+- Removed the unused reflux daily-life drawing; the lesson already shows photographs.
+- Limit: the tracing was drawn by eye from the Radiopaedia images and has not been checked by a radiologist.
+
+## Hiatus hernia scans: less to read (30 December 2026)
+
+- Owner feedback: the labelling is good and the see-through colour coding is liked, but labels that explain (for example that gas is black), long or avoidable label lines and lines crossing structures add load.
+- The four scan figures now use one or two word labels placed on or beside the structure, with no label lines, and one colour per structure across all views.
+- Second round of owner feedback, same day: left and right shown as a circled R and L; the oesophagus, hernia and stomach drawn as one continuous tube with fading colours and no dividing lines, with dashed lines carrying the oesophagus up towards the neck; "R lung" and "L lung"; captions name the plane (axial, coronal, sagittal); aorta, pulmonary artery and vena cava shaded where each view shows them.

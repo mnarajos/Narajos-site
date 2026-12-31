@@ -7,12 +7,26 @@
  "use strict";
  const placements = {
   // Above "Two routes down a concentration gradient" and "A carrier changes shape".
-  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein"],
+  "a2/diffusion/0": ["membrane-simple-diffusion", "membrane-channel-protein", "membrane-glucose-carrier"],
+  // Above "Glucose absorption in the ileum" in the Key idea of Active transport and co-transport
+  // ("key": a step-by-step lesson's Key idea figure), and above "Sodium–glucose co-transport" (Absorption in the ileum).
+  "a2/active/key": ["membrane-cotransport-ileum"],
+  // "step2": above the still figure in the lesson step "How the carrier works" (steps count from 0).
+  "a2/active/step2": ["membrane-active-transport"],
+  "a3/absorption/0": ["membrane-cotransport-ileum"],
   // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
   // Above "Follow the osmosis chain".
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
+  // Above "Maintaining the resting potential".
+  "a6/resting/1": ["membrane-sodium-potassium-pump"],
+  // Above "An action potential over time".
+  "a6/actionpot/0": ["axon-voltage-gated-channels"],
+  // Above "Conduction along a myelinated axon": the non-myelinated axon first, for comparison.
+  "a6/speed/0": ["axon-action-potential-propagation"],
+  // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
+  "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".
   "a1/enzymes/1": ["enzyme-binding"],
   // The author's own clips (credit "Author's own video"). Tropisms: after the notes on IAA. Species: after the courtship notes.

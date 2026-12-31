@@ -486,3 +486,45 @@ export function stringWaves() {
       `, 320, 284),
     "The signal generator sets the frequency. Count the loops between the vibration generator and the bridge, and measure that length. Divide by the number of loops, then double it to get the wavelength.");
 }
+
+
+const FIELD = "#2f5f96";
+const fieldHead = (x, y, s) => `<path d="M${x + 6 * s} ${y}l${-12 * s} -6v12Z" fill="${FIELD}"/>`;
+const fieldLine = d => `<path d="${d}" fill="none" stroke="${FIELD}" stroke-width="1.8"/>`;
+const pole = (x, y, letter) => `<circle cx="${x}" cy="${y}" r="13" fill="${letter === "N" ? "#e8a7a1" : "#cfd6dc"}" stroke="${K}" stroke-width="1"/>` + lab(x, y + 6, letter);
+export function barMagnetField() {
+  // Field lines between two poles are arcs of circles that pass through both poles.
+  const cy = 132, half = 56;
+  const arcs = [80, 108, 130].map(deg => { const f = deg * Math.PI / 180, R = half / Math.sin(f), h = half * Math.tan(f / 2);
+    return [-1, 1].map(s => fieldLine(`M${160 + half} ${cy}A${R.toFixed(1)} ${R.toFixed(1)} 0 ${deg > 90 ? 1 : 0} ${s < 0 ? 0 : 1} ${160 - half} ${cy}`) + fieldHead(160, +(cy + s * h).toFixed(1), -1)).join(""); }).join("");
+  return picture("The field around a bar magnet",
+    diagram("A bar magnet with south on the left and north on the right. Field lines leave the north pole, curve round outside the magnet and go into the south pole. They are closest together at the poles.",
+      arcs + fieldLine(`M226 ${cy}H312M8 ${cy}H94`) + fieldHead(274, cy, 1) + fieldHead(52, cy, 1) +
+      `<rect x="94" y="110" width="66" height="44" fill="#cfd6dc" stroke="${K}" stroke-width="1.2"/><rect x="160" y="110" width="66" height="44" fill="#e8a7a1" stroke="${K}" stroke-width="1.2"/>` + lab(127, 139, "S", "middle", 20) + lab(193, 139, "N", "middle", 20), 320, 264),
+    "The arrows go from north to south. The lines are closest at the poles, where the field is strongest.");
+}
+export function wireField() {
+  const ring = (rx, ry) => `<ellipse cx="160" cy="120" rx="${rx}" ry="${ry}" fill="none" stroke="${FIELD}" stroke-width="1.8"/>`;
+  const head = (x, y) => `<path d="M${x + 7} ${y}l-12 -6v12Z" fill="${FIELD}"/>`;
+  // The far half of each circle is drawn before the wire and the near half after it.
+  const near = (rx, ry) => `<path d="M${160 - rx} 120A${rx} ${ry} 0 0 0 ${160 + rx} 120" fill="none" stroke="${FIELD}" stroke-width="1.8"/>`;
+  const rings = [[36, 13], [66, 24], [118, 43]];
+  return picture("The field around a wire",
+    diagram("A straight, upright wire with a current flowing up it. The magnetic field lines are circles around the wire. They are closer together near the wire.",
+      rings.map(r => ring(...r)).join("") + `<rect x="155" y="22" width="10" height="196" fill="#d98a55" stroke="#8c4a10" stroke-width="1"/>` + rings.map(r => near(...r)).join("") + rings.map(([, ry]) => head(178, 120 + ry * .985)).join("") +
+      arrow(186, 74, 186, 28, K, 3) + lab(198, 56, "current", "start") + lab(8, 196, "magnetic field", "start"), 320, 226),
+    "The field is strongest close to the wire, where the circles are closest together.");
+}
+export function solenoidField() {
+  const xs = Array.from({length: 7}, (_, i) => 97 + i * 21), cy = 120;
+  const back = xs.map(x => `<path d="M${x + 4} 90A9 30 0 0 1 ${x + 4} 150" fill="none" stroke="#a8643a" stroke-width="4"/>`).join("");
+  const front = xs.map(x => `<path d="M${x + 4} 90A9 30 0 0 0 ${x + 4} 150" fill="none" stroke="#d98a55" stroke-width="5"/>`).join("");
+  const loop = s => [[8, 100, 84], [18, 62, 48]].map(([a, h, out]) => {
+    const y = cy + s * a, t = cy + s * h;
+    return fieldLine(`M90 ${y}H236C${236 + out} ${y} ${200 + out} ${t} 160 ${t}S${84 - out} ${y} 90 ${y}`) + fieldHead(160, t, -1);
+  }).join("");
+  return picture("The field of a solenoid",
+    diagram("A coil of wire called a solenoid. Inside it the field lines are straight, parallel and close together. Outside, they curve round from the north end on the right to the south end on the left, like the field of a bar magnet.",
+      back + loop(-1) + loop(1) + fieldLine("M10 120H310") + front + [102, 112, 120, 128, 138].map(y => `<path d="M176 ${y}l-9 -4v8Z" fill="${FIELD}"/>`).join("") + pole(18, 120, "S") + pole(302, 120, "N"), 320, 240),
+    "Inside, the field is strong and uniform (the same everywhere). Outside, it is like the field of a bar magnet.");
+}

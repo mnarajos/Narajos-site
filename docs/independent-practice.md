@@ -2,6 +2,8 @@
 
 Status: used by all 30 A-level Independent Practice pages, December 2026. All 30 (antimicrobial evidence, co-transport, ventilation and lung disease, recombinant DNA and PCR, control of gene expression, xylem and phloem, haemoglobin and fish gills, lipid digestion and absorption, DNA probes and screening, stem cells, genetic fingerprinting, heart dissection, ADH and water balance, control of blood glucose, IAA and plant growth, muscle contraction and fibre types, nerve impulses and synapses, receptors and control of heart rate, allele frequency, selection and speciation, sampling plants with quadrats and transects, cell fractionation and microscopes, HIV and monoclonal antibodies, immune responses and vaccines, enzyme rates and inhibitors, polysaccharides and enzymes, DNA replication, species diversity, DNA to protein, nutrient cycles, productivity and farming) were written or rewritten for the model. The research behind the model, the sort of the existing pages and the approved pilot wording are kept in the teacher's project documents.
 
+For building a set for another course, see the informal [course guide](independent-practice-course-guide.md).
+
 ## What Independent Practice is
 
 Work a learner does alone, usually at home, in one sitting of about 30 to 60 minutes, at roughly the level already taught. It is open book in principle, but the page asks for a first attempt without notes. The learner writes in their exercise book in their usual pen, then self-marks in a second colour, for example purple, and corrects underneath without rubbing out. That marking in the book is the teacher's evidence; the site keeps no record beyond the learner's device.
@@ -54,7 +56,23 @@ Each question is a `<section class="ip-q" id="q1">` inside a section card. The p
 
 ## Human Biology sample (28 December 2026)
 
-One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is not linked from any lesson until the owner approves it.
+One unlisted sample page, `/human-biology/independent-practice/asthma-copd/`, follows the model above and adds three things the owner asked to try (now on every page unless `marking.js` sets `printExtras: false`): a questions-only printout, a printout with answer lines, and a separate mark scheme (`?view=mark-scheme`) to read or print. Printed sheets have a header and footer; page numbers depend on the browser. It is linked from the F171 topic 1 page (29 December 2026).
+
+## Human Biology exam units (29 December 2026)
+
+One set for each F170 and F171 topic, 27 to 32 marks, problem sets A to C. F170: `cells-microscopy`, `organs-systems`, `hormones-nerves-reproduction` and `microbes`. F171: `asthma-copd`, `treating-disease`, `immune-response`, `diagnosis-monitoring` and `using-evidence` (30 December). Each is linked once, after the lessons on its topic page. A set covers a few ideas from the topic, not all of it. Stems are short and start near GCSE level; contexts and numbers are invented.
+
+Marks and pitch (checked against the specification and assessment guide, 30 December 2026): a point-marked part is typically worth 1 to 4 marks in F170 and F171. Only F171 has levels-marked questions, one of 6 and one of 9 marks. F170 does not assess analysis and evaluation (PO3), so its questions do not say "evaluate" or "discuss". `y = mx + c` is mathematical skill M3.3, listed for F171 2.2; explain m and c in the question. False negatives are named only in F173 (handling specimens), so an F171 question says what the term means.
+
+Long questions (30 December 2026, owner's request): each F171 student set ends with one levels-marked question, and its teachers' set has the other kind, so every topic has a 6-mark "Analyse" and a 9-mark "Discuss". Give an invented case, bullets that say what to write about, and sentence starters. In `marking.js` set `levels: true` on the part: the student ticks the points made, then chooses a level and a mark. The level wording is our own guide and says so. The long question is the same in problem sets A, B and C.
+
+Teachers' assessments (30 December 2026, owner's request): each F170 and F171 topic has a 30-mark assessment (asthma and COPD has 39 marks) at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
+
+Command words (31 December 2026, owner: everything must fit exam board assessment): questions in the F170 and F171 sets, student and teachers', use only the command words in Appendix B of the specification: Analyse, Annotate, Calculate, Choose, Compare, Complete, Describe, Discuss, Draw, Explain, Give examples, Identify, Label, Outline, State. Do not ask with "Name", "Give", "Suggest", "Evaluate", "What", "Which" or "Why". `check-teacher-assessment.mjs` checks this.
+
+## Human Biology coursework units (28 December 2026)
+
+`/human-biology/independent-practice/fertility-pregnancy/` (F175) practises the skills inside the unit on short invented cases, pitched like simple A-level questions, ending in "what is the most important next step, and why". It never asks for a plan, report or presentation, and uses no assignment wording. The owner asked for it to go live; it is linked from the F175 unit page.
 
 ## Printed sheets (owner's standard, 28 December 2026)
 
