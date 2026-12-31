@@ -5,10 +5,11 @@
   const lesson = {
     title: "How can a nutrient build up in the body?",
     goal: "Distinguish a persistent energy surplus from a reduced ability to process one amino acid.",
-    practice: "a2", revision: 1,
+    practice: false, revision: 1,
     explain: [
       "Over time, when energy intake exceeds energy use, the body can store some of the surplus as fat. A rise in body fat can increase the risk of insulin resistance. Muscle and other tissues then respond less effectively to insulin. If insulin production cannot compensate, blood glucose can stay high, as in type 2 diabetes.",
-      "Fat can also accumulate within liver cells. Fatty liver disease can have few early symptoms. High blood pressure can likewise go unnoticed until it is measured. Neither condition can be diagnosed from a person’s appearance or a description of one meal."
+      "If blood glucose rises high enough, glucose can enter the urine. More water leaves with it, so a person may urinate more and feel thirsty.",
+      "Fat can also accumulate within liver cells. Fatty liver disease can have few early symptoms. A high salt intake can contribute to raised blood pressure. Persistently high blood pressure is called hypertension. A person may feel well, so repeated blood pressure readings are useful. Neither condition can be diagnosed from a person’s appearance or a description of one meal."
     ],
     takeHome: [
       "A persistent energy surplus can increase fat storage and the risk of metabolic disease.",
