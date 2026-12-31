@@ -942,6 +942,11 @@
         model, explain: model, misconception, hintCue
       });
   }
+  treatmentResponse("follicle", "options", "A patient with absent ovulation receives FSH. A scan later shows a growing follicle. Explain how this change could help the patient conceive and what the scan leaves uncertain.",
+    [["FSH stimulates follicle growth, so an egg may mature and later be released.", "The follicle can develop towards ovulation.", "The follicle becomes a baby."],
+     ["An egg must be released and meet a sperm for fertilisation. Growth alone does not show that either event occurred.", "The scan shows development, but cannot confirm release or fertilisation.", "A growing follicle proves pregnancy."]],
+    "FSH stimulates the follicle to grow. If it matures and releases an egg, a sperm may fertilise that egg. The scan shows growth alone.",
+    "Follicle growth, ovulation and fertilisation are separate events.", "Which event is visible on the scan?");
   treatmentResponse("tubes", "options", "Both oviducts are blocked. Eggs are released normally. Explain how repairing an oviduct could help where stimulating ovulation alone would not.",
     [["Repair could restore a route for the gametes to meet.", "Sperm could reach the egg through an open tube.", "Surgery helps."],
      ["More eggs would still face the same blockage.", "Egg release is already occurring.", "Hormones are ineffective in everyone."]],
