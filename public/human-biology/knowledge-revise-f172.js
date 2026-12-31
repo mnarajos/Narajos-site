@@ -189,7 +189,7 @@
     model: "RW × RW gives a ½ chance of pink for each offspring. Four pink offspring in succession are possible. One small family need not show the expected proportions.",
     explain: "The boxes in a Punnett square represent possible outcomes.", misconception: "Offspring do not use up the boxes one at a time.", hintCue: "Does the previous offspring change the next gamete combination?" });
   X("intermediate-gametes", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:L A:M S:M", {
-    type: "written", stem: "A student writes RW inside every gamete from a pink snapdragon. Correct the labels and explain the error.",
+    type: "written", stem: "A pink snapdragon has genotype RW. A student labels all its gametes RW. Explain which labels the gametes should have and why.",
     markPoints: ["Each gamete carries one allele of the gene.", "Gametes from RW can carry R or W, with either expected half the time."],
     markNotes: [{accept:["the two alleles separate into gametes"],notEnough:["split the colour"]},{accept:["label one type R and the other W"],notEnough:["all gametes carry the pink allele"]}],
     model: "RW describes the parent. Its two alleles separate during gamete formation. Label the two possible gamete types R and W.",
