@@ -119,8 +119,8 @@
       "A fictional report gives 46 million sperm in total, 21% moving forwards and 5% with typical shape. Its lower reference values are 39 million, 30% and 4% respectively. Only forward movement is below its reference. This could reduce the chance of sperm reaching an oocyte. A single sample cannot establish whether fertilisation will occur."
     ]),
     input("male-hormones", "What can a hormone profile add?", [
-      "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. When testosterone falls, reduced negative feedback would normally allow LH to rise.",
-      "Low testosterone with high LH suggests the testes are responding poorly despite stimulation. Low testosterone with low LH suggests too little stimulation instead. These patterns help guide investigation. Neither identifies the exact cause on its own."
+      "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. If the testes produce too little testosterone over time, this is a form of hypogonadism.",
+      "When testosterone falls, reduced negative feedback normally allows LH to rise. Low testosterone with high LH suggests the testes are responding poorly despite stimulation. Low testosterone with low LH suggests too little stimulation instead. These patterns help guide investigation. Neither identifies the exact cause on its own."
     ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",

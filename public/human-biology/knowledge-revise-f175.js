@@ -180,7 +180,7 @@
     markPoints: ["Arun has low LH, so the testes receive less stimulation to produce testosterone.", "Ben has high LH but low testosterone despite this stimulation, suggesting a reduced testicular response."],
     markNotes: [{accept:["Too little LH could explain low testosterone in Arun."],notEnough:["Hormone levels are abnormal. Identify the direction of change."]},{accept:["High stimulation with low output is consistent with impaired testosterone production."],notEnough:["This proves that the testes are permanently damaged. The cause is still uncertain."]}],
     model: "Arun’s low LH could leave the testes under-stimulated. Ben has a strong LH signal, yet testosterone is low. A reduced testicular response fits Ben better. Neither profile identifies the exact cause.",
-    explain: "Interpret the signal together with its expected effect. Low testosterone on its own cannot distinguish these explanations.", misconception: "Low testosterone always means low LH.", hintCue: "Which hormone is the signal and which is the expected response?" });
+    explain: "Persistently low testosterone can be a feature of hypogonadism. Comparing LH with testosterone helps distinguish too little stimulation from a poor response to stimulation.", misconception: "Low testosterone always means low LH.", hintCue: "Which hormone is the signal and which is the expected response?" });
   S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
     "Which investigation checks male fertility?",
     [["Semen analysis of sperm number, movement and shape", ""],
