@@ -76,7 +76,7 @@ S("ls-f174-a3-challenge","f174",3,"a3","Several hours after a meal, a fictional 
 S("ls-f174-a4-challenge","f174",4,"a4","A fictional person with type 2 diabetes is advised to lose weight and exercise more. Why can this help?",
  ["It can make body cells respond better to insulin, so blood glucose is controlled better.","It makes the pancreas grow extra islets, so more insulin is made to control blood glucose.","It stops the body needing glucose, so the blood glucose concentration falls without insulin.","It replaces the insulin-producing cells that were lost, so the pancreas works normally again."],
  "In type 2 diabetes cells respond poorly to insulin. Weight loss and exercise can improve this response and help control glucose.",
- ["Islets do not regrow this way.","Cells always need glucose.","Weight loss and exercise do not replace lost cells; in type 2 diabetes the cells respond less well to insulin."],
+ ["Islets do not regrow this way.","Cells still need fuel; activity does not remove the need to control blood glucose.","Weight loss and exercise do not replace insulin-producing cells."],
  "Type 2 involves poor response to insulin.","What is the main problem in type 2 diabetes?"),
 /* F175 Human reproduction */
 S("ls-f175-a1-challenge","f175",1,"a1","After fertilisation in the oviduct, why does the embryo usually implant several days later?",
