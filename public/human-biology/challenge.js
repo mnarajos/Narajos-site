@@ -227,7 +227,12 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
- else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
+ else if(reviseLessonId(scope)){
+  const id=reviseLessonId(scope),teaching=window.KeystoneHumanLessons?.[unit+"/"+id];
+  const extra=teaching?.reviseQuestions||[];
+  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||
+   (teaching?.reviseWith&&q.catchup===teaching.reviseWith)||extra.includes(q.id)||extra.includes(q.family)));
+ }
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.

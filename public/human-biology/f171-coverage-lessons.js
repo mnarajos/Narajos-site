@@ -9,18 +9,19 @@
   window.KeystoneGapLessons([
     { k: "f171/1.2.2.causes", p: false, t: "Why do physiological disorders develop?",
       g: "Match named disorders to their causes, explain why occupation matters, and weigh the benefits and limits of polypharmacy.",
-      h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
+      h: ["Many disorders have more than one contributing factor.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
       s: [
         ["i", "causes", "Many causes", [
-          "A physiological disorder is a condition in which part of the body does not work normally. Most disorders have more than one cause. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
-          "Cystic fibrosis is inherited: a child receives a faulty allele from each parent. Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. In rheumatoid arthritis the cause is autoimmunity: the immune system attacks the body's own tissues, in this case the joints."]],
+          "A physiological disorder is a condition in which part of the body does not work normally. Many disorders have more than one contributing factor. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
+          "A carrier of cystic fibrosis has one working allele and one disease-causing allele. A carrier can pass the disease-causing allele on without having the condition. A child who inherits a disease-causing allele from each parent has cystic fibrosis.",
+          "Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. Rheumatoid arthritis is autoimmune: the immune system attacks the body's own tissues, in this case the joints."]],
         ["i", "how", "How a factor leads to a disorder", [
           "In an exam, naming the factor is only the start. Say what the factor does in the body, then how this causes the disorder."], null,
           { caption: "From factor to disorder", head: ["Factor and disorder", "How the factor leads to the disorder"], rows: [
             ["Smoking and COPD", "Smoke irritates and inflames the airways. It damages the cilia, so mucus builds up, and it damages the walls of the alveoli."],
-            ["Obesity and hypertension", "The heart has to pump blood to more body tissue, so the pressure in the arteries rises."],
+            ["Obesity and hypertension", "The heart may pump more blood each minute to supply extra tissue. If blood vessels do not widen enough to carry that extra flow, arterial pressure can rise."],
             ["Air pollution and asthma", "Polluted air irritates and inflames the airways, so they become narrower."],
-            ["Inherited alleles and cystic fibrosis", "With two faulty alleles, cells make thick, sticky mucus, which blocks the airways."],
+            ["Inherited alleles and cystic fibrosis", "Two disease-causing alleles disrupt salt and water movement across cells lining the airways. The mucus becomes thick and difficult to clear."],
             ["Autoimmunity and rheumatoid arthritis", "The immune system attacks the joints, so they become inflamed."]] }],
         ["c", "how-check", "Which sentence explains how smoking can lead to COPD?", "Smoke damages the walls of the alveoli.",
           [["Smoking is bad for the lungs.", "This is true, but it does not say what smoke does in the lungs."], ["Many people with COPD smoke.", "This shows a link. It does not explain how smoking causes the damage."], ["The immune system attacks the lungs.", "Attacking the body’s own tissues is autoimmunity, as in rheumatoid arthritis."]],
