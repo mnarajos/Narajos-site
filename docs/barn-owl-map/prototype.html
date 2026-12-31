@@ -20,7 +20,7 @@ button{font:inherit;color:inherit}
 .note{color:var(--muted);font-size:.875rem}
 .btn{min-height:48px;padding:0 16px;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent)}
-.sym{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.sym{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}.sym.wide{width:1.875em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -54,8 +54,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{fle
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:.55rem;overflow:hidden}
 .cell{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0;background:var(--field);cursor:pointer;display:block}
 .cell.far{background-color:var(--far);background-image:repeating-linear-gradient(135deg,transparent 0 7px,rgba(0,0,0,.16) 7px 9px)}
-.cell svg{position:absolute;inset:0;width:100%;height:100%}
-.cell .n{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);font-size:.875rem;font-weight:700;line-height:1.2;padding:0 5px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.cell>svg{position:absolute;inset:0;width:100%;height:100%}
+.cell .n{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);font-size:.875rem;font-weight:700;line-height:1.2;padding:0 5px 0 3px;border-radius:999px;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.cell .n .sym{width:15px;height:15px;color:var(--good)}.cell .gone{color:var(--warn)}
 .cell[aria-disabled="true"]{cursor:default}
 
 .river{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -66,8 +66,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{fle
 .legend i{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid var(--line)}
 .legend .far{background-color:var(--far);background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(0,0,0,.2) 4px 6px)}
 .pcap{font-weight:700}
-.events{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9375rem}.events .note{flex:1 1 100%;margin:0}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty{display:none}
-.events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
+.events{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.875rem}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty{display:none}
+.events .sym{width:1.5em;height:1.5em}.events .sym.wide{width:2.25em}.events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
 /* the pieces */
 .tray{display:flex;flex-direction:column;gap:6px}
 .tools{display:flex;gap:6px}
@@ -81,19 +81,21 @@ html{scroll-padding-bottom:84px}
 .runbar{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;padding:8px 0;margin-bottom:-6px;background:var(--surface);border-top:1px solid var(--line)}.runbar .btn{flex:1 1 auto;padding:0 10px;white-space:nowrap}
 /* the record */
 .record{display:flex;flex-direction:column;gap:8px}.record:empty{display:none}
-.playing .record{opacity:.45;filter:blur(1.2px)} /* one place to look at a time: while the years play, the map is sharp and the record waits */
-#card{overflow-anchor:none}.filming .tray,.filming .legend{display:none}.stepping .pcap{min-height:3.25rem}.stepping .events{min-height:9.6rem;align-content:flex-start}
+#card{overflow-anchor:none}.filming .tray,.filming .legend{display:none}.stepping .pcap{min-height:3.25rem}.stepping .events{min-height:4.5rem;align-content:flex-start} /* room for the longest year at each width (measured over 13,000 different years), so the graph below keeps its place */
+@media (min-width:540px){.stepping .events{min-height:2.9rem}}
+@media (max-width:388px){.stepping .events{min-height:6.05rem}}
+@media (max-width:358px){.stepping .pcap{min-height:4.8rem}.stepping .events{min-height:7.35rem}}
 table{border-collapse:collapse}
 .ytab{width:100%;table-layout:fixed;font-size:.875rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .ytab th,.ytab td{border:0;padding:3px 0;vertical-align:bottom;text-align:center;font-weight:400}
 .ytab thead{display:table-footer-group}.ytab th[scope="row"]{width:3.6rem;text-align:left;font-weight:700;position:relative}.ytab .now{background-color:var(--soft)}
-.ytab .prow th,.ytab .prow td{padding-bottom:0;border-bottom:1px solid var(--line)}
-.ytab .prow td{background-image:linear-gradient(to top,transparent var(--goal),var(--good) var(--goal),var(--good) calc(var(--goal) + 2px),transparent calc(var(--goal) + 2px))}
-.ytab .gl{position:absolute;left:0;bottom:calc(var(--goal) - 8px);font-weight:400;color:var(--muted)}
-.ytab .stk{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 22px)}
-.ytab .stk svg{width:22px;max-width:100%;height:12px;flex:none}.ytab .stk b{line-height:1.15}
-.ytab .vb{display:inline-block;width:12px;background:var(--muted);border-radius:1.5px 1.5px 0 0;vertical-align:bottom}.ytab .v1{height:5px}.ytab .v2{height:10px}.ytab .v3{height:15px}
-.ytab .vrow td{height:26px;padding-top:6px}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
+.ytab .prow th,.ytab .prow td{padding:0}
+.ytab .prow td{background-image:linear-gradient(to top,transparent 22px,var(--ink) 22px,var(--ink) 23.5px,transparent 23.5px),linear-gradient(to top,transparent calc(23.5px + var(--goal)),var(--good) calc(23.5px + var(--goal)),var(--good) calc(25.5px + var(--goal)),transparent calc(25.5px + var(--goal)))} /* the base line, and the goal line above it */
+.ytab .prow th{vertical-align:bottom;line-height:22px}.ytab .gl{position:absolute;left:0;bottom:calc(15px + var(--goal));font-weight:700;color:var(--good);white-space:nowrap;line-height:1.2}
+.ytab .stk{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 8px);padding-bottom:1.5px;box-sizing:border-box}
+.ytab .stk svg{width:22px;max-width:100%;height:12px;flex:none}.ytab .prow b{display:block;height:22px;line-height:22px}
+.ytab .vst{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;color:var(--muted)}.ytab .vm{width:16px;height:9px;display:block}
+.ytab .vrow td{height:38px;padding:5px 0 3px;vertical-align:bottom}.ytab .vrow th{vertical-align:bottom}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
 .ytab .yrow th.now{font-weight:700}
 .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.875rem;color:var(--muted)}.key span{display:inline-flex;align-items:center;gap:4px}.key svg{width:16px;height:16px;flex:none}.key svg.pk{width:22px;height:12px}
 details summary{cursor:pointer;color:var(--accent);font-weight:700;padding:10px 0}
@@ -218,21 +220,30 @@ const ROUNDS = [
  {key:"homes", title:"Round 2: homes", brief:"Both barns are full. The four meadows at the top right are too far from them, so no owl hunts there.", pieces:3, tools:["box"], goal:4, fixed:[idx(3,0), idx(3,2), idx(0,3), idx(0,4), idx(1,4), idx(1,3)],
   goalText:"4 pairs after 10 years"}
 ];
+const BIRD = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.06)"><path d="M0.4 6.4 L3.6 6.2 C4.6 3 6.6 0.9 9.6 0.4 C8.9 2.6 8.9 4.2 9.3 5.4 C9.9 4.3 11 3.7 12.1 3.9 C13.4 4.1 14.1 5.2 13.9 6.4 L15.2 7 L13.8 7.5 C13.2 8.9 11.6 9.8 9.4 9.9 C7 10 5 9.3 3.8 8.2 L1.2 9.2 Z" fill="currentColor"/></g>`; // a bird in flight, seen from the side
+const PATCH = (x) => `<path d="M${x} 18.2h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M${x + 2} 17.6c0-2.6-.6-4-1.4-5.2M${x + 5} 17.6c0-3.2 .1-4.8 .5-6.6M${x + 8} 17.6c0-2.6 .7-4 1.5-5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`; // a patch of ground with grass
 const SYM = {
   snow:`<path d="M10 2V18M3.1 6L16.9 14M16.9 6L3.1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   rain:`<path d="M10 2.5C13 7 15.5 9.5 15.5 12.5A5.5 5.5 0 0 1 4.5 12.5C4.5 9.5 7 7 10 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
-  chick:`<circle cx="10" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.8" cy="10" r="1.1" fill="currentColor"/><circle cx="12.2" cy="10" r="1.1" fill="currentColor"/><path d="M9 12.5L10 14L11 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
-  arrive:`<path d="M2 10H12M8.5 6L12.5 10L8.5 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-  leave:`<path d="M3.5 3V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 10H17.5M14 6L18 10L14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-  lost:`<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.4 14.6L14.6 5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-  noplace:`<rect x="4" y="4" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 7.5L12.5 12.5M12.5 7.5L7.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  // What happens to owls is drawn as a picture of the thing, in the page's own line style.
+  // chick: a chick's head, seen from the side, in a broken eggshell
+  chick:`<path fill-rule="evenodd" d="M9.2 2.1a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2ZM10.5 4.3a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Z" fill="currentColor"/><path d="M13 4.9L16.6 6.4L13 7.9Z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M2.8 12.7L5.2 10.1L7.6 13.1L10 10.4L12.4 13.1L14.8 10.1L17.2 12.7C17.2 16.7 14.3 19.1 10 19.1C5.7 19.1 2.8 16.7 2.8 12.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  // arrive: a bird coming down to a patch of grass (30 wide)
+  arrive:BIRD(0.6, 1.6, 14) + PATCH(19.4),
+  // lost: an owl's face with crosses for eyes
+  lost:`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.4L8.8 10.2M8.8 7.4L6 10.2M11.2 7.4L14 10.2M14 7.4L11.2 10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.6L10 14.2L11 12.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+  // leave: a bird going up and away from a patch of grass (30 wide)
+  leave:PATCH(0.6) + BIRD(13, 5.6, -16),
+  // noplace: a nest box struck through
+  noplace:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="1.8" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/><path d="M2.5 16.5L17.5 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
   grass:`<path d="M5 19C5 12 3 8 2 5M10 19C10 10 10 6 11 2M15 19C15 12 17 9 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   box:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="2" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/>`,
   far:`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 6V11M10 14V14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   yes:`<path d="M4 10.5L8.5 15L16 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   no:`<path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`
 };
-const sym = (k) => `<svg class="sym" viewBox="0 0 20 20" aria-hidden="true">${SYM[k]}</svg>`;
+const WIDE = {arrive:30, leave:30}; // these two pictures hold a bird and the ground, so they are one and a half times as wide
+const sym = (k) => `<svg class="sym${WIDE[k] ? " wide" : ""}" viewBox="0 0 ${WIDE[k] || 20} 20" aria-hidden="true">${SYM[k]}</svg>`;
 function owlFace(x, y, r){ const k = r / 10;
   return `<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="0" rx="11" ry="10" fill="#C98F45"/><path d="M0,-6 C-3.5,-10 -10,-8 -9,-1 C-8.5,4 -3.5,6 0,9 C3.5,6 8.5,4 9,-1 C10,-8 3.5,-10 0,-6 Z" fill="#FFF9EE"/><circle cx="-3.6" cy="-1.5" r="1.7" fill="#14100E"/><circle cx="3.6" cy="-1.5" r="1.7" fill="#14100E"/><path d="M0,0 L-1,3 L0,5 L1,3 Z" fill="#E2C2A4"/></g>`; }
 // One face is one owl. A pair is always drawn as two faces, on the map and in the goal, the verdict and the record.
@@ -268,6 +279,7 @@ function heldBack(i){ // what would help most, in the prototype's simple terms
   return ["grass", "there may be too little food for this many pairs."]; }
 
 /* ---- drawing the map ---- */
+const lostMark = (x, y, r) => { const k = r / 7; return `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})" class="gone"><circle r="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><path d="M-4 -2.6L-1.2 .2M-1.2 -2.6L-4 .2M1.2 -2.6L4 .2M4 -2.6L1.2 .2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M-1 2.6L0 4.2L1 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></g>`; };
 function cellHTML(c, v){ // v: what this square shows now
   const barn = LAND.includes(c), box = v.boxes.includes(c), meadow = v.meadows.includes(c), far = !v.reach[c];
   let s = `<svg viewBox="0 0 68 68" aria-hidden="true">`;
@@ -277,11 +289,11 @@ function cellHTML(c, v){ // v: what this square shows now
   if (barn) s += `<path d="M17,44 V27 L34,15 L51,27 V44 Z" fill="var(--build)"/><rect x="29" y="31" width="10" height="13" fill="#1B1512"/>`;
   if (box) s += `<rect x="32.2" y="34" width="3.6" height="14" fill="var(--build)"/><rect x="24" y="17" width="20" height="18" rx="2" fill="var(--build)"/><circle cx="34" cy="26" r="4.6" fill="#1B1512"/>`;
   const n = v.at ? (v.at.get(c) || 0) : barn ? 2 : 0;
-  const gone = v.lost ? Math.min(v.lost.get(c) || 0, 2 - n) : 0, slots = n + gone; // an owl lost this year stays as a dashed outline for that year
-  if (barn || box) for (let k = 0; k < slots; k++) { const x = slots === 2 ? 24 + k * 20 : 34; s += k < n ? owlMark(x, 9.5, 8.4) : `<ellipse cx="${x}" cy="9.5" rx="9.2" ry="8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`; }
+  const gone = v.lost ? Math.min(v.lost.get(c) || 0, 2 - n) : 0, slots = n + gone; // an owl that died this year stays for that year as the same face with crosses that stands for "died" in the list under the map
+  if (barn || box) for (let k = 0; k < slots; k++) { const x = slots === 2 ? 24 + k * 20 : 34; s += k < n ? owlMark(x, 9.5, 8.4) : lostMark(x, 9.5, 8.4); }
   s += `</svg>`;
   const chicks = v.fled ? (v.fled.get(c) || 0) : 0;
-  if (chicks) s += `<span class="n" aria-hidden="true">+${chicks}</span>`;
+  if (chicks) s += `<span class="n" aria-hidden="true">${sym("chick")}+${chicks}</span>`;
   const what = (barn ? "Barn" : box ? "Nest box" : "") + (barn || box ? `, ${n === 2 ? "a pair of owls" : n === 1 ? "one owl" : "empty"}. ` : "") + (meadow ? "Meadow. " : barn || box ? "" : "Field. ") + (far ? "Too far from any nest." : `Within 2 km of ${v.reach[c]} ${v.reach[c] === 1 ? "nest" : "nests"}.`);
   return `<button type="button" class="cell${meadow ? " meadow" : ""}${far ? " far" : ""}" data-cell="${c}" tabindex="${c === G.at ? 0 : -1}" ${film ? `aria-disabled="true"` : ""} aria-label="Row ${Math.floor(c / N) + 1}, column ${c % N + 1}. ${what}">${s}</button>`; }
 function boardHTML(v){ let h = `<div class="board${v.weather ? " " + v.weather : ""}" id="board" role="group" aria-label="The land around Hugglescote, 5 km by 5 km. Use the arrow keys to move between its 25 squares.${film ? "" : ` Press a square to ${G.tool[G.round] === "box" ? "put up a nest box" : "plant a meadow"} there.`}">`;
@@ -303,18 +315,22 @@ const totalEvents = (run) => ({chicks:sumOf(run.chicks), arrived:sumOf(run.arriv
 const voleLevel = (v) => v > 2 ? 3 : v < 0.5 ? 1 : 2;
 const voleWords = (v) => ["few voles", "an average number of voles", "many voles"][voleLevel(v) - 1];
 function yearLine(run, env, y){ const e = env[y]; return `Year ${y + 1}: ${voleWords(e.v)}${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.`; }
+const VOLE = `<svg class="vm" viewBox="0 0 16 9" aria-hidden="true"><ellipse cx="6.6" cy="5.4" rx="5.8" ry="3.4" fill="currentColor"/><circle cx="12.6" cy="4.1" r="2.5" fill="currentColor"/><circle cx="10.4" cy="1.9" r="1.2" fill="currentColor"/></svg>`;
+/* The graph of the ten years. One column for each year. Each pair is one mark, stacked up from a base line, with the number of pairs written under the stack,
+   and the goal is a line with its number written on it: a stack that touches the line has met the goal. Under the years, the voles of each year are drawn as one, two or three voles (few, average, many),
+   and a row for the winter appears only if there was a hard or a wet one. It is a table, so a screen reader reads it by year. */
 function yearTable(run, now, phase, goal){ const env = chanceEnv(run.seed), full = phase ? now : now - 1, pm = clamp(Math.max(...run.pairs, goal), 4, 8), ys = [...Array(10).keys()];
-  const td = (y, inner) => `<td${y === now ? ` class="now"` : ""}>${inner}</td>`;
-  return `<table class="ytab" style="--pm:${pm};--goal:${goal * 13 - 1}px" aria-label="Pairs of owls after each year. The line marks the goal: ${goal} pairs.">
+  const td = (y, inner) => `<td${y === now ? ` class="now"` : ""}>${inner}</td>`, winters = ys.some((y) => env[y].w !== "ordinary"); // the row is there from the first year, so the graph keeps its shape as the years go by
+  return `<table class="ytab" style="--pm:${pm};--goal:${goal * 13}px" aria-label="Pairs of owls after each year. The line marks the goal: ${goal} pairs.">
     <thead><tr class="yrow"><th scope="row">Year</th>${ys.map((y) => `<th scope="col"${y === now ? ` class="now"` : ""}>${y + 1}</th>`).join("")}</tr></thead><tbody>
-    <tr class="prow"><th scope="row"><span class="gl">goal</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
-      return td(y, y > full ? "" : `<span class="stk"><span class="sr-only">${p}</span>${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}${!p || y === now ? `<b aria-hidden="true">${p}</b>` : ""}</span>`); }).join("")}</tr>
-    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = voleLevel(env[y].v); return td(y, y > now ? "" : `<i class="vb v${lv}"></i><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>
-    <tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr></tbody></table>`; }
-function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w);
-  return `<p class="key"><span><svg class="pk" viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>1 pair</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="9" width="4" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="4" height="13" rx="1" fill="currentColor"/></svg>few or many voles</span>` +
-    (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "") + `</p>`; }
-function recordHTML(i, R, playing){ const head = `<h3>The ten years, year by year</h3>`;
+    <tr class="prow"><th scope="row"><span class="gl">Goal: ${goal}</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
+      return td(y, y > full ? "" : `<span class="stk">${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
+    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = voleLevel(env[y].v); return td(y, y > now ? "" : `<span class="vst">${VOLE.repeat(lv)}</span><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>` +
+    (winters ? `<tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr>` : "") + `</tbody></table>`; }
+function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w); // words only for what the graph cannot say by itself
+  const k = (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "");
+  return k ? `<p class="key">${k}</p>` : ""; }
+function recordHTML(i, R, playing){ const head = `<h3>Pairs of owls, year by year</h3>`;
   if (playing) return head + `<div id="pchart"></div>`;
   return head + `<div id="pchart">${yearTable(R.run, 9, 1, ROUNDS[i].goal) + keyHTML(R.run, 9)}</div><div class="row"><button type="button" class="btn ghost" id="fwatch">${reducedMotion() ? "Step through the ten years" : "Watch again"}</button></div>` +
     `<details><summary>What happened to the owls</summary><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">The land started with 4 owls and ended with ${R.run.owls[9]}. Most young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
@@ -357,10 +373,7 @@ function filmDraw(){ const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordin
   $("boardwrap").innerHTML = boardHTML(idleView({at, lost, fled:f.paused ? f.run.fled[y] : null, voles:f.paused ? voleLevel(e.v) : 2, badge}));
   $("pchart").innerHTML = yearTable(f.run, y, 1, R0().goal) + keyHTML(f.run, y);
   $("pcap").textContent = f.paused ? yearLine(f.run, f.env, y) : "An owl face is one owl. Two at a nest are a pair.";
-  const fl = f.run.fled[y], ch = fl ? [...fl.values()].filter((n) => n > 0) : [], tips = []; // explain only the marks that are on the map this year
-  if (ch.length) tips.push(`+${ch[0]} under a nest: ${ch[0] === 1 ? "1 chick" : ch[0] + " chicks"} raised there.`);
-  if (lost.size) tips.push("Dashed outline: an owl lost from that nest.");
-  $("pev").innerHTML = f.paused ? (eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>`) + (tips.length ? `<p class="note">${tips.join(" ")}</p>` : "") : "";
+  $("pev").innerHTML = f.paused ? eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>` : ""; // the chick and the face with crosses on the map are the same pictures as in this list
   $("card").classList.toggle("playing", !f.paused); $("card").classList.toggle("stepping", !!f.paused); $("card").classList.add("filming"); }
 function filmStep(){ const f = film; if (!f) return; clearTimeout(f.t); f.y++;
   if (f.y > 9) { filmStop(); $("card").classList.remove("playing"); return f.done(); }
