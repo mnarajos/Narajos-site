@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -350,18 +351,76 @@
     "Anaphylaxis is life-threatening and is treated with adrenaline, then emergency care.", "Which hormone opens the airways?");
   S("a2-pku", "2.2.3", "apply", "produce", "f174/a2#excess", "C:H R:H A:H S:M",
     "Why do people with PKU follow a diet low in phenylalanine?",
-    [["They cannot convert phenylalanine, so it builds up and harms the brain", ""],
+    [["They convert phenylalanine too slowly, so it can accumulate and harm the brain", ""],
      ["Phenylalanine causes an allergic reaction", "PKU is an enzyme disorder, not an allergy."],
      ["They cannot absorb any amino acids", "Other amino acids are absorbed normally."],
      ["Phenylalanine is a sugar they cannot digest", "Phenylalanine is an amino acid."]],
-    "A missing enzyme means phenylalanine accumulates; limiting it in the diet prevents harm.", "What does the missing enzyme normally do?");
+    "Reduced enzyme activity slows conversion to tyrosine. Limiting dietary phenylalanine helps keep its level within the managed range.", "Which conversion is slower?");
   X("a2-written", "2.2.3", "stretch", "transfer", "f174/a2#excess", "C:H R:M A:H S:H", {
     type: "written", stem: "Explain how a long-term energy intake greater than energy use can increase the risk of type 2 diabetes.",
-    markPoints: ["Extra energy is stored as fat, so body fat increases.", "Obesity is linked to target cells responding less to insulin.", "Reduced insulin response means blood glucose stays high."],
-    model: "Excess energy is stored as fat; obesity is linked to reduced response to insulin, so blood glucose stays raised, which is type 2 diabetes.",
+    markPoints: ["Extra energy is stored as fat, so body fat increases.", "Obesity is linked to target cells responding less to insulin.", "Blood glucose can stay high if extra insulin secretion cannot compensate."],
+    model: "A sustained energy surplus can increase fat storage. Greater adiposity can reduce how effectively tissues respond to insulin. If insulin secretion cannot compensate, blood glucose may remain high.",
     explain: "Link the stored energy to obesity, then obesity to insulin response.",
     misconception: "Do not credit 'eating sugar causes diabetes' on its own; the link is through energy balance and insulin response.",
     hintCue: "What happens to extra energy, and what does that change about insulin?" });
+
+  // OCR F174 2.2.3. Independent practice uses fictional observations.
+  X("excess-balance", "2.2.3", "apply", "produce", "f174/2.2.3#energy", "C:M R:M A:L S:M", {
+    catchup: "2.2.3", type: "number", stem: "Over 20 days, mean daily energy intake is 9,100 kJ and mean daily use is 8,800 kJ. Calculate the total surplus in kJ.",
+    correct: 6000, tolerance: 0, answerUnit: "kJ", model: "6,000 kJ",
+    explain: "The daily difference is 300 kJ. Over 20 days the surplus is 20 × 300 = 6,000 kJ.",
+    misconception: "300 kJ is the daily surplus. The question asks for the whole period.", hintCue: "What period does each mean cover?" });
+  X("excess-product", "2.2.3", "core", "produce", "f174/2.2.3#pku", "C:L R:L A:L S:L", {
+    catchup: "2.2.3", type: "short", stem: "Name the amino acid normally formed when the enzyme affected in PKU acts on phenylalanine.",
+    accepted: ["tyrosine", "L-tyrosine"], model: "Tyrosine", explain: "The enzyme converts phenylalanine into tyrosine.",
+    misconception: "Phenylalanine is the substance the enzyme acts on.", hintCue: "Recall the product of the conversion." });
+  X("excess-pressure", "2.2.3", "core", "produce", "f174/2.2.3#energy", "C:L R:L A:L S:L", {
+    catchup: "2.2.3", type: "short", stem: "Name the condition in which arterial blood pressure remains persistently high.",
+    accepted: ["hypertension", "arterial hypertension", "systemic hypertension"], model: "Hypertension",
+    explain: "Hypertension describes persistently raised blood pressure. A person may have no symptoms.",
+    misconception: "High blood cholesterol is a different measurement.", hintCue: "Recall the term for persistently high pressure." });
+  X("excess-exertion", "2.2.3", "apply", "transfer", "f174/2.2.3#artery", "C:M R:L A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A narrowed coronary artery supplies enough blood at rest. Explain why the person may experience chest pain when climbing stairs.",
+    markPoints: ["The working heart muscle needs more oxygen during exertion.", "The narrowed artery can limit the rise in blood flow needed to meet that demand."],
+    markNotes: [{accept:["greater oxygen demand for respiration"],notEnough:["the person needs air"]},{accept:["oxygen delivery cannot rise sufficiently"],notEnough:["there is no blood flow"]}],
+    model: "The heart works harder on the stairs. Blood flow through the narrowed artery may fail to increase enough to supply the oxygen the heart muscle now needs, which can cause pain.",
+    explain: "Compare oxygen supply with demand during activity.", misconception: "A narrowed artery can still carry blood.", hintCue: "Which muscle does the artery supply?" });
+  X("excess-liver", "2.2.3", "core", "produce", "f174/2.2.3#energy", "C:M R:L A:M S:L", {
+    catchup: "2.2.3", type: "written", stem: "A scan shows excess fat within liver cells. Explain why this finding alone cannot establish a long-term dietary energy surplus.",
+    markPoints: ["The scan shows a store of fat in liver cells.", "It gives no comparison of energy intake and expenditure over time."],
+    markNotes: [{accept:["evidence of fat accumulation"],notEnough:["the liver is unhealthy"]},{accept:["other causes could explain the finding"],notEnough:["the scan might be wrong"]}],
+    model: "The scan shows where fat has accumulated. It does not record how much energy the person consumed or used over previous months.",
+    explain: "An observation about storage cannot by itself establish the cause.", misconception: "A single observation cannot measure a long-term balance.", hintCue: "What quantities would establish a surplus?" });
+  X("excess-compensation", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "Muscle cells respond less strongly to insulin. After a meal, blood glucose still returns to its usual range. Explain how extra insulin secretion could account for this.",
+    markPoints: ["Each given amount of insulin now has a smaller effect on glucose uptake.", "More insulin can compensate sufficiently for glucose uptake to continue."],
+    markNotes: [{accept:["lower insulin sensitivity"],notEnough:["there is no response to insulin"]},{accept:["more insulin can overcome part of this resistance"],notEnough:["the pancreas makes glucose"]}],
+    model: "The muscle cells can still respond. A higher insulin concentration can stimulate sufficient glucose uptake despite their lower sensitivity.",
+    explain: "Reduced sensitivity does not imply complete loss of response.", misconception: "Insulin resistance can be present before glucose stays elevated.", hintCue: "Is some response to insulin still possible?" });
+  X("excess-thirst", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A person with high blood glucose has glucose in their urine. Explain how this could contribute to thirst.",
+    markPoints: ["More water leaves the body with the glucose in the urine.", "The extra water loss can increase thirst."],
+    markNotes: [{accept:["urinary glucose increases water loss by osmosis"],notEnough:["sugar leaves the body"]},{accept:["the body needs to replace lost water"],notEnough:["sugar tastes sweet"]}],
+    model: "When glucose is lost in the urine, it keeps more water in the urine too. Losing that extra water can make the person thirsty.",
+    explain: "Follow the water from the body into the urine.", misconception: "Thirst alone has many possible causes.", hintCue: "Which loss increases the need to drink?" });
+  X("excess-essential", "2.2.3", "apply", "transfer", "f174/2.2.3#pku", "C:M R:L A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "Explain why a child with PKU still needs some phenylalanine in their diet.",
+    markPoints: ["Phenylalanine is an essential amino acid needed to make proteins for growth.", "A limited intake balances this need with the risk of accumulation."],
+    markNotes: [{accept:["dietary phenylalanine supplies a building block for new proteins"],notEnough:["all nutrients are good"]},{accept:["supply has to match the limited capacity to process it"],notEnough:["give unlimited protein"]}],
+    model: "Growth requires new proteins containing phenylalanine. The diet must supply this essential amino acid while allowing for slower conversion to tyrosine.",
+    explain: "A reduced ability to process phenylalanine does not remove the need for it.", misconception: "Complete exclusion would remove an essential building block.", hintCue: "What does a growing child use amino acids for?" });
+  X("excess-salt", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A food diary shows a high salt intake. The person feels well. Explain what further evidence would help establish whether they have hypertension.",
+    markPoints: ["Blood pressure should be measured repeatedly under appropriate conditions.", "High salt intake can raise risk and hypertension can occur without symptoms."],
+    markNotes: [{accept:["a series of blood pressure readings"],notEnough:["measure salt again"]},{accept:["feeling well cannot exclude hypertension"],notEnough:["salt proves high pressure"]}],
+    model: "Repeated blood pressure measurements can show whether pressure stays high. The diary shows a risk factor and the absence of symptoms cannot exclude hypertension.",
+    explain: "Distinguish evidence of persistent high pressure from evidence about diet.", misconception: "A risk factor cannot establish an individual diagnosis.", hintCue: "Which quantity defines this condition?" });
+  X("excess-cholesterol", "2.2.3", "core", "produce", "f174/2.2.3#artery", "C:M R:L A:L S:M", {
+    catchup: "2.2.3", type: "written", stem: "Explain how raised LDL cholesterol can reduce the space available for blood to flow through a coronary artery.",
+    markPoints: ["Cholesterol can accumulate in plaques within the artery wall.", "A plaque can project into the lumen and narrow it."],
+    markNotes: [{accept:["fatty deposits develop in the wall"],notEnough:["fat floats in the blood"]},{accept:["the channel through the artery becomes narrower"],notEnough:["the blood is thicker"]}],
+    model: "Raised LDL cholesterol can contribute to plaque formation in the artery wall. As plaque grows it may narrow the lumen.",
+    explain: "Locate the change in the wall and then describe its effect on the lumen.", misconception: "Atherosclerotic narrowing is not caused by a lump of dietary fat travelling from a meal.", hintCue: "Distinguish the wall from the space inside it." });
 
   // ------------------------------------------------------------ Area 3 metabolism and its control
   S("a3-glycogen", "3.2.2", "warmup", "recognise", "f174/a3#liver", "C:L R:M A:M S:L",
