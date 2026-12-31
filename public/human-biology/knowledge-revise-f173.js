@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
@@ -561,6 +562,197 @@
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
     [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
     "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  X("record-groups", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "Blood groups A, B, AB and O are entered as codes 1 to 4. Are the underlying data qualitative or quantitative?",
+    "accepted": [
+      "qualitative",
+      "qualitative data",
+      "categorical",
+      "categorical data",
+      "nominal",
+      "nominal data"
+    ],
+    "model": "Qualitative.",
+    "explain": "The codes label categories. A larger code does not mean a greater amount.",
+    "misconception": "Numbers used as labels do not turn blood group into a measurement.",
+    "hintCue": "What does the code represent?"
+  });
+  X("record-count", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "A monitor counts complete heartbeats over ten seconds. Which type of quantitative data is this count?",
+    "accepted": [
+      "discrete",
+      "discrete data",
+      "discrete quantitative",
+      "discrete quantitative data"
+    ],
+    "model": "Discrete.",
+    "explain": "The count increases in whole beats.",
+    "misconception": "Time is measured continuously, but the recorded outcome here is a count.",
+    "hintCue": "Could the count include half a complete beat?"
+  });
+  X("record-heading", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A results column headed “Size” contains pupil diameters measured in millimetres. Describe a heading that identifies the measurement and its unit.",
+    "markPoints": [
+      "The quantity is pupil diameter.",
+      "The unit is millimetres (mm)."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Diameter of pupil"
+        ],
+        "notEnough": [
+          "Size could refer to area or diameter."
+        ]
+      },
+      {
+        "accept": [
+          "mm or millimetres"
+        ],
+        "notEnough": [
+          "A number alone gives no unit."
+        ]
+      }
+    ],
+    "model": "Pupil diameter / mm.",
+    "explain": "Pupil diameter (mm) is equally clear. All values in that column use the same unit.",
+    "misconception": "The unit alone does not identify what was measured.",
+    "hintCue": "What length was actually measured?"
+  });
+  X("record-spread", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two sets of reaction times both average 250 ms. Set A contains 249, 250 and 251 ms. Set B contains 210, 250 and 290 ms. Compare what the individual readings show.",
+    "markPoints": [
+      "Set A has much less spread than set B.",
+      "The readings span 2 ms in A and 80 ms in B."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Set A is more consistent."
+        ],
+        "notEnough": [
+          "The means are equal. This misses the comparison of repeats."
+        ]
+      },
+      {
+        "accept": [
+          "The ranges are 2 ms and 80 ms."
+        ],
+        "notEnough": [
+          "Set B has a bigger value. Consider the spread of the whole set."
+        ]
+      }
+    ],
+    "model": "Set A spans only 2 ms, while set B spans 80 ms. The equal means hide the greater variation in B.",
+    "explain": "Keeping each repeat lets another reader assess the spread.",
+    "misconception": "The more consistent set is not necessarily closer to the true value.",
+    "hintCue": "Compare the highest and lowest time in each set."
+  });
+  X("record-trace", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A flask cools for 20 minutes. The question is whether its temperature briefly rises between the start and end. Justify a recording method.",
+    "markPoints": [
+      "Record temperature at short, regular intervals using a suitable thermometer or temperature logger.",
+      "Frequent readings can reveal a rise between the endpoints."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Use a temperature probe connected to a logger."
+        ],
+        "notEnough": [
+          "Use a computer. Say what it records."
+        ]
+      },
+      {
+        "accept": [
+          "Choose intervals shorter than the rise you want to detect."
+        ],
+        "notEnough": [
+          "It is faster. Explain why frequent readings matter."
+        ]
+      }
+    ],
+    "model": "Use a temperature logger and set an interval short enough to capture the expected rise. Start and end readings alone could miss it.",
+    "explain": "A timed series preserves changes between the endpoints.",
+    "misconception": "A single average does not show when a rise happened.",
+    "hintCue": "Which part of the temperature history must be visible?"
+  });
+  X("record-image", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two cells have the same recorded width. A reader wants to compare the shapes of their nuclei. Justify one additional way of recording the observation.",
+    "markPoints": [
+      "Keep an image or accurate labelled drawing of each cell.",
+      "Each nuclear outline remains visible for comparison."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Photomicrographs at a stated scale."
+        ],
+        "notEnough": [
+          "A larger table does not record the outline."
+        ]
+      },
+      {
+        "accept": [
+          "The reader can compare round and elongated profiles."
+        ],
+        "notEnough": [
+          "More detail. Specify the feature."
+        ]
+      }
+    ],
+    "model": "Keep a labelled photomicrograph of each cell. It preserves the outline of each nucleus so the reader can compare their shapes.",
+    "explain": "Width reduces a complex shape to one measurement.",
+    "misconception": "Equal widths do not imply identical shapes.",
+    "hintCue": "What record would let the reader see an outline?"
+  });
+  X("record-missing", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A pulse sensor disconnected during the third reading. The table records 0 beats per minute. Explain how to correct the record.",
+    "markPoints": [
+      "Mark the result as missing and record the disconnection.",
+      "Zero would indicate a measured value and would distort a mean if included."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Enter “no reading” and note the sensor fault."
+        ],
+        "notEnough": [
+          "Leave it blank without a reason."
+        ]
+      },
+      {
+        "accept": [
+          "Exclude the missing observation when calculating a mean."
+        ],
+        "notEnough": [
+          "Call it zero because no signal arrived."
+        ]
+      }
+    ],
+    "model": "Record “no reading — sensor disconnected”. A value of zero would imply a measurement and would lower the calculated mean.",
+    "explain": "Record the reason alongside the missing observation so the decision can be checked.",
+    "misconception": "A missing reading is different from a measured zero.",
+    "hintCue": "Did the instrument make a measurement?"
+  });
+  X("record-mean", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "number",
+    "stem": "Three valid volumes are 4.2, 4.4 and 4.3 mL. A fourth entry is marked “no reading”. Calculate the mean of the recorded volumes in mL.",
+    "correct": 4.3,
+    "tolerance": 0.001,
+    "answerUnit": "mL",
+    "model": "4.3 mL.",
+    "explain": "The recorded volumes total 12.9 mL. Divide by three valid readings to obtain 4.3 mL.",
+    "misconception": "Dividing by four would treat an absent measurement as zero.",
+    "hintCue": "How many measurements actually contributed to the total?"
+  });
   X("skills-outcome", "4.2.2", "core", "produce", "f173/4.2.skills#method", "C:L R:M A:L S:L", {
     type: "short", stem: "A student changes the thickness of a glove and measures the time taken to fasten six buttons. Which type of variable is the time taken?",
     accepted: ["dependent", "dependent variable", "response variable", "outcome variable"], model: "Dependent variable.",
