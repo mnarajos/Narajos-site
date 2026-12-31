@@ -910,6 +910,11 @@ load("human-biology/f174-food-label-comparisons.js");
 load("human-biology/f174-nutrient-excess.js");
 load("human-biology/f175-pre-eclampsia.js");
 load("human-biology/f175-treatment-outcomes.js");
+load("human-biology/teaching-flow-f175-reproduction.js");
+load("human-biology/teaching-flow-f175-gaps.js");
+load("human-biology/f175-conception-split.js");
+load("human-biology/f175-development-care.js");
+load("human-biology/f175-assisted-split.js");
 for (const [id, route, expected] of [
  ["f170-nucleolus-export","1.1.3.evidence",/few leave the nucleus/],
  ["f170-ribosome-fractions","1.1.3.evidence",/70S ribosomes stop, and the 80S ones carry on/],
