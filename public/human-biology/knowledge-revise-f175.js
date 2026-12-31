@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f175/3.4.fertilityplan#") ? {catchup: "3.4.fertilityplan"} : {}),
+    ...(source.startsWith("f175/1.4#") ? {catchup: "1.4"} : {}),
     ...(source.startsWith("f175/2.5.regulators#") ? {catchup: "2.5.regulators"} : {}),
     ...(["a1-blastocyst", "a1-fetus-week"].includes(id) ? {catchup: "1.3.development"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -701,6 +702,78 @@
     "Counsellors give emotional support.", "Who supports feelings?");
 
   // ---- Specification coverage questions, added 22 Dec
+  X("contr-barriers", "1.4", "apply", "transfer", "f175/1.4#barriers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare how an external condom and a diaphragm reduce the chance of fertilisation. Explain one difference in protection against sexually transmitted infections.",
+    markPoints: ["Both make it harder for sperm to reach the oocyte.", "A condom covers the penis and limits contact with semen; a diaphragm covers the cervix and does not offer comparable STI protection."],
+    markNotes: [{"accept": ["a physical barrier to sperm"], "notEnough": ["saying only that both prevent pregnancy"]}, {"accept": ["condoms reduce transmission risk; covering the cervix does not prevent similar contact"], "notEnough": ["claiming condoms prevent every infection"]}],
+    model: "Both obstruct the route taken by sperm. A condom can also reduce exposure to infectious fluids. A diaphragm with spermicide covers the cervix but does not offer comparable protection against infection.",
+    explain: "Match each barrier to its position and the outcome in the question.",
+    misconception: "Preventing fertilisation does not automatically prevent infection.",
+    hintCue: "Where is each barrier placed?"
+  });
+  X("contr-devices", "1.4", "apply", "transfer", "f175/1.4#hormones", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two reversible devices sit inside the uterus. Compare the way a copper IUD and a hormonal IUS reduce the chance of fertilisation.",
+    markPoints: ["Copper reduces sperm movement or function.", "Progestogen from the IUS thickens cervical mucus, making it harder for sperm to pass."],
+    markNotes: [{"accept": ["copper interferes with sperm reaching or fertilising the oocyte"], "notEnough": ["describing the location alone"]}, {"accept": ["sperm passage is reduced by thicker mucus"], "notEnough": ["claiming both devices release copper"]}],
+    model: "Copper affects sperm function. The hormonal IUS releases progestogen, which makes cervical mucus harder for sperm to pass through.",
+    explain: "The same location can support different mechanisms.",
+    misconception: "An intrauterine device does not act as a cap across the cervix.",
+    hintCue: "What substance does each device release?"
+  });
+  X("contr-emergency", "1.4", "apply", "transfer", "f175/1.4#timing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the main action of an emergency contraceptive pill with the action of a copper IUD used for emergency contraception.",
+    markPoints: ["An emergency pill delays or prevents ovulation.", "Copper interferes with sperm function and reduces the chance of fertilisation."],
+    markNotes: [{"accept": ["delays release of an oocyte"], "notEnough": ["stating only that the pill contains a drug"]}, {"accept": ["affects sperm before fertilisation"], "notEnough": ["claiming the copper IUD releases progestogen"]}],
+    model: "The emergency pill can delay release of the oocyte. Copper affects the ability of sperm to fertilise an oocyte.",
+    explain: "Name the reproductive event affected by each method.",
+    misconception: "Emergency contraception does not end an established pregnancy.",
+    hintCue: "Which method affects the timing of ovulation?"
+  });
+  X("contr-calendar", "1.4", "apply", "transfer", "f175/1.4#timing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A calendar prediction assumes ovulation occurs on the same cycle day each month. Explain why this may underestimate the chance of pregnancy when cycles vary.",
+    markPoints: ["The day of ovulation can vary.", "Intercourse on a day classified as outside the fertile window may actually occur within it."],
+    markNotes: [{"accept": ["the predicted date can be too early or too late"], "notEnough": ["saying only that the calendar is inaccurate"]}, {"accept": ["fertilisation may occur during an unrecognised fertile period"], "notEnough": ["assuming irregular cycles prevent ovulation"]}],
+    model: "A change in ovulation timing shifts the fertile window. A day predicted to be outside it can still allow sperm and oocyte to meet.",
+    explain: "Link the timing error to the biological consequence.",
+    misconception: "Irregular timing does not imply infertility.",
+    hintCue: "What happens if the prediction misses the actual fertile window?"
+  });
+  X("contr-ducts", "1.4", "apply", "transfer", "f175/1.4#timing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the route blocked by vasectomy with the route blocked by tubal sterilisation. Explain how both reduce the chance of fertilisation.",
+    markPoints: ["Vasectomy blocks the sperm ducts, keeping sperm from entering the semen after clearance.", "Tubal sterilisation blocks the oviducts, preventing the sperm and oocyte from meeting."],
+    markNotes: [{"accept": ["vas deferens or ducts carrying sperm from the testes"], "notEnough": ["claiming that semen production stops"]}, {"accept": ["fallopian tubes are blocked or divided"], "notEnough": ["saying the ovaries are removed"]}],
+    model: "Vasectomy interrupts sperm transport in the sperm ducts. Tubal sterilisation interrupts the route through the oviducts. Both limit the opportunity for sperm and oocyte to meet.",
+    explain: "Identify the different ducts and the shared effect.",
+    misconception: "Neither procedure requires stopping hormone production.",
+    hintCue: "Trace each gamete’s route."
+  });
+  X("contr-rates", "1.4", "apply", "transfer", "f175/1.4#rates", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "In a fictional one-year study, 9 of 150 users of method A and 12 of 300 users of method B became pregnant. Calculate how many more pregnancies per 100 users occurred with A than with B.",
+    correct: 2,
+    tolerance: 0.001,
+    answerUnit: "per 100 users",
+    model: "2 more per 100 users over one year.",
+    explain: "A: 9 ÷ 150 × 100 = 6 per 100. B: 12 ÷ 300 × 100 = 4 per 100. Subtracting gives 2 more per 100 with A.",
+    misconception: "Subtracting the two pregnancy counts overlooks the different numbers of users.",
+    hintCue: "Find the number per 100 in each group before subtracting."
+  });
+  X("contr-use", "1.4", "apply", "transfer", "f175/1.4#rates", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A study reports more pregnancies with typical use of a daily pill than with perfect use. Explain why this can happen even if the pill formulation is identical.",
+    markPoints: ["Typical use includes missed or late doses, whereas perfect use follows the instructions consistently.", "Missing doses can reduce the hormonal effect needed to prevent pregnancy."],
+    markNotes: [{"accept": ["consistent and correct use versus some incorrect use"], "notEnough": ["assuming typical users receive a weaker pill"]}, {"accept": ["ovulation may be less reliably suppressed with missed combined pills"], "notEnough": ["only restating that the percentages differ"]}],
+    model: "Typical users may miss doses. With a combined pill, lower hormone levels can make suppression of ovulation less reliable. The formulation can be identical in both groups.",
+    explain: "A difference between groups can reflect how the method is used.",
+    misconception: "A group rate cannot determine what happened to any particular user.",
+    hintCue: "Which aspect of use differs between the two groups?"
+  });
+
   S("a1-barrier-method", "1.4", "core", "produce", "f175/1.4#barriers", "C:M R:M A:M S:M",
     "How does a condom prevent pregnancy?",
     [["It stops sperm reaching the egg", ""], ["It stops the ovary releasing eggs", "Hormonal methods can stop ovulation."], ["It kills sperm with hormones", "A condom is a barrier and contains no hormones."], ["It cuts and seals the oviducts", "That describes tubal sterilisation."]],
