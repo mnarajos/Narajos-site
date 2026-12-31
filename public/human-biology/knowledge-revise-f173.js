@@ -14,6 +14,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
+    ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -374,8 +375,108 @@
     "In flow cytometry, what does forward scatter show?",
     [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
     "Light scattered forwards relates to cell size.", "What property affects how light passes round a cell?");
+  X("hplc-interval", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:L R:M A:L S:L", {
+    catchup: "3.4.hplc",
+    type: "short",
+    stem: "What term describes the time from sample injection until a substance reaches its peak signal at the detector?",
+    accepted: ["retention time", "the retention time"],
+    model: "Retention time",
+    explain: "Read the time at the peak along the horizontal axis.",
+    misconception: "Peak area measures the detector response over the peak.",
+    hintCue: "Name the time recorded for the substance."
+  });
+  X("hplc-column", "3.4", "apply", "transfer", "f173/3.4.hplc#column", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Two substances travel through the same HPLC column. Explain why the substance held more strongly by the column usually gives the later peak.",
+    markPoints: ["It spends more time held by the stationary material.", "It reaches the detector later."],
+    markNotes: [{"accept": ["It spends less time moving with the liquid."], "notEnough": ["It is heavier."]}, {"accept": ["It has a longer retention time."], "notEnough": ["Its peak is larger."]}],
+    model: "The more strongly held substance spends less time travelling with the liquid, so it takes longer to reach the detector.",
+    explain: "Link the interaction in the column to the time on the trace.",
+    misconception: "A large peak does not mean strong retention.",
+    hintCue: "Which phase carries the substance along?"
+  });
+  X("hplc-standard", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A standard peaks at 5 minutes under the same conditions as the sample shown. Assess the evidence that the sample contains that substance.",
+    figure: {src: "/human-biology/f173-hplc-sample-trace.svg", width: 360, height: 194, alt: "Sample trace with detector signal against time. Peak P is centred at 3 minutes and peak Q at 5 minutes."},
+    markPoints: ["Peak Q at 5 minutes matches the standard", "A different substance might also leave at that time."],
+    markNotes: [{"accept": ["The later peak has the expected retention time."], "notEnough": ["The sample has two peaks."]}, {"accept": ["Retention time alone cannot confirm identity."], "notEnough": ["The later peak must be the standard."]}],
+    model: "Peak Q at 5 minutes matches the standard, so the substance may be present. Another substance could produce a peak at the same time.",
+    explain: "Identify the matching observation and the limit of that evidence.",
+    misconception: "A time match is not a unique chemical identification.",
+    hintCue: "Could anything else give that peak?"
+  });
+  X("hplc-shape", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "For equal injections of the same substance, peak A is taller than peak B. Both have the same area. Assess the claim that sample A has the higher concentration. The detector responds proportionally in both runs.",
+    markPoints: ["The areas are equal.", "The evidence supports equal concentrations."],
+    markNotes: [{"accept": ["The total detector responses are the same."], "notEnough": ["A is taller."]}, {"accept": ["A narrower peak can be taller without containing more."], "notEnough": ["Sample A must be stronger."]}],
+    model: "The equal areas support equal concentrations. A taller, narrower peak need not have a larger area.",
+    explain: "Base this comparison on the signal across the whole peak.",
+    misconception: "Height alone can mislead when widths differ.",
+    hintCue: "Which measurement combines width and height?"
+  });
+  X("hplc-volume", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Sample B gives twice the peak area of sample A for the same substance. Twice as much liquid was injected for B. Explain why this does not establish a higher concentration in B.",
+    markPoints: ["A larger injection can contain more substance at the same concentration.", "Compare equal injection volumes or account for their difference."],
+    markNotes: [{"accept": ["Doubling the volume at fixed concentration doubles the amount injected."], "notEnough": ["B contains more."]}, {"accept": ["Compare area per unit volume under matching conditions."], "notEnough": ["Use the taller peak."]}],
+    model: "Twice the liquid can deliver twice the amount even at equal concentrations. Compare equal volumes under the same conditions.",
+    explain: "Separate amount injected from amount per unit volume.",
+    misconception: "A doubled response need not mean a doubled concentration.",
+    hintCue: "What else changed between runs?"
+  });
+  X("hplc-calibration", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "number",
+    stem: "A 6 mg/L standard has peak area 90 units. A sample gives area 60 for the same substance. Equal volumes were injected and area is directly proportional to concentration. Calculate the sample concentration.",
+    correct: 4,
+    tolerance: 0,
+    answerUnit: "mg/L",
+    model: "4 mg/L",
+    explain: "The sample gives 60 ÷ 90 of the standard response. Its concentration is 6 × 60 ÷ 90 = 4 mg/L.",
+    misconception: "A smaller area than the standard requires a smaller concentration.",
+    hintCue: "What fraction of the standard response did the sample give?"
+  });
+  X("hplc-conditions", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A reference was run on one column and the sample on a different type of column. Their peaks appeared at different times. Explain why this alone cannot exclude the reference substance.",
+    markPoints: ["Different columns can retain the same substance differently.", "Compare with the reference under the sample conditions."],
+    markNotes: [{"accept": ["Its interaction with the stationary material can change."], "notEnough": ["The machine is expensive."]}, {"accept": ["Run the reference on the same column with the same method."], "notEnough": ["Compare the peak heights."]}],
+    model: "Changing columns can change how long the substance is retained. Repeat the reference run under the sample conditions before interpreting the time difference.",
+    explain: "A comparison needs a reference measured by the same method.",
+    misconception: "A retention time is not fixed across all methods.",
+    hintCue: "What changed besides the sample?"
+  });
+  X("hplc-overlap", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Two known substances give a single overlapping peak when run together. Assess whether its area can give the separate amount of each substance.",
+    markPoints: ["Both substances can contribute to the response.", "The area alone cannot separate their contributions."],
+    markNotes: [{"accept": ["Their signals overlap."], "notEnough": ["There is one substance."]}, {"accept": ["They would need to be resolved or measured independently."], "notEnough": ["Divide the area in half."]}],
+    model: "The peak can include signal from both substances. Its area alone cannot tell how much came from each.",
+    explain: "One recorded peak need not represent a single substance.",
+    misconception: "Equal contributions cannot be assumed.",
+    hintCue: "What contributes to the recorded signal?"
+  });
+  X("hplc-choose", "3.4", "apply", "transfer", "f173/3.4.hplc#column", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A laboratory needs to measure two dissolved drugs that its HPLC method separates. Explain one reason to choose HPLC and one practical limitation.",
+    markPoints: ["Separate peaks can be compared with suitable drug standards.", "The equipment is costly."],
+    markNotes: [{"accept": ["A suitable calibration allows each separated drug to be measured."], "notEnough": ["HPLC is accurate."]}, {"accept": ["The method requires trained staff."], "notEnough": ["It cannot measure dissolved substances."]}],
+    model: "The column separates the drugs so each peak can be measured against its own standard. The equipment is expensive.",
+    explain: "Connect the benefit to the two substances in this sample.",
+    misconception: "Separation alone does not give a concentration without a reference or calibration.",
+    hintCue: "What can the laboratory do with two resolved peaks?"
+  });
   S("a3-hplc", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:M R:M A:M S:M",
-    "What does a larger peak area on an HPLC trace suggest?",
+    "Two equal sample volumes are run under the same conditions. What does a larger peak area for the same substance suggest?",
     [["More of that substance", ""], ["A longer retention time", "Retention time is read along the horizontal axis."], ["A stronger hold on the column", "How strongly it is held affects time, not area."], ["A different substance", "Identity is judged from retention time against a standard."]],
     "Peak area relates to the amount of substance.", "What does a bigger signal mean?");
   S("a3-electro", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M",

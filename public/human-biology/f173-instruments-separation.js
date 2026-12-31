@@ -87,7 +87,7 @@
   build("f173/3.4.hplc", "How does HPLC separate and measure substances?",
     "Explain how HPLC separates a mixture and interpret retention times and peaks.",
     ["High pressure liquid chromatography (HPLC) pumps a liquid carrying the sample through a column packed with very fine solid particles. Substances that are held more strongly by the solid move more slowly. Each leaves the column at a different time, and a detector records a peak.",
-     "The time taken to come out is the retention time. It helps to identify a substance when compared with a known standard run in the same conditions. A larger peak area means more of the substance. HPLC is used, for example, to measure HbA1c (haemoglobin with glucose attached) and drugs in blood. It separates well and is sensitive, but it is costly and two substances with the same retention time cannot be told apart by time alone."],
+     "The time taken to come out is the retention time. It helps to identify a substance when compared with a known standard run in the same conditions. For equal sample volumes run under the same conditions, a larger peak area for the same substance indicates a higher concentration. Compare the whole area under the peak. A narrow peak can be tall but have a small area. HPLC is used, for example, to measure HbA1c (haemoglobin with glucose attached) and drugs in blood. It separates well and is sensitive, but it is costly and two substances with the same retention time cannot be told apart by time alone."],
     ["Stronger hold on the solid means a longer retention time.", "Compare retention time with a standard to identify; compare peak area to find amount.", "High resolution, but costly; matching times are evidence, not proof."],
     (kit, e) => [
       { type: "input", key: "column", heading: "Through the column", paragraphs: [e[0]] },
@@ -98,11 +98,11 @@
         [["R, which has the tallest peak.", "Peak size relates to amount, not to how strongly it is held."], ["P, which is the first to come out.", "Coming out first means it was held least."], ["Q, which has the smallest peak.", "Peak size relates to amount, not to how strongly it is held."]],
         "The longer a substance takes to come out, the more strongly it was held.", "Which axis shows how long it took?", "Revisit retention time."),
       choice(kit, "identify", "A drug standard gives a peak at 5.8 minutes. The patient sample has a peak R at 5.8 minutes. What can be said?", "R may be the drug, under the same conditions.",
-        [["R is certainly the drug and nothing else.", "Another substance could have the same retention time."], ["R cannot be the drug, as it is too tall.", "Height shows amount, which does not rule out identity."], ["R has nothing to do with the standard.", "The matching retention time is evidence that links them."]],
+        [["R is certainly the drug and nothing else.", "Another substance could have the same retention time."], ["R cannot be the drug, as it is too tall.", "Peak height alone does not identify a substance. Compare retention times."], ["R has nothing to do with the standard.", "The matching retention time is evidence that links them."]],
         "A matching retention time supports identification but does not prove it.", "Could two substances take the same time?", "Revisit retention time."),
       written("hplc-written", "Explain how HPLC could show whether a patient has more of a substance in a second blood sample than in the first.",
         ["Run both samples under the same conditions.", "Find the peak with the same retention time as the standard.", "Compare the peak areas: a larger area means more of the substance."],
-        "Run both samples in the same conditions and find the peak whose retention time matches a standard. Compare the areas of that peak: a larger area in the second sample means there is more of the substance.", "What part of a peak relates to amount?")
+        "Inject equal sample volumes under the same conditions and find the peak whose retention time matches a standard. Compare the areas of that peak: a larger area in the second sample means there is more of the substance.", "What part of a peak relates to amount?")
     ]);
 
   build("f173/3.4.electrophoresis", "What can electrophoresis separate?",
