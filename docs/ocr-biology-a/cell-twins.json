@@ -1702,6 +1702,33 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-vessels",
+      "aqaConcept": "vessels",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/vessels/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/vessels/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/vessels/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/vessels/revise/index.html",
+        "public/ocr-biology-a/module3/vessels/revise/questions.js",
+        "public/ocr-biology-a/module3/vessels/revise/photos.js",
+        "public/ocr-biology-a/module3/vessels/learn.js",
+        "public/ocr-biology-a/module3/vessels/vocabulary.js",
+        "public/ocr-biology-a/module3/vessels/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [

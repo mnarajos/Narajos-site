@@ -621,10 +621,8 @@
       "concept": {
         "id": "vessels",
         "title": "Blood vessels and tissue fluid",
-        "spec": "3.3.4.1",
-        "needs": [
-          "circulation"
-        ],
+        "spec": "OCR H420 3.1.2(c,d)",
+        "needs": [],
         "key": [
           "<b>Arteries</b>: thick walls with muscle and elastic tissue, narrow lumen and a smooth <span data-context-vocabulary='endothelium'>endothelium</span> (the inner lining). The elastic tissue stretches and recoils, keeping the pressure high and smoothing the flow. An outer coat containing protein (collagen) stops the wall splitting under high pressure.",
           "<b>Arterioles</b>: muscle in the wall contracts or relaxes to control blood flow to tissues.",
@@ -736,6 +734,7 @@
             "It contracts",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -772,6 +771,7 @@
             "Into the capillary",
             "No net movement"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -832,6 +832,7 @@
             "Thick elastic walls",
             "Valves along their length"
           ],
+          "setOk": true,
           "a": [
             0,
             1,
@@ -883,6 +884,7 @@
             "It decreases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -911,6 +913,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",
@@ -1266,6 +1269,63 @@
             "So less water returns to the capillaries by osmosis"
           ],
           "why": "Proteins lower water potential. Fewer proteins means a smaller water potential gradient back into the capillary."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What helps drive water and small solutes out of a capillary to form tissue fluid?",
+          "opts": [
+            "Capillary hydrostatic pressure",
+            "A heart valve inside the capillary",
+            "Active transport of all plasma proteins",
+            "Contraction of the alveolar wall"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Capillaries do not contain heart valves.",
+            "Most large plasma proteins stay in the blood.",
+            "Alveolar walls do not drive tissue-fluid formation."
+          ],
+          "why": "Capillary hydrostatic pressure drives fluid out."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why do large plasma proteins contribute to oncotic pressure?",
+          "opts": [
+            "Most remain in blood and create a concentration difference",
+            "They all pass freely into tissue fluid",
+            "They turn water into oxygen",
+            "They make capillaries contract like heart muscle"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Most large plasma proteins remain in blood.",
+            "Proteins do not turn water into oxygen.",
+            "Capillary walls do not contract like heart muscle."
+          ],
+          "why": "The difference in protein concentration contributes to oncotic pressure."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which statement about lymphocytes and tissue fluid is correct?",
+          "opts": [
+            "Lymphocytes can be present in tissue fluid",
+            "Tissue fluid never contains white blood cells",
+            "All plasma proteins always leave blood",
+            "Tissue fluid is air inside the lungs"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Some white blood cells can leave blood vessels.",
+            "Most large plasma proteins remain in blood.",
+            "Tissue fluid surrounds cells; it is not air."
+          ],
+          "why": "White blood cells, including lymphocytes, can occur in tissue fluid."
         }
       ],
       "photoQuestions": [],

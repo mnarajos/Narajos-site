@@ -1026,7 +1026,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -11297,7 +11298,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -16176,7 +16178,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "gcse"
+        "gcse",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -18700,7 +18703,8 @@
       "definition": "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "The wall is thin enough for exchange of substances.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -19263,7 +19267,8 @@
       "definition": "The liquid in the spaces around tissue cells.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -21595,7 +21600,8 @@
       "definition": "The system that returns excess interstitial fluid towards the bloodstream.",
       "subject": "Biology",
       "courses": [
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
@@ -27057,6 +27063,118 @@
       "term": "systemic circulation",
       "sense": "OCR A-level Biology",
       "definition": "The circulation carrying blood from the heart to the rest of the body and back to the heart.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1863",
+      "term": "lumen",
+      "sense": "OCR A-level Biology",
+      "definition": "The space inside a tube or hollow structure.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1864",
+      "term": "endothelium",
+      "sense": "OCR A-level Biology",
+      "definition": "A single layer of cells lining the inside of blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1865",
+      "term": "arteriole",
+      "sense": "OCR A-level Biology",
+      "definition": "A small branch of an artery that leads towards capillaries.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1866",
+      "term": "venule",
+      "sense": "OCR A-level Biology",
+      "definition": "A small blood vessel that carries blood from capillaries towards a vein.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1867",
+      "term": "hydrostatic pressure",
+      "sense": "OCR A-level Biology",
+      "definition": "The pressure a fluid exerts against its surroundings.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1868",
+      "term": "oncotic pressure",
+      "sense": "OCR A-level Biology",
+      "definition": "Osmotic pressure due to proteins in a solution.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1869",
+      "term": "lymph",
+      "sense": "OCR A-level Biology",
+      "definition": "Fluid that enters lymph vessels from the spaces between tissue cells.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1870",
+      "term": "interstitial",
+      "sense": "OCR A-level Biology",
+      "definition": "Between the cells of a tissue.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

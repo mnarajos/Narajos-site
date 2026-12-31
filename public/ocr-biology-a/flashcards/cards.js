@@ -45,6 +45,11 @@ window.OcrFlashcards = {
           "id": "animal-circulation",
           "label": "Circulation in animals",
           "learn": "/ocr-biology-a/module3/circulation/"
+        },
+        {
+          "id": "blood-vessels-and-tissue-fluid",
+          "label": "Blood vessels and tissue fluid",
+          "learn": "/ocr-biology-a/module3/vessels/"
         }
       ]
     },
@@ -1560,6 +1565,79 @@ window.OcrFlashcards = {
           "coronary artery"
         ],
         2
+      ]
+    ],
+    "blood-vessels-and-tissue-fluid": [
+      [
+        "A thick-walled blood vessel that carries blood away from the heart.",
+        "artery",
+        []
+      ],
+      [
+        "A small branch of an artery that leads towards capillaries.",
+        "arteriole",
+        []
+      ],
+      [
+        "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+        "capillary",
+        []
+      ],
+      [
+        "A small blood vessel that carries blood from capillaries towards a vein.",
+        "venule",
+        []
+      ],
+      [
+        "A thin-walled blood vessel that carries blood towards the heart.",
+        "vein",
+        []
+      ],
+      [
+        "The space inside a tube or hollow structure.",
+        "lumen",
+        []
+      ],
+      [
+        "A single layer of cells lining the inside of blood vessels.",
+        "endothelium",
+        []
+      ],
+      [
+        "The pressure a fluid exerts against its surroundings.",
+        "hydrostatic pressure",
+        []
+      ],
+      [
+        "Osmotic pressure due to proteins in a solution.",
+        "oncotic pressure",
+        []
+      ],
+      [
+        "Fluid forced out of the capillaries that bathes the cells",
+        "tissue fluid",
+        [],
+        2
+      ],
+      [
+        "Fluid that enters lymph vessels from the spaces between tissue cells.",
+        "lymph",
+        []
+      ],
+      [
+        "The system that returns excess interstitial fluid towards the bloodstream.",
+        "lymphatic system",
+        []
+      ],
+      [
+        "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
+        "plasma",
+        []
+      ],
+      [
+        "Between the cells of a tissue.",
+        "interstitial",
+        []
       ]
     ]
   },

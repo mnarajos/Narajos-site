@@ -413,6 +413,119 @@
       "kind": "copied",
       "evidence": "OCR H420 specification 3.1.2(a–b)",
       "sourceCard": "a3-16"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "artery",
+      "answer": "artery",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "arteriole",
+      "answer": "arteriole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "capillary",
+      "answer": "capillary",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "venule",
+      "answer": "venule",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "vein",
+      "answer": "vein",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lumen",
+      "answer": "lumen",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "endothelium",
+      "answer": "endothelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "hydrostatic-pressure",
+      "answer": "hydrostatic pressure",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "oncotic-pressure",
+      "answer": "oncotic pressure",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "tissue-fluid",
+      "answer": "tissue fluid",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "sourceCard": "a3-19"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymph",
+      "answer": "lymph",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymphatic-system",
+      "answer": "lymphatic system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "plasma",
+      "answer": "plasma",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "interstitial",
+      "answer": "interstitial",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(d)"
     }
   ]
 }

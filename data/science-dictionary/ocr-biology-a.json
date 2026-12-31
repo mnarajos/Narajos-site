@@ -227,7 +227,21 @@
     "SCI-1133",
     "SCI-1861",
     "SCI-1862",
-    "SCI-1437"
+    "SCI-1437",
+    "SCI-0064",
+    "SCI-1865",
+    "SCI-1312",
+    "SCI-1866",
+    "SCI-0959",
+    "SCI-1863",
+    "SCI-1864",
+    "SCI-1867",
+    "SCI-1868",
+    "SCI-1349",
+    "SCI-1869",
+    "SCI-1502",
+    "SCI-0676",
+    "SCI-1870"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -923,6 +937,98 @@
       "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
       "lessonId": "coronary-arteries",
       "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "id": "SCI-0064",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "artery",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1865",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "arteriole",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1312",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "capillary",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1866",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "venule",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-0959",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "vein",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1863",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lumen",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1864",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "endothelium",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1867",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "hydrostatic-pressure",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1868",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "oncotic-pressure",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1349",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "tissue-fluid",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1869",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymph",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1502",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymphatic-system",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-0676",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "plasma",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1870",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "interstitial",
+      "evidence": "OCR H420 specification 3.1.2(d)",
+      "new": true
     }
   ]
 }
