@@ -14,4 +14,9 @@ function tripleBank(sci,UNITS){
   for(const y of u.years)TODAY[y].push(k);
  };
 }
+// More questions for a topic that is already listed. They go on the end, so earlier question ids do not change.
+function tripleMore(k,rows){
+ let n=QS.filter(q=>q.l===k).length;
+ for(const [t,q,a,w,why] of rows)QS.push({id:k+"_"+(++n),l:k,ty:"A",f:"calc",m:"b",lv:3,t,idea:k+n,q,a,w,why});
+}
 const tripleSteps=(...s)=>({t:"steps",steps:s});

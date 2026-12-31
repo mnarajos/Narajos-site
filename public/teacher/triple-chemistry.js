@@ -93,7 +93,7 @@
   {key:"A titration finds the exact volumes of acid and alkali that react.",vis:steps("Pipette: 25.0 cm³ of alkali into a conical flask","Add a few drops of indicator; stand on a white tile","Add acid from a burette, swirling","Add drop by drop near the end point","Stop when the colour changes; read the burette","Repeat until results are concordant"),say:"Ask what each piece of apparatus is for: pipette, burette, white tile.",slip:"Pupils reverse the colour change, or write “clear” instead of “colourless”."},[
   ["R","short",1,"F","Which piece of apparatus measures exactly 25.0 cm³ of alkali?","A pipette","A measuring cylinder."],
   ["R","short",1,"F","Which piece of apparatus adds the acid and measures its volume?","A burette","A pipette."],
-  ["R","short",2,"F","Acid is added to an alkali with phenolphthalein. What is the colour change?","Pink to colourless","“Pink to clear”, or the change in reverse – both lose marks."],
+  ["R","short",2,"F","Name a suitable indicator for a titration. What is its colour change when acid is added to alkali?","Any one: phenolphthalein, pink to colourless; methyl orange, yellow to red; litmus, blue to red","The colours in reverse, “clear” instead of “colourless”, or universal indicator.","Pupils need to recall one indicator, not all three."],
   ["C","short",2,"F","Why is the flask placed on a white tile?","To see the colour change clearly"],
   ["C","short",2,"F","Why is the acid added drop by drop near the end point?","So the exact volume is found; adding too much would go past the end point"],
   ["C","short",2,"F","Why is universal indicator not used in a titration?","It changes colour gradually; there is no single, sharp colour change"],
