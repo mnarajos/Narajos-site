@@ -225,6 +225,114 @@
     hintCue: "Does ADH go up or down?" });
 
   // ------------------------------------------------------------ Area 4 nutrition and metabolic conditions
+  X("support-meditation", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "Which practice trains attention, for example by repeatedly focusing on breathing?",
+    "accepted": ["meditation", "mindfulness meditation"],
+    "model": "Meditation.",
+    "explain": "Meditation involves practising attention. Some people use it to manage stress.",
+    "misconception": "A conversation about worries is a different form of support.",
+    "hintCue": "Think about what the person practises independently."
+  });
+  X("support-counselling", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "A person wants to talk through worries about eating with a trained practitioner. Name the complementary approach based on that conversation.",
+    "accepted": ["counselling", "counseling"],
+    "model": "Counselling.",
+    "explain": "Counselling gives the person time to explore concerns with a trained listener.",
+    "misconception": "Advice about the nutrient content of a meal is a different task.",
+    "hintCue": "Which approach focuses on discussing concerns?"
+  });
+  X("support-hypnotherapy", "4.3.3", "core", "produce", "f174/4.3.3", "C:L R:M A:L S:L", {
+    "catchup": "4.3.3",
+    "type": "short",
+    "stem": "Which complementary approach uses focused attention and suggestion to try to change an experience or behaviour?",
+    "accepted": ["hypnotherapy", "clinical hypnotherapy", "hypnosis"],
+    "model": "Hypnotherapy.",
+    "explain": "Hypnotherapy uses suggestion when attention is focused.",
+    "misconception": "Focusing attention alone does not distinguish this approach from meditation.",
+    "hintCue": "Which method specifically uses suggestion?"
+  });
+  X("support-access", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A clinic offers free counselling at 10 am on weekdays. A patient works rotating shifts. Explain one limitation of this offer for the patient.",
+    "markPoints": ["Work shifts may coincide with appointments.", "Missed sessions could make regular support difficult."],
+    "markNotes": [{"accept": ["An appointment may fall during work."], "notEnough": ["Counselling costs too much. The sessions are free."]}, {"accept": ["The patient might miss the chance to discuss worries regularly."], "notEnough": ["The timing is bad. Explain its effect on access."]}],
+    "model": "Even without a fee, an appointment may clash with work. The patient may struggle to attend regularly enough to receive the support they want.",
+    "explain": "Availability at the clinic does not guarantee access for an individual.",
+    "misconception": "The timing is bad. Explain its effect on access.",
+    "hintCue": "What would this patient need to do at 10 am?"
+  });
+  X("support-preference", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A patient wants support with anxiety around meals. They prefer speaking privately to practising an exercise on their own. Justify a choice between counselling and meditation for this patient.",
+    "markPoints": ["Counselling fits the preference for a private conversation.", "A trained practitioner can help the patient explore the concerns around meals."],
+    "markNotes": [{"accept": ["Choose individual counselling because they want to talk."], "notEnough": ["Counselling is always better."]}, {"accept": ["The patient can describe particular worries and discuss ways to cope."], "notEnough": ["It will cure the anxiety."]}],
+    "model": "Individual counselling fits their wish to talk privately. They can explore particular worries about meals with a trained practitioner.",
+    "explain": "Use the person’s preference and the purpose of the support.",
+    "misconception": "It will cure the anxiety.",
+    "hintCue": "What does this patient want to be able to do?"
+  });
+  X("support-measure", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A group practises meditation to manage worry before meals. Describe a measurement that could show whether their worry changes over four weeks.",
+    "markPoints": ["Measure the participants’ own reported worry about meals.", "Use the same measure at the start and end."],
+    "markNotes": [{"accept": ["Ask participants to rate their worry on a scale."], "notEnough": ["Measure body mass."]}, {"accept": ["Repeat the same rating after four weeks and compare it with the starting value."], "notEnough": ["Ask once whether they enjoyed the sessions."]}],
+    "model": "Ask each participant to rate worry before meals on the same scale at the start and end. Compare each person’s two ratings.",
+    "explain": "Choose a measure of the experience the group wants to change.",
+    "misconception": "Ask once whether they enjoyed the sessions.",
+    "hintCue": "What would measure worry directly?"
+  });
+  X("support-difference", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "number",
+    "stem": "On the same stress scale, the meditation group’s mean falls from 7 to 4. A comparison group’s mean falls from 6 to 5. By how many points is the fall larger in the meditation group?",
+    "correct": 2,
+    "tolerance": 0,
+    "answerUnit": "points",
+    "model": "2 points",
+    "explain": "The first fall is 7 − 4 = 3 points. The second is 6 − 5 = 1 point. The difference between the falls is 2 points.",
+    "misconception": "Comparing the final means alone gives a difference of one point and ignores the starting values.",
+    "hintCue": "Calculate each group’s change first."
+  });
+  X("support-parallel", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "Two groups receive the same nutritional care. One also receives counselling. Both report the same fall in meal-related worry. Explain what these findings show about the extra sessions.",
+    "markPoints": ["Both groups report an improvement.", "The observed changes give no evidence of an additional reduction with counselling in this comparison."],
+    "markNotes": [{"accept": ["Reported worry fell in both groups."], "notEnough": ["Only the counselling group felt better."]}, {"accept": ["The group offered counselling did not improve more on this measure."], "notEnough": ["Counselling never helps anyone."]}],
+    "model": "Worry fell in both groups. The extra sessions were not associated with a larger fall here, so this comparison gives no evidence of an added benefit on this measure.",
+    "explain": "Limit the conclusion to the outcome and groups measured.",
+    "misconception": "Counselling never helps anyone.",
+    "hintCue": "Which group’s change would show what happened with usual care alone?"
+  });
+  X("support-iron", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "After hypnotherapy a patient says they feel calmer. Explain why the team still needs separate evidence to judge whether their iron stores have recovered.",
+    "markPoints": ["The report describes wellbeing.", "Iron stores require a relevant biological measure, such as a comparison of iron-status blood tests over time."],
+    "markNotes": [{"accept": ["The patient reports a change in how they feel."], "notEnough": ["Feeling calmer means the treatment failed."]}, {"accept": ["Compare an appropriate measure such as ferritin with its earlier value."], "notEnough": ["Feeling calmer proves the iron deficiency has resolved."]}],
+    "model": "Feeling calmer is evidence about the patient’s experience. A change in iron stores needs separate evidence, such as a change in serum ferritin interpreted by the care team.",
+    "explain": "A benefit in one outcome does not establish improvement in another.",
+    "misconception": "Feeling calmer proves the iron deficiency has resolved.",
+    "hintCue": "Which outcome was actually measured?"
+  });
+  X("support-reviews", "4.3.3", "apply", "transfer", "f174/4.3.3", "C:M R:M A:M S:M", {
+    "catchup": "4.3.3",
+    "type": "written",
+    "stem": "A clinic shares three positive reviews of hypnotherapy and claims that most patients find it helpful. Explain why the reviews alone cannot support the word “most”.",
+    "markPoints": ["The clinic gives selected positive experiences.", "The number and experiences of all patients are unknown, so the proportion helped cannot be determined."],
+    "markNotes": [{"accept": ["Patients with neutral or negative experiences may be missing."], "notEnough": ["People wrote reviews."]}, {"accept": ["There is no denominator for the three reviews."], "notEnough": ["Three is a small number. Explain what information is missing."]}],
+    "model": "Three patients report a benefit. Without knowing how many people received support and what the others reported, the proportion who found it helpful is unknown.",
+    "explain": "A testimonial tells you about one person’s experience.",
+    "misconception": "Three is a small number. Explain what information is missing.",
+    "hintCue": "Who is missing from the group of reviewers?"
+  });
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
     type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
     correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
