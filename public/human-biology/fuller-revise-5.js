@@ -7,6 +7,14 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 kit.add([
+w("f170-valves-pressure","2.1.2","apply","The left ventricle starts to contract. Its pressure rises above left atrial pressure but is still below aortic pressure. Explain what happens at each valve of the left ventricle and why blood has not yet entered the aorta.",
+ [["Ventricular pressure exceeds atrial pressure, so the mitral valve closes.",["Higher pressure on the ventricular side shuts the left atrioventricular valve, preventing backflow."],["The mitral valve closes (without the pressure comparison)."]],
+  ["Aortic pressure still exceeds ventricular pressure, so the aortic valve stays closed and blood cannot flow out yet.",["The semilunar valve opens only when left ventricular pressure exceeds aortic pressure."],["Contraction immediately forces blood into the aorta."]]],
+ "Pressure is now higher in the left ventricle than in the left atrium, so the mitral valve closes. Pressure in the aorta is still higher than in the ventricle. The aortic valve therefore remains closed and no blood leaves the ventricle yet.",
+ "Compare the pressure on the two sides of each valve separately.",
+ "The two valves can both be closed briefly while ventricular pressure rises.",
+ "Which chamber or vessel is on the other side of each valve?",
+ {tariff:2,listGroup:"sentences",listTitle:"Pressure at two heart valves",tariffNote:"Credit one pressure comparison linked to its valve response on each side of the ventricle."}),
 /* ---------- 1.1.4 How a membrane's components work together ---------- */
 sort("f170-head-tail","1.1.4.surface","core","Sort each description of a phospholipid.",["Head","Tail"],
  [["Faces the water",0],["Is hydrophilic",0],["Is on the outside of the bilayer",0],["Faces inwards",1],["Is hydrophobic",1]],
@@ -195,6 +203,13 @@ w("f170-whole-bone","2.1.2.bonemuscle","apply","A section through a bone shows a
   ["The mineralised tissue provides support, while red marrow produces blood cells.",["The hard tissue bears load and blood cells form in the marrow."],["Both parts just support the body."]]],
  "The section shows two different tissues with different roles. The hard bone tissue supports loads, while red marrow makes blood cells. Together they form parts of the same organ.",
  "Use the evidence about both tissues and their functions.","Bone tissue is one component of a whole bone.","What does each visible part do?"),
+w("f170-tendon-force","2.1.2.bonemuscle","apply","A finger muscle still contracts when its nerve is stimulated. Its tendon has detached from the finger bone. Explain why this muscle can no longer bend the finger.",
+ [["Normally the tendon attaches the muscle to the bone and transmits the pull when the muscle contracts.",["the contracting muscle pulls the bone through the tendon"],["a ligament joins muscle to bone"]],
+  ["With the attachment lost, the muscle can shorten without pulling the finger bone at the joint.",["the force from this muscle no longer reaches the bone through its tendon"],["the muscle cannot contract"]]],
+ "Normally the contracting muscle pulls on the tendon, which pulls the finger bone. Once the tendon has detached, the muscle can still shorten but its pull is no longer transmitted to that bone.",
+ "The observed contraction tells you that the muscle responds. Trace where its force would go if the attachment were intact.",
+ "A tendon transmits force. The nerve supplies the signal for contraction.",
+ "Which part carries the pull from the muscle to the finger bone?",{tariff:2,tariffNote:"one for the normal link and one for the effect of losing it.",listGroup:"describe",listTitle:"Contraction and finger movement"}),
 match("f170-bone-words","2.1.2.bonemuscle","core","Match each word to its meaning.",[["Tendon","Joins muscle to bone"],["Ligament","Joins bone to bone"],["Osteoblast","A cell that builds bone matrix"],["Osteocyte","A cell that maintains bone"]],
  "An osteoblast becomes an osteocyte when the matrix surrounds it.","‘Blast’ for build can help you to remember the osteoblast.","Which two join structures? Which two are cells?"),
 s("f170-osteoporosis","2.1.2.bonemuscle","apply","A woman of 74 has osteoporosis. She falls from a chair and breaks her hip. Why did it break so easily?","Her bones are less dense.",
