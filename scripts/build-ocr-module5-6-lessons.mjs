@@ -9,6 +9,8 @@ for(const cfg of configs){
  const path=`/ocr-biology-a/${cfg.module}/${cfg.slug}/`,root='public'+path,out={};
  out['lesson.js']='/* Hidden OCR working copy; further review remains open. */\nwindow.OcrLessonCopy = '+JSON.stringify({concept:j.concept,takeHome:j.takeHome,challenge:j.challenge},null,2)+';\n';
  let html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8').replaceAll('Explore biological monomers and polymers in OCR Biology A.',cfg.description).replaceAll('Monomers, polymers and reactions',cfg.title).replaceAll('/ocr-biology-a/module2/monomers/',path).replaceAll('OCR A-level Biology A · Biological molecules',`OCR A-level Biology A · ${cfg.group}`);
+ // The monomers page's own Learn files are not part of the shared shell.
+ html=['<link rel="stylesheet" href="/ocr-biology-a/lesson-checks.css">','<script src="/ocr-biology-a/lesson-checks.js"></script>','<script src="learn.js"></script>'].reduce((s,tag)=>replace(s,tag,''),html);
  html=replace(html,'/ocr-biology-a/module2/monomers-vocabulary.js',path+'vocabulary.js');
  const addFigures=['catchup-response-figures.js','catchup-farming-figures.js','catchup-enzyme-denaturation.js','catchup-homeostasis-purpose.js','catchup-practicals-figures.js','catchup-metabolism-practicals.js','catchup-regulation-figures.js','catchup-response-recap-figures.js'].map(name=>`<script src="/alevel/${name}"></script>`).join('');
  html=replace(html,'<script src="/alevel/catchup-figures.js"></script>','<script src="/alevel/catchup-figures.js"></script>'+addFigures);
