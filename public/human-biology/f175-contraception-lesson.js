@@ -4,7 +4,7 @@
   const key = "f175/1.4";
   const lesson = {
     title: "How do contraceptive methods differ?",
-    practice: "a1",
+    practice: "lesson-1.4-revise",
     takeHome: [
       "Barrier methods stop sperm reaching the oocyte. Condoms also reduce the risk of sexually transmitted infections.",
       "The combined pill and patch mainly stop ovulation. A hormonal IUS thickens cervical mucus, and a copper IUD affects how sperm move and work.",
@@ -39,6 +39,10 @@
     {type: "input", key: "effectiveness", heading: "Why can effectiveness change?", paragraphs: [
       "A pill must be taken at the correct intervals. A device already in place does not require daily action. Some medicines, including certain treatments for epilepsy, increase the activity of liver enzymes that break down contraceptive hormones. Hormone levels from some pills or the patch may then be too low to suppress ovulation reliably.",
       "For example, compare a combined pill with a copper IUD when a medicine speeds up hormone breakdown. Follow the chain for the pill: faster breakdown, lower hormone levels, weaker suppression of ovulation. The copper IUD acts on sperm without relying on circulating contraceptive hormones. The same interaction does not explain a change in its effect."
+    ]},
+    {type: "input", key: "rates", heading: "How do we compare effectiveness figures?", paragraphs: [
+      "Perfect use means using a method correctly every time. Typical use includes missed or incorrect use. Compare figures over the same time period and use the number of users in each group.",
+      "In a fictional one-year study, 6 of 200 users of a method became pregnant. That is 3 pregnancies per 100 users over one year. The group figure cannot predict which individual will become pregnant."
     ]},
     {type: "ask", id: "interaction", heading: "Try it yourself", q: window.KeystoneHumanTeaching.written(
       "A student claims that a medicine that speeds up the breakdown of contraceptive hormones will reduce the effectiveness of a contraceptive patch and an external condom equally. Use the mechanism of each method to judge the claim.",
