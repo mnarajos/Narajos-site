@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -322,10 +323,53 @@
     "What is one disadvantage of ICP-MS for routine diagnosis?",
     [["It is expensive and needs trained staff", ""], ["It can only measure one element", "ICP-MS measures many elements in one run."], ["It cannot detect very small amounts", "It is very sensitive."], ["It works only on gas samples", "Liquid samples are used."]],
     "ICP-MS is powerful but costly to buy and run.", "Think about cost.");
+  X("spin-liquid", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:L R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "short", stem: "What is the general laboratory term for the liquid above a pellet after centrifugation?",
+    accepted: ["supernatant", "the supernatant", "supernatant fluid", "supernatant liquid"], model: "Supernatant",
+    explain: "The pellet is the settled material. The supernatant can still contain dissolved substances and suspended particles.", misconception: "Plasma names a blood component; the question asks for the general term.", hintCue: "Which term describes the part above the sediment?" });
+  X("spin-plasma", "3.4", "core", "produce", "f173/3.4.centrifugation#spin", "C:L R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "short", stem: "A blood tube contains an anticoagulant. What is the name of the upper fluid layer after the cells have settled during centrifugation?",
+    accepted: ["plasma", "blood plasma"], model: "Plasma",
+    explain: "The blood was kept from clotting. Its upper layer is plasma.", misconception: "Serum is the fluid obtained after blood has clotted.", hintCue: "Recall the liquid component of circulating blood." });
+  X("spin-middle", "3.4", "core", "produce", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "written", stem: "Describe where white blood cells collect after anticoagulated blood is centrifuged, and identify the other blood component concentrated there.",
+    markPoints: ["White cells concentrate in the narrow band between the red cells and plasma.", "Platelets also concentrate in this band."],
+    markNotes: [{accept:["the buffy coat above the packed red cells"],notEnough:["at the bottom"]},{accept:["thrombocytes"],notEnough:["plasma"]}],
+    model: "White blood cells and platelets concentrate in the thin band just above the packed red cells, below the plasma.", explain: "Use the neighbouring layers to locate the band.", misconception: "The thin band contains more than one type of blood component.", hintCue: "Which layer lies between the red cells and plasma?" });
+  X("spin-volume", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "number", stem: "The scale shows anticoagulated blood after centrifugation. Calculate the percentage of the sample occupied by packed red cells.",
+    figure: {src:"/human-biology/f173-separated-blood-column.svg",width:320,height:238,alt:"Volume scale in mL. The bottom layer extends from zero to 2 mL. A narrow middle band lies just above it. The top layer ends at 5 mL."},
+    correct: 40, tolerance: 0, answerUnit: "%", model: "40%",
+    explain: "The bottom layer occupies 2 mL of the 5 mL sample. The percentage is 2 ÷ 5 × 100 = 40%.", misconception: "Use the total sample as the denominator, including all three layers.", hintCue: "Read both volumes from the same scale." });
+  X("spin-glucose", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A student expects the upper layer of a centrifuged blood sample to contain no glucose because most cells have settled. Explain the error.",
+    markPoints: ["Glucose is dissolved in the plasma.", "Settling the cells separates them from the liquid but does not remove its dissolved glucose."],
+    markNotes: [{accept:["glucose is present in the fluid between the cells"],notEnough:["blood carries glucose"]},{accept:["a clear layer can contain dissolved substances"],notEnough:["all glucose is in the pellet"]}],
+    model: "Glucose can be dissolved in plasma. Spinning separates the suspended cells, so the plasma above them still contains glucose.", explain: "Distinguish a suspended cell from a dissolved molecule.", misconception: "A clear sample need not be chemically pure.", hintCue: "Which part of blood carries dissolved nutrients?" });
+  X("spin-fraction", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A first spin of broken-open cells produces a pellet rich in nuclei. Explain which fraction should be retained to obtain a later pellet rich in mitochondria.",
+    markPoints: ["The supernatant should be retained because many mitochondria remain suspended after the first spin.", "A faster spin of that supernatant can sediment the mitochondria."],
+    markNotes: [{accept:["keep the liquid above the nuclear pellet because smaller organelles remain there"],notEnough:["keep the pellet because it contains organelles"]},{accept:["spin the retained liquid again at a higher speed"],notEnough:["spin the nuclear pellet again"]}],
+    model: "Retain the liquid above the first pellet. Many mitochondria are still in it. A faster spin of this fraction can collect mitochondria in a second pellet.", explain: "Follow the material you want through the separation.", misconception: "The first pellet and the second pellet come from different steps.", hintCue: "Where are the particles that have yet to settle?" });
+  X("spin-remix", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "Some of the first pellet is accidentally transferred with the supernatant. Explain how this could affect the contents of the second pellet.",
+    markPoints: ["The transferred material can include nuclei from the first pellet.", "These nuclei can settle again alongside mitochondria during the second spin."],
+    markNotes: [{accept:["the liquid now contains material that was already separated out"],notEnough:["there is a mistake"]},{accept:["the next pellet may contain more nuclear material than intended"],notEnough:["it will contain only nuclei"]}],
+    model: "Nuclei carried across with the liquid can settle again. The second pellet may therefore contain nuclear material as well as mitochondria.", explain: "Track the misplaced material into the next fraction.", misconception: "A faster spin cannot undo transfer of the wrong material.", hintCue: "What was concentrated in the first pellet?" });
+  X("spin-purity", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A microscope field from a pellet contains many mitochondria and a few other cell fragments. Assess the claim that the pellet contains only mitochondria.",
+    markPoints: ["The other visible fragments contradict the claim of purity.", "The field supports the presence of many mitochondria, but does not establish the exact composition of the whole pellet."],
+    markNotes: [{accept:["at least two kinds of material are visible"],notEnough:["there are lots of mitochondria"]},{accept:["the field may not represent all parts of the pellet"],notEnough:["none of the material is mitochondrial"]}],
+    model: "The field contains mitochondria, but the other fragments show that this pellet is mixed. A single field does not give the proportion of mitochondria throughout the pellet.", explain: "Use the direct evidence first, then state the limit of the observation.", misconception: "Finding the intended organelle does not establish purity.", hintCue: "Which observation is enough to rule out the word ‘only’?" });
+  X("spin-choice", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A laboratory needs a plasma sample and a result for its glucose concentration. Explain which of these two aims centrifuging anticoagulated blood can achieve on its own.",
+    markPoints: ["Centrifugation separates the cells so the plasma layer can be collected.", "The separation does not measure glucose concentration; a further measurement is needed."],
+    markNotes: [{accept:["it prepares plasma for a later test"],notEnough:["it makes glucose"]},{accept:["the height of the plasma layer gives volume, not glucose concentration"],notEnough:["a taller layer always means more concentrated glucose"]}],
+    model: "Spinning allows the plasma layer to be collected separately from the cells. Its volume does not tell the laboratory how much glucose is dissolved per unit volume. That needs a separate test.", explain: "Separate preparing the specimen from measuring a substance in it.", misconception: "A visible layer is not a concentration reading.", hintCue: "Which result can you read from the tube?" });
   S("a3-centrifuge", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M",
-    "In differential centrifugation, what is in the first, low speed pellet?",
+    "A mixture of broken-open cells is spun gently. Which organelles would you expect to concentrate in the first pellet?",
     [["Mainly nuclei, the largest parts", ""], ["Mainly ribosomes, the smallest", "The smallest parts need the fastest spins."], ["Only water and dissolved ions", "Dissolved substances stay in the liquid."], ["Mainly mitochondria alone", "Mitochondria need a faster spin."]],
-    "The largest, densest parts come down first.", "Which parts are largest?");
+    "Nuclei are large and settle relatively readily in this mixture. The first pellet can contain other material.", "Which parts are largest?");
   S("a3-flow", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M",
     "In flow cytometry, what does forward scatter show?",
     [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],

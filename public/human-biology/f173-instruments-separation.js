@@ -42,12 +42,12 @@
 
   build("f173/3.4.centrifugation", "How does centrifugation separate blood and cell parts?",
     "Explain how spinning separates a mixture by size and density, and how differential centrifugation separates cell parts.",
-    ["A centrifuge spins tubes very fast. Larger and denser particles move to the bottom first and form a pellet. The liquid left above is the supernatant. Spun blood separates into red cells at the bottom, a thin layer of white cells and platelets, and plasma on top.",
-     "Differential centrifugation separates the parts of broken-open cells in steps. The first, slow spin gives a pellet of nuclei, the largest parts. The supernatant is poured off and spun faster to collect mitochondria, then faster still for much smaller parts. Samples are kept cold, in a solution with the same water concentration as the cells, so that the parts are not damaged."],
+    ["How readily a particle settles depends on its size and its density relative to the liquid. Spinning speeds up the separation. In blood collected with an anticoagulant, red cells pack at the bottom. White cells and platelets form a narrow middle band. Plasma stays above them and still contains dissolved substances such as glucose.",
+     "In a mixture of broken-open cells, larger parts such as nuclei settle relatively readily. The material collected at the bottom is the pellet. The liquid above it is the supernatant. A first spin gives a pellet rich in nuclei. Transferring the supernatant and spinning it faster can give a second pellet rich in mitochondria. Each fraction can still contain other material. Keeping the sample cold slows breakdown. A solution with a similar water potential helps limit damage from water moving into or out of the organelles."],
     ["Centrifugation separates by size and density.", "Differential centrifugation: spin, pour off the supernatant, spin faster.", "It separates groups of parts, not perfectly pure ones."],
     (kit, e) => [
-      { type: "input", key: "spin", heading: "Spinning a mixture", paragraphs: [e[0]] },
-      choice(kit, "top-layer", "Blood is spun in a centrifuge. What is found in the top layer?", "Plasma, which is least dense.",
+      { type: "input", key: "spin", heading: "Spinning a mixture", paragraphs: [e[0], "On a volume scale, the packed red-cell volume divided by total sample volume gives the red-cell fraction. For example, 1.8 mL in a 4.0 mL sample is 1.8 ÷ 4.0 × 100 = 45%. Count only the bottom layer in the numerator."] },
+      choice(kit, "top-layer", "Blood containing an anticoagulant is spun. What is found in the top layer?", "Plasma, which is least dense.",
         [["Red cells, which are most dense.", "Red cells are dense, so they collect at the bottom."], ["White cells and platelets only.", "These form the thin middle layer."], ["Glucose crystals that have settled.", "Glucose stays dissolved in the plasma."]],
         "The least dense part, plasma, stays on top.", "Which part of blood is a liquid?", "Revisit spinning a mixture."),
       { type: "input", key: "steps", heading: "Separating cell parts in steps", paragraphs: [e[1]], photos: () => [fig("diagram-bank/differential-centrifugation-three-spins.svg", 360, 248,
@@ -56,9 +56,9 @@
       choice(kit, "mito-step", "How are mitochondria collected after the nuclei have formed a pellet?", "Spin the supernatant again, faster.",
         [["Spin the pellet again, more slowly.", "The pellet holds the nuclei; the mitochondria are still in the liquid."], ["Add water and leave the tube to stand.", "Water would damage the parts, and standing does not separate them well."], ["Heat the supernatant until it boils.", "Boiling would destroy the mitochondria."]],
         "Mitochondria are smaller than nuclei, so they need a faster spin of the liquid left above.", "Where are the mitochondria after the first spin?", "Revisit the three spins."),
-      written("centrifuge-written", "Explain why mitochondria are not in the first pellet but are in the second.",
-        ["Mitochondria are smaller (and less dense) than nuclei.", "The first spin is too slow to bring them down, so they stay in the supernatant.", "The faster second spin of the supernatant brings them down."],
-        "Mitochondria are smaller than nuclei, so the slow first spin leaves them in the supernatant. Spinning the supernatant faster gives enough force to bring them down as a pellet.", "Compare the sizes of nuclei and mitochondria.")
+      written("centrifuge-written", "Explain why a later pellet can be richer in mitochondria than the first.",
+        ["Mitochondria are smaller than nuclei and generally settle less readily under these conditions.", "Many mitochondria remain in the supernatant after the first spin.", "The faster second spin of the supernatant brings them down."],
+        "The first pellet is enriched in nuclei. Many smaller mitochondria remain suspended. A faster spin of that supernatant can concentrate mitochondria in the next pellet.", "Compare the sizes of nuclei and mitochondria.")
     ]);
 
   build("f173/3.4.flowcytometry", "How does flow cytometry identify and count cells?",
