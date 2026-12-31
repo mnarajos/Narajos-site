@@ -249,13 +249,13 @@ var additions=[
 {
  id:"var-f171-data-type-sort",unit:"f171",area:5,section:"5.3",type:"sort",level:"core",
  register:"5.3-r03",
- stem:"Sort each item from a patient record.",
- groups:["Identifies the person (personal data)","About the person's health (health data)"],
+ stem:"Each detail comes from a named patient’s record. Sort the details by what they reveal.",
+ groups:["Personal detail only","Personal detail about health"],
  rows:[["Home address",0],["Date of birth",0],["Email address",0],["Blood test result",1],["List of current medicines",1],["Diagnosis of asthma",1]],
- model:"Personal data: address, date of birth, email. Health data: blood test result, medicines, diagnosis.",
+ model:"The address, date of birth and email are personal details. The test result, medicines and diagnosis also give information about the patient’s health.",
  explain:"All of these are personal data when linked to a named person. Health data is a special category of personal data, so it needs extra protection.",
  misconception:"Health data is not separate from personal data; it is a more sensitive type of it.",
- hintCue:"Does the item tell you who the person is, or about their health?"
+ hintCue:"What can you learn about the patient’s health from this detail alone?"
 },
 {
  id:"var-f171-sharing-rules-match",unit:"f171",area:5,section:"5.3",type:"match",level:"core",
