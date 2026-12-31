@@ -19,8 +19,8 @@ try {
     await page.locator('[data-col="blank"]').click();await page.locator('[data-col="zero"]').click();await page.locator('[data-col="milk"]').click();
    }
    if(st.type==='mcq'||st.type==='zero'){
-    await page.locator('#task input[type=radio]').nth(1).check();await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Not yet/);
-    await page.locator('#task input[type=radio]').nth(0).check();
+    await page.locator('#task input[type=radio][value="1"]').check();await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Not yet/);
+    await page.locator('#task input[type=radio][value="0"]').check();
    }else if(st.type==='grad'){
     await page.locator('[data-k=dA]').fill('1');await page.locator('[data-k=dt]').fill('60');await page.locator('[data-k=g]').fill('-0.0167');await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Not yet/);await page.locator('[data-k=dA]').fill('-1');
    }else if(st.type==='endp'){
@@ -29,6 +29,13 @@ try {
     await page.locator('[data-k=ya]').fill(String(st.v.ty));await page.locator('[data-k=ga]').fill(String(st.v.slope));
    }
    await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Nailed it|Lovely stuff|That’s the one/g);
+   if(st.type==='mcq'||st.type==='zero'){
+    const selected=await page.locator('#task input:checked').inputValue();
+    const label=await page.locator('#task input:checked').locator('..').innerText();
+    await page.reload();
+    assert.equal(await page.locator('#task input:checked').inputValue(),selected);
+    assert.equal(await page.locator('#task input:checked').locator('..').innerText(),label);
+   }
    if(i===4){await page.reload();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Nailed it|Lovely stuff|That’s the one/g);}
    await page.locator('#next').click();
   }
