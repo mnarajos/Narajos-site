@@ -600,7 +600,7 @@ var notes={
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],
- [["information can be shared only with the patient's consent", "the patient could give the employer a fit note themselves"],["only if it is important"]],
+ [["the employer’s call gives no authority to disclose", "the patient could give the employer a fit note themselves"],["only if it is important"]],
  [["the employer's request is not a legal requirement", "there is no risk of serious harm that would justify sharing"],["employers have no rights"]]],
 "var-f170-atp-secretion":[
  [["less ATP is available in the cell", "the cell has less energy"],["the cell cannot work"]],
