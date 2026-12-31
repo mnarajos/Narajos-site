@@ -54,6 +54,11 @@ w("f171-melanoma-spread","1.2.1.tissues","apply","A skin melanoma has spread to 
  "A tumour in the lung can contain cells from a skin melanoma. Its location alone does not tell you where the cancer began.",
  "What do the air sacs normally allow oxygen to do?"),
 /* ---------- 2.1 Plaster or fibreglass ---------- */
+w("f171-cast-tradeoff","2.1.casts","apply","Two casts would both hold a patient’s wrist in the required position. The patient has difficulty lifting their arm. The clinic usually uses plaster to keep costs down. Recommend a material and explain the trade-off.",
+ [["Fibreglass is lighter, so the patient has less weight to lift.",["Selecting plaster would mean accepting more weight for the patient to lift."],["Fibreglass is better."]],
+  ["Fibreglass costs more than plaster, so the mobility benefit has to be weighed against the extra cost.",["Plaster would save money but would add more weight."],["Plaster is cheaper, without explaining the consequence for this patient."]]],
+ "I would recommend fibreglass because its lower weight matters to someone who struggles to lift their arm. Plaster would cost the clinic less, but the patient would have a heavier cast. A different recommendation can be justified if both consequences are weighed.",
+ "Both casts meet the need for support here. Compare the practical difference for the patient with the clinic’s reason for choosing plaster.","A list of properties does not explain which property matters in this case.","Which concern belongs to the patient and which to the clinic?"),
 sort("f171-cast-sort","2.1.casts","core","Which cast fits each description better?",["Plaster","Fibreglass"],
  [["Is heavier",0],["Costs less",0],["Is easier to shape",0],["Dries faster",1],["Is harder to damage",1],["The outside resists water",1]],
  "Plaster: heavier, costs less, easier to shape. Fibreglass: dries faster, harder to damage, the outside resists water.","Each material has advantages. The best one depends on the patient.","Fibreglass resists water on the outside, but the padding inside can still get wet.","Which material is the modern, light one?"),
@@ -201,6 +206,10 @@ s("f171-tick-parasite","1.3.1.worms","core","A tick lives on the skin of a sheep
  [["An endoparasite","This lives inside the body of a host."],["A tapeworm","This is a worm that lives inside a host."],["A bacterium","A tick is an animal with many cells."]],
  "An ectoparasite","‘Ecto’ means outside. An ectoparasite lives on the outside of its host.","A tick can also be a vector, because it can carry a pathogen from one host to another.","Does it live inside or outside the sheep?"),
 /* ---------- 2.1 Testing antibiotics ---------- */
+n("f171-zone-area-ratio","2.1.plates","apply","Two circular inhibition zones on a recorded plate image have diameters of 12 mm and 18 mm. How many times as large is the area of the larger circle as the smaller? Include the central disc in both areas.",2.25,"",
+ "The radii are 6 mm and 9 mm. Divide the larger area by the smaller: ⟦π × 9²|π × 6²⟧ = ⟦81|36⟧ = 2.25. The area units cancel.",
+ [[1.5,"This compares lengths. How does radius enter the formula for area?"],[0.444,"Check which area the question asks you to divide by."]],
+ "An area ratio describes the circles on the image. It does not give a ratio of clinical effectiveness.","Can you compare the areas without rounding either value of πr²?"),
 match("f171-plate-improve","2.1.plates","core","Match each step in an antibiotic test to the reason for it.",[["Use discs of the same size","The comparison is fair"],["Repeat the test","One unusual result has less effect"],["Use bacteria from the patient","The result fits this infection"],["Add a disc with no antibiotic","It shows that the paper has no effect"]],
  "The last disc is the control.","Repeating does not make a test fair. Keeping other factors the same does this.","Which one is a control?"),
 s("f171-zone-choose","2.1.plates","apply","Four antibiotics are tested on a patient’s bacteria. The diameters of the clear zones are P 6 mm, Q 19 mm, R 11 mm and S 0 mm. Which statement is correct?","The bacteria are resistant to S.",
