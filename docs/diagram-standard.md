@@ -1,6 +1,6 @@
 # Diagram standard
 
-For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`.
+For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`. For animations and simulations, see the [visual learning guidance](visual-learning-guidance.md).
 
 This standard describes what makes a scientific diagram, graph or figure good enough to teach with on Narajos. It covers diagrams, graphs, photographs and generated images in KS3 Science, GCSE Science, A-level Biology and Human Biology, in Learn, Revise and Challenge.
 
