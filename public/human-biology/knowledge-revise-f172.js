@@ -605,6 +605,12 @@
     "A mutation changes one amino acid in an enzyme. How could this change the phenotype?",
     [["The enzyme's shape and action change", ""], ["The gene is copied into every other cell type", "A mutation is not copied into unrelated cells."], ["The cell gains an extra chromosome", "One changed amino acid does not add a chromosome."], ["The amino acid becomes a DNA base", "Amino acids are not turned into bases."]],
     "A different amino acid can change the protein's shape and how it works, which can change a characteristic.", "What decides how well an enzyme works?");
+  X("a3-expression-or-activity", "3.1.2", "apply", "transfer", "f172/a3#kinds", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two tissue samples contain similar amounts of mRNA for an enzyme. A student concludes that the enzyme works equally well in both. Assess this conclusion and describe a test that could check it.",
+    markPoints: ["The expression result compares mRNA amounts. It does not establish equal enzyme activity.", "A biochemical test could compare the enzyme activity in equivalent amounts of each tissue under the same conditions."],
+    markNotes: [{accept:["similar transcript levels do not show that the proteins function equally well"],notEnough:["the tissues are similar"]},{accept:["compare product formed in the same time by equivalent samples"],notEnough:["repeat the mRNA measurement"]}],
+    model: "The expression test shows similar amounts of the enzyme’s mRNA. It does not measure what the enzyme does. A biochemical test could compare how much product equivalent samples form in the same time under the same conditions.",
+    explain: "Select the measurement that answers the question about function.", misconception: "An expression result alone cannot establish enzyme activity.", hintCue: "Which result measures a transcript, and which would measure the enzyme’s action?" });
   S("a3-biochemical-test", "3.1.2", "core", "produce", "f172/a3#kinds", "C:M R:M A:M S:M",
     "Which type of genetic test measures the activity of an enzyme made by a gene?",
     [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],

@@ -151,7 +151,8 @@
   // ------------------------------------------------------------ a3 testing and counselling
   add("f172/a3", mc => [
     input("kinds", "Choosing a genetic test", [
-      "Molecular tests look at DNA, either one variant or larger regions. Chromosome tests, such as a karyotype, look for changes in chromosome number or structure. Expression and biochemical tests measure the product of a gene, such as an enzyme's activity.",
+      "A cheek swab can collect cells for a molecular test of a particular DNA sequence. A blood sample can provide white blood cells for a karyotype, which shows chromosome number and large changes in chromosome structure.",
+      "To find out how active a gene is in a tissue, an expression test can measure the amount of its messenger RNA (mRNA) in a sample from that tissue. To find out how well an enzyme works, a biochemical test can measure its activity in a suitable sample. The amount of mRNA alone cannot tell you how well the enzyme works.",
       "Tests also differ in purpose. A diagnostic test confirms or rules out a condition in someone with signs. A predictive test looks for a variant in a healthy person before any signs appear. Ancestry tests estimate where a person's ancestors came from and are not health tests."
     ]),
     ask("choose-test", mc("choose-test", "Apply", "A doctor suspects a child has an extra chromosome. Which test fits best?", 0,
