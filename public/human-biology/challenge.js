@@ -87,8 +87,12 @@ function pointQueue(point){
  var fixed=[point.foundation,point.diagnostic,point.challenge],ids=[point.foundation,point.diagnostic];
  ids.push(core[0].id);
  var order={warmup:0,core:1,apply:2,stretch:3};
- var extra=shuffle(window.KeystoneHumanChallenges.questions.filter(function(q){
-  return q.unit===point.unit&&q.section===point.section&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
+ // Some specification sections span several systems. Keep these focused lessons on their named objective.
+ var candidates=point.relatedQuestions
+  ? rotatePool(point.relatedQuestions.map(function(id){return byId[id];}).filter(function(q){return q&&!q.retired;}))
+  : window.KeystoneHumanChallenges.questions;
+ var extra=shuffle(candidates.filter(function(q){
+  return q.unit===point.unit&&(point.relatedQuestions||q.section===point.section)&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
  })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
  // One variant per question family, so a set does not repeat the same question in new numbers.
  var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});

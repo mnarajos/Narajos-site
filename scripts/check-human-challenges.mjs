@@ -809,7 +809,19 @@ for(const point of ladders.points){
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
  assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
- assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
+ if(point.relatedQuestions){
+  const groups=new Set();
+  for(const id of point.relatedQuestions){
+   const question=db.questions.find(q=>q.id===id);
+   assert(question && question.unit===point.unit && !question.retired, "Each selected question must be available in this unit: "+id);
+   groups.add(question.family||id);
+  }
+  const extras=first.queue.slice(3,-1);
+  assert(extras.every(id=>point.relatedQuestions.includes(id)));
+  assert.equal(extras.length,groups.size,"One item per selected family");
+ }else{
+  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
+ }
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
  app.discard();app.route(r,h=>main.innerHTML=h);

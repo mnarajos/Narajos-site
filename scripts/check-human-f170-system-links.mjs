@@ -34,6 +34,12 @@ async function openPair(page, item) {
   if(item.section==='2.2.1') assert.deepEqual(state.queue,['p-phys-tissue-order-diagnostic'],'hierarchy practice is an exact singleton');
   if(item.section==='2.2.2') {
     const p=await page.evaluate(id=>window.KeystoneHumanProgressions.get(id),item.scope);
+    const allowed=new Set([p.foundation,p.diagnostic,...p.core,p.challenge,
+      'rx-hs-pulmonary','lp-f170-alveoli-features','lp-f170-alveolus-difference','lp-f170-thin-alveolus',
+      'lp-f170-exercise-flow','rx-ex-stroke','rx-ex-calc','phys-ventilation','phys-ventilation-v2','phys-ventilation-v3']);
+    assert(state.queue.every(id=>allowed.has(id)),'every oxygen-delivery question addresses the lesson');
+    assert.equal(state.queue.length,12);
+    assert.equal(state.queue.filter(id=>/^phys-ventilation(?:-v[23])?$/.test(id)).length,1,'one ventilation calculation per opening');
     assert.equal(state.queue[0],p.foundation); assert.equal(state.queue[1],p.diagnostic); assert.equal(state.queue.at(-1),p.challenge);
   }
   if(item.section==='2.2.3') {
