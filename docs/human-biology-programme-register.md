@@ -65,13 +65,15 @@ Of the 23 rows without a linked ordinary question in the latest F170 check, seve
 
 | Unit | Released rows in scope | Matched by released citations | Matched including pending citations | Rows to check individually |
 | --- | ---: | ---: | ---: | ---: |
-| F172 Genetics | 67 | 24 | 43 | 24 |
-| F173 Biomedical techniques | 84 | 53 | 64 | 20 |
-| F174 Nutrition | 68 | 42 | 46 | 22 |
+| F172 Genetics | 67 | 24 | 53 | 14 |
+| F173 Biomedical techniques | 84 | 53 | 65 | 19 |
+| F174 Nutrition | 68 | 42 | 48 | 20 |
 | F175 Reproduction | 58 | 27 | 51 | 7 |
-| **Total** | **277** | **146** | **204** | **73** |
+| **Total** | **277** | **146** | **217** | **60** |
 
-Eight more F175 rows now cite released questions from their actual lesson pools. The cleavage item asks for a written explanation of why smaller cells form. Several fertility items ask students to select a cause or a step, and the IVF team item samples only the embryologist. These are partial matches where the requirement is broader.
+Ten F172 rows now cite questions on the released DNA, inheritance patterns, testing and counselling lessons. The preimplantation item contributes evidence to two rows but remains one recognition question. The ability to explain the limits of testing remains open. F173’s confocal selection and F174’s mechanical digestion and hydrolysis items were also traced to ordinary live pools. The new written applications on #1905 and #1897 await release.
+
+Eight F175 rows now cite released questions from their actual lesson pools. The cleavage item asks for a written explanation of why smaller cells form. Several fertility items ask students to select a cause or a step, and the IVF team item samples only the embryologist. These are partial matches where the requirement is broader.
 
 In F172, the released gene-expression lesson tests twin evidence for environmental effects (1.3.1-r01) and the oxygen response (1.3.1-r05) through selections. In F175, the fertilisation and early development routes supply evidence for four rows on gamete fusion, development and assisted reproduction (1.2-r02–r05). The menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
 
