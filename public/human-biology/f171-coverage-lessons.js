@@ -9,11 +9,11 @@
   window.KeystoneGapLessons([
     { k: "f171/1.2.2.causes", p: false, t: "Why do physiological disorders develop?",
       g: "Match named disorders to their causes, explain why occupation matters, and weigh the benefits and limits of polypharmacy.",
-      h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
+      h: ["Many disorders have more than one contributing factor.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
       s: [
         ["i", "causes", "Many causes", [
-          "A physiological disorder is a condition in which part of the body does not work normally. Most disorders have more than one cause. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
-          "Cystic fibrosis is inherited: a child receives a faulty allele from each parent. Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. In rheumatoid arthritis the cause is autoimmunity: the immune system attacks the body's own tissues, in this case the joints."]],
+          "A physiological disorder is a condition in which part of the body does not work normally. Many disorders have more than one contributing factor. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
+          "Cystic fibrosis is inherited: a child receives a faulty allele from each parent. Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. Rheumatoid arthritis is autoimmune: the immune system attacks the body's own tissues, in this case the joints."]],
         ["i", "how", "How a factor leads to a disorder", [
           "In an exam, naming the factor is only the start. Say what the factor does in the body, then how this causes the disorder."], null,
           { caption: "From factor to disorder", head: ["Factor and disorder", "How the factor leads to the disorder"], rows: [
