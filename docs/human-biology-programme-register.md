@@ -1,30 +1,30 @@
 # F170/F171 programme coordination register
 
-## Learn and Revise lesson coverage at `2077ab64`
+## Learn and Revise lesson coverage after release `2f86e544`
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A local Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the audited main revision before the batches below.
+A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the published lesson sessions following #1878.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
 | F170 | 77 | 71 | 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
 | F171 | 54 | 47 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa and 4.1.goodpractice (8 each), 5.3, 2.1.plates and 2.1.casts (9 each) |
 | F172 | 24 | 24 | — |
-| F173 | 29 | 28 | a3 (8) |
+| F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
 | F175 | 19 | 18 | 2.1 (2) |
 
-### Integration checkpoint on main `63ffb82b`
+### Integration checkpoint after #1878
 
-The coordinator tested all 20 pending batches together. All 219 lesson routes opened 10–20 questions. The last production audit found 204 in range. Keep the production figure until the individual releases are verified. The bank and register checks passed in the combined tree. On branches affecting the same summary, recount from the merged unit rows.
+The coordinator tested all 20 batches together. All 219 lesson routes opened 10–20 questions locally. Production serves 205 in range. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. Nineteen batches remain pending. The bank and register checks passed in the combined tree. On branches affecting the same summary, recount from the merged unit rows.
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
-| F170 and coordinator | #1884, #1886 | Four lessons open full section sets. For oxygen delivery, twelve focused questions cover pulmonary transport, gas exchange, ventilation and working-muscle blood supply. Liver circulation and valve function gain independent written application. |
+| F170 and coordinator | #1884, #1886 | Four lessons gain longer Revise sets. For oxygen delivery, twelve focused questions cover pulmonary transport, gas exchange, ventilation and working-muscle blood supply. Liver circulation and valve function gain independent written application. |
 | F171 and coordinator | #1888, #1890, #1892 | More independent questions on clinical measurements, confidentiality, fracture care and disease mechanisms. |
 | F172 | #1896, #1901 | DNA copying and expression opens ten questions from fourteen section items, retaining eleven existing items and adding three. Incomplete dominance, two-trait crosses, risk and genetic mapping have focused sets. The ten incomplete-dominance questions assess phenotype, genotype, crosses and evidence using an explicit single-gene model. Students interpret probabilities and distinguish a linked marker from a cause. |
-| F173 | #1878, #1882, #1893, #1898, #1904, #1905 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. Cytology adds eight questions, reuses two and covers the explicit disposal requirement as a fourth ledger row. Laboratory disciplines reuse three questions and add seven to assess four rows, including the interpretation of complementary findings. |
+| F173 | #1882, #1893, #1898, #1904, #1905 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. Cytology adds eight questions, reuses two and covers the explicit disposal requirement as a fourth ledger row. Laboratory disciplines reuse three questions and add seven to assess four rows, including the interpretation of complementary findings. |
 | F174 | #1895, #1897, #1902, #1903 | Named deficiencies gain causal explanations. Processing, food labels, growth-chart readings and molecular structures each have a ten-question set. The nutrient excess session has eleven questions across four requirement rows. |
 | F175 | #1879, #1900 | Booking, pre-eclampsia and treatment outcomes have separate sets. Students choose investigations or denominators for a stated purpose. |
 | Coordinator | #1883 | Verify each release, preserve old session IDs and update this checkpoint. |
@@ -33,7 +33,7 @@ The coordinator tested all 20 pending batches together. All 219 lesson routes op
 
 1. **F174 content owner.** Verify the released growth-chart and molecular-drawing routes after #1902. Each has nine new questions and one reused question. Verify the nutrient excess route after #1903. It includes an independent energy-balance calculation and explanations of coronary oxygen supply and insulin compensation.
 2. **Examined-unit owners and coordinator.** Verify two new independent objectives after release. In #1886, F170 1.1.1-r11 now asks students to identify a mitochondrion and justify it from the visible internal folds in a credited Wellcome TEM (`lp-f170-tem-folds`, 12 questions in the locally rendered organelle session). Other required organelles still need individual checks against unfamiliar fields. In #1892, F171 1.2.1-r14 now links spread of melanoma to a specific effect of damage to air sacs during exercise (`lp-f171-melanoma-spread`, 11 questions in the locally rendered tissues session). Its written self-review complements the existing ordering and sign-recognition tasks. Both questions retained drafts on reload and exposed the model on request at 320, 390, 768 and 1280 pixels.
-3. **Examined-unit owners.** the other six F170/F171 routes without exact tags do select relevant material. For example, F170 4.2 includes `rx-mb-cdiff`, and F171 5.2 includes `f171-hearing-study-design`. Check statement and response-format coverage before adding items.
+3. **Examined-unit owners.** A sample opening exposed unrelated disease questions in the F171 airway lesson and unrelated investigations in F170 breathing measurements. #1892 reuses the ten-question airway session with distinct saved progress for each lesson. #1884 selects ten respiratory questions for the F170 lesson; the whole 2.2.3 section remains available. Sample openings for F170 2.2.2 and 3.2.2 covered oxygen delivery and the CNS; F170 4.2 covered microbiota; F171 2.3 covered prevention. F171 5.2 included the independent hearing-study question but also many trial questions. Next, check whether case-control and cohort practice is consistently available from that lesson.
 4. **F175 and coordinator.** Verify four independent written objectives on release of #1900. Rows 2.4-r01/r02/r03/r05 now cover identifying implantation site from scan evidence, interpreting paired glucose values, comparing the growth of individual twins and explaining temperature monitoring after premature birth. The combined local antenatal overview opens 10 questions from 37 eligible items, including all four cases. The separate pre-eclampsia lesson retains its own ten. Each new case passed mobile and desktop checks for draft recovery and written self-review. Continue to distinguish current local eligibility from any fictional eligibility rule in the fertility lessons.
 
 Seven routes lack an exact lesson-source or catch-up tag after integration. This is a search aid. Question counts, matching tags and the number of distinct assessed objectives are separate measures. Continue to record distinct objectives and question IDs in the unit ledgers.
