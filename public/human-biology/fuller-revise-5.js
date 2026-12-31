@@ -50,6 +50,12 @@ w("f170-plasma-carry","1.2.2.nervousblood","apply","A student writes, ‘Plasma 
   ["A reason for one of them, for example: glucose goes to cells for respiration.",["urea goes to the kidneys to be removed","hormones go to their target organs"],["because the body needs it"]]],
  "Plasma carries glucose, urea and hormones. Urea must be transported from the liver to the kidneys, which remove it.","Name the exact substance. ‘Nutrients’ and ‘waste’ are too general.","Oxygen is carried mainly by red blood cells, so do not use it as an example for plasma.","What do cells need? What must the kidneys remove?"),
 /* ---------- 2.1.2 What happens in each part of the gut? ---------- */
+w("f170-gut-route-recall","2.1.2.gut","core","Describe the route of food through the five main regions of the gastrointestinal system, starting where chewing takes place.",
+ [["Food passes from the buccal cavity through the oesophagus to the stomach.",["Mouth, gullet, stomach."],["Food enters the trachea."]],
+  ["It then passes through the small intestine before the large intestine.",["Small bowel then large bowel."],["Food goes through the liver before the intestine."]]],
+ "Buccal cavity (mouth) → oesophagus → stomach → small intestine → large intestine.",
+ "Follow the passage containing the food. The liver adds bile through a duct; food does not pass through the liver.",
+ "The oesophagus carries swallowed food. The trachea carries air.","After chewing, which tube moves the food towards the stomach?"),
 match("f170-gut-functions","2.1.2.gut","core","Match each part of the gut to what happens there.",[["Buccal cavity","Teeth break up food"],["Duodenum","Bile and enzymes mix with the food"],["Ileum","Digested food passes into the blood"],["Colon","Water is reabsorbed"]],
  "The duodenum and the ileum are both parts of the small intestine.","Most digestion is finished before the food reaches the colon.","Which part has villi? Which part is in the mouth?"),
 s("f170-two-sphincters","2.1.2.gut","core","What does the pyloric sphincter do?","It lets food into the duodenum slowly.",

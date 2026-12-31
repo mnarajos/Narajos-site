@@ -145,19 +145,19 @@
       ] },
     { k: "f170/2.1.2.gut", p: false, t: "What happens in each part of the gut?",
       g: "Give the order of the parts of the gastrointestinal system and link the structure of the stomach and intestines to their functions.",
-      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; gastric pits release acid, enzymes and mucus.", "The ileum absorbs digested food. The colon reabsorbs water and forms faeces."],
+      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; secretions reach the stomach through gastric pits.", "The ileum absorbs digested food. The colon reabsorbs water and forms faeces."],
       s: [
         ["i", "route", "From the buccal cavity to the stomach", [
           "Food moves through the gastrointestinal system in this order: buccal cavity (mouth), oesophagus, stomach, small intestine, large intestine. In the buccal cavity, teeth break food up and saliva starts to digest starch. Smooth muscle in the wall of the oesophagus contracts in waves, called peristalsis, and pushes food to the stomach."]],
         ["i", "stomach", "The stomach", [
           "The stomach has a ring of muscle, called a sphincter, at each end, so it can be closed while food is digested. The cardiac sphincter, at the top, stops the acid contents moving back into the oesophagus. The pyloric sphincter, at the bottom, lets food through to the small intestine a little at a time.",
-          "The stomach lining has gastric pits. Cells in the pits release hydrochloric acid, which kills many microbes, a protein-digesting enzyme, and mucus, which protects the lining. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
+          "Gastric pits are openings in the stomach lining. Glands opening into them release hydrochloric acid and an inactive enzyme that becomes pepsin in acidic conditions. Pepsin digests protein. Mucus helps protect the lining from acid and enzymes. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
         ["c", "sphincter", "What is the function of the pyloric sphincter, at the bottom of the stomach?", "It controls food entering the small intestine.",
-          [["It makes the acid that kills microbes.", "Cells in the gastric pits release the acid."], ["It absorbs most of the digested food.", "Most absorption happens in the small intestine."], ["It stops acid moving back into the oesophagus.", "That is the function of the cardiac sphincter, at the top of the stomach."]],
+          [["It makes the acid that kills microbes.", "Glands opening into the gastric pits secrete acid."], ["It absorbs most of the digested food.", "Most nutrient absorption happens in the small intestine."], ["It stops acid moving back into the oesophagus.", "That is the function of the cardiac sphincter, at the top of the stomach."]],
           "The pyloric sphincter releases food to the small intestine a little at a time.", "Where does food go after the stomach?"],
         ["i", "small", "The small intestine", [
-          "The small intestine has the duodenum first and then the ileum. In the duodenum, enzymes from the pancreas and bile from the liver mix with the food, and most digestion happens. In the ileum the lining is folded into villi, which give a large surface area, and most absorption of digested food into the blood happens."]],
-        ["c", "ileum", "In which part does most absorption of digested food happen?", "The ileum.",
+          "Food enters the duodenum, where it mixes with pancreatic enzymes and bile. It then passes through the jejunum to the ileum. Villi give the small intestine a large surface area for absorption. Glucose and amino acids enter blood capillaries in the villi."]],
+        ["c", "ileum", "Which of these regions has villi that absorb digested nutrients?", "The ileum.",
           [["The stomach.", "Little is absorbed in the stomach."], ["The colon.", "The colon mainly reabsorbs water."], ["The oesophagus.", "The oesophagus only moves food to the stomach."]],
           "The ileum has villi, which give a large surface area for absorption.", "Which part has villi?"],
         ["i", "large", "The large intestine", [
@@ -165,7 +165,7 @@
           "Faeces are stored in the rectum and leave the body through the anus. This is called egestion. It is not excretion. Excretion is the removal of waste that the body’s cells have made, such as urea and carbon dioxide. Most of the material in faeces was never inside the body’s cells."],
           [F(hb + "f170-colon-water.svg", 280, 256, "A schematic section of colon lining shows net water movement from the intestinal contents across the lining, through tissue fluid and into a blood capillary.", "Water is reabsorbed across the colon lining into the blood.")]],
         ["c", "colon", "What is the main function of the colon?", "Reabsorbing water to form faeces.",
-          [["Digesting protein with acid.", "That happens in the stomach."], ["Absorbing most digested food.", "That happens in the ileum."], ["Making bile to digest fats.", "The liver makes bile."]],
+          [["Starting protein digestion with pepsin.", "Pepsin acts in the acidic stomach."], ["Absorbing most digested nutrients.", "Most nutrient absorption takes place in the small intestine."], ["Making bile to digest fats.", "The liver makes bile."]],
           "The colon reabsorbs water, so faeces become more solid.", "What changes about the contents as they pass along the colon?"],
         ["c", "excretion", "Which of these is an example of excretion?", "Urea leaves the body in urine.",
           [["Faeces leave the body at the anus.", "This is egestion. Most of the material in faeces was never inside the body’s cells."], ["Water is reabsorbed in the colon.", "This water returns to the blood. It does not leave the body."], ["Glucose is absorbed in the ileum.", "This glucose enters the blood. It is a nutrient, not a waste product."]],
