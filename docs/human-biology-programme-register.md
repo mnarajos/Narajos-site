@@ -1,23 +1,23 @@
 # F170/F171 programme coordination register
 
-## Learn and Revise lesson coverage after release `49de1486`
+## Learn and Revise lesson coverage after release `19d34f6b`
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. A repeat production audit after main advanced to `df508fac` returned the same counts for all six units.
+A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. The table records the production check after #1888.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
 | F170 | 77 | 71 | 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
-| F171 | 54 | 49 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa and 4.1.goodpractice (8 each), 5.3 (9) |
+| F171 | 54 | 51 | 1.2.1.pkd, 1.2.1.airways and 1.3.1.protozoa (8 each) |
 | F172 | 24 | 24 | — |
 | F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
 | F175 | 19 | 19 | — |
 
-### Integration checkpoint after #1903
+### Integration checkpoint after #1888
 
-The coordinator tested the 21 release batches together. All 219 lesson routes opened 10–20 questions locally. Production serves 208 in range. The F171 antibiotic-results and fracture-cast sets each open ten. The area-ratio numerical question accepted 2.25; the cast comparison retained a written draft after reload and exposed its model from the keyboard at 390 and 1280 pixels. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. After #1903 merged, the live F174 nutrient excess lesson opened eleven questions through its Revise link. At 320 and 1280 pixels, the energy-balance and coronary oxygen-supply questions preserved entries across reload and exposed feedback by keyboard. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
+The coordinator tested the pending changes together. All 219 lesson routes opened 10–20 questions locally. Production serves 210 in range. F171 good measurement practice and data confidentiality each open ten. Three written items on oximeter readings, urine strip timing and consent for a new use of personal data retained drafts and showed the model answer by keyboard at 390 and 1280 pixels. The F171 antibiotic-results and fracture-cast sets each open ten. The area-ratio numerical question accepted 2.25; the cast comparison retained a written draft after reload and exposed its model from the keyboard at 390 and 1280 pixels. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. After #1903 merged, the live F174 nutrient excess lesson opened eleven questions through its Revise link. At 320 and 1280 pixels, the energy-balance and coronary oxygen-supply questions preserved entries across reload and exposed feedback by keyboard. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
@@ -28,6 +28,8 @@ The coordinator tested the 21 release batches together. All 219 lesson routes op
 | F174 | #1895, #1897, #1902 | Named deficiencies gain causal explanations. Processing, food labels, growth-chart readings and molecular structures each have a ten-question set. The nutrient excess session has eleven questions across four requirement rows. The digestion lesson opens fourteen questions, including independent explanations of villus surface area, blood and lymph transport, and evidence of assimilation. |
 | F175 | #1900, #1910 | Booking, pre-eclampsia and treatment outcomes have separate sets. Students choose investigations or denominators for a stated purpose. Treatment choice and antenatal care each open ten directly linked questions. Each set contains nine new questions and one retained item. The former covers eight broad objectives, the latter seven. |
 | Coordinator | #1883 | Verify each release, preserve old session IDs and update this checkpoint. |
+
+**Further examined-unit feedback.** #1921 adds an MND communication example and one ordinary Revise question about adapting support over time (F171 2.2-r06). #1922 corrects the existing F170 nucleolus feedback (1.1.3-r01) to distinguish subunit assembly, export and protein synthesis. #1923 corrects two F171 prevention questions and puts the written comparison in the promotion lesson’s ordinary Revise set (2.3-r05 to r07). These changes await release verification.
 
 **Written-feedback review.** #1913 adds 21 optional marking notes to ten existing F172, F173 and F175 written questions, covering pedigrees, mitosis, chromatography, fertilisation and booking appointments. On main at `df508fac`, these were the ten coursework written questions with mark points that lacked notes. #1892 separately covers the F171 hearing-study question. Counts of questions and objectives stay the same.
 
