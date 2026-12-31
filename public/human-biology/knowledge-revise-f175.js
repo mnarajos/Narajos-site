@@ -756,6 +756,19 @@
     misconception: "An intrauterine device does not act as a cap across the cervix.",
     hintCue: "What substance does each device release?"
   });
+  X("contr-injection", "1.4", "apply", "transfer", "f175/1.4#timing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "After someone stops having contraceptive injections, ovulation can take months to resume. Explain how the injection can cause this delay.",
+    markPoints: ["The injection releases progestogen over time, so its effect can continue after the last dose.", "Progestogen suppresses ovulation. Ovulation can resume as hormone levels fall."],
+    markNotes: [
+      {accept: ["the hormone from the last dose remains active for a time"], notEnough: ["the injection lasts a long time without identifying what continues to act"]},
+      {accept: ["an oocyte may be released again once the hormonal suppression wears off"], notEnough: ["saying that the injection permanently stops egg production"]}
+    ],
+    model: "The last injection continues to release progestogen. While its level is high enough, it suppresses ovulation. As the level falls, the ovary can release an oocyte again.",
+    explain: "Link the duration of hormone release to the timing of ovulation. The time taken can vary.",
+    misconception: "A delay in ovulation does not establish permanent infertility.",
+    hintCue: "What substance from the last injection is still acting?"
+  });
   X("contr-emergency", "1.4", "apply", "transfer", "f175/1.4#timing", "C:M R:M A:M S:M", {
     type: "written",
     stem: "Compare the main action of an emergency contraceptive pill with the action of a copper IUD used for emergency contraception.",
