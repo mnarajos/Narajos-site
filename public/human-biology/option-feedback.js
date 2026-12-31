@@ -898,7 +898,7 @@ var reviewed={
  "lp-f171-herd-table":["The memory c","More vaccina"],
  "lp-f171-toxoid-why":["The person’s","Every kind o"],
  "ep-f171-range-justify":["Dev’s result is 7","Dev’s blood ","Dev’s result is a"],
- "ep-f171-uncertainty-thermometer":["± 0.3 °C","± 36.9 °C","± 1 °C"],
+ "ep-f171-uncertainty-thermometer":["± 0.1 °C","± 36.9 °C","± 0.4 °C"],
  "f171-bmi-interpretation-transfer":["27.5 kg/m²; the n","1.4 kg/m²; t"],
  "f171-consultation-room":["A busy corri","A room where the doo","A room where the doc"],
  "f171-expiratory-evidence-transfer":["B had a high","B had more o"],
