@@ -16802,7 +16802,8 @@
       "definition": "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
       "subject": "Biology",
       "courses": [
-        "gcse"
+        "gcse",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/e31a1a687925134f27784ee606401ff4bf7dafd4.pdf",
@@ -20603,7 +20604,8 @@
       "definition": "The blood vessels that supply the heart muscle with oxygenated blood.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -26985,6 +26987,76 @@
       "term": "insect cuticle",
       "sense": "OCR A-level Biology",
       "definition": "A waxy outer covering of an insect that helps reduce water loss.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1858",
+      "term": "open circulatory system",
+      "sense": "OCR A-level Biology",
+      "definition": "A circulatory system in which circulatory fluid leaves vessels and bathes organs in body spaces.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1859",
+      "term": "closed circulatory system",
+      "sense": "OCR A-level Biology",
+      "definition": "A circulatory system in which blood stays inside the heart and blood vessels.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1860",
+      "term": "single circulatory system",
+      "sense": "OCR A-level Biology",
+      "definition": "A circulation in which blood passes through the heart once in each complete circuit.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1861",
+      "term": "pulmonary circulation",
+      "sense": "OCR A-level Biology",
+      "definition": "The circulation carrying blood from the heart to the lungs and back to the heart.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1862",
+      "term": "systemic circulation",
+      "sense": "OCR A-level Biology",
+      "definition": "The circulation carrying blood from the heart to the rest of the body and back to the heart.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"

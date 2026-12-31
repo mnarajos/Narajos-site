@@ -40,6 +40,11 @@ window.OcrFlashcards = {
           "id": "insect-gas-exchange",
           "label": "Gas exchange in insects",
           "learn": "/ocr-biology-a/module3/insects/"
+        },
+        {
+          "id": "animal-circulation",
+          "label": "Circulation in animals",
+          "learn": "/ocr-biology-a/module3/circulation/"
         }
       ]
     },
@@ -1515,6 +1520,46 @@ window.OcrFlashcards = {
         "A waxy outer covering of an insect that helps reduce water loss.",
         "insect cuticle",
         []
+      ]
+    ],
+    "animal-circulation": [
+      [
+        "A circulatory system in which circulatory fluid leaves vessels and bathes organs in body spaces.",
+        "open circulatory system",
+        []
+      ],
+      [
+        "A circulatory system in which blood stays inside the heart and blood vessels.",
+        "closed circulatory system",
+        []
+      ],
+      [
+        "A circulation in which blood passes through the heart once in each complete circuit.",
+        "single circulatory system",
+        []
+      ],
+      [
+        "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+        "double circulatory system",
+        []
+      ],
+      [
+        "The circulation carrying blood from the heart to the lungs and back to the heart.",
+        "pulmonary circulation",
+        []
+      ],
+      [
+        "The circulation carrying blood from the heart to the rest of the body and back to the heart.",
+        "systemic circulation",
+        []
+      ],
+      [
+        "The blood vessels that supply the heart muscle with oxygenated blood",
+        "coronary arteries",
+        [
+          "coronary artery"
+        ],
+        2
       ]
     ]
   },

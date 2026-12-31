@@ -356,6 +356,63 @@
       "answer": "insect cuticle",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "open-circulatory-system",
+      "answer": "open circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "closed-circulatory-system",
+      "answer": "closed circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "single-circulatory-system",
+      "answer": "single circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "double-circulatory-system",
+      "answer": "double circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "pulmonary-circulation",
+      "answer": "pulmonary circulation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "systemic-circulation",
+      "answer": "systemic circulation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "coronary-arteries",
+      "answer": "coronary arteries",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "sourceCard": "a3-16"
     }
   ]
 }

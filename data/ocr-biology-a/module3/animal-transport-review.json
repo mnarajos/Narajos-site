@@ -7,7 +7,7 @@
       "concept": {
         "id": "circulation",
         "title": "The mammalian circulatory system",
-        "spec": "3.3.4.1",
+        "spec": "OCR H420 3.1.2(a,b)",
         "needs": [],
         "key": [
           "Mammals have a <b>closed, double circulatory system</b>: blood passes through the heart twice in each complete circuit – once to the lungs (pulmonary circulation) and once to the rest of the body (systemic circulation).",
@@ -165,7 +165,8 @@
           "opts": [
             "High-pressure pumping to the body",
             "Blood passes through the lungs twice in each full circuit",
-            "Blood never mixes with tissue fluid in the body"
+            "Blood never mixes with tissue fluid in the body",
+            "It removes the need for gas exchange"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -248,6 +249,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 0,
           "q2": "What is the best reason?",
@@ -258,7 +260,7 @@
             "B is longer, so it is more detailed"
           ],
           "a2": 0,
-          "why": "Mark scheme chain: less oxygen → less aerobic respiration → muscle cells die.",
+          "why": "A clear chain is less oxygen → less aerobic respiration → muscle cells die.",
           "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
         },
         {
@@ -332,6 +334,63 @@
             "So the blood pumped into the aorta carries less oxygen"
           ],
           "why": "Say which blood mixes, then where it goes."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which describes a closed circulatory system?",
+          "opts": [
+            "Blood stays within the heart and blood vessels",
+            "Circulatory fluid bathes organs in body spaces",
+            "No fluid moves around the body",
+            "The animal has no heart"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This describes an open system.",
+            "A circulatory system moves fluid around the body.",
+            "A closed system can have a heart."
+          ],
+          "why": "In a closed system blood remains within the heart and blood vessels."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which animal has an open circulatory system?",
+          "opts": [
+            "Insect",
+            "Bony fish",
+            "Mammal",
+            "Bird"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Bony fish have a closed system.",
+            "Mammals have closed circulatory systems.",
+            "Birds have closed circulatory systems."
+          ],
+          "why": "Insects have open circulatory systems."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "How many times does blood pass through the heart in a complete single circulation?",
+          "opts": [
+            "Once",
+            "Twice",
+            "Three times",
+            "Never"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Two heart passages form a double circuit.",
+            "A single circuit has one passage.",
+            "The heart pumps blood around the circuit."
+          ],
+          "why": "A single circulation passes through the heart once per complete circuit."
         }
       ],
       "photoQuestions": [
@@ -511,8 +570,8 @@
             "hints": [
               "What do coronary arteries supply?"
             ],
-            "criteria": "<p>Mark points:</p><ul><li>Coronary arteries supply heart muscle with oxygenated blood / oxygen and glucose.</li><li>Without oxygen, the muscle cannot respire aerobically, so the cells die (heart attack).</li></ul>",
-            "model": "The coronary arteries supply the heart muscle with oxygenated blood. If one is blocked, part of the muscle gets no oxygen, cannot respire aerobically and dies: a myocardial infarction.",
+            "criteria": "<p>Mark points:</p><ul><li>Coronary arteries supply heart muscle with oxygenated blood.</li><li>A blockage reduces oxygen supply, so aerobic respiration falls and affected muscle cells can die.</li></ul>",
+            "model": "Coronary arteries supply heart muscle with oxygenated blood. A blockage reduces oxygen delivery, so aerobic respiration falls. Affected muscle cells can die: a myocardial infarction.",
             "next": "ci-evaluate"
           },
           "ci-evaluate": {

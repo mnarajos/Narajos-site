@@ -220,7 +220,14 @@
     "SCI-1463",
     "SCI-1553",
     "SCI-1856",
-    "SCI-1857"
+    "SCI-1857",
+    "SCI-1858",
+    "SCI-1859",
+    "SCI-1860",
+    "SCI-1133",
+    "SCI-1861",
+    "SCI-1862",
+    "SCI-1437"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -869,6 +876,53 @@
       "lessonId": "insect-cuticle",
       "evidence": "OCR H420 specification 3.1.1(f)",
       "new": true
+    },
+    {
+      "id": "SCI-1858",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "open-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1859",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "closed-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1860",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "single-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1133",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "double-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "id": "SCI-1861",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "pulmonary-circulation",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1862",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "systemic-circulation",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1437",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "coronary-arteries",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
     }
   ]
 }

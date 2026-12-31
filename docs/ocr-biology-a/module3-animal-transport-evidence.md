@@ -9,3 +9,7 @@ Status: source preparation for the hidden OCR course. This is not a finished les
 - [H420/01 June 2024 examiner report](https://www.ocr.org.uk/Images/726427-examiners-report-biological-processes.pdf) highlights using the appropriate net pressures and terminology in tissue-fluid questions.
 
 The source heart lesson links to a curated video, a pressure exam skill and whole heart-dissection practice. Video course fit, access and accessibility have not yet been reviewed for OCR; preserve its source link in the snapshot and do not present it as verified. Claude owns shared lesson icons, layout, maths links and shared engines.
+
+## Circulation preparation
+
+The first circulation draft retains the AQA 14-question bank, photo and seven Challenge tasks, adds three OCR comparison questions and a seven-card Learn sequence, and includes the copied double-circulation diagram. SCI-1858–1862 are new OCR-only meanings; existing mammalian double-circulation and coronary-artery meanings and the AQA coronary card clue are reused. The original coronary blockage Challenge is phrased in terms of reduced oxygen delivery and possible cell death instead of asserting every affected cell has no oxygen. One incomplete option list gains a fourth distractor and the A/B/equal set is marked as deliberate. The lesson, definitions and science need independent review; the course link remains with Claude.

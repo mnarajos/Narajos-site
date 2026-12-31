@@ -1676,6 +1676,32 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-circulation",
+      "aqaConcept": "circulation",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/circulation/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/circulation/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/circulation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/circulation/revise/index.html",
+        "public/ocr-biology-a/module3/circulation/revise/questions.js",
+        "public/ocr-biology-a/module3/circulation/revise/photos.js",
+        "public/ocr-biology-a/module3/circulation/learn.js",
+        "public/ocr-biology-a/module3/circulation/vocabulary.js",
+        "public/ocr-biology-a/module3/circulation/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [
