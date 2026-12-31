@@ -66,21 +66,21 @@
     correct: 125, tolerance: 0, answerUnit: "mg", model: "125 mg",
     explain: "90 + 35 = 125 mg. Both values describe the amounts actually eaten.", misconception: "Using only the drained serving misses the sodium in the liquid.", hintCue: "Which parts of the serving are eaten?" });
   X("processing-peel", "1.1", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
-    catchup: "1.2.processing", type: "written", stem: "An apple's mass falls after peeling. Why is the change in mass alone insufficient to calculate the grams of fibre removed?",
+    catchup: "1.2.processing", type: "written", stem: "An apple's mass falls after peeling. Explain why the change in mass alone is insufficient to calculate the grams of fibre removed.",
     markPoints: ["Peel contains fibre along with water and other substances.", "The mass of peel and its fibre content are needed to find the fibre lost."],
     markNotes: [{accept: ["discarded peel is a mixture"], notEnough: ["peel weighs less"]},
       {accept: ["fibre per gram of peel"], notEnough: ["the apple is smaller"]}],
     model: "The lost mass includes the entire peel. Only part of it is fibre, so the fibre content of the removed peel must also be known.", explain: "Grams of peel and grams of fibre measure different quantities.",
     misconception: "Weighing the peel alone gives its total mass, including water.", hintCue: "What else was in the material that was removed?" });
   X("processing-mineral", "1.2", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
-    catchup: "1.2.processing", type: "written", stem: "After potatoes are boiled and drained, less potassium remains in them. Suggest where the missing potassium could be found and explain why.",
+    catchup: "1.2.processing", type: "written", stem: "After potatoes are boiled and drained, less potassium remains in them. Explain where the missing potassium could be found and why.",
     markPoints: ["Some potassium can move out of the potatoes into the cooking water.", "Discarding that water removes dissolved potassium from the serving."],
     markNotes: [{accept: ["potassium dissolves in the water"], notEnough: ["it disappears"]},
       {accept: ["potassium leaves in the drained liquid"], notEnough: ["heat destroys potassium"]}],
     model: "Potassium can pass into the water. Draining the potatoes discards that potassium even though cooking heat does not destroy the mineral.", explain: "Identify the destination as well as the change in the serving.",
     misconception: "Heat does not destroy potassium during cooking.", hintCue: "What was discarded after boiling?" });
   X("processing-can-heat", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
-    catchup: "1.2.processing", type: "written", stem: "A sealed can contains fruit and all its packing liquid. Why might it still contain less vitamin C after heat treatment than before?",
+    catchup: "1.2.processing", type: "written", stem: "A sealed can contains fruit and all its packing liquid. Explain why it might still contain less vitamin C after heat treatment.",
     markPoints: ["Some vitamin C can be destroyed by heat.", "Eating the liquid recovers dissolved vitamin C that survives, but cannot restore what was destroyed."],
     markNotes: [{accept: ["heat can degrade the vitamin"], notEnough: ["the fruit changes"]},
       {accept: ["lost vitamin cannot be recovered merely by drinking the liquid"], notEnough: ["all the vitamin is in the liquid"]}],
@@ -115,31 +115,31 @@
     correct: 20, tolerance: 0, answerUnit: "%", model: "20%",
     explain: "The difference is 2 mg. Divide by the starting value for group B: 2 ÷ 10 × 100 = 20%.", misconception: "Dividing by 8 mg gives the increase in the opposite direction.", hintCue: "Which group provides the starting value?" });
   X("label-safe", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
-    catchup: "2.1.2", type: "written", stem: "How does a safe intake for a mineral differ from a recommended maximum?",
+    catchup: "2.1.2", type: "written", stem: "Compare a safe intake for a mineral with a recommended maximum.",
     markPoints: ["A safe intake is an amount judged sufficient for almost everyone in a group with little risk of harm.", "A maximum gives an upper limit. Reaching that limit is not a dietary target."],
     markNotes: [{accept: ["adequate for almost everyone"], notEnough: ["highest possible dose"]}, {accept: ["limit intake to this amount or less"], notEnough: ["everyone needs the maximum"]}],
     model: "A safe intake guides adequacy where evidence is limited. A maximum indicates how much to stay at or below.", explain: "A maximum gives an upper limit. Reaching that limit is not a dietary target.",
     misconception: "An upper limit cannot establish how much someone needs.", hintCue: "What question does each value answer?" });
   X("label-lactation", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
-    catchup: "2.1.2", type: "written", stem: "Two adults have similar activity levels. One is producing breast milk. Why might their energy requirements differ?",
+    catchup: "2.1.2", type: "written", stem: "Two adults have similar activity levels. One is producing breast milk. Explain why their energy requirements might differ.",
     markPoints: ["Producing milk uses energy and transfers nutrients to the milk.", "An adult producing milk may therefore need more dietary energy even at a similar activity level."],
     markNotes: [{accept: ["making milk costs energy"], notEnough: ["the baby is hungry"]}, {accept: ["additional energy may be needed during lactation"], notEnough: ["everyone needs the same increase"]}],
     model: "Milk production uses energy and exports nutrients, so equal physical activity need not mean equal energy requirements.", explain: "An adult producing milk may therefore need more dietary energy even at a similar activity level.",
     misconception: "A population reference cannot specify an exact extra amount for an individual.", hintCue: "Think about energy use beyond physical activity." });
   X("label-traffic", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
-    catchup: "2.1.2", type: "written", stem: "A label rates salt as high and sugars as low. Which rating matters for someone comparing salt intake, and what else must they check to find the salt they will eat?",
+    catchup: "2.1.2", type: "written", stem: "A label rates salt as high and sugars as low. Explain how to use the relevant rating and label information to find the salt in a portion.",
     markPoints: ["Use the salt rating. Each rating describes a particular nutrient.", "Use the salt quantity and the mass actually eaten to find the intake."],
     markNotes: [{accept: ["use the salt category"], notEnough: ["the food is unhealthy"]}, {accept: ["salt per portion and how many portions are eaten"], notEnough: ["look only at the colour"]}],
     model: "The high salt rating is relevant. Read the grams of salt per 100 g and scale by the portion, or use grams per portion if the portions match.", explain: "Use the salt quantity and the mass actually eaten to find the intake.",
     misconception: "A high rating does not give a precise mass per serving.", hintCue: "Which quantity would let you turn a rating into grams?" });
   X("label-equal-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
-    catchup: "2.1.2", type: "written", stem: "One pot of soup contains 1.0 g of salt and another contains 0.8 g. Why are the pot masses needed to decide which soup is more concentrated?",
+    catchup: "2.1.2", type: "written", stem: "One pot of soup contains 1.0 g of salt and another contains 0.8 g. Explain why the pot masses are needed to compare salt concentration.",
     markPoints: ["Salt per pot depends on portion size as well as concentration.", "Compare salt in equal masses, for example grams per 100 g."],
     markNotes: [{accept: ["the portions may differ"], notEnough: ["the larger salt number must mean saltier soup"]}, {accept: ["divide each salt mass by its pot mass"], notEnough: ["compare the two salt masses directly"]}],
     model: "A larger pot could contain more salt even at a lower concentration. Convert both values to grams per 100 g before comparing.", explain: "Compare salt in equal masses, for example grams per 100 g.",
     misconception: "The pot with the smaller total does not necessarily have the lower concentration.", hintCue: "Would doubling a portion change the recipe?" });
   X("label-menstrual", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
-    catchup: "2.1.2", type: "written", stem: "Why can regular menstrual blood loss affect the amount of dietary iron needed?",
+    catchup: "2.1.2", type: "written", stem: "Explain why regular menstrual blood loss can affect dietary iron requirements.",
     markPoints: ["Blood lost contains haemoglobin, which contains iron.", "Dietary iron helps replace the iron lost so more haemoglobin can be made."],
     markNotes: [{accept: ["iron is lost in red blood cells"], notEnough: ["blood contains vitamins"]}, {accept: ["replacement supports new haemoglobin formation"], notEnough: ["iron supplies energy"]}],
     model: "Iron leaves the body in the haemoglobin of lost red cells. Replacing it supports continued haemoglobin production.", explain: "Dietary iron helps replace the iron lost so more haemoglobin can be made.",
