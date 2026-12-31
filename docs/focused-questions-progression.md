@@ -126,3 +126,17 @@ Years 9 to 11 have a Higher / Foundation switch beside the year. Higher is the d
 The HT labels follow AQA Combined Science: Trilogy (8464), version 1.3. A new question on Higher-only content must carry `t:"HT"`, or be added to the list in `index.html` beside the other corrections.
 
 A copied Step by step link now opens as Step by step (`st=1`), and a Foundation link carries `tier=f`.
+
+## Combined or Triple (31 December 2026)
+
+Years 9 to 11 have Combined / Triple buttons beside Year; Combined is the default. Triple adds 76 topics, listed after the Combined topics: 25 Biology, 25 Chemistry and 26 Physics (`triple-biology.js`, `triple-chemistry.js`, `triple-physics.js`, added through `triple-bank.js`). A topic is listed from the year its unit is usually taught, and every topic is listed in Year 11.
+
+- Content and tiers were checked against AQA GCSE Biology (8461), Chemistry (8462) and Physics (8463). For quantitative chemistry, titrations, energy changes, the particle model, atomic structure (Physics), electricity and space physics, only AQA's Higher tier markers or extracts were seen, not every full page; the rest of those topics follows the live GCSE Triple lessons.
+- "Watch for" notes use AQA's reports on the examination where a report covers the point (Biology 2018 to 2023, Chemistry and Physics June 2023); the rest are teacher-facing anticipations, not exam evidence.
+- `triple-harder.js` adds 37 calculations that need a unit change, a step from mass to weight, or both, before the main equation (asked for by Dr Narajos, 31 December).
+- Titration indicators: the specification says only "a suitable indicator", but Paper 1H June 2023 asked pupils to name one with its colour change. The question therefore accepts any one of phenolphthalein, methyl orange or litmus.
+- Each Triple question carries the Triple tag. Combined never lists a Triple topic or draws a question from one.
+- A Do Now for a Triple topic uses earlier topics in the same science and the Triple topics before it in the same unit, so it does not assume that other Triple units have been taught.
+- The choice is kept on reload, in saved sets, and in copied links (`sci=triple`).
+- Limit: the Combined homeostasis, inheritance and variation, and magnetism topics are not in this tool, so those Triple units build on the nearest earlier topics only.
+- `scripts/check-focused-progression.mjs` checks every Triple topic in both activities and both tiers.

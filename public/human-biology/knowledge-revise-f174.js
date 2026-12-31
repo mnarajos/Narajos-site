@@ -48,6 +48,203 @@
 
 
 
+  X("rate-asleep", "3.1.2", "core", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy even while asleep. Give one example.",
+    markPoints: ["An essential process continues during sleep, for example the heartbeat.", "Energy is needed to keep that process going, for example to contract cardiac muscle."],
+    markNotes: [
+      {accept: ["The heart still beats.", "Breathing continues."], notEnough: ["The person is alive. Name a process."]},
+      {accept: ["Cardiac muscle uses energy to contract.", "The diaphragm uses energy to contract during inhalation."], notEnough: ["Energy is used. Say what for."]}
+    ],
+    model: "The heart continues to pump blood. Cardiac muscle uses energy each time it contracts.",
+    explain: "Movement during exercise is one source of energy demand. Essential processes also use energy at rest.",
+    misconception: "A sleeping person still uses energy to breathe and pump blood.",
+    hintCue: "What movement continues inside the body during sleep?"
+  });
+  X("rate-term", "3.1.2", "core", "produce", "f174/3.1.2", "C:L R:M A:L S:L", {
+    "catchup": "3.1.2",
+    "type": "short",
+    "stem": "What term means the energy a body uses per unit of time?",
+    "accepted": [
+      "metabolic rate"
+    ],
+    "misconception": "Energy intake measures energy consumed in food.",
+    "model": "Metabolic rate.",
+    "explain": "A rate relates the energy used to the time taken.",
+    "hintCue": "Think of the term for the body’s rate of energy use."
+  });
+  X("rate-time", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A monitor records 210 kJ used in 35 minutes. Calculate the average energy used per minute.",
+    "correct": 6,
+    "tolerance": 0,
+    "answerUnit": "kJ/min",
+    "misconception": "Multiplying energy by time does not give energy per minute.",
+    "model": "6 kJ/min",
+    "explain": "Divide 210 kJ by 35 minutes to get 6 kJ/min.",
+    "hintCue": "What does “per minute” mean?"
+  });
+  X("rate-duration", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "During a walk a person uses 18 kJ each minute. Calculate the energy used in a quarter of an hour.",
+    "correct": 270,
+    "tolerance": 0,
+    "answerUnit": "kJ",
+    "misconception": "Use the same time unit as the rate.",
+    "model": "270 kJ",
+    "explain": "A quarter of an hour is 15 minutes. The walker uses 18 × 15 = 270 kJ.",
+    "hintCue": "How many minutes did the walk last?"
+  });
+  X("rate-mass", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A 75 kg person uses 900 kJ over two hours. Calculate the average rate in kJ per kilogram per hour.",
+    "correct": 6,
+    "tolerance": 0,
+    "answerUnit": "kJ/kg/h",
+    "misconception": "Dividing by mass alone leaves a total for two hours.",
+    "model": "6 kJ/kg/h",
+    "explain": "900 ÷ 2 = 450 kJ per hour. Dividing by 75 kg gives 6 kJ per kilogram per hour.",
+    "hintCue": "Which two quantities are in the denominator?"
+  });
+  X("rate-percent", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A person uses 240 kJ per hour at rest and 360 kJ per hour during an activity. Calculate the percentage increase from rest.",
+    "correct": 50,
+    "tolerance": 0,
+    "answerUnit": "%",
+    "misconception": "Use the starting rate as the denominator.",
+    "model": "50 %",
+    "explain": "The increase is 120 kJ per hour. Divide 120 by 240 kJ per hour and multiply by 100 to get 50%.",
+    "hintCue": "Find the difference before converting it to a percentage."
+  });
+  X("rate-rest", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "Two adults have the same mass and are resting. One has more muscle tissue. Explain why their resting energy use per hour could differ.",
+    "markPoints": [
+      "Body composition differs even at the same total mass.",
+      "Muscle generally uses more energy at rest than the same mass of fat tissue."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Their proportions of muscle and fat differ."
+        ],
+        "notEnough": [
+          "They weigh different amounts."
+        ]
+      },
+      {
+        "accept": [
+          "More metabolically active tissue can increase resting energy demand."
+        ],
+        "notEnough": [
+          "One must have exercised during the measurement."
+        ]
+      }
+    ],
+    "misconception": "Both adults are resting. Their muscle and fat proportions can differ even at the same body mass.",
+    "model": "The same mass can include different amounts of muscle and fat. More muscle can raise resting energy use because it uses more energy at rest than an equal mass of fat.",
+    "explain": "Use the tissue difference to explain variation at rest.",
+    "hintCue": "What can differ even when two people have the same total mass?"
+  });
+  X("rate-total", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "Adult A uses 600 kJ in two hours. Adult B uses 450 kJ in one hour. Explain which adult has the higher average metabolic rate during the measurement.",
+    "markPoints": [
+      "A uses 300 kJ per hour and B uses 450 kJ per hour.",
+      "B has the higher rate despite using less energy over the full measurement."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "600 divided by 2 gives 300 per hour, compared with 450 per hour."
+        ],
+        "notEnough": [
+          "Compare 600 with 450 directly."
+        ]
+      },
+      {
+        "accept": [
+          "B uses more energy in the same time."
+        ],
+        "notEnough": [
+          "A used more overall."
+        ]
+      }
+    ],
+    "misconception": "A used more energy in total, but the measurements lasted different lengths of time. Compare energy used in one hour.",
+    "model": "B has the higher rate. A averages 300 kJ per hour, while B averages 450 kJ per hour.",
+    "explain": "Use the same time interval for both people.",
+    "hintCue": "How much energy does each use in one hour?"
+  });
+  X("rate-reference", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "A group’s estimated energy requirement is 9,000 kJ a day. Explain why this value alone cannot establish how much energy one member used yesterday.",
+    "markPoints": [
+      "The value is an estimate for a group.",
+      "Individual activity or another relevant factor may differ from the group assumption."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "The estimate does not measure this individual."
+        ],
+        "notEnough": [
+          "It is a number in kJ."
+        ]
+      },
+      {
+        "accept": [
+          "A long walk yesterday could increase their energy use."
+        ],
+        "notEnough": [
+          "People are different. Identify one relevant difference."
+        ]
+      }
+    ],
+    "misconception": "A group estimate cannot tell you how active this individual was yesterday.",
+    "model": "The estimate describes typical needs. A member who was unusually active yesterday could have used more energy than the estimate.",
+    "explain": "Distinguish a group estimate from an individual measurement.",
+    "hintCue": "What information is available about that person’s day?"
+  });
+  X("rate-compare", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "A researcher measures one adult immediately after climbing stairs and another after sitting quietly. Describe one change that would make this a fairer comparison of resting metabolic rates. Explain your choice.",
+    "markPoints": [
+      "Allow both to rest under comparable conditions before measuring.",
+      "Recent activity raises energy use, so it could explain a difference between the readings."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Measure both after an equivalent period of quiet rest."
+        ],
+        "notEnough": [
+          "Use the same calculator."
+        ]
+      },
+      {
+        "accept": [
+          "Muscles use extra energy during activity and recovery."
+        ],
+        "notEnough": [
+          "It makes it fair. Explain what could affect the rate."
+        ]
+      }
+    ],
+    "misconception": "Recent exercise can keep energy use elevated during recovery. Compare measurements after similar periods of rest.",
+    "model": "Let both adults rest before taking the measurements. Recent exercise can raise energy demand, so the first reading may include the effect of climbing stairs.",
+    "explain": "Control the recent activity when the question is about resting rates.",
+    "hintCue": "Which condition differs before the readings?"
+  });
+
   // ------------------------------------------------------------ Area 1 nutrients and health
   S("a1-protein", "1.1", "warmup", "recognise", "f174/a1#macro", "C:L R:M A:L S:L",
     "What are proteins made of?",
@@ -79,7 +276,7 @@
   S("a1-surface", "1.3.1", "core", "recognise", "f174/a3#digestion", "C:M R:H A:M S:L",
     "How does chewing help chemical digestion?",
     [["It breaks food into smaller pieces, giving enzymes more surface to act on", ""],
-     ["It breaks all large molecules into glucose", "Chewing breaks food up; enzymes break the molecules."],
+     ["It breaks all large molecules into glucose", "Chewing does not break the bonds inside large molecules."],
      ["It absorbs nutrients into the blood", "Absorption happens in the small intestine."],
      ["It removes the need for enzymes", "Enzymes are still needed to hydrolyse large molecules."]],
     "Mechanical digestion increases the surface area that enzymes can act on.", "What does chewing change about the food pieces?");
@@ -87,7 +284,7 @@
     "Digestive enzymes break large food molecules by hydrolysis. What does hydrolysis use?",
     [["Water, to break bonds between units", ""],
      ["Oxygen, to burn the molecules", "That describes respiration, not hydrolysis."],
-     ["Heat from the stomach", "Enzymes work at body temperature; hydrolysis uses water."],
+     ["Heat from the stomach", "Enzymes work at body temperature. Heat does not break the bonds here."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
   S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
@@ -111,7 +308,7 @@
     [["Needs change with age, growth and activity", ""],
      ["Older adults need no vitamins", "Adults still need vitamins; amounts may differ."],
      ["Teenagers do not need protein", "Growing teenagers need protein for new tissue."],
-     ["Reference values are the same for everyone", "Values depend on age, sex, pregnancy and activity."]],
+     ["Reference values are the same for everyone", "One reference value is not suitable for every individual."]],
     "Growth, age, sex, pregnancy and activity all change how much of a nutrient a person needs.", "What changes as people grow and age?");
   X("a2-label-calc", "2.1.2", "core", "produce", "f174/a2#labels", "C:M R:M A:L S:M", {
     type: "number", stem: "A cereal has 20 g of sugars per 100 g. How many grams of sugars are in a 45 g portion?",
@@ -157,22 +354,22 @@
   S("a2-scurvy", "2.2.1", "core", "recognise", "f174/a2#deficiency", "C:M R:M A:M S:L",
     "Why does a lack of vitamin C cause poor wound healing?",
     [["Vitamin C is needed to make collagen", ""],
-     ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C helps make collagen."],
-     ["Vitamin C makes platelets stick together", "Platelets clot blood; collagen strengthens tissues."],
+     ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C is not the oxygen-carrying molecule."],
+     ["Vitamin C makes platelets stick together", "Platelets help blood to clot. Vitamin C has a different job in healing."],
      ["Vitamin C is a source of energy for cells", "Vitamins do not supply significant energy."]],
     "Collagen strengthens skin, gums and blood vessels, so too little slows healing.", "Which protein needs vitamin C?");
   S("a2-protein-energy", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:H S:M",
     "During long-term starvation, why do muscles waste?",
     [["Muscle protein is broken down to supply energy and amino acids", ""],
      ["Muscles store all the body's glucose", "Glycogen stores are small and are used early."],
-     ["Starvation causes muscles to fill with fat", "Fat stores are used up, not added to muscle."],
+     ["Starvation causes muscles to fill with fat", "Starvation is a shortage of food energy; filling muscle with fat does not explain the wasting."],
      ["Muscles stop receiving oxygen", "The cause is lack of food energy, not oxygen."]],
     "When energy and protein intake are too low, the body breaks down muscle protein.", "Where does the body get energy when food runs out?");
   S("a2-coeliac", "2.2.2", "core", "recognise", "f174/a2#handling", "C:M R:M A:M S:L",
     "In coeliac disease, which structures are damaged by the immune reaction to gluten?",
     [["The villi of the small intestine", ""],
-     ["The teeth", "The reaction affects the small intestine lining."],
-     ["The stomach muscles", "The villi are damaged, not the stomach muscle."],
+     ["The teeth", "Chewing is a mechanical process; the immune reaction does not damage the teeth."],
+     ["The stomach muscles", "The stomach muscles are not the structures damaged by this immune reaction."],
      ["The kidney tubules", "The kidneys are not the site of the reaction."]],
     "Damage to the villi reduces the surface for absorption.", "Where are nutrients absorbed?");
   X("a2-sort", "2.2.2", "apply", "complete", "f174/a2#handling", "C:H R:M A:M S:M", {
@@ -266,15 +463,15 @@
   S("a3-glycogen", "3.2.2", "warmup", "recognise", "f174/a3#liver", "C:L R:M A:M S:L",
     "In which form does the liver store glucose?",
     [["Glycogen", ""],
-     ["Glucagon", "Glucagon is a hormone; glycogen is the store. The words look alike."],
+     ["Glucagon", "Glucagon is a hormone involved in blood glucose control; it is not the storage molecule."],
      ["Starch", "Starch is the plant store."],
      ["Urea", "Urea is a waste product from amino acids."]],
     "The liver stores glucose as glycogen and releases it when blood glucose falls.", "Glyco-gen: generates glucose.");
   S("a3-deamination", "3.2.1", "core", "recognise", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:L",
     "What happens to excess amino acids in the liver?",
     [["The amino group is removed and turned into urea", ""],
-     ["They are stored as protein in the liver", "The body cannot store excess amino acids as protein."],
-     ["They are excreted unchanged in urine", "They are deaminated first; urea is excreted."],
+     ["They are stored as protein in the liver", "The liver can use amino acids to make proteins, but it does not store surplus amino acids for later."],
+     ["They are excreted unchanged in urine", "Urine removes waste products; excess amino acids are normally processed in the liver first."],
      ["They are turned into bile", "Bile is made from other substances and emulsifies fat."]],
     "Deamination removes the amino group, which becomes ammonia and then urea.", "What contains nitrogen?");
   S("a3-bile", "3.2.3", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
@@ -294,9 +491,9 @@
   S("a3-ghrelin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:M R:H A:M S:M",
     "Ghrelin levels rise before a meal and fall after eating. What effect does this have?",
     [["Hunger increases before a meal and falls after", ""],
-     ["Blood glucose falls before a meal", "Ghrelin affects appetite, not glucose directly."],
-     ["Water reabsorption increases", "That is ADH."],
-     ["Fat stores release leptin before a meal", "Leptin comes from fat tissue and reduces appetite."]],
+     ["Blood glucose falls before a meal", "Blood glucose is controlled by several hormones; this choice does not describe ghrelin’s main role before a meal."],
+     ["Water reabsorption increases", "A different hormone, ADH, controls water reabsorption."],
+     ["Fat stores release leptin before a meal", "Fat tissue does release leptin, but ghrelin does not cause this."]],
     "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
   S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
     "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
@@ -330,7 +527,7 @@
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
     "A rugby player has a BMI of 31 but little body fat. Why?",
     [["BMI cannot tell muscle mass from fat mass", ""],
-     ["The player must have too much body fat", "BMI does not measure fat directly."],
+     ["The player must have too much body fat", "A high BMI alone does not prove that a person has excess body fat."],
      ["BMI is only calculated for children", "BMI is used for adults."],
      ["Muscle has no mass", "Muscle is dense and adds to mass."]],
     "BMI uses total mass, so a lot of muscle can give a high BMI without much fat.", "Does BMI separate muscle from fat?");
@@ -338,15 +535,15 @@
     "Why does a glucose biosensor use the enzyme glucose oxidase?",
     [["It reacts only with glucose, so the signal reflects glucose", ""],
      ["It turns glucose into insulin", "No enzyme turns glucose into insulin."],
-     ["It works on any sugar equally", "Its specificity is why it is used."],
+     ["It works on any sugar equally", "Glucose oxidase does not react equally with every sugar."],
      ["It stores glucose for later", "It is used to measure glucose, not store it."]],
     "The enzyme's specificity means the electrical signal depends on glucose concentration.", "What makes the reading specific?");
   S("a4-cgm", "4.2.3", "apply", "produce", "f174/a4#monitoring", "C:H R:M A:H S:M",
     "A continuous monitor reads normal while a finger-prick test, taken just after exercise, reads low. Which explanation fits?",
     [["The monitor reads tissue fluid, which lags behind blood glucose", ""],
      ["Finger-prick tests always read too low", "The difference is explained by timing, not a fixed error."],
-     ["The monitor measures insulin, not glucose", "It measures glucose in tissue fluid."],
-     ["Exercise raises blood glucose", "Exercise usually lowers blood glucose."]],
+     ["The monitor measures insulin, not glucose", "A continuous monitor measures glucose, not insulin."],
+     ["Exercise raises blood glucose", "Exercise can change blood glucose; a rise would not explain the low finger-prick reading described."]],
     "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
   S("a4-endoscopy", "4.1.2", "core", "recognise", "f174/a4#imaging", "C:M R:H A:M S:L",
     "Which investigation shows bone best?",
@@ -381,7 +578,7 @@
   S("a1-lipid", "1.1", "core", "recognise", "f174/a1#macro", "C:M R:M A:M S:L",
     "Which molecule forms the main structure of cell membranes?",
     [["Phospholipid", ""],
-     ["Triglyceride, the main fat stored for energy", "Triglycerides are energy stores; membranes are mainly phospholipid."],
+     ["Triglyceride, the main fat stored for energy", "Triglycerides are mainly energy stores; they do not form the main structure of cell membranes."],
      ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
@@ -472,7 +669,7 @@
   S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
     "Which statement correctly separates transamination from deamination in the liver?",
     [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
-     ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
+     ["Transamination makes urea; deamination makes glucose", "Transamination does not make urea."],
      ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
      ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
     "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
@@ -521,15 +718,15 @@
     misconception:"16 g is the mass gained, not the percentage increase.",hintCue:"Which value was the starting store?" });
   S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Which statement about cholesterol is correct?",
-    [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "The liver makes cholesterol."]],
+    [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "Several tissues make cholesterol, so it is not made only in the kidneys."]],
     "Cholesterol is needed for membranes and some hormones, but too much in the blood raises the risk of heart disease.", "Where is cholesterol made?");
   S("a3-liver-store", "3.2.2", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Why can taking too much vitamin A over time be harmful?",
-    [["It is stored in the liver and builds up", ""], ["It is excreted in urine each day", "Fat-soluble vitamins are stored, not quickly excreted."], ["It is turned straight into glucose", "Vitamin A is not converted to glucose."], ["It cannot be absorbed from food", "Vitamin A is absorbed from food."]],
+    [["It is stored in the liver and builds up", ""], ["It is excreted in urine each day", "Vitamin A is fat-soluble and is not quickly removed from the body in urine."], ["It is turned straight into glucose", "Vitamin A is not converted to glucose."], ["It cannot be absorbed from food", "Vitamin A is absorbed from food."]],
     "Fat-soluble vitamins are stored in the liver, so an excess can build up.", "Is vitamin A stored or excreted?");
   S("a3-detox-drugs", "3.2.3", "core", "produce", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M",
     "How does the liver deal with many drugs?",
-    [["It changes their chemical structure", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
+    [["It changes their chemical structure", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The lungs exchange gases; passing drugs to them is not the liver’s main way of dealing with them."]],
     "Liver enzymes metabolise many drugs. This can aid excretion, but some products are still active or harmful.", "What does detoxification mean?");
   X("salt-ion", "3.3.3", "core", "produce", "f174/3.3.3.saltwater", "C:L R:M A:L S:L", {
     catchup: "3.3.3.saltwater",
@@ -633,7 +830,7 @@
   });
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
-    [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "150% is their intake as a percentage of the limit."], ["3%", "3 is the extra in grams, not a percentage."]],
+    [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "This gives the total intake relative to the limit; the question asks for the amount above it."], ["3%", "3 is the extra in grams, not a percentage."]],
     "The extra is 3 g. 3 ÷ 6 × 100% = 50%.", "Divide the extra by the limit.");
   S("a4-staff-info", "4.1.1", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
     "Which information would a dietitian collect with a food diary?",
@@ -649,7 +846,7 @@
     "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",
-    [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is the treatment for type 1 diabetes."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
+    [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is used to treat diabetes; it is not the general first step for managing fatty liver."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
     "Fatty liver disease is managed first by a healthier diet and more activity.", "What causes fat to build up?");
   S("a4-specialist-nurse", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
     "What is the role of a diabetes specialist nurse?",
