@@ -17,3 +17,7 @@ The first circulation draft retains the AQA 14-question bank, photo and seven Ch
 ## Vessel and tissue-fluid preparation
 
 The vessel draft retains the AQA 26-question bank, seven Challenge tasks and the original vessel and tissue-fluid drawings. It adds three OCR questions on hydrostatic pressure, oncotic pressure and lymphocytes in tissue fluid. The copied reabsorption material remains explicitly framed as a simplified model; the additional feedback explains that many tissues show little sustained venular reabsorption. Its AQA-only beyond-spec link has been removed from the OCR route. SCI-1863–1870 are new OCR-only meanings; six existing meanings and the original AQA tissue-fluid flashcard clue are reused. New definitions, the model wording and the retained Challenge require independent review. Course links remain with Claude.
+
+## Additional AQA overlap: cardiac coordination
+
+The original lesson list named the AQA heart lesson but did not separately list AQA Topic 6 `heartrate`, which already teaches myogenic activity, SAN, AVN delay, bundle of His and Purkyne tissue. Its complete source, 12 Revise questions, seven Challenge tasks, word help, exam materials, cardiac figures and linked interactive cardiac-cycle simulation are pinned in `heartrate-source.json`. Prepare a cardiac-coordination/ECG lesson from that copy instead of rewriting the shared material. OCR-named ECG patterns are an addition. The source simulation is interactive, not a video file; its course fit and accessibility still need review before it is linked.
