@@ -185,6 +185,19 @@
     explain: "Rf = ⟦distance moved by spot|distance moved by solvent front⟧ = ⟦3.6|9.0⟧ = 0.40.",
     misconception: "Dividing the solvent front by the spot distance gives 2.5, which is upside down.",
     hintCue: "Divide the smaller distance by the larger." });
+  X("a3-predict-spot", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
+    type: "number", stem: "A reference dye has an Rf of 0.65 in this solvent. The solvent front travels 80 mm from the baseline. How far from the baseline would you expect the centre of the dye spot to be?",
+    correct: 52, tolerance: 0.01, answerUnit: "mm", model: "52 mm",
+    explain: "Rf = ⟦spot distance|solvent-front distance⟧. Multiply both sides by the solvent-front distance: 0.65 × 80 mm = 52 mm.",
+    misconception: "Dividing 80 by 0.65 would put the spot beyond the solvent front.",
+    hintCue: "What fraction of the solvent-front distance does the spot travel?" });
+  X("a3-overlapping-standards", "3.4", "apply", "transfer", "f173/a3#worked", "C:M R:M A:M S:M", {
+    type: "written", stem: "On one chromatogram, two different reference dyes give spots at the same height. A sample gives one spot at that height. Could this result distinguish a sample containing just one dye from a mixture of both? Explain.",
+    markPoints: ["Both dyes travelled the same distance in this solvent.", "If both were present, their spots could overlap and appear as one. One spot is compatible with either dye alone or both together."],
+    model: "No. The reference dyes reached the same height. In a mixture, their spots could lie on top of one another, so one visible spot cannot distinguish the possibilities.",
+    explain: "Compare the references with each other as well as with the sample. A solvent that separates these two references could help distinguish them.",
+    misconception: "Counting visible spots can underestimate the number of substances present.",
+    hintCue: "Where would each dye appear if both were in the sample?" });
   S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",
     "Why is gas chromatography often followed by mass spectrometry when testing a blood sample for a drug?",
     [["The mass spectrometer helps identify each separated substance", ""],
