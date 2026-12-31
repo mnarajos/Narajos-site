@@ -81,7 +81,7 @@ for (const item of tags.laterLessonMatches || []) {
   assert.equal(entry.term.toLowerCase(), lesson.term.toLowerCase(), `${item.id}: same term`);
   assert.equal(entry.definition, lesson.meaning, `${item.id}: same course definition`);
   if (item.new) assert.deepEqual(entry.courses, [course], `${item.id}: new entry is OCR-only`);
-  assert.match(item.evidence, /^OCR H420 specification [456]\./);
+  assert.match(item.evidence, /^OCR H420 specification [3456]\./);
 }
 assert.deepEqual(covered, new Set(tags.entries), 'every OCR tag has a reviewed source');
 console.log(`OCR dictionary: ${tagged.length} reviewed course meanings, including separate OCR active transport and ester bond entries, checked.`);

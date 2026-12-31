@@ -1506,6 +1506,64 @@
         "scripts/build-ocr-chromatography-vocabulary.mjs",
         "public/ocr-biology-a/module2/chromatography-vocabulary.js"
       ]
+    },
+    {
+      "id": "module3-ventilation",
+      "aqaConcept": "ventilation",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/ventilation/",
+      "snapshot": "data/ocr-biology-a/module3/ventilation-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/ventilation/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/ventilation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/ventilation-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/ventilation/revise/index.html",
+        "public/ocr-biology-a/module3/ventilation/revise/questions.js",
+        "public/ocr-biology-a/module3/ventilation/revise/photos.js",
+        "public/ocr-biology-a/module3/ventilation/learn.js",
+        "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+        "public/ocr-biology-a/module3/ventilation/trial.js",
+        "public/ocr-biology-a/module3/ventilation/practice/index.html",
+        "public/ocr-biology-a/module3/ventilation/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/catchup-exchange-disease-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-spirometry",
+      "aqaConcept": "lungdata",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/ventilation/",
+      "snapshot": "data/ocr-biology-a/module3/ventilation-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/ventilation/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/ventilation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/ventilation-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/ventilation/revise/index.html",
+        "public/ocr-biology-a/module3/ventilation/revise/questions.js",
+        "public/ocr-biology-a/module3/ventilation/revise/photos.js",
+        "public/ocr-biology-a/module3/ventilation/learn.js",
+        "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+        "public/ocr-biology-a/module3/ventilation/trial.js",
+        "public/ocr-biology-a/module3/ventilation/practice/index.html",
+        "public/ocr-biology-a/module3/ventilation/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/catchup-exchange-disease-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [

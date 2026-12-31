@@ -15356,7 +15356,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -16203,7 +16204,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -20971,7 +20973,8 @@
       "definition": "The volume of air breathed per minute.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Tidal volume × breathing rate.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -26749,6 +26752,62 @@
       "term": "photoautotroph",
       "sense": "OCR A-level Biology",
       "definition": "An organism that uses light energy to make organic molecules from carbon dioxide.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1842",
+      "term": "intercostal muscle",
+      "sense": "OCR A-level Biology",
+      "definition": "A muscle between two ribs that helps move the ribcage during breathing.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1843",
+      "term": "vital capacity",
+      "sense": "OCR A-level Biology",
+      "definition": "The maximum volume of air breathed out after a maximal inspiration.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1844",
+      "term": "spirometer",
+      "sense": "OCR A-level Biology",
+      "definition": "An instrument that records changes in the volume of air breathed in or out.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1845",
+      "term": "breathing rate",
+      "sense": "OCR A-level Biology",
+      "definition": "The number of breaths taken per minute.",
       "subject": "Biology",
       "courses": [
         "ocr-biology-a-h420"
