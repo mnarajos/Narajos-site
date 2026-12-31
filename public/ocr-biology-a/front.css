@@ -16,9 +16,14 @@ html:root body.ocr-front { --skin-accent: #8a1f5c; background: var(--bg); }
 /* Modules and practicals: plain rows with a line between them, as on AQA. */
 .ocr-cards, .ocr-rows { margin: 0; padding: 0; list-style: none; }
 .ocr-cards li, .ocr-rows li { margin: 0; }
-.ocr-card, .ocr-rows a { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); font-weight: 700; text-decoration: none; }
-.ocr-front :is(.ocr-card, .ocr-rows a):hover { text-decoration: underline; text-underline-offset: .2em; }
+.ocr-card { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-front .ocr-card:hover { text-decoration: underline; text-underline-offset: .2em; }
 .ocr-card small { display: block; font-weight: 400; color: var(--muted); }
+/* Practicals and Exam Skills: one button for each row, with an arrow. */
+.ocr-rows { display: grid; gap: .5rem; }
+.ocr-front .ocr-rows a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 52px; padding: .6rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 12px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-front .ocr-rows a::after { content: "›" / ""; color: var(--acc); font-size: 1.5rem; line-height: 1; }
+.ocr-front .ocr-rows a:hover { border-color: var(--acc); text-decoration: underline; text-underline-offset: .2em; }
 .ocr-paper { margin: 1.4rem 0 2rem; }
 .ocr-paper h2 { margin: 0 0 .2rem; font-size: 1.15rem; }
 

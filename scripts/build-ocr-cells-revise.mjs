@@ -9,6 +9,8 @@ const result=buildOcrRevisePrototype({cellsReviewed:true,includeMembrane:true,in
 // Keep saved links to the retired passage Challenges working without opening a passage.
 const legacyChallengeRedirect = `<script data-ocr-challenge-redirect>(()=>{const lesson=new URLSearchParams(location.search).get("lesson"),paths={"active-challenge":"/ocr-biology-a/module2/active/#ocr-active-challenge?route=challenge&task=ac-new-gradient","protein-challenge":"/ocr-biology-a/module2/proteins/#ocr-proteins-challenge?route=challenge&task=pr-new-bond"};if(paths[lesson])location.replace(paths[lesson]);})();</script>`;
 result.html=result.html.replace('<head>', '<head>'+legacyChallengeRedirect);
+// OCR A's own colours, after every shared stylesheet.
+result.html=result.html.replace('</head>', '<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>');
 const files={'index.html':result.html,'questions.js':result.questions,'photos.js':result.photoScript};
 if(process.argv.includes('--verify')){
  for(const [name,contents] of Object.entries(files))if(readFileSync(dir+name,'utf8')!==contents)throw Error(`${dir+name} is stale; rebuild and review its changes`);

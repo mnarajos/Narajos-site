@@ -49,6 +49,8 @@
       further: [["cards/f171-1.1", "Revise health and medical terms"], ["catchup/f171/a1/1", "Review disease causes and risk"], ["catchup/f171/1.2.1", "Explore how disease can affect breathing and daily life"]]
     },
     "f171/1.2.1": {
+      reviseWith: "1.2.1.airways",
+      reviseQuestions: ["f171-photo-emphysema-drawing"],
       revision: 1,
       goal: "Explain how a change in airway or alveolar structure affects a different part of breathing.",
       activate: ["How do ventilation and gas exchange differ?", "Ventilation moves air into and out of the lungs. Gas exchange moves oxygen and carbon dioxide across the surfaces of the alveoli."],
@@ -580,7 +582,7 @@
   };
   comparison("digestive", "Crohn’s disease and hiatus hernia",
     "The small intestine absorbs nutrients through its lining. At the stomach entrance a barrier normally limits reflux into the oesophagus.",
-    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea, pain and fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
+    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea and pain. Urgency at night may interrupt sleep and contribute to daytime fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
      "In a sliding hiatus hernia the upper stomach and its junction with the oesophagus move through the diaphragm. Reflux can cause heartburn or a sour taste. Some hernias cause no symptoms."],
     "Urgent bowel movements may interrupt travel or work. Families may adjust meals or journeys, and flare-ups may require treatment and time away from school.",
     ["After a meal someone reports burning behind the breastbone. Backflow can expose the oesophageal lining to acidic stomach contents.",
@@ -615,7 +617,7 @@
   comparison("tissues", "Multiple sclerosis, rheumatoid arthritis, melanoma and rickets",
     "Nerves transmit signals, joints permit movement, pigment cells produce melanin and growing bones need mineral for strength.",
     ["In multiple sclerosis, immune-mediated damage to myelin in the central nervous system disrupts nerve conduction. Weakness, visual difficulties or fatigue can vary over time. In rheumatoid arthritis, the immune system mistakenly attacks joint tissues. The resulting inflammation affects joints, causing swelling, pain and stiffness.",
-     "Melanoma develops when melanocytes grow uncontrollably and may spread. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking. The skin makes most of the body’s vitamin D in sunlight. Some foods, such as oily fish and eggs, also contain it. So a child has a higher risk of rickets if the skin gets little sunlight, or if the diet is low in vitamin D or calcium."],
+     "In melanoma, melanocytes divide uncontrollably. Some cancer cells can travel in blood or lymph and form a tumour elsewhere. If the tumour damages healthy tissue, the effect depends on the organ involved. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking. The skin makes most of the body’s vitamin D in sunlight. Some foods, such as oily fish and eggs, also contain it. So a child has a higher risk of rickets if the skin gets little sunlight, or if the diet is low in vitamin D or calcium."],
     "Walking difficulties can have nervous, joint or bone causes. School access, transport, family support and treatment needs depend on the particular functional limitation.",
     ["A clinician observes swollen finger joints. The patient reports pain when gripping a handle. Swelling is a sign; pain is a symptom.",
      "Inflammation can restrict joint movement. This differs from disrupted nerve signalling or reduced bone strength."],

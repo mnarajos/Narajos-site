@@ -112,16 +112,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await task.getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
     assert(await plateau.isChecked(), "Back restores the checked response");
     assert.equal(await checkedPraise(task, 2, false), plateauPraise, "Back restores checked feedback without replay");
-    await task.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert(await plateau.isChecked(), "Try again keeps the response for editing");
-    assert.equal((await result.innerText()).trim(), "");
-    await task.getByRole("radio", { name: "It drops to zero.", exact: true }).check();
-    await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.equal(await result.locator('[data-learning-feedback="correct"]').count(), 0, "An incorrect retry is not a success");
-    await plateau.check();
-    await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.equal(await checkedPraise(task, 2, true), plateauPraise, "Retry uses the same shared praise for this task");
-    assert.equal((await stored()).b4Pilot.tasks["2"].outcome, "corrected", "Retry history stays internal");
+    assert.equal(await task.getByRole("button", { name: "Try again" }).count(), 0, "a right answer leads on, never back");
     await open(3);
     await task.getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
     await task.getByRole("button", { name: "Hint", exact: true }).press("Enter");

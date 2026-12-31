@@ -191,6 +191,8 @@ jobs:
           node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level and Human Biology equation cards
+        run: node scripts/check-alevel-equation-cards.mjs
       - name: Check A-level productivity scientific precision
         run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test productivity and farming evidence
@@ -280,6 +282,8 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
+      - name: Test numerical option order and original answer values
+        run: node scripts/check-option-order-browser.mjs
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
       - name: Test neural signalling evidence practice

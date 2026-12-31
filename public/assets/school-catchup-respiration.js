@@ -1,3 +1,4 @@
+import "./option-order.js";
 import { createHintHelp } from "./school-catchup-revise-support.js";
 
 /* The GCSE B4 pilot reuses its authored catch-up lesson. Its extra task state
@@ -228,7 +229,7 @@ export function mountRespirationRevise(host, model, lesson) {
     const options = [...q.options];
     const shift = [...id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
     options.splice((shift + active - 1) % (options.length + 1), 0, {label: q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = el("label"), input = el("input");
       input.type = "radio";
       input.name = "answer";
@@ -300,22 +301,13 @@ export function mountRespirationRevise(host, model, lesson) {
     modelAnswer.setAttribute("role", "status");
     if (state.helpViewed) modelAnswer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
     const nextActions = el("div", "", "school-journey-actions school-b4-next");
-    const tryAgain = action("Try again", () => {
-      state.correct = false;
-      state.feedback = "";
-      delete state.outcome;
-      // Preserve the selected answer, and keep help history truthful.
-      persist(); render();
-      current.querySelector('input[name="answer"]:checked')?.focus();
-    });
-    tryAgain.hidden = !state.correct;
     const next = action(active === questions.length ? (questionReturn ? "Return to question" : "Return to B4 revision") : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
       else if (questionReturn) window.parent.postMessage({type: "gcse-return-to-question"}, location.origin);
       else location.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
-    nextActions.append(tryAgain, next);
+    nextActions.append(next);
     if (!next.hidden) check.className = "school-secondary";
     form.append(choices, controls, hints, hintStatus, teachingAccess, modelAnswer, feedback, nextActions);
     if (workedReview) teaching.after(workedReview);
@@ -361,7 +353,6 @@ export function mountRespirationRevise(host, model, lesson) {
         hint.hidden = true;
         help.hidden = true;
         teaching.open = false;
-        tryAgain.hidden = false;
         next.hidden = false;
       } else {
         state.wrong = true;

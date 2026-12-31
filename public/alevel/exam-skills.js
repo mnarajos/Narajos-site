@@ -327,6 +327,11 @@
 
   // These diagrams explain the current worked step. They are not mounted in
   // independent practice, and do not change progress or mastery state.
+  // A step that teaches an equation shows it as a card (/assets/alevel-equation-cards.js).
+  function stepText(family, index) {
+    return window.ALevelEquationCards?.step(family.id, index, family.model[index]) || [node("p", family.model[index])];
+  }
+
   function workedStepVisual(family, index) {
     const control = window.ALevelGeneControlFigures;
     const energy = window.ALevelEnergyMechanismFigures;
@@ -707,7 +712,7 @@
         // A step with no teaching text (the check of earlier learning) is
         // introduced by its question card alone.
         panel.replaceChildren(...(family.model[index]
-          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), node("p", family.model[index])] : []));
+          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), ...stepText(family, index)] : []));
       } else {
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
@@ -817,7 +822,7 @@
       family.model.forEach((text, i) => {
         const section = node("section", null, "al-scroll-section");
         if (text) {
-          section.append(node("h3", family.stepHeadings?.[i] || "", "al-step-heading"), node("p", text));
+          section.append(node("h3", family.stepHeadings?.[i] || "", "al-step-heading"), ...stepText(family, i));
           const figure = workedStepVisual(family, i);
           if (figure) {
             const title = figure.querySelector(".kc-visual-heading");

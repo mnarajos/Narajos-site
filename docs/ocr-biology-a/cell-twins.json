@@ -3222,188 +3222,32 @@
     {
       "id": "microscopy",
       "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
-      "ocr": "f8696e3724c4aab3020383947fd8325794870ef42e91519be02275d0001158c6",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "d148aa4d192a131744d6af5e6e5125aab1570de7bcbba27d40824fdb26fe8397",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     },
     {
       "id": "eukaryotic",
       "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
-      "ocr": "6f3a2d4117330a519ef44291c92802438548d9b6488a142b0ba4b395de637e1b",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "08c65b8c800101c71584255dda3578464d054b8555abc356e51fdb3fe4ad60c3",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     },
     {
       "id": "prokaryotic",
       "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
-      "ocr": "1d443f0077735b7b959c85c3257b9abf5610f2e23ce037d7846edcb40371b7dc",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-membrane",
-      "aqa": "51d8ae6843787b799325ce56423ebfebac2d0d7c2d318539731705f217caa3ce",
-      "ocr": "3df69024fe07e50eeb0c20260a5784695be4f2e09f104c76e6862b8e27d8ee98",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-diffusion",
-      "aqa": "18a03f25d5abc878061d67fbef6dbff565cd63a75dd68dbb5a486f65626abc9b",
-      "ocr": "e1d2051e35b16624c5c47b74e1f63917cdffc2c076136aab0383e5eb897aca0d",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-active",
-      "aqa": "a9a8614b7e4da45e2697ab7e9b2c738d0b156fa912a19b33713fdbd0fcb188b0",
-      "ocr": "1fe56df89465b1e0091c9afcdda35ce4f4e94656254fee036037e958ffa0b4e4",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-osmosis",
-      "aqa": "3c84804d67032f60413a09f6b04ac75f88f2aff8d62fc75fd6b5c90cbced5f57",
-      "ocr": "97e736c055add503d4dc443089655fcc2fc6339b1e6d0384cc4d8ebe18190683",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-monomers",
-      "aqa": "69efacf349a848747ed3011bd98c98f034ab4b0b4d226f6dd8136c17974d946c",
-      "ocr": "11a7cfb01ef9953a0419e42bf0d7da3bbad46a6d7e691c208cc87da3cf4a3d70",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-sugars",
-      "aqa": "a9b417322830329ee4cb1a5db423ea4757a0097731a6f226b69cda526dcd0f96",
-      "ocr": "ee9e3a57cacee21cb8dbb7059d8228c36127d98aeb392169a717bef448024002",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-polysaccharides",
-      "aqa": "28a1440c058219343ec73240b85639ebe016c896e39387192582f656fa43de0b",
-      "ocr": "a50b779568f932eaee82c2d1816d96616e9ae1782ca7ac12e9c306e90a854d68",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-lipids",
-      "aqa": "676a74d9c83036538503a5c2acf7cc856d9933f8d9d223f43440c20f272a8ed5",
-      "ocr": "3c02a6c6c9fed5a9ef7dfe4c6b5bd3ae410873c38d9cc43dbf2c19735b8fb680",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-nucleic",
-      "aqa": "7809de3449d3d65f145c5c61f246f1339059600954e509d8aa2073f13b9c3374",
-      "ocr": "12bec237bd0a1c31791c907d132eb519bfd89cf7e834201583a765011289bb78",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-atp",
-      "aqa": "c757e6f60db70a7cbbda466f2f1b482c8addcfe6ae95c9fbd2929b2973a6d348",
-      "ocr": "c6ac87f1b9e9bb786008fce20362dc5861e37579edc3f03edfc87515dad7bb6a",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-tests",
-      "aqa": "7ee135d379fa2fa5786a92b2783472624aa8799ea9208d97705909cdfde0f2e0",
-      "ocr": "81eecaf5a4b6a2d0da1928e96fdd9cb53983ff56a75cc6b83a4b1f4a7e5da821",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-mitosis",
-      "aqa": "f44c912f8d23496d81026006af0647cea81b8b1fa0a36c494ab7c3ce929a4781",
-      "ocr": "0622d46d1ff4a367dc62607121f2ca8cde955c8e4cd788e4d4b5b48ec67675ca",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-mitindex",
-      "aqa": "01bd2c07aa2ddce45afd03adad8328381895bbeba2a2f94aa26c5932b48a5567",
-      "ocr": "76e235af88daa23532081a04d53a561d5db32345c13d07fe3993d8679ce21d78",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-meiosis",
-      "aqa": "03f01f38826b5508ae824e142d03c7dc72146c6c3574458fd9eab41a5d197d46",
-      "ocr": "fc660857117eaa626651446c3651372346fd32c38ba62cf5689eca6c81ca6113",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-meiosis-variation",
-      "aqa": "862c260f29251357ced90c03f862930e714623f758b08750397cfdb44e763daa",
-      "ocr": "20d6a3d35fc8882b741e1bfdf8a61d9debdf65eaef41100315df8a32f83970d0",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-proteins",
-      "aqa": "f4f4c3363e4b54e6e692b5bee05ba27b8ed30a914c69ad95cfd1a9a24e529ca5",
-      "ocr": "61bc23217ca78919fa2fb3d794f0d48dd6f1dde41fb1c237deab14cfd635914c",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-enzymes",
-      "aqa": "4602cb4e73d752a5916b3df6ffd96f7ccddf873f7968bda3b6d135794977d215",
-      "ocr": "5ee387ec2d57017819cc66e00e5c36525c66c920196da76b37b1b20735301f4a",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-enzyme-factors",
-      "aqa": "c97257199aeb78de78c3767096748a985a18e6673254dcc20868e0ebed4ecbb6",
-      "ocr": "d35c8e047295e5e22f749df935065b8fd322922e13c5b3567db89c32c2e30e37",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-enzyme-inhibitors",
-      "aqa": "7cce59cde827b635d3c9fe9296a083a3905b21b16598c85bc3477f48169adfcc",
-      "ocr": "4b282a8bcfd67ae84d78fa6e03dccf0f6dd36d3bf9b7757b2d4e5264ed6b5106",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-water",
-      "aqa": "30a0c62930a40fe585f94c283c7bb721a34fe44db4ed1aad1d59a5c396ca3d25",
-      "ocr": "24448a7f51f45f7424db721e023b75a325bd3d1d0311b24288286ff378ffd296",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-replication",
-      "aqa": "6e4251e16a357c38a985701a88fd4d2667e046ef27449c96c9fb82337a200d6f",
-      "ocr": "c484b815c7a277ac8f6adce700e2c4530fe5b66a3df9d7b3997e81fbc8542969",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-gene-code",
-      "aqa": "5ca4e9e43028d2e3c3a12d6b6cf2ea2966c0b0849eb59bce4c196e3c784aceec",
-      "ocr": "bafc2a2dbd215d7416b7e30630cb7d54c368e31addb646e95ba7a14dcf00a547",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-gene-transcription",
-      "aqa": "58220a2a80af355279dd5f9be0b2c1b906c2a6d9261822389357c6942e3139d5",
-      "ocr": "056ba26a7f2cb653e1d2b06fbae399bfe480ba6f3d11a3fc042591051bf80882",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-gene-translation",
-      "aqa": "c6e28febd4cde7059dc9430491481dd861893dc72eb1b60b2365d24ea94ecc38",
-      "ocr": "f1c7f74e989c8463bc0c0a7d182143edb71ce1818f40a83f6df89eb02a10e966",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-stem-cells",
-      "aqa": "776fcaeee56d02fadc48bc4147dc737d58f46421238d8d1375a14832e3e14bb4",
-      "ocr": "d78f0cd6241a16ce8fccb6538a90ea66e97a0208f040c7e19bdc1fcd241ce1e8",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "c52128d16ad6bfc40c911ce4cc2383ca02365f9f1df3f1772063b2ccd334a5c0",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     },
     {
       "id": "module2-specialised-cells",
       "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
-      "ocr": "4545f8661caba26cd64bbba92c647afe04145fc0208510cb215b0c28da35f7ad",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "5e68b655ca23b663f665fce5c801729d575d80602270e2eca7bc2e3ae5cb5ccb",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     },
     {
       "id": "module2-cell-differentiation",
       "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
-      "ocr": "4201c321baa19bf184386c6b7acd290388f3017c801a79b9169d4ab7d0f7abfb",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "module2-chromatography",
-      "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
-      "ocr": "69bae9c403dca94833cbb10cc4641d96b84cbb2ccee052d59a9b62a5b3e1a224",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "c1be563b6ead53ce5198621a7e9bc45f6405810d69b8a9cbba1a26d1cd301cd2",
+      "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
     }
   ]
 }

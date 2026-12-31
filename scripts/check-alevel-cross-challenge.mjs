@@ -33,7 +33,6 @@ try {
         };
         await answer(wrong);
         assert.match(await page.locator('.osm-feedback').innerText(), /Not quite/, `${concept} step ${i + 1}: wrong answer flagged`);
-        await page.getByRole('button', { name: 'Try again' }).click();
         await answer(right);
         assert.doesNotMatch(await page.locator('.osm-feedback').innerText(), /Not quite/, `${concept} step ${i + 1}: right answer accepted`);
         if (i < steps.length - 1) {

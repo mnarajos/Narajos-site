@@ -86,9 +86,7 @@ export async function checkMitosisPilot(browser, base) {
     assert.equal(await answer.inputValue(), "0.15");
     assert.match(await feedback.innerText(), /0\.15/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Back does not replay praise");
-    await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "0.15");
-    assert.equal((await feedback.innerText()).trim(), "");
     await go("practical-2?route=challenge&task=challenge-sample");
     await pilot.getByRole("radio", { name: /Choose field positions across the meristem/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");

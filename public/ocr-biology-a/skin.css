@@ -1,0 +1,21 @@
+/* OCR A colours for the pages that are built on the shared A-level course: Revise, Maths skills and
+   independent practice. Loaded last. Both header colours are in the pink flower photograph. */
+body.course-alevel {
+  --skin-accent: #8a1f5c; --skin-accent-soft: #f3ead6; --skin-bg: #faf6ec;
+  --skin-header-bg: #8a205f; --skin-action: #6b4f00; --osm-accent: #8a1f5c;
+}
+/* Answer boxes stay neutral: a pink tint would look like a wrong answer. */
+html body.course-alevel main .opt:has(input:enabled):not(:has(input:checked)) { background: var(--skin-panel); }
+html body.course-alevel .stage h2 { color: var(--skin-accent); }
+body.course-alevel[data-skin-learn] main a:not([class]) { color: var(--skin-accent); }
+.ocr-prototype-head { box-sizing: border-box; width: 100%; max-width: none !important; margin: 0 !important; background: #8a205f !important; border-bottom: 5px solid #6b4f00 !important; color: #fff !important; }
+.ocr-prototype-head :is(a, p) { color: #fff !important; }
+@media (prefers-color-scheme: dark) {
+  /* Independent practice pages have no dark version, so only pages marked for dark change here. */
+  body.course-alevel[data-skin-dark] {
+    --skin-accent: #f3a6cb; --skin-accent-soft: #2f2029; --skin-bg: #131518; --skin-panel: #1c1f23; --skin-line: #3b3f46;
+    --skin-header-bg: #5b1733; --osm-accent: #f3a6cb;
+  }
+  .ocr-prototype-head { background: #5b1733 !important; }
+}
+@media print { .ocr-prototype-head { display: none; } }

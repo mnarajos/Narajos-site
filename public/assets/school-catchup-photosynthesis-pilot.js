@@ -1,3 +1,4 @@
+import "./option-order.js";
 /* The GCSE B4 pilot reuses its authored catch-up lesson. Its extra task state
  * is stored inside the existing lesson record; other journeys remain unchanged. */
 
@@ -235,7 +236,7 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
     const options = [...q.options];
     const shift = [...id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
     options.splice((shift + active - 1) % (options.length + 1), 0, {label: q.answer});
-    for (const option of options) {
+    for (const option of NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i])) {
       const label = el("label"), input = el("input");
       input.type = "radio";
       input.name = "answer";
@@ -304,22 +305,13 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
     modelAnswer.setAttribute("role", "status");
     if (state.helpViewed) modelAnswer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
     const nextActions = el("div", "", "school-journey-actions school-b4-next");
-    const tryAgain = action("Try again", () => {
-      state.correct = false;
-      state.feedback = "";
-      delete state.outcome;
-      // Preserve the selected answer, and keep help history truthful.
-      persist(); render();
-      current.querySelector('input[name="answer"]:checked')?.focus();
-    });
-    tryAgain.hidden = !state.correct;
     const next = action(active === questions.length ? (questionReturn ? "Return to question" : "Return to B4 revision") : active === steps.length ? "Continue: Further practice" : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
       else if (questionReturn) returnToBank();
       else location.href = "/gcse/#topic-" + code.toLowerCase();
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
-    nextActions.append(tryAgain, next);
+    nextActions.append(next);
     if (active === steps.length) {
       const revision = questionReturn ? action("Return to question", returnToBank) : el("a", "Return to B4 revision", "school-secondary");
       if (!questionReturn) revision.href = "/gcse/#topic-" + code.toLowerCase();
@@ -405,7 +397,6 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
         check.hidden = true;
         hint.hidden = true;
         help.hidden = true;
-        tryAgain.hidden = false;
         next.hidden = false;
       } else {
         state.wrong = true;

@@ -28,7 +28,7 @@ export async function checkChallenge(lesson, legacySlug) {
           await page.locator(`input[name="osmosis-answer"][value="${wrong}"]`).check();
           await page.locator('.osm-task button[type="submit"]').click();
           assert.equal(await page.locator('.osm-feedback').getAttribute('data-outcome'), 'retry');
-          await page.getByRole('button', {name:'Try again'}).click();
+          
           await page.locator(`input[name="osmosis-answer"][value="${task.answer}"]`).check();
         } else await page.locator('#osmosis-answer').fill(task.kind === 'number' ? String(task.answer) : 'My response.');
         await page.locator('.osm-task button[type="submit"]').click();
