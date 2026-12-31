@@ -785,6 +785,7 @@ jobs:
       - name: Test OCR biological molecule working copies
         run: |
           node scripts/check-ocr-chromatography-browser.mjs
+          node scripts/check-ocr-lesson-checks.mjs
           node scripts/check-ocr-chromatography-revise-bank.mjs
           node scripts/check-ocr-proteins-browser.mjs
           node scripts/check-ocr-proteins-revise-bank.mjs

@@ -117,6 +117,20 @@
     }
   }
 
+  /* A photograph for the first screen of a lesson that opens with a question. */
+  const OPENING = {
+    '/ocr-biology-a/module2/specialised-cells/': ['/assets/catchup-photos/blood-film-neutrophil.webp', 300, 300, 'A stained blood smear. One cell has a dark purple nucleus with several lobes. The pink cells around it have no nucleus.', 'A neutrophil among erythrocytes. The two types of cell have different structures and different functions.', 'Photograph: <a href="https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg">Echinaceapallida</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped'],
+    '/ocr-biology-a/module2/cell-differentiation/': ['/assets/own-photos/plant-stem-tissues-low-power.webp', 720, 754, 'A section of a plant stem. Large, thin-walled cells surround several round bundles of smaller cells with thick, red-stained walls.', 'Different types of cell in a plant stem. They all developed from meristem cells.', '<a href="/terms/">Author\u2019s own work</a>'],
+  }[page];
+  let opening = null;
+  if (OPENING && lesson) {
+    const [src, width, height, alt, caption, credit] = OPENING;
+    opening = document.createElement('figure');
+    opening.className = 'ocr-opening';
+    opening.innerHTML = '<img src="' + src + '" width="' + width + '" height="' + height + '" alt="' + alt + '"><figcaption>' + caption + ' <span>' + credit + '</span></figcaption>';
+    lesson.before(opening);
+  }
+
   const onLearn = () => main.querySelector('[data-route="learn"]')?.getAttribute('aria-pressed') !== 'false';
   const open = (details, title) => {
     const section = document.createElement('section');
@@ -185,6 +199,7 @@
 
   const tidy = () => {
     if (takeHome) takeHome.hidden = !onLearn();
+    if (opening) opening.hidden = !onLearn();
     after.hidden = !onLearn();
     /* AQA lessons show exam guidance open, on Learn only. */
     [...main.querySelectorAll('details')].filter(d => d.querySelector(':scope > summary')?.textContent.trim() === 'Exam reminder')
@@ -192,8 +207,21 @@
     main.querySelectorAll('.ocr-guidance').forEach(section => { section.hidden = !onLearn(); });
     if (!lesson) return;
     if (!onLearn() || !plain(lesson)) return;
-    keepUntaught();
+    const carded = lesson.querySelector('.ocr-sections');
+    /* A lesson with question cards teaches first, so its messages come once, after the last question and before the return to the opening one.
+       It says everything in its sections: nothing is added from the old review box. */
+    if (carded) {
+      const back = lesson.querySelector('.ocr-return');
+      if (takeHome && back && back.previousElementSibling !== takeHome) back.before(takeHome);
+      else if (takeHome && !back && lesson.nextElementSibling !== takeHome) lesson.after(takeHome);
+    }
+    if (!carded) keepUntaught();
     if (ideas) ideas.hidden = false;
+    /* Step-by-step lessons: the messages come last, after the steps and the key ideas. */
+    if (!carded && takeHome) {
+      const last = review || lesson;
+      if (last.nextElementSibling !== takeHome) last.after(takeHome);
+    }
     /* Practice and pilot tasks carry their own animations. */
     (lesson.querySelector('.osm-task form') ? [] : ANIMATIONS).forEach(([name, before]) => {
       if (lesson.querySelector('lesson-animation[resource="' + name + '"]')) return;
