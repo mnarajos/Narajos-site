@@ -100,24 +100,24 @@
       ] },
     { k: "f173/3.3.2.gcms", p: "a3", t: "How do GC, LC and mass spectrometry identify substances?",
       g: "Explain the principle of each technique, why they are combined, and which samples each suits.",
-      h: ["Chromatography separates; mass spectrometry identifies by mass.", "GC suits substances that can be turned into a gas; LC suits those that cannot.", "Combined, they identify and measure each substance in a mixture."],
+      h: ["A column separates components. A mass spectrum provides evidence of identity.", "GC suits substances that can be turned into a gas; LC suits those that cannot.", "Compare retention times and spectra with references. Use calibration to estimate concentration."],
       s: [
         ["i", "separate", "Separating with GC and LC", [
-          "In gas chromatography (GC) the sample is heated until it is a gas, and a carrier gas moves it through a long, thin column. In liquid chromatography (LC) a liquid carries the sample through a packed column. In both, substances that are held more strongly in the column take longer to come out, so each has its own retention time.",
+          "In gas chromatography (GC) the sample is heated until it is a gas, and a carrier gas moves it through a long, thin column. In liquid chromatography (LC) a liquid carries the sample through a packed column. In both, substances that are held more strongly in the column take longer to come out, so they may reach the detector at different times. Retention time is the interval from injection to detection of a peak. Different substances can have similar retention times.",
           "GC suits small molecules that turn into a gas without breaking down, such as alcohol in blood. LC suits larger molecules or those damaged by heat, such as many drugs, vitamins and proteins."]],
         ["c", "choose", "Which technique suits a large molecule that is destroyed by heating?", "Liquid chromatography.",
           [["Gas chromatography.", "GC heats the sample until it is a gas."], ["A flame test.", "A flame test is for some metal ions."], ["Blood typing.", "Blood typing finds a blood group."]],
           "LC does not need the sample to be turned into a gas.", "Which technique avoids strong heating?"],
         ["i", "identify", "Identifying with mass spectrometry", [
-          "A mass spectrometer (MS) turns molecules into ions and sorts them by mass. The pattern of masses is like a fingerprint that identifies the substance, and the size of the signal shows how much is present. It is extremely sensitive.",
-          "The techniques are often combined, as GC-MS or LC-MS. Chromatography first separates the mixture, and the mass spectrometer then identifies and measures each substance as it leaves the column. This is used to test for drugs and to screen newborn babies for some disorders. The equipment is expensive and needs trained staff."],
-          [F(bank + "gc-ms-separate-then-identify.svg", 380, 288, "A sample is injected into a stream of carrier gas, which carries it through a coiled, heated column. The substances in the sample leave the column one after another and enter a mass spectrometer, which gives a pattern of masses shown as bars of different heights.", "GC-MS: the column separates the substances, then the mass spectrometer identifies each one.")]],
+          "A mass spectrometer measures ions according to mass-to-charge ratio (m/z). Compare the positions and relative heights of spectral peaks with a reference to help identify a substance.",
+          "The techniques are often combined, as GC-MS or LC-MS. For example, two references might both leave a column at 4 minutes. If their mass spectra differ, the spectrum recorded at 4 minutes can help distinguish them. This is used to test for drugs and to screen newborn babies for some disorders. Compare peak areas for the same substance with standards run under the same conditions. A larger area usually indicates more of that substance within the calibrated range."],
+          [F(bank + "gc-ms-separate-then-identify.svg", 380, 288, "A sample is injected into a stream of carrier gas, which carries it through a coiled, heated column. The substances in the sample leave the column one after another and enter a mass spectrometer, which gives a pattern of masses shown as bars of different heights.", "GC-MS: the column separates components; the detector records a spectrum as they emerge.")]],
         ["c", "combine", "Why is chromatography combined with mass spectrometry?", "One separates, the other identifies.",
-          [["Both only separate mixtures.", "Mass spectrometry identifies substances by mass."], ["It makes the equipment cheaper.", "Combined instruments are expensive."], ["Neither works on its own.", "Each works alone, but together they give more information."]],
-          "Separation first means that each substance reaches the mass spectrometer on its own.", "What does each technique do best?"],
+          [["Both only separate mixtures.", "Mass spectra provide evidence of identity."], ["It makes the equipment cheaper.", "Combined instruments are expensive."], ["Neither works on its own.", "Each works alone, but together they give more information."]],
+          "Separating components helps the instrument record a spectrum for each peak. Overlapping peaks can give mixed signals.", "What does each technique do best?"],
         ["w", "gcms-written", "A laboratory must find out which drugs are in a blood sample and how much of each. Explain why LC-MS is suitable.",
-          ["LC separates the substances in the mixture.", "MS identifies each one from its pattern of masses.", "The size of the signal shows the amount, and the method is very sensitive."],
-          "LC separates the drugs in the mixture. The mass spectrometer identifies each one from its pattern of masses, and the size of the signal shows how much is present. The method is sensitive enough to detect small amounts.", "Separate, identify, then measure."]
+          ["LC separates the substances in the mixture.", "A reference spectrum helps identify the substance in a peak.", "A calibrated peak area can indicate how much of that substance is present."],
+          "LC separates the drugs in the mixture. Compare each peak’s spectrum with a reference. Use a calibration for that drug to estimate its concentration from peak area. The method is sensitive enough to detect small amounts.", "Separate, identify, then measure."]
       ] },
     /* General investigation skills from F173 topic areas 4 and 5. These teach the meaning of terms with examples unrelated to
        the assessed task. They do not show how to plan, conclude or evaluate the assessed investigation, which stays excluded. */
@@ -374,7 +374,7 @@
           "In the UK, the Human Fertilisation and Embryology Authority (HFEA) licenses and inspects fertility clinics, sets rules such as limits on the number of embryos transferred, and publishes each clinic's success rates so that patients can compare them. NICE recommends which treatments should be offered, and the local integrated care board (ICB) decides how many NHS cycles are funded.",
           "The law requires written consent for the use and storage of eggs, sperm and embryos. Ethical questions include what happens to unused embryos, and the right of people born from donated eggs or sperm to find out who the donor was."]],
         ["c", "hfea", "Which body licenses and inspects UK fertility clinics?", "The HFEA.",
-          [["NICE.", "NICE publishes guidance on treatments."], ["The ICB.", "The ICB decides local NHS funding."], ["The GP surgery.", "A GP refers patients but does not license clinics."]],
+          [["NICE.", "NICE publishes guidance on treatments."], ["The integrated care board (ICB).", "In England, the board makes local NHS funding decisions."], ["The GP surgery.", "A GP refers patients but does not license clinics."]],
           "The HFEA is the regulator for fertility treatment and embryo research.", "Which body's name includes fertilisation and embryology?"],
         ["w", "success-rates", "Explain how published HFEA success rates help a couple who are choosing a clinic.",
           ["They can compare clinics using the same measure.", "They can look at rates for people of a similar age or treatment.", "So their choice is informed, though a rate is an average and not a promise."],
