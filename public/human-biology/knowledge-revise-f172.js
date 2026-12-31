@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
     ...(["a2-disorder-class", "a2-xlinked-dominant"].includes(id) ? {catchup: "2.3.1.pedigrees"} : {}),
+    ...(source.startsWith("f172/2.2.2.acquired#") ? {catchup: "2.2.2.acquired"} : {}),
     ...(source.startsWith("f172/1.3.1.evolution#") ? {catchup: "1.3.1.evolution"} : {}),
     samAligned: false, knowledgeOnly: true
   });
@@ -738,6 +739,94 @@
     markNotes: [{accept:["similar transcript levels do not show that the proteins function equally well"],notEnough:["the tissues are similar"]},{accept:["compare product formed in the same time by equivalent samples"],notEnough:["repeat the mRNA measurement"]}],
     model: "The expression test shows similar amounts of the enzyme’s mRNA. It does not measure what the enzyme does. A biochemical test could compare how much product equivalent samples form in the same time under the same conditions.",
     explain: "Select the measurement that answers the question about function.", misconception: "An expression result alone cannot establish enzyme activity.", hintCue: "Which result measures a transcript, and which would measure the enzyme’s action?" });
+  X("acquired-mutagen-term", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "What term describes an agent that increases the rate of mutation?",
+    accepted: ["mutagen", "a mutagen", "mutagenic agent"],
+    model: "Mutagen.",
+    explain: "A mutagen increases the chance of a change in DNA. Examples include UV radiation and some chemicals in tobacco smoke.",
+    misconception: "A mutation is the DNA change itself.",
+    hintCue: "Give the term for the agent."
+  });
+  X("acquired-lineage", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Explain why a DNA change first found in one skin cell can later appear in a patch of skin but remain absent from the person’s eggs or sperm.",
+    markPoints: ["The skin cell copies its DNA before division, passing the change to daughter cells.", "The patch can grow from that cell; skin cells do not produce gametes."],
+    markNotes: [
+      {accept: ["Copies of the altered sequence can enter daughter skin cells during mitosis."], notEnough: ["It spreads around the body. Describe transmission through cell division."]},
+      {accept: ["A patch can descend from the changed cell, whereas eggs and sperm arise from a different cell lineage."], notEnough: ["Every cell now has the change. Trace which cells descend from the original one."]}
+    ],
+    model: "Descendants of the changed cell carry copies of its DNA. They form part of the skin. Eggs and sperm come from a different cell lineage.",
+    explain: "Where a change first occurs determines which cells can inherit it.",
+    misconception: "A larger patch does not mean the DNA change spreads to unrelated cells.",
+    hintCue: "Which cells descend from the original skin cell?"
+  });
+  X("acquired-new-gamete", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A DNA change first appears in an egg and is present in the child formed from it. Explain how the child can carry the change even though neither parent shows the characteristic.",
+    markPoints: ["The egg contributes the changed DNA at fertilisation.", "The child’s cells copy it as they divide; the parent need not show an effect from a change confined to an egg."],
+    markNotes: [
+      {accept: ["The altered allele enters the fertilised egg through the egg cell."], notEnough: ["The parent must show the characteristic."]},
+      {accept: ["Subsequent divisions copy the sequence into the child’s cells; a change confined to an egg need not affect the parent’s body."], notEnough: ["The child acquired it after birth. The change was already in the egg."]}
+    ],
+    model: "The egg carried the change into the fertilised egg. It could therefore be copied throughout development even though it had no visible effect in the parent.",
+    explain: "Distinguish when a change arose from how it reached the child.",
+    misconception: "An affected parent is not required for a new change in a gamete.",
+    hintCue: "Which cell provided the child’s first copy?"
+  });
+  X("acquired-copy-error", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "No unusual exposure is recorded for a person with a newly acquired mutation. Explain one way the mutation could have arisen.",
+    markPoints: ["An error can occur by chance when DNA is copied.", "If the error persists, a daughter cell can receive a changed DNA sequence."],
+    markNotes: [
+      {accept: ["A copying error may occur during DNA replication without an unusual exposure."], notEnough: ["It happened randomly. Give a biological event that could alter the sequence."]},
+      {accept: ["An uncorrected change can be copied into a daughter cell."], notEnough: ["All copying errors become lasting mutations. Some are repaired."]}
+    ],
+    model: "DNA copying can occasionally introduce an error. An error that escapes correction can remain in the copied DNA.",
+    explain: "A mutagen increases risk; an external exposure is not required for every mutation.",
+    misconception: "Lack of a recorded exposure does not establish inheritance.",
+    hintCue: "What must happen to DNA before a cell divides?"
+  });
+  X("acquired-exposure", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two people have similar exposure to UV light. Only one has a detected mutation in the skin sample tested. Explain why these observations can be consistent with UV increasing risk.",
+    markPoints: ["UV can damage DNA and increase the chance of a lasting change.", "Damage can be repaired, or the sampled cells may differ; exposure does not guarantee the same mutation."],
+    markNotes: [
+      {accept: ["UV can damage DNA, increasing the probability of a lasting sequence change."], notEnough: ["Similar exposure must cause identical mutations."]},
+      {accept: ["Repair can prevent a lasting change, and a sample represents only the cells tested."], notEnough: ["No mutation detected means UV cannot increase risk."]}
+    ],
+    model: "UV can damage DNA. Some damage is repaired, so similar exposure need not leave the same changes in the sampled cells.",
+    explain: "A risk factor changes probability. One comparison cannot establish the cause of an individual mutation.",
+    misconception: "One negative sample does not show that UV cannot damage DNA.",
+    hintCue: "Is DNA damage always permanent?"
+  });
+  X("acquired-expression", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A protein carries glucose into cells. Each carrier works normally, but cells with a mutation take up less glucose under the same conditions. Explain how reduced expression of the carrier gene could account for this.",
+    markPoints: ["Reduced expression can result in fewer carrier proteins.", "With fewer carriers, less glucose can enter in a given time even when each carrier works normally."],
+    markNotes: [
+      {accept: ["Less gene expression can mean fewer copies of the carrier protein are made."], notEnough: ["Each carrier moves glucose more slowly. Its function is stated to be normal."]},
+      {accept: ["With fewer carriers available, the cells can transport less glucose in the same time."], notEnough: ["Less glucose enters. Link the lower uptake to carrier number."]}
+    ],
+    model: "The cells make fewer carriers. Fewer glucose molecules can be transported per minute even though each carrier still works.",
+    explain: "Link the amount of protein to total activity and then to the observable characteristic.",
+    misconception: "The evidence gives no reason to assume the carrier has a different shape.",
+    hintCue: "How many carriers are available to transport glucose?"
+  });
+  X("acquired-no-effect", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A DNA change is confirmed in a cell. The amount and activity of an enzyme are unchanged. Explain why the cell may still show the usual characteristic.",
+    markPoints: ["A change in DNA need not alter the amount or function of the relevant protein.", "The enzyme can therefore support its usual reaction and the characteristic can remain unchanged."],
+    markNotes: [
+      {accept: ["The altered DNA may still produce the same amount of functional enzyme."], notEnough: ["No mutation happened. The DNA change was confirmed."]},
+      {accept: ["Unchanged enzyme activity can sustain the same reaction and observable characteristic."], notEnough: ["There is no effect. Connect the protein to the characteristic."]}
+    ],
+    model: "A sequence change can leave enzyme function and expression unaffected. The cell can still make the usual amount of product.",
+    explain: "Use the protein evidence when predicting an observable effect.",
+    misconception: "An unchanged characteristic does not disprove a measured DNA change.",
+    hintCue: "What does the evidence say about the enzyme?"
+  });
+
   S("a3-biochemical-test", "3.1.2", "core", "produce", "f172/a3#kinds", "C:M R:M A:M S:M",
     "Which type of genetic test measures the activity of an enzyme made by a gene?",
     [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],
