@@ -65,7 +65,7 @@
       ],
       revision: 1,
       explain: [
-        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). They compare earlier exposures. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
+        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). Choose controls without using exposure as a selection rule. Controls can have been exposed too. Compare the earlier exposures of both groups. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
         "In a cohort study, researchers identify a group and compare outcomes according to exposure. For example, they can recruit adults without the condition, record their exposure and see who develops the condition over the same follow-up period. With complete follow-up, the number of new cases divided by the number initially at risk gives a risk for each group. Long follow-up costs time and people may leave the study.",
         "In a randomised controlled trial, chance determines which intervention a participant is offered. Random allocation helps balance other influences between groups. An intervention must be ethically acceptable. Researchers could randomly offer two acceptable forms of support, but could not deliberately assign a harmful exposure."
       ]
