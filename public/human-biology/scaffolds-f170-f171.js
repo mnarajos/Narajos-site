@@ -2,6 +2,7 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "lp-f170-mitosis-photo-evidence":{"frame":["The stage is …","In the middle cell I can see …","This fits the stage because …"],"hints":["Where are the chromosomes relative to the centre of the middle cell?"]},
  "lp-f170-red-cell-cycle":{"frame":["An early erythroblast can …","During maturation …","This means the mature erythrocyte cannot …"],"hints":["Think about what changes in the cell as it matures."]},
  "lp-f170-meiosis-dna-count":{"frame":["After meiosis I, each chromosome …","That gives … DNA molecules.","In meiosis II …"],"hints":["Which structures stay together at the first division and separate at the second?"]},
  "f170-inherit-carrier-cross":{"frame": ["The father's gametes are … and …; the mother's gametes are all …", "The offspring genotypes are …", "The chance of cystic fibrosis is …, because only … children have it."], "hints": ["Draw a square with the father's gametes along the top and the mother's down the side."]},
