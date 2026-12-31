@@ -628,7 +628,7 @@ var reviewed={
  "lp-f170-alveoli-fluid":["Oxygen moves","Less blood f","The trachea "],
  "lp-f170-alveolus-difference":["The wall of ","The alveolus","The red bloo"],
  "lp-f170-fibrocytes-lost":["Forming the ","Bringing whi","Removing the"],
- "lp-f170-hepatic-artery-blocked":["They receive","They cannot ","They have too m"],
+ "lp-f170-hepatic-artery-blocked":["They receive no glucose","They cannot ","They have too m"],
  "lp-f170-liver-after-meal":["The liver ch","The liver se"],
  "lp-f170-liver-ammonia":["Glycogen","Bile","Insulin"],
  "lp-f170-muscle-organ":["It is larger","It is made o","It can be se"],
