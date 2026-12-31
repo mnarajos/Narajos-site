@@ -116,3 +116,5 @@ The owner chose to add the two examined Human Biology units, F170 and F171, so t
 ## Step by step on a phone (31 December 2026)
 
 Walking the Year 11 sets at 390 px found two faults, both fixed: an equation written in words (density, efficiency, percentage change) ran off the right of the board, and the board was headed "MWB quiz" during Step by step. `check-focused-progression.mjs` covers both.
+
+On the board, a question that opens with an equation shows it on its own line with no full stop, then a gap, then the words (owner, 31 December).

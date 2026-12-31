@@ -169,6 +169,8 @@ try{
  await ph.evaluate(()=>{sugg=sugg.filter(q=>q.q.startsWith('Efficiency'));render();});await ph.click('#start');
  assert.match(await ph.locator('#where').textContent(),/^Step by step · Question 1 of 1$/);
  assert(await ph.evaluate(()=>[...document.querySelectorAll('#sbody .frac')].every(e=>e.getBoundingClientRect().right<=innerWidth)));
+ // The equation has its own line, with no full stop after it, and the words follow underneath.
+ assert(await ph.evaluate(()=>{const e=document.querySelector('#sbody .bigq .eqline');return !!e&&!e.textContent.trim().endsWith('.')&&getComputedStyle(e).display==='block'&&document.querySelector('#sbody .bigq').textContent.includes('A motor');}));
  await phone.close();
  await page.hover('#copyms');assert.equal(await page.locator('#tip').textContent(),'Copy mark scheme');
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));

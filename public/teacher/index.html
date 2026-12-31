@@ -157,6 +157,7 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .tag.how{font-size:clamp(.95rem,1.7vw,1.5rem);color:inherit;text-transform:none;letter-spacing:0}
 .bigans .anyof{display:block;font-size:.6em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .eqn{white-space:nowrap}
+.eqline{display:block;margin-bottom:.8em}
 /* on a phone a long equation in words wraps inside the fraction instead of running off the screen */
 @media (max-width:600px){.eqn{white-space:normal}}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .12em}.frac span:first-child{border-bottom:.07em solid currentColor;padding:0 .25em .05em}.frac span:last-child{padding:.05em .25em 0}
 .bigans .why{display:block;font-size:.62em;color:var(--muted);margin-top:1vh}
@@ -3742,8 +3743,13 @@ function howFor(q){
   const n=a.split(/\s+/).length;
   return n===1?"Write one word.":n<=5?"Write a few words.":"Write one sentence.";
 }
+// A question that opens with an equation puts it on its own line, without a full stop, with a gap before the words.
+function questionHTML(t){
+  const m=t.match(/^(?!For )([^?!:,]*?[=→][^?!:]*?)\.\s+(?=[A-Z0-9])([\s\S]+)$/);
+  return m?`<span class="eqline">${mathHTML(esc(m[1]))}</span>${mathHTML(esc(m[2]))}`:mathHTML(esc(t));
+}
 function qHTML(q){
-  return `<div class="bigq">${mathHTML(esc(q.q))}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
+  return `<div class="bigq">${questionHTML(q.q)}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
 }
 // An answer with several points (joined by "; ") goes on the board as a list, never a paragraph:
 // numbered in Step by step, where each part is a line of working or a stage of a method; bullet points otherwise.
