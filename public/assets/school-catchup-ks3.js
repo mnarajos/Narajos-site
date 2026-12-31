@@ -5,6 +5,7 @@ import { addPracticeAnswer } from "./school-catchup-writing.js";
 import { withKS3Scaffolds, ks3FollowUps } from "./school-catchup-ks3-scaffolds.js";
 import { curriculum, extraChecks } from "./ks3-lessons.js";
 import { inlineHints, newReviseQuestions as N } from "./ks3-practice-data.js";
+import { moreReviseQuestions } from "./ks3-revise-more.js";
 import { ks3StepVisuals } from "./ks3-step-visuals.js";
 
 const withClue = (clue, item) => ({...item, clue});
@@ -469,7 +470,7 @@ function reviseSteps(id, steps, item) {
     photosynthesis: () => [extra(id), N.photosynthesis, last],
     metals: () => [extra(id), steps[1], steps[2]]
   };
-  return sets[id] ? sets[id]() : steps;
+  return [...(sets[id] ? sets[id]() : steps), ...(moreReviseQuestions[id] || [])];
 }
 
 // Show the authored worked examples in Learn, directly before the check they
