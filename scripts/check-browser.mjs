@@ -1127,7 +1127,9 @@ try{
  assert.deepEqual(mutants,[[false,true],[true,true],[false,false]],"Each repressor must give the expected transcription without and with lactose");
  // The kidney and ADH (AQA 3.6.4.3, OCR A 5.1.2(c), (d)): the steps, the close-ups by keyboard, and what each model must show.
  await navPage.goto(base+"/teaching/simulations/kidney/");
- for(let i=0;i<4;i++) await navPage.locator("#n-next").click();
+ await navPage.locator("#n-next").click();
+ for(let i=0;i<2;i++) await navPage.locator("#stage .part").last().press("Enter");
+ for(let i=0;i<3;i++) await navPage.locator("#n-next").click();
  assert.match(await navPage.locator("#n-msg").innerText(),/proximal convoluted tubule/);
  await navPage.locator('#stage .part[data-part="loop"]').press("Enter");assert.match(await navPage.locator("#n-count").innerText(),/Loop of Henle: step 1 of 4/);
  const kidney=await navPage.evaluate(()=>{const run=(k,step,set)=>{open(k,step);set();render();for(let i=0;i<6000;i++)SC[k].step();return D;},r={};
