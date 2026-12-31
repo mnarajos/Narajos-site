@@ -610,6 +610,13 @@
     type: "number", stem: "A thermometer reads 22.4 °C in a reference bath at 22.0 °C. It has the same offset in a sample and displays 25.1 °C. Calculate the corrected sample temperature.",
     correct: 24.7, tolerance: 0.001, answerUnit: "°C", model: "24.7 °C.",
     explain: "The thermometer reads 0.4 °C high. Subtract 0.4 from 25.1 to obtain 24.7 °C.", misconception: "Adding the offset would increase the original error.", hintCue: "Decide which reading is higher in the reference bath." });
+  X("errors-dye-plot", "5.1.2", "apply", "transfer", "f173/5.1.errors#pattern", "C:M R:M A:M S:M", {
+    type: "number", stem: "A technician plots absorbance against dye concentration. At which concentration does the reading depart from the trend of the other standards?",
+    figure: {src: "/human-biology/f173-dye-standards.svg", width: 360, height: 236,
+      alt: "Dye concentration (mg/L) and absorbance: 1, 0.10; 2, 0.20; 3, 0.30; 4, 0.15; 5, 0.50."},
+    correct: 4, tolerance: 0, answerUnit: "mg/L", model: "4 mg/L.",
+    explain: "The other four points rise by 0.10 absorbance per 1 mg/L. At 4 mg/L the absorbance is 0.15, well below the expected 0.40. Keep the result and investigate the difference.",
+    misconception: "The highest absorbance fits the trend. An extreme value can still follow the pattern.", hintCue: "Compare each point with the line suggested by the others. Which axis gives concentration?" });
   X("errors-unexplained", "5.1.2", "apply", "transfer", "f173/5.1.errors#errors", "C:M R:M A:M S:M", {
     type: "written", stem: "One of five readings is unexpectedly low. The notebook records no problem. Describe the checks the technician should make before deciding whether to exclude it.",
     markPoints: ["Keep the original result and check the record, equipment or procedure for a possible cause.", "Repeat under comparable conditions if possible. Any exclusion needs a reason beyond the result looking unusual."],

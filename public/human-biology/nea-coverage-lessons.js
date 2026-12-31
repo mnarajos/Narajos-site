@@ -168,6 +168,10 @@
         ["i", "errors", "Anomalies and two kinds of error", [
           "Raw data are processed so that patterns can be seen, for example by calculating a mean or plotting a graph. An anomalous result is one that does not fit the pattern of the others. Keep the original reading, check the method and repeat if possible. For example, if liquid spilled during one measurement, record the spill and explain why that value is unsuitable for the mean.",
           "Random error makes readings scatter unpredictably. The mean of independent repeats can reduce its effect. A systematic error shifts every reading in the same direction, for example a balance that was not set to zero. Taking more repeats cannot correct that offset. Check against a reference and correct the cause before measuring again."]],
+        ["i", "pattern", "Which reading needs checking?", [
+          "In this table the middle reading breaks the steady rise. At 4 minutes the temperature is 19 °C, then it rises to 28 °C at 6 minutes. On a graph the same reading would sit below the pattern of nearby points.",
+          "Keep the reading. Check the time and temperature against the original record before deciding whether to repeat the measurement."], null,
+          { caption: "Temperature of water during steady heating", head: ["Time (min)", "Temperature (°C)"], rows: [["0", "22"], ["2", "24"], ["4", "19"], ["6", "28"], ["8", "30"]] }],
         ["c", "anomaly", "Three titres are 12.4, 12.5 and 15.9 cm³. What should be done with 15.9?", "Treat it as anomalous and repeat.",
           [["Include it in the mean as usual.", "Check the unexpected reading before deciding how to use it."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
           "Keep 15.9 in the table. Check the method and repeat the titration before deciding which readings to use.", "Which reading does not fit?"],
