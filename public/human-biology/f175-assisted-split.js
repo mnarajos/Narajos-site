@@ -19,10 +19,10 @@
   all.splice(all.indexOf(compare) + 1, 0,
     { type: "input", key: "rules", heading: "Success rates and regulation", paragraphs: paragraphs.slice(1) });
   L["f175/a4.compare"] = lesson("Compare IUI, IVF and ICSI, and describe how treatment is regulated.",
-    ["In IUI, sperm are placed in the uterus. Fertilisation still happens in an oviduct.", "In IVF and ICSI, fertilisation happens outside the body.", "The HFEA licenses clinics in the UK, and written consent is needed."],
+    ["In IUI, sperm are placed in the uterus. Fertilisation can then occur in an oviduct.", "In IVF and ICSI, fertilisation happens outside the body.", "The HFEA licenses clinics in the UK, and written consent is needed."],
     take(["input:compare", "ask:x-iui", "input:rules", "ask:x-denominator"]).concat(write("compare-write",
-      "Describe one similarity and one difference between IVF and ICSI.",
-      ["Similarity: in both, fertilisation happens outside the body.", "Difference: in IVF, sperm are mixed with oocytes. In ICSI, one sperm is injected into an oocyte."],
+      "Describe one similarity and one difference between conventional IVF and IVF with ICSI.",
+      ["Similarity: in both, fertilisation happens outside the body.", "Difference: in conventional IVF, sperm are mixed with oocytes. In ICSI, one sperm is injected into an oocyte."],
       "Both take place outside the body, but the sperm reaches the oocyte in a different way.",
       "Where does fertilisation happen? How does the sperm get in?",
       "Read the section that compares the three methods.")));
