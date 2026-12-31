@@ -159,14 +159,14 @@
     const l = lesson(key, "How does a colorimeter find a concentration?",
       "Explain blanks, wavelength choice, serial dilution and calibration curves, and read a concentration from one.",
       ["A colorimeter shines light of one chosen wavelength through a coloured solution in a cuvette and measures how much is absorbed. A deeper colour absorbs more, so the absorbance is higher. The wavelength is chosen as the one the solution absorbs most, which is usually a colour opposite its own: a red solution absorbs blue-green light best.",
-       "A blank contains everything except the coloured substance and sets the instrument to zero. Standards of known concentration are made by serial dilution, and their absorbances are plotted as a calibration curve. The absorbance of the unknown is read across to the curve, then down to its concentration."],
+       "A blank contains everything except the coloured substance and sets the instrument to zero. Standards of known concentration are made by serial dilution, and their absorbances are plotted as a calibration curve. Read across from the unknown absorbance to the curve, then down to the concentration axis. If a sample was diluted from 1 mL to 4 mL, multiply the concentration read from the curve by four to recover its original concentration."],
       ["Choose the wavelength that the solution absorbs most; zero the instrument with a blank.",
        "Make standards by serial dilution and plot absorbance against concentration to give a calibration curve.",
-       "Read the unknown's absorbance on the curve to find its concentration. Very high readings are unreliable, so dilute."]);
+       "Read the unknown's absorbance on the curve to find its concentration. If a reading exceeds the highest standard, dilute by a known factor and measure again."]);
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "how", heading: "Absorbance, blanks and wavelength", paragraphs: [l.explain[0],
-        "Handle the cuvette by its frosted sides, wipe the clear sides and keep the same orientation each time. Bubbles, fingerprints and cloudy samples all change the reading."],
+        "Handle the cuvette by its frosted sides, wipe the clear sides and keep the same orientation each time. Fingerprints and suspended particles can reduce the light reaching the detector. The apparent absorbance can rise even when the dye concentration stays the same."],
         photos: () => [meade("colorimeter-reading-green-sample.webp", 960, 720,
           "A green liquid in a clear tube stands in the well of a white colorimeter with a digital display. Beside it is a digital stop-clock.",
           "A coloured sample in a colorimeter. The display shows the absorbance reading.")] },

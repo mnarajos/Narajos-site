@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f173/3.5.2.colorimetry#") ? {catchup: "3.5.2.colorimetry"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -340,6 +341,37 @@
      ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
      ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
     "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
+  X("colour-blank", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#how", "C:M R:L A:M S:M", {
+    type: "written", stem: "A reagent has a pale colour before the substance being measured is added. Describe a suitable blank and explain why water alone is unsuitable.",
+    markPoints: ["Use the solvent and reagent in the same proportions, leaving out the substance being measured.", "This accounts for light absorbed by the reagent. Water alone would leave that absorbance in the sample reading."],
+    markNotes: [{"accept": ["reagent blank without analyte"], "notEnough": ["water only"]}, {"accept": ["corrects for background absorption"], "notEnough": ["sets the machine without explaining what is corrected"]}],
+    model: "Use the same solvent and reagent as in the sample, without the substance being measured. The reagent itself absorbs light, so zeroing with water alone would leave its contribution in the reading.",
+    explain: "The blank should match the background in the sample.", misconception: "A blank can contain a coloured reagent.", hintCue: "What absorbs light before the test substance is added?" });
+  X("colour-smudge", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M", {
+    type: "written", stem: "A fingerprint on the clear side of a cuvette blocks some of the light. Explain how this affects the apparent absorbance of the sample.",
+    markPoints: ["Less light reaches the detector.", "The instrument records a higher absorbance although the sample concentration is unchanged."],
+    markNotes: [{"accept": ["transmission falls"], "notEnough": ["the solution gets darker"]}, {"accept": ["reading rises although the amount of dye stays the same"], "notEnough": ["the fingerprint increases dye concentration"]}],
+    model: "Less light reaches the detector, so the apparent absorbance rises. The fingerprint has changed the light reaching the detector without changing the sample.",
+    explain: "Wiping the clear faces helps the reading reflect the solution.", misconception: "Less transmitted light means higher apparent absorbance.", hintCue: "What does the detector receive?" });
+  X("colour-beyond-standards", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
+    type: "written", stem: "The highest standard has absorbance 0.65. An unknown reads 0.91. Explain how to obtain a concentration supported by the calibration data.",
+    markPoints: ["Dilute the unknown by a known factor and measure again until the reading lies within the standard range.", "Read the diluted concentration from the curve and multiply by the total dilution factor."],
+    markNotes: [{"accept": ["make a measured dilution that reads between the standards"], "notEnough": ["add an unknown volume of water"]}, {"accept": ["scale the result back to the original concentration"], "notEnough": ["report the diluted result as the original"]}],
+    model: "Dilute the sample by a known factor and measure it again. Once the reading is within the calibrated range, read off the concentration and multiply by the dilution factor.",
+    explain: "The standards give no evidence that the curve continues in the same way above 0.65.", misconception: "Extending the line assumes its shape beyond the measured standards.", hintCue: "How could you bring the unknown into the measured range?" });
+  X("colour-original", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
+    type: "number", stem: "A 2 mL sample is diluted to a total volume of 10 mL. The calibration curve gives 7 mg/L for the diluted sample. Calculate the original concentration in mg/L.",
+    correct: 35, tolerance: 0, answerUnit: "mg/L", model: "35 mg/L", explain: "The total volume is five times the sample volume. The original concentration was 5 × 7 = 35 mg/L.",
+    misconception: "Use the total volume of 10 mL to find the factor.", hintCue: "How many times does the original volume fit into the final volume?" });
+  X("colour-filter", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#how", "C:L R:M A:L S:L", {
+    type: "number", stem: "Absorbance is 0.18 at 450 nm, 0.62 at 520 nm and 0.09 at 630 nm. Which wavelength gives the strongest absorption?",
+    correct: 520, tolerance: 0, answerUnit: "nm", model: "520 nm", explain: "The largest absorbance is 0.62. It was measured at 520 nm.", misconception: "The largest wavelength need not give the largest absorbance.", hintCue: "Compare the absorbances first." });
+  X("colour-cloudy", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two samples contain the same dye. One is clear and the other contains suspended particles. Explain why a higher absorbance reading for the cloudy sample cannot establish that it contains more dye.",
+    markPoints: ["Particles can scatter light away from the detector.", "The reading can therefore rise even if the dye concentration is unchanged."],
+    markNotes: [{"accept": ["scattering reduces transmitted light"], "notEnough": ["the solution is cloudy without saying how that matters"]}, {"accept": ["the higher reading may reflect particles rather than extra dye"], "notEnough": ["the higher reading proves there is more dye"]}],
+    model: "Particles can scatter light away from the detector. The instrument then records less transmitted light, which can mimic the effect of a higher dye concentration.",
+    explain: "A comparison with clear standards assumes the loss of light is due to the dye.", misconception: "A colorimeter cannot tell why less light reached its detector.", hintCue: "What else in the cloudy sample can affect the light?" });
   S("a3-colorimeter-wavelength", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#how", "C:M R:M A:H S:M",
     "A red solution is measured in a colorimeter. Which light should be chosen?",
     [["Blue-green, which the solution absorbs most", ""],
@@ -348,7 +380,7 @@
      ["No light, because the blank sets the reading", "Light must pass through the sample to measure absorbance."]],
     "The best wavelength is the one the solution absorbs most. A red solution absorbs blue-green light.", "Which colour does a red solution absorb?");
   X("a3-calibration-read", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
-    type: "number", stem: "Standards of 10 and 20 mg/dm\u00b3 give absorbances of 0.20 and 0.40, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
+    type: "number", stem: "Standards of 10 and 30 mg/dm\u00b3 give absorbances of 0.20 and 0.60, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
     correct: 25, tolerance: 0.5, answerUnit: "", model: "25",
     explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. Read across to the line, then down.",
     misconception: "Reading the absorbance as the concentration gives 0.5.",
