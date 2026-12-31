@@ -156,7 +156,7 @@
     id: "f170-cell-boundary", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
     type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
     listTitle: "Cells and their surroundings", tariffNote: "Credit the definition, the structure and its role.",
-    stem: "State what a cell is. Identify the structure at the boundary of a human cell and explain how it helps the cytoplasm maintain a different composition from the fluid outside.",
+    stem: "State what a cell is. Identify the boundary of a human cell and explain how it controls exchange with its surroundings.",
     markPoints: ["A cell is the smallest living unit.", "The cell surface membrane forms the boundary.",
       "The membrane is selectively permeable, so substances can cross it at different rates or by different routes."],
     markNotes: [
