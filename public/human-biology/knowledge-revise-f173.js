@@ -143,6 +143,18 @@
     explain: "Agreement between repeats tests consistency. It cannot correct a change that happened before either measurement.",
     misconception: "Repeat measurements can agree even when both are affected by the same handling error.",
     hintCue: "What happened to the sample before it was measured twice?" });
+  X("glucose-seal", "1.2", "apply", "transfer", "f173/a1#samples", "C:M R:L A:L S:M", {
+    type: "written",
+    stem: "A tube of whole blood arrives sealed after a delay. Explain what the seal protects against and why a glucose preservative serves a different purpose.",
+    markPoints: ["The seal helps contain the blood and prevent leakage or exposure during transport.", "Cells can still use glucose inside a sealed tube. A suitable preservative slows that use, helping the result reflect the concentration at collection."],
+    markNotes: [
+      {accept: ["the closed tube reduces the chance of blood spilling onto someone handling it"], notEnough: ["it keeps the sample safe, without identifying a risk"]},
+      {accept: ["slower glycolysis helps limit the fall in glucose after collection"], notEnough: ["the preservative replaces glucose already used"]}
+    ],
+    model: "The seal helps keep blood inside the tube during transport. Cells in the blood can still use glucose, lowering its concentration. A preservative slows this loss. It cannot restore glucose already used.",
+    explain: "A seal limits leakage. A glucose preservative acts on a process inside the sample.",
+    misconception: "An intact seal alone cannot establish that the glucose concentration stayed the same.",
+    hintCue: "What could happen outside the tube, and what could still happen inside it?" });
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
