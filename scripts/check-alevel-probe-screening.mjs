@@ -34,10 +34,10 @@ try {
     assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite/i);
     await page.waitForTimeout(30);
     assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1,'only one quiet Reteach access');
-    await pilot.locator('.osm-teaching summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
     assert.match(await pilot.locator('.osm-teaching').innerText(),/complementary sequence/i);
     assert(await pilot.getByRole('radio',{name:'3′–AGTC–5′'}).isChecked());
-    await pilot.locator('.osm-teaching summary').press('Enter');
+    await pilot.locator('.osm-reteach').press('Enter');
     await pilot.getByRole('radio',{name:'3′–TCAG–5′'}).check();
     await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
     assert.match(await pilot.locator('.osm-feedback').innerText(),/TCAG/);
