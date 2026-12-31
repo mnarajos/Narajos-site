@@ -312,6 +312,27 @@ var additions=[
  hintCue:"Which treatment changes a gene, and which gives whole organs?"
 },
 {
+ id:"f171-course-duration-outcome",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.1-r11",tariff:3,listGroup:"sentences",listTitle:"Comparing treatment courses",tariffNote:"One mark each for interpreting the outcome, explaining the difference between the groups and limiting the conclusion.",
+ evidenceTable:{caption:"Fictional clinic records one year after treatment",columns:["Planned course","Patients free of detectable disease"],rows:[["8 weeks","60%"],["12 weeks","75%"]]},
+ stem:"The clinic usually offered the longer course to patients with earlier-stage disease. A patient says, “Twelve weeks will cure me.” Use the records to explain what the patient can reasonably conclude.",
+ markPoints:["A higher proportion had no detectable disease at one year in the longer-course group (75% compared with 60%).","Disease stage could affect the outcome, so the difference cannot be attributed to course length alone.","The group result at one year cannot guarantee a lasting cure for this individual."],
+ markNotes:[{accept:["The longer-course group was 15 percentage points higher at that follow-up."],notEnough:["Twelve weeks cured 75%. The outcome measured was disease detectable at one year."]},{accept:["Earlier disease may respond better regardless of course length."],notEnough:["The groups differed. Identify the difference that matters."]},{accept:["A patient could have disease recur after the recorded follow-up."],notEnough:["The patient has exactly a 75% chance of permanent cure."]}],
+ model:"At one year, 75% of the longer-course group had no detectable disease, compared with 60% of the shorter-course group. Earlier disease may respond better, so course length alone cannot explain the difference. Neither percentage guarantees this patient a lasting cure.",
+ explain:"Compare the same outcome at the same time, then check who received each treatment.",
+ misconception:"A treatment course is a schedule. Completing it does not establish the outcome.",hintCue:"Who usually received each course?"
+},
+{
+ id:"f171-treatment-goal-review",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.2-r08",tariff:3,listGroup:"sentences",listTitle:"Judging whether a management goal was met",tariffNote:"One mark each for the intended benefit, the evidence of harm and the resulting judgement.",
+ stem:"A tumour pressing on the stomach makes eating difficult. Chemotherapy aims to help the patient eat. The tumour shrinks, but nausea means the patient still manages only a few mouthfuls. Assess whether treatment has met its aim.",
+ markPoints:["Shrinkage may reduce the pressure on the stomach.","Nausea is still limiting food intake despite the scan improvement.","The intended improvement in eating has yet to be demonstrated."],
+ markNotes:[{accept:["The smaller tumour could relieve some of the compression."],notEnough:["Chemotherapy worked. State what changed."]},{accept:["The patient still cannot eat a meal because they feel sick."],notEnough:["There are side effects. Use the case evidence."]},{accept:["The scan shows a response, but the daily-life goal is still unmet."],notEnough:["The cancer must be cured because the tumour is smaller."]}],
+ model:"The smaller tumour may put less pressure on the stomach. However, nausea still prevents the patient from eating enough. The scan shows a treatment response, but the intended improvement in eating has yet to occur.",
+ explain:"Judge the result against the aim agreed with the patient. Here the relevant outcome is how well they can eat.",
+ misconception:"A change in tumour size and a change in symptoms are different outcomes.",hintCue:"Which outcome did the patient want to improve?"
+},
+{
  id:"var3-f171-cure-rate",unit:"f171",area:2,section:"2.1",type:"number",level:"apply",
  register:"2.1-r11",cras:"Strategy: choose the method to turn counts into a percentage.",
  stem:"In a fictional trial, 45 of 60 patients were free of the disease after treatment. Calculate the percentage of patients who were free of the disease.",

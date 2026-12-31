@@ -2,6 +2,8 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "f171-course-duration-outcome":{"frame":["At the recorded follow-up …","The groups also differed in …","For this patient …"],"hints":["What was measured at one year, and what remains unknown after that time?"]},
+ "f171-treatment-goal-review":{"frame":["The scan suggests …","The patient reports …","Judged against the original aim …"],"hints":["Compare the scan finding with the evidence about daily life."]},
  "f170-inherit-carrier-cross":{"frame": ["The father's gametes are … and …; the mother's gametes are all …", "The offspring genotypes are …", "The chance of cystic fibrosis is …, because only … children have it."], "hints": ["Draw a square with the father's gametes along the top and the mother's down the side."]},
  "f170-inherit-mrt-evaluate":{"frame": ["Her children would inherit the fault because an embryo's mitochondria come from …", "One advantage is that the child …", "One concern is that …"], "hints": ["Think about which DNA comes from the parents and which from the donor."]},
  "f170-neurone-roles-explain":{"frame": ["A sensory neurone carries impulses from … to …", "A relay neurone …", "A motor neurone carries impulses from … to …"], "hints": ["Put the three neurones in the order an impulse meets them in a reflex."]},
