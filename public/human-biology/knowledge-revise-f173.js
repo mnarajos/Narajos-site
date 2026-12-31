@@ -16,6 +16,7 @@
     ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
     ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
+    ...(source.startsWith("f173/3.4.blots#") ? {catchup: "3.4.blots"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -238,6 +239,55 @@
      ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble stain for lipids, not sugars."],
      ["A purple solution", "Purple is the biuret test for protein."]],
     "A cloudy emulsion shows lipid. Sudan III dissolves in lipid and stains it red, so both tests point to the same compound.", "What does Sudan III dissolve in?");
+  X("blot-dna", "3.4", "core", "produce", "f173/3.4.blots#which", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which blot detects fragments containing a particular DNA sequence?",
+    accepted: ["Southern", "Southern blot", "Southern blotting"], model: "Southern blot",
+    explain: "A complementary probe detects the DNA sequence.", misconception: "A Northern blot detects RNA.", hintCue: "Which blot tests the gene itself?" });
+  X("blot-antibody", "3.4", "core", "produce", "f173/3.4.blots#which", "C:L R:L A:L S:L", {
+    type: "short", stem: "What type of recognition molecule binds the target protein on a Western blot?",
+    accepted: ["antibody", "antibodies", "primary antibody", "specific antibody", "labelled antibody", "labeled antibody"], model: "An antibody",
+    explain: "An antibody recognises part of the protein. The detected signal marks its position.", misconception: "Base pairing is used to recognise nucleic acid sequences.", hintCue: "What can bind a specific antigen?" });
+  X("blot-stage", "3.4", "core", "complete", "f173/3.4.blots#which", "C:M R:M A:L S:L", {
+    type: "order", stem: "Order these stages to show how a blot reveals a particular molecule in a mixture.",
+    items: ["Separate the molecules in a gel", "Transfer the separated pattern onto a membrane", "Allow a detector to bind its target", "Record the signal from the bound detector"],
+    model: "Separate → transfer → bind → record.", explain: "Transfer preserves the band positions so the signal can be linked to a separated band.",
+    misconception: "Transfer alone does not identify the target.", hintCue: "When is the band pattern established?" });
+  X("blot-probe", "3.4", "core", "produce", "f173/3.4.blots#which", "C:M R:L A:M S:L", {
+    type: "written", stem: "Explain how a labelled nucleic acid probe picks out one sequence among many on a membrane.",
+    markPoints: ["The probe binds by complementary base pairing.", "Its label gives a detectable signal where the probe has bound."],
+    markNotes: [{accept:["matching complementary bases"],notEnough:["it sticks"]},{accept:["the label reveals the position"],notEnough:["the membrane makes a copy"]}],
+    model: "Bases in the probe pair with complementary bases in the target sequence. The label makes the position of the bound probe detectable.",
+    explain: "Complementarity accounts for binding. The label accounts for detection.", misconception: "The label itself does not select the sequence.", hintCue: "What determines which sequence binds?" });
+  X("blot-comigration", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two proteins migrate the same distance in a gel. Explain how a Western blot could show whether one particular protein is present there.",
+    markPoints: ["Band position alone cannot distinguish the two proteins.", "An antibody specific to the protein can give a signal at that position after transfer."],
+    markNotes: [{accept:["similar migration need not mean identical protein"],notEnough:["there is one band"]},{accept:["target-specific antibody binding on the membrane"],notEnough:["compare the band heights again"]}],
+    model: "Either protein could account for a band at that position. After transfer, an antibody that recognises the target can reveal whether the target contributes to that band.",
+    explain: "The antibody adds evidence about identity to the separation evidence.", misconception: "A visible band can contain more than one protein.", hintCue: "What information does an antibody add?" });
+  X("blot-transcript", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "Both samples contain a gene. Only sample B gives a Northern blot signal for its RNA. Describe what this result shows about B and what it leaves uncertain about A.",
+    markPoints: ["The target RNA was detected in B.", "RNA in A might be absent or below the detection limit."],
+    markNotes: [{accept:["there is evidence of transcription in B"],notEnough:["only B has the gene"]},{accept:["failure to detect RNA is not proof of zero RNA"],notEnough:["A definitely never transcribed the gene"]}],
+    model: "The target transcript was detected in B. No transcript was detected in A, but an amount below the detection limit could give that result.",
+    explain: "Both samples already have evidence for the DNA.", misconception: "Silence on an RNA blot does not show that the DNA is missing.", hintCue: "What molecule made the signal?" });
+  X("blot-function", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "An antibody detects an enzyme on a Western blot. Explain why this result alone cannot show that the enzyme catalyses its reaction.",
+    markPoints: ["The antibody detected the enzyme protein.", "The blot did not measure substrate conversion or product formation."],
+    markNotes: [{accept:["presence of the target protein"],notEnough:["a band is visible without saying what it represents"]},{accept:["a separate activity measurement is needed"],notEnough:["repeat the same blot"]}],
+    model: "The signal supports the presence of the enzyme protein. To establish activity, evidence is needed that it catalyses substrate conversion. Antibody binding does not measure that.",
+    explain: "Amount of protein and enzyme activity answer different questions.", misconception: "Detection does not establish function.", hintCue: "What change would give evidence of catalysis?" });
+  X("blot-amplification", "3.4", "apply", "transfer", "f173/3.4.blots#why-pcr", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student says PCR and a Southern blot do the same job because both involve a particular DNA sequence. Compare their purposes.",
+    markPoints: ["PCR increases the number of copies of a target DNA region.", "A Southern blot detects fragments containing the sequence on a membrane."],
+    markNotes: [{accept:["amplifies the chosen DNA"],notEnough:["makes a signal"]},{accept:["a probe locates the target after separation and transfer"],notEnough:["copies the target again"]}],
+    model: "PCR makes more copies of a region. A Southern blot reveals which separated fragments contain the target sequence. Detecting a sequence on the blot does not copy it.",
+    explain: "Both methods can be selective, but their outputs differ.", misconception: "A more visible signal need not mean new DNA was made.", hintCue: "Which method changes the number of copies?" });
+  X("blot-control", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "A reference known to contain the protein gives no Western blot signal. The test sample also gives no signal. Explain why the sample result is inconclusive.",
+    markPoints: ["The known reference failed to produce its expected signal.", "A problem with detection could also explain the sample result, even if the protein is present."],
+    markNotes: [{accept:["the positive control failed"],notEnough:["both lanes agree"]},{accept:["the sample should be reassessed with a working control"],notEnough:["both must lack the protein"]}],
+    model: "The reference should have shown a band. Because the test failed to detect known protein, the missing sample band cannot establish that the protein is absent.",
+    explain: "A known positive reference checks that detection is working.", misconception: "Agreement between two blank lanes is uninformative if one should be positive.", hintCue: "What was expected in the reference lane?" });
   S("a3-blot-choice", "3.4", "apply", "produce", "f173/3.4.blots#which", "C:H R:M A:H S:M",
     "A laboratory wants to know whether a gene is being transcribed in liver cells. Which blot detects the molecule that shows this?",
     [["Northern blot, which detects RNA", ""],
