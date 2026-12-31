@@ -95,7 +95,7 @@ Watch it once at phone size, without the caption or pausing. Then ask:
 - What wrong idea could a student leave with?
 - If a mark scheme covers this, is each point visible?
 
-## Worked example: five designs for the resting potential
+## Worked example: six designs for the resting potential
 
 | Design | What was wrong |
 | --- | --- |
@@ -103,7 +103,8 @@ Watch it once at phone size, without the caption or pausing. Then ask:
 | Pump and K⁺ channel with a meter below | The student had to watch the ions and the meter at once |
 | K⁺ channel only, value written beneath it | Easy to follow, but it lost the pump, which the mark scheme credits |
 | K⁺ channel, then the view slides to the pump | The two parts of one system were never seen working together |
-| Both on screen, one blurred at a time, value beneath the channel, channel always open | Current version (31 December 2026) |
+| Both on screen, one blurred at a time, channel first | The order hid the cause: the pump makes the gradients that K⁺ then moves down |
+| Pump, then channel, then both; one blurred at a time, value beneath the channel, channel always open | Approved 31 December 2026 (`axon-resting-potential`), with the steps written as a numbered list before it |
 
 ## How far to trust this
 
