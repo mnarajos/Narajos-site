@@ -28,13 +28,14 @@ button{font:inherit;color:inherit}
 <main>
 
 <style>
-header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{flex:1 1 auto}header .rounds{margin-left:auto} /* one row: the name of the game and its rounds */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{flex:1 1 auto}header .rounds{margin-left:auto}.snd{min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:.55rem;font-size:.8125rem;cursor:pointer}.cell .n.lone{bottom:auto;top:23px;font-size:.6875rem;font-weight:600;padding:0 4px;color:var(--warn)}.ytab .va{font-size:1rem;font-weight:700;line-height:1;color:var(--muted)}.fhint{margin:0;text-align:center;color:var(--muted);font-size:.9375rem;min-height:44px;display:flex;align-items:center;justify-content:center} /* one row: the name of the game and its rounds */
 .rounds{display:flex;gap:8px}
 .rounds button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;cursor:pointer}
 .rounds button[aria-current="step"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 </style>
 <header>
   <h1>Barn owls of Hugglescote</h1>
+  <button type="button" class="snd" id="snd" aria-pressed="true">Sound on</button>
   <nav class="rounds" id="rounds" aria-label="Rounds"></nav>
 </header>
 <p id="say" class="sr-only" role="status"></p>
@@ -188,6 +189,7 @@ function typicalRun(rough, sites, start){ // 100 runs with different luck; the o
   const typ = [...runs].sort((a, b) => Math.abs(a.last - mL) - Math.abs(b.last - mL) || Math.abs(a.avg - mA) - Math.abs(b.avg - mA) || a.seed - b.seed)[0];
   return {typ, runs}; }
 window.__model = {runOnce, chanceEnv, typicalRun, RANGE, BARNS, idx};
+window.__film = {end(){ const f = film; if (!f) return; filmStop(); document.getElementById("card").classList.remove("playing"); f.done(); }}; // for the check scripts only: jump to the verdict
 
 /* ============================== the game ============================== */
 const MEADOW = 20; // hectares of rough grass in one meadow
@@ -243,7 +245,7 @@ function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textCont
 const reducedMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const scrollMode = () => reducedMotion() ? "auto" : "smooth";
 
-let G = {round:0, boards:ROUNDS.map(() => ({m:[], b:[], h:[], w:[]})), ran:{}, miss:{}, seen:{}, read:{}, note:"", at:0}; // read: the round's opening words have been read and Begin pressed
+let G = {round:0, sound:true, boards:ROUNDS.map(() => ({m:[], b:[], h:[], w:[]})), ran:{}, miss:{}, seen:{}, read:{}, note:"", at:0}; // read: the round's opening words have been read and Begin pressed
 let film = null;
 const R0 = () => ROUNDS[G.round], B0 = () => G.boards[G.round];
 const LISTS = {meadow:"m", box:"b", house:"h", strip:"w"}; // where each kind of piece is kept on a board
@@ -295,9 +297,10 @@ function cellHTML(c, v){ // v: what this square shows now
   s += `</svg>`;
   const chicks = v.fled ? (v.fled.get(c) || 0) : 0;
   if (chicks) s += `<span class="n" aria-hidden="true">${sym("chick")}+${chicks}</span>`;
-  const what = (barn ? "Barn" : box ? "Nest box" : "") + (barn || box ? `, ${n === 2 ? "a pair of owls" : n === 1 ? "one owl" : "empty"}. ` : "") + (old ? "The village. " : house ? "New houses. " : strip ? "Wildflower strip. " : meadow ? "Meadow. " : barn || box ? "" : "Field. ") + (!v.show ? "" : far ? "Too far from any nest." : `Within 2 km of ${v.reach[c]} ${v.reach[c] === 1 ? "nest" : "nests"}.`);
-  return `<button type="button" class="cell${meadow ? " meadow" : ""}${far ? " far" : ""}" data-cell="${c}" tabindex="${c === G.at ? 0 : -1}" ${film ? `aria-disabled="true"` : ""} aria-label="Row ${Math.floor(c / N) + 1}, column ${c % N + 1}. ${what}">${s}</button>`; }
-function boardHTML(v){ let h = (v.head ? `<p class="maphead" id="points">${v.head}</p>` : "") + `<div class="board${v.weather ? " " + v.weather : ""}" id="board" role="group" aria-label="The land around Hugglescote, 5 km by 5 km. Use the arrow keys to move between its 25 squares.${film ? "" : ` Press a square to ${({box:"put up a nest box", meadow:"plant a meadow", house:"build houses", strip:"sow the wildflower strip"})[toolOf(G.round)] || "take its piece back"} there.`}">`;
+  if ((barn || box) && n === 1) s += `<span class="n lone" aria-hidden="true">no mate</span>`; // one owl is not half a pair: it is an owl without a mate
+  const what = (barn ? "Barn" : box ? "Nest box" : "") + (barn || box ? `, ${n === 2 ? "a pair of owls" : n === 1 ? "one owl with no mate" : "empty"}. ` : "") + (old ? "The village. " : house ? "New houses. " : strip ? "Wildflower strip. " : meadow ? "Meadow. " : barn || box ? "" : "Field. ") + (!v.show ? "" : far ? "Too far from any nest." : `Within 2 km of ${v.reach[c]} ${v.reach[c] === 1 ? "nest" : "nests"}.`);
+  return `<button type="button" class="cell${meadow ? " meadow" : ""}${far ? " far" : ""}" data-cell="${c}" tabindex="${c === G.at ? 0 : -1}" aria-label="Row ${Math.floor(c / N) + 1}, column ${c % N + 1}. ${what}">${s}</button>`; }
+function boardHTML(v){ let h = (v.head ? `<p class="maphead" id="points">${v.head}</p>` : "") + `<div class="board${v.weather ? " " + v.weather : ""}" id="board" role="group" aria-label="The land around Hugglescote, 5 km by 5 km. Use the arrow keys to move between its 25 squares.${film ? " Press a square to pause or go on." : ` Press a square to ${({box:"put up a nest box", meadow:"plant a meadow", house:"build houses", strip:"sow the wildflower strip"})[toolOf(G.round)] || "take its piece back"} there.`}">`;
   for (let c = 0; c < N * N; c++) h += cellHTML(c, v);
   return h + `</div>` + (v.badge ? `<p class="ybadge" id="pbadge">${v.badge}</p>` : ""); }
 const HINT = {meadow:"Tap a square to plant a meadow", box:"Tap a square to put up a nest box", house:"Tap a square beside the village to build houses", strip:"Tap a square to sow the wildflower strip"};
@@ -330,7 +333,9 @@ const sumOf = (a) => a.reduce((x, y) => x + y, 0);
 const totalEvents = (run) => ({chicks:sumOf(run.chicks), arrived:sumOf(run.arrived), died:sumOf(run.died), left:sumOf(run.left), noPlace:sumOf(run.noPlace)});
 const voleLevel = (v) => v > 2 ? 3 : v < 0.5 ? 1 : 2;
 const voleWords = (v) => ["few voles", "an average number of voles", "many voles"][voleLevel(v) - 1];
-function yearLine(run, env, y){ const e = env[y]; return `Year ${y + 1}: ${voleWords(e.v)}${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.`; }
+function yearLine(run, env, y){ const e = env[y]; return `Year ${y + 1}: ${voleChange(env, y) > 0 ? "more voles than the year before" : "fewer voles than the year before"}${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.`; }
+const CYC = [1.0, 3.2, 1.0, 0.32];
+function voleChange(env, y){ const v = env[y].v, prev = y ? env[y - 1].v : v === 1 ? (env[1].v > 1 ? 0.32 : 3.2) : 1; return v > prev ? 1 : -1; } // year 1 is compared with the year before the ten began, which the four-year cycle gives
 const VOLE = `<svg class="vm" viewBox="0 0 16 9" aria-hidden="true"><ellipse cx="6.6" cy="5.4" rx="5.8" ry="3.4" fill="currentColor"/><circle cx="12.6" cy="4.1" r="2.5" fill="currentColor"/><circle cx="10.4" cy="1.9" r="1.2" fill="currentColor"/></svg>`;
 /* The graph of the ten years. One column for each year. Each pair is one mark, stacked up from a base line, with the number of pairs written under the stack,
    and the goal is a line with its number written on it: a stack that touches the line has met the goal. Under the years, the voles of each year are drawn as one, two or three voles (few, average, many),
@@ -341,7 +346,7 @@ function yearTable(run, now, phase, goal){ const env = chanceEnv(run.seed), full
     <thead><tr class="yrow"><th scope="row">Year</th>${ys.map((y) => `<th scope="col"${y === now ? ` class="now"` : ""}>${y + 1}</th>`).join("")}</tr></thead><tbody>
     <tr class="prow"><th scope="row"><span class="gl">Goal: ${goal}</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
       return td(y, y > full ? `<span class="stk"></span><b></b>` : `<span class="stk">${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
-    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = voleLevel(env[y].v); return td(y, y > now ? "" : `<span class="vst">${VOLE.repeat(lv)}</span><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>` +
+    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const up = voleChange(env, y) > 0; return td(y, y > now ? "" : `<span class="va" aria-hidden="true">${up ? "↑" : "↓"}</span><span class="sr-only">${up ? "more than the year before" : "fewer than the year before"}</span>`); }).join("")}</tr>` +
     (winters ? `<tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr>` : "") + `</tbody></table>`; }
 function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w); // words only for what the graph cannot say by itself
   const k = (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "");
@@ -361,10 +366,9 @@ function goalHTML(i, R){ const rd = ROUNDS[i];
     `<details class="sure"><summary>How sure is this?</summary><p class="note">This is one typical ten years. Luck changes the result. This board ended with ${pairWord(rd.goal)} or more in ${R.wins} of 100 runs (${R.wins}%).</p></details>` +
     (held ? `<p class="held">${sym(held[0])}<span><strong>Check:</strong> ${held[1]}</span></p>` : "") +
     (R.met ? `<div class="row">${i < ROUNDS.length - 1 ? `<button type="button" class="btn" data-round="${i + 1}">Next round</button>` : `<span class="note">That is the end of the prototype. The road, chance and poison would be the next rounds.</span>`}</div>` : "") + `</div>`; }
-function barHTML(){ if (film) { const next = `<button type="button" class="btn${film.paused ? "" : " ghost"}" id="fnext">${film.paused && film.y >= 9 ? "See the result" : "Next year"}</button>`, play = `<button type="button" class="btn ghost" id="fpause"${film.paused ? ` aria-label="Play the rest of the ten years"` : ""}>${film.paused ? "Play" : "Pause"}</button>`;
-    return (film.paused ? next + play : play + next) + `<button type="button" class="btn ghost" id="fskip" aria-label="Skip to the end of the ten years">Skip</button>`; }
+function barHTML(){ if (film) return `<p class="fhint" id="fhint">${film.paused ? "Paused. Tap the map to go on." : "Tap the map to pause."}</p>`; // one button starts the ten years; they play by themselves
   const done = G.ran[R0().key] && result(G.round).met, notYet = !G.ran[R0().key] && (R0().count ? used(G.round) < R0().pieces : !used(G.round)); // the solid button is the next thing to do: first the map, then Run, then Next round
-  return `<button type="button" class="btn${done || notYet ? " ghost" : ""}" id="run">Run 10 years</button>`; }
+  return `<button type="button" class="btn${done || notYet ? " ghost" : ""}" id="run">10 years later</button>`; }
 function render(){ filmStop(); $("card").classList.remove("playing", "stepping", "filming");
   const i = G.round, rd = ROUNDS[i], R = G.ran[rd.key] ? result(i) : null;
   $("rounds").innerHTML = ROUNDS.map((r, k) => `<button type="button" data-round="${k}" ${k === i ? `aria-current="step"` : ""}>${k + 1}<span class="sr-only">: ${r.title}</span></button>`).join("");
@@ -381,6 +385,20 @@ function render(){ filmStop(); $("card").classList.remove("playing", "stepping",
   $("card").innerHTML = h; $("runbar").innerHTML = barHTML(); }
 
 /* ---- the ten years on the map: summer, then winter. One place to look: the map. ---- */
+const YEAR_MS = 1500; // each year is held for a second and a half
+let AC = null;
+function screech(){ if (!G.sound) return; // a barn owl screeches; it does not hoot. Made in the page, not a recording.
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume();
+    const t = AC.currentTime + 0.05, len = 1.2, buf = AC.createBuffer(1, Math.floor(AC.sampleRate * len), AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf;
+    bp.type = "bandpass"; bp.Q.value = 1.6; bp.frequency.setValueAtTime(2400, t); bp.frequency.linearRampToValueAtTime(3300, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.14, t + 0.15); g.gain.setValueAtTime(0.14, t + len - 0.3); g.gain.linearRampToValueAtTime(0, t + len);
+    src.connect(bp); bp.connect(g); g.connect(AC.destination); src.start(t); src.stop(t + len); } catch (e) { /* no sound is not an error */ } }
+function filmToggle(){ const f = film; if (!f) return; clearTimeout(f.t);
+  if (reducedMotion()) { f.paused = true; filmStep(); if (film) say(`${$("pcap").textContent} ${eventsText(yearEvents(f.run, f.y))}.`); return; } // with motion reduced, each tap is one year
+  f.paused = !f.paused; filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS);
+  $("runbar").innerHTML = barHTML(); say(f.paused ? `Paused. ${$("pcap").textContent} ${eventsText(yearEvents(f.run, f.y))}.` : "Playing."); }
 function filmStop(){ if (film) { clearTimeout(film.t); film = null; } }
 function filmDraw(){ const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary"; f.phase = 1; // one picture for each year: the land at the year's end
   const at = f.run.at[y], prev = y ? f.run.at[y - 1] : new Map(startOf(G.round).map((s) => [s, 2])), lost = new Map();
@@ -394,11 +412,12 @@ function filmDraw(){ const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordin
   $("card").classList.toggle("playing", !f.paused); $("card").classList.toggle("stepping", !!f.paused); $("card").classList.add("filming"); }
 function filmStep(){ const f = film; if (!f) return; clearTimeout(f.t); f.y++;
   if (f.y > 9) { filmStop(); $("card").classList.remove("playing"); return f.done(); }
-  filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, 1000); }
+  filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS); }
 function filmStart(R, done, paused){ filmStop(); film = {run:R.run, env:chanceEnv(R.run.seed), y:-1, phase:1, paused:!!paused, done};
   $("pgoalbox").innerHTML = goalHTML(G.round, null); $("record").innerHTML = recordHTML(G.round, R, true); $("pmsg").textContent = ""; filmStep(); $("runbar").innerHTML = barHTML();
-  const fb = $(paused ? "fnext" : "fpause"); if (fb) fb.focus({preventScroll:true});
-  say(paused ? `${$("pcap").textContent} ${eventsText(yearEvents(R.run, 0))}. Press Next year to go on.` : "The ten years are playing. Pause, Next year and Skip are at the bottom of the round.");
+  const fb = document.querySelector(`[data-cell="${G.at}"]`); if (fb) fb.focus({preventScroll:true});
+  screech();
+  say(paused ? `${$("pcap").textContent} ${eventsText(yearEvents(R.run, 0))}. Press a square of the map for the next year.` : "The ten years are playing. Press a square of the map to pause.");
   $("pgoalbox").scrollIntoView({block:"start", behavior:scrollMode()}); }
 function run(){ if (film) return; const i = G.round, rd = ROUNDS[i];
   if (rd.count && used(i) < rd.pieces) { $("pmsg").textContent = "Place the houses and the wildflower strip first."; return; }
@@ -406,12 +425,12 @@ function run(){ if (film) return; const i = G.round, rd = ROUNDS[i];
   G.ran[rd.key] = true; if (!R.met) G.miss[rd.key] = (G.miss[rd.key] || 0) + 1;
   const first = !G.seen[rd.key]; G.note = "";
   const finish = () => { G.seen[rd.key] = true; render(); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pgoalbox").scrollIntoView({block:"start", behavior:"auto"}); say(`${R.met ? "Goal met" : "Not yet"}. ${pairWord(R.run.last)} after 10 years.`); };
-  if (!first && reducedMotion()) return finish();
-  filmStart(R, finish, first); } // the first ten years of a round are stepped, a year for each tap; later ones play
+  if (reducedMotion()) return finish();
+  filmStart(R, finish, false); } // one press, and the ten years play by themselves
 
 document.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.round !== undefined) { G.round = +b.dataset.round; G.note = ""; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
-  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return; const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = toolOf(i), barn = LAND.includes(c), nest = barn || boxesOf(i).includes(c), msg = (t) => { $("pmsg").textContent = t; };
+  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return filmToggle(); const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = toolOf(i), barn = LAND.includes(c), nest = barn || boxesOf(i).includes(c), msg = (t) => { $("pmsg").textContent = t; };
     const mine = Object.values(LISTS).map((k) => bd[k]).find((l) => l.includes(c)), top = b.getBoundingClientRect().top, land = tool === "house" || tool === "strip";
     if (mine) { mine.splice(mine.indexOf(c), 1); if (rd.village) pruneHouses(i); G.note = ""; }  // take the piece back
     else if (!tool) return msg("No pieces left. Tap a placed piece to take it back.");
@@ -431,12 +450,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("button")
   if (b.id === "begin") { G.read[R0().key] = true; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
   if (b.id === "run") return run();
   if (b.id === "fwatch") return filmStart(result(G.round), () => { render(); const w = $("fwatch"); if (w) w.focus({preventScroll:true}); }, reducedMotion());
-  if (b.id === "fskip") { const f = film; filmStop(); $("card").classList.remove("playing"); if (f) f.done(); return; }
-  if (b.id === "fnext") { if (!film) return; clearTimeout(film.t); film.paused = true; filmStep();
-    if (film) { $("runbar").innerHTML = barHTML(); $("fnext").focus({preventScroll:true}); say(`${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } return; }
-  if (b.id === "fpause") { if (!film) return; clearTimeout(film.t); film.paused = !film.paused;
-    if (film.paused) { filmDraw(); say(`Paused. ${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } else { filmDraw(); const f = film; f.t = setTimeout(() => { if (film === f) filmStep(); }, 1000); }
-    if (film) { $("runbar").innerHTML = barHTML(); $("fpause").focus({preventScroll:true}); } return; }
+  if (b.id === "snd") { G.sound = !G.sound; b.setAttribute("aria-pressed", String(G.sound)); b.textContent = G.sound ? "Sound on" : "Sound off"; if (G.sound) screech(); return; }
 });
 document.addEventListener("keydown", (e) => { const b = e.target.closest && e.target.closest(".cell"); if (!b) return; // the map is one Tab stop
   const c = +b.dataset.cell, row = Math.floor(c / N), col = c % N;
