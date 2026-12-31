@@ -153,12 +153,12 @@ w("f170-dialysis-wait","2.1.2.kidney","apply","A patient with kidney failure mis
   ["Excess ions, such as potassium, build up in her blood.",["her salt level is too high"],["her blood changes (without what changes)"]]],
  "Urea builds up in her blood, because nothing is removing it. Water also stays in her body, so her ankles may swell and her blood pressure may rise.","For each change, say what is no longer removed and what this causes.","Dialysis does part of the work of the kidneys. Without it, waste and water stay in the body.","What do the kidneys normally remove?",{needPoints:2}),
 /* ---------- 2.1.2 The liver ---------- */
-w("f170-sinusoid-exchange","2.1.2.liver","apply","A thin section shows plates of hepatocytes next to blood-filled sinusoids. How does this arrangement help oxygen reach the hepatocytes?",
+w("f170-sinusoid-exchange","2.1.2.liver","apply","A thin section shows plates of hepatocytes next to blood-filled sinusoids. Explain how this arrangement helps oxygen reach the hepatocytes.",
  [["Blood flows close to the hepatocytes.",["Blood passes directly alongside the plates of cells."],["The liver has a blood supply."]],
   ["The short diffusion distance allows oxygen to reach the cells quickly.",["Oxygen has only a short distance to diffuse from the blood."],["Oxygen is needed for respiration."]]],
  "Blood flows alongside the plates of hepatocytes, so oxygen has only a short distance to diffuse into the cells.",
  "Use the position of the blood channel to explain the distance oxygen travels.","Naming the use of oxygen alone does not explain how it reaches the cells.","Where is the oxygen relative to the cells?"),
-w("f170-dual-supply","2.1.2.liver","apply","Blood still reaches a liver through the hepatic artery, but flow through the hepatic portal vein falls. Which substances from a recently digested protein meal will reach the liver more slowly by the usual route, and why?",
+w("f170-dual-supply","2.1.2.liver","apply","Blood still reaches a liver through the hepatic artery, but flow through the hepatic portal vein falls. Identify the products of protein digestion that will reach the liver more slowly. Explain why.",
  [["Amino acids are absorbed after protein digestion.",["The products are amino acids."],["Nutrients."]],
   ["The hepatic portal vein carries absorbed amino acids from the gut to the liver.",["The reduced flow is in the vessel linking the intestine to the liver."],["The artery still carries blood."]]],
  "Amino acids will reach the liver more slowly by this route. They are absorbed into blood in the intestine and normally travel to the liver in the hepatic portal vein.",
@@ -172,7 +172,7 @@ s("f170-liver-after-meal","2.1.2.liver","apply","After a meal, the blood in the 
  [["The liver changes glucose into urea.","Urea is made from ammonia."],["The liver sends glucose to the gut.","The blood flows from the gut to the liver."],["The liver removes glucose in the bile.","The liver stores the glucose. It does not remove it in bile."]],
  "The liver stores glucose as glycogen.","Hepatocytes take glucose from the blood as it flows past them.","The hepatic portal vein brings blood to the liver. The hepatic vein takes it away.","Which vessel is before the liver, and which is after it?"),
 /* ---------- 2.1.3 Heart defects ---------- */
-w("f170-valve-evidence","2.1.3.defects","apply","A scan shows blood moving from the left ventricle back into the left atrium during ventricular contraction. Which part of the heart is failing to close, and what feature of the scan supports your answer?",
+w("f170-valve-evidence","2.1.3.defects","apply","A scan shows blood moving from the left ventricle back into the left atrium during ventricular contraction. Identify the valve that is failing to close. Explain how the scan supports your answer.",
  [["The valve between the left atrium and left ventricle is failing to close fully.",["Mitral valve.","Bicuspid valve.","Left atrioventricular valve."],["A heart valve."]],
   ["Blood is crossing that valve towards the atrium when ventricular pressure is higher.",["Flow reverses between those chambers during ventricular contraction."],["The heart is pumping."]]],
  "The left atrioventricular valve is leaking. During contraction, ventricular pressure rises above atrial pressure. Blood flowing back into the atrium shows that the valve has failed to seal.",
