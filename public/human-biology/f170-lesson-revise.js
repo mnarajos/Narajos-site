@@ -214,7 +214,7 @@ order("f170-thirst-chain","3.1.2.effects","apply","Put these steps in order to e
 s("f170-hypo-brain","3.1.2.effects","core","Why can very low blood glucose make a person confused?","The brain gets too little glucose for respiration.",
  [["The brain gets too much oxygen from the blood.","Low blood glucose does not increase the oxygen in the blood."],["The kidneys keep all of the glucose for themselves.","The kidneys return glucose to the blood. They do not keep it."],["The blood vessels in the brain become blocked.","Damage to blood vessels is a long-term effect of high glucose, not of low glucose."]],
  "The brain gets too little glucose for respiration.","Brain cells need a constant supply of glucose from the blood.","Low glucose affects the brain quickly. High glucose usually damages the body slowly.","What do brain cells use glucose for?"),
-w("f170-type2-lifestyle","3.1.2.effects","apply","A man of 52 has type 2 diabetes. He smokes, and he does very little exercise.\n\nExplain two changes that could lower his risk of long-term problems.",
+w("f170-type2-lifestyle","3.1.2.effects","apply","A man of 52 has type 2 diabetes. He smokes, and he does very little exercise.\n\nOutline two changes that could lower his risk of long-term problems.",
  [["More exercise: his muscles take up more glucose, so his blood glucose falls.",["exercise helps his cells to respond better to insulin"],["he gets fitter"]],
   ["Stop smoking: this lowers his risk of heart disease and damage to blood vessels.",["fewer problems with his heart and blood vessels"],["smoking is bad for him"]],
   ["Change his diet, for example eat less sugar: his blood glucose rises less after meals.",["he loses weight, so his cells respond better to insulin"],["he eats well"]]],
