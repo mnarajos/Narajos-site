@@ -50,6 +50,12 @@ w("f171-ot-home","2.2.autoimmune","apply","Meena has rheumatoid arthritis in her
   ["Lever taps or door handles, so that she does not have to twist or grip.",["she can push a lever with her arm"],["new taps (without a reason)"]],
   ["Clothes with zips or Velcro and not small buttons, so that she can dress herself.",["she can dress without help"],["new clothes (without a reason)"]]],
  "Tools with thick handles could help, because Meena can grip them with stiff fingers. Lever taps could help too, because she does not have to twist them. So she can cook and wash without help.","Link each change to a problem with her hands.","The changes do not treat the disease. They make daily tasks easier.","Which daily tasks need a strong grip or a twist?",{needPoints:2}),
+/* ---------- 2.2 Management therapy ---------- */
+w("f171-mnd-choice","2.2","apply","Jo has motor neurone disease. By the end of a meeting, speaking is tiring. Jo can still type and wants to ask questions independently. Explain one change that could help Jo take part and why the team should review it over time.",
+ [["Jo could type a question for others to read or hear, reducing the need to speak.",["typing into a device that reads the question aloud","a different feasible aid linked to asking questions independently"],["speech therapy without explaining how Jo could ask a question"]],
+  ["As MND progresses, hand weakness could make typing harder, so the team should check whether the method still suits Jo.",["another specific change in ability linked to reviewing the chosen aid"],["review it regularly without a reason"]]],
+ "Jo could type questions into the meeting chat when speaking becomes tiring. If hand weakness later makes typing difficult, Jo and the team could try a communication aid operated in another way.",
+ "Link the aid to what Jo can do now. Explain what change would make it worth reviewing.","A communication aid can support participation while motor neurones continue to lose function.","What can Jo still do when speaking becomes tiring?"),
 /* ---------- 2.2 Managed but not cured ---------- */
 sort("f171-cure-manage-words","2.2.nocure","core","Does each statement describe a cure or management?",["Cure","Management"],
  [["The disease is gone",0],["The cause is removed",0],["The symptoms are reduced",1],["The damage is slower",1],["The disease is still there",1]],

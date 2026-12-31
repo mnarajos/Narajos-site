@@ -297,6 +297,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-insulin-not-exercise":{"frame": ["In type 1 diabetes, the body …", "Exercise can …, but it cannot …", "Without insulin, …"], "hints": ["What does his pancreas not make?", "Can exercise replace a hormone?"]},
  "lp-f170-dialysis-wait":{"frame": ["… builds up in her blood.", "Water …"], "hints": ["Which waste do the kidneys remove?", "What happens to the water that she drinks?"]},
  "lp-f170-living-liver":{"frame": ["This is possible because liver tissue …", "A risk is …, because …"], "hints": ["What can liver tissue do that most organs cannot?", "How may the immune system respond?"]},
+ "lp-f171-mnd-choice":{"frame":["Jo could … so that …","If … changes, the team could …"],"hints":["Which ability does Jo still have?","How could muscle weakness later affect the method you chose?"]},
  "lp-f171-ot-home":{"frame": ["… could help, because …", "… could also help, because …"], "hints": ["Which tasks need a strong grip?", "How could a tool or a tap be different?"]},
  "lp-f171-early-cancer":{"frame": ["The tumour is …, so …", "The cancer is less likely to …", "So treatment …"], "hints": ["How does size affect surgery?", "What can a cancer do over two years?"]},
  "lp-f171-herd-baby":{"frame": ["Most people around the baby …", "So fewer people …", "This is called …"], "hints": ["Can an immune person easily pass on measles?", "What is the name for this kind of protection?"]},
