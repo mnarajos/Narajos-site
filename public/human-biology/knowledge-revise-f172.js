@@ -14,6 +14,7 @@
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
     ...(source.startsWith("f172/2.1.1.incomplete#") ? {catchup: "2.1.1.incomplete"} : {}),
+    ...(source.startsWith("f172/2.2.1.genemutations#") ? {catchup: "2.2.1.genemutations"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -525,6 +526,84 @@
     "A chi-squared value is 3.1 and the critical value at p = 0.05 is 7.82. What is the conclusion?",
     [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A value below the critical value does not reject the ratio."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
     "3.1 is below 7.82, so chance can explain the difference.", "Is the value above or below the critical value?");
+  X("mut-loss", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Compare the same DNA strand before and after one change. Before: AACTGGA. After: AATGGA. Name the mutation.",
+    accepted: ["deletion", "a deletion", "base deletion"],
+    model: "Deletion",
+    explain: "The C after the first two bases is missing. The rest of the sequence remains in order.",
+    misconception: "A substitution keeps the original length.",
+    hintCue: "Align the ends and count the bases."
+  });
+  X("mut-swap", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "A DNA segment changes from CCT AAG to CCT ATG. Name the mutation that replaces one base with another.",
+    accepted: ["substitution", "a substitution", "base substitution"],
+    model: "Substitution",
+    explain: "The middle base of the second triplet changes from A to T. The total length stays the same.",
+    misconception: "Repeating a section would increase the length.",
+    hintCue: "Which letter differs?"
+  });
+  X("mut-orientation", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A diagram uses arrows for double-stranded DNA segments. Before: A→ B→ C→ D→. After: A→ C← B← D→. Classify the mutation and describe the evidence.",
+    markPoints: ["This is an inversion.", "B and C remain between A and D, in the opposite order and orientation."],
+    markNotes: [{"accept": ["C and B have switched direction together."], "notEnough": ["Two bases have been exchanged."]}, {"accept": ["The flanking segments remain in place. The central block is reversed."], "notEnough": ["The length stays the same."]}],
+    model: "The B–C section has turned end for end. Both segments remain, so the change is an inversion.",
+    explain: "This is an inversion. B and C remain between A and D, in the opposite order and orientation.",
+    misconception: "No segment has been lost or added.",
+    hintCue: "Check which segments are present as well as their arrows."
+  });
+  X("mut-protein", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two coding triplets specify the same amino acid. Explain what happens to the amino acid sequence if a substitution changes one of these triplets into the other.",
+    markPoints: ["The DNA sequence changes.", "The amino acid at that position is unchanged, so this substitution leaves the amino acid sequence unchanged."],
+    markNotes: [{"accept": ["One base has been replaced."], "notEnough": ["Nothing changes in DNA."]}, {"accept": ["Both triplets specify the same residue."], "notEnough": ["All substitutions have no effect."]}],
+    model: "One base changes, but the new triplet specifies the original amino acid. The protein therefore has the same amino acid sequence.",
+    explain: "The DNA sequence changes. The amino acid at that position is unchanged, so this substitution leaves the amino acid sequence unchanged.",
+    misconception: "A change in DNA need not change a protein sequence.",
+    hintCue: "Compare what the two triplets specify."
+  });
+  X("mut-stop", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A substitution changes an amino-acid triplet in the middle of a coding sequence into a stop signal. Explain how this can affect the protein.",
+    markPoints: ["Translation ends earlier.", "The chain lacks the later amino acids, which can affect folding or function."],
+    markNotes: [{"accept": ["The ribosome stops at the changed triplet."], "notEnough": ["A stop amino acid is added."]}, {"accept": ["The shortened protein may lack a functional region."], "notEnough": ["Every amino acid changes."]}],
+    model: "The new stop signal ends translation early. The shorter chain may lack a region needed for its normal function.",
+    explain: "Translation ends earlier. The chain lacks the later amino acids, which can affect folding or function.",
+    misconception: "The mutation need not shift the reading frame.",
+    hintCue: "What normally happens at a stop signal?"
+  });
+  X("mut-whole", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "One complete triplet is deleted from the middle of a coding sequence. Explain what changes in the amino acid sequence and what happens to the reading frame.",
+    markPoints: ["One amino acid is omitted.", "The remaining bases are still grouped from the same triplet boundaries."],
+    markNotes: [{"accept": ["The amino acid specified by that triplet is missing."], "notEnough": ["A DNA base is an amino acid."]}, {"accept": ["The following triplet boundaries still align."], "notEnough": ["Everything after the deletion changes."]}],
+    model: "Removing a whole triplet omits its amino acid. Downstream triplets keep their original grouping.",
+    explain: "One amino acid is omitted. The remaining bases are still grouped from the same triplet boundaries.",
+    misconception: "Deletion does not always cause a frameshift.",
+    hintCue: "How many bases make one triplet?"
+  });
+  X("mut-repeat", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two bases are duplicated in the middle of a coding sequence. Explain why the effect can extend beyond the duplicated section.",
+    markPoints: ["The two extra bases shift the downstream triplet boundaries.", "Later triplets can specify different amino acids or a stop signal."],
+    markNotes: [{"accept": ["Adding two bases alters the grouping into threes."], "notEnough": ["Two whole triplets are added."]}, {"accept": ["The altered groups may specify a different sequence."], "notEnough": ["All later amino acids must change."]}],
+    model: "Two extra bases do not form a whole triplet. Regrouping the downstream bases can change several amino acids.",
+    explain: "The two extra bases shift the downstream triplet boundaries. Later triplets can specify different amino acids or a stop signal.",
+    misconception: "The change need not add just two amino acids.",
+    hintCue: "Compare the number of added bases with the size of a triplet."
+  });
+  X("mut-limits", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A substitution changes one amino acid. Assess the claim that the protein must lose all its function.",
+    markPoints: ["The change could alter folding or a region needed for function.", "The changed amino acid might have little effect, so sequence evidence alone does not establish complete loss."],
+    markNotes: [{"accept": ["The change could disrupt a binding site."], "notEnough": ["All substitutions stop translation."]}, {"accept": ["Activity could be retained and would need testing."], "notEnough": ["The protein must be inactive."]}],
+    model: "A different amino acid can affect folding or a binding site, but some changes leave function largely intact. A measurement of activity would test the claim.",
+    explain: "The change could alter folding or a region needed for function. The changed amino acid might have little effect, so sequence evidence alone does not establish complete loss.",
+    misconception: "A changed amino acid does not establish total loss of function.",
+    hintCue: "Does the sequence tell you the activity of the protein?"
+  });
   S("a2-mutation-type", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M",
     "A DNA sequence AAT CGC becomes AAT CGC CGC. Which mutation is this?",
     [["Duplication", ""], ["Deletion", "Nothing has been lost."], ["Substitution", "No single base has been swapped."], ["Inversion", "No section is reversed."]],
