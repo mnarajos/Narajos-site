@@ -1,0 +1,187 @@
+/* GCSE Milestone: a timed test on one block of lessons. All questions are answered first; feedback comes at the end.
+   Time allowed follows the GCSE papers: 75 minutes for 70 marks. Extra time is 25%, chosen when the countdown ends.
+   Everything is kept on this device only. */
+(function(){
+"use strict";
+var KEY="narajos-gcse-milestone-v1",PER_MARK=75*60/70,EXTRA=0.25;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function create(ctx){
+ var DATA=window.GcseMilestoneData||{},esc=ctx.esc,rich=ctx.rich,T=null,tick=null,store=load();
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true;}catch(e){return false;}}
+ function $(s,r){return (r||document).querySelector(s);}
+ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+ function higher(){return ctx.getTier()!=="F";}
+ function icon(){return '<svg class="ms-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 21V9a6 6 0 0 1 12 0v12z" fill="var(--ms-stone)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 21h18M9.500 12h5M9.500 15.500h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';}
+ function shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function clock(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+ function mins(s){var m=Math.round(s/60);return m+(m===1?" minute":" minutes");}
+ function pm(p){return p.marks||1;}
+ /* The questions for a set at the pupil's tier: a Higher-only question is replaced by its Foundation partner. */
+ function questions(M,setId,H){var set=M.sets.filter(function(s){return s.id===setId;})[0]||M.sets[0];
+  return set.q.map(function(q){return q.tier==="H"&&!H?q.f:q;}).filter(Boolean);}
+ function qMarks(q){return q.parts.reduce(function(n,p){return n+pm(p);},0);}
+ function total(qs){return qs.reduce(function(n,q){return n+qMarks(q);},0);}
+ function nextSet(id){var M=DATA[id],done=(store.done&&store.done[id]||[]).map(function(d){return d.set;});
+  for(var i=0;i<M.sets.length;i++)if(done.indexOf(M.sets[i].id)<0)return {id:M.sets[i].id,seen:false};
+  var last=done[done.length-1],k=M.sets.map(function(s){return s.id;}).indexOf(last);
+  return {id:M.sets[(k+1)%M.sets.length].id,seen:true};}
+
+ /* ---------- Marking ---------- */
+ function norm(v){return String(v==null?"":v).trim().toLowerCase().replace(/,/g,"").replace(/\s+/g," ");}
+ function numOf(v){var m=/^-?\d+(?:\.\d+)?/.exec(norm(v).replace(/^\+/,""));return m?parseFloat(m[0]):NaN;}
+ function markPart(p,v){
+  if(p.t==="mcq")return v===p.a?pm(p):0;
+  if(p.t==="multi")return (v||[]).filter(function(i){return p.a.indexOf(i)>-1;}).length*(pm(p)/p.a.length);
+  if(p.t==="num")return Math.abs(numOf(v)-p.a)<=(p.tol||0)?pm(p):0;
+  if(p.t==="gap"){var got=v||[],sw=p.swap||[],n=0,pair=sw.map(function(i){return p.a[i];}),seen=[];
+   p.a.forEach(function(w,i){if(sw.indexOf(i)<0){if(got[i]===w)n++;}else if(pair.indexOf(got[i])>-1&&seen.indexOf(got[i])<0){seen.push(got[i]);n++;}});
+   return n*(pm(p)/p.a.length);}
+  return 0;}
+ function blank(p,v){if(p.t==="mcq")return typeof v!=="number";if(p.t==="multi")return !(v&&v.length);if(p.t==="num")return norm(v)==="";
+  if(p.t==="gap")return !v||p.a.some(function(_,i){return !v[i];});return true;}
+ function score(qs,ans){var n=0;qs.forEach(function(q){q.parts.forEach(function(p,i){n+=markPart(p,ans[q.id+"."+i]);});});return n;}
+ function blanks(qs,ans){var n=0;qs.forEach(function(q){q.parts.forEach(function(p,i){if(blank(p,ans[q.id+"."+i]))n++;});});return n;}
+
+ /* ---------- Figures ---------- */
+ function curveY(c,x){if(c.kind==="peak"){var w=x<=c.p?c.w:c.w2;return c.max*Math.exp(-Math.pow(x-c.p,2)/(2*w*w));}return c.max*(1-Math.exp(-c.k*x));}
+ function figure(f){if(!f)return "";
+  if(f.type==="table")return '<div class="ms-tablewrap"><table class="ms-table"><thead><tr>'+f.head.map(function(h){return '<th scope="col">'+esc(h)+'</th>';}).join("")+'</tr></thead><tbody>'+f.rows.map(function(r){return '<tr>'+r.map(function(c,i){return i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+  var X0=46,X1=306,Y0=176,Y1=18,xmax=f.xt?f.xt[f.xt.length-1]:100;
+  function px(x){return X0+(X1-X0)*x/xmax;}function py(y){return Y0-(Y0-Y1)*y/100;}
+  var s='<figure class="ms-fig"><svg viewBox="0 0 320 222" role="img" aria-label="'+esc(f.alt)+'"><path class="ms-axis" d="M'+X0+' '+Y1+'V'+Y0+'H'+X1+'"/>';
+  (f.xt||[]).forEach(function(t){s+='<path class="ms-axis" d="M'+px(t)+' '+Y0+'v5"/><text class="ms-tick" x="'+px(t)+'" y="'+(Y0+17)+'" text-anchor="middle">'+t+'</text>';});
+  f.curves.forEach(function(c){var d="";for(var i=0;i<=60;i++){var x=xmax*i/60;d+=(i?"L":"M")+px(x).toFixed(1)+" "+py(curveY(c,x)).toFixed(1);}
+   s+='<path class="ms-line'+(c.dash?" dash":"")+'" d="'+d+'"/>';
+   if(c.label)s+='<text class="ms-lab" x="'+(X1-2)+'" y="'+(py(curveY(c,xmax))-8)+'" text-anchor="end">'+esc(c.label)+'</text>';});
+  (f.points||[]).forEach(function(p){var c=f.curves[p.c],x=px(p.x),y=py(curveY(c,p.x));
+   s+='<circle class="ms-pt" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.500"/><text class="ms-ptl" x="'+(x+9).toFixed(1)+'" y="'+(y+17).toFixed(1)+'">'+esc(p.label)+'</text>';});
+  s+='<text class="ms-axl" x="'+((X0+X1)/2)+'" y="'+(f.xt?214:198)+'" text-anchor="middle">'+esc(f.x)+'</text><text class="ms-axl" transform="translate(16 '+((Y0+Y1)/2)+') rotate(-90)" text-anchor="middle">'+esc(f.y)+'</text></svg></figure>';
+  return s;}
+
+ /* ---------- Start page ---------- */
+ function start(id,focus){var M=DATA[id],H=higher(),set=nextSet(id),qs=questions(M,set.id,H),tot=total(qs),secs=Math.round(tot*PER_MARK/60)*60;
+  var cur=store.cur&&store.cur.id===id?store.cur:null,last=store.last&&store.last[id];
+  var h='<p class="crumb"><a href="#topic-'+M.topic+'">← Back to the topic</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>';
+  if(cur){h+='<p class="lead">You have a Milestone in progress, with '+clock(cur.left)+' left'+(cur.phase==="x"?" of your extra time":"")+'.</p><p><button class="btn primary big" type="button" id="ms-go">Carry on</button></p><p><button class="btn" type="button" id="ms-new">Start again</button></p>';}
+  else{h+='<ul class="ms-facts"><li><b>'+tot+' marks</b> · '+qs.length+' questions · '+(H?"Higher":"Foundation")+'</li><li><b>'+mins(secs)+'</b>, the same time for each mark as your GCSE papers</li><li>No hints. You see your marks and feedback at the end.</li><li>Extra time in exams? You can add it when the countdown ends.</li></ul>'+
+   (set.seen?'<p class="ms-note">You have seen these questions before. New sets are being written.</p>':'')+
+   '<p><button class="btn primary big" type="button" id="ms-go">Start the countdown</button></p>';}
+  if(last)h+='<section class="ms-last" aria-labelledby="ms-last-h"><h2 id="ms-last-h">Last time: '+fmtMarks(last.score)+' out of '+last.total+'</h2><p><a class="btn" href="#milestone-'+id+'-feedback">See my feedback</a></p></section>';
+  ctx.render(h,focus);
+  $("#ms-go").addEventListener("click",function(){if(!cur)begin(id,set.id,H,secs);run(id);});
+  var nw=$("#ms-new");if(nw)nw.addEventListener("click",function(){store.cur=null;save();start(id);});}
+ function begin(id,setId,H,secs){var M=DATA[id],order={};
+  questions(M,setId,H).forEach(function(q){q.parts.forEach(function(p,i){if((p.t==="mcq"||p.t==="multi")&&!p.fixed)order[q.id+"."+i]=shuffle(p.opts.length);});});
+  store.cur={id:id,set:setId,H:H,order:order,ans:{},i:0,left:secs,secs:secs,phase:"run",reg:null};save();}
+
+ /* ---------- The test ---------- */
+ function partHTML(q,p,i,c,review){var k=q.id+"."+i,v=c.ans[k],h="",ord=c.order[k]||p.opts&&p.opts.map(function(_,n){return n;});
+  var label=(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">['+pm(p)+(pm(p)===1?" mark":" marks")+']</span>';
+  if(p.t==="mcq"||p.t==="multi"){var multi=p.t==="multi";
+   h+='<fieldset class="q ms-part" data-k="'+k+'"><legend>'+label+'</legend>'+(multi?'<p class="ms-how">Choose '+(p.pick===2?"two":p.pick)+'.</p>':'');
+   ord.forEach(function(o){var on=multi?(v||[]).indexOf(o)>-1:v===o;
+    h+='<label class="opt"><input type="'+(multi?"checkbox":"radio")+'" name="'+k+'" value="'+o+'"'+(on?" checked":"")+'><span class="otext">'+rich(esc(p.opts[o]))+'</span></label>';});
+   return h+'</fieldset>';}
+  if(p.t==="num")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-num" id="in-'+k+'" inputmode="decimal" autocomplete="off" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p></div>';
+  if(p.t==="gap"){var n=-1,text=esc(p.text).replace(/\[(\d)\]/g,function(_,g){n++;var cur=v&&v[g]||"";
+    return '<select class="ms-gap" data-g="'+g+'" aria-label="Gap '+(+g+1)+'"><option value="">choose</option>'+p.bank.map(function(b){return '<option'+(b===cur?" selected":"")+'>'+esc(b)+'</option>';}).join("")+'</select>';});
+   return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(p.q)+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p>'+(p.note?'<p class="ms-how">'+esc(p.note)+'</p>':'')+'</div>';}
+  return "";}
+ function read(q,c){q.parts.forEach(function(p,i){var k=q.id+"."+i,box=$('[data-k="'+k+'"]');if(!box)return;
+   if(p.t==="mcq"){var r=$("input:checked",box);if(r)c.ans[k]=+r.value;}
+   if(p.t==="multi")c.ans[k]=$$("input:checked",box).map(function(x){return +x.value;});
+   if(p.t==="num")c.ans[k]=$("input",box).value;
+   if(p.t==="gap")c.ans[k]=$$("select",box).map(function(s){return s.value;});});}
+ function stopClock(){if(tick){clearInterval(tick);tick=null;}}
+ function run(id){var c=store.cur,M=DATA[id];if(!c||c.id!==id)return start(id);
+  T={id:id,qs:questions(M,c.set,c.H)};document.body.dataset.view="lesson";
+  if(c.phase==="over")return timeUp();
+  stopClock();tick=setInterval(function(){if(!store.cur)return stopClock();var c=store.cur;c.left--;
+   var el=$("#ms-clock");if(el){el.textContent=clock(c.left);el.classList.toggle("low",c.left<=60);}
+   if(c.left===300||c.left===60)ctx.say(mins(c.left)+" left.");
+   if(c.left%5===0)save();
+   if(c.left<=0){var q=T.qs[c.i];if($("#msf"))read(q,c);if(c.phase==="run")timeUp();else finish();}},1000);
+  draw();}
+ function draw(){var c=store.cur,qs=T.qs,q=qs[c.i],last=c.i===qs.length-1,tot=total(qs);
+  var h='<div class="ltop ms-top"><button class="ms-pause" type="button" id="ms-pause">Pause</button><span class="ms-clockwrap">'+(c.phase==="x"?"Extra time ":"Time left ")+'<span id="ms-clock" class="ms-clock" role="timer">'+clock(c.left)+'</span></span></div>'+
+   '<p class="ms-count">Question '+(c.i+1)+' of '+qs.length+'</p><form id="msf" novalidate><h1 class="sr-only" tabindex="-1">Question '+(c.i+1)+'</h1>'+
+   (q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return partHTML(q,p,i,c);}).join("")+
+   '<div class="ms-nav">'+(c.i?'<button class="btn" type="button" id="ms-back">Back</button>':'<span></span>')+'<button class="btn primary" type="submit">'+(last?"Finish":"Next")+'</button></div></form>'+
+   '<nav class="ms-map" aria-label="All questions">'+qs.map(function(x,n){var done=!x.parts.some(function(p,i){return blank(p,c.ans[x.id+"."+i]);});
+    return '<button type="button" data-n="'+n+'"'+(n===c.i?' aria-current="true"':'')+' class="'+(done?"done":"")+'" aria-label="Question '+(n+1)+(done?", answered":", not answered")+'">'+(n+1)+'</button>';}).join("")+'</nav><p class="ms-how">'+tot+' marks in total. You can go back and change any answer.</p><div id="ms-panel"></div>';
+  ctx.render(h);
+  function go(n){read(q,c);c.i=n;save();draw();}
+  $("#msf").addEventListener("change",function(e){var b=e.target.closest(".ms-part");if(b){var p=q.parts[+b.dataset.k.split(".")[1]];
+    if(p.t==="multi"&&$$("input:checked",b).length>p.pick){e.target.checked=false;ctx.say("Choose "+p.pick+" only.");}}read(q,c);save();});
+  $("#msf").addEventListener("submit",function(e){e.preventDefault();read(q,c);save();if(!last)return go(c.i+1);
+   var n=blanks(qs,c.ans);if(!n)return finish();
+   panel('<h2>'+n+(n===1?" answer is":" answers are")+' blank</h2><p>Blank answers score no marks.</p><p><button class="btn" type="button" id="ms-stay">Go back</button> <button class="btn primary" type="button" id="ms-end">Finish anyway</button></p>');
+   $("#ms-stay").addEventListener("click",function(){var f=0;qs.some(function(x,n){if(x.parts.some(function(p,i){return blank(p,c.ans[x.id+"."+i]);})){f=n;return true;}});go(f);});
+   $("#ms-end").addEventListener("click",finish);});
+  $("#ms-pause").addEventListener("click",function(){var id=T.id;pause();document.body.dataset.view="page";start(id);});
+  var b=$("#ms-back");if(b)b.addEventListener("click",function(){go(c.i-1);});
+  $$(".ms-map button").forEach(function(x){x.addEventListener("click",function(){go(+x.dataset.n);});});}
+ function panel(h){var p=$("#ms-panel");p.innerHTML='<section class="ms-panel" role="alertdialog" aria-labelledby="ms-panel-h" tabindex="-1">'+h.replace("<h2>",'<h2 id="ms-panel-h">')+'</section>';p.firstChild.focus();p.firstChild.scrollIntoView({block:"center"});}
+ function timeUp(){var c=store.cur;stopClock();c.phase="over";c.left=0;if(c.reg==null)c.reg=score(T.qs,c.ans);save();
+  var extra=Math.round(c.secs*EXTRA/60)*60;draw();$("#msf").inert=true;$$(".ms-map button").forEach(function(b){b.disabled=true;});
+  panel('<h2>Time is up</h2><p>Do you have extra time in your exams?</p><p><button class="btn" type="button" id="ms-extra">Yes: add 25% ('+mins(extra)+')</button></p><p><button class="btn primary" type="button" id="ms-end">No: finish and see my marks</button></p>');
+  ctx.say("Time is up.");
+  $("#ms-extra").addEventListener("click",function(){c.phase="x";c.left=extra;save();run(c.id);});
+  $("#ms-end").addEventListener("click",finish);}
+ function finish(){var c=store.cur;if(!c)return;stopClock();var qs=T.qs,sc=score(qs,c.ans);
+  var res={set:c.set,H:c.H,order:c.order,ans:c.ans,score:sc,reg:c.reg==null?sc:c.reg,usedExtra:c.reg!=null&&c.phase!=="over",total:total(qs),when:Date.now()};
+  store.last=store.last||{};store.last[c.id]=res;store.done=store.done||{};(store.done[c.id]=store.done[c.id]||[]).push({set:c.set,score:sc,total:res.total,when:res.when});
+  var id=c.id;store.cur=null;save();T=null;document.body.dataset.view="page";
+  if(location.hash==="#milestone-"+id+"-feedback")feedback(id);else location.hash="#milestone-"+id+"-feedback";}
+
+ /* ---------- Feedback ---------- */
+ function fmtMarks(n){return Math.round(n*10)/10;}
+ var SKILL={calc:"calculations",graph:"reading graphs",practical:"practical work",recall:"recalling facts"};
+ function reviewPart(q,p,i,r){var k=q.id+"."+i,v=r.ans[k],got=markPart(p,v),full=got===pm(p),isBlank=blank(p,v),h='<div class="ms-rev '+(full?"good":"bad")+'">';
+  h+='<p class="ms-revq">'+(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">'+fmtMarks(got)+' / '+pm(p)+'</span></p>';
+  function line(cls,lab,t){return '<p class="ms-ans '+cls+'"><b>'+lab+'</b> '+t+'</p>';}
+  if(p.t==="mcq"){if(full)h+=line("right","✓ Your answer:",rich(esc(p.opts[p.a])));
+   else h+=(isBlank?line("wrong","✗","No answer"):line("wrong","✗ Your answer:",rich(esc(p.opts[v])))+(p.fb&&p.fb[v]?'<p class="ms-why">'+rich(esc(p.fb[v]))+'</p>':''))+line("right","✓ Correct:",rich(esc(p.opts[p.a])));}
+  if(p.t==="multi"){(v||[]).forEach(function(o){var ok=p.a.indexOf(o)>-1;h+=line(ok?"right":"wrong",ok?"✓ Your answer:":"✗ Your answer:",rich(esc(p.opts[o])))+(!ok&&p.fb[o]?'<p class="ms-why">'+rich(esc(p.fb[o]))+'</p>':'');});
+   if(isBlank)h+=line("wrong","✗","No answer");
+   p.a.filter(function(o){return (v||[]).indexOf(o)<0;}).forEach(function(o){h+=line("right","✓ Also correct:",rich(esc(p.opts[o])));});}
+  if(p.t==="num"){var slip=p.slips&&p.slips[norm(v).replace(/[^\d.\-].*$/,"")];
+   if(full)h+=line("right","✓ Your answer:",esc(v));else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(slip?'<p class="ms-why">'+esc(slip)+'</p>':'')+line("right","✓ Working:",esc(p.work));}
+  if(p.t==="gap"){var g=v||[],sw=p.swap||[],pair=sw.map(function(n){return p.a[n];}),used=[];
+   var filled=esc(p.text).replace(/\[(\d)\]/g,function(_,n){n=+n;var ok=sw.indexOf(n)<0?g[n]===p.a[n]:pair.indexOf(g[n])>-1&&used.indexOf(g[n])<0;if(ok&&sw.indexOf(n)>-1)used.push(g[n]);return '<span class="ms-fill '+(ok?"right":"wrong")+'">'+(ok?"✓ ":"✗ ")+esc(g[n]||"blank")+'</span>';});
+   h+='<p class="ms-ans">'+filled+'</p>'+(full?'':line("right","✓ Correct:",esc(p.text.replace(/\[(\d)\]/g,function(_,n){return p.a[n];})))+'<p class="ms-why">'+esc(p.why)+'</p>');}
+  return h+'</div>';}
+ function feedback(id,focus){var M=DATA[id],r=store.last&&store.last[id];if(!r)return start(id,focus);
+  var qs=questions(M,r.set,r.H),byL={},bySkill={},wrongQ=[];
+  qs.forEach(function(q){var lost=false;q.parts.forEach(function(p,i){var got=markPart(p,r.ans[q.id+"."+i]);
+    var L=byL[q.l]=byL[q.l]||{got:0,of:0};L.got+=got;L.of+=pm(p);var S=bySkill[p.skill]=bySkill[p.skill]||{got:0,of:0};S.got+=got;S.of+=pm(p);if(got<pm(p))lost=true;});if(lost)wrongQ.push(q);});
+  var h='<p class="crumb"><a href="#topic-'+M.topic+'">← Back to the topic</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>'+
+   '<p class="ms-score"><b>'+fmtMarks(r.score)+'</b> out of '+r.total+'</p>';
+  if(r.usedExtra)h+='<p class="ms-time">In the normal time: <b>'+fmtMarks(r.reg)+'</b> · With 25% extra time: <b>'+fmtMarks(r.score)+'</b></p>';
+  else h+='<p class="ms-time">All in the normal time.</p>';
+  var rows=M.lessons.filter(function(l){return byL[l[0]];}).map(function(l){var L=byL[l[0]],pc=L.got/L.of;return {id:l[0],name:l[1],L:L,pc:pc,band:pc>=0.8?2:pc>=0.4?1:0};});
+  h+='<section aria-labelledby="ms-les"><h2 id="ms-les">Your marks by lesson</h2><ul class="ms-lessons">'+rows.map(function(x){
+   var learn='#subtopic-'+M.topic+'-'+x.id+'?route=learn',rev='#lesson-'+M.topic+'-'+x.id;
+   return '<li class="band'+x.band+'"><span class="ms-ln">'+esc(x.name)+'</span><span class="ms-lm">'+fmtMarks(x.L.got)+' / '+x.L.of+'</span><span class="ms-lnext">'+
+    (x.band===2?'✓ Secure for now':x.band===1?'<a href="'+rev+'">Revise this lesson</a>':'<a href="'+learn+'">Learn it again, with the video</a>, then <a href="'+rev+'">Revise</a>')+'</span></li>';}).join("")+'</ul></section>';
+  var weak=Object.keys(bySkill).filter(function(s){var S=bySkill[s];return S.of-S.got>=2&&S.got/S.of<=0.5;}).sort(function(a,b){return (bySkill[b].of-bySkill[b].got)-(bySkill[a].of-bySkill[a].got);}).slice(0,2);
+  if(weak.length)h+='<p class="ms-pattern"><b>A pattern:</b> you lost most marks on '+weak.map(function(s){var S=bySkill[s];return SKILL[s]+' ('+fmtMarks(S.got)+' of '+S.of+')';}).join(" and ")+'.'+(weak.indexOf("calc")>-1?' <a href="#practice">Skills practice</a> will help.':'')+'</p>';
+  var todo=rows.filter(function(x){return x.band<2;}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
+  h+='<section class="ms-do" aria-labelledby="ms-do-h"><h2 id="ms-do-h">Do next</h2>'+(todo.length?'<ol>'+todo.map(function(x){return '<li>'+(x.band?'<a href="#lesson-'+M.topic+'-'+x.id+'">Revise: '+esc(x.name)+'</a>':'<a href="#subtopic-'+M.topic+'-'+x.id+'?route=learn">Learn again: '+esc(x.name)+'</a>')+'</li>';}).join("")+'<li>Come back in a few days and <a href="#milestone-'+id+'">take the Milestone again</a>.</li></ol>':'<p>Every lesson is secure for now. Try the Milestone again in a few weeks to check it has stuck.</p>')+'</section>';
+  h+='<section aria-labelledby="ms-go-h"><h2 id="ms-go-h">'+(wrongQ.length?"Go over these ("+wrongQ.length+")":"Every answer was right")+'</h2>'+wrongQ.map(function(q){return qReview(q,r,qs);}).join("")+'</section>';
+  var right=qs.filter(function(q){return wrongQ.indexOf(q)<0;});
+  if(right.length&&wrongQ.length)h+='<details class="ms-right"><summary>The '+right.length+' you got right</summary>'+right.map(function(q){return qReview(q,r,qs);}).join("")+'</details>';
+  ctx.render(h,focus);}
+ function qReview(q,r,qs){return '<article class="ms-qrev"><h3>Question '+(qs.indexOf(q)+1)+'</h3>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return reviewPart(q,p,i,r);}).join("")+'<p class="ms-tip"><b>Next time:</b> '+esc(q.tip)+'</p></article>';}
+
+ /* ---------- Hooks for the course page ---------- */
+ function route(h,focus){var m=/^milestone-([bcp]\d+-[a-z0-9]+?)(-feedback)?$/.exec(h);if(!m||!DATA[m[1]])return false;
+  pause();document.body.dataset.sci=m[1].charAt(0);document.body.dataset.view="page";
+  if(m[2])feedback(m[1],focus);else start(m[1],focus);return true;}
+ function pause(){if(tick&&store.cur&&T){var q=T.qs[store.cur.i];if($("#msf"))read(q,store.cur);save();}stopClock();T=null;}
+ function topicLinks(t){var ids=Object.keys(DATA).filter(function(id){return DATA[id].topic===t;});if(!ids.length)return "";
+  return '<nav class="ms-links" aria-label="Milestones">'+ids.map(function(id){return '<a class="btn" href="#milestone-'+id+'">'+icon()+'Milestone: '+esc(DATA[id].title)+'</a>';}).join("")+'</nav>';}
+ return {route:route,leave:pause,isActive:function(){return !!tick;},topicLinks:topicLinks,_mark:markPart,_data:DATA,_perMark:PER_MARK};
+}
+window.GcseMilestone={create:create};
+})();
