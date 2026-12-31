@@ -21,7 +21,7 @@
   all.splice(all.indexOf(causes) + 1, 0, tests);
   L["f175/a3.investigations"] = lesson("Describe common causes of infertility and how a clinic investigates them.",
     ["Causes include low sperm count, anovulation, blocked oviducts, endometriosis and fibroids.", "A history comes first. Tests then look at each step.", "Low progesterone can suggest that ovulation has not happened, but timing matters."],
-    take(["input:causes", "input:investigations", "ask:x-progesterone-test", "ask:progesterone-timing"]).concat(write("investigations-write",
+    take(["input:causes", "input:investigations", "input:semen-report", "input:male-hormones", "ask:x-progesterone-test", "ask:progesterone-timing"]).concat(write("investigations-write",
       "Explain why a fertility clinic may use more than one kind of test.",
       ["Infertility can be caused by a problem at different steps.", "Each test gives information about only some of these steps."],
       "Different tests look at different steps, so one test rarely explains everything.",
@@ -32,7 +32,7 @@
   base.flow = take(["ask:pre", "input:steps", "set:steps", "input:blocked", "set:blocked", "ask:apply"]);
 
   // Each short lesson's Revise set holds only the questions on what it teaches.
-  const HOME = {"steps": "a3", "blocked": "a3", "causes": "a3.investigations"};
+  const HOME = {"steps": "a3", "blocked": "a3", "causes": "a3.investigations", "semen-report": "a3.investigations", "male-hormones": "a3.investigations"};
   const OLDER = {"ls-f175-a3-challenge": "a3.investigations"};
   const taught = new Set();
   (window.KeystoneHumanChallenges?.questions || []).forEach(q => {

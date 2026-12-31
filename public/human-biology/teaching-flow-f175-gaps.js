@@ -114,6 +114,14 @@
       "After ovulation, progesterone rises as the corpus luteum develops. Sampling about a week before the expected next period aims to capture that rise. For example, for a regular 35-day cycle this means about day 28. A sample taken on day 21 could miss the rise if ovulation occurs later. One low result, especially in an irregular cycle, cannot establish persistent anovulation.",
       "Where anovulation is the problem, a fertility medicine may stimulate follicle development and ovulation. This can make an oocyte available for fertilisation. It does not remove a blockage that prevents sperm and oocyte from meeting."
     ]),
+    input("semen-report", "How do you read a semen analysis?", [
+      "Read each result against the matching reference. Total count is the number of sperm in the sample. Progressive motility is the percentage moving forwards. Morphology describes shape and may be reported as the percentage with a typical shape.",
+      "A fictional report gives 46 million sperm in total, 21% moving forwards and 5% with typical shape. Its lower reference values are 39 million, 30% and 4% respectively. Only forward movement is below its reference. This could reduce the chance of sperm reaching an oocyte. A single sample cannot establish whether fertilisation will occur."
+    ]),
+    input("male-hormones", "What can a hormone profile add?", [
+      "Luteinising hormone (LH) from the pituitary stimulates the testes to produce testosterone. Testosterone helps support sperm production. When testosterone falls, reduced negative feedback would normally allow LH to rise.",
+      "Low testosterone with high LH suggests the testes are responding poorly despite stimulation. Low testosterone with low LH suggests too little stimulation instead. These patterns help guide investigation. Neither identifies the exact cause on its own."
+    ]),
     ask("x-progesterone-test", mc("x-progesterone-test", "Interpret", "A blood test a week before an expected period shows low progesterone. What does this suggest?", 1,
       "Ovulation may not have happened in this cycle.",
       [["Both of her oviducts must now be blocked.", "Oviduct blockage does not stop ovulation or progesterone release."],

@@ -160,6 +160,18 @@
      ["A lack of the hormone FSH", "Endometriosis is about tissue in the wrong place, not FSH."],
      ["Implantation in an oviduct", "That is an ectopic pregnancy."]],
     "Endometrium-like tissue outside the uterus can cause pain and scarring that reduce fertility.", "Endo-metrium refers to which lining?");
+  X("a3-semen-reference", "3.2", "apply", "transfer", "f175/a3#semen-report", "C:M R:M A:M S:M", {
+    type: "written", stem: "A sample has 52 million sperm (lower reference 39 million), 36% moving forwards (30%) and 2% typically shaped (4%). Explain why describing the whole sample as within reference limits is misleading.",
+    markPoints: ["Total count and progressive motility both exceed their lower reference values.", "Only 2% have typical shape, below the 4% reference. The other two results do not measure shape."],
+    markNotes: [{accept:["52 exceeds 39 million and 36% exceeds 30%."],notEnough:["There are enough sperm. Also check movement."]},{accept:["The proportion with typical morphology is below the reference."],notEnough:["Only 2% are malformed. The figure is for typical shape."]}],
+    model: "Count and forward movement are above their lower references. Typical shape is below its reference, at 2% compared with 4%. A high count cannot establish that morphology is within range.",
+    explain: "Compare like with like. Each value describes a different feature of the same sample.", misconception: "The percentage with typical shape is the percentage with abnormal shape.", hintCue: "Which result uses the 4% reference?" });
+  X("a3-lh-response", "3.2", "apply", "transfer", "f175/a3#male-hormones", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two men have low testosterone. Arun also has low LH, while Ben has high LH. Explain why reduced stimulation of the testes fits one profile better than the other.",
+    markPoints: ["Arun has low LH, so the testes receive less stimulation to produce testosterone.", "Ben has high LH but low testosterone despite this stimulation, suggesting a reduced testicular response."],
+    markNotes: [{accept:["Too little LH could explain low testosterone in Arun."],notEnough:["Hormone levels are abnormal. Identify the direction of change."]},{accept:["High stimulation with low output is consistent with impaired testosterone production."],notEnough:["This proves that the testes are permanently damaged. The cause is still uncertain."]}],
+    model: "Arun’s low LH could leave the testes under-stimulated. Ben has a strong LH signal, yet testosterone is low. A reduced testicular response fits Ben better. Neither profile identifies the exact cause.",
+    explain: "Interpret the signal together with its expected effect. Low testosterone on its own cannot distinguish these explanations.", misconception: "Low testosterone always means low LH.", hintCue: "Which hormone is the signal and which is the expected response?" });
   S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
     "Which investigation checks male fertility?",
     [["Semen analysis of sperm number, movement and shape", ""],

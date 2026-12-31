@@ -884,6 +884,9 @@ load("human-biology/f173-laboratory-disciplines.js");
 load("human-biology/f174-growth-reference.js");
 load("human-biology/f174-food-label-comparisons.js");
 load("human-biology/f174-nutrient-excess.js");
+load("human-biology/teaching-flow-f175-reproduction.js");
+load("human-biology/teaching-flow-f175-gaps.js");
+load("human-biology/f175-fertility-split.js");
 load("human-biology/f175-pre-eclampsia.js");
 load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
