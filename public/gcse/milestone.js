@@ -6,7 +6,7 @@
 var KEY="narajos-gcse-milestone-v1",PER_MARK=75*60/70,EXTRA=0.25;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
 function create(ctx){
- var DATA=window.GcseMilestoneData||{},esc=ctx.esc,rich=ctx.rich,T=null,tick=null,store=load();
+ var DATA=window.GcseMilestoneData||{},esc=ctx.esc,rich=ctx.rich,T=null,tick=null,endAt=0,store=load();
  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));return true;}catch(e){return false;}}
  function $(s,r){return (r||document).querySelector(s);}
  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
@@ -101,7 +101,7 @@ function create(ctx){
   var cur=store.cur&&store.cur.id===id?store.cur:null,last=store.last&&store.last[id];
   var h='<p class="crumb"><a href="#milestones">← All Milestones</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Milestone: '+esc(M.title)+'</h1>';
   if(cur){h+='<p class="lead">You have a Milestone in progress, with '+clock(cur.left)+' left'+(cur.phase==="x"?" of your extra time":"")+'.</p><p><button class="btn primary big" type="button" id="ms-go">Carry on</button></p><p><button class="btn" type="button" id="ms-new">Start again</button></p>';}
-  else{h+='<ul class="ms-facts"><li><b>'+tot+' marks</b> · '+qs.length+' questions · '+(H?"Higher":"Foundation")+'</li><li><b>'+mins(secs)+'</b>, the same time for each mark as your GCSE papers</li><li>No hints. You see your marks and feedback at the end.</li><li>Extra time in exams? You can add it when the countdown ends.</li></ul>'+
+  else{h+='<ul class="ms-facts"><li><b>'+tot+' marks</b> · '+qs.length+' questions · '+(H?"Higher":"Foundation")+'</li><li><b>'+mins(secs)+'</b>, the same time for each mark as your GCSE papers</li><li>No hints. You see your marks and feedback at the end.</li><li>Extra time in exams? You can add it when the countdown ends.</li>'+(M.sheet?'<li>You can open the '+esc(M.sheet[0]).toLowerCase()+' at any time, as in the exam: '+sheetLink(M)+'</li>':'')+'</ul>'+
    (last&&Date.now()<retestAt(id)?'<p class="ms-note">You took this on '+day(last.when)+'. It is best to take it again from '+day(retestAt(id))+', after your Do next list.</p>':'')+
    (set.seen?'<p class="ms-note">You have seen these questions before. New sets are being written.</p>':'')+
    '<p><button class="btn primary big" type="button" id="ms-go">Start the countdown</button></p>';}
@@ -114,6 +114,7 @@ function create(ctx){
   store.cur={id:id,set:setId,H:H,order:order,ans:{},i:0,left:secs,secs:secs,phase:"run",reg:null};save();}
 
  /* ---------- The test ---------- */
+ function sheetLink(M){return M.sheet?'<a class="ms-sheet" href="'+M.sheet[1]+'" target="_blank" rel="noopener">'+esc(M.sheet[0])+'<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>':'';}
  function partHTML(q,p,i,c,review){var k=q.id+"."+i,v=c.ans[k],h="",ord=c.order[k]||p.opts&&p.opts.map(function(_,n){return n;});
   var label=(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">['+pm(p)+(pm(p)===1?" mark":" marks")+']</span>';
   if(p.t==="mcq"||p.t==="multi"){var multi=p.t==="multi";
@@ -136,14 +137,14 @@ function create(ctx){
  function run(id){var c=store.cur,M=DATA[id];if(!c||c.id!==id)return start(id);
   T={id:id,qs:questions(M,c.set,c.H)};document.body.dataset.view="lesson";
   if(c.phase==="over")return timeUp();
-  stopClock();tick=setInterval(function(){if(!store.cur)return stopClock();var c=store.cur;c.left--;
+  stopClock();endAt=Date.now()+c.left*1000;tick=setInterval(function(){if(!store.cur)return stopClock();var c=store.cur,was=c.left;c.left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
    var el=$("#ms-clock");if(el){el.textContent=clock(c.left);el.classList.toggle("low",c.left<=60);}
-   if(c.left===300||c.left===60)ctx.say(mins(c.left)+" left.");
-   if(c.left%5===0)save();
+   if((was>300&&c.left<=300)||(was>60&&c.left<=60))ctx.say(mins(c.left)+" left.");
+   if(c.left%5===0||was-c.left>1)save();
    if(c.left<=0){var q=T.qs[c.i];if($("#msf"))read(q,c);if(c.phase==="run")timeUp();else finish();}},1000);
   draw();}
  function draw(){var c=store.cur,qs=T.qs,q=qs[c.i],last=c.i===qs.length-1,tot=total(qs);
-  var h='<div class="ltop ms-top"><button class="ms-pause" type="button" id="ms-pause">Pause</button><span class="ms-clockwrap">'+(c.phase==="x"?"Extra time ":"Time left ")+'<span id="ms-clock" class="ms-clock" role="timer">'+clock(c.left)+'</span></span></div>'+
+  var h='<div class="ltop ms-top"><button class="ms-pause" type="button" id="ms-pause">Pause</button>'+sheetLink(DATA[T.id])+'<span class="ms-clockwrap">'+(c.phase==="x"?"Extra time ":"Time left ")+'<span id="ms-clock" class="ms-clock" role="timer">'+clock(c.left)+'</span></span></div>'+
    '<p class="ms-count">Question '+(c.i+1)+' of '+qs.length+'</p><form id="msf" novalidate><h1 class="sr-only" tabindex="-1">Question '+(c.i+1)+'</h1>'+
    (q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return partHTML(q,p,i,c);}).join("")+
    '<div class="ms-nav">'+(c.i?'<button class="btn" type="button" id="ms-back">Back</button>':'<span></span>')+'<button class="btn primary" type="submit">'+(last?"Finish":"Next")+'</button></div></form>'+

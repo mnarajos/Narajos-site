@@ -52,6 +52,12 @@ try{
   }
  }
 
+ // A Chemistry Milestone links to AQA's whole periodic table in a new tab; Biology has no data sheet.
+ await page.goto(base+'/gcse/?tier=higher#milestone-c2-ionic');await page.locator('#ms-go').click();
+ const sheet=page.locator('.ms-top a.ms-sheet');assert.equal(await sheet.getAttribute('target'),'_blank');assert.match(await sheet.getAttribute('href'),/^https:\/\/filestore\.aqa\.org\.uk\/.+PT\.PDF$/);
+ assert.match(await sheet.innerText(),/^Periodic table/);await page.getByRole('button',{name:'Pause'}).click();
+ await page.evaluate(k=>localStorage.removeItem(k),KEY);await page.goto(base+'/gcse/?tier=higher#topic-b4');await page.reload();await link.waitFor();
+
  // Typed words need the right spelling; linked gaps are all or nothing; a named slip can earn part marks.
  const marks=await page.evaluate(()=>{const g=window.GcseMilestone.create({esc:String,rich:String,say(){},render(){},getTier:()=>'FH'}),q=id=>window.GcseMilestoneData['b4-photo'].sets[0].q.find(x=>x.id===id).parts;
   const eq=q('a2')[0],cell=q('a10')[0],inv=q('a14')[0],ins=q('a4')[0];
@@ -70,7 +76,7 @@ try{
  assert.match(await page.locator('.ms-facts').innerText(),/30 marks · 17 questions · Higher[\s\S]*32 minutes/);
  await page.locator('#ms-go').click();
  assert.equal(await page.locator('#ms-clock').innerText(),'32:00');
- assert.equal(await page.locator('#question-help, #hint').count(),0,'no hints in a Milestone');
+ assert.equal(await page.locator('#question-help, #hint').count(),0,'no hints in a Milestone');assert.equal(await page.locator('.ms-sheet').count(),0);
 
  // All right, at each tier, is 30 out of 30; nothing is marked until the end.
  const M=data['b4-photo'];

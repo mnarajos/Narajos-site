@@ -62,3 +62,5 @@
 .ms-todo{list-style:none;padding:0;margin:.4rem 0}.ms-todo li{display:flex;align-items:center;gap:.6rem;min-height:44px}
 .ms-todo input{width:1.5rem;height:1.5rem;accent-color:var(--acc)}.ms-todo li:has(input:checked) a{text-decoration:line-through;color:var(--muted)}
 .ms-badge{display:inline-block;min-width:1.4em;padding:0 .35em;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.8rem;text-align:center}
+.ms-sheet{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;font-weight:700;white-space:nowrap}
+.ms-top{flex-wrap:wrap;gap:.3rem .9rem}

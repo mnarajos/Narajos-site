@@ -9,6 +9,8 @@
 window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
 "c2-ionic":{
  title:"Ions and ionic bonding",topic:"c2",
+ /* AQA's own insert for 8462, 8464 and 8465: the whole periodic table, as given in the exam. */
+ sheet:["Periodic table","https://filestore.aqa.org.uk/resources/science/AQA-8462-8464-8465-INS-PT.PDF"],
  stretch:[["#lesson-c5-ctxp1","New contexts: Chemistry Paper 1","ideas you know, in situations you have not met"],["#lesson-c2-traps","Exam traps: Bonding, structure, and the properties of matter","where marks are often lost"]],
  lessons:[["ionic","Ionic bonding (part 1)"],["ionic2","Ionic bonding (part 2)"],["ioniccmp","Properties of ionic compounds"]],
  sets:[{id:"A",q:[
@@ -44,14 +46,14 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"word",skill:"apply",ao:2,q:"Give the charge on the chloride ion.",how:"Type the charge, like 1+ or 1-.",
    a:["1-","-1","-"],slips:{"1+":"Gaining a negative electron makes the ion negative.","+1":"Gaining a negative electron makes the ion negative.","+":"Gaining a negative electron makes the ion negative.","7-":"The charge is the number of electrons gained, which is 1.","-7":"The charge is the number of electrons gained, which is 1."},
    why:"The ion has one more electron than protons, so its charge is 1−."}]},
- {id:"a8",l:"ionic2",stem:"Calcium is in Group 2. Oxygen is in Group 6. Calcium reacts with oxygen.",cras:[2,2,1,2],
+ {id:"a8",l:"ionic2",stem:"Calcium reacts with oxygen. Use the periodic table to find the group of each element.",cras:[2,3,1,2],
   tip:"Say which atom loses or gains electrons, and how many.",parts:[
   {t:"mcq",skill:"apply",ao:2,q:"What happens to each calcium atom?",
    opts:["It loses two electrons","It gains two electrons","It loses one electron","It shares two electrons"],a:0,
-   fb:[null,"Metal atoms lose electrons. The oxygen atom gains them.","A Group 2 atom has two outer electrons and loses both.","Sharing electrons is covalent bonding. Here electrons are transferred."]},
+   fb:[null,"Metal atoms lose electrons. The oxygen atom gains them.","Calcium is in Group 2, so each atom has two outer electrons and loses both.","Sharing electrons is covalent bonding. Here electrons are transferred."]},
   {t:"word",skill:"apply",ao:2,q:"Give the charge on the oxide ion that forms.",how:"Type the charge, like 1+ or 1-.",
    a:["2-","-2"],slips:{"2+":"The oxygen atom gains electrons, so its ion is negative.","+2":"The oxygen atom gains electrons, so its ion is negative.","6-":"A Group 6 atom gains 2 electrons to fill its outer shell, not 6.","-6":"A Group 6 atom gains 2 electrons to fill its outer shell, not 6."},
-   why:"A Group 6 atom gains 2 electrons to fill its outer shell, so the oxide ion is 2−."}]},
+   why:"Oxygen is in Group 6. Its atom gains 2 electrons to fill its outer shell, so the oxide ion is 2−."}]},
  {id:"a9",l:"ioniccmp",cras:[1,2,2,1],tip:"Giant structure, electrostatic forces, in all directions.",parts:[
   {t:"gap",skill:"recall",ao:1,marks:2,q:"Complete the sentence.",
    text:"An ionic compound is a giant [0] of ions,\nheld together by strong [1] forces.",a:["structure","electrostatic"],alt:{structure:["lattice"]},
@@ -75,14 +77,14 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"word",cs:true,skill:"apply",ao:2,q:"Aluminium ions are Al^3+. Oxide ions are O^2-. Give the formula of aluminium oxide.",how:"Type small numbers as ordinary numbers, like H2O.",
    a:["Al2O3"],slips:{"AlO":"3+ and 2− do not balance. Two Al^3+ (6+) balance three O^2- (6−).","Al3O2":"The numbers are the wrong way round. Two Al^3+ (6+) balance three O^2- (6−).","AlO2":"One Al^3+ (3+) does not balance two O^2- (4−)."},
    why:"Two Al^3+ ions (6+) are balanced by three O^2- ions (6−). The formula is Al_2O_3."}]},
- {id:"a13",l:"ionic2",stem:"Lithium is in Group 1. Fluorine is in Group 7. Lithium reacts with fluorine.",cras:[2,2,2,2],
+ {id:"a13",l:"ionic2",stem:"Lithium reacts with fluorine. Use the periodic table to find the group of each element.",cras:[2,3,2,2],
   tip:"Describe the transfer: which atom, lose or gain, how many electrons.",parts:[
   {t:"gap",skill:"apply",ao:2,marks:1,link:true,q:"Complete the sentence. Both words must be right for the mark.",
    text:"Each lithium atom [0] [1] electron.",a:["loses","one"],alt:{one:["1"]},
-   why:"A Group 1 atom loses its one outer electron."},
+   why:"Lithium is in Group 1, so each atom loses its one outer electron."},
   {t:"word",cs:true,skill:"apply",ao:2,q:"Give the formula of the ion that a fluorine atom forms.",how:"Type the symbol, then the charge, like Na+.",
    a:["F-","F1-"],slips:{"F+":"A fluorine atom gains an electron, so its ion is negative.","F":"Add the charge. The ion is negative because it gained an electron.","Fl-":"The symbol for fluorine is F."},
-   why:"A fluorine atom gains one electron to form the fluoride ion, F^-."}]},
+   why:"Fluorine is in Group 7. Its atom gains one electron to form the fluoride ion, F^-."}]},
  {id:"a14",l:"ioniccmp",cras:[2,2,3,2],tip:"A model shows some things well and others badly. Say what it gets wrong.",parts:[
   {t:"mcq",skill:"apply",ao:3,q:"A ball and stick model of sodium chloride shows sticks between the ions. Why is this a limitation of the model?",
    opts:["The forces act in all directions, not along sticks","Sodium chloride is made of atoms and not of ions","The sticks are really shared pairs of electrons","The ions in a solid are free to move around"],a:0,
