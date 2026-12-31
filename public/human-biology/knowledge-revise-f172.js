@@ -220,11 +220,11 @@
   X("mapping-traceable", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "number", stem: "Of 100 family records, 80 reveal which combination was inherited. Six of those 80 contain a changed combination. What percentage of traceable inheritances changed?",
     correct: 7.5, tolerance: 0, answerUnit: "%", model: "7.5%",
-    explain: "6 ÷ 80 × 100 = 7.5%. The other 20 records cannot be classified.", misconception: "Using all 100 records treats unknown combinations as unchanged.", hintCue: "Which records have a known outcome?" });
+    explain: "6 ÷ 80 × 100% = 7.5%. The other 20 records cannot be classified.", misconception: "Using all 100 records treats unknown combinations as unchanged.", hintCue: "Which records have a known outcome?" });
   X("mapping-unchanged", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "number", stem: "In 120 traceable inheritances, a marker stayed with the same gene allele 108 times. What percentage showed a changed combination?",
     correct: 10, tolerance: 0, answerUnit: "%", model: "10%",
-    explain: "120 − 108 = 12 changed combinations. 12 ÷ 120 × 100 = 10%.", misconception: "108 ÷ 120 gives the percentage that stayed together.", hintCue: "Which outcome does the question ask for?" });
+    explain: "120 − 108 = 12 changed combinations. 12 ÷ 120 × 100% = 10%.", misconception: "108 ÷ 120 gives the percentage that stayed together.", hintCue: "Which outcome does the question ask for?" });
   X("mapping-estimate", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "number", stem: "A marker changed combination in 8% of a large group of traceable inheritances. At the same rate, how many changed combinations would you expect among another 150?",
     correct: 12, tolerance: 0, answerUnit: "inheritances", model: "12 inheritances",
@@ -272,7 +272,7 @@
   X("complex-proportion", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
     catchup: "2.3.3", type: "number", stem: "Of 160 people initially without type 2 diabetes, 24 developed it during eight years of follow-up. Everyone was followed for all eight years. What percentage developed the condition?",
     correct: 15, tolerance: 0, answerUnit: "%", model: "15%",
-    explain: "24 ÷ 160 × 100 = 15% over eight years.", misconception: "Use everyone at risk at the start as the denominator.", hintCue: "Which group could develop the condition during follow-up?" });
+    explain: "24 ÷ 160 × 100% = 15% over eight years.", misconception: "Use everyone at risk at the start as the denominator.", hintCue: "Which group could develop the condition during follow-up?" });
   X("complex-relative", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
     catchup: "2.3.3", type: "number", stem: "Over the same period, 12 of 60 people with a family history developed a condition, compared with 15 of 150 without a family history. How many times as high was the observed risk in the first group?",
     correct: 2, tolerance: 0, answerUnit: "times", model: "2 times",
@@ -566,7 +566,7 @@
   X("pedigree-sons", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:L S:M", {
     catchup: "2.3.1.pedigrees", type: "number", stem: "A mother carries an X-linked recessive allele. The father is unaffected. Their first two sons are unaffected. Under the simple XX/XY model, calculate the percentage chance that their next son inherits the condition allele.",
     correct: 50, tolerance: 0, answerUnit: "%", model: "50%",
-    explain: "A son receives his X from his mother. One of her two X chromosomes carries the allele, so the chance for each son is 1 ÷ 2 × 100 = 50%.",
+    explain: "A son receives his X from his mother. One of her two X chromosomes carries the allele, so the chance for each son is 1 ÷ 2 × 100% = 50%.",
     misconception: "The question already specifies a son. There is no need to multiply by the chance of having a son.", hintCue: "Which of the mother’s two X chromosomes could this son inherit?" });
   X("pedigree-daughter", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
     catchup: "2.3.1.pedigrees", type: "written", stem: "Assume this condition is X-linked recessive, with full expression and no new mutation. Explain why the unaffected daughter in the diagram must carry the condition allele.",
