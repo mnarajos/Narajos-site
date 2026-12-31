@@ -1386,6 +1386,31 @@ window.HumanExamTraps = {
    "from": "OCR examiners’ report, June 2026, Unit F171: in the 9-mark question, answers with lower marks often repeated the information given. The points needed to be developed, with a short conclusion that answers the brief."
   }
  ],
+ "f171/5.2.method": [
+   {
+     "exam": "Two clinics ask patients whether their exercise leaflet is hard to follow. At clinic A, 8 of 20 respondents say yes. At clinic B, 8 of 40 say yes. Compare the responses.",
+     "marks": 2,
+     "pupil": "Eight people at each clinic found the leaflet hard to follow.",
+     "ask": "Which answer uses both groups to make a fair comparison?",
+     "opts": [
+       "The same number said yes, so the leaflets were equally easy to follow.",
+       "Difficulty was more common among respondents at A (40%) than at B (20%).",
+       "Clinic B received twice as many replies, so twice as many people there had difficulty.",
+       "The leaflet at clinic A caused twice as many patients to struggle."
+     ],
+     "a": 1,
+     "fb": [
+       "Eight is a count. It represents a different share of each group.",
+       null,
+       "The number who reported difficulty was eight in each group. The total number of replies differed.",
+       "The responses describe two groups. They do not establish why their experiences differed."
+     ],
+     "hint": "Out of every 100 respondents, how many would each fraction represent?",
+     "why": "Use all respondents at each clinic as the denominator. Keep the conclusion about the people who replied.",
+     "write": "At A, 40% of respondents reported difficulty (8 of 20), compared with 20% at B (8 of 40). The proportion was twice as high at A.",
+     "from": "Original clinic example. OCR examiners’ report, June 2026, Unit F171, highlights the need for explicit comparisons supported by data."
+   }
+ ],
  "f171/a5": [
   {
    "exam": "A city measures the air pollution in its streets every hour. Explain why this monitoring is important for public health.",
