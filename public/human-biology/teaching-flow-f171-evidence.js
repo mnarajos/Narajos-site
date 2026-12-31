@@ -57,6 +57,8 @@
     const key = "f171/5.2";
     const lesson = {
       title: "Choosing a healthcare study design",
+      reviseQuestions: ["f171-research-designs", "f171-hearing-study-design", "p-f171-research-designs-foundation",
+        "p-f171-research-designs-diagnostic", "lp-f171-which-experiment", "lp-f171-not-feasible"],
       goal: "Choose a study design for a health question and explain which conclusions its results support.",
       takeHome: [
         "A cohort study groups people by exposure and compares how often an outcome develops.",
