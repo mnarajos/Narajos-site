@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 244">
   <title>Yeast respiration using methylene blue apparatus schematic</title>
   <rect width="500" height="244" rx="12" fill="#f3f8fa"/>
-  <g font-family="system-ui, sans-serif" font-size="19" fill="#233e4c" text-anchor="middle">
-    <text x="250" y="32" font-size="21" font-weight="700">Yeast + glucose + methylene blue</text>
+  <g font-family="system-ui, sans-serif" font-size="21" fill="#233e4c" text-anchor="middle">
+    <text x="250" y="32" font-size="23" font-weight="700">Yeast + glucose + methylene blue</text>
     <text x="104" y="70">Cooler bath</text>
     <text x="258" y="70">Warmer bath</text>
     <text x="419" y="175">Timer</text>
