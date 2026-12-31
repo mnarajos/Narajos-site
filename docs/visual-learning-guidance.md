@@ -1,160 +1,125 @@
-# Visual learning guidance: animations, simulations and diagrams
+# Designing animations and simulations people can follow
 
-**Status: guidance**, as defined in the [editing guide](editing-guide.md#2-decision-status).
-Asked for by Dr Narajos on 31 December 2026 after a resting potential animation split
-the viewer's attention. It explains how people learn from pictures and what that means
-for our design choices. It is not a set of checks: it adds no rule ID, and work does
-not fail because of it. If you have a good reason to do something else, do it and say why.
-
-It applies to every course. The [diagram standard](diagram-standard.md) still sets the
-agreed requirements for figures (labels, arrows, colour, accuracy). This page adds the
-reasons, and covers what that standard says little about: movement and interaction.
+**Status: guidance** ([what that means](editing-guide.md#2-decision-status)), asked for by
+Dr Narajos on 31 December 2026. It gives reasons and working methods. It adds no checks
+and no rule IDs. For stills, use the [diagram standard](diagram-standard.md); where this
+page and an agreed standard differ, the standard wins.
 
 ## The short version
 
-1. **One idea.** Finish the sentence "After this, a student can explain why…" with one thing.
-2. **One place to look at a time.** If two things matter at the same moment, put them together or show them one after the other.
-3. **Put the words and numbers where the event happens.** No key, meter or graph across the picture unless reading it is the point.
-4. **Leave out everything the idea does not need**, even if it is true and interesting.
-5. **Make the cause visible**, just before its effect.
-6. **Few words in the picture.** Explanation goes in the caption, to be read before or after, not during.
-7. **Let students stop, replay and step.** Movement disappears; a still does not.
+1. **One idea per animation**, finished as a sentence: "After this, a student can explain why…"
+2. **One place to look at a time.** Keep the rest on screen, blurred.
+3. **Put each word and number on the thing it describes.**
+4. **Remove what competes, never what the course requires.**
+5. **Show the cause just before its effect.**
+6. **Make it readable on a phone, on a loop, without sound.**
 
-## Ask first: does it need to move?
+## Should it move at all?
 
-Animation is not better by default. Across 61 studies its overall advantage over still
-pictures was small (1). It helps most when the movement itself is what must be learned; in
-one study of 88 university students, a single still was better for learning how parts
-are arranged (2).
+Animations beat stills by only a small margin on average (1). They help most when the
+movement is the thing to learn; a single still can be better for showing where parts are (2).
 
-| The student needs to learn… | Usually choose |
+- **Still:** structure, position, comparison.
+- **Animation:** a process where one thing causes the next.
+- **Simulation:** what happens when a condition changes.
+
+## Our animations: what the format forces on us
+
+The site's [player](ks3-ks4-animation-audit.md#how-the-animations-behave) shows a still
+until it is tapped, then loops silently. A tap pauses it. There is no slider and no step button.
+
+- **Hold each result for a second or two.** A student cannot go back to something missed, except by waiting for the loop.
+- **Make the loop's restart look like a restart.** A soft fade is better than a jump, which can look like part of the process.
+- **Choose the poster frame deliberately.** It is the only picture some students will see, so it should show the main idea, fully labelled.
+- **Design for a phone first.** A 720 px wide video is shown about 355 px wide on a phone, so everything halves. Labels must be at least 14 px as displayed ([diagram standard, section 3](diagram-standard.md#3-labels-and-label-lines)), which means about 28 px in the video. A symbol inside a small particle cannot reach that: name the particle once, large, beside the group. If the labels do not fit, there is too much in the picture.
+- **The words come first.** A lesson explains the idea, then shows the animation, then asks about it ([lesson standard](learning-and-ui-standards.md#the-learn-lesson-page-for-years-9-to-11-standard-from-15-december-2026)). The caption is short: what to notice, and any limit. If it has to be read during playback, it splits attention too.
+
+## Split attention
+
+Students learn more when related words and pictures are together than when they are apart (3).
+In an animation there is a second kind: two things moving at once in different places.
+
+- Write a value on the thing it measures. Do not add a meter or key elsewhere.
+- **Blur what is not in use** (owner's method, 30 and 31 December 2026). Every part stays on screen, so students see the whole system, but only one part is sharp. Finish with everything sharp.
+- Never blur the compartment names, a value the student needs, or the thing that is about to act.
+- Do not solve it by hiding a part, by sliding the view, or by showing separate scenes, if the parts work together.
+- A graph drawn in step with the action is justified when reading the graph is part of the idea. Then keep the action simple.
+
+## Movement disappears
+
+Breaking material into meaningful parts helped students remember and use it, even when the
+pauses were built in (4).
+
+- Leave evidence behind: a drawn line, a trail, charges that stay along the membrane.
+- One process at a time. Slow down where the cause happens, not everywhere.
+- Keep background movement slow and smooth. Jitter attracts the eye to nothing.
+
+## Too much on screen
+
+Students learned more when material the idea did not need was left out (5), and cues showing
+where to look gave small to medium gains (6).
+
+- For each object ask: "If I remove this, does the explanation break?"
+- Then ask: "Does the specification or a mark scheme need it?" If yes, it stays.
+- Name a repeated object once. Do not repeat the caption in the picture.
+
+## The science comes first
+
+These mistakes have all been made in our own drafts.
+
+| Do not | Do instead |
 | --- | --- |
-| Where parts are, or what something looks like | A labelled still |
-| How something moves or changes, or what causes what | A short animation |
-| How a few distinct stages differ | Stills side by side, or an animation with steps |
-| What happens when a condition changes | A simulation |
-| How to read a graph | The graph, still or built up in stages |
-
-## The effects, and what to do about them
-
-### Split attention
-Students learn less when they must look back and forth between two things that only make
-sense together. Placing related words and pictures together had a medium positive effect
-across 58 comparisons (3).
-
-- Write a value on or beside the thing it describes. A membrane potential belongs inside the axon, not on a meter below the picture.
-- Label parts directly. Avoid keys, numbered lists beside the picture and long label lines.
-- **Splitting in time counts too.** Two things moving at once in different places compete, because the eye can follow only one. Take turns, and fade what is waiting.
-- **A caption can split attention.** If it must be read while the animation plays, the design has failed. The animation should make sense without it.
-- Put things together only if they belong together. Moving unrelated text close to a picture does not help.
-
-### Movement that disappears (transient information)
-A student must hold in mind what has already gone. Breaking material into meaningful parts
-helped both memory and use of the ideas, including when the pauses were built in (4).
-
-- Aim for one process per animation. Two short animations usually beat one long one.
-- Pause briefly after each important event. End on a still that shows the result.
-- Keep the finished state visible: a trail, a drawn line, or the + and − marks left behind.
-- Avoid anything a student must catch in passing.
-
-### Extra material (coherence)
-Learning improves when material the idea does not need is left out (5).
-
-- For each object ask: "If I remove this, does the explanation break?" If not, remove it.
-- True is not the same as needed. The voltage-gated Na⁺ channel is present in a resting axon, but it does not explain the resting potential.
-- **Never cut what the specification needs.** If the full explanation has two parts, show them one after the other. The worked example below got this wrong first.
-- Random movement in the background is also extra. Keep it slow and smooth.
-
-### Pointing the way (signalling)
-Cues that show where to look gave small to medium gains in memory and in use of the ideas (6).
-The most noticeable thing is not always the most important, and in an animation, movement wins.
-
-- Make the thing that matters the thing that moves, brightens or changes colour.
-- Fade the rest instead of adding arrows and flashes.
-- One cue at a time.
-
-### Saying it twice (redundancy)
-The same information in two forms has to be compared, which takes effort for no gain.
-
-- Write each label once. Three identical channels need one name.
-- Do not repeat the caption inside the picture.
-- If an animation is ever narrated, do not also show the full script on screen.
-
-### What the student already knows
-Support that helps a beginner can get in the way of a confident student.
-
-- Build a system from parts already met. Show each protein on its own before showing them together.
-- For revision, the same picture with labels hidden is often worth more than a new one.
-
-### Doing, not only watching
-A smooth animation can feel understood when it is not. This point is our judgement, informed
-by the site's existing evidence on retrieval and practice.
-
-- Follow an animation with one question it helps to answer: predict, explain or label.
-- Asking for a prediction before pressing play is often better than adding another label.
+| Show a state that never happens because it is convenient, such as a K⁺ channel at rest being closed, or one axon that is part myelinated and part not | Find a true starting point, or use a separate scene for the second case |
+| Let the low side become as crowded as the high side | Keep the difference obvious where the student is looking, at every moment |
+| Make particles vanish after they have done their job | Let them stay, or be seen to leave |
+| Let a change happen with no visible cause | Show the ions arriving that raise the potential to threshold |
+| Give a time or scale without its limits | Say what is not to scale. For different speeds, use separate scenes, each with its own clock and speed |
+| Leave out a credited point to make a cleaner picture | Show the points one after the other |
 
 ## Simulations
 
-Everything above applies. Students also explore more productively with guidance than without (7).
-Design advice from the PhET team, based on many rounds of testing with students (8):
+Students generally did better in investigations with guidance than without (7). The PhET
+team's published advice (8), as it applies here:
 
-- Open on a simple state that already makes sense, with extra readouts off.
-- Offer only controls that lead somewhere useful, with sensible limits.
-- Show the effect of a control at once, close to the control or to the thing it changes.
-- Let the layout suggest what to do first, rather than a paragraph of instructions.
-- Put harder variables in a later step or tab, and always give a Reset.
-- Set a question to investigate. "Explore" is not a task.
+- Open on a simple state that makes sense, with extra readouts off. Keep the full controls available.
+- Show a control's effect at once, close to what it changes.
+- Use the layout to suggest the first move, not a paragraph of instructions.
+- Set a question first. A prediction goes [before the evidence that settles it](visual-conventions.md), and the picture stays visible while the student predicts.
 
-## Science must survive the simplifying
+## Before you share it
 
-Cutting load never justifies a wrong idea. Points that have come up on this site:
+Watch it once at phone size, without the caption or pausing. Then ask:
 
-- The crowded side must look crowded and the emptier side emptier, all the way through.
-- Particles should not vanish. If they leave the picture, let them be seen to leave.
-- Show what drives a change, for example the ions that raise the potential to threshold.
-- Stop where a different mechanism takes over, and give that its own animation.
-- If the starting point is a teaching device, say so in the caption.
-- Say what is not to scale when a scale is shown.
-
-## A quick look before you share it
-
-Watch once without pausing or reading the caption, on a phone-sized screen, then ask:
-
-- Where did my eyes go at each moment? Was that the right place?
-- Did I ever need to look in two places at once?
-- Could I say the one idea in a sentence?
-- What could I remove?
+- Where did my eyes go? Did I ever need to look in two places?
+- Can I say the one idea in a sentence?
 - What wrong idea could a student leave with?
+- If a mark scheme covers this, is each point visible?
 
-## Worked example: the resting potential animation (31 December 2026)
+## Worked example: five designs for the resting potential
 
-| First design | Problem | Now |
-| --- | --- | --- |
-| A meter below the picture | Split attention: ions above, number below | The value is written inside the axon, under the channel |
-| A pump and a channel, side by side throughout | Two processes compete | One at a time in the centre: the channel, then the view slides to the pump. Both are shown together only at the end |
-| Na⁺ and K⁺ from the start | Na⁺ is not needed until the pump | Na⁺ appears when the pump does |
-| + and − marks spread across the membrane | Appeared far from where the eye was | They build outwards from the channel |
+| Design | What was wrong |
+| --- | --- |
+| Pump, K⁺ channel and voltage-gated Na⁺ channel, all active | The Na⁺ channel was not needed |
+| Pump and K⁺ channel with a meter below | The student had to watch the ions and the meter at once |
+| K⁺ channel only, value written beneath it | Easy to follow, but it lost the pump, which the mark scheme credits |
+| K⁺ channel, then the view slides to the pump | The two parts of one system were never seen working together |
+| Both on screen, one blurred at a time, value beneath the channel, channel always open | Current version (31 December 2026) |
 
-One version in between left the pump out altogether. It was easy to follow, but wrong for the
-lesson: the pump is one of the points AQA credits. Reduce what competes, not what is required.
+## How far to trust this
 
-## How sure is this?
+The studies support the general direction, not a particular layout. Many used short lessons,
+often with adult students, and tested them soon afterwards. Putting related things together is well
+supported, but measured cognitive load does not clearly explain why (9): write "easier to follow",
+not "proven to reduce cognitive load". The methods here without a number, including blurring,
+loops and holding a result, are our own practice and have not been tested with our students.
+Sources 1 to 7 and 9 were read as abstracts or summaries.
 
-The evidence is good on average, but it does not settle every design. Most studies used
-short lessons, often with university students, and measured learning soon afterwards.
-Averages hide cases where an effect was absent. The gain from placing things together is well
-supported, but measured cognitive load does not clearly explain it (9), so describe a
-design as "easier to follow", not as "proven to lower cognitive load". Watching real
-students use our animations would tell us more than another review.
-
-For this page, sources 1 to 7 and 9 were read as abstracts or summaries, not in full.
-
-1. Berney and Bétrancourt (2016), *Does animation enhance learning? A meta-analysis*. g = 0.23 overall. <https://doi.org/10.1016/j.compedu.2016.06.005>
-2. Ploetzner, Berney and Bétrancourt (2021), *When learning from animations is more successful than learning from static pictures*. Tested perception of movement and arrangement, not understanding of concepts. <https://doi.org/10.1007/s11251-021-09541-w>
-3. Schroeder and Cenkci (2018), *Spatial contiguity and spatial split-attention effects in multimedia learning environments*. g = 0.63. <https://doi.org/10.1007/s10648-018-9435-9>. On unrelated text: Beege and others (2019), <https://doi.org/10.3389/feduc.2019.00086>
-4. Rey and others (2019), *A meta-analysis of the segmenting effect*. 56 investigations; small to medium effects. <https://doi.org/10.1007/s10648-018-9456-4>
-5. Mayer and Fiorella (2014), *Principles for reducing extraneous processing in multimedia learning*. Median effect 0.86 across 23 tests, many from the authors' own research group. In *The Cambridge Handbook of Multimedia Learning*.
-6. Xie and others (2017), *The more total cognitive load is reduced by cues, the better retention and transfer*. d = 0.27 for retention and 0.34 for transfer. <https://doi.org/10.1371/journal.pone.0183884>
-7. Lazonder and Harmsen (2016), *Meta-analysis of inquiry-based learning: effects of guidance*. 72 studies. <https://doi.org/10.3102/0034654315627366>
-8. Podolefsky, Moore and Perkins (2013), *Implicit scaffolding in interactive simulations*. <https://arxiv.org/abs/1306.6544>
-9. Schroeder and Cenkci (2020), *Do measures of cognitive load explain the spatial split-attention principle?* <https://doi.org/10.1037/edu0000372>
+1. Berney and Bétrancourt (2016), 61 studies, g = 0.23. <https://doi.org/10.1016/j.compedu.2016.06.005>
+2. Ploetzner, Berney and Bétrancourt (2021), 88 university students; tested perception, not understanding. <https://doi.org/10.1007/s11251-021-09541-w>
+3. Schroeder and Cenkci (2018), 58 comparisons, g = 0.63. <https://doi.org/10.1007/s10648-018-9435-9>
+4. Rey and others (2019), 56 investigations, small to medium effects. <https://doi.org/10.1007/s10648-018-9456-4>
+5. Mayer and Fiorella (2014), 23 tests, median effect 0.86, many from the authors' own group. In *The Cambridge Handbook of Multimedia Learning*.
+6. Xie and others (2017), d = 0.27 for remembering and 0.34 for using ideas. <https://doi.org/10.1371/journal.pone.0183884>
+7. Lazonder and Harmsen (2016), 72 studies. <https://doi.org/10.3102/0034654315627366>
+8. Podolefsky, Moore and Perkins (2013). <https://arxiv.org/abs/1306.6544>
+9. Schroeder and Cenkci (2020), 41 comparisons. <https://doi.org/10.1037/edu0000372>
