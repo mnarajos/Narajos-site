@@ -384,6 +384,18 @@
      ["Sperm cells from the father, tested before they fertilise an oocyte", "Testing is done on early embryos."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
+  X("a3-partial-match", "3.3.2", "apply", "transfer", "f172/a3#database", "C:M R:M A:M S:M", {
+    type: "written", stem: "Only four markers could be read from a sample. One database profile matches all four. Explain why this result alone cannot establish who supplied the sample.",
+    markPoints: ["Other people may share the four marker results.", "The database search compares only those markers and the profiles it contains. A possible source may be absent."],
+    markNotes: [{accept:["People can match at these four markers and differ at others."],notEnough:["DNA is unreliable. Identify what limits this comparison."]},{accept:["The actual source could share these markers and have no profile in the database."],notEnough:["There was only one match. This refers only to the searched records."]}],
+    model: "The four markers are consistent with the listed person. Someone outside the database could have the same four results. More markers or independent evidence would help distinguish the possible sources.",
+    explain: "A unique match within the searched records does not rule out people outside them.", misconception: "A DNA database contains a profile for everyone.", hintCue: "Who was included in the comparison?" });
+  X("a3-database-search", "3.3.2", "apply", "transfer", "f172/a3#database", "C:M R:M A:M S:M", {
+    type: "written", stem: "Volunteers agreed to store DNA profiles for a health study. A transport company asks to use them to identify travellers. Explain the surveillance concern and one safeguard that addresses it.",
+    markPoints: ["People could be identified or tracked for a purpose outside the agreed study.", "Restrict access or searches to the approved health study, or require a separate consent decision for the proposed use."],
+    markNotes: [{accept:["Repeated searches could reveal where a volunteer has travelled."],notEnough:["The data are private. Explain what the company could learn."]},{accept:["Deny the company access to the research profiles."],notEnough:["Store the data carefully. Specify a measure that limits this use."]}],
+    model: "Matching profiles could identify volunteers as they travel. They agreed to health research. Restrict database searches to that purpose and refuse the company's request.",
+    explain: "Consider what people agreed to and who can run a search. A secure database can still be misused by someone with access.", misconception: "Agreement to DNA storage covers every later search.", hintCue: "Compare the purpose of the original study with the proposed search." });
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
     type: "written", stem: "An employer asks to see applicants' genetic test results. Evaluate whether this would be justified.",
     markPoints: ["Genetic results are confidential and sharing them needs consent.", "Most variants change risk, not certainty, so a result does not predict future health or ability to work.", "Using results could lead to discrimination against people who are, and may stay, healthy."],

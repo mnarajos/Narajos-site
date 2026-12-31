@@ -177,6 +177,10 @@
       "Because variants are inherited, one person's result can carry information about relatives. Results are confidential and are shared only with consent. Some results are uncertain: a variant may be found whose effect is not yet known.",
       "Stored genetic data raise further questions. Databases can help research or identify people, but they raise concerns about privacy and about discrimination, for example by employers or insurers. Most variants change risk rather than making a condition certain."
     ]),
+    input("database", "What can a DNA database match show?", [
+        "A match compares the DNA markers recorded for two samples. If only a few markers can be read, several people may fit the partial profile. A sample mix-up can also link the right profile to the wrong person. Check the sample record and seek independent evidence before identifying anyone.",
+        "A research database can be searched again for a different purpose. Repeated searches to track people raise surveillance concerns. Limit searches to agreed purposes and record who accesses the data. Restricting access also reduces the risk of employers using genetic information to treat applicants unfairly."
+    ]),
     ask("sister-risk", mc("sister-risk", "Evaluate", "A woman tests positive for a variant that raises cancer risk. Which statement about her sister is justified?", 1,
       "Her sister may also carry it, and could choose to be tested.",
       [["Her sister certainly carries the same variant.", "Siblings share some alleles, not all, so carrying it is possible but not certain."],
