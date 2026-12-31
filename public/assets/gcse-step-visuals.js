@@ -1,17 +1,15 @@
 // Original schematic teaching diagrams. Colours distinguish features rather than
 // representing their actual appearance; the drawings are not to scale.
+import { antibodyShape, pathogenWithAntigens } from "./gcse-learn-figures.js";
 import { arrow, blue, circle, diagram, ink, line, picture, red, rust, teal, text } from "./catchup-models.js";
 
 function antibody() {
   return picture("Antibody and antigen", diagram(
     "A simplified Y-shaped antibody has binding sites at its tips. One binding site fits a triangular antigen on the surface of a pathogen.",
-    '<ellipse cx="72" cy="46" rx="49" ry="28" fill="#fae6da" stroke="'+rust+'" stroke-width="2"/>' +
-    '<path d="M62 70 L72 85 L82 70 Z" fill="#fae6da" stroke="'+rust+'" stroke-width="2"/>' +
-    '<path d="M72 92 L110 130 L110 166 M110 130 L148 92" fill="none" stroke="'+blue+'" stroke-width="10" stroke-linecap="round"/>' +
-    '<path d="M62 84 L72 94 L82 84 M138 84 L148 94 L158 84" fill="none" stroke="'+blue+'" stroke-width="4"/>' +
-    text(72,51,"Pathogen",ink,16) + text(180,62,"Antigen",ink,17) + line(143,68,77,78,ink,1.5) +
-    text(110,190,"Antibody",blue,17), 240, 203),
-    "The antigen is on the pathogen. The antibody’s binding site has a complementary shape. The shapes are simplified.");
+    pathogenWithAntigens(120, 70) + antibodyShape(120, 70.5) +
+    text(120,53,"Pathogen",ink,17) + text(24,122,"Antigen",ink,17,"start") + line(56,106,95,77,ink,1.3) +
+    text(150,150,"Antibody",ink,17,"start") + line(148,144,122,132,ink,1.3), 240, 164),
+    "The antigens are on the surface of the pathogen. Each binding site has a complementary shape, so it fits the antigen. The shapes are simplified.");
 }
 
 function melting() {
@@ -118,18 +116,17 @@ function glucoseControl() {
 }
 
 function gasPressure() {
-  const points = [[30,52],[72,44],[112,61],[43,99],[95,108],[132,92]];
-  const panel = (offset, length) => {
-    const particles = points.map(([x,y],i) => {
-      const dx = i % 2 ? -length : length;
-      return circle(x+offset,y,5,"#c2dfed",blue)+arrow(x+offset,y,x+offset+dx,y,blue,1.2);
+  // Each particle keeps its position and direction. Only the length of its arrow changes.
+  const particles = [[34,58,-40],[88,46,-10],[124,66,130],[38,110,-60],[80,76,100],[120,114,-60]];
+  const panel = (offset, length) => '<rect x="'+(10+offset)+'" y="28" width="140" height="105" fill="none" stroke="'+ink+'" stroke-width="2"/>' +
+    particles.map(([x,y,turn]) => {
+      const c = Math.cos(turn*Math.PI/180), s = Math.sin(turn*Math.PI/180);
+      return arrow(+(x+offset+c*6).toFixed(1),+(y+s*6).toFixed(1),+(x+offset+c*(6+length)).toFixed(1),+(y+s*(6+length)).toFixed(1),blue,1.6)+circle(x+offset,y,5.5,"#c2dfed",blue);
     }).join("");
-    return '<rect x="'+(10+offset)+'" y="28" width="140" height="105" fill="none" stroke="'+ink+'" stroke-width="2"/>'+particles;
-  };
   return picture("Gas in the same rigid container", diagram(
-    "Two containers of equal volume contain the same number of gas particles. The arrows in the warmer container are longer, representing higher average particle speed. Faster particles collide with the walls more often and transfer more momentum per collision.",
-    panel(0,8)+panel(160,17)+text(80,157,"Cooler",ink,16)+text(240,157,"Warmer",ink,16),320,174),
-    "Compare the motion arrows. Particle number, particle size and container volume stay the same; particles move in many directions in a real gas.");
+    "Two containers of equal volume contain the same number of gas particles, moving in different directions. Each particle has an arrow. The arrows in the warmer container are more than twice as long, representing higher average particle speed. Faster particles collide with the walls more often and transfer more momentum per collision.",
+    panel(0,13)+panel(160,29)+text(80,157,"Cooler",ink,18)+text(240,157,"Warmer",ink,18),320,174),
+    "Longer arrows show faster particles. The number of particles, their size and the volume of the container stay the same.");
 }
 
 export const gcseStepVisuals = {

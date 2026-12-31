@@ -58,9 +58,9 @@ C("f170-skeletal-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "core
  "Cardiac muscle is striped too, but its cells are short and branched.", "Which muscle type has long fibres with many nuclei?");
 C("f170-cardiac-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "apply",
  "Cardiac muscle cells are branched and joined end to end. How does this help the heart?",
- "Contraction spreads quickly from cell to cell",
- [["Each cell can contract entirely on its own", "Joined cells contract together, not separately."], ["The cells can store extra oxygen in fat", "The branches and joins are about linking cells, not storage."], ["The muscle is under conscious control", "Cardiac muscle is not under conscious control."]],
- "The joins let the signal to contract pass quickly from cell to cell, so the cells of a chamber contract together.", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
+ "The signal to contract spreads quickly",
+ [["Each cell can contract at its own time", "The cells need to contract together."], ["The cells can stop for a rest in turns", "Heart cells do not take turns."], ["We can decide when the heart contracts", "Heart muscle is not under conscious control."]],
+ "The signal to contract spreads quickly", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
  "Cardiac muscle cells do not each need their own nerve to make them contract.", "What must the cells of a heart chamber do at the same time?");
 C("f171-personal-health-data", "f171", 5, "5.3", "5.3", "core",
  "Which item is health data, which needs extra protection, and not only personal data?",
@@ -287,7 +287,7 @@ W("f170-autonomic-exercise-case", "f170", 3, "3.2.1", "3.2.1.divisions", "stretc
 C("f170-lh-surge-timing", "f170", 3, "3.3.2", "3.3.2.timing", "apply",
  "Why is one egg usually released in each menstrual cycle, and not one every day?",
  "The LH surge happens about once a cycle",
- [["Testosterone blocks ovulation each day", "Testosterone is the main male sex hormone."], ["FSH is made only once in a lifetime", "FSH is released in every cycle."], ["The ovary holds only twelve eggs", "The ovaries hold many thousands of immature eggs."]],
+ [["The ovary makes one new egg cell each month", "Egg cells are present from birth. The ovary does not make new ones."], ["FSH is made only once in a lifetime", "FSH is released in every cycle."], ["Only one of the two ovaries works", "Both ovaries work. This does not explain the timing."]],
  "Ovulation needs a surge of LH, and the hormone pattern produces this about once in each cycle.", "Oestrogen from a growing follicle triggers the LH surge. Afterwards progesterone and oestrogen hold FSH and LH down until the next cycle.",
  "Ovulation is set by the hormone cycle, not by a shortage of eggs.", "Which hormone surge causes ovulation?");
 W("f170-periodic-continuous-explain", "f170", 3, "3.3.2", "3.3.2.timing", "apply",
@@ -340,8 +340,8 @@ W("f171-polypharmacy-review-case", "f171", 1, "1.2.2", "1.2.2.causes", "stretch"
 C("f171-cell-therapy-example", "f171", 2, "2.1", "2.1.transplants", "core",
  "Which is an example of cell therapy?",
  "A bone marrow transplant",
- [["A kidney transplant", "A kidney is a whole organ, so this is an organ transplant."], ["A plaster cast", "A cast supports a broken bone while it heals."], ["A course of antibiotics", "Antibiotics are antimicrobial medicines."]],
- "A bone marrow transplant gives healthy stem cells that make new blood cells.", "Cell therapy replaces faulty cells with healthy ones. Bone marrow contains stem cells that make blood cells.",
+ [["A kidney transplant", "This replaces a whole organ, not only cells."], ["An immunosuppressant drug", "This is a drug. It makes the immune system less active."], ["A course of antibiotics", "This is a drug that kills bacteria."]],
+ "A bone marrow transplant", "Cell therapy replaces faulty cells with healthy ones. Bone marrow contains stem cells that make blood cells.",
  "Organ, cell and gene therapies act at different levels.", "Which option gives the patient new cells?");
 W("f171-therapy-levels-explain", "f171", 2, "2.1", "2.1.transplants", "apply",
  "Describe the difference between an organ transplant, cell therapy and gene therapy.",
@@ -433,10 +433,10 @@ C("f171-ra-physio-role", "f171", 2, "2.2", "2.2.autoimmune", "core",
  "Physiotherapy keeps the joints moving and the muscles strong, which helps the person to stay active.", "Physiotherapy is a supportive therapy. It improves movement and quality of life but does not change the cause.",
  "Supportive therapies manage a disease; they do not cure it.", "Is physiotherapy a cure or a way of managing?");
 C("f171-check-up-purpose", "f171", 2, "2.3", "2.3.promotion", "core",
- "What is the main reason for well baby and child visits?",
- "To follow growth and development over time",
- [["To cure illnesses the child already has", "These visits are preventive; treatment is arranged separately."], ["To test how well new medicines work", "That is the purpose of a drug trial."], ["To replace all the child's vaccinations", "Vaccinations are given as well as, not replaced by, these checks."]],
- "Regular visits follow a child's growth and development, so that a problem is found early.", "Checks at set ages compare growth and development with what is expected. Finding a problem early improves the outcome.",
+ "What is the main reason for routine health checks in babies and children?",
+ "To follow growth and development",
+ [["To treat an illness that the child has", "This happens at a GP appointment or in a hospital."], ["To confirm a disease with a biopsy", "Routine checks do not use a biopsy."], ["To replace the child’s vaccinations", "Children need both."]],
+ "To follow growth and development", "The checks can find a problem early. Then the child can get help sooner.",
  "A check-up looks for problems early; it is not a treatment.", "What changes as a child gets older?");
 C("f170-urinalysis-protein", "f170", 2, "2.2.3", "2.2.3.othertests", "core",
  "Urinalysis shows protein in a urine sample. Which organ may be damaged?",

@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parent.parent
 with TemporaryDirectory(prefix='narajos-dictionary-check-') as tmp:
     scratch = Path(tmp)
     for path in ('scripts/import-science-dictionary.py', 'data/science-dictionary/source.xlsx',
-                 'data/science-dictionary/approved.json'):
+                 'data/science-dictionary/approved.json', 'data/science-dictionary/triple-only.json'):
         destination = scratch / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         copy2(root / path, destination)

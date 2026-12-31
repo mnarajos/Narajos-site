@@ -16,7 +16,7 @@ try {
       body=body.replace(marker,`if(window.name==="kstest")window.__auditRate=()=>{var c=DATA.p3e.byId.wordp3;startLesson('p3e',c);L.queue=[c.qs.filter(q=>q.fig==='rateTemp')[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
-    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     const q=await page.evaluate(()=>window.__auditRate());assert.equal(q.fig,'rateTemp');
     const svg=page.locator('#qf figure svg');
     const layout=await svg.evaluate(s=>{const box=s.getBoundingClientRect();const ts=[...s.querySelectorAll('text')];return {min:Math.min(...ts.map(t=>parseFloat(getComputedStyle(t).fontSize)*Math.hypot(t.getScreenCTM().a,t.getScreenCTM().b))),inside:ts.every(t=>{const r=t.getBoundingClientRect();return r.left>=box.left-.5&&r.right<=box.right+.5&&r.top>=box.top-.5&&r.bottom<=box.bottom+.5}),reflow:document.documentElement.scrollWidth<=innerWidth+2};});

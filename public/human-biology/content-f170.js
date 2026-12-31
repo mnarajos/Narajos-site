@@ -313,7 +313,11 @@ window.KeystoneHumanData={
               "q": "Substances in the membrane important for cell recognition",
               "a": "Glycoproteins",
               "aliases": [
-                "Cell surface glycoproteins"
+                "Cell surface glycoproteins",
+                "glycoprotein",
+                "glycolipid",
+                "glycolipids",
+                "cell surface glycolipids"
               ],
               "explain": ""
             }
@@ -1107,7 +1111,7 @@ window.KeystoneHumanData={
           ],
           "scenario": {
             "prompt": "A person takes 15 breaths each minute, each with a tidal volume of 500 cm³. Calculate ventilation rate.",
-            "answer": "15 × 500 = 7500 cm³ min⁻¹ (7.5 L min⁻¹).",
+            "answer": "Ventilation rate = breathing rate × tidal volume = 15 × 500 = 7500 cm³ min⁻¹ (7.5 L min⁻¹).",
             "explain": "Include the time and volume units."
           }
         }
@@ -1222,16 +1226,16 @@ window.KeystoneHumanData={
         {
           "id": "3.2.1",
           "title": "Neurones and the reflex arc",
-          "summary": "Specialised neurones carry signals, and rapid reflex pathways can operate through the spinal cord.",
+          "summary": "Specialised neurones carry impulses, and rapid reflex pathways can operate through the spinal cord.",
           "points": [
-            "Sensory neurones transmit signals from receptors; relay neurones coordinate within the CNS; motor neurones transmit signals to effectors.",
+            "Sensory neurones transmit impulses from receptors; relay neurones coordinate within the CNS; motor neurones transmit impulses to effectors.",
             "An action potential involves depolarisation and repolarisation. Myelin increases conduction speed by supporting saltatory conduction between nodes of Ranvier.",
             "The autonomic nervous system is part of the peripheral nervous system, regulated through central pathways; it is not an alternative to the CNS."
           ],
           "cards": [
             {
               "id": "3.2.1-01",
-              "q": "Neurone carrying signals from a receptor towards the CNS",
+              "q": "Neurone carrying impulses from a receptor towards the CNS",
               "a": "Sensory neurone",
               "aliases": [
                 "Sensory neuron"
@@ -1240,7 +1244,7 @@ window.KeystoneHumanData={
             },
             {
               "id": "3.2.1-02",
-              "q": "Neurone carrying signals from the CNS to an effector",
+              "q": "Neurone carrying impulses from the CNS to an effector",
               "a": "Motor neurone",
               "aliases": [
                 "Motor neuron"
@@ -1266,7 +1270,7 @@ window.KeystoneHumanData={
           ],
           "scenario": {
             "prompt": "Multiple sclerosis can damage myelin. Predict the effect on nerve conduction.",
-            "answer": "Saltatory conduction becomes slower or disrupted, impairing signal transmission.",
+            "answer": "Saltatory conduction becomes slower or disrupted, impairing nerve impulse transmission.",
             "explain": "Do not describe nerve impulses as simply travelling inside the myelin."
           }
         },
@@ -1829,7 +1833,7 @@ window.KeystoneHumanData={
               "id": "4.1.5-11",
               "q": "A bacterium is 1.4 µm long and a virus is 70 nm across. How many times larger is the bacterium's stated dimension?",
               "a": "20 times.",
-              "aliases": [],
+              "aliases": ["20", "×20", "x20", "20x"],
               "explain": "Convert to the same unit: 1.4 µm = 1400 nm. Divide 1400 nm by 70 nm to get 20. The ratio compares the stated dimensions, not volume; using ⟦1.4|70⟧ without converting mixes units."
             }
           ],

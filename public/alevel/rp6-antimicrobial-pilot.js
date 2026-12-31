@@ -34,7 +34,7 @@
     "challenge-design": {
       route: "challenge", title: "Compare and improve a repeat",
       intro: `<p>In another simulated run, the same mass concentrations and disc sizes are used, but the volume of <em>each</em> solution added to its disc is doubled. The solvent-only disc also receives double the volume. The total zone diameters rise from 20, 16 and 10 mm to 24, 20 and 14 mm for A, B and C respectively.</p>`,
-      prompt: "A student says the volume cannot affect the result because the concentrations are unchanged. Evaluate this statement and propose a more reliable comparison.", kind: "written",
+      prompt: "A student says the volume cannot affect the result because the concentrations are unchanged. Evaluate this statement and propose a better comparison.", kind: "written",
       hints: ["Concentration and the total amount placed on a disc are different. Consider what repeated observations can and cannot show."],
       criteria: "Explain that a larger volume at the same concentration adds more antimicrobial; describe the larger measured zones without claiming that a single run proves the cause; propose matched volumes and conditions, solvent controls, and independently prepared repeats with variation reported.",
       model: "At the same concentration, doubling the volume doubles the amount applied. All three measured zones are larger in the second run, consistent with volume affecting the result, but one run at each volume does not establish the cause or reveal the spread of results. Use matched disc sizes, solution volumes, concentrations, organism and incubation conditions, with an appropriate solvent-only control at each volume. Repeat with independently prepared plates and report the variation as well as the mean.", next: null

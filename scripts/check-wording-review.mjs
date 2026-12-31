@@ -1,13 +1,23 @@
 // Wording review page (for the site owner): one term per screen, a choice for each, and a text report to copy.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import axe from "axe-core";
 import { servePublic } from "./browser-test-site.mjs";
+
+// Real glossary and dictionary definitions are being aligned, so a live data count is
+// not a stable UI fixture. Introduce deterministic dictionary-only differences in the
+// test response while retaining the real courses, senses and flashcard references.
+const fixture = JSON.parse(readFileSync(new URL("../public/dictionary/data.json", import.meta.url), "utf8"));
+for (const entry of fixture.entries) entry.definition += " (Review fixture)";
+const injectDifferences = context => context.route("**/dictionary/data.json", route =>
+  route.fulfill({ contentType: "application/json", body: JSON.stringify(fixture) }));
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 try {
   const context = await browser.newContext({ viewport: { width: 320, height: 720 } });
+  await injectDifferences(context);
   const page = await context.newPage();
   const errors = []; page.on("pageerror", error => errors.push(error.message));
   await page.route(/fonts\.(googleapis|gstatic)/, route => route.abort());
@@ -92,14 +102,30 @@ try {
   assert.match(await page.locator("#status").innerText(), /^Term 1 of 10 · set \d{4}/);
   // A flashcard on the term is shown for information, with one tick box; ticking it reaches the report.
   const clean = await browser.newContext({ viewport: { width: 390, height: 800 } }), second = await clean.newPage();
+  await injectDifferences(clean);
   second.on("pageerror", error => errors.push(error.message)); await second.route(/fonts\.(googleapis|gstatic)/, route => route.abort());
-  await second.goto(base + "/wording-review/?set=7&course=gcse"); await second.locator(".wr-card").waitFor();
+  await second.goto(base + "/wording-review/?set=1&course=gcse"); await second.locator(".wr-card").waitFor();
+  // Find a seed that includes a real linked flashcard in this fixture. The
+  // underlying vocabulary can change without breaking this interaction test.
+  const cardSeed = await second.evaluate(() => {
+    const units = window.NarajosWordingReview.units.filter(u => u.course === "gcse");
+    for (let seed = 1; seed <= 1000; seed++) {
+      let a = seed >>> 0;
+      const rand = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      const copy = units.slice();
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+      if (copy.slice(0, 10).some(u => u.cards.length)) return seed;
+    }
+    return null;
+  });
+  assert(cardSeed, "a GCSE review set includes a term with a flashcard");
+  await second.goto(base + "/wording-review/?set=" + cardSeed + "&course=gcse"); await second.locator(".wr-card").waitFor();
   let flagged = "";
   for (let i = 0; i < 10; i++) {
     if (!flagged && await second.locator(".wr-flag").count()) { flagged = await second.locator(".wr-card h2").innerText(); assert(await second.locator(".wr-cards li").count()); await second.getByLabel("A flashcard here looks wrong").check(); }
     await second.locator(".wr-nav .primary").click();
   }
-  assert(flagged, "set 7 for GCSE includes a term with a flashcard");
+  assert(flagged, "the selected set renders its flashcard flag");
   const flaggedReport = await second.locator(".wr-out").inputValue();
   assert(flaggedReport.includes("A flashcard here looks wrong:") && flaggedReport.includes("GCSE deck "), "the flagged flashcard and its reference are in the report");
   await clean.close();

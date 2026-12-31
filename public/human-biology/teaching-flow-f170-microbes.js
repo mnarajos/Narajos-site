@@ -122,7 +122,7 @@
          ["It increased by 2,000 cells in total.", "Convert the log values to counts: 10² and 10⁴."]],
         "A rise from 2 to 4 means a rise from 100 to 10,000, a hundredfold increase, not an increase of two cells.",
         ["Convert 2 and 4 into counts first."], "Go back to the paragraph on the logarithmic axis."),
-      mc("plateau", "Interpret", "At interval 5, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
+      mc("plateau", "Interpret", "At 10 hours, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
         "The viable count stayed roughly constant.",
         [["No new cells were produced.", "A flat count does not show that division stopped."],
          ["No cells died at any point on the plateau.", "A flat count is consistent with deaths balancing new cells."],
@@ -139,7 +139,7 @@
     ];
 
     const recap = [
-      mc("net-loss", "Interpret", "Between intervals 5 and 6 the viable count falls. What does this show?", 2,
+      mc("net-loss", "Interpret", "Between 10 and 12 hours the viable count falls. What does this show?", 2,
         "Net loss: more cells were lost than were added.",
         [["Every cell has stopped dividing.", "A fall shows net loss. It does not show that division stopped."],
          ["Cells were lost, with no new cells at all.", "New cells may still have been produced, but fewer than the cells lost."],

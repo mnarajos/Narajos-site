@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 
 // The package is intentionally not wired into the shared course router yet.
 // Exercise the real pilot and site styles in a fixture on the same origin.
-const fixture = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Probe pilot fixture</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/alevel/learning-pilot.css"><link rel="stylesheet" href="/alevel/probe-screening-pilot.css"></head><body><main id="main" class="wrap"><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><div id="probe-screening-pilot"></div></main><script src="/assets/fractions.js"></script><script src="/alevel/learning-pilot.js"></script><script src="/alevel/catchup-gene-control-figures.js"></script><script src="/alevel/probe-screening-pilot.js"></script><script>
+const fixture = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Probe pilot fixture</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/alevel/learning-pilot.css"><link rel="stylesheet" href="/alevel/probe-screening-pilot.css"></head><body><main id="main" class="wrap"><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><div id="probe-screening-pilot"></div></main><script src="/assets/fractions.js"></script><script src="/assets/option-order.js"></script><script src="/alevel/learning-pilot.js"></script><script src="/alevel/catchup-gene-control-figures.js"></script><script src="/alevel/probe-screening-pilot.js"></script><script>
 let stop;
 function show(){ const host=document.getElementById('probe-screening-pilot'); const pieces=location.hash.slice(1).split('?'); const p=new URLSearchParams(pieces[1]||''); if(stop)stop(); if(pieces[0].startsWith('lesson-')){host.textContent='Existing Revise question set';return;} stop=window.ALevelProbePilot.mount(host,{route:p.get('route')||'learn',task:p.get('task'),returnTask:p.get('return'),modeFrom:p.get('from'),modeOverview:p.has('overview')}); }
 addEventListener('hashchange',show);show();</script></body></html>`;
@@ -13,7 +14,7 @@ addEventListener('hashchange',show);show();</script></body></html>`;
 const {server,base}=await servePublic(); let browser;
 try {
   const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
-  browser=await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})});
+  browser=readPracticeContent(await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})}));
   for (const width of [320,1280]) {
     const page=await browser.newPage({viewport:{width,height:880},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -127,20 +128,15 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'no page-wide horizontal scrolling');
     await page.screenshot({path:`/tmp/probe-pilot-${width}.png`,fullPage:true});
     await page.goto(base+'/alevel/independent-practice/probe-screening/');
-    assert(await page.getByRole('heading',{name:'DNA probes and screening evidence'}).isVisible());
+    assert(await page.getByRole('heading',{name:'DNA probes and screening',exact:true}).isVisible());
     assert.equal(await page.locator('details[open]').count(),0,'independent models start concealed');
-    assert.equal(await page.locator('.homework details.answer').count(),10,'each question has a separate self-review');
-    assert.deepEqual(await page.locator('.homework details.answer summary').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label'))),Array.from({length:10},(_,i)=>`Review answer ${i+1}`),'each review control has a distinct accessible name');
-    const review7=page.getByLabel('Review answer 7');
-    const review8=page.getByLabel('Review answer 8');
-    await review7.press('Enter');
-    assert.match(await review7.locator('..').innerText(),/20%/);
-    assert.equal(await review8.locator('..').getAttribute('open'),null,'reviewing question 7 does not expose question 8');
-    assert.doesNotMatch(await review7.locator('..').innerText(),/75%/);
-    await review8.press('Enter');
-    assert.match(await review8.locator('..').innerText(),/75%/);
+    const reviews=page.locator('.homework details.answer');
+    assert.deepEqual(await reviews.locator('summary').allTextContents(),[1,2,3,4].map(n=>`Check and improve · Q${n}`),'each question has a separate, distinctly named self-review');
+    await reviews.nth(3).locator('summary').press('Enter');
+    assert.match(await reviews.nth(3).innerText(),/20%[\s\S]*75%/);
+    assert.equal(await reviews.nth(2).evaluate(el=>el.open),false,'opening one review does not expose another');
     assert.equal(await page.getByRole('columnheader').count(),6);
-    for(const table of await page.locator('.table-scroll').all()) assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,'all independent table columns fit on screen');
+    for(const table of await page.locator('.data-table').all()) assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,'all independent table columns fit on screen');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'independent activity reflows');
     await page.screenshot({path:`/tmp/probe-independent-${width}.png`,fullPage:true});
     assert.deepEqual(errors,[]);

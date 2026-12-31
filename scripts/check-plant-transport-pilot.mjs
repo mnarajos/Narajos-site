@@ -134,7 +134,7 @@ export async function checkPlantTransportPilot(browser, base) {
       if (id === "casparian-c") {
         await field.fill("60%");
         await host.getByRole("button", { name: "Check answer" }).press("Enter");
-        assert.match(await host.locator(".osm-feedback").innerText(), /without a unit symbol/i);
+        assert.match(await host.locator(".osm-feedback").innerText(), /without a unit/i);
       }
       await field.fill(answer);
       await host.getByRole("button", { name: "Check answer" }).press("Enter");

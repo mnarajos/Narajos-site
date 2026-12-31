@@ -1,10 +1,10 @@
 window.ALevelTakeHomeData=window.ALevelTakeHomeData||{};
 Object.assign(window.ALevelTakeHomeData,{
 "a1-atp": [
-"ATP is a nucleotide derivative made of ribose, adenine and three phosphate groups.",
-"ATP hydrolase hydrolyses ATP to ADP and an inorganic phosphate (Pi); this can be coupled to energy-requiring reactions, and the Pi can phosphorylate other compounds, making them more reactive.",
-"ATP is resynthesised from ADP and Pi by condensation, catalysed by ATP synthase, using energy from respiration or photosynthesis.",
-"ATP hydrolase hydrolyses ATP to ADP and Pi; the Pi can phosphorylate another compound, making it more reactive."
+"Energy is transferred or released, not created; ATP hydrolysis can be coupled to energy-requiring processes.",
+"ATP contains adenine, ribose and three phosphate groups; ADP has two phosphate groups.",
+"Phosphorylation transfers a phosphate group to another compound, often making it more reactive.",
+"ATP is regenerated from ADP and phosphate by condensation, including via ATP synthase."
 ],
 "a1-ctx1": [
 "In an unfamiliar context, look for the familiar Topic 1 idea underneath: bonds, structure and function, enzyme–substrate fit or a food test.",
@@ -12,38 +12,38 @@ Object.assign(window.ALevelTakeHomeData,{
 "Changing one amino acid can change where hydrogen bonds, ionic bonds and disulfide bridges form between R groups, so the tertiary structure and active site can change."
 ],
 "a1-enzfactors": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"At high substrate concentration, active sites can become saturated, limiting the reaction rate.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Competitive inhibitors bind active sites; non-competitive inhibitors bind elsewhere and change the active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzfactors2": [
-"Rate rises with enzyme or substrate concentration until another factor limits it; at high substrate concentration all active sites are occupied.",
-"High temperature or extreme pH can break the hydrogen and ionic bonds holding the tertiary structure, so the active site changes shape and the enzyme is denatured.",
-"A competitive inhibitor binds the active site and more substrate reduces its effect; a non-competitive inhibitor binds elsewhere, changes the active site and more substrate does not reduce its effect.",
-"The initial rate is the gradient of a tangent drawn at time 0."
+"Competitive inhibitors bind active sites; increasing substrate concentration reduces their effect.",
+"Non-competitive inhibitors bind elsewhere and change the active site; more substrate does not overcome their effect.",
+"High temperature or extreme pH can disrupt hydrogen and ionic bonds, denaturing the enzyme and changing its active site.",
+"Initial rate is the gradient of a tangent at time zero."
 ],
 "a1-enzymes": [
-"An enzyme lowers the activation energy of its reaction.",
-"The tertiary structure sets the shape and chemical environment of the active site, so a complementary substrate binds and forms an enzyme–substrate complex.",
-"In the induced-fit model the active site changes shape slightly as the substrate binds, straining bonds in the substrate; models changed from lock and key to induced fit as new evidence was found.",
-"The enzyme lowers the activation energy because the substrate binds to the complementary active site, forming an enzyme–substrate complex."
+"Enzymes lower activation energy and are not used up in the reactions they catalyse.",
+"Substrates bind to complementary active sites, forming enzyme–substrate complexes.",
+"In induced fit, binding changes the shape of the active site."
 ],
 "a1-lipids": [
-"A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
-"In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
-"Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+"Triglycerides contain glycerol and three fatty acids joined by ester bonds through condensation.",
+"Saturated fatty acids have no carbon–carbon double bonds. Unsaturated fatty acids have at least one.",
+"Phospholipids have hydrophilic heads and hydrophobic tails that form bilayers in water.",
+"Triglycerides are insoluble, so they do not affect water potential; their oxidation releases energy for ATP synthesis."
 ],
 "a1-monopoly": [
-"A monomer is a small unit that can join to others; a polymer is many monomers linked together. The key monomers are monosaccharides, amino acids and nucleotides.",
-"Condensation joins molecules by a covalent bond and releases water; hydrolysis uses water to break that bond.",
-"Hydrolysis uses a molecule of water to break a covalent bond; the water supplies the H and OH to the two products."
+"Monomers join to form polymers; examples include monosaccharides, amino acids and nucleotides.",
+"Condensation joins molecules with a covalent bond and releases water.",
+"Hydrolysis uses water to break a covalent bond."
 ],
 "a1-nucleic": [
-"DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
-"DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and the bases A, C, G and U.",
-"Nucleotides join by phosphodiester bonds. DNA is usually two antiparallel strands in a double helix, with complementary bases paired by hydrogen bonds (A–T, C–G); RNA is typically single-stranded and shorter.",
-"Complementary base pairs are held by hydrogen bonds, A with T and C with G."
+"Glycosidic bonds join sugars; ester bonds join glycerol and fatty acids; peptide bonds join amino acids.",
+"Phosphodiester bonds join nucleotides; hydrogen bonds pair complementary DNA bases (A–T, C–G).",
+"Nucleotides contain a pentose, phosphate and base; DNA has deoxyribose and A, C, G, T, while RNA has ribose and A, C, G, U.",
+"DNA is usually a double helix of two antiparallel strands; RNA is usually single-stranded."
 ],
 "a1-pass1": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -56,64 +56,63 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a1-polysac": [
-"Starch and glycogen are made of α-glucose units and store energy: they are insoluble, so they do not affect water potential, they are compact and they are easily hydrolysed to glucose.",
-"Glycogen is more highly branched than starch, so there are more ends for enzymes to hydrolyse and glucose is released rapidly.",
-"Cellulose is made of β-glucose, with alternate molecules inverted to give long straight chains; hydrogen bonds between parallel chains form microfibrils that strengthen plant cell walls.",
-"Glycogen has more branches, so enzymes act at more ends and release glucose faster."
+"Starch and glycogen are compact α-glucose energy stores; they are insoluble and do not affect cell water potential.",
+"Glycogen is highly branched, providing many ends for rapid hydrolysis and glucose release.",
+"Cellulose contains β-glucose with alternate units inverted; hydrogen bonds link straight chains into microfibrils that strengthen cell walls."
 ],
 "a1-proteins": [
-"Proteins are chains of amino acids joined by peptide bonds (formed by condensation); the 20 common amino acids share a general structure but have different R groups.",
-"Primary structure is the amino acid sequence; secondary is the α-helix or β-pleated sheet held by hydrogen bonds; tertiary is further folding held by hydrogen bonds, ionic bonds and disulfide bridges; quaternary is more than one polypeptide.",
-"The primary structure determines where the bonds form, so it determines the tertiary structure and therefore the protein's function."
+"Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds. Changes can alter a protein’s structure and function.",
+"Secondary structure includes α-helices and β-pleated sheets held by hydrogen bonds.",
+"Tertiary folding is stabilised by hydrogen and ionic bonds and disulfide bridges.",
+"Quaternary structure involves more than one polypeptide."
 ],
 "a1-replication": [
-"Semi-conservative replication gives genetic continuity: each new DNA molecule has one original strand and one new strand.",
-"DNA helicase unwinds the double helix and breaks hydrogen bonds between bases; free nucleotides pair with the exposed bases by complementary base pairing, and DNA polymerase joins adjacent nucleotides by condensation.",
-"Meselson and Stahl used heavy (¹⁵N) and light (¹⁴N) nitrogen to show replication is semi-conservative.",
-"Each daughter molecule contains one original template strand and one newly synthesised strand."
+"Each new DNA molecule contains one original strand and one new strand: replication is semi-conservative.",
+"DNA helicase unwinds the double helix and breaks hydrogen bonds between complementary bases.",
+"Free nucleotides pair with exposed bases; DNA polymerase joins nucleotides by condensation.",
+"Meselson and Stahl’s isotope experiment supported semi-conservative replication."
 ],
 "a1-sugars": [
-"Monosaccharides are single sugar units, such as glucose, galactose and fructose; two join by condensation, forming a glycosidic bond and releasing water.",
-"Maltose is glucose + glucose, sucrose is glucose + fructose, and lactose is glucose + galactose.",
-"Glucose has two isomers: α-glucose has the OH on carbon 1 below the ring, β-glucose has it above.",
-"A disaccharide forms when two monosaccharides join by a glycosidic bond in a condensation reaction."
+"Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
+"Maltose contains two α-glucose units; sucrose contains glucose and fructose; lactose contains glucose and galactose.",
+"α- and β-glucose differ in the position of the OH group on carbon 1.",
+"Hydrolysis uses water to break glycosidic bonds."
 ],
 "a1-tests": [
-"Reducing sugars: heat with Benedict's reagent; a brick-red precipitate is positive. Non-reducing sugars (such as sucrose): if Benedict's stays blue, hydrolyse a fresh sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict's again.",
-"Starch: iodine solution turns from orange to blue-black. Lipids: the emulsion test gives a white emulsion. Proteins: the biuret test turns purple.",
-"A dilution series of glucose and a colorimeter give a calibration curve, used to find the concentration of an unknown sample.",
-"For a non-reducing sugar, the first test stays blue and the second, after acid hydrolysis and neutralisation, gives a brick-red precipitate."
+"Heat with Benedict’s reagent: a coloured precipitate from green to brick-red indicates reducing sugar.",
+"If negative, hydrolyse a fresh sample with dilute acid, neutralise, then repeat Benedict’s test for non-reducing sugar.",
+"Iodine turns blue-black with starch; biuret turns purple with protein; the emulsion test produces a white emulsion with lipids.",
+"Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
 ],
 "a1-water": [
-"Water is a metabolite in reactions such as condensation and hydrolysis, and a solvent in which metabolic reactions happen.",
-"Its high heat capacity buffers temperature change, and its large latent heat of vaporisation gives a cooling effect with little water loss.",
-"Strong cohesion (from hydrogen bonds between polar molecules) supports water columns in plant transport tissue and produces surface tension.",
-"Inorganic ions: H⁺ affects pH, Fe²⁺ is part of haemoglobin, Na⁺ is used in co-transport of glucose and amino acids, and phosphate is part of DNA and ATP."
+"Water is a solvent and a metabolite in condensation and hydrolysis reactions.",
+"High specific heat capacity limits temperature change; high latent heat of vaporisation enables cooling with little water loss.",
+"Cohesion from hydrogen bonds supports water columns in plants and produces surface tension.",
+"H⁺ affects pH; Fe²⁺ is in haemoglobin; Na⁺ helps co-transport glucose and amino acids; phosphate is in DNA and ATP."
 ],
 "a2-active": [
-"Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
-"In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
-"Active transport uses ATP and a carrier protein to move a substance against its concentration gradient."
+"Active transport moves substances against a concentration gradient using carrier proteins and ATP.",
+"The sodium–potassium pump uses ATP directly to maintain the sodium gradient.",
+"Sodium moves down its gradient in co-transport, driving glucose against its concentration gradient."
 ],
 "a2-cellmed": [
 "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
-"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells.",
-"The helper T cell with a receptor complementary to the presented antigen divides by mitosis to form a clone."
+"The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells."
 ],
 "a2-ctx2": [
 "Find the familiar idea underneath: membrane transport, organelle function, cell recognition or the immune response; if one step is blocked, follow the chain of what stops next.",
 "Co-transport of glucose depends on a sodium ion gradient, which is kept by active transport of sodium ions out of the cell.",
-"Viruses enter cells when attachment proteins bind to complementary receptor proteins on the cell; water moves by osmosis from a less negative to a more negative water potential."
+"Viruses enter cells when attachment proteins bind to complementary receptor proteins on the cell.",
+"Water moves by osmosis from a less negative to a more negative water potential."
 ],
 "a2-diffusion": [
-"Diffusion is the net movement of molecules down a concentration gradient and does not use ATP.",
-"Small non-polar molecules (oxygen) and lipid-soluble ones (fatty acids) cross between the phospholipids; ions and polar molecules need channel or carrier proteins.",
-"Sodium ions and glucose cannot pass through the hydrophobic tails, so they need a protein channel or carrier."
+"Diffusion is the net movement of particles from higher to lower concentration.",
+"Small non-polar molecules cross the bilayer; ions and many polar molecules need channel or carrier proteins.",
+"Simple and facilitated diffusion are passive and do not directly use ATP."
 ],
 "a2-euk": [
-"Each organelle has a job, so link structure to function.",
-"Follow proteins from ribosome to rough ER to Golgi to secretion.",
-"Name the organelle, then state its function; for protein secretion, trace the route ribosome → rough ER → Golgi → vesicle."
+"Link each organelle’s structure to its function.",
+"For protein secretion, follow ribosome → rough ER → Golgi → vesicle → secretion."
 ],
 "a2-fract": [
 "Cell fractionation: homogenise the tissue in cold, isotonic, buffered solution, filter, then spin in a centrifuge at increasing speeds.",
@@ -121,9 +120,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Marker activities show enrichment, but enrichment does not mean a fraction is pure."
 ],
 "a2-hiv": [
-"HIV infects helper T cells; without them the immune system cannot respond properly, leading to AIDS.",
+"HIV destroys helper T cells, so fewer B cells and cytotoxic T cells are stimulated. Untreated infection can lead to AIDS.",
 "Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
-"HIV infects and destroys helper T cells, so too few B cells and cytotoxic T cells are stimulated."
+"An ethical issue needs its reason: mice are often killed to collect the B cells that make monoclonal antibodies, so animals suffer for a human benefit."
 ],
 "a2-humoral": [
 "A B cell with complementary antibodies is selected and divides by mitosis.",
@@ -136,9 +135,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Required practical 4: beetroot pigment leaking out can be measured to compare permeability."
 ],
 "a2-micro": [
-"Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
-"Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
-"Convert both measurements to the same unit before calculating magnification."
+"magnification = ⟦image size|actual size⟧\nactual size = ⟦image size|magnification⟧\nimage size = actual size × magnification",
+"Image size and actual size must use the same unit.",
+"Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail."
 ],
 "a2-mitindex": [
 "Required practical 2: prepare a thin, stained layer of root-tip cells and count the cells in mitosis.",
@@ -146,21 +145,20 @@ Object.assign(window.ALevelTakeHomeData,{
 "A real estimate also depends on representative sampling."
 ],
 "a2-mitosis": [
-"Interphase comes first and DNA replicates then, so each chromosome has two sister chromatids joined at the centromere.",
-"Mitosis: prophase (chromosomes condense, nuclear envelope breaks down, spindle forms), metaphase (chromosomes align at the equator), anaphase (centromeres divide and chromatids move to opposite poles), telophase (nuclear envelopes reform); cytokinesis then divides the cytoplasm.",
-"Daughter cells normally have the same chromosome number and genetic information as the parent cell.",
-"Uncontrolled division can lead to tumours; prokaryotic cells divide by binary fission and viruses are assembled in host cells, not by mitosis."
+"DNA replicates in interphase, which is part of the cell cycle but not mitosis.",
+"Mitosis separates sister chromatids, not homologous chromosomes; cytokinesis divides the cytoplasm.",
+"Mitosis normally produces two genetically identical cells with the parent’s chromosome number.",
+"Mitosis enables growth, tissue repair and asexual reproduction."
 ],
 "a2-osmchain": [
-"Name water as the substance that moves, and describe osmosis using water potential: net movement is from higher to lower water potential across a partially permeable membrane. Never write 'water concentration'.",
-"Full marks need the whole chain: cause (solutes or pressure change water potential), comparison (which side is more negative), movement (water moves by osmosis, from where to where) and consequence (what happens to the cell).",
-"At equal water potentials there is no net movement; a plant cell with lower water potential outside becomes flaccid then plasmolysed, and with higher water potential outside becomes turgid.",
+"Osmosis is net water movement from higher to lower water potential across a partially permeable membrane.",
+"Use water potential, not water concentration; explain the cause, comparison, movement and effect on the cell.",
+"At equal water potentials there is no net movement; lower outside potential can make plant cells flaccid or plasmolysed, while higher outside potential makes them turgid.",
 "Fluid leaves capillaries because of hydrostatic pressure, not osmosis."
 ],
 "a2-osmosis": [
-"Water moves by osmosis from a higher (less negative) water potential to a lower (more negative) one across a partially permeable membrane.",
-"Water molecules move both ways, but more move from the higher to the lower water potential; solute particles are too big to pass.",
-"Net movement of water is from the solution with the less negative water potential to the one with the more negative water potential."
+"Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+"Osmosis describes the net movement of water; water molecules move both ways."
 ],
 "a2-pass2": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -174,8 +172,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a2-phago": [
 "Antigens let the immune system recognise pathogens, foreign cells, abnormal cells and toxins.",
-"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down.",
-"The phagosome fuses with a lysosome and the lysosomal enzymes digest the pathogen."
+"A phagocyte engulfs a pathogen into a phagosome, a lysosome fuses with it, and lysosome enzymes break the pathogen down."
 ],
 "a2-prok": [
 "Prokaryotic cells are smaller than eukaryotic cells and have no nucleus or membrane-bound organelles.",
@@ -183,50 +180,51 @@ Object.assign(window.ALevelTakeHomeData,{
 "Viruses are not cells."
 ],
 "a2-vaccines": [
-"A vaccine contains antigens (for example from dead or weakened pathogens) that stimulate a primary response and memory cells, so a later infection gets a faster response.",
-"Herd immunity: when enough people are immune, transmission falls and susceptible people are indirectly protected, though some spread can still occur.",
-"Active immunity: you make your own antibodies, and memory cells make it long-lasting. Passive immunity: antibodies are given (across the placenta, in breast milk or by injection), protecting quickly but only temporarily, with no memory cells.",
-"Vaccines raise ethical issues: testing, side effects and whether vaccination should be compulsory."
+"Vaccine antigens stimulate a primary response and memory cells, giving a faster response on later infection.",
+"Active immunity produces antibodies and memory cells for long-lasting protection; passive immunity gives antibodies and quick, temporary protection without memory cells.",
+"Herd immunity reduces transmission and indirectly protects susceptible people, although some spread can still occur.",
+"Consider animal suffering in testing and loss of choice from compulsory vaccination alongside its herd-immunity benefit."
 ],
 "a3-absorption": [
-"Glucose, galactose and amino acids are absorbed by co-transport with sodium ions; sodium is actively transported out of the epithelial cells, keeping the sodium concentration inside low.",
-"Monoglycerides and fatty acids travel in micelles with bile salts and, being lipid-soluble, diffuse across the membrane. Inside they form triglycerides (ER), combine with proteins to form chylomicrons (Golgi), then leave by exocytosis into the lacteals.",
-"The ileum is adapted for absorption by villi and microvilli (large surface area), many mitochondria and many carrier proteins.",
-"Sodium ions move down their concentration gradient into the cell and carry glucose with them against its gradient."
+"Sodium is actively transported out of ileum cells; returning down its gradient, it co-transports glucose, galactose or amino acids against theirs.",
+"Fatty acids and monoglycerides travel in micelles with bile salts; being lipid-soluble, they diffuse across the membrane.",
+"In cells they form triglycerides in the ER and chylomicrons with proteins in the Golgi; these leave by exocytosis into lacteals.",
+"Villi and microvilli provide a large surface area; ileum cells have many mitochondria and carrier proteins."
 ],
 "a3-bohr": [
-"The Bohr effect: a higher carbon dioxide concentration lowers haemoglobin's affinity for oxygen, shifting the curve to the right so more oxygen is unloaded in respiring tissues.",
-"Carbon dioxide forms an acid in the blood, lowering the pH and changing the shape of haemoglobin.",
-"A curve to the left (higher affinity) suits a foetus or an animal in a low-oxygen environment; a curve to the right (lower affinity) suits a small, active animal with a high metabolic rate.",
-"At the same partial pressure of oxygen, haemoglobin is less saturated with oxygen when carbon dioxide is higher, so more oxygen is released to tissues."
+"At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
+"This Bohr effect increases oxygen unloading in respiring tissues.",
+"Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
+"A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal with a high metabolic rate."
 ],
 "a3-bwater": [
 "Water potential measures how strongly water tends to move; pure water at atmospheric pressure is 0 kPa. In this model, water potential = solute potential + pressure potential.",
 "A plant cell in pure water stops gaining water when its wall pressure raises its water potential to 0 kPa; concentration alone cannot explain this, but water potential can.",
-"Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins. In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
+"Water crosses the bilayer directly or through aquaporins; ADH changes collecting-duct permeability by adding or removing aquaporins.",
+"In many tissues capillaries keep filtering, and lymphatic vessels return most of the filtered fluid."
 ],
 "a3-circulation": [
-"Mammals have a closed, double circulatory system: blood passes through the heart twice per circuit, to the lungs (pulmonary) and then to the body (systemic).",
-"Returning blood to the heart after the lungs lets it be pumped to the body at high pressure.",
-"Know the vessels: vena cava and aorta (body), pulmonary artery and vein (lungs), renal artery and vein (kidneys). Coronary arteries supply the heart muscle, and a blockage can cause a myocardial infarction.",
-"The pulmonary artery carries blood away from the heart to the lungs and the pulmonary vein carries it back."
+"Mammals have a closed, double circulation: blood passes through the heart twice, in pulmonary and systemic circuits.",
+"The pulmonary artery carries blood to the lungs and the pulmonary vein returns it; returning blood is pumped to the body at high pressure.",
+"Know the vena cava and aorta (body), pulmonary artery and vein (lungs), and renal artery and vein (kidneys).",
+"Coronary arteries supply heart muscle; a blockage can cause a myocardial infarction."
 ],
 "a3-ctx3": [
-"Find the familiar idea underneath: surface area to volume ratio, diffusion gradients, haemoglobin's affinity for oxygen or water potential.",
-"If one part of a system changes, follow the chain: what happens to the gradient, then to the rate of exchange?",
-"A dissociation curve to the left means higher affinity, so more oxygen loads at low partial pressures. Tissue fluid returns to capillaries by osmosis because plasma proteins make the blood's water potential more negative."
+"Identify the familiar idea: surface area to volume ratio, diffusion gradient, haemoglobin affinity or water potential.",
+"Follow a change through the system: how does the gradient change, then the rate of exchange?",
+"A left-shifted dissociation curve means higher affinity, so more oxygen loads at low partial pressures.",
+"Plasma proteins lower blood water potential, so tissue fluid returns to capillaries by osmosis."
 ],
 "a3-cvd": [
 "Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, lack of exercise, obesity, a diet high in salt or saturated fat, and genetic factors.",
-"A correlation shows two variables change together; it does not show one causes the other.",
-"Evaluate evidence by sample size, how representative the sample is, whether other variables were controlled and whether studies agree.",
-"A correlation does not prove causation, because other factors may be involved."
+"A correlation shows two variables change together; it does not prove causation because other factors may be involved.",
+"Evaluate evidence by sample size, how representative the sample is, whether other variables were controlled and whether studies agree."
 ],
 "a3-digestion": [
-"Digestion is the hydrolysis of large biological molecules into smaller ones that can be absorbed across cell membranes.",
-"Carbohydrates: amylase hydrolyses starch to maltose, then membrane-bound disaccharidases (maltase, sucrase, lactase) make monosaccharides. Lipids: bile salts emulsify lipids into droplets, and lipase hydrolyses ester bonds to monoglycerides and fatty acids.",
-"Proteins: endopeptidases hydrolyse peptide bonds inside a polypeptide, exopeptidases hydrolyse bonds at the ends, and membrane-bound dipeptidases hydrolyse dipeptides into amino acids.",
-"Bile salts emulsify lipids into small droplets, increasing the surface area for lipase."
+"Digestion hydrolyses large biological molecules into smaller ones that can be absorbed across cell membranes.",
+"Amylase hydrolyses starch to maltose; membrane-bound maltase, sucrase and lactase make monosaccharides.",
+"Bile salts emulsify lipids into droplets, increasing surface area for lipase, which hydrolyses ester bonds to monoglycerides and fatty acids.",
+"Endopeptidases hydrolyse internal peptide bonds, exopeptidases act at the ends, and membrane-bound dipeptidases make amino acids."
 ],
 "a3-dissect": [
 "Required practical 5: dissect a gas exchange or mass transport system, or an organ within one (for example lungs, trachea, heart or fish gills).",
@@ -235,14 +233,12 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-fish": [
 "In fish gills, water and blood flow in opposite directions (countercurrent).",
-"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length.",
-"Countercurrent flow maintains a concentration gradient along the whole gill, so more oxygen diffuses into the blood."
+"Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length."
 ],
 "a3-haemo": [
 "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
-"It loads oxygen where the partial pressure is high (lungs) and unloads it where the partial pressure is low (respiring tissues).",
-"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding).",
-"Affinity is how readily haemoglobin binds oxygen."
+"Affinity is how readily haemoglobin binds oxygen. It loads oxygen where the partial pressure is high (lungs) and unloads it where it is low (respiring tissues).",
+"The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding)."
 ],
 "a3-heart": [
 "Valve position depends on the pressure difference across the valve.",
@@ -251,14 +247,15 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a3-insects": [
 "Single-celled organisms exchange gases by diffusion across the cell-surface membrane, helped by a large surface area to volume ratio and a short diffusion distance.",
-"Insects have a tracheal system: air enters through spiracles, moves along tracheae into narrow tracheoles, and oxygen diffuses directly into cells. Abdominal pumping ventilates the tracheae, and during flight lactate lowers the water potential in muscle so water leaves the tracheoles by osmosis and more air reaches the cells.",
-"Insects limit water loss with a waxy cuticle, closable spiracles and hairs around the spiracles that trap moist air.",
-"Oxygen enters through the spiracles and diffuses along the tracheae and tracheoles directly to the respiring cells."
+"In insects, air enters spiracles and travels through tracheae and tracheoles; oxygen diffuses directly into cells.",
+"Abdominal pumping ventilates tracheae. During flight, lactate lowers muscle water potential, drawing water out of tracheoles by osmosis so more air enters.",
+"A waxy cuticle, closable spiracles and hairs trapping moist air reduce water loss."
 ],
 "a3-leafgas": [
 "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
 "Guard cells open and close the stomata, controlling gas exchange and water loss.",
-"Xerophyte adaptations reduce water loss: a thick waxy cuticle, sunken stomata in pits, hairs, rolled leaves and fewer stomata. Pits, hairs and rolled leaves trap moist air, which reduces the water potential gradient so less water evaporates."
+"Xerophytes can reduce water loss with thick waxy cuticles, fewer or sunken stomata, hairs and rolled leaves.",
+"Pits, hairs and rolled leaves trap moist air, reducing the water potential gradient and evaporation."
 ],
 "a3-lungdata": [
 "Tidal volume is the volume breathed in or out in each resting breath; pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
@@ -267,10 +264,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "When interpreting risk-factor data, describe the pattern first; a correlation is not the same as a causal relationship."
 ],
 "a3-lungs": [
-"Air passes down the trachea, into two bronchi, then narrower bronchioles, and finally millions of alveoli.",
-"The alveolar epithelium and the capillary endothelium are each one cell thick, giving a short diffusion distance; millions of alveoli give a very large surface area.",
-"Ventilation and blood flow maintain a steep concentration gradient.",
-"Oxygen diffuses from the alveolar air across the alveolar epithelium and the capillary endothelium into the blood."
+"Air passes through the trachea, bronchi and bronchioles to millions of alveoli.",
+"Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood.",
+"Each layer is one cell thick, giving a short diffusion distance; millions of alveoli provide a large surface area.",
+"Ventilation and blood flow maintain a steep concentration gradient."
 ],
 "a3-pass3": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -283,46 +280,45 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a3-phloem": [
-"Phloem transports organic substances such as sucrose (translocation) from sources (such as leaves) to sinks (such as roots, fruits and growing tips).",
-"Mass flow: at the source, sucrose is actively loaded into the sieve tubes with the help of companion cells, lowering the water potential, so water enters by osmosis from the xylem and the hydrostatic pressure rises; at the sink, sucrose is removed, water leaves, and sap flows from high to low pressure.",
-"Evidence: ringing experiments (swelling above the ring) and radioactive tracers (¹⁴C appears in the phloem); these support transport in phloem but do not alone establish the pressure-driven mechanism.",
-"Sucrose is actively loaded at the source, so water enters the sieve tube by osmosis, raising the hydrostatic pressure."
+"Translocation moves organic substances such as sucrose in phloem from sources, such as leaves, to sinks, such as roots, fruits and growing tips.",
+"At the source, companion cells help actively load sucrose into sieve tubes, lowering water potential; water enters from xylem by osmosis, raising hydrostatic pressure.",
+"At the sink sucrose is removed and water leaves; sap flows from high to low hydrostatic pressure.",
+"Swelling above a ring and ¹⁴C tracers support transport in phloem but do not alone establish a pressure-driven mechanism."
 ],
 "a3-sav": [
-"As an organism gets larger, its surface area to volume ratio falls, so diffusion alone cannot supply all its cells and the diffusion distance to central cells is too long.",
-"Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
-"Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
-"Compare surface area to volume ratios, not total surface areas."
+"For similarly shaped organisms, surface area to volume ratio falls as size increases; diffusion may be too slow for inner cells.",
+"Larger organisms may have flattened shapes, mass transport systems and specialised exchange surfaces such as gills, lungs or villi.",
+"Efficient exchange surfaces have a large surface area, short diffusion distance and maintained steep concentration gradient.",
+"Small mammals lose heat quickly because their surface area to volume ratio is high, so need a high metabolic rate."
 ],
 "a3-ventilation": [
-"Inspiration: the external intercostal muscles contract, the ribcage moves up and out and the diaphragm contracts and flattens, so thorax volume increases, pressure falls below atmospheric and air moves in.",
-"Expiration at rest is mainly passive: the muscles relax and the lungs recoil, so thorax volume decreases, pressure rises above atmospheric and air moves out.",
-"In forced expiration, the internal intercostal muscles contract, pulling the ribcage down and in.",
-"The volume of the thorax increases, so the pressure in the lungs falls below atmospheric pressure and air moves in."
+"During inspiration, external intercostal muscles contract, the ribcage moves up and out, and the diaphragm contracts and flattens.",
+"Thorax volume increases, pressure falls below atmospheric pressure and air moves in.",
+"At rest, expiration is mainly passive: muscles relax, lungs recoil, thorax volume falls and pressure rises above atmospheric pressure, moving air out.",
+"In forced expiration, internal intercostal muscles contract, pulling the ribcage down and in."
 ],
 "a3-vessels": [
-"Arteries have thick walls with muscle and elastic tissue and a narrow lumen; the elastic tissue stretches and recoils, keeping pressure high and smoothing flow. Arterioles use muscle to control blood flow to tissues.",
-"Veins have thin walls, a wide lumen and valves to stop backflow at low pressure; capillaries have a one-cell-thick endothelium, are narrow and numerous, giving a large surface area and short diffusion distance.",
-"Tissue fluid forms when capillary hydrostatic pressure forces water and small solutes out, while most plasma protein stays in the blood; the lymphatic system returns tissue fluid to the blood.",
-"Fluid leaves the capillary because of hydrostatic pressure; water can re-enter by osmosis when the blood water potential is lower than that of the tissue fluid."
+"Arteries have thick muscular, elastic walls and narrow lumens; stretch and recoil maintain pressure and smooth blood flow. Arteriole muscle controls blood flow to tissues.",
+"Veins have thin walls, wide lumens and valves against backflow; numerous narrow capillaries have a one-cell-thick endothelium, giving a large surface area and short diffusion distance.",
+"Capillary hydrostatic pressure forces water and small solutes out to form tissue fluid; most plasma protein stays in the blood.",
+"Water may return by osmosis when blood water potential is lower; the lymphatic system returns tissue fluid to the blood."
 ],
 "a3-xylem": [
-"Xylem transports water and mineral ions; its vessels are long hollow tubes of dead cells with no end walls, strengthened by lignin.",
-"Cohesion-tension: water evaporates from mesophyll cells and diffuses out through the stomata (transpiration), lowering the mesophyll water potential, so water moves into the mesophyll from the xylem. This creates tension that pulls water up; hydrogen bonds hold water molecules together (cohesion) and water sticks to the vessel walls (adhesion).",
-"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer measures water uptake, which estimates transpiration.",
-"Cohesion between water molecules means a continuous column is pulled up the xylem under tension."
+"Xylem transports water and mineral ions through dead, hollow, lignified vessels with no end walls.",
+"Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
+"Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
+"Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake."
 ],
 "a4-aseptic": [
-"Required practical 6: use aseptic technique to investigate the effect of antimicrobial substances on microbial growth. Aseptic technique stops the culture being contaminated and stops microorganisms escaping: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the Petri dish lid only slightly.",
-"Paper discs soaked in antimicrobials are placed on a bacterial lawn; a control disc has the solvent but no antimicrobial. The clear zone of inhibition shows no growth; for a circular zone, area = πr².",
-"Plates are taped (not fully sealed) and incubated at about 25 °C to reduce the growth of human pathogens.",
-"Compare each zone with the control. A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion also affect its size."
+"Aseptic technique prevents contamination and escape: disinfect the bench, work near a Bunsen flame, flame bottle necks, sterilise loops and lift the lid slightly.",
+"Put antimicrobial-soaked paper discs on a bacterial lawn; compare clear zones of no growth with a solvent-only control.",
+"Tape plates without sealing them fully, and incubate at about 25 °C to reduce growth of human pathogens.",
+"A larger zone shows inhibition farther from the disc under the conditions tested; concentration and diffusion affect its size. For a circular zone, area = πr²."
 ],
 "a4-biodiv": [
 "Species richness is the number of different species in a community; an index of diversity also accounts for the number of individuals in each species.",
 "d = ⟦N(N − 1)|Σn(n − 1)⟧, where N is the total number of organisms and n is the number of each species.",
-"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming.",
-"Two communities can have the same species richness but a different index of diversity."
+"Farming techniques such as removing hedgerows, monoculture, pesticides and herbicides reduce biodiversity; conservation must be balanced with farming."
 ],
 "a4-chromut": [
 "Chromosome number mutations can arise spontaneously by non-disjunction in meiosis.",
@@ -332,19 +328,19 @@ Object.assign(window.ALevelTakeHomeData,{
 "a4-code": [
 "A triplet of three DNA bases codes for one amino acid. The genetic code is universal, non-overlapping (each base is in only one triplet) and degenerate (most amino acids have more than one triplet).",
 "In eukaryotes much nuclear DNA is non-coding (it does not code for polypeptides or functional RNA), with multiple repeats of base sequences between genes.",
-"Within a gene, exons code for amino acids and are separated by non-coding introns.",
-"The code is degenerate, so a change of one base may still give the same amino acid."
+"Within a gene, exons code for amino acids and are separated by non-coding introns."
 ],
 "a4-ctx4": [
-"Find the familiar idea underneath: transcription and translation, mutation, meiosis, natural selection or classification.",
-"A single-base deletion shifts the reading frame, regrouping later bases into triplets, so the amino acid sequence may change; a substitution changes at most one amino acid.",
-"Natural selection acts on variation that already exists: individuals with an advantageous allele survive and reproduce more, so its frequency rises. Fewer differences in DNA or amino acid sequences show closer relationships."
+"Identify the familiar idea: transcription and translation, mutation, meiosis, natural selection or classification.",
+"A single-base deletion shifts the reading frame and may change the amino acid sequence; a substitution changes at most one amino acid.",
+"Natural selection acts on existing variation: advantageous alleles can increase as their carriers survive and reproduce more.",
+"Fewer differences in DNA or amino acid sequences indicate closer relationships."
 ],
 "a4-dnachrom": [
-"Bacterial chromosomes are circular, not in a nucleus and not packaged around histones; eukaryotic nuclear DNA is long, linear and associated with histones, and together they form a chromosome.",
+"Bacterial chromosomes are circular, outside a nucleus and not packaged around histones; their DNA is a double helix without introns, and bacteria may have plasmids.",
+"Eukaryotic nuclear DNA is long and linear, and associates with histones to form chromosomes.",
 "Mitochondria and chloroplasts usually contain short, circular DNA like bacterial DNA.",
-"A gene is a base sequence of DNA that codes for the amino acid sequence of a polypeptide or for a functional RNA (including ribosomal RNA and tRNA); it occupies a fixed position called a locus.",
-"Prokaryotic DNA is a double helix with no introns, and bacteria may also have plasmids; when comparing DNA, refer to the DNA itself."
+"A gene is a DNA base sequence coding for a polypeptide’s amino acid sequence or functional RNA, such as rRNA or tRNA; its fixed position is a locus."
 ],
 "a4-investdiv": [
 "Genetic diversity can be investigated by comparing the frequency of observable characteristics, the base sequence of DNA, the base sequence of mRNA and the amino acid sequence of proteins.",
@@ -357,27 +353,26 @@ Object.assign(window.ALevelTakeHomeData,{
 "Bonds recur: hydrogen (DNA, tRNA, water), peptide (translation, digestion), ester (lipids) and glycosidic (carbohydrates)."
 ],
 "a4-meiosis": [
-"Meiosis normally gives four haploid daughter cells from a diploid cell after two nuclear divisions.",
-"In meiosis I, homologous chromosomes pair up and are separated; in meiosis II, sister chromatids are separated.",
-"Crossing over and independent assortment generate genetic variation among the daughter cells; mitosis normally gives two genetically identical cells with the same chromosome number as the parent."
+"Meiosis normally produces four haploid cells from a diploid cell after two nuclear divisions.",
+"In meiosis I, homologous chromosomes separate; in meiosis II, sister chromatids separate.",
+"Crossing over and independent assortment create genetically varied daughter cells."
 ],
 "a4-meiosisvar": [
-"Independent segregation: how each homologous pair lines up in meiosis I is random, giving different combinations of maternal and paternal chromosomes.",
-"Crossing over: homologous chromosomes form chiasmata and sections of chromatids are exchanged, giving new allele combinations.",
-"Chromosome combinations = 2ⁿ (n = number of homologous pairs); random fertilisation adds more variation, (2ⁿ)² for a zygote, ignoring crossing over.",
-"Say that homologous chromosomes pair, and that random fertilisation is the random fusion of gametes."
+"In meiosis I, homologous pairs align independently, giving different combinations of maternal and paternal chromosomes.",
+"Crossing over exchanges DNA between non-sister chromatids of homologous chromosomes, creating new allele combinations.",
+"With n homologous pairs, independent assortment gives 2ⁿ possible chromosome-origin combinations, ignoring crossing over.",
+"Random fertilisation combines gametes; two parents with n pairs can produce (2ⁿ)² parental-origin combinations."
 ],
 "a4-mutation": [
-"Gene mutations are changes in the base sequence of DNA and might arise during DNA replication; mutagenic agents such as ionising radiation and some chemicals increase the rate.",
-"A substitution replaces one base; because the code is degenerate, the amino acid may not change. An addition or deletion shifts the reading frame, so the amino acid sequence may change and an early stop may result.",
-"A change in the amino acid sequence can change the tertiary structure, for example an enzyme's active site.",
-"A gene mutation produces a new allele. It may have no effect (degenerate code, a change in an intron, or a recessive allele) or a positive effect that increases survival and reproduction."
+"Gene mutations change the DNA base sequence and may arise during replication; ionising radiation and some chemicals increase the mutation rate.",
+"A substitution may not change the amino acid because the code is degenerate.",
+"A coding-sequence addition or deletion shifts the reading frame unless its length is a multiple of three; the amino acid sequence may change or an early stop result.",
+"A gene mutation produces a new allele, which may have no effect or be advantageous; a changed amino acid sequence can alter tertiary structure, including an enzyme’s active site."
 ],
 "a4-natsel": [
 "Genetic diversity is the number of different alleles in a population and enables natural selection.",
-"Random mutation can produce new alleles; individuals with an advantageous allele are more likely to survive and reproduce, pass the allele on, and its frequency rises over many generations.",
-"Mutations are random: they are not caused by the need to adapt or by exposure to an antibiotic; the antibiotic is the selection pressure.",
-"Individuals with the advantageous allele survive and reproduce more, so the allele frequency increases in the next generation."
+"Random mutations can produce new alleles. Carriers of an advantageous allele are more likely to survive, reproduce and pass it on, increasing its frequency over generations.",
+"Mutations are random, not caused by a need to adapt or by antibiotic exposure; the antibiotic is the selection pressure."
 ],
 "a4-pass4": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -390,16 +385,15 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a4-rnas": [
-"The genome includes genes and other DNA. The proteome is the full range of proteins a cell can produce. Which of them are present depends on the cell type and conditions.",
-"mRNA is a single linear strand in which each set of three bases is a codon, carrying the code from the nucleus to the ribosomes in eukaryotes.",
-"tRNA is a single strand folded into a clover-leaf shape held by hydrogen bonds, with an anticodon at one end and an amino acid binding site at the other. RNA contains ribose and uracil instead of deoxyribose and thymine.",
-"The tRNA anticodon is complementary to the mRNA codon, and the tRNA carries a specific amino acid."
+"The genome includes genes and other DNA; the proteome is the range of proteins a cell can produce, depending on cell type and conditions.",
+"mRNA is a single linear strand whose three-base codons carry the code from nucleus to ribosomes in eukaryotes.",
+"Clover-leaf-shaped tRNA is held by hydrogen bonds; its anticodon pairs with a complementary mRNA codon and its other end binds a specific amino acid.",
+"RNA contains ribose and uracil instead of deoxyribose and thymine."
 ],
 "a4-sampling": [
 "Investigate variation with random sampling and a large enough sample, to avoid bias and reduce the effect of chance.",
 "The mean is the average; the standard deviation measures the spread of values around the mean.",
-"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance.",
-"Random sampling (for example using a random number generator) avoids selection bias, and a larger sample reduces the effect of chance."
+"If the mean ± 2 SD ranges overlap, the difference between the means is likely to be due to chance; if they do not overlap, it is unlikely to be due to chance."
 ],
 "a4-selection": [
 "Directional selection favours one extreme, so the mean shifts (example: antibiotic resistance in bacteria).",
@@ -412,36 +406,38 @@ Object.assign(window.ALevelTakeHomeData,{
 "Courtship is often species-specific, so it can give evidence for classifying species."
 ],
 "a4-taxonomy": [
-"Phylogenetic classification groups species by their evolutionary history and is hierarchical, with groups nested inside larger groups and no overlap: domain, kingdom, phylum, class, order, family, genus, species.",
-"Each species has a universal two-part (binomial) name: the genus with a capital letter, then the species in lower case, such as Homo sapiens.",
-"On a phylogenetic tree, the more recently two species share a common ancestor, the more closely related they are. The ancestor is often extinct: species evolve from a shared ancestor, not from each other."
+"Phylogenetic classification groups species by evolutionary history: domain, kingdom, phylum, class, order, family, genus, species. Groups are nested; groups at the same rank do not overlap.",
+"A universal binomial name has a capitalised genus and lower-case species name, for example Homo sapiens.",
+"Species with a more recent common ancestor are more closely related; the shared ancestor is often extinct."
 ],
 "a4-transcription": [
-"In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
-"RNA polymerase joins the RNA nucleotides by phosphodiester bonds.",
-"In prokaryotes, transcription gives mRNA directly; in eukaryotes it gives pre-mRNA, which is spliced to remove introns, leaving exons joined as mRNA.",
-"Pre-mRNA is spliced to remove the introns, forming mRNA, before translation."
+"One DNA strand acts as the template; complementary RNA nucleotides pair with its bases.",
+"RNA polymerase joins RNA nucleotides by phosphodiester bonds.",
+"Each base is part of a nucleotide; a DNA template triplet is transcribed into a complementary RNA triplet. An mRNA codon contains three bases.",
+"In eukaryotes, splicing removes introns from pre-mRNA and joins the exons."
 ],
 "a4-translation": [
-"Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
-"A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
+"Translation occurs at ribosomes; mRNA codons pair with complementary tRNA anticodons.",
+"Each tRNA carries a specific amino acid; ATP is used to attach it.",
+"Peptide bonds join amino acids; the ribosome moves along the mRNA.",
 "Translation continues until a stop codon is reached."
 ],
 "a4-wordp1": [
-"One wrong word can change the biology: maltase is an enzyme, maltose is a sugar.",
-"Use the precise word: resolution (not magnification) explains finer detail; allele frequency (not gene frequency) changes in selection; ATP hydrolysis releases energy (never 'produces' it); a mutation changes the base sequence.",
-"Say 'complementary', not 'the same shape': an active site is complementary to its substrate and an antibody is complementary to its antigen."
+"Maltase is an enzyme; maltose is a sugar.",
+"Resolution, not magnification, explains finer detail; allele frequency changes during selection.",
+"ATP hydrolysis releases energy; a mutation changes the DNA base sequence.",
+"An active site is complementary to its substrate, and an antibody to its antigen."
 ],
 "a5-anaerobic": [
 "Without oxygen, pyruvate becomes lactate (in animals and some bacteria) or ethanol and carbon dioxide (in plants and yeast).",
 "These reactions regenerate NAD by oxidising reduced NAD, so glycolysis can continue and produce a small amount of ATP.",
-"Anaerobic respiration gives much less ATP per glucose than aerobic respiration (2 compared with about 30–32).",
-"Pyruvate is converted to lactate (or ethanol), oxidising reduced NAD so glycolysis can continue."
+"Anaerobic respiration gives much less ATP per glucose than aerobic respiration (2 compared with about 30–32)."
 ],
 "a5-biomass": [
-"Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
-"Biomass can be measured as the mass of carbon or the dry mass of tissue per given area.",
-"The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate."
+"Plants use carbon dioxide to make organic compounds for respiration and biomass.",
+"Biomass can be measured as the mass of carbon or dry mass of tissue per given area.",
+"Calorimetry estimates the energy store in dry biomass by burning it and measuring the temperature rise of a known mass of water.",
+"Heat loss makes calorimetry an estimate."
 ],
 "a5-calvin": [
 "The light-independent reaction happens in the stroma and uses ATP and reduced NADP from the light-dependent reaction.",
@@ -450,15 +446,15 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a5-chemios": [
 "ATP is made by electron transfer along an electron transfer chain and chemiosmosis.",
-"As electrons pass along the chain they lose energy, which proton pumps use to move H⁺ across a membrane, building a proton gradient; protons then diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
-"In chloroplasts protons are pumped into the thylakoid space; in mitochondria they are pumped into the intermembrane space.",
-"H⁺ moves down its electrochemical gradient through ATP synthase, providing the energy to make ATP from ADP and Pi."
+"Electrons lose energy along the chain; proton pumps use it to move H⁺ across a membrane, building an electrochemical gradient.",
+"Protons diffuse back through ATP synthase, which makes ATP from ADP and Pi.",
+"Protons are pumped into the thylakoid space in chloroplasts and the intermembrane space in mitochondria."
 ],
 "a5-chromat": [
-"Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
-"Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
-"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
-"Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
+"Required practical 7: compare leaf pigments by chromatography, for example in shade-tolerant and shade-intolerant plants.",
+"Grind leaves with solvent such as propanone; spot repeatedly on a pencil origin, drying between spots.",
+"Stand paper in solvent with the origin above it; mark the solvent front before it reaches the top.",
+"Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin using the spot centre; compare with reference pigments run under the same conditions."
 ],
 "a5-ctx5": [
 "Find the familiar idea underneath: the light-dependent or light-independent reaction, chemiosmosis, anaerobic respiration or energy transfer between trophic levels.",
@@ -467,10 +463,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Efficiency of energy transfer = ⟦energy in the next trophic level|energy in the level before⟧ × 100."
 ],
 "a5-dcpip": [
-"Required practical 8: investigate the effect of a named factor on the rate of dehydrogenase activity in chloroplast extracts. Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
-"DCPIP is an artificial electron acceptor: oxidised it is blue, reduced it is colourless.",
-"Falling colorimeter absorbance follows the loss of blue dye and is evidence of light-dependent electron transfer; it does not measure carbon fixation.",
-"DCPIP is reduced by electrons from the light-dependent reaction, so it changes from blue to colourless."
+"Required practical 8: investigate a named factor’s effect on dehydrogenase activity in chloroplast extracts.",
+"Grind leaves in cold, isotonic, buffered solution and filter off debris to make the extract.",
+"DCPIP is an artificial electron acceptor: oxidised DCPIP is blue; reduced DCPIP is colourless.",
+"Falling colorimeter absorbance shows loss of blue dye and provides evidence of light-dependent electron transfer, not carbon fixation."
 ],
 "a5-farming": [
 "Some farming practices increase energy transfer to humans by simplifying food webs, for example controlling pests and weeds, which reduces transfers to other food chains and reduces competition.",
@@ -478,46 +474,42 @@ Object.assign(window.ALevelTakeHomeData,{
 "Less energy is transferred in respiration, so more energy is available for growth and the animal's biomass increases."
 ],
 "a5-fertil": [
-"Harvesting crops and removing livestock takes nitrogen- and phosphorus-containing compounds out of the ecosystem; fertilisers replace them. Manure and compost release ions by decomposition; artificial fertilisers supply soluble nitrate and phosphate.",
-"Leaching is soluble ions washed out of the soil by rain into rivers and lakes.",
-"Eutrophication: extra nitrate and phosphate cause an algal bloom that blocks light, so plants below die; saprobionts decompose them, using up oxygen, so fish and other aerobic organisms die.",
-"Saprobionts respire as they decompose the dead plants, so the oxygen concentration falls."
+"Harvesting removes nitrogen- and phosphorus-containing compounds. Manure and compost release ions by decomposition; artificial fertilisers supply soluble nitrate and phosphate.",
+"Leaching washes soluble ions from soil into rivers and lakes.",
+"Excess nitrate and phosphate cause an algal bloom that blocks light, so submerged plants die.",
+"Saprobionts respire while decomposing dead material, using oxygen, so fish and other aerobic organisms can die."
 ],
 "a5-glycolysis": [
 "Glycolysis is the first stage of both aerobic and anaerobic respiration and happens in the cytoplasm.",
 "Glucose is phosphorylated using ATP, split into triose phosphate, then oxidised to pyruvate, giving reduced NAD and ATP.",
-"For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP, and 2 reduced NAD.",
-"Net gain of 2 ATP per glucose (2 used, 4 made), plus 2 reduced NAD and 2 pyruvate."
+"For each glucose: 2 ATP used, 4 ATP made, so a net gain of 2 ATP, and 2 reduced NAD and 2 pyruvate."
 ],
 "a5-krebs": [
-"In aerobic respiration, pyruvate enters the mitochondrial matrix by active transport. Link reaction: pyruvate is oxidised to acetate, producing reduced NAD and releasing CO₂, and acetate combines with coenzyme A to form acetylcoenzyme A.",
-"Krebs cycle: acetylcoenzyme A reacts with a four-carbon molecule, releasing coenzyme A and making a six-carbon molecule; a series of redox reactions regenerates the four-carbon molecule.",
-"These reactions produce reduced coenzymes (reduced NAD), ATP (by substrate-level phosphorylation) and release CO₂.",
-"Glycolysis is in the cytoplasm; the link reaction and Krebs cycle are in the mitochondrial matrix."
+"Glycolysis occurs in the cytoplasm; the link reaction and Krebs cycle occur in the mitochondrial matrix.",
+"Pyruvate enters the matrix by active transport and is oxidised to acetate, releasing CO₂ and producing reduced NAD; acetate joins coenzyme A to form acetylcoenzyme A.",
+"Acetylcoenzyme A combines with a four-carbon molecule to make a six-carbon molecule; redox reactions regenerate the four-carbon molecule.",
+"The cycle releases CO₂ and produces reduced coenzymes including reduced NAD and ATP by substrate-level phosphorylation."
 ],
 "a5-lightdep": [
 "The light-dependent reaction happens on the thylakoid membranes of the chloroplast; the light-independent reaction happens in the stroma.",
 "Light is absorbed by chlorophyll, causing photoionisation: electrons are excited and lost from the chlorophyll, and some of their energy is conserved in ATP and reduced NADP.",
-"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll.",
-"Photoionisation of chlorophyll releases excited electrons, and their energy makes ATP and reduced NADP."
+"Photolysis of water: light splits water into protons, electrons and oxygen, and the electrons replace those lost from chlorophyll."
 ],
 "a5-limiting": [
 "The rate of photosynthesis is limited by whichever factor is in shortest supply: light intensity, carbon dioxide concentration or temperature.",
 "On a graph, while the line rises the factor on the x-axis is limiting; where it levels off, another factor is limiting.",
-"Growers in glasshouses add light, and burn fuel to raise carbon dioxide and temperature, but only if the extra yield is worth the cost.",
-"At the plateau, increasing that factor no longer raises the rate because another factor is limiting."
+"Growers in glasshouses add light, and burn fuel to raise carbon dioxide and temperature, but only if the extra yield is worth the cost."
 ],
 "a5-nitrogen": [
 "Microorganisms recycle nutrients in ecosystems. Ammonification: saprobionts decompose dead organisms and waste, releasing ammonium ions.",
 "Nitrification: nitrifying bacteria oxidise ammonium ions to nitrites and then nitrates, which needs oxygen. Nitrogen fixation: nitrogen-fixing bacteria (free-living or in root nodules) convert nitrogen gas to ammonia/ammonium.",
-"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas.",
-"Nitrification needs oxygen, so it is reduced in waterlogged soil, where denitrification happens instead."
+"Denitrification: in anaerobic (waterlogged) soil, denitrifying bacteria convert nitrates to nitrogen gas."
 ],
 "a5-oxphos": [
-"Oxidative phosphorylation makes most of the ATP in aerobic respiration, on the inner mitochondrial membrane (folded into cristae).",
-"Reduced coenzymes deliver electrons to the electron transfer chain; the energy released pumps protons into the intermembrane space, and protons diffuse back into the matrix through ATP synthase, making ATP (chemiosmosis).",
-"Oxygen is the final electron acceptor: it combines with electrons and protons to form water.",
-"Without oxygen as the final electron acceptor, the chain stops, so little ATP is made by oxidative phosphorylation."
+"Oxidative phosphorylation makes most ATP in aerobic respiration on the inner mitochondrial membrane, which is folded into cristae.",
+"Reduced coenzymes deliver electrons to the chain; released energy pumps protons into the intermembrane space.",
+"Protons diffuse back into the matrix through ATP synthase, making ATP by chemiosmosis.",
+"Oxygen is the final electron acceptor and combines with electrons and protons to form water; without it the chain stops and little ATP is made by oxidative phosphorylation."
 ],
 "a5-pass5": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -530,112 +522,116 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a5-phosphorus": [
-"Phosphate ions are in rocks; weathering and erosion release them into soil and water. Plants absorb phosphate to make ATP, phospholipids and nucleic acids, and animals get it by eating plants.",
-"Saprobionts release phosphate from dead organisms and waste; some phosphate forms sediments that become rock over long periods. The cycle has no major gaseous phase.",
-"Mycorrhizae are associations between fungi and plant roots: the hyphae increase the surface area for uptake of water and ions such as phosphate, and the fungus receives carbohydrates from the plant.",
-"Mycorrhizal hyphae increase the surface area for absorption of water and phosphate ions."
+"Weathering and erosion release phosphate ions from rocks into soil and water.",
+"Plants absorb phosphate for ATP, phospholipids and nucleic acids; animals obtain it by eating plants.",
+"Saprobionts release phosphate from dead organisms and waste; sediments form rock over time. The cycle has no major gaseous phase.",
+"Mycorrhizal fungal hyphae increase root uptake of water and phosphate; the fungus receives carbohydrates from the plant."
 ],
 "a5-productivity": [
-"Gross primary production (GPP) is the chemical energy captured by producers in a given area or volume over a given time; net primary production, NPP = GPP − R (R = respiratory losses), is available for growth, reproduction and other trophic levels.",
-"Net production of consumers: N = I − (F + R), where I is the energy in ingested food, F is the energy lost in faeces and urine, and R is respiratory losses.",
-"Productivity is a rate per area or volume, such as kJ ha⁻¹ year⁻¹.",
-"NPP = GPP − R."
+"Gross primary production (GPP) is chemical energy captured by producers per area or volume over time.",
+"NPP = GPP − R, where R is respiratory loss; NPP is available for growth, reproduction and other trophic levels.",
+"Consumer net production N = I − (F + R): I is energy ingested, F is energy lost in faeces and urine, and R is respiratory loss.",
+"Productivity is a rate per area or volume, for example kJ ha⁻¹ year⁻¹."
 ],
 "a5-respiro": [
 "Required practical 9: investigate the effect of a named variable on the rate of respiration of a single-celled organism such as yeast.",
 "Methylene blue loses its blue colour as respiring yeast reduces it; with the same dye and endpoint, compare rates using 1 ÷ time.",
-"In a respirometer, soda lime absorbs carbon dioxide, so oxygen uptake draws the marker towards the organisms; displaced volume = πr²l. Keep temperature stable and use a matched control with no live organisms."
+"In a respirometer, soda lime absorbs carbon dioxide, so oxygen uptake draws the marker towards the organisms; displaced volume = πr²l.",
+"Keep temperature stable and use a matched control with no live organisms."
 ],
 "a5-substrates": [
-"Lipids and proteins can also be respiratory substrates, entering respiration at different stages.",
-"Lipids are hydrolysed to glycerol and fatty acids; fatty acids are broken into two-carbon fragments that form acetylcoenzyme A, releasing many reduced coenzymes, so lipids release more energy per gram than carbohydrates. Amino acids from proteins are deaminated and their carbon skeletons enter respiration.",
-"Photosynthesis and respiration both make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD.",
-"Lipids release more energy per gram than carbohydrates because they give more reduced coenzymes."
+"Lipids are hydrolysed to glycerol and fatty acids; fatty acids form two-carbon fragments and acetylcoenzyme A.",
+"Fatty-acid breakdown releases many reduced coenzymes, so lipids release more energy per gram than carbohydrates.",
+"Amino acids are deaminated; their carbon skeletons enter respiration.",
+"Both photosynthesis and respiration make ATP by chemiosmosis; photosynthesis reduces NADP and respiration reduces NAD."
 ],
 "a6-actionpot": [
-"A stimulus opens some sodium channels, Na⁺ diffuses in and the membrane depolarises; if the threshold (about −55 mV) is reached, many voltage-gated sodium channels open and the inside becomes positive (about +40 mV).",
-"Sodium channels then close and voltage-gated potassium channels open, so K⁺ diffuses out: repolarisation, with a brief hyperpolarisation before the potential returns to rest. The sodium–potassium pump maintains the gradients.",
-"Action potentials are all-or-nothing; a stronger stimulus gives more frequent action potentials, not bigger ones.",
-"At threshold, voltage-gated sodium channels open, Na⁺ enters and the membrane depolarises."
+"A stimulus causes Na⁺ entry and depolarisation; at threshold (about −55 mV), many voltage-gated sodium channels open.",
+"Na⁺ entry makes the inside positive (about +40 mV); sodium channels then close and voltage-gated potassium channels open.",
+"K⁺ leaves, repolarising and briefly hyperpolarising the membrane before it returns to rest; the sodium–potassium pump maintains ion gradients.",
+"Action potentials are all-or-nothing; a stronger stimulus increases their frequency, not their size."
 ],
 "a6-adh": [
-"The hypothalamus detects blood water potential becoming more negative and ADH, made in the hypothalamus, is released from the posterior pituitary.",
-"ADH binds to receptors on cells of the distal convoluted tubule and collecting duct, making their membranes more permeable to water, so more water is reabsorbed by osmosis and a small volume of concentrated urine is produced.",
-"When blood water potential becomes less negative, less ADH is released (negative feedback). The loop of Henle helps establish the gradient in the medulla; ADH changes duct permeability.",
-"More ADH makes the collecting duct more permeable to water, so more water is reabsorbed by osmosis and urine is more concentrated."
+"The hypothalamus detects more negative blood water potential; ADH made there is released from the posterior pituitary.",
+"ADH binds receptors on distal convoluted tubule and collecting duct cells, making their membranes more permeable to water.",
+"More water is reabsorbed by osmosis, producing a small volume of concentrated urine; less ADH is released as water potential becomes less negative (negative feedback).",
+"The loop of Henle helps establish the medullary gradient; ADH changes duct permeability."
 ],
 "a6-ctx6": [
-"Find the familiar idea underneath: action potentials, synaptic transmission, receptors, muscle contraction or homeostasis.",
-"If a drug acts on one step of synaptic transmission, follow every step after it: calcium ions, vesicles, neurotransmitter, receptors, sodium ions, depolarisation. No sodium ions entering means no depolarisation, so no action potential.",
-"Several rods connect to one neurone, so their generator potentials combine (summation) and rods are sensitive in dim light; a longer loop of Henle makes the medulla water potential more negative, so more water is reabsorbed."
+"Identify the familiar idea: action potentials, synapses, receptors, muscle contraction or homeostasis.",
+"For a drug acting at a synapse, follow calcium ions, vesicles, neurotransmitter, receptors, sodium ions and depolarisation; no Na⁺ entry means no depolarisation or action potential.",
+"Several rods connect to one neurone, so their generator potentials summate and rods are sensitive in dim light.",
+"A longer loop of Henle makes medulla water potential more negative, so more water is reabsorbed."
 ],
 "a6-diabetes": [
-"Type I diabetes: the immune system destroys the β cells of the pancreas, so the body cannot produce insulin; it is controlled by insulin injections matched to diet and exercise.",
-"Type II diabetes: body cells respond less effectively to insulin and the pancreas may not release enough insulin to compensate; it is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
-"You need to evaluate the positions of health advisers and the food industry on rising type II diabetes, for example sugar taxes, food labelling and reformulation.",
-"In type I the β cells of the pancreas do not make insulin; in type II the target cells have a reduced response to insulin."
+"In type I diabetes, the immune system destroys pancreatic β cells, stopping insulin production; control uses insulin injections matched to diet and exercise.",
+"In type II diabetes, cells respond less effectively to insulin; the pancreas may not release enough to compensate.",
+"Type II diabetes is linked to obesity and controlled by diet, exercise and sometimes drugs or insulin.",
+"Evaluate health advisers’ and food industry positions on type II diabetes, including sugar taxes, food labelling and reformulation."
 ],
 "a6-eye": [
-"The retina has two types of photoreceptor, rods and cones; their differences come from their light-sensitive pigments and from how they connect to neurones in the optic nerve.",
-"Rods: many rods connect to one neurone (retinal convergence), so their generator potentials summate and reach threshold in dim light, giving high sensitivity but low visual acuity and black-and-white vision.",
-"Cones: concentrated at the fovea, individual cones can have separate connections, giving high visual acuity; three types of cone respond to different wavelengths, giving colour vision.",
-"Rods summate generator potentials from several rods at one neurone, so they are sensitive in dim light, but separate cone pathways give high acuity."
+"Rods and cones in the retina differ in their pigments and connections to optic-nerve neurones.",
+"Many rods connect to one neurone; their generator potentials summate, giving high sensitivity in dim light but low acuity and black-and-white vision.",
+"Cones are concentrated at the fovea and individual cones can have separate connections, giving high visual acuity.",
+"Three cone types respond to different wavelengths, giving colour vision."
 ],
 "a6-fibres": [
 "Phosphocreatine stored in muscle gives its phosphate to ADP to regenerate ATP without needing oxygen, for short bursts of activity.",
 "Slow twitch fibres contract slowly and suit endurance: many mitochondria, lots of myoglobin, a rich blood supply and aerobic respiration.",
-"Fast twitch fibres contract quickly and powerfully for short periods: more phosphocreatine and glycogen, anaerobic respiration, and they fatigue quickly.",
-"Phosphocreatine regenerates ATP by transferring a phosphate to ADP, so it works without oxygen."
+"Fast twitch fibres contract quickly and powerfully for short periods: more phosphocreatine and glycogen, anaerobic respiration, and they fatigue quickly."
 ],
 "a6-glucal": [
-"Required practical 11: make a dilution series of a glucose solution, use colorimetry to produce a calibration curve, then use it to find the glucose concentration of an unknown sample such as artificial urine. In AQA’s method, a 10 mmol dm⁻³ stock makes standards from 0 to 10 mmol dm⁻³.",
-"Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving a paler solution. Let the precipitate settle and measure the liquid above it, blanking the colorimeter with distilled water.",
-"Read the unknown's absorbance across to the calibration line, then down to the concentration; if the sample was diluted, multiply by the dilution factor."
+"Required practical 11: use a 10 mmol dm⁻³ glucose stock to make standards from 0 to 10 mmol dm⁻³.",
+"Heat each standard with quantitative Benedict's reagent: more glucose reduces more blue copper(II) ions, leaving paler liquid.",
+"Let the precipitate settle, blank the colorimeter with distilled water, and measure the liquid above it to plot a calibration curve.",
+"For the unknown sample, such as artificial urine, read absorbance across to the curve and down to concentration; multiply by the dilution factor if diluted."
 ],
 "a6-glucose": [
-"Blood glucose is affected by diet, the breakdown of glycogen and gluconeogenesis. In the liver, glycogenesis converts glucose to glycogen, glycogenolysis breaks glycogen down to glucose, and gluconeogenesis makes glucose from substances such as glycerol, lactate and some amino acids.",
-"When blood glucose rises, β cells of the pancreas release insulin, which binds to receptors on target cells, increases the number of glucose carriers (GLUT4) in muscle and fat cell membranes so more glucose enters by facilitated diffusion, and stimulates glycogen synthesis in liver and muscle.",
-"When blood glucose falls, α cells of the pancreas release glucagon, which binds to receptors on liver cells and activates the enzymes for glycogenolysis and gluconeogenesis; adrenaline also raises blood glucose by activating glycogenolysis.",
-"As blood glucose returns towards its usual range, the stimulus for the hormone response decreases (negative feedback)."
+"Glycogenesis makes glycogen from glucose; glycogenolysis breaks it down; gluconeogenesis makes glucose from glycerol, lactate or some amino acids.",
+"High blood glucose stimulates β cells to release insulin. It binds cell receptors, increases GLUT4 in muscle and fat membranes for facilitated glucose diffusion, and stimulates glycogen synthesis in liver and muscle.",
+"Low blood glucose stimulates α cells to release glucagon, which binds liver receptors and activates glycogenolysis and gluconeogenesis; adrenaline also activates glycogenolysis.",
+"As blood glucose returns towards its usual range, the stimulus for hormone release decreases by negative feedback."
 ],
 "a6-heartrate": [
-"Cardiac muscle is myogenic: it contracts without needing nervous stimulation.",
-"The sinoatrial node (SAN) in the wall of the right atrium sends a wave of electrical activity across the atria, so they contract; non-conducting tissue stops the wave passing straight to the ventricles.",
-"The atrioventricular node (AVN) delays the wave so the atria finish contracting first; it then passes down the bundle of His and through the Purkyne tissue, so the ventricles contract from the apex upwards.",
-"The AVN delays the electrical activity so the atria finish contracting before the ventricles start."
+"Cardiac muscle is myogenic: it contracts without nervous stimulation.",
+"The sinoatrial node (SAN) in the right atrium sends a wave of electrical activity across the atria, causing them to contract.",
+"Non-conducting tissue prevents the wave passing straight to the ventricles; the atrioventricular node (AVN) delays it while the atria finish contracting.",
+"The wave travels down the bundle of His and Purkyne tissue, so the ventricles contract from the apex upwards."
 ],
 "a6-homeo": [
-"Homeostasis uses physiological control systems to keep the internal environment within restricted limits; core temperature and blood pH must be stable because they affect enzymes, and blood glucose must be stable to supply respiration and keep a stable water potential.",
-"Negative feedback: the body responds to return the condition to its set point; having separate mechanisms for changes in each direction gives a greater degree of control.",
-"Positive feedback amplifies a change, for example the opening of more sodium channels during an action potential."
+"Homeostasis keeps internal conditions within restricted limits using control systems.",
+"Receptors detect changes; effectors produce responses.",
+"Negative feedback moves a changed condition back towards its set point.",
+"Positive feedback amplifies a change, for example as sodium channels open during an action potential."
 ],
 "a6-hrcontrol": [
-"Heart rate is controlled by a centre in the medulla oblongata of the brain; chemoreceptors in the aorta and carotid arteries detect changes in blood pH (caused by carbon dioxide) and pressure receptors in the same arteries detect changes in blood pressure.",
+"A centre in the medulla oblongata controls heart rate. Chemoreceptors in the aorta and carotid arteries detect changes in blood pH; pressure receptors there detect changes in blood pressure.",
 "Impulses along sympathetic neurones to the SAN increase heart rate; impulses along parasympathetic neurones to the SAN decrease it.",
 "In exercise, more CO₂ lowers blood pH, chemoreceptors send impulses to the medulla, more impulses pass along sympathetic neurones to the SAN, and heart rate rises."
 ],
 "a6-kidney": [
-"The nephron has a glomerulus inside a Bowman's capsule, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.",
-"Ultrafiltration: the afferent arteriole is wider than the efferent arteriole, so hydrostatic pressure in the glomerulus is high and forces water, glucose, ions and urea into the Bowman's capsule; blood cells and large proteins stay in the blood.",
-"Selective reabsorption in the proximal convoluted tubule: all the glucose is reabsorbed by co-transport with sodium ions, along with many ions and much of the water by osmosis; the cells have microvilli and many mitochondria.",
-"The afferent arteriole is wider than the efferent arteriole, so the hydrostatic pressure in the glomerulus is high."
+"The nephron includes a glomerulus in Bowman’s capsule, proximal and distal convoluted tubules, loop of Henle and collecting duct.",
+"The afferent arteriole is wider than the efferent arteriole, giving high glomerular hydrostatic pressure that drives ultrafiltration.",
+"Water, glucose, ions and urea enter the filtrate; blood cells and large proteins remain in the blood.",
+"In the proximal tubule, all glucose is normally reabsorbed by sodium co-transport, with many ions and much water by osmosis; cells have microvilli and many mitochondria."
 ],
 "a6-loop": [
-"The ascending limb of the loop of Henle actively transports sodium and chloride ions out into the medulla and is impermeable to water, so the medulla's water potential becomes more negative, and more negative still deeper in.",
-"As filtrate passes down the collecting duct through the medulla, water leaves by osmosis and is reabsorbed into the blood.",
-"Animals in dry habitats have longer loops of Henle, making the medulla's water potential more negative, so more water is reabsorbed.",
-"Sodium ions are actively transported out of the ascending limb, lowering the water potential of the medulla."
+"The ascending limb actively transports sodium and chloride ions into the medulla and is impermeable to water.",
+"The medulla’s water potential becomes more negative, especially deeper in the medulla.",
+"Water leaves filtrate by osmosis through the collecting duct and is reabsorbed into the blood.",
+"Animals in dry habitats have longer loops, making medulla water potential more negative so more water is reabsorbed."
 ],
 "a6-muscle": [
-"Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes. A muscle contains muscle fibres, which contain myofibrils made of repeating sarcomeres.",
-"Thin filaments are actin and thick filaments are myosin; the A band is the length of the myosin, the I band has actin only and the H zone has myosin only.",
-"When a sarcomere contracts, the I band and H zone get shorter and the Z lines move closer, but the A band stays the same.",
-"The filaments slide past each other and do not shorten, so the A band stays the same length."
+"Skeletal muscles work in antagonistic pairs against an incompressible skeleton: when one contracts, the other relaxes.",
+"Muscle fibres contain myofibrils made of repeating sarcomeres.",
+"Thin actin and thick myosin filaments overlap: the A band is myosin’s length, the I band has actin only, and the H zone has myosin only.",
+"The filaments slide without shortening; the I band and H zone shorten, Z lines move closer, and the A band stays the same."
 ],
 "a6-pacinian": [
-"Receptors are specific: each responds to only one type of stimulus. The Pacinian corpuscle detects mechanical pressure; the end of a sensory neurone is surrounded by layers of connective tissue (lamellae).",
-"Pressure deforms the lamellae, which stretches the neurone's membrane and opens stretch-mediated sodium ion channels; sodium ions diffuse in, producing a generator potential.",
-"If the generator potential reaches the threshold, an action potential is produced."
+"Receptors respond to specific stimulus types; Pacinian corpuscles detect mechanical pressure.",
+"Connective-tissue layers called lamellae surround the end of a sensory neurone.",
+"Pressure deforms the lamellae and stretches the membrane; stretch-mediated sodium channels open and Na⁺ enters, producing a generator potential.",
+"An action potential is produced if the generator potential reaches threshold."
 ],
 "a6-pass6": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -648,63 +644,62 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a6-reflex": [
-"A simple reflex is a rapid, automatic (involuntary) response to a stimulus that protects the body from harm.",
-"The pathway is stimulus → receptor → sensory neurone → relay neurone (in the central nervous system) → motor neurone → effector → response.",
-"Reflexes are fast because few synapses are involved: transmission across a synapse is slower than conduction along an axon, because the neurotransmitter must be released and diffuse across the cleft; no conscious decision is needed.",
-"A reflex arc has three neurones, sensory, relay and motor."
+"A reflex is a rapid, automatic response that protects the body from harm.",
+"The pathway is stimulus → receptor → sensory neurone → relay neurone in the CNS → motor neurone → effector → response.",
+"Reflexes involve few synapses and need no conscious decision.",
+"Synaptic transmission is slower than conduction along an axon because neurotransmitter must be released and diffuse across the cleft."
 ],
 "a6-resting": [
-"A myelinated motor neurone has a cell body, dendrites and a long axon covered by a myelin sheath (made by Schwann cells), with gaps called nodes of Ranvier.",
-"At rest the inside of the axon is negative compared with the outside: the resting potential is about −70 mV and the membrane is polarised.",
-"The sodium–potassium pump actively transports 3 Na⁺ out for every 2 K⁺ in; the membrane is more permeable to K⁺, which diffuses back out, while Na⁺ cannot easily diffuse back in.",
-"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in."
+"A motor neurone has a cell body, dendrites and a long axon; Schwann cells form its myelin sheath, with gaps called nodes of Ranvier.",
+"At rest the membrane is polarised: the inside is negative relative to outside, at about −70 mV.",
+"The sodium–potassium pump uses ATP to move 3 Na⁺ out for every 2 K⁺ in.",
+"The membrane is more permeable to K⁺, which diffuses out; Na⁺ cannot easily diffuse back in."
 ],
 "a6-secondmsg": [
-"Adrenaline and glucagon cannot enter cells, so they act using the second messenger model.",
-"The hormone binds to a specific receptor on the cell-surface membrane of a liver cell, activating the enzyme adenylate cyclase, which converts ATP into cyclic AMP (cAMP), the second messenger.",
-"cAMP activates protein kinase, which activates a series of enzymes that cause glycogenolysis.",
-"The hormone is the first messenger; cAMP is the second messenger inside the cell."
+"Adrenaline and glucagon are first messengers: they cannot enter cells and use a second messenger.",
+"The hormone binds a specific receptor on a liver-cell surface membrane, activating adenylate cyclase.",
+"Adenylate cyclase converts ATP into cyclic AMP (cAMP), the second messenger.",
+"cAMP activates protein kinase and an enzyme cascade that causes glycogenolysis."
 ],
 "a6-sliding": [
-"An action potential spreads into the muscle fibre and the sarcoplasmic reticulum releases calcium ions; Ca²⁺ makes tropomyosin move, exposing the myosin-binding sites on actin.",
-"Myosin heads (holding ADP and Pi) bind to actin, forming actinomyosin cross-bridges, then pivot (the power stroke), pulling actin towards the centre of the sarcomere and releasing Pi and then ADP.",
-"ATP binds to the myosin head and detaches it from actin; Ca²⁺-activated ATP hydrolase hydrolyses ATP to ADP and Pi, and the energy released recocks the head.",
-"When stimulation stops, Ca²⁺ is actively transported back into the sarcoplasmic reticulum and tropomyosin blocks the binding sites again."
+"An action potential releases Ca²⁺ from the sarcoplasmic reticulum; tropomyosin moves, exposing myosin-binding sites on actin.",
+"Myosin heads carrying ADP and Pi bind actin, then pivot to pull it towards the sarcomere centre, releasing Pi then ADP.",
+"ATP binds myosin, detaching it; Ca²⁺-activated ATP hydrolase hydrolyses ATP and releases energy to recock the head.",
+"When stimulation stops, Ca²⁺ is actively returned to the sarcoplasmic reticulum and tropomyosin blocks binding sites."
 ],
 "a6-sliding2": [
 "An action potential makes the sarcoplasmic reticulum release calcium ions; calcium causes tropomyosin to move, exposing myosin-binding sites on actin.",
 "A myosin head with ADP and Pi binds actin, pivots to pull actin towards the sarcomere centre, and releases Pi and ADP.",
-"ATP binding detaches myosin from actin; ATP hydrolase hydrolyses the ATP and the energy released recocks the head.",
-"ATP binding detaches the head, and ATP hydrolysis provides the energy to recock it."
+"ATP binding detaches myosin from actin; ATP hydrolase hydrolyses the ATP and the energy released recocks the head."
 ],
 "a6-speed": [
-"Conduction is faster with myelination (saltatory conduction: local current spreads beneath the myelin and action potentials are regenerated at the nodes of Ranvier), a larger axon diameter and a higher temperature (up to the point where proteins denature).",
-"The refractory period is a short time after an action potential when the sodium channels cannot be opened.",
-"The refractory period makes action potentials discrete, makes them travel in one direction and limits the frequency of impulses.",
-"Action potentials jump between nodes of Ranvier, so conduction is faster in myelinated axons."
+"Myelin speeds conduction: local current travels beneath it and action potentials regenerate at nodes of Ranvier.",
+"A larger axon diameter and higher temperature also increase conduction speed, until proteins denature.",
+"During the refractory period after an action potential, sodium channels cannot be opened.",
+"This separates action potentials, makes them travel in one direction and limits their frequency."
 ],
 "a6-summation": [
-"Spatial summation: several presynaptic neurones release neurotransmitter onto one postsynaptic neurone. Temporal summation: one presynaptic neurone releases neurotransmitter several times in quick succession. Either can bring the postsynaptic membrane to threshold.",
-"Inhibitory synapses make an action potential less likely, for example Cl⁻ entering or K⁺ leaving hyperpolarises the postsynaptic membrane, moving it further from threshold.",
-"A neuromuscular junction is a synapse between a motor neurone and a muscle fibre and is always excitatory.",
-"Drugs can stimulate synaptic transmission (mimic the neurotransmitter, or inhibit the enzyme that breaks it down) or inhibit it (block receptors)."
+"Spatial summation combines neurotransmitter release from several presynaptic neurones onto one postsynaptic neurone; temporal summation combines releases in quick succession from one. Either can bring the postsynaptic membrane to threshold.",
+"Inhibitory synapses make an action potential less likely, for example by Cl⁻ entry or K⁺ exit hyperpolarising the postsynaptic membrane.",
+"A neuromuscular junction joins a motor neurone to a muscle fibre and is always excitatory.",
+"Drugs can stimulate transmission by mimicking neurotransmitter or inhibiting its breakdown, or inhibit it by blocking receptors."
 ],
 "a6-synapse": [
-"At a cholinergic synapse, an action potential at the presynaptic knob opens calcium ion channels and Ca²⁺ diffuses in; vesicles of acetylcholine fuse with the presynaptic membrane and release it into the cleft by exocytosis.",
-"Acetylcholine diffuses across the cleft and binds to receptors on the postsynaptic membrane, sodium channels open, Na⁺ diffuses in and the membrane depolarises.",
-"Acetylcholinesterase hydrolyses acetylcholine, and choline returns to the presynaptic knob to be reused.",
-"Transmission is one-way because the vesicles are presynaptic and the receptors are only on the postsynaptic membrane."
+"An action potential opens presynaptic calcium channels; Ca²⁺ enters and vesicles release acetylcholine into the cleft by exocytosis.",
+"Acetylcholine diffuses across the cleft and binds postsynaptic receptors, opening sodium channels; Na⁺ enters and the membrane depolarises.",
+"Acetylcholinesterase hydrolyses acetylcholine; choline returns to the presynaptic knob for reuse.",
+"Transmission is one-way because vesicles are presynaptic and receptors are postsynaptic."
 ],
 "a6-taxes": [
-"A taxis is a directional movement of a whole organism towards (positive) or away from (negative) a stimulus; a kinesis is a non-directional response where the rate of movement or turning changes with the stimulus intensity (woodlice move faster and turn less in dry conditions, so spend more time in damp places).",
+"Taxis is an organism’s directional movement towards (positive) or away from (negative) a stimulus. Kinesis is non-directional: movement or turning rate changes with stimulus intensity.",
 "Required practical 10: investigate the effect of an environmental variable on the movement of an animal using a choice chamber or a maze.",
 "Handle animals carefully and return them to their habitat; this is an ethical consideration."
 ],
 "a6-tropisms": [
-"Organisms increase their chance of survival by responding to changes in their environment; in flowering plants, growth factors move from growing regions to other tissues and regulate growth in response to directional stimuli.",
-"Indoleacetic acid (IAA) is a growth factor. In shoots, light makes IAA move to the shaded side, where it causes cell elongation, so the shoot bends towards the light (positive phototropism).",
-"In roots, more IAA inhibits cell elongation; gravity makes IAA collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).",
-"A tropism is a growth response towards (positive) or away from (negative) a directional stimulus."
+"A tropism is growth towards or away from a directional stimulus; growth factors move from growing regions to regulate the response.",
+"Indoleacetic acid (IAA) is a growth factor.",
+"In shoots, light causes IAA to move to the shaded side, promoting elongation so the shoot bends towards light: positive phototropism.",
+"In roots, gravity causes IAA to collect on the lower side and inhibit elongation; the upper side grows more, bending the root downwards: positive gravitropism."
 ],
 "a7-chisq": [
 "The chi-squared test tells you whether the difference between observed and expected counts is significant or small enough to be due to chance.",
@@ -722,15 +717,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "On some grasslands, repeated grazing limits shrubs and keeps enough light at ground level for certain flowers."
 ],
 "a7-ctx7": [
-"Find the familiar idea underneath: a genetic cross, Hardy–Weinberg, selection and speciation, competition or succession.",
-"At a two-allele locus in Hardy–Weinberg equilibrium, the expected genotype frequencies are p², 2pq and q²; use the phenotype frequency as q² only if it identifies the aa individuals.",
-"Linked genes tend to be inherited together, and crossing over between them can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually produce separate species.",
+"Identify the familiar idea: a genetic cross, Hardy–Weinberg, selection, speciation, competition or succession.",
+"For two alleles in Hardy–Weinberg equilibrium, genotype frequencies are p², 2pq and q²; use a phenotype frequency as q² only if it identifies aa individuals.",
+"Linked genes tend to be inherited together, but crossing over can produce recombinant gametes. Reduced gene flow lets populations diverge in allele frequencies, and reproductive isolation can eventually form species.",
 "Low genetic diversity means fewer heritable variants, which can reduce the chance that some individuals survive a new selection pressure."
 ],
 "a7-dihybrid": [
-"Each gamete gets one allele of each gene; for genes on different chromosomes the four gamete types are equally likely, so a cross between two double heterozygotes gives 16 equally likely boxes.",
-"Each gene has two alleles, so a dihybrid genotype has four letters.",
-"A cross between two double heterozygotes gives a 9 : 3 : 3 : 1 phenotype ratio."
+"Each gamete gets one allele of each gene; a dihybrid genotype has four letters.",
+"AaBb makes four equally likely gamete types when the genes are on different chromosomes.",
+"Random fertilisation of two such parents gives 16 equally likely combinations.",
+"With complete dominance, no gene interaction and equal survival, AaBb × AaBb gives an expected 9 : 3 : 3 : 1 phenotype ratio."
 ],
 "a7-ecosys": [
 "A population is one species in a habitat; a community is all the populations living there; the ecosystem includes the non-living surroundings as well.",
@@ -769,8 +765,7 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a7-interact": [
 "Competition and predation change survival and reproduction, so they change population sizes.",
-"Predator numbers rise and fall after prey numbers.",
-"When prey numbers rise there is more food, so the predator population increases a little later; when predators increase, prey numbers fall."
+"As prey numbers rise, food increases and predator numbers rise later; predators then reduce prey numbers and predator numbers fall later."
 ],
 "a7-linkage": [
 "Linked genes are on the same chromosome, so their alleles are usually inherited together.",
@@ -793,9 +788,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
 ],
 "a7-pedigree": [
-"Use the phenotypes in a family tree to work out genotypes: square = male, circle = female, shaded = affected.",
-"Two unaffected parents with an affected child show the condition is recessive, and both parents must carry the recessive allele.",
-"If both parents are unaffected and a child is affected, the allele is recessive; to show it is autosomal rather than sex-linked, look for an affected daughter with an unaffected father."
+"In a family tree, a square means male, a circle means female, and shading means affected.",
+"Two unaffected parents with an affected child indicate a recessive allele; both parents must carry it.",
+"If both parents are unaffected, an affected daughter supports autosomal rather than sex-linked inheritance."
 ],
 "a7-sexlink": [
 "Genes on the X chromosome are sex-linked.",
@@ -818,15 +813,16 @@ Object.assign(window.ALevelTakeHomeData,{
 "With random fertilisation, each gamete combination from the cross is equally likely."
 ],
 "a8-cancer": [
-"Benign tumours remain localised. Malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
-"Tumour suppressor genes help control cell division. A loss of function can remove a control on division.",
-"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity. Increased oestrogen concentrations are linked to some breast cancers because oestrogen can activate genes that stimulate cell division.",
-"A mutation or increased methylation of a tumour suppressor gene stops it slowing cell division, so cell division is uncontrolled."
+"Benign tumours remain localised; malignant tumours invade surrounding tissue and can spread to distant sites. Growth rate varies.",
+"Tumour suppressor genes help control cell division; mutation or increased methylation can reduce their activity.",
+"Proto-oncogenes stimulate cell division; an altered proto-oncogene can produce excessive growth-promoting activity.",
+"Increased oestrogen is linked to some breast cancers because it can activate genes that stimulate cell division."
 ],
 "a8-ctx8": [
-"Find the familiar idea underneath: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
-"Increased methylation of DNA inhibits transcription, and decreased acetylation of histones also inhibits transcription. In RNA interference, small RNA molecules bind to complementary mRNA, which is then broken down or not translated.",
-"Bacteria cannot remove introns, so cDNA made from mRNA is used to express human genes in bacteria. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
+"Identify the familiar idea: transcription factors, epigenetics, RNA interference, stem cells or gene technology.",
+"Increased DNA methylation and decreased histone acetylation inhibit transcription.",
+"In RNA interference, small RNA binds complementary mRNA, which is broken down or not translated.",
+"Bacteria cannot splice introns, so cDNA from mRNA can be used to express human genes. If PCR doubles perfectly, copies = starting copies × 2ⁿ."
 ],
 "a8-epigen": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription, because appropriate transcription factors are also needed.",
@@ -835,9 +831,9 @@ Object.assign(window.ALevelTakeHomeData,{
 ],
 "a8-fingerprint": [
 "Variable number tandem repeats (VNTRs) vary between individuals; comparing several loci gives stronger evidence than one.",
-"In genetic fingerprinting, DNA is cut into fragments, which are separated by length using gel electrophoresis: DNA is negatively charged, so it moves towards the positive electrode, and smaller fragments move further.",
-"A probe or stain shows the bands, and the pattern is compared with others or with a marker of known sizes. Uses: forensic science, paternity testing, medical diagnosis, animal and plant breeding.",
-"DNA fragments move towards the positive electrode, and smaller fragments travel further through the gel."
+"DNA is cut into fragments and separated by length using gel electrophoresis.",
+"Negatively charged DNA moves towards the positive electrode; smaller fragments move further.",
+"A probe or stain reveals bands for comparison with other patterns or a size marker. Uses include forensics, paternity, diagnosis and breeding."
 ],
 "a8-endtx": [
 "Beyond the specification: in the exam, the terminator region ends transcription. AQA credits that word for a construct going into goat cells.",
@@ -846,22 +842,22 @@ Object.assign(window.ALevelTakeHomeData,{
 "A construct for mammalian cells needs a sequence at its end that does the job of a terminator."
 ],
 "a8-fragments": [
-"DNA fragments can be made by reverse transcriptase making cDNA from mRNA, by restriction endonucleases cutting at specific palindromic recognition sequences (often leaving sticky ends), or by a gene machine making DNA from a known sequence.",
+"Reverse transcriptase makes cDNA from mRNA; a gene machine makes DNA from a known sequence. Restriction endonucleases cut palindromic recognition sequences, often leaving sticky ends.",
 "Promoter and terminator regions may be added so the fragment can be transcribed.",
-"PCR copies a fragment in vitro: 95 °C separates the strands, about 55 °C lets primers bind, and about 72 °C lets DNA polymerase extend the primers; with ideal doubling, copies = starting copies × 2ⁿ.",
-"CDNA made from mRNA lacks introns, so it can be expressed in bacteria, which cannot splice them."
+"PCR copies DNA in vitro: 95 °C separates strands, about 55 °C lets primers bind, and about 72 °C lets polymerase extend them.",
+"With ideal doubling, copies = starting copies × 2ⁿ. cDNA from mRNA has no introns, so bacteria can express it without splicing."
 ],
 "a8-genome": [
-"Sequencing projects have read the genomes of many organisms. In compact genomes, coding regions can help predict candidate protein sequences. Predicted proteins can be investigated as potential antigens for vaccines.",
-"Both coding potential and gene expression matter. Liver and muscle cells in the same person usually share a genome but express different sets of genes and contain different proteins.",
-"Sequencing methods are continuously updated and have become automated.",
-"The genome includes coding and non-coding DNA. Which proteins are present depends on the genes expressed and the cell’s conditions."
+"Sequencing projects have read many organisms’ genomes; compact-genome coding regions can help predict protein sequences.",
+"Predicted proteins can be investigated as potential vaccine antigens.",
+"The genome contains coding and non-coding DNA. Liver and muscle cells usually share a genome but express different genes; conditions also affect proteins present.",
+"Sequencing methods are continually updated and have become automated."
 ],
 "a8-invivo": [
-"Fragments can be amplified in vivo by inserting them into a vector, often a plasmid, and transferring it into host cells (transformation); only a few cells take up the plasmid.",
-"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment, and DNA ligase joins them.",
-"Marker genes help identify cells that carry a vector; a vector can close without the desired gene, so an additional insert-specific check may be needed.",
-"Genes can be transferred between organisms because the genetic code is nearly universal, but functional expression also needs suitable regulatory signals. A bacterium may still not make a working human protein: it cannot splice out introns and has no Golgi apparatus."
+"Cut the plasmid and DNA fragment with the same restriction endonuclease; DNA ligase joins their complementary sticky ends.",
+"Transfer the vector into host cells (transformation) to amplify the fragment; only a few cells take up the plasmid.",
+"Marker genes identify cells with a vector; an insert-specific check may be needed because a vector can close without the gene.",
+"The nearly universal genetic code allows gene transfer, but expression needs suitable regulatory signals. Bacteria cannot splice introns and lack a Golgi, so may not make a functional human protein."
 ],
 "a8-linkp2": [
 "Paper 2 questions link topics: ATP and electron transfer appear in photosynthesis, respiration, muscle and the nervous system.",
@@ -869,10 +865,10 @@ Object.assign(window.ALevelTakeHomeData,{
 "Mutation → allele → selection links Topic 7 to Topic 8; membranes keep gradients of protons (chloroplasts, mitochondria), sodium ions (neurones) and water potential (kidney)."
 ],
 "a8-mut8": [
-"Gene mutations might arise during DNA replication and occur spontaneously; they include addition, deletion, substitution, inversion, duplication and translocation of bases, and the mutation rate is increased by mutagenic agents.",
-"Some mutations change only one triplet, and because the genetic code is degenerate not all of these change the amino acid sequence; others change all the triplets downstream (a frame shift).",
-"A change in the amino acid sequence can change the tertiary structure; for an enzyme, the active site may no longer be complementary to the substrate. A mutation in non-coding DNA, such as a promoter, does not change the amino acid sequence, but it can change how much protein is made.",
-"A substitution does not cause a frame shift; an addition or deletion does."
+"Gene mutations may arise spontaneously during replication; mutagenic agents increase their rate.",
+"Mutations include additions, deletions, substitutions, inversions, duplications and translocations of bases.",
+"A coding substitution may be silent because the code is degenerate; a coding addition or deletion shifts the reading frame unless its length is a multiple of three.",
+"A changed amino acid sequence can alter tertiary structure and active-site complementarity; a promoter mutation can change protein production without changing its amino acid sequence."
 ],
 "a8-pass8": [
 "Read the whole passage once, then return to the lines each question names.",
@@ -887,23 +883,23 @@ Object.assign(window.ALevelTakeHomeData,{
 "a8-probes": [
 "A DNA probe is a short single-stranded length of DNA, labelled with a radioactive or fluorescent marker, that binds to a target sequence by complementary base pairing (DNA hybridisation).",
 "Probes allow genetic screening for inherited conditions, drug responses or health risks.",
-"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype.",
-"The probe's base sequence is complementary to the target sequence, so it binds to it and the label shows where."
+"Results can be used for genetic counselling and for personalised medicine: choosing the drug and dose that suit a person's genotype."
 ],
 "a8-rnai": [
-"Translation of the mRNA from target genes can be inhibited by RNA interference (RNAi), in eukaryotes and some prokaryotes.",
-"Small interfering RNA (siRNA) is a short double-stranded RNA; one strand joins a protein complex and, being complementary to part of the target mRNA, binds to it by complementary base pairing.",
-"The mRNA is then cut up, so it cannot be translated: the gene is transcribed but no protein is made."
+"RNA interference (RNAi) can inhibit translation of target mRNA in eukaryotes and some prokaryotes.",
+"Short double-stranded siRNA contributes one strand to a protein complex; it binds complementary target mRNA by base pairing.",
+"The mRNA is cut up and cannot be translated: the gene is transcribed but no protein is made."
 ],
 "a8-stemcells": [
-"Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
-"Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
-"Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders."
+"Totipotent cells form any cell type, including extraembryonic tissues; pluripotent cells form almost any body cell type.",
+"Multipotent and unipotent cells form fewer cell types; stem cells can self-renew and differentiate.",
+"Induced pluripotent stem cells can be made from adult somatic cells using protein transcription factors.",
+"Collecting embryonic stem cells destroys embryos, which some regard as potential life; treatments may also cause tumours or rejection."
 ],
 "a8-transfac": [
 "Distinguish access to DNA from binding of a regulatory protein: open chromatin alone does not guarantee transcription.",
-"Transcription factors bind to DNA and help RNA polymerase begin transcription; oestrogen enters the cell, binds to a receptor, and the receptor acts as a transcription factor that activates genes.",
-"A transcription factor binds to a specific base sequence, which stimulates or inhibits transcription of that gene."
+"Transcription factors bind specific DNA base sequences and stimulate or inhibit transcription of a gene.",
+"Oestrogen enters the cell and binds to a receptor; the receptor acts as a transcription factor that activates genes."
 ],
 "a8-wordp2": [
 "Hormones bind to receptors and activate enzymes; they are not enzymes. ADH makes membranes more permeable to water; it does not move water itself.",
@@ -912,9 +908,9 @@ Object.assign(window.ALevelTakeHomeData,{
 "Use the right coenzyme: reduced NADP in photosynthesis, reduced NAD in respiration. Energy is transferred or lost as heat, never used up or produced."
 ],
 "p3s-stats": [
-"Choose the test: chi-squared for counts in categories, Student's t-test to compare two means, a correlation test for association between paired variables, and Spearman's rank for ranked data.",
-"The null hypothesis states the model being tested, for example equal population means or zero population correlation. If P is at or below the threshold, reject it; if P is above, there is insufficient evidence to reject it, which does not show it is true.",
-"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant.",
-"Statistical significance does not measure biological importance or establish cause."
+"Choose chi-squared for categorical counts, a t-test for two means, correlation for paired association and Spearman’s rank for ranked data.",
+"The null hypothesis states the model being tested, for example equal population means or zero population correlation.",
+"If P is at or below the threshold, reject it; otherwise there is insufficient evidence to reject it, not proof it is true.",
+"For an upper-tail chi-squared test, the calculated value must exceed the critical value to be significant. Significance does not measure biological importance or establish cause."
 ]
 });

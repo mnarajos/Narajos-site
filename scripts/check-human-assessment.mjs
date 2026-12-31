@@ -26,12 +26,12 @@ export async function checkHumanAssessment(browser, base) {
       first: {}, outcomes: {}, objectiveFirst: {}, retries: {}, hintsUsed: {}
     })), [session, originalRun, diagnostic]);
     await page.reload();
-    const misleading = page.getByRole("radio", { name: /establishes disease and follow-up/ });
+    const misleading = page.getByRole("radio", { name: /he needs to start treatment/ });
     assert.match(await misleading.locator("..").innerText(), /^B/);
     await misleading.locator("..").tap();
     assert.equal(await page.locator("[data-feedback-heading]").count(), 0, "Selection must not submit");
     await action("check").press("Enter");
-    const note = page.getByText("A positive screen can be a false positive. Diagnosis investigates whether the condition is present.", { exact: true });
+    const note = page.getByText("A screening test can give a false positive.", { exact: true });
     await note.waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Wrong-check feedback must not expose the model answer");
     assert(await page.locator("[data-feedback-heading]").evaluate(el => document.activeElement === el));
@@ -86,10 +86,13 @@ export async function checkHumanAssessment(browser, base) {
     await page.getByText("Check your comparison", { exact: true }).press("Enter");
     await page.getByText("Conditional judgement", { exact: true }).waitFor();
     await page.locator("[data-review-criterion]").first().selectOption("work");
+    await page.getByRole("radio", { name: /Level 2/ }).check();
+    assert.match(await page.locator("[data-level-tip]").innerText(), /To reach the next level/, "Choosing a level gives one next step");
     const revised = page.getByLabel("Improve your answer", { exact: true });
     await revised.fill("Urgency of pressure symptoms can change which option takes priority.");
     await page.reload();
     assert.match(await revised.inputValue(), /urgency/i);
+    assert(await page.getByRole("radio", { name: /Level 2/ }).isChecked(), "The chosen level is kept after a reload");
     await action("finish-review").press("Enter");
     await page.getByText(/Self-reviewed/).waitFor();
     assert.equal((await read(progress))["case-treatment-spread"].checked, 0);
@@ -104,6 +107,8 @@ export async function checkHumanAssessment(browser, base) {
     assert.deepEqual(findings, []);
 
     await page.goto(root + "?stretch#challenge/f171/clinical");
+    await page.getByRole("heading", { name: "6- and 9-mark questions", level: 1 }).waitFor();
+    assert(await fits(), "The list of long questions overflows");
     await page.getByRole("link", { name: /Comparing fracture support outcomes.*optional Stretch/ }).press("Enter");
     await page.locator("#k-written").fill("The groups differ in fracture stability. That can affect alignment without a difference between treatments.");
     await action("reveal").press("Enter");
@@ -142,6 +147,9 @@ export async function checkHumanAssessment(browser, base) {
     const third = (await read(flash)).queue[0];
     const answer = await page.evaluate(id => {
       const [, section, position] = id.split("-");
+      // Photo cards join the same queue with their own IDs, such as f171-2.1-photo3.
+      const photo = window.KeystoneFlashPhotos?.cards("human").find(card => card.deck === "f171-" + section && "photo" + card.key === position);
+      if (photo) return photo.back;
       return window.KeystoneF171Recall.find(([name]) => section === name)[2][Number(position) - 1][1];
     }, third);
     await page.locator("#kr-input").fill(answer);

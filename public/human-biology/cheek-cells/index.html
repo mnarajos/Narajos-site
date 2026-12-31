@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring cheek cells · Human Biology | Narajos</title>
+<meta name="description" content="Calibrate an eyepiece graticule and measure a cheek cell in a short microscope activity for OCR Level 3 Human Biology F173.">
+<link rel="canonical" href="https://narajos.com/human-biology/cheek-cells/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Measuring cheek cells · Human Biology | Narajos"><meta property="og:description" content="Calibrate an eyepiece graticule and measure a cheek cell in a short microscope activity for OCR Level 3 Human Biology F173."><meta property="og:url" content="https://narajos.com/human-biology/cheek-cells/"><meta property="og:image" content="https://narajos.com/assets/social/human-biology-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Human Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Measuring cheek cells · Human Biology | Narajos"><meta name="twitter:description" content="Calibrate an eyepiece graticule and measure a cheek cell in a short microscope activity for OCR Level 3 Human Biology F173."><meta name="twitter:image" content="https://narajos.com/assets/social/human-biology-v1.png"><meta name="twitter:image:alt" content="Narajos Human Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<script defer src="/assets/site-nav.js"></script>
+<style>
+.cheek{max-width:40rem}.cheek h1{margin-bottom:.4rem}
+.cheek .card{background:var(--card,#fff);border:1px solid #c9ced6;border-radius:12px;padding:1rem;margin:1rem 0}
+.cheek .card h2{margin:0 0 .5rem}
+.cheek svg.view{display:block;width:100%;height:auto;background:#fdfdfb;border:1px solid #c9ced6;border-radius:8px;color:#111}
+.cheek label{display:block;font-weight:700;margin:.8rem 0 .3rem}
+.cheek input{font:inherit;min-height:44px;width:7rem;padding:.3rem .6rem;border:2px solid #6b7280;border-radius:8px}
+.cheek button{font:inherit;font-weight:700;min-height:44px;padding:.4rem 1rem;border:2px solid #1f3a5f;border-radius:10px;background:#1f3a5f;color:#fff;cursor:pointer;margin:.3rem .4rem .3rem 0}
+.cheek button.plain{background:#fff;color:#1f3a5f}
+.cheek .say{margin:.6rem 0 0;font-weight:700;min-height:1.5em}
+.cheek #cellview{touch-action:none;cursor:grab;background:#000}
+.cheek .nudge{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.5rem 0}.cheek .nudge button{margin:0}
+.cheek .words dt{font-weight:700;margin-top:.5rem}.cheek .words dd{margin:0}
+.cheek .example{border-left:4px solid #1f3a5f;padding:.1rem 0 .1rem .8rem;margin:.6rem 0}
+.cheek .ratio{font-size:1.15rem;font-weight:700;line-height:1.8}.cheek .ratio span{font-size:.95rem;font-weight:400}
+.cheek summary{min-height:44px;padding:.6rem 0;cursor:pointer}
+</style>
+<link rel="stylesheet" href="/assets/course-skins.css">
+<script defer src="/human-biology/cheek-cells/cheek-cells.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body class="course-human-biology">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar"><div class="wrap topbar-inner"><div class="narajos-header-start"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><a class="narajos-course" href="/human-biology/">Human Biology</a></div></div></header>
+<main id="main" class="wrap practice-page cheek">
+<p class="breadcrumb"><a href="/human-biology/#catchup/f173/2.1.calibration">← Measuring cells with an eyepiece graticule</a></p>
+<h1>Measuring cheek cells</h1>
+<p>Work out what one eyepiece unit is worth, then measure a cell. The cheek cells are real photographs. The scales are drawn over them.</p>
+<noscript><p><strong>This activity needs JavaScript.</strong></p></noscript>
+
+<section class="card" aria-labelledby="hwords"><h2 id="hwords">Words to use</h2>
+<dl class="words">
+<dt>Eyepiece graticule</dt><dd>The scale inside the eyepiece. Its divisions have no fixed length.</dd>
+<dt>Eyepiece units</dt><dd>The divisions on the eyepiece graticule. You may also see “eyepiece divisions”, “graticule divisions” or “epu”. Here we always say <strong>eyepiece units</strong>.</dd>
+<dt>Stage micrometer</dt><dd>A slide with a scale of known length. It goes on the stage. Do not mix it up with a <strong>micrometre (µm)</strong>, which is a unit of length.</dd>
+</dl></section>
+
+<section class="card" aria-labelledby="h1cal"><h2 id="h1cal">1. Calibrate at ×400</h2>
+<p>The top scale is the eyepiece graticule, marked in <strong>eyepiece units</strong>. The bottom scale is the stage micrometer. On this stage micrometer, <strong>one small gap is 10 µm</strong>.</p>
+<div class="example"><p><strong>Example with different numbers:</strong> 20 eyepiece units line up with 25 µm.</p>
+<p class="ratio">eyepiece units : µm<br>20 : 25<br><span>divide both sides by 20</span><br>1 : 1.25</p>
+<p>So 1 eyepiece unit = 1.25 µm. Now do the same with the scales below.</p></div>
+<svg class="view" id="calview" viewBox="0 0 330 150" role="img" aria-label="40 eyepiece units line up exactly with 10 gaps on the stage micrometer."></svg>
+<form id="f1"><p>Write the ratio, then make the eyepiece units side equal to 1.</p><label for="a1">1 eyepiece unit, in µm</label><input id="a1" inputmode="decimal" autocomplete="off"> <button>Check</button><p class="say" id="s1" role="status"></p></form>
+<details><summary>Show me how</summary><p>10 gaps on the stage micrometer × 10 µm = 100 µm.</p><p>40 eyepiece units line up with that 100 µm.</p><p class="ratio">eyepiece units : µm<br>40 : 100<br><span>divide both sides by 40</span><br>1 : 2.5</p><p><strong>1 eyepiece unit = 2.5 µm</strong></p></details>
+</section>
+
+<section class="card" aria-labelledby="h2meas"><h2 id="h2meas">2. Measure a cheek cell</h2>
+<p>These are stained cheek cells. Use your calibration for ×400. <strong id="task">Measure cell A.</strong></p>
+<ol class="steps"><li>Drag the scale so that <strong>0 sits on the left edge</strong> of the cell, level with its nucleus.</li><li>Read the mark at the right edge.</li></ol>
+<svg class="view" id="cellview" viewBox="0 0 345 285" tabindex="0" role="application" aria-describedby="words"></svg>
+<div class="nudge" role="group" aria-label="Move the scale"><button type="button" class="plain" data-move="-1,0">← Left</button><button type="button" class="plain" data-move="1,0">Right →</button><button type="button" class="plain" data-move="0,-1">↑ Up</button><button type="button" class="plain" data-move="0,1">↓ Down</button></div>
+<p class="say" id="lined" role="status"></p>
+<p class="credit"><small>Photographs: <a href="/terms/">Author’s own photograph</a>, with a scale drawn over it. The magnification was not recorded. The scale is estimated from the usual size of a cheek cell, so treat the sizes as estimates.</small></p>
+<form id="f2"><label for="a2">Width of the cell, in eyepiece units</label><input id="a2" inputmode="numeric" autocomplete="off"> <button>Check</button><p class="say" id="s2" role="status"></p></form>
+<p>Use your ratio from step 1. Multiply both sides by the width of the cell in eyepiece units.</p><form id="f3"><label for="a3">Width of the cell, in µm</label><input id="a3" inputmode="decimal" autocomplete="off"> <button>Check</button><p class="say" id="s3" role="status"></p></form>
+<button type="button" class="plain" id="another">Measure another cell</button>
+<details><summary>Can’t see the drawing?</summary><p id="words"></p></details>
+</section>
+
+<section class="card" aria-labelledby="h3obj"><h2 id="h3obj">3. Change the objective lens</h2>
+<p>You change from ×400 to ×100. What happens to the length that one eyepiece unit is worth?</p>
+<div id="choices"><button type="button" class="plain" data-c="same">It stays the same</button><button type="button" class="plain" data-c="more">It gets bigger</button><button type="button" class="plain" data-c="less">It gets smaller</button></div>
+<p class="say" id="s4" role="status"></p>
+</section>
+</main>
+<footer class="footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+</body>
+</html>

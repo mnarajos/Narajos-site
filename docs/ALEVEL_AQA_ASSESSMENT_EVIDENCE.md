@@ -52,6 +52,20 @@ Used for "Essay checks and sentence drills", "Building a paragraph", "Planning t
 - [AQA essay teacher guide](https://filestore.aqa.org.uk/resources/biology/AQA-74023-ESSAY-TEACHER-GUIDE.PDF): linked paragraphs, planning practice, marking sample essays.
 - Writing instruction: EEF guidance on worked examples (weak and strong versions side by side, then fading support).
 
+## Photo questions in Revise (24 December 2026)
+
+One question about a photograph or micrograph was added to each of 70 Revise lessons: 5 in Topic 1, 9 in Topic 2, 9 in Topic 3, 6 in Topic 4, 11 in Topic 5, 12 in Topic 6, 11 in Topic 7 and 7 in Topic 8. They are in `public/alevel/photo-questions.js`. Before this, 150 of the 181 Revise lessons had fewer than 20 questions. The other 80 did not get one, because no photograph on the site would help to test their content.
+
+- They follow the photo-stimulus question standard: the scene is in one paragraph, the question is in its own last paragraph, and the wrong answers come from common mistakes.
+- The text says what the photograph shows. No question relies on recognising something from the photograph alone (Dr Narajos, 24 December 2026). For example, the text says that the cell in the blood film is a lymphocyte, and the question asks what would show that it is a helper T cell.
+- The terms follow the specification and the mark schemes that this file and the exam traps pages already use: impulses, water potential, tertiary structure, hydrolyse, directional selection, intraspecific competition and pioneer species. No further paper was read for them, and no teacher has reviewed them yet.
+- Three were changed after Dr Narajos reviewed a sample (25 December 2026).
+  - Pig insulin: the answer now gives the chain of a different primary structure, a different tertiary structure and a non-self antigen.
+  - Valve cords: they are not in the specification, so the text explains them and the marks are for the pressures. The [June 2019 Paper 3 mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-W-MS-JUN19.PDF) credits a higher pressure in the ventricle than in the atrium causing the valve to close.
+  - Quadrat: the answer is now percentage cover, not percentage frequency. The [June 2019 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-WRE-JUN19.PDF) credits counting plants or determining the percentage cover.
+- Thirteen of the 70 are Stretch questions, because they use the topic in a new context, such as coeliac disease, pig insulin or a drug that has a similar shape to oestrogen.
+- A photograph's credit is closed at first, because its title can give the answer.
+
 ## Exam traps in Learn: sources (22 December 2026)
 
 Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural selection, Speciation and genetic drift. Questions are written for this site; the errors come from:
@@ -72,6 +86,18 @@ Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural sele
 - June 2024: [report](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74021-WRE-JUN24.PDF) and [mark scheme](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74021-MS-JUN24_PDF/c8b7a7f1dfbb9ffdf576b17d5881b48f646ee0fb.pdf).
 
 A lesson has no panel where these reports gave no clear evidence for its content.
+
+### Paper 3 skills pages (added 23 December 2026)
+
+Sixteen questions on seven pages: Practical methods; Graphs, statistics and dilutions; Evaluating evidence; Essay checks and sentence drills; Building a paragraph; Planning the essay; Writing the essay. Each source line was checked again in the 7402/3 reports:
+
+- [June 2019](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74023-WRE-JUN19.PDF): "as a control" and "for comparison" (03.6), a hypothesis or a general null hypothesis (05.1, about 70% gained the mark), essays that recall facts without the importance at A-level depth (07).
+- June 2022 (link above): stock phrases such as "small sample size" where they did not apply (05.6), 68% of essays at 15 or below, long accounts of protein synthesis with ATP only at the end, and introductions and conclusions that gained no marks (06).
+- June 2023 (link above): control variables that the question had already listed, or vague words such as "amount" (02.1); a dilution calculation in which 15% gained both marks (03.2); a suggestion without an explanation (06.2); the whole organism in place of the cell, and ideas that stayed at GCSE level (07).
+- June 2024 ([mirrored copy](https://examsolutions.s3.eu-west-2.amazonaws.com/exam+papers/biology/June+2024/AQA-74023-WRE-JUN24.PDF)): "to compare" for a control (02), water by active transport and ions by osmosis (07.2), one specification topic counted as four (07.2), weak paragraphs added to essays that had reached 24 or 25 marks (07).
+- June 2025 (link above): "the results are significant" with no statement of what is significant, and "small sample size" without "not representative" (02.3), a suggestion or an explanation but not both (05.3), "correlation does not equal causation" without the information given (06.7), six or more essay topics in little detail (07).
+
+Essay titles in these questions are our own. AQA's past titles were checked in its [notes and guidance](https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf), and two that matched a past title were changed.
 
 ### Paper 2 topics (added 22 December 2026)
 

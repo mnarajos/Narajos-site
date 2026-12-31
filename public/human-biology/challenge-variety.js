@@ -355,7 +355,7 @@ var additions=[
  id:"var-f170-red-cell-water-best",unit:"f170",area:1,section:"1.1.4",type:"best",level:"stretch",
  cras:"Complexity: link osmosis to the lack of a cell wall to explain bursting.",
  stem:"Red blood cells placed in pure water swell and burst. Which explanation is correct, and why?",
- options:["Water moves into the cells by osmosis","Solutes diffuse out of the cells, making them swell","Water is pumped into the cells by active transport","The cell membrane dissolves in pure water"],
+ options:["Water moves into the cells by osmosis","Solutes diffuse out of the cells, making them swell","Water is pumped into the cells by active transport","Water moves in, because the cells have fewer solutes than the water"],
  correct:0,
  reasons:["The cytoplasm is more concentrated than pure water, and no cell wall stops swelling","Water always moves from a lower to a higher water concentration across a membrane","Cells use energy from ATP to take in water whenever they are surrounded by it","Phospholipids dissolve in pure water, so the membrane breaks apart and lets water in"],
  reasonCorrect:0,

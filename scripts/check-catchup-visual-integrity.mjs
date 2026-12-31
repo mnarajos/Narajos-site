@@ -109,7 +109,7 @@ let assets = 0;
 let photos = 0;
 for (const [id, lesson] of Object.entries(humanWindow.KeystoneHumanLessons)) {
   for (const photo of [lesson.explanationPhoto, lesson.explanationPhoto2, ...Object.values(lesson.explainPhotos || {}).flat(), ...Object.values(lesson.modelPhotos || {}).flat(), ...Object.values(lesson.comparisonPhotos || {}).flat()].filter(Boolean)) {
-    assert.match(photo.src, /^\/assets\/micrographs\/[a-z0-9-]+\.(?:webp|jpg)$/, id);
+    assert.match(photo.src, /^\/assets\/micrographs\/[a-z0-9-]+\.(?:webp|jpg)$|^\/assets\/micrographs\/[a-z0-9-]+-labelled\.svg$/, id);
     for (const key of ["alt", "caption", "source", "credit", "licence", "licenceUrl", "changes"]) assert.ok(photo[key], `${id}: ${key} required for the photo`);
     assert.ok(photo.width > 0 && photo.height > 0, `${id}: dimensions required`);
     await access(new URL("../public" + photo.src, import.meta.url));
