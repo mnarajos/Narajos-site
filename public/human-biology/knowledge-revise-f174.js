@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(["a3-glycogen", "a3-bile"].includes(id) || source.startsWith("f174/3.2.2.liverjobs#") ? {catchup: "3.2.2.liverjobs"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -480,6 +481,43 @@
   }
 
   // ---- Specification coverage questions, added 22 Dec
+  X("liver-iron", "3.2.2", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which mineral stored in the liver can later be used to make haemoglobin?",
+    accepted:["iron","Fe"],model:"Iron",
+    explain:"Iron is part of the haem group in haemoglobin.",misconception:"Glycogen is a carbohydrate store.",hintCue:"Which element helps haemoglobin carry oxygen?" });
+  X("liver-between-meals", "3.2.2", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"written",stem:"Between meals, glucose absorption from the intestine falls. Explain how the liver can use a stored carbohydrate to help maintain blood glucose.",
+    markPoints:["Liver cells break down glycogen.", "They release glucose into the blood, helping supply other tissues."],
+    markNotes:[{accept:["glycogen is converted to glucose"],notEnough:["the liver breaks down glucagon"]},{accept:["glucose enters the circulation"],notEnough:["the liver releases glycogen"]}],
+    model:"Liver cells break down glycogen and release glucose into the blood. Other tissues can then take up glucose even when little is entering from the intestine.",
+    explain:"Glycogen is the store. Glucose is the substance released.",misconception:"Glucagon is a hormone, not a carbohydrate store.",hintCue:"In what form does carbohydrate travel in blood?" });
+  X("liver-fat-synthesis", "3.2.1", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"written",stem:"A meal supplies more carbohydrate than is needed immediately. Describe how some of its carbon can end up in stored fat.",
+    markPoints:["The liver can use excess carbohydrate to make fatty acids.", "Fatty acids can be incorporated into fat for storage."],
+    markNotes:[{accept:["excess glucose can be converted to fatty acids"],notEnough:["carbohydrate is absorbed"]},{accept:["the fatty acids form triglycerides that can be stored"],notEnough:["all the glucose must become fat"]}],
+    model:"Liver cells can use excess glucose to make fatty acids. Those fatty acids can be incorporated into triglycerides and stored.",
+    explain:"The carbon atoms can become part of a different type of molecule.",misconception:"Storage as glycogen is one possible fate of excess carbohydrate.",hintCue:"Which components of stored fat can the liver make?" });
+  X("liver-nitrogen-route", "3.2.3", "core", "complete", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:L", {
+    type:"order",stem:"Order these events in the removal of nitrogen from excess amino acids.",
+    items:["Amino groups are removed from excess amino acids","The liver converts the resulting ammonia into urea","Blood carries the urea to the kidneys","Urea leaves the body in urine"],
+    model:"Removal of amino groups → urea formation in the liver → transport in blood → excretion in urine.",
+    explain:"The liver makes the less toxic nitrogenous waste. The kidneys excrete it.",misconception:"Making urea and removing it from the body are different processes.",hintCue:"Where is urea formed before the blood carries it away?" });
+  X("liver-bile-surface", "3.2.3", "apply", "transfer", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M", {
+    type:"written",stem:"Less bile reaches the small intestine, but lipase is still present. Explain why fat digestion could be slower.",
+    markPoints:["Less emulsification leaves larger fat droplets.", "These provide less surface area for lipase to act on for the same amount of fat."],
+    markNotes:[{accept:["fewer small droplets form"],notEnough:["there is less fat"]},{accept:["there is less contact between lipase and fat"],notEnough:["bile is the enzyme"]}],
+    model:"With less bile, fewer large droplets are dispersed into small ones. The same amount of fat then has less exposed surface for lipase, so digestion can be slower.",
+    explain:"Bile salts help expose fat to lipase. Lipase catalyses digestion.",misconception:"Emulsification changes droplet size without breaking down the fat molecules.",hintCue:"Which part of a droplet is accessible to lipase?" });
+  X("liver-alcohol-rate", "3.2.3", "apply", "transfer", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M", {
+    type:"written",stem:"Alcohol is entering the bloodstream faster than the body removes it. Explain why the amount in the body can rise while liver enzymes are breaking it down.",
+    markPoints:["The liver is metabolising some alcohol during this time.", "More enters than is removed over the same interval, so the total rises."],
+    markNotes:[{accept:["breakdown and absorption can occur at the same time"],notEnough:["the liver stops working"]},{accept:["net gain because the input rate exceeds removal"],notEnough:["all alcohol stays in the body"]}],
+    model:"Liver enzymes are metabolising alcohol, but they remove less than is entering over the same time. The difference adds to the amount already in the body.",
+    explain:"The direction of change depends on both rates.",misconception:"A rising amount does not show that metabolism has stopped.",hintCue:"Compare what enters with what leaves over the same minute." });
+  X("liver-storage-evidence", "3.2.2", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"number",stem:"A teaching model starts with 80 g of liver glycogen. Its store rises to 96 g after a meal. Calculate the percentage increase relative to the starting store.",
+    correct:20,tolerance:0,answerUnit:"%",model:"20%",explain:"The store gained 16 g. Relative to its starting value, 16 ÷ 80 × 100 = 20%.",
+    misconception:"16 g is the mass gained, not the percentage increase.",hintCue:"Which value was the starting store?" });
   S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Which statement about cholesterol is correct?",
     [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "The liver makes cholesterol."]],
@@ -490,8 +528,8 @@
     "Fat-soluble vitamins are stored in the liver, so an excess can build up.", "Is vitamin A stored or excreted?");
   S("a3-detox-drugs", "3.2.3", "core", "produce", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M",
     "How does the liver deal with many drugs?",
-    [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
-    "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
+    [["It changes their chemical structure", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
+    "Liver enzymes metabolise many drugs. This can aid excretion, but some products are still active or harmful.", "What does detoxification mean?");
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
     [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "150% is their intake as a percentage of the limit."], ["3%", "3 is the extra in grams, not a percentage."]],
