@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f175/3.4.fertilityplan#") ? {catchup: "3.4.fertilityplan"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -409,6 +410,96 @@
     "What does an integrated care board do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
     "ICBs arrange NHS services for their area.", "Is its role local or national?");
+  X("roles-gp", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "In UK primary care, which type of doctor usually takes the first fertility history and can refer a patient to a specialist?",
+    accepted: ["GP", "a GP", "general practitioner", "family doctor", "general practice doctor"],
+    model: "A general practitioner (GP).",
+    explain: "The GP reviews the history and can arrange an initial assessment or referral.",
+    misconception: "An embryologist works in the laboratory.",
+    hintCue: "Give the primary-care role."
+  });
+  X("roles-referral", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A GP refers a patient after taking a fertility history. Explain what the referral allows the specialist to do and why the referral alone cannot establish a cause.",
+    markPoints: ["The specialist can review the findings and arrange relevant investigations.", "Referral indicates a need for assessment; it supplies no test result identifying a cause."],
+    markNotes: [{"accept": ["interpret earlier findings or investigate further"], "notEnough": ["saying only that another appointment is booked"]}, {"accept": ["history may suggest a possibility without confirming it"], "notEnough": ["assuming that referral proves blocked oviducts"]}],
+    model: "A specialist can decide which investigations would answer the outstanding questions. A referral records the need for that assessment; by itself it does not show which cause, if any, is present.",
+    explain: "Separate the purpose of referral from evidence for a diagnosis.",
+    misconception: "Referral does not itself mean that treatment is required.",
+    hintCue: "Which new evidence has the referral supplied?"
+  });
+  X("roles-sample", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An embryologist reports the number of sperm moving in a sample. Compare the embryologist’s contribution with the fertility specialist’s use of the result.",
+    markPoints: ["The laboratory determines and reports the sample finding.", "The specialist interprets it alongside the history and other findings when discussing options."],
+    markNotes: [{"accept": ["examines the sample or records motility"], "notEnough": ["only naming the laboratory"]}, {"accept": ["considers what the result means in context"], "notEnough": ["claiming the number alone selects a treatment"]}],
+    model: "The embryologist provides evidence about sperm movement in that sample. The specialist considers how it fits the other evidence and discusses its implications with the patient.",
+    explain: "Distinguish measuring a property from making a clinical interpretation.",
+    misconception: "A sample measurement cannot establish every possible reason for difficulty conceiving.",
+    hintCue: "Who produces the observation, and who uses it in context?"
+  });
+  X("roles-test-limit", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An investigation shows that both oviducts are open. Assess the claim that this result also proves ovulation occurred in that cycle.",
+    markPoints: ["The result is evidence about the passage through the oviducts.", "Whether an oocyte was released is a different question requiring evidence of ovulation."],
+    markNotes: [{"accept": ["addresses tubal patency"], "notEnough": ["saying only that the result is normal"]}, {"accept": ["a timed hormone measurement could provide separate evidence"], "notEnough": ["assuming an open tube proves the ovary released an egg"]}],
+    model: "An open oviduct provides a possible route for an oocyte. It does not show that an ovary released one. Evidence about ovulation must come from an investigation of ovarian activity.",
+    explain: "Match the measurement to the biological question it can answer.",
+    misconception: "Showing a route is available does not show an event occurred.",
+    hintCue: "What structure did the investigation examine?"
+  });
+  X("roles-support", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient understands the test result but feels unable to discuss their anxiety with their partner. Explain how a counsellor could help while preserving the patient’s choice.",
+    markPoints: ["The counsellor can listen and help the patient explore feelings or ways of communicating.", "The patient retains the decision about what to share and whether to proceed."],
+    markNotes: [{"accept": ["provides a confidential space to discuss concerns"], "notEnough": ["promising a successful pregnancy"]}, {"accept": ["supports the patient to reach their own decision"], "notEnough": ["choosing the treatment for the patient"]}],
+    model: "The counsellor can explore what worries the patient and help them think about how to talk about it. Decisions about sharing information and proceeding remain with the patient.",
+    explain: "Link emotional support to the concern in the question.",
+    misconception: "The counsellor need not order a new investigation to address anxiety.",
+    hintCue: "Who decides what the patient shares?"
+  });
+  X("roles-consent", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#parts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient can repeat the name of an investigation but thinks it guarantees a pregnancy. Explain what the professional needs to clarify before seeking consent.",
+    markPoints: ["The investigation can provide information about fertility but cannot guarantee a pregnancy.", "The patient needs to understand this distinction to make a voluntary decision."],
+    markNotes: [{"accept": ["a test can inform care without guaranteeing an outcome"], "notEnough": ["repeating the test name more slowly"]}, {"accept": ["invite the patient to explain their understanding or ask questions"], "notEnough": ["assuming agreement because the name was recalled"]}],
+    model: "Explain what the test can reveal and that it cannot guarantee pregnancy. Invite the patient to describe what they expect, answer questions and allow them to decide.",
+    explain: "Understanding the purpose matters more than repeating a technical term.",
+    misconception: "A signed form alone does not correct a misunderstanding.",
+    hintCue: "Which expectation is inaccurate?"
+  });
+  X("roles-burden", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient would need time away from work for another fertility investigation. Discuss one potential benefit and one limitation of undergoing the investigation.",
+    markPoints: ["The result may narrow possible causes or inform a later decision.", "Attendance has a practical cost and an investigation may still leave the cause uncertain."],
+    markNotes: [{"accept": ["could help determine whether another test is useful"], "notEnough": ["promising a diagnosis or cure"]}, {"accept": ["time away from work or an associated loss of income"], "notEnough": ["stating it costs money without explaining whose cost"]}],
+    model: "The result may help narrow the cause and avoid an unhelpful next step. The visit takes time away from work, and useful information is possible rather than guaranteed.",
+    explain: "Tie the possible benefit to information and the burden to this patient.",
+    misconception: "An investigation is not a treatment outcome.",
+    hintCue: "What might be learned, and what does attending require?"
+  });
+  X("roles-effects", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient reports discomfort after egg collection and worries while awaiting a result. Classify the two effects and explain why laboratory results alone cannot describe both.",
+    markPoints: ["Discomfort is physical; worry is psychological.", "A laboratory measurement does not capture the patient’s experience; ask the patient about symptoms and feelings."],
+    markNotes: [{"accept": ["bodily discomfort and emotional distress"], "notEnough": ["describing both as physical side effects"]}, {"accept": ["listen to the patient’s account as well as reviewing results"], "notEnough": ["assuming a favourable laboratory result rules out distress"]}],
+    model: "Discomfort is a physical effect and worry is a psychological effect. Laboratory findings concern the sample. The patient’s account adds information about how treatment affected them.",
+    explain: "Classify what the patient reports before deciding what evidence is needed.",
+    misconception: "A normal laboratory result cannot establish that the patient felt well.",
+    hintCue: "Who can report the experience directly?"
+  });
+
+  X("roles-history", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#parts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient reports that their menstrual cycles vary in length. Explain why recording this history matters when interpreting a hormone result taken on a fixed calendar day.",
+    markPoints: ["The sample may have been taken at a different stage of the cycle than expected.", "A single reading may therefore be inconclusive about ovulation."],
+    markNotes: [{accept:["ovulation may occur earlier or later than predicted"],notEnough:["the patient has irregular cycles without explaining the effect on timing"]},{accept:["review timing before drawing a conclusion"],notEnough:["assuming the result proves infertility"]}],
+    model: "Cycle length can change when ovulation occurs. A sample on the same numbered day can therefore represent different stages. Its interpretation depends on the timing as well as the measured value.",
+    explain: "Use the history to ask whether the test actually sampled the intended stage.",
+    misconception: "A fixed calendar date does not guarantee a fixed biological stage.",
+    hintCue: "What determines when the hormone result is informative?"
+  });
   S("a3-counsellor", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M",
     "A couple feel very anxious during fertility treatment. Which role in the plan addresses this most directly?",
     [["A counsellor", ""], ["An embryologist", "An embryologist works with embryos."], ["A sonographer", "A sonographer produces scans."], ["A phlebotomist", "A phlebotomist takes blood samples."]],

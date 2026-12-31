@@ -45,7 +45,7 @@
       choice(kit, "history-why", "Why does a care plan start with the medical history?", "It shows risks that change care.",
         [["It replaces the need for tests.", "History guides which tests are needed; it does not replace them."], ["It fixes the date of the birth.", "History does not fix when a baby is born."], ["It lists the staff on duty.", "A medical history is about the patient, not the staff."]],
         "Past illness and pregnancies show who may need extra checks.", "What could an earlier condition mean for this pregnancy?", "Revisit the parts of the plan."),
-      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1]], photos: () => [image("ultrasound-scan-room",
+      { type: "input", key: "people", heading: "Who answers which question?", paragraphs: [e[1], "For example, a timed progesterone test can provide evidence that ovulation occurred. The timing matters because progesterone normally rises after ovulation. If cycle length varies, the same calendar day may fall at a different stage. The hormone test cannot show whether an oviduct is open. The specialist explains what the result answers and what is still uncertain.", "A patient may need time to weigh the possible benefit of another investigation against discomfort or time away from work. A counsellor can help them explore their concerns. The patient decides whether to give consent."], photos: () => [image("ultrasound-scan-room",
         "In a dim room, a sonographer in navy scrubs holds an ultrasound probe on the abdomen of a pregnant woman lying back. A monitor shows a grey-blue scan image.",
         "A sonographer carries out an ultrasound scan.")] },
       choice(kit, "who-scan", "Who usually carries out a routine ultrasound scan?", "A sonographer.",
@@ -87,11 +87,11 @@
       choice(kit, "plain-words", "Why should a plan be explained in clear, everyday words?", "So the patient can make a choice.",
         [["So that fewer tests are needed.", "The wording does not change which tests are needed."], ["So the history can be skipped.", "The history is still needed."], ["So that consent is not needed.", "Consent is still needed, and it depends on understanding."]],
         "People can only choose well when they understand the options.", "Who makes the decision?", "Revisit the parts of the plan."),
-      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1]] },
+      { type: "input", key: "people", heading: "Who answers which question?", paragraphs: [e[1], "For example, a timed progesterone test can provide evidence that ovulation occurred. The timing matters because progesterone normally rises after ovulation. If cycle length varies, the same calendar day may fall at a different stage. The hormone test cannot show whether an oviduct is open. The specialist explains what the result answers and what is still uncertain.", "A patient may need time to weigh the possible benefit of another investigation against discomfort or time away from work. A counsellor can help them explore their concerns. The patient decides whether to give consent."] },
       choice(kit, "who-embryos", "Who looks after eggs and embryos in the laboratory during IVF?", "An embryologist.",
         [["A counsellor.", "A counsellor gives emotional support."], ["A sonographer.", "A sonographer produces ultrasound images."], ["A radiologist.", "A radiologist interprets images such as X-rays."]],
         "Embryologists work with eggs, sperm and embryos.", "The name contains the word for what they study.", "Revisit who is involved."),
-      written("fertility-written", "Give one physical and one psychological effect that fertility treatment could have on a patient.",
+      written("fertility-written", "Describe one physical and one psychological effect that fertility treatment could have on a patient.",
         ["Physical: for example side effects of hormone medicines, or discomfort from egg collection.", "Psychological: for example stress, anxiety or disappointment if treatment does not work."],
         "A physical effect could be discomfort or side effects from hormone injections and egg collection. A psychological effect could be stress and disappointment, especially if a cycle does not lead to pregnancy.", "One for the body, one for feelings.")
     ]);
