@@ -237,11 +237,13 @@
     model: "An exchange between the positions can give a chromatid T with r. Both variants were already present, so neither needs to change into another allele.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
     hintCue: "Where must an exchange occur to separate the original pair?" });
   X("mapping-compare", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
-    catchup: "1.3.1", type: "written", stem: "Marker U changed combination in 4 of 20 traceable inheritances. Marker V changed in 9 of 100. Justify which marker is the better lead for locating the gene.",
-    markPoints: ["U changed in 20% and V in 9% of traceable inheritances.", "V has the smaller proportion, supporting closer linkage in these records."],
-    markNotes: [{accept: ["4/20 exceeds 9/100"], notEnough: ["U has only four changes"]}, {accept: ["V is separated less frequently"], notEnough: ["V must cause the trait"]}],
-    model: "V is the better lead. Although it had more changes, its proportion was lower: 9%, compared with 20% for U. It stayed with the gene more often.", explain: "V has the smaller proportion, supporting closer linkage in these records.", misconception: "A smaller raw count alone does not show closer linkage.",
-    hintCue: "Compare changes per hundred traceable inheritances." });
+    catchup: "1.3.1", type: "written", stem: "Marker U separated from a gene allele in 4 of 20 inheritances. Marker V stayed with the allele in 91 of 100. Justify which marker appears closer to the gene.",
+    markPoints: ["Compare the same outcome for both markers: 20% and 9% separated, or 80% and 91% stayed together.", "V stayed with the allele more often, supporting closer linkage in these records."],
+    markNotes: [{accept: ["4/20 exceeds 9/100, or 16/20 is less than 91/100"], notEnough: ["4 is less than 91: these counts describe different outcomes"]}, {accept: ["V separated less often, supporting closer linkage"], notEnough: ["V must cause the trait"]}],
+    model: "V appears closer. For U, 4 out of 20 separated (20%). For V, 9 out of 100 separated (9%). A marker closer to the gene is less likely to be separated from it by crossing over.",
+    explain: "You can also compare the proportions that stayed together: 80% for U and 91% for V.",
+    misconception: "U’s count records separation. V’s count records staying together. Choose the same outcome before comparing proportions.",
+    hintCue: "For each marker, how often did the original combination stay together?" });
   X("mapping-causal", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Explain how the marker could help locate the gene even if it has no effect on health.",
     markPoints: ["The marker has a known position and can be inherited alongside a nearby gene.", "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function."],
