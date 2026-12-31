@@ -309,7 +309,7 @@
   X("outcome-transfer", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
     catchup: "4.2", type: "number", stem: "In a fictional service, 80 cycles started. Of these, 60 reached one transfer each and 15 resulted in a live birth. What percentage of cycles reaching transfer resulted in a live birth?",
     correct: 25, tolerance: 0, answerUnit: "%", model: "25%",
-    explain: "15 ÷ 60 × 100 = 25%. The question concerns only cycles that reached transfer.", misconception: "Using 80 includes cycles that did not reach transfer.", hintCue: "Which group is the percentage describing?" });
+    explain: "15 ÷ 60 × 100% = 25%. The question concerns only cycles that reached transfer.", misconception: "Using 80 includes cycles that did not reach transfer.", hintCue: "Which group is the percentage describing?" });
   X("outcome-embryos", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
     catchup: "4.2", type: "number", stem: "In one reporting period, 24 procedures each transferred one embryo and eight each transferred two. Eight births were recorded. What was the number of births per 100 embryos transferred?",
     correct: 20, tolerance: 0, answerUnit: "births per 100 embryos", model: "20 births per 100 embryos",
@@ -317,7 +317,7 @@
   X("outcome-weighted", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
     catchup: "4.2", type: "number", stem: "Two groups report live births after 6 of 20 and 12 of 80 started cycles. Follow-up is complete. What percentage of all started cycles resulted in a live birth?",
     correct: 18, tolerance: 0, answerUnit: "%", model: "18%",
-    explain: "Add the live-birth cycles (6 + 12) and the starts (20 + 80). The combined rate is 18 ÷ 100 × 100 = 18%.", misconception: "Averaging the two percentages directly gives the unequal groups equal weight.", hintCue: "Combine the counts before finding the percentage." });
+    explain: "Add the live-birth cycles (6 + 12) and the starts (20 + 80). The combined rate is 18 ÷ 100 × 100% = 18%.", misconception: "Averaging the two percentages directly gives the unequal groups equal weight.", hintCue: "Combine the counts before finding the percentage." });
   X("outcome-endpoints", "4.2", "apply", "produce", "f175/4.2#measure", "C:M R:M A:M S:M", {
     catchup: "4.2", type: "written", stem: "A leaflet compares pregnancies per cycle at one clinic with live births per cycle at another. Explain why the comparison cannot establish which had the higher live-birth rate.",
     markPoints: ["Pregnancy and live birth are different outcomes. Some pregnancies do not result in a live birth.", "Both clinics need to report live-birth outcomes for comparable groups of cycles and follow-up."],
