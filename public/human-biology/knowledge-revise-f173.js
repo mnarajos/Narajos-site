@@ -114,6 +114,52 @@
     hintCue: "What do bacteria do at room temperature over a night?" });
 
   // ------------------------------------------------------------ Area 2 cells and microscopy
+  // Independent practice for the graticule lesson (F173 §2.1).
+  X("graticule-intervals", "2.1", "warmup", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A cell extends from eyepiece mark 6 to mark 21. How many eyepiece units span the cell?",
+    correct: 15, tolerance: 0, answerUnit: "eyepiece units", model: "15 eyepiece units",
+    explain: "21 − 6 = 15 intervals. Counting both labelled ends as divisions adds one extra unit.", misconception: "Counting both end marks gives 16 marks across 15 intervals.", hintCue: "What distance separates the two readings?" });
+  X("graticule-stage-span", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "Each stage micrometer division is 0.01 mm. Find the distance in µm from stage mark 2 to mark 9.",
+    correct: 70, tolerance: 0, answerUnit: "µm", model: "70 µm",
+    explain: "Seven divisions span 0.07 mm. Multiplying by 1000 gives 70 µm.", misconception: "A division of 0.01 mm is 10 µm, not 0.01 µm.", hintCue: "Convert the distance after finding the number of intervals." });
+  X("graticule-factor", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "At two alignments, the eyepiece readings are 8 and 38. The corresponding stage readings are 1 and 7, with 10 µm per stage division. How many µm does one eyepiece unit represent?",
+    correct: 2, tolerance: 0, answerUnit: "µm", model: "2 µm",
+    explain: "The stage span is 6 × 10 = 60 µm. Divide by the eyepiece span of 30 units to get 2 µm per unit.", misconception: "Dividing the eyepiece span by the stage length gives units per µm, the reciprocal of the required factor.", hintCue: "Which scale gives the known length?" });
+  X("graticule-width", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "At this objective, 1 eyepiece unit represents 1.5 µm. A nucleus extends from eyepiece mark 14 to mark 22. Find its width in µm.",
+    correct: 12, tolerance: 0, answerUnit: "µm", model: "12 µm",
+    explain: "The nucleus spans 8 units. Multiplying by 1.5 gives 12 µm.", misconception: "The final eyepiece reading includes the distance before the nucleus starts.", hintCue: "Use the difference between the edge readings." });
+  X("graticule-check-scale", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A reference line is 90 µm long. A student uses a calibration of 3 µm per eyepiece unit. If the calibration is correct, how many eyepiece units should the line span?",
+    correct: 30, tolerance: 0, answerUnit: "eyepiece units", model: "30 eyepiece units",
+    explain: "90 ÷ 3 = 30 units. Multiplication converts in the opposite direction.", misconception: "The question asks for an eyepiece count, so divide the known length by the length per unit.", hintCue: "How many lengths of 3 µm fit into the reference line?" });
+  X("graticule-edge-bound", "2.1", "apply", "produce", "f173/2.1.calibration#reading-range", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A cell spans 20 eyepiece units. Each of its two edge readings could be out by 0.5 unit. Treat the calibration of 2 µm per unit as exact. What is the largest possible width in µm?",
+    correct: 42, tolerance: 0, answerUnit: "µm", model: "42 µm",
+    explain: "The span is largest when the two edges move apart. (20 + 0.5 + 0.5) × 2 = 42 µm.", misconception: "Allowing for just one edge understates the possible width.", hintCue: "Which way would each edge move to give the widest span?" });
+  X("graticule-reference", "2.1", "core", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "Which scale provides a known length when you calibrate a microscope? Explain why you need it.",
+    markPoints: ["The stage micrometer has divisions of known physical length.", "Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective."],
+    model: "The stage micrometer has divisions of known physical length. Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective.", explain: "The eyepiece divisions alone give a count. Their physical length depends on the objective.",
+    misconception: "The spacing of marks seen in the eyepiece does not specify their length on the specimen.", hintCue: "Which scale goes on the microscope stage?" });
+  X("graticule-alignment", "2.1", "apply", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "The zero marks on the stage and eyepiece scales do not line up. Two other pairs of marks coincide. Explain how to use them for calibration.",
+    markPoints: ["Use the two coincident pairs as the start and end of the same span.", "Divide the known stage length between them by the number of eyepiece intervals in that span."],
+    model: "Use the two coincident pairs as the start and end of the same span. Divide the known stage length between them by the number of eyepiece intervals in that span.", explain: "Zero marks need not coincide. Both scales must describe the same span.",
+    misconception: "A single coincident pair gives a position, not a length.", hintCue: "What do two coincident pairs let you compare?" });
+  X("graticule-objective", "2.1", "apply", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "A student changes to a higher-power objective. The same cell takes up more eyepiece units. Predict the effect on the calculated width if the student reuses the old factor. Explain.",
+    markPoints: ["The calculated width will be too large.", "At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit."],
+    model: "The calculated width will be too large. At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit.", explain: "The physical width of the cell stays the same when its image is enlarged.",
+    misconception: "Keeping the same eyepiece does not preserve its calibration after the objective changes.", hintCue: "Does each unit cover more or less of the specimen now?" });
+  X("graticule-bias", "2.1", "apply", "produce", "f173/2.1.calibration#reading-range", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "Repeat measurements of a reference line agree closely, but their mean is twice its known length. Explain why taking more repeats may leave the discrepancy and give one calibration check.",
+    markPoints: ["Close repeats can share the same incorrect conversion factor. Averaging preserves that bias.", "Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it."],
+    model: "Close repeats can share the same incorrect conversion factor. Averaging preserves that bias. Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it.", explain: "Agreement between repeats describes repeatability. It does not establish that the length scale is correct.",
+    misconception: "More readings cannot correct a factor that doubles every converted length.", hintCue: "Which part of the calculation is shared by every repeat?" });
+
   S("a2-confocal", "2.1", "core", "recognise", "f173/a2#fluorescence", "C:M R:M A:M S:L",
     "What is the main advantage of a confocal microscope?",
     [["It gives sharp images from one thin plane that can be stacked into 3D", ""],
