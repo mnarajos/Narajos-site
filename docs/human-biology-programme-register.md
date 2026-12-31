@@ -21,11 +21,22 @@ The table combines the complete live route inventory with targeted production re
 | --- | --- | --- |
 | 1 | Coordinator with F170 and F171 owners | Release the five short F170 routes through #1884. Follow each live Learn link, count distinct questions and reopen the saved session. F171 #1892 is live. |
 | 2 | F172–F175 owners, coordinator for shared files | All 88 coursework links met the count target. After the F175 contraception release, 42 numbered lessons still opened whole-area practice. Verify the narrowed sets as they land, starting with the branches whose reviews and checks are complete. Sample an answer that requires applying knowledge in a new context. |
-| 3 | F170 and F171 owners | Recheck statement evidence after release. On main `cab5087c`, 145 of 230 F170 rows cited an item in the linked production Revise pool. Including pending register corrections gives 214 of 230, with partial matches counted. Five additional items were selected in live ten-question sessions for fungal structure and nutrition, population doubling, probiotic evidence and microbiota interventions. The fungal questions leave independent identification of internal features and comparison of lifestyles open. For F171, 145 of 148 rows have a citation matching live practice, including citations on open branches. Verify the remaining three on release of #1943. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
+| 3 | F170 and F171 owners | Recheck statement evidence after release. On main `cab5087c`, 145 of 230 F170 rows cited an item in the linked production Revise pool. Including pending register corrections gives 215 of 230, with partial matches counted. Five additional items were selected in live ten-question sessions for fungal structure and nutrition, population doubling, probiotic evidence and microbiota interventions. The fungal questions leave independent identification of internal features and comparison of lifestyles open. For F171, 145 of 148 rows have a citation matching live practice, including citations on open branches. Verify the remaining three on release of #1943. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
 | 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
 
 <details>
 <summary>Statement evidence, batch ownership, image requests and verification records</summary>
+
+**F170 release verification queue (15 rows at `cab5087c`).** The coordinator will check the normal lesson route after each owning PR lands. A question used for two rows still counts as one question.
+
+| Release dependency | F170 rows to check | What to verify |
+| --- | --- | --- |
+| #1884 | 1.1.1-r15/r16, 1.1.4-r01, 2.2.3-r10 | Check the shared gamete explanation, membrane component prompts and peak-flow interpretation in their respective sessions. |
+| #1922, #1946, #1947 | 1.1.2-r08, 4.2-r01; 1.1.1-r01/r02; 1.1.5-r01/r06 | Check scale-bar calculation and gut community recall; cell boundaries; chromosome structures and cell division. |
+| #1955, #1956 | 3.2.1-r05; 1.2.2-r12, 3.3.1-r01/r05 | Check demyelination, tissue identification, oocyte transport and the ovarian section. Recheck reproductive session selection with #1884 in place. |
+| F170 owner after image receipt | 3.3.1-r04 | Verify unfamiliar uterine tissue recognition using the requested field. The current worked image still serves Learn. |
+
+The tissue culture item (`f170-culture-maintenance-needs`, 1.2.3-r01) appeared in a 15-question production session and the ordered queue recovered after reload. The question samples maintenance within this broader row.
 
 **F170 release check against main `6b26e002`.** On production, lessons 2.2.1 and 3.3.1 each opened one question, 2.2.3 and 3.1.2 each opened three, and the standalone membrane activity (1.1.4.surface) offered four distinct prompts. Combining current main with #1884 at `1857c7ce` in isolation gave ten distinct questions on each of the five routes. The four stored queues reopened in the same order. The standalone activity was checked by navigating its numbered prompts. The live shortfall remains until the PR passes hosted checks and deploys.
 
