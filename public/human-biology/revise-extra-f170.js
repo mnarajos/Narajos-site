@@ -152,6 +152,24 @@
     hintCue: "Which two kinds of cell must the tissue keep producing?"
   });
 
+  db.questions.push({
+    id: "f170-cell-boundary", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Cells and their surroundings", tariffNote: "Credit the definition, the structure and its role.",
+    stem: "State what a cell is. Identify the structure at the boundary of a human cell and explain how it helps the cytoplasm maintain a different composition from the fluid outside.",
+    markPoints: ["A cell is the smallest living unit.", "The cell surface membrane forms the boundary.",
+      "The membrane is selectively permeable, so substances can cross it at different rates or by different routes."],
+    markNotes: [
+      {accept: ["The basic structural and functional unit of life."], notEnough: ["A group of cells working together. This describes a tissue."]},
+      {accept: ["Plasma membrane or cell membrane."], notEnough: ["Cell wall. Human cells have no cell wall."]},
+      {accept: ["It controls which substances enter and leave the cytoplasm."], notEnough: ["It holds everything in. Some substances must cross it."]}
+    ],
+    model: "A cell is the smallest living unit. Its surface membrane controls which substances enter and leave, so the mixture inside can differ from the fluid outside.",
+    explain: "Identify the boundary first, then link selective movement across it to the difference between the two fluids.",
+    misconception: "A boundary must stop all exchange.",
+    hintCue: "What would happen if every substance could move freely across the boundary?"
+  });
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
     ["A cell divides to make two identical cells", "A cell switches on some genes and specialises", "A cell loses its genes and stops working", "A cell grows larger but stays unspecialised"], 1,

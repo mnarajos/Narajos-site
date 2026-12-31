@@ -708,7 +708,7 @@ window.KeystoneHumanLessons = {
       goal: "Use the shape and contents of a blood cell to predict what it can do.",
       activate: ["What is a structural adaptation?", "A feature can help a cell perform a particular job. Explain the step between the feature and the job."],
       explain: [
-        "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin. The amount of functioning haemoglobin sets the maximum amount of oxygen the cell can bind. Its flexible membrane helps it pass through narrow capillaries.",
+        "A cell is the smallest living unit. Its surface membrane separates its cytoplasm from the surroundings and controls which substances enter or leave. A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin. The amount of functioning haemoglobin sets the maximum amount of oxygen the cell can bind. Its flexible membrane helps it pass through narrow capillaries.",
         "White blood cells have nuclei. A nuclear outline can help you recognise a cell. To explain its function, look for the equipment it uses to recognise, engulf or release material."
       ],
       teachingDiagram: {src:"/human-biology/red-cell-section.svg",width:220,height:260,compact:true,
