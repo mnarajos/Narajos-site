@@ -563,7 +563,7 @@ var notes={
  [["it must be repeated while kidney function remains inadequate", "waste builds up again between sessions while the kidneys cannot remove enough"],["it takes a long time", "every patient needs dialysis for life"]]],
 "var3-f171-screening-vaccination":[
  [["both are used before symptoms appear", "both aim to reduce harm from disease"],["both help people"]],
- [["vaccination prevents an infection", "screening finds disease early so treatment can start sooner"],["they work in different ways"]]],
+ [["vaccination can lower the risk of illness, whereas screening checks for signs of a possible condition", "one prepares immune defences, the other identifies who may need diagnostic tests"],["they work in different ways"]]],
 "var3-f171-booster-written":[
  [["the first dose makes memory cells", "the immune system has already met the antigen"],["the first dose gives some protection"]],
  [["memory cells recognise the antigen again and respond quickly", "a stronger and faster second response"],["the body is reminded"]],
@@ -600,7 +600,7 @@ var notes={
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],
- [["information can be shared only with the patient's consent", "the patient could give the employer a fit note themselves"],["only if it is important"]],
+ [["the employer’s call gives no authority to disclose", "the patient could give the employer a fit note themselves"],["only if it is important"]],
  [["the employer's request is not a legal requirement", "there is no risk of serious harm that would justify sharing"],["employers have no rights"]]],
 "var-f170-atp-secretion":[
  [["less ATP is available in the cell", "the cell has less energy"],["the cell cannot work"]],
@@ -627,7 +627,7 @@ var doNotCredit={
  "var3-f170-ultrasound-evaluate":{"0":["ultrasound uses X-rays or ionising radiation (it uses sound waves)"],"1":["ultrasound shows bone more clearly than an X-ray (it is poor through bone)"]},
  "var3-f170-feno-limit":{"0":["FeNO measures how much air the lungs can blow out (that is peak flow or spirometry)", "FeNO measures nitrogen in the breath (it measures nitric oxide)"]},
  "var3-f171-dialysis-management":{"1":["dialysis repairs the kidneys", "dialysis makes the kidneys work again"]},
- "var3-f171-screening-vaccination":{"1":["screening prevents the disease from happening (it finds disease early)", "vaccination finds the disease early (it prevents infection)"]},
+ "var3-f171-screening-vaccination":{"1":["a positive screening result proves the person has the disease", "vaccination guarantees the person cannot become ill"]},
  "var3-f171-booster-written":{"0":["the first dose contains antibodies (it triggers the person to make memory cells)"],"2":["the booster gives the person antibodies directly (the person makes their own)"]},
  "var3-f171-trend-decision":{"0":["the readings prove the treatment is working (three readings suggest, they do not prove)"],"2":["stop the treatment now because the pressure has fallen"]},
  "health-screening":{"0":["a positive screening result is a diagnosis (it needs follow-up tests)", "screening tests are always accurate"]},

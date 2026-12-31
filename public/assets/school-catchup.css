@@ -502,3 +502,16 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
   main.practice-page.wrap:has(.ks3-lesson) { width: min(100% - 16px, 782px); }
   .practice-page .ks3-lesson :is(p, .ks3-choices li) { max-width: none; }
 }
+
+/* KS3 Revise: type a number, or tap steps in order. */
+.ks3-typed-task { border: 0; padding: 0; margin: .6rem 0; min-width: 0; }
+.ks3-number-row { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; }
+.ks3-number-row input { width: 8rem; min-height: 44px; padding: .4rem .6rem; font: inherit; color: inherit; background: var(--narajos-choice-fill,#eff5f4); border: 1px solid var(--narajos-choice-line,#78938f); border-radius: .5rem; }
+.ks3-typed-task p { margin: 0 0 .5rem; }
+.ks3-order-list { margin: 0 0 .8rem; padding-left: 1.6rem; display: grid; gap: .45rem; }
+.ks3-order-bank { display: grid; gap: .45rem; }
+.ks3-typed-task button { width: 100%; min-height: 44px; padding: .5rem .75rem; text-align: left; font: inherit; color: inherit; background: var(--narajos-choice-fill,#eff5f4); border: 1px solid var(--narajos-choice-line,#78938f); border-radius: .5rem; cursor: pointer; }
+.ks3-order-list button { background: var(--narajos-choice-selected,#dceeea); }
+.ks3-typed-task button:disabled { cursor: default; opacity: 1; }
+.school-check-inline > img { display: block; max-width: 100%; height: auto; margin-block: .45rem; }
+.school-check-inline > img[src*="/ks3-diagrams/particles/"] { width: min(100%, 13rem); }
