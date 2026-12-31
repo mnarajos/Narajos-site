@@ -63,17 +63,17 @@ The remaining 24 rows include several with practice confirmed on pending branche
 
 | Unit | Released rows in scope | Matched by released citations | Matched including pending citations | Rows to check individually |
 | --- | ---: | ---: | ---: | ---: |
-| F172 Genetics | 67 | 24 | 41 | 26 |
+| F172 Genetics | 67 | 24 | 43 | 24 |
 | F173 Biomedical techniques | 84 | 53 | 64 | 20 |
 | F174 Nutrition | 68 | 42 | 46 | 22 |
-| F175 Reproduction | 58 | 27 | 39 | 19 |
-| **Total** | **277** | **146** | **190** | **87** |
+| F175 Reproduction | 58 | 27 | 43 | 15 |
+| **Total** | **277** | **146** | **196** | **81** |
 
-For F175, the menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
+In F172, the released gene-expression lesson tests twin evidence for environmental effects (1.3.1-r01) and the oxygen response (1.3.1-r05) through selections. In F175, the fertilisation and early development routes supply evidence for four rows on gamete fusion, development and assisted reproduction (1.2-r02–r05). The menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
 
 The denominator excludes ten F173 and two F175 rows reserved for centre assessment. It excludes any row newly proposed on a branch. A missing match can mean a missing citation, a question reachable elsewhere, or a genuine gap. A match may cover only one part of a requirement.
 
-**Unit-owner priorities.** F172: check whether students can use recombination evidence to infer relative gene positions (1.3.1-r03). F173: check the link between specimen handling and interpretation (1.2-r01). F174: verify the composition and dietary-source questions through Learn 1.1 when #1902 lands. F175: verify interpretation of two cycle records (1.1-r04) on release of #1933. For each, retain a question ID, the lesson route and the precise inference the student makes before deciding whether another item is needed.
+**Unit-owner priorities.** F172: verify the ten-question mapping set on production after #1901. The candidate lesson’s Revise link includes the written marker comparison (1.3.1-r03). At 320 and 1280 pixels students could compare 20% separation with 9% separation, infer which marker appears closer and recover their written draft. The released lesson still opens broader practice. F173: check the link between specimen handling and interpretation (1.2-r01). F174: verify the composition and dietary-source questions through Learn 1.1 when #1902 lands. F175: verify interpretation of two cycle records (1.1-r04) on release of #1933. For each, retain a question ID, the lesson route and the precise inference the student makes before deciding whether another item is needed.
 
 **Coursework routes on production at `0a94f21a`.** All 88 Learn links opened 10–12 distinct questions. Forty-six numbered lessons still opened broader topic practice (F172: 9, F173: 22, F174: 8, F175: 7). Compared with the 48 previously observed, F174 liver function and amino-acid metabolism now each open their own set. The F175 investigations lesson’s guided progesterone question accepted the timing interpretation and restored it after reload on phone and desktop. #1933 adds an independent comparison of two cycle records to its 14-question candidate set (1.1-r04). No assignment response is supplied.
 
