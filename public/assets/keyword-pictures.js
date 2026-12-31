@@ -159,7 +159,7 @@ export const keywordPictures = [
     "base-deletion frameshift"],
   ["inversion-mutation", "/assets/keyword-pictures/inversion-mutation.webp", 824, 910, "In a segment model, A B C D E F becomes A B E D C F when segment C D E is inverted. A B C D E F becomes A B C D C D E F when C D is duplicated. Letters represent DNA segments rather than individual bases.", 0, 
     "duplication-mutation inversion-mutation"],
-  ["gene-mutation-sequences", "/assets/diagram-bank/gene-mutation-sequences.svg", 396, 342, "Five DNA sequences in groups of three bases. The original is TAC GGA CTT. The substitution changes one base. The deletion loses one G. The duplication repeats GGA. The inversion turns GGA into AGG.", 0, 
+  ["gene-mutation-sequences", "/assets/diagram-bank/gene-mutation-sequences.svg", 396, 342, "Five DNA sequences in groups of three bases. The original is TAC GGA CTT. The substitution changes one base. The deletion loses one G. The duplication repeats GGA. The inversion changes GGA to TCC on the strand shown.", 0,
     "SCI-0568@aaq SCI-1167@alevel-biology SCI-1038@alevel-biology gene-mutation"],
   ["mutation", "/assets/keyword-pictures/mutation.webp", 820, 349, "Two rows of DNA bases. The original reads TAC GGA CTT. In the second row one G has been replaced by a highlighted A, so it reads TAC GAA CTT.", 0, 
     "SCI-0568@gcse gcse-mutation"],

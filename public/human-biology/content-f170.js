@@ -32,19 +32,22 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.1-02",
-              "q": "Why do mature human erythrocytes lack a nucleus?",
-              "a": "It leaves more internal space for haemoglobin",
+              "q": "Mature human red blood cells have no nucleus. This leaves more space for which protein?",
+              "a": "Haemoglobin",
               "aliases": [
-                "More room for haemoglobin"
+                "Hemoglobin"
               ],
-              "explain": "Mature mammalian red cells also lack mitochondria."
+              "explain": "It leaves more internal space for haemoglobin. Mature mammalian red cells also lack mitochondria."
             },
             {
               "id": "1.1.1-03",
-              "q": "Where do adult blood-forming stem cells occur?",
+              "q": "Which soft tissue inside some bones contains adult blood-forming stem cells?",
               "a": "Bone marrow",
-              "aliases": [],
-              "explain": ""
+              "aliases": [
+                "Red bone marrow",
+                "Marrow"
+              ],
+              "explain": "Bone marrow."
             },
             {
               "id": "1.1.1-04",
@@ -57,31 +60,41 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.1-05",
-              "q": "What two abilities distinguish a stem cell from most fully specialised cells?",
-              "a": "It can self-renew and give rise to specialised cells through differentiation.",
-              "aliases": [],
-              "explain": "Self-renewal maintains a stem-cell population; differentiation produces cells with specialised roles."
+              "q": "A stem cell can form specialised cells. What word describes its ability to make more stem cells?",
+              "a": "Self-renewal",
+              "aliases": [
+                "Self renewal",
+                "Self-renew",
+                "Self renew"
+              ],
+              "explain": "It can self-renew and give rise to specialised cells through differentiation. Self-renewal maintains a stem-cell population; differentiation produces cells with specialised roles."
             },
             {
               "id": "1.1.1-06",
-              "q": "After skin damage, local signals activate quiescent stem cells. How can their descendants support repair and maintain the stem-cell supply?",
-              "a": "Some descendants differentiate to replace skin cells; others remain stem cells through self-renewal.",
-              "aliases": [],
-              "explain": "Quiescent means alive but not actively dividing. A signal can change stem-cell activity; it does not mean every descendant must specialise."
+              "q": "After skin damage, stem cells that have been inactive are switched on. What word describes a stem cell in this inactive state?",
+              "a": "Quiescent",
+              "aliases": [
+                "Quiescence"
+              ],
+              "explain": "Some descendants differentiate to replace skin cells; others remain stem cells through self-renewal. Quiescent means alive but not actively dividing. A signal can change stem-cell activity; it does not mean every descendant must specialise."
             },
             {
               "id": "1.1.1-07",
-              "q": "How does the potential of an embryonic stem cell compare with a blood-forming adult stem cell?",
-              "a": "An embryonic stem cell is pluripotent and can form many body cell types; a blood-forming adult stem cell normally produces a more restricted range of blood cells.",
-              "aliases": [],
-              "explain": "Embryonic stem cells contribute to development; adult blood-forming stem cells maintain and repair the blood-cell supply."
+              "q": "What word describes an embryonic stem cell that can form many types of body cell?",
+              "a": "Pluripotent",
+              "aliases": [
+                "Pluripotency"
+              ],
+              "explain": "An embryonic stem cell is pluripotent and can form many body cell types; a blood-forming adult stem cell normally produces a more restricted range of blood cells. Embryonic stem cells contribute to development; adult blood-forming stem cells maintain and repair the blood-cell supply."
             },
             {
               "id": "1.1.1-08",
-              "q": "How can a laboratory increase a population of pluripotent stem cells before producing a specialised cell type?",
-              "a": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation.",
-              "aliases": [],
-              "explain": "Growth of the undifferentiated population and directing differentiation are distinct stages."
+              "q": "Stem cells have been multiplied in culture. What is the name of the process that then turns them into a specialised cell type?",
+              "a": "Differentiation",
+              "aliases": [
+                "Cell differentiation"
+              ],
+              "explain": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation. Growth of the undifferentiated population and directing differentiation are distinct stages."
             },
             {
               "id": "1.1.1-09",
@@ -96,6 +109,13 @@ window.KeystoneHumanData={
               "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
               "aliases": [],
               "explain": "Skin stem cells renewing the epidermis are another example. Accept other accurate tissue and replacement-cell pairings."
+            },
+            {
+              "id": "1.1.1-11",
+              "q": "Define a cell.",
+              "a": "The basic structural and functional unit of living organisms.",
+              "aliases": [],
+              "explain": "Not accepted: ‘a small part of the body’. You must say it is the basic unit of structure and function."
             }
           ],
           "scenario": {
@@ -160,24 +180,37 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.2-06",
-              "q": "How do the objective lens and eyepiece each contribute to a microscope image?",
-              "a": "The objective forms an enlarged image of the specimen; the eyepiece magnifies that image further.",
-              "aliases": [],
-              "explain": "The objective is near the specimen. The eyepiece is the lens the observer looks through."
+              "q": "In a light microscope, which lens magnifies the image made by the objective lens?",
+              "a": "Eyepiece lens",
+              "aliases": [
+                "Eyepiece",
+                "Ocular lens",
+                "Eye piece",
+                "Eye piece lens"
+              ],
+              "explain": "The objective forms an enlarged image of the specimen; the eyepiece magnifies that image further. The objective is near the specimen. The eyepiece is the lens the observer looks through."
             },
             {
               "id": "1.1.2-07",
-              "q": "A specimen is nearly sharp after selecting a higher-power objective. Which focus control is suitable, and why?",
-              "a": "Fine focus: it makes small adjustments to sharpen the image without a large movement towards the slide.",
-              "aliases": [],
-              "explain": "Coarse focus makes larger adjustments. At higher power, fine focus helps reduce the risk of the objective contacting the slide."
+              "q": "A specimen is nearly in focus under a high-power objective. Which focus control should be used?",
+              "a": "Fine focus",
+              "aliases": [
+                "Fine focus knob",
+                "Fine focusing knob",
+                "Fine focus control",
+                "Fine adjustment",
+                "Fine adjustment knob"
+              ],
+              "explain": "Fine focus: it makes small adjustments to sharpen the image without a large movement towards the slide. Coarse focus makes larger adjustments. At higher power, fine focus helps reduce the risk of the objective contacting the slide."
             },
             {
               "id": "1.1.2-08",
-              "q": "Why begin with a low-power objective when searching for cells on a slide?",
-              "a": "It usually gives a wider field of view, making the cells easier to locate and centre.",
-              "aliases": [],
-              "explain": "A higher-power view covers a smaller area. Start by finding the specimen before looking at it in greater detail."
+              "q": "A low-power objective makes cells easier to find. What name is given to the circular area you can see?",
+              "a": "Field of view",
+              "aliases": [
+                "Field of vision"
+              ],
+              "explain": "It usually gives a wider field of view, making the cells easier to locate and centre. A higher-power view covers a smaller area. Start by finding the specimen before looking at it in greater detail."
             },
             {
               "id": "1.1.2-09",
@@ -237,38 +270,53 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.3-05",
-              "q": "A cell makes new membranes and exports enzymes. How do smooth and rough ER contribute differently?",
-              "a": "Smooth ER makes lipids for membranes. Ribosomes on rough ER make proteins such as enzymes for secretion.",
-              "aliases": [],
-              "explain": "Both are connected membrane networks. Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
+              "q": "Which organelle makes lipids for new membranes?",
+              "a": "Smooth endoplasmic reticulum",
+              "aliases": [
+                "Smooth ER",
+                "SER"
+              ],
+              "explain": "Smooth ER makes lipids for membranes. Ribosomes on rough ER make proteins such as enzymes for secretion. Both are connected membrane networks. Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
             },
             {
               "id": "1.1.3-06",
-              "q": "How do folds of the mitochondrial inner membrane support ATP production?",
-              "a": "Cristae provide a large surface area for aerobic ATP production.",
-              "aliases": [],
-              "explain": "The folds increase the area of the inner membrane. Aerobic respiration transfers energy to ATP; it does not create energy."
+              "q": "What are the folds of the mitochondrial inner membrane called?",
+              "a": "Cristae",
+              "aliases": [
+                "Crista"
+              ],
+              "explain": "Cristae provide a large surface area for aerobic ATP production. The folds increase the area of the inner membrane. Aerobic respiration transfers energy to ATP; it does not create energy."
             },
             {
               "id": "1.1.3-07",
-              "q": "How can a change in nuclear gene expression affect mitochondria?",
-              "a": "Many mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported into mitochondria.",
-              "aliases": [],
-              "explain": "Mitochondrial DNA encodes only a small fraction of mitochondrial proteins, so unchanged mitochondrial DNA does not guarantee unchanged function."
+              "q": "Many mitochondrial proteins are coded for in the nucleus. On which structures in the cytoplasm are they made?",
+              "a": "Ribosomes",
+              "aliases": [
+                "Ribosome",
+                "Cytoplasmic ribosomes",
+                "Free ribosomes"
+              ],
+              "explain": "Many mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported into mitochondria. Mitochondrial DNA encodes only a small fraction of mitochondrial proteins, so unchanged mitochondrial DNA does not guarantee unchanged function."
             },
             {
               "id": "1.1.3-08",
-              "q": "How do Golgi apparatus and lysosomes work together in intracellular digestion?",
-              "a": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material.",
-              "aliases": [],
-              "explain": "The Golgi sorts the enzymes; the lysosome provides the acidic compartment in which they act."
+              "q": "Which organelle contains hydrolytic enzymes that break down material inside a cell?",
+              "a": "Lysosome",
+              "aliases": [
+                "Lysosomes"
+              ],
+              "explain": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material. The Golgi sorts the enzymes; the lysosome provides the acidic compartment in which they act."
             },
             {
               "id": "1.1.3-09",
-              "q": "A cell exports a protein. Vesicle transport needs ATP. If ATP supply falls, what could happen to secretion, even if the protein is still made?",
-              "a": "Vesicle transport may slow, so less protein reaches the cell surface for release.",
-              "aliases": [],
-              "explain": "A fall in ATP can affect an energy-requiring step after synthesis. Making a protein and releasing it are different processes."
+              "q": "A cell exports a protein. What name is given to the small membrane sacs that carry it to the cell surface?",
+              "a": "Vesicles",
+              "aliases": [
+                "Vesicle",
+                "Secretory vesicles",
+                "Secretory vesicle"
+              ],
+              "explain": "Vesicle transport may slow, so less protein reaches the cell surface for release. A fall in ATP can affect an energy-requiring step after synthesis. Making a protein and releasing it are different processes."
             }
           ],
           "scenario": {
@@ -296,10 +344,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.4-02",
-              "q": "Passive transport down a gradient through membrane proteins",
+              "q": "What is passive transport down a concentration gradient through membrane proteins called?",
               "a": "Facilitated diffusion",
               "aliases": [],
-              "explain": ""
+              "explain": "Facilitated diffusion."
             },
             {
               "id": "1.1.4-03",
@@ -373,45 +421,59 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.5-05",
-              "q": "Which DNA bases pair with each other?",
-              "a": "Adenine pairs with thymine; cytosine pairs with guanine.",
-              "aliases": ["A with T and C with G"],
-              "explain": "The complementary pairs are A–T and C–G. State both pairs; do not pair a base with itself."
+              "q": "In DNA, which base pairs with adenine?",
+              "a": "Thymine",
+              "aliases": [
+                "T"
+              ],
+              "explain": "Adenine pairs with thymine; cytosine pairs with guanine. The complementary pairs are A–T and C–G. State both pairs; do not pair a base with itself."
             },
             {
               "id": "1.1.5-06",
-              "q": "What three components make up a DNA nucleotide?",
-              "a": "A deoxyribose sugar, a phosphate group and a base.",
-              "aliases": ["Deoxyribose phosphate base"],
-              "explain": "The sugar and phosphate contribute to the backbone; each nucleotide also carries one of the four DNA bases."
+              "q": "Name the sugar in a DNA nucleotide.",
+              "a": "Deoxyribose",
+              "aliases": [
+                "Deoxyribose sugar"
+              ],
+              "explain": "A deoxyribose sugar, a phosphate group and a base. The sugar and phosphate contribute to the backbone; each nucleotide also carries one of the four DNA bases."
             },
             {
               "id": "1.1.5-07",
-              "q": "Why does the order of bases on one DNA strand determine the bases opposite it?",
-              "a": "Each base has a complementary partner: A pairs with T and C pairs with G.",
-              "aliases": [],
-              "explain": "The pairing rule selects the partner at each position, rather than allowing any base to pair with any other."
+              "q": "A pairs with T, and C pairs with G. What name is given to this rule of base pairing?",
+              "a": "Complementary base pairing",
+              "aliases": [
+                "Complementary pairing"
+              ],
+              "explain": "Each base has a complementary partner: A pairs with T and C pairs with G. The pairing rule selects the partner at each position, rather than allowing any base to pair with any other."
             },
             {
               "id": "1.1.5-08",
-              "q": "How does complementary base pairing help genetic information pass to new cells?",
-              "a": "Each original strand acts as a template for a new complementary strand, helping copy the DNA before cell division.",
-              "aliases": [],
-              "explain": "A–T and C–G pairing determines the new strand's sequence. Each copied DNA molecule contains one original and one new strand."
+              "q": "When DNA is copied, each original strand acts as what for the new strand?",
+              "a": "Template",
+              "aliases": [
+                "A template",
+                "Template strand"
+              ],
+              "explain": "Each original strand acts as a template for a new complementary strand, helping copy the DNA before cell division. A–T and C–G pairing determines the new strand's sequence. Each copied DNA molecule contains one original and one new strand."
             },
             {
               "id": "1.1.5-09",
-              "q": "Distinguish a gene from a genome.",
-              "a": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA.",
-              "aliases": [],
-              "explain": "A genome includes genes and other DNA. A gene is part of the genome, not a separate complete set of DNA."
+              "q": "What is the name for the complete set of an organism's DNA?",
+              "a": "Genome",
+              "aliases": [
+                "The genome"
+              ],
+              "explain": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA. A genome includes genes and other DNA. A gene is part of the genome, not a separate complete set of DNA."
             },
             {
               "id": "1.1.5-10",
-              "q": "Give one benefit of the Human Genome Project for research or healthcare.",
-              "a": "Its reference sequence helps researchers investigate genes associated with conditions, which can support the development of tests or treatments.",
-              "aliases": [],
-              "explain": "Credit another relevant use of the reference sequence, such as comparing DNA sequences in research. It does not make everyone's DNA identical or guarantee a treatment."
+              "q": "Which international project produced a reference sequence of human DNA?",
+              "a": "Human Genome Project",
+              "aliases": [
+                "The Human Genome Project",
+                "HGP"
+              ],
+              "explain": "Its reference sequence helps researchers investigate genes associated with conditions, which can support the development of tests or treatments. Credit another relevant use of the reference sequence, such as comparing DNA sequences in research. It does not make everyone's DNA identical or guarantee a treatment."
             },
             {
               "id": "1.1.5-11",
@@ -468,6 +530,13 @@ window.KeystoneHumanData={
                 "Nervous"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.2.1-05",
+              "q": "Define a tissue.",
+              "a": "A group of similar cells working together to carry out a particular function.",
+              "aliases": [],
+              "explain": "Not accepted: a group of organs, or cells with no shared function."
             }
           ],
           "scenario": {
@@ -488,12 +557,14 @@ window.KeystoneHumanData={
           "cards": [
             {
               "id": "1.2.2-01",
-              "q": "Thin epithelial tissue suitable for rapid diffusion",
+              "q": "Which epithelium is a thin layer of flat cells, suited to rapid diffusion?",
               "a": "Squamous epithelium",
               "aliases": [
-                "Simple squamous epithelium"
+                "Simple squamous epithelium",
+                "Squamous",
+                "Simple squamous"
               ],
-              "explain": "Squamous describes flattened cells. A simple squamous epithelium has one layer; some squamous epithelia have several layers."
+              "explain": "Squamous epithelium. Squamous describes flattened cells. A simple squamous epithelium has one layer; some squamous epithelia have several layers."
             },
             {
               "id": "1.2.2-02",
@@ -527,10 +598,13 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.2-06",
-              "q": "Where is the basement membrane in relation to an epithelium and its underlying connective tissue?",
-              "a": "Between the basal surface of the epithelium and the connective tissue",
-              "aliases": ["Between the epithelium and connective tissue"],
-              "explain": "The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
+              "q": "Which tissue lies beneath the basement membrane of an epithelium?",
+              "a": "Connective tissue",
+              "aliases": [
+                "Connective",
+                "Underlying connective tissue"
+              ],
+              "explain": "Between the basal surface of the epithelium and the connective tissue. The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
             },
             {
               "id": "1.2.2-07",
@@ -541,17 +615,32 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.2-08",
-              "q": "Name one site where simple cuboidal epithelial cells contribute to absorption or secretion.",
-              "a": "Kidney tubules, such as the proximal tubule",
-              "aliases": ["Kidney tubules", "Kidney tubule", "Renal tubules", "Renal tubule", "Proximal tubule", "Proximal renal tubule", "Small gland ducts", "Small ducts of glands", "Thyroid follicles", "Thyroid follicle"],
-              "explain": "Some cuboidal cells in kidney tubules absorb and secrete substances. Other valid sites can include small gland ducts and thyroid follicles; shape alone does not establish the exact function of a cell."
+              "q": "Name one part of the body where simple cuboidal epithelium absorbs or secretes substances.",
+              "a": "Kidney tubules",
+              "aliases": [
+                "Kidney tubule",
+                "Nephron",
+                "Proximal tubule",
+                "Proximal convoluted tubule",
+                "Kidney",
+                "Salivary glands",
+                "Salivary gland",
+                "Thyroid gland",
+                "Thyroid",
+                "Sweat glands",
+                "Pancreatic ducts"
+              ],
+              "explain": "Kidney tubules, such as the proximal tubule. Some cuboidal cells in kidney tubules absorb and secrete substances. Other valid sites can include small gland ducts and thyroid follicles; shape alone does not establish the exact function of a cell."
             },
             {
               "id": "1.2.2-09",
-              "q": "Describe the arrangement and shape of cells in simple cuboidal epithelium as seen in a section.",
-              "a": "One layer of cells that are roughly as tall as they are wide",
-              "aliases": ["A single layer of roughly cube-shaped cells"],
-              "explain": "Simple refers to the number of layers. Cuboidal describes the approximate cell shape; the appearance can vary with the plane of section."
+              "q": "Which tissue is a single layer of cells that are about as tall as they are wide?",
+              "a": "Simple cuboidal epithelium",
+              "aliases": [
+                "Cuboidal epithelium",
+                "Simple cuboidal"
+              ],
+              "explain": "One layer of cells that are roughly as tall as they are wide. Simple refers to the number of layers. Cuboidal describes the approximate cell shape; the appearance can vary with the plane of section."
             }
           ],
           "scenario": {
@@ -579,10 +668,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-02",
-              "q": "Term for maintaining cells or tissues outside the body under laboratory conditions",
+              "q": "Which Latin term describes cells maintained outside the body in laboratory conditions?",
               "a": "In vitro",
               "aliases": [],
-              "explain": ""
+              "explain": "In vitro."
             },
             {
               "id": "1.2.3-03",
@@ -596,40 +685,52 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-04",
-              "q": "A benefit of human tissue cultures for drug research",
-              "a": "They provide human-relevant test material",
+              "q": "Using human tissue cultures in drug research can reduce the use of what?",
+              "a": "Animals",
               "aliases": [
-                "Reduced animal use"
+                "Animal testing",
+                "Animal use",
+                "Animal models",
+                "Animal experiments"
               ],
-              "explain": "Human cells can provide relevant evidence about cell responses and may reduce animal use. They do not reproduce all whole-body effects."
+              "explain": "They provide human-relevant test material. Human cells can provide relevant evidence about cell responses and may reduce animal use. They do not reproduce all whole-body effects."
             },
             {
               "id": "1.2.3-05",
-              "q": "How can a primary human cell culture be started from a tissue sample?",
-              "a": "Place small tissue pieces or cells separated from the sample in a suitable vessel with nutrient medium.",
-              "aliases": [],
-              "explain": "Conditions depend on the cell type. A primary culture starts from material obtained from a tissue; not every cell type divides readily."
+              "q": "A culture is started with cells taken directly from a tissue sample. What type of culture is this?",
+              "a": "Primary cell culture",
+              "aliases": [
+                "Primary culture"
+              ],
+              "explain": "Place small tissue pieces or cells separated from the sample in a suitable vessel with nutrient medium. Conditions depend on the cell type. A primary culture starts from material obtained from a tissue; not every cell type divides readily."
             },
             {
               "id": "1.2.3-06",
-              "q": "Why is culture medium replaced when maintaining suitable cells in vitro?",
-              "a": "Fresh medium replenishes nutrients and helps remove accumulated waste products.",
-              "aliases": [],
-              "explain": "Cells use materials from their surroundings and release waste. Replacement needs to suit the cell type and the culture."
+              "q": "What is the liquid that supplies nutrients to cells in culture called?",
+              "a": "Culture medium",
+              "aliases": [
+                "Medium",
+                "Nutrient medium",
+                "Growth medium",
+                "Culture media"
+              ],
+              "explain": "Fresh medium replenishes nutrients and helps remove accumulated waste products. Cells use materials from their surroundings and release waste. Replacement needs to suit the cell type and the culture."
             },
             {
               "id": "1.2.3-07",
-              "q": "Why is aseptic handling important when maintaining a human tissue culture?",
-              "a": "It reduces contamination by unwanted microorganisms that could damage the culture or affect results.",
-              "aliases": [],
-              "explain": "Aseptic handling reduces the chance of contamination; it does not prove a culture is contamination-free."
+              "q": "If unwanted microorganisms get into a tissue culture, what word describes the culture?",
+              "a": "Contaminated",
+              "aliases": [
+                "Contamination"
+              ],
+              "explain": "It reduces contamination by unwanted microorganisms that could damage the culture or affect results. Aseptic handling reduces the chance of contamination; it does not prove a culture is contamination-free."
             },
             {
               "id": "1.2.3-08",
-              "q": "Name two environmental conditions that must be suitable for a human cell culture.",
-              "a": "Temperature and pH",
-              "aliases": ["pH and temperature"],
-              "explain": "Cells need appropriate conditions for their type. Depending on the culture, suitable oxygen or carbon dioxide levels and nutrient supply are also valid examples."
+              "q": "Besides temperature, which measure of acidity must be suitable for a human cell culture?",
+              "a": "pH",
+              "aliases": [],
+              "explain": "Temperature and pH. Cells need appropriate conditions for their type. Depending on the culture, suitable oxygen or carbon dioxide levels and nutrient supply are also valid examples."
             },
             {
               "id": "1.2.3-09",
@@ -640,10 +741,17 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-10",
-              "q": "Besides being three-dimensional, what feature helps distinguish an organoid from an arbitrary clump of cells?",
-              "a": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ.",
-              "aliases": [],
-              "explain": "Three-dimensional shape alone does not establish that a model reproduces organised tissue features. Organoids vary."
+              "q": "Cells in an organoid arrange themselves into structures. What is this ability called?",
+              "a": "Self-organisation",
+              "aliases": [
+                "Self organisation",
+                "Self-organise",
+                "Self organise",
+                "Self-organising",
+                "Self-organization",
+                "Self organization"
+              ],
+              "explain": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ. Three-dimensional shape alone does not establish that a model reproduces organised tissue features. Organoids vary."
             },
             {
               "id": "1.2.3-11",
@@ -654,10 +762,16 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-12",
-              "q": "Why might cells that can multiply in culture be moved to a fresh vessel?",
-              "a": "To provide more space and suitable fresh medium for continued growth.",
-              "aliases": [],
-              "explain": "This transfer is called subculturing or passaging. It applies to cells that can multiply under the chosen conditions, not to every cell type."
+              "q": "Cells are moved to a fresh vessel so that they have space to keep growing. What is this called?",
+              "a": "Subculturing",
+              "aliases": [
+                "Subculture",
+                "Sub-culturing",
+                "Passaging",
+                "Passage",
+                "Cell passaging"
+              ],
+              "explain": "To provide more space and suitable fresh medium for continued growth. This transfer is called subculturing or passaging. It applies to cells that can multiply under the chosen conditions, not to every cell type."
             },
             {
               "id": "1.2.3-13",
@@ -719,20 +833,23 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.1-03",
-              "q": "Profession that investigates the functions of body systems",
+              "q": "Which professional investigates how the systems of the body function?",
               "a": "Physiologist",
-              "aliases": [],
-              "explain": ""
+              "aliases": [
+                "A physiologist"
+              ],
+              "explain": "Physiologist."
             },
             {
               "id": "2.1.1-04",
-              "q": "Why repeat a physiological measurement under standard conditions?",
-              "a": "To improve comparability",
+              "q": "Measurements are taken under standard conditions so that repeat results can be fairly what?",
+              "a": "Compared",
               "aliases": [
-                "To control variables",
-                "To improve reliability"
+                "Comparable",
+                "Compare",
+                "Comparison"
               ],
-              "explain": ""
+              "explain": "To improve comparability."
             },
             {
               "id": "2.1.1-05",
@@ -743,17 +860,23 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.1-06",
-              "q": "How could an exercise physiologist contribute to a general wellbeing clinic?",
-              "a": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity.",
-              "aliases": [],
-              "explain": "For example, they might measure a response to exercise or review changes over time. The aim is suitable support for that person, not a claim that one exercise plan fits everyone."
+              "q": "Which professional assesses a person's response to activity to help plan suitable exercise?",
+              "a": "Exercise physiologist",
+              "aliases": [
+                "An exercise physiologist"
+              ],
+              "explain": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity. For example, they might measure a response to exercise or review changes over time. The aim is suitable support for that person, not a claim that one exercise plan fits everyone."
             },
             {
               "id": "2.1.1-07",
-              "q": "How might a sports physiologist use measurements to support training?",
-              "a": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach.",
-              "aliases": [],
-              "explain": "Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
+              "q": "Which professional compares an athlete's response to a standard activity over time to guide training?",
+              "a": "Sports physiologist",
+              "aliases": [
+                "Sport physiologist",
+                "Sports and exercise physiologist",
+                "Exercise physiologist"
+              ],
+              "explain": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach. Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
             },
             {
               "id": "2.1.1-08",
@@ -811,10 +934,12 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.2-04",
-              "q": "Organ with both endocrine and exocrine functions",
+              "q": "Which organ releases insulin into the blood and digestive enzymes into a duct?",
               "a": "Pancreas",
-              "aliases": [],
-              "explain": ""
+              "aliases": [
+                "The pancreas"
+              ],
+              "explain": "Pancreas."
             },
             {
               "id": "2.1.2-05",
@@ -825,17 +950,25 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.2-06",
-              "q": "What does the AV node do before the signal reaches the ventricles?",
-              "a": "It briefly delays conduction, helping the atria contract before the ventricles.",
-              "aliases": [],
-              "explain": "The AV node conducts an electrical signal. It is not an atrioventricular valve."
+              "q": "Which structure briefly delays the electrical signal before it reaches the ventricles?",
+              "a": "AV node",
+              "aliases": [
+                "AVN",
+                "Atrioventricular node",
+                "Atrio-ventricular node"
+              ],
+              "explain": "It briefly delays conduction, helping the atria contract before the ventricles. The AV node conducts an electrical signal. It is not an atrioventricular valve."
             },
             {
               "id": "2.1.2-07",
-              "q": "Name the conducting pathway from the AV node into ventricular muscle.",
-              "a": "Bundle of His, then Purkinje fibres",
-              "aliases": ["Bundle of His and Purkinje fibres", "AV bundle and Purkinje fibres", "Bundle of His and Purkyne fibres"],
-              "explain": "These specialised fibres distribute electrical activity to the ventricles; they are not blood vessels."
+              "q": "Which bundle carries the electrical signal from the AV node down the septum?",
+              "a": "Bundle of His",
+              "aliases": [
+                "His bundle",
+                "AV bundle",
+                "Atrioventricular bundle"
+              ],
+              "explain": "Bundle of His, then Purkinje fibres. These specialised fibres distribute electrical activity to the ventricles; they are not blood vessels."
             },
             {
               "id": "2.1.2-08",
@@ -846,17 +979,25 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.2-09",
-              "q": "Compare sympathetic and parasympathetic effects on heart rate.",
-              "a": "Sympathetic activity tends to increase heart rate; parasympathetic activity tends to decrease it.",
-              "aliases": [],
-              "explain": "These autonomic signals adjust the rate of the heart's own pacemaker."
+              "q": "Which branch of the autonomic nervous system tends to slow the heart rate?",
+              "a": "Parasympathetic",
+              "aliases": [
+                "Parasympathetic nervous system",
+                "Parasympathetic system",
+                "Parasympathetic branch"
+              ],
+              "explain": "Sympathetic activity tends to increase heart rate; parasympathetic activity tends to decrease it. These autonomic signals adjust the rate of the heart's own pacemaker."
             },
             {
               "id": "2.1.2-10",
-              "q": "The atria receive an electrical signal, but it cannot travel through the bundle of His. Explain how atrial and ventricular activation may differ.",
-              "a": "The atria can still be activated, but their usual signal cannot reach the ventricular fibres through that pathway; normal ventricular timing may be disrupted.",
-              "aliases": [],
-              "explain": "Atria can still receive the original signal. Other pacemaker activity or a different route may activate ventricles, so the observation alone does not prove they stop."
+              "q": "Which fibres spread the electrical signal through the walls of the ventricles?",
+              "a": "Purkinje fibres",
+              "aliases": [
+                "Purkyne fibres",
+                "Purkinje fibers",
+                "Purkyne tissue"
+              ],
+              "explain": "The atria can still be activated, but their usual signal cannot reach the ventricular fibres through that pathway; normal ventricular timing may be disrupted. Atria can still receive the original signal. Other pacemaker activity or a different route may activate ventricles, so the observation alone does not prove they stop."
             }
           ],
           "scenario": {
@@ -891,13 +1032,15 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.3-03",
-              "q": "Scanning method used to assess bone mineral density",
+              "q": "Which X-ray scan measures bone mineral density?",
               "a": "DEXA",
               "aliases": [
-                "Dual-energy X-ray absorptiometry",
-                "DXA"
+                "DXA",
+                "DEXA scan",
+                "DXA scan",
+                "Dual-energy X-ray absorptiometry"
               ],
-              "explain": ""
+              "explain": "DEXA."
             },
             {
               "id": "2.1.3-04",
@@ -943,21 +1086,21 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.1.4-03",
-              "q": "One major limitation of mechanical organ support",
-              "a": "Risk of infection or thrombosis",
+              "q": "One risk of mechanical organ support is a blood clot forming inside a vessel. What is the medical term for this?",
+              "a": "Thrombosis",
               "aliases": [
-                "Infection",
-                "Blood clots",
-                "Mechanical failure"
+                "Thrombus"
               ],
-              "explain": ""
+              "explain": "Risk of infection or thrombosis."
             },
             {
               "id": "2.1.4-04",
-              "q": "Surgery repairing a native organ rather than replacing it",
+              "q": "What is surgery that repairs a person's own organ, rather than replacing it, called?",
               "a": "Corrective surgery",
-              "aliases": [],
-              "explain": ""
+              "aliases": [
+                "Corrective"
+              ],
+              "explain": "Corrective surgery."
             }
           ],
           "scenario": {
@@ -1005,10 +1148,20 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.2.1-04",
-              "q": "System coordinating movements through muscles and skeleton",
+              "q": "Which single name is given to the organ system made of the muscles and skeleton?",
               "a": "Musculoskeletal system",
+              "aliases": [
+                "Musculoskeletal",
+                "Musculo-skeletal system"
+              ],
+              "explain": "Musculoskeletal system."
+            },
+            {
+              "id": "2.2.1-05",
+              "q": "Define an organ system.",
+              "a": "A group of organs working together to carry out a particular function.",
               "aliases": [],
-              "explain": ""
+              "explain": "Not accepted: a group of cells or tissues, or a single organ."
             }
           ],
           "scenario": {
@@ -1092,12 +1245,15 @@ window.KeystoneHumanData={
             },
             {
               "id": "2.2.3-03",
-              "q": "Test measuring maximal forced expiratory airflow",
+              "q": "What is the maximum rate at which a person can force air out of the lungs called?",
               "a": "Peak expiratory flow",
               "aliases": [
-                "Peak flow"
+                "Peak flow",
+                "PEF",
+                "PEFR",
+                "Peak expiratory flow rate"
               ],
-              "explain": ""
+              "explain": "Peak expiratory flow."
             },
             {
               "id": "2.2.3-04",
@@ -1142,13 +1298,13 @@ window.KeystoneHumanData={
             },
             {
               "id": "3.1.1-02",
-              "q": "Hormone that increases water reabsorption by kidneys",
+              "q": "Which hormone increases water reabsorption by the kidneys?",
               "a": "ADH",
               "aliases": [
                 "Antidiuretic hormone",
                 "Vasopressin"
               ],
-              "explain": ""
+              "explain": "ADH."
             },
             {
               "id": "3.1.1-03",
@@ -1165,6 +1321,13 @@ window.KeystoneHumanData={
               "a": "Negative feedback",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "3.1.1-05",
+              "q": "Define homeostasis.",
+              "a": "The maintenance of a relatively constant internal environment, despite changes inside or outside the body.",
+              "aliases": [],
+              "explain": "Not accepted: ‘keeping the body exactly the same’, naming only temperature, or ‘responding to changes’ without keeping conditions constant."
             }
           ],
           "scenario": {
@@ -1208,13 +1371,14 @@ window.KeystoneHumanData={
             },
             {
               "id": "3.1.2-04",
-              "q": "Purpose of fasting before an oral glucose tolerance test",
-              "a": "To standardise baseline glucose",
+              "q": "Before an oral glucose tolerance test, what must a person do so that their starting glucose level is a fair baseline?",
+              "a": "Fast",
               "aliases": [
-                "To establish a standard baseline",
-                "To reduce effects of recent food intake"
+                "Fasting",
+                "Not eat",
+                "Stop eating"
               ],
-              "explain": ""
+              "explain": "To standardise baseline glucose."
             }
           ],
           "scenario": {
@@ -1286,10 +1450,12 @@ window.KeystoneHumanData={
           "cards": [
             {
               "id": "3.2.2-01",
-              "q": "Brain region important in coordinating movement",
+              "q": "Which region at the back of the brain is important in coordinating movement?",
               "a": "Cerebellum",
-              "aliases": [],
-              "explain": ""
+              "aliases": [
+                "The cerebellum"
+              ],
+              "explain": "Cerebellum."
             },
             {
               "id": "3.2.2-02",
@@ -1380,28 +1546,30 @@ window.KeystoneHumanData={
           "cards": [
             {
               "id": "3.3.2-01",
-              "q": "Pituitary hormone associated with ovulation",
+              "q": "Which pituitary hormone surges to trigger ovulation?",
               "a": "Luteinising hormone",
               "aliases": [
-                "LH"
+                "LH",
+                "Luteinizing hormone"
               ],
-              "explain": ""
+              "explain": "Luteinising hormone."
             },
             {
               "id": "3.3.2-02",
-              "q": "Pituitary hormone supporting ovarian follicle development",
+              "q": "Which pituitary hormone stimulates ovarian follicles to develop?",
               "a": "Follicle-stimulating hormone",
               "aliases": [
-                "FSH"
+                "FSH",
+                "Follicle stimulating hormone"
               ],
-              "explain": ""
+              "explain": "Follicle-stimulating hormone."
             },
             {
               "id": "3.3.2-03",
-              "q": "Hormone important in maintaining the uterine lining during pregnancy",
+              "q": "Which hormone is important for maintaining the uterine lining during pregnancy?",
               "a": "Progesterone",
               "aliases": [],
-              "explain": ""
+              "explain": "Progesterone."
             },
             {
               "id": "3.3.2-04",
@@ -1445,22 +1613,24 @@ window.KeystoneHumanData={
             },
             {
               "id": "3.3.3-03",
-              "q": "Therapy sometimes used to relieve menopausal symptoms",
+              "q": "Which therapy, supplying oestrogen, can relieve menopausal symptoms?",
               "a": "Hormone replacement therapy",
               "aliases": [
                 "HRT",
                 "Menopausal hormone therapy"
               ],
-              "explain": ""
+              "explain": "Hormone replacement therapy."
             },
             {
               "id": "3.3.3-04",
-              "q": "One factor that increases with maternal age and can affect pregnancy outcomes",
-              "a": "Risk of chromosomal abnormalities",
+              "q": "Down's syndrome becomes more likely with maternal age. Which general type of abnormality is it?",
+              "a": "Chromosomal",
               "aliases": [
-                "Chromosomal abnormality risk"
+                "Chromosome",
+                "Chromosomal abnormality",
+                "Chromosome abnormality"
               ],
-              "explain": ""
+              "explain": "Risk of chromosomal abnormalities."
             }
           ],
           "scenario": {
@@ -1570,38 +1740,53 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.2-05",
-              "q": "Give one role of fungal cytoplasm and explain how cell contents help maintain shape.",
-              "a": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape.",
-              "aliases": [],
-              "explain": "Reactions and support are distinct roles. Cell contents act together with the wall; cytoplasm alone does not determine shape."
+              "q": "What name is given to the pressure of water in a cell pushing against its cell wall?",
+              "a": "Turgor pressure",
+              "aliases": [
+                "Turgor",
+                "Turgidity"
+              ],
+              "explain": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape. Reactions and support are distinct roles. Cell contents act together with the wall; cytoplasm alone does not determine shape."
             },
             {
               "id": "4.1.2-06",
-              "q": "Give two functions of the chitin-containing fungal cell wall.",
-              "a": "It helps support the cell's shape and protects it.",
-              "aliases": [],
-              "explain": "The wall contains chitin as well as other components; it is outside the cell membrane."
+              "q": "Which structure around a fungal cell contains chitin and gives support and protection?",
+              "a": "Cell wall",
+              "aliases": [
+                "The cell wall",
+                "Fungal cell wall"
+              ],
+              "explain": "It helps support the cell's shape and protects it. The wall contains chitin as well as other components; it is outside the cell membrane."
             },
             {
               "id": "4.1.2-07",
-              "q": "What is a fungal septum, and what can pass through its pore?",
-              "a": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore.",
-              "aliases": [],
-              "explain": "Septa and their pores vary between fungi; a septum is not an entire hyphal branch."
+              "q": "What is the cross-wall in a fungal hypha called?",
+              "a": "Septum",
+              "aliases": [
+                "Septa",
+                "A septum"
+              ],
+              "explain": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore. Septa and their pores vary between fungi; a septum is not an entire hyphal branch."
             },
             {
               "id": "4.1.2-08",
-              "q": "How can closing a septal pore help when a hyphal compartment is damaged?",
-              "a": "It can help isolate the damaged compartment from its neighbours.",
-              "aliases": [],
-              "explain": "This can limit spread of damage, while also limiting movement through that pore."
+              "q": "What is the opening in a fungal septum, which can close if a compartment is damaged, called?",
+              "a": "Septal pore",
+              "aliases": [
+                "Pore",
+                "Septum pore"
+              ],
+              "explain": "It can help isolate the damaged compartment from its neighbours. This can limit spread of damage, while also limiting movement through that pore."
             },
             {
               "id": "4.1.2-09",
-              "q": "What are two roles of fungal spores?",
-              "a": "Reproduction and dispersal",
-              "aliases": ["Dispersal and reproduction", "Reproduction and spread"],
-              "explain": "Spores can help a fungus reproduce and spread; detailed spore formation is not required here."
+              "q": "Which structures do fungi release to reproduce and spread to new places?",
+              "a": "Spores",
+              "aliases": [
+                "Spore",
+                "Fungal spores"
+              ],
+              "explain": "Reproduction and dispersal. Spores can help a fungus reproduce and spread; detailed spore formation is not required here."
             },
             {
               "id": "4.1.2-10",
@@ -1612,10 +1797,12 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.2-11",
-              "q": "How do ectoparasitic and endoparasitic lifestyles differ?",
-              "a": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host.",
-              "aliases": [],
-              "explain": "Both obtain resources from a living host; the terms distinguish position."
+              "q": "What word describes a parasite that lives on the outside of its host?",
+              "a": "Ectoparasite",
+              "aliases": [
+                "Ectoparasitic"
+              ],
+              "explain": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host. Both obtain resources from a living host; the terms distinguish position."
             },
             {
               "id": "4.1.2-12",
@@ -1633,10 +1820,12 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.2-14",
-              "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
-              "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
-              "aliases": [],
-              "explain": "Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
+              "q": "What word describes a parasite that lives inside its host?",
+              "a": "Endoparasite",
+              "aliases": [
+                "Endoparasitic"
+              ],
+              "explain": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material. Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
             }
           ],
           "scenario": {
@@ -1671,13 +1860,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.3-03",
-              "q": "One major limitation of environmental bacterial sampling",
-              "a": "Risk of contamination",
-              "aliases": [
-                "Sampling bias",
-                "Contamination risk"
-              ],
-              "explain": ""
+              "q": "An environmental bacteria sample picks up unwanted microbes from elsewhere. What is this problem called?",
+              "a": "Contamination",
+              "aliases": [],
+              "explain": "Risk of contamination."
             },
             {
               "id": "4.1.3-04",
@@ -1779,41 +1965,64 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.5-04",
-              "q": "Why do viruses rely on host cells for reproduction?",
-              "a": "They lack independent protein synthesis machinery",
+              "q": "A virus must get inside what in order to reproduce?",
+              "a": "Host cell",
               "aliases": [
-                "They lack ribosomes",
-                "They require host machinery"
+                "A host cell",
+                "Cell",
+                "A cell",
+                "Living cell",
+                "Host cells"
               ],
-              "explain": ""
+              "explain": "They lack independent protein synthesis machinery."
             },
             {
               "id": "4.1.5-05",
-              "q": "How do the sizes of most viruses compare with bacteria?",
-              "a": "Most viruses are smaller than bacteria, although the size ranges can overlap.",
-              "aliases": [],
-              "explain": "Do not assume that every virus is smaller than every bacterium; use the measurements given for particular examples."
+              "q": "Compared with bacteria, how would you describe the size of most viruses?",
+              "a": "Smaller",
+              "aliases": [
+                "Much smaller",
+                "Smaller than bacteria"
+              ],
+              "explain": "Most viruses are smaller than bacteria, although the size ranges can overlap. Do not assume that every virus is smaller than every bacterium; use the measurements given for particular examples."
             },
             {
               "id": "4.1.5-06",
-              "q": "How can glycoprotein spikes help some viruses infect a host cell?",
-              "a": "They can bind suitable molecules on the host-cell surface, helping the virus attach.",
-              "aliases": [],
-              "explain": "Attachment depends on compatible viral and host features. Not every virus has the same envelope or spikes."
+              "q": "Which structures on the outside of some viruses bind to molecules on a host cell?",
+              "a": "Glycoprotein spikes",
+              "aliases": [
+                "Glycoproteins",
+                "Glycoprotein",
+                "Spikes",
+                "Attachment proteins",
+                "Glycoprotein spike"
+              ],
+              "explain": "They can bind suitable molecules on the host-cell surface, helping the virus attach. Attachment depends on compatible viral and host features. Not every virus has the same envelope or spikes."
             },
             {
               "id": "4.1.5-07",
-              "q": "In a tailed bacteriophage, how do tail structures help infection?",
-              "a": "They can attach to a suitable bacterial cell and help deliver the viral genome into it.",
-              "aliases": [],
-              "explain": "A bacteriophage infects bacteria. Tailed phages are one group; phages do not all have the same shape."
+              "q": "Which part of a bacteriophage can attach to a bacterium and help deliver viral DNA into it?",
+              "a": "Tail",
+              "aliases": [
+                "Tail fibres",
+                "Tail fibre",
+                "Tail structure",
+                "Tail fibers"
+              ],
+              "explain": "They can attach to a suitable bacterial cell and help deliver the viral genome into it. A bacteriophage infects bacteria. Tailed phages are one group; phages do not all have the same shape."
             },
             {
               "id": "4.1.5-08",
-              "q": "Why can viral genetic information not by itself make capsid protein in an empty test tube?",
-              "a": "Making protein also needs suitable protein-synthesis machinery, including ribosomes and materials.",
-              "aliases": [],
-              "explain": "The genome supplies information. In an infected cell, host ribosomes provide the machinery for making viral proteins."
+              "q": "Viruses use the host cell's ribosomes to make what?",
+              "a": "Proteins",
+              "aliases": [
+                "Protein",
+                "Viral proteins",
+                "Viral protein",
+                "Capsid proteins",
+                "Capsid protein"
+              ],
+              "explain": "Making protein also needs suitable protein-synthesis machinery, including ribosomes and materials. The genome supplies information. In an infected cell, host ribosomes provide the machinery for making viral proteins."
             },
             {
               "id": "4.1.5-09",
@@ -1824,10 +2033,17 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.5-10",
-              "q": "What is the role of a viral capsid?",
-              "a": "It encloses and helps protect the viral genetic material.",
-              "aliases": [],
-              "explain": "The capsid is made of protein. Some viruses also have a lipid envelope outside it."
+              "q": "A capsid surrounds and protects which part of a virus?",
+              "a": "Genetic material",
+              "aliases": [
+                "Genome",
+                "DNA",
+                "RNA",
+                "DNA or RNA",
+                "Nucleic acid",
+                "Viral genome"
+              ],
+              "explain": "It encloses and helps protect the viral genetic material. The capsid is made of protein. Some viruses also have a lipid envelope outside it."
             },
             {
               "id": "4.1.5-11",
@@ -1880,14 +2096,12 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.2-04",
-              "q": "Potential benefit of some gut bacteria",
-              "a": "Vitamin production",
+              "q": "Which type of nutrient, needed in small amounts, can some gut bacteria make for the body?",
+              "a": "Vitamins",
               "aliases": [
-                "Production of vitamins",
-                "Pathogen competition",
-                "Immune support"
+                "Vitamin"
               ],
-              "explain": ""
+              "explain": "Vitamin production."
             },
             {
               "id": "4.2-05",
@@ -1898,45 +2112,80 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.2-06",
-              "q": "How can competition by resident microbes make it harder for a pathogen to establish?",
-              "a": "Residents use space or nutrients that the pathogen could otherwise use.",
-              "aliases": [],
-              "explain": "This can limit establishment; it does not make infection impossible."
+              "q": "Resident microbes use up space and nutrients that a pathogen could use. What is this effect called?",
+              "a": "Competition",
+              "aliases": [
+                "Microbial competition",
+                "Competitive exclusion",
+                "Colonisation resistance"
+              ],
+              "explain": "Residents use space or nutrients that the pathogen could otherwise use. This can limit establishment; it does not make infection impossible."
             },
             {
               "id": "4.2-07",
-              "q": "Besides competition, how can some resident bacteria limit a susceptible pathogen?",
-              "a": "They produce substances that inhibit or kill it.",
-              "aliases": [],
-              "explain": "The microbial product acts on the pathogen; this differs from using up a shared resource."
+              "q": "Besides competing for resources, some resident bacteria release substances that do what to pathogens?",
+              "a": "Inhibit or kill them",
+              "aliases": [
+                "Kill them",
+                "Kill",
+                "Kills",
+                "Inhibit",
+                "Inhibits",
+                "Inhibit them",
+                "Inhibit growth",
+                "Stop them growing"
+              ],
+              "explain": "They produce substances that inhibit or kill it. The microbial product acts on the pathogen; this differs from using up a shared resource."
             },
             {
               "id": "4.2-08",
-              "q": "Give one way the microbiota can interact with the immune system.",
-              "a": "It can help the development or responses of the immune system.",
-              "aliases": [],
-              "explain": "Effects depend on the organisms and context; microbes do not guarantee protection from infection."
+              "q": "Which body system, which defends against pathogens, can gut bacteria help to develop?",
+              "a": "Immune system",
+              "aliases": [
+                "The immune system"
+              ],
+              "explain": "It can help the development or responses of the immune system. Effects depend on the organisms and context; microbes do not guarantee protection from infection."
             },
             {
               "id": "4.2-09",
               "q": "Name one vitamin made by some intestinal bacteria.",
-              "a": "Vitamin K; some bacteria also make B vitamins such as folate.",
-              "aliases": ["K", "Vitamin K", "Folate", "Vitamin B9", "B9"],
-              "explain": "Accept a valid example such as vitamin K or folate. Production does not imply that all dietary requirements are met."
+              "a": "Vitamin K",
+              "aliases": [
+                "K",
+                "Vitamin B",
+                "B vitamins",
+                "Folate",
+                "Folic acid",
+                "Biotin",
+                "Vitamin B12",
+                "B12"
+              ],
+              "explain": "Vitamin K; some bacteria also make B vitamins such as folate. Accept a valid example such as vitamin K or folate. Production does not imply that all dietary requirements are met."
             },
             {
               "id": "4.2-10",
-              "q": "How does faecal microbiota transplantation differ from using a probiotic product?",
-              "a": "FMT transfers a screened donor microbial community; a probiotic contains live microorganisms intended to provide a health benefit.",
-              "aliases": [],
-              "explain": "The interventions differ in their material and evidence for particular uses. Screening reduces, but does not eliminate, risk."
+              "q": "What is it called when gut microbes from a screened donor are transferred to a patient?",
+              "a": "Faecal microbiota transplantation",
+              "aliases": [
+                "FMT",
+                "Faecal transplant",
+                "Faecal microbiota transplant",
+                "Fecal microbiota transplantation",
+                "Faecal transplantation",
+                "Fecal transplant"
+              ],
+              "explain": "FMT transfers a screened donor microbial community; a probiotic contains live microorganisms intended to provide a health benefit. The interventions differ in their material and evidence for particular uses. Screening reduces, but does not eliminate, risk."
             },
             {
               "id": "4.2-11",
-              "q": "How could a probiotic food change the gut microbial community?",
-              "a": "Live microorganisms may survive and remain or grow for a time, changing the abundance or groups detected.",
-              "aliases": [],
-              "explain": "Effects vary with the product and person; increased variety or a lasting change is not guaranteed."
+              "q": "What word describes the microorganisms that a probiotic food must contain?",
+              "a": "Live",
+              "aliases": [
+                "Alive",
+                "Living",
+                "Live microorganisms"
+              ],
+              "explain": "Live microorganisms may survive and remain or grow for a time, changing the abundance or groups detected. Effects vary with the product and person; increased variety or a lasting change is not guaranteed."
             },
             {
               "id": "4.2-12",
