@@ -59,14 +59,17 @@ The remaining 24 rows include several with practice confirmed on pending branche
 
 **F173 recording release #1941 (`44c0a025`).** Learn 4.3.recording previously opened ten questions from Area 1. Its live Revise link now opens ten dedicated questions. Phone and desktop sessions restored the same ten IDs in order. In the missing-reading item, the written draft survived reload and keyboard self-review explained how entering zero for a disconnected sensor would lower the mean. For F175 row 1.1-r04, the independent cycle comparison on #1933 remains pending release. Both widths opened its 14-question candidate set and restored the written response.
 
-**Coursework statement check at `7ed42549`.** All 88 live Learn links opened sessions of 10–12 questions. For each released ledger row, the coordinator checked whether a cited question ID was eligible for ordinary Revise on a linked lesson. The expanded count includes citations from reviewed open branches only when the question was already in the live pool.
+**Coursework statement check at `6b26e002`.** All 88 live Learn links opened sessions of 10–12 questions. For each released ledger row, the coordinator checked whether a cited question ID was eligible for ordinary Revise on a linked lesson. The expanded count includes citations from reviewed open branches only when the question was already in the live pool.
 
 | Unit | Released rows in scope | Matched by released citations | Matched including pending citations | Rows to check individually |
 | --- | ---: | ---: | ---: | ---: |
 | F172 Genetics | 67 | 24 | 41 | 26 |
-| F173 Biomedical techniques | 84 | 53 | 62 | 22 |
+| F173 Biomedical techniques | 84 | 53 | 64 | 20 |
 | F174 Nutrition | 68 | 42 | 46 | 22 |
-| F175 Reproduction | 58 | 27 | 35 | 23 |
+| F175 Reproduction | 58 | 27 | 39 | 19 |
+| **Total** | **277** | **146** | **190** | **87** |
+
+For F175, the menstrual-cycle lesson supplies the FSH, LH and hormone-sequence questions (1.1-r01–r03). The contraception lesson supplies the written fertile-window explanation (1.1-r05). #1900 corrects these four citations to questions already available in production. Its new anovulation row and written follicle-growth question await release and are outside these figures.
 
 The denominator excludes ten F173 and two F175 rows reserved for centre assessment. It excludes any row newly proposed on a branch. A missing match can mean a missing citation, a question reachable elsewhere, or a genuine gap. A match may cover only one part of a requirement.
 
