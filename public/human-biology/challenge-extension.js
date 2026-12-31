@@ -2249,6 +2249,48 @@ additions.push({
   misconception: "An unrecorded afternoon does not establish zero intake.",
   hintCue: "What period does each total cover?"
 });
+additions.push({
+  id: "f171-heat-data-sources", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r01", level: "apply", type: "written",
+  tariff: 3, listTitle: "Choosing sources for a heat study", listGroup: "sentences",
+  tariffNote: "One mark for a suitable source for each quantity.",
+  stem: "A health team is studying hot weather. Identify a source for each of three quantities: the pulse a nurse measured at a visit, what the patient drank before the visit, and the outdoor temperature in the district that day.",
+  markPoints: [
+    "The clinical record can give the pulse recorded by the nurse.",
+    "A patient’s drinks diary or account can describe their intake before the visit.",
+    "A dated local weather-station record can give outdoor temperature for the district."
+  ],
+  markNotes: [
+    {accept: ["The nurse’s observation chart."], notEnough: ["A watch reading is a different observation from the nurse’s measurement."]},
+    {accept: ["Ask the patient what they drank, or use their time-stamped food and drink log."], notEnough: ["The clinic’s recommended fluid intake records advice, not what was consumed."]},
+    {accept: ["A local meteorological service’s measured temperature for that date."], notEnough: ["The patient’s thermometer reading describes body temperature unless the record specifies outdoor air."]}
+  ],
+  model: "Use the nurse’s observation chart for the measured pulse, the patient’s earlier drinks log for intake, and a local weather station’s daily record for outdoor temperature.",
+  explain: "Match each source to the quantity, place and time. A patient’s diary can be incomplete, but it records a different kind of evidence from the nurse’s observation.",
+  misconception: "One clinical record need not contain every quantity needed for a population study.",
+  hintCue: "Who observed each quantity?"
+}, {
+  id: "f171-heat-report-finding", unit: "f171", area: 5, section: "5.1.2",
+  source: "f171/a5#workflow", register: "5.1.2-r04", level: "apply", type: "written",
+  tariff: 3, listTitle: "Reporting a clinic finding", listGroup: "sentences",
+  tariffNote: "One mark for each proportion and one for a conclusion limited to the evidence.",
+  evidenceTable: {caption: "Fictional clinic visits during two weeks", columns: ["Week", "Visits", "Visits reporting dizziness"], rows: [["Cooler week", "60", "9"], ["Hotter week", "100", "12"]]},
+  stem: "A clinic manager says dizziness was more common among visits in the hotter week. Use the table to write a finding for the clinic report.",
+  markPoints: [
+    "In the cooler week, dizziness was reported at 9 of 60 visits (15%).",
+    "In the hotter week, dizziness was reported at 12 of 100 visits (12%).",
+    "The proportion was lower in the hotter week despite the larger count. The comparison describes these clinic visits."
+  ],
+  markNotes: [
+    {accept: ["15 per 100 visits in the cooler week."], notEnough: ["Nine visits. Compare the count with the total for its own week."]},
+    {accept: ["12 per 100 visits in the hotter week."], notEnough: ["Dividing 12 by all 160 visits uses the wrong denominator."]},
+    {accept: ["Among the recorded visits, the proportion fell by three percentage points."], notEnough: ["Heat prevents dizziness. The records cannot establish that cause."]}
+  ],
+  model: "Dizziness was reported at 15% of visits in the cooler week and 12% in the hotter week. The hotter week had more reports, but a smaller proportion of visits involved dizziness.",
+  explain: "The clinic saw more visits in the hotter week. These figures describe the attendees and cannot establish how common dizziness was among all residents.",
+  misconception: "A larger count can represent a smaller share when the number of visits increases.",
+  hintCue: "Which total belongs with each count?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
