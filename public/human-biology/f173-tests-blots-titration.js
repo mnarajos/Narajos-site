@@ -26,12 +26,12 @@
       revision: 1, practice: "a3",
       explain: [
         "Fehling's and Benedict's reagents are blue solutions of copper(II) ions. When they are heated with a reducing sugar such as glucose, or with an aldehyde, the copper(II) is reduced to copper(I) oxide. The colour moves from blue through green, yellow and orange to brick-red as more reducing sugar is present.",
-        "The emulsion test and the Sudan III test are for lipids. In the emulsion test the sample is shaken with ethanol, then water is added: lipid gives a cloudy white layer. Sudan III is a stain that dissolves in lipid and colours it red. The biuret test turns purple with protein."
+        "The emulsion test and the Sudan III test are for lipids. In the emulsion test the sample is shaken with ethanol, then water is added: dispersed lipid droplets give a cloudy white emulsion. Sudan III is a stain that dissolves in lipid and colours it red. The biuret test turns purple with protein."
       ],
       takeHome: [
         "Benedict's and Fehling's detect reducing sugars and aldehydes. Blue means none detected, not none present.",
         "The emulsion test gives a cloudy white layer and Sudan III stains lipid red; biuret turns purple with protein.",
-        "A test result is a screen. Its sensitivity, the hazards and possible errors decide how far it can be trusted."
+        "Use controls to check the test worked. A negative result can miss an amount below the detection limit."
       ]
     };
     L[key] = lesson;
@@ -39,7 +39,7 @@
     kit.finish([
       { type: "input", key: "sugars", heading: "Testing for reducing sugars", paragraphs: [
         lesson.explain[0],
-        "The colour is only a rough measure of the amount. A urine sample that gives green contains less reducing sugar than one that gives brick-red, but the test cannot say which sugar it is. Glucose in urine can indicate high blood glucose, as in diabetes mellitus, so a positive result leads to further tests.",
+        "The colour is only a rough measure of the amount. Under the same test conditions, a green result suggests less reducing substance than a brick-red result. Neither colour identifies a particular sugar. Glucose in urine can indicate high blood glucose, as in diabetes mellitus, so a positive result leads to further tests.",
         "Heat the tube in a hot water bath, not over a flame, and wear eye protection. Common errors are too little heating time, too little reagent and reading the colour against a coloured sample."
       ], photos: () => [series()] },
       { type: "ask", id: "sugar-limit", q: kit.choice("sugar-limit", "Interpret", "Sample X goes green and sample Y goes brick-red with Benedict's. A student says Y is pure glucose. What is wrong?", 1, [
@@ -50,13 +50,17 @@
       { type: "input", key: "lipids", heading: "Testing for lipids and protein", paragraphs: [
         lesson.explain[1],
         "Ethanol is flammable, so keep it away from flames. Sudan III stains skin and surfaces, so wear gloves. A cloudy or coloured sample makes the emulsion test harder to read, because the white cloudiness is lost against the sample's own colour. Small amounts of lipid may be missed by either test.",
-        "Abnormal protein in urine can point to kidney damage, and abnormal lipid levels in blood can point to disorders of fat metabolism. These tests only flag a problem; laboratory methods confirm it."
+        "Abnormal protein in urine can point to kidney damage, and abnormal lipid levels in blood can point to disorders of fat metabolism. These results can prompt further investigation. They do not identify the cause on their own."
       ], photos: () => [four()] },
       { type: "ask", id: "lipid-colour", q: kit.choice("lipid-colour", "Choose", "A clear sample is shaken with ethanol, then water is added. It stays clear. What does this suggest?", 0, [
         ["No lipid was detected by this test.", ""],
         ["Protein is present, so the sample would turn purple.", "A purple colour needs biuret reagent. The emulsion test does not detect protein."],
         ["Reducing sugar is present, so heating is needed.", "Heating belongs to Benedict's and Fehling's tests, not the emulsion test."]
       , ["Starch is present, so iodine is not needed.", "The emulsion test does not detect starch; iodine does."]], "A cloudy white layer shows lipid. A clear result means none was detected, although a very small amount could be missed.", ["What colour change shows lipid in the emulsion test?"], "Revisit the paragraph on lipids and protein.") },
+      { type: "input", key: "controls", heading: "When is a negative result useful?", paragraphs: [
+        "Run a known positive and a negative control alongside the unknown under the same conditions. For biuret, a known protein solution should turn violet and water should stay blue. If both controls behave as expected, a blue unknown means no protein was detected by this test.",
+        "If the known protein also stays blue, the run has not shown that it can detect protein. Check the reagent and method, then repeat with fresh controls before interpreting the unknown."
+      ] },
       { type: "ask", id: "screen", heading: "Try it yourself", q: T.written(
         "A urine reagent test for reducing sugar is positive. Explain why a doctor would not diagnose diabetes from this result alone.",
         ["Other reducing substances can also give a positive result.", "The colour only roughly measures the amount, and the test has limited sensitivity.", "A laboratory test and the patient's other evidence are needed to confirm."],
