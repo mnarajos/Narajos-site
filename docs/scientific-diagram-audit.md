@@ -3023,6 +3023,11 @@ Inspected the listed worked states and captions at 320 px and the myelin view at
 
 Compared all twelve visible placements in F171 a5, a5/1, 3.2.2 and 3.2.2/1, /2 and /4 on main `c8c2b248` and with the candidates, at 320/390/768/1280 px in light and dark. Inspected the captions, adjacent learning context, axes, branch and arrow destinations and multi-line text. The 16-unit labels display at about 14.2 CSS px at 320 px. Every text box fits its viewBox. All four diagrams are best kept static for comparison. The two historical screening alternative-text edits are already on main via #889. Manual screen-reader and native zoom checks remain open.
 
+### F171 conjugate vaccine and antigen recognition, PR #441
+
+- **Updated and verified, P1.** In the Vaccine types recap at `/human-biology/#catchup/f171/3.2.2/3`, nine smaller labels in `public/human-biology/f171-conjugate-vaccine.svg` increased from 14 to 16 units. Compared the recap at 320 and 1280 px in light and dark. The labels identify the linked polysaccharide and carrier protein. The B cell binds the polysaccharide and presents a carrier peptide. The caption explains T-cell help. Keep static for comparison.
+- **Reviewed — no change.** The current F171 a3 lesson uses the antigen-recognition figure redrawn in #1410. Inspected the updated lesson on the same viewports. Separate rows and the caption distinguish peptide–MHC recognition from B-cell binding to intact antigen. Retained that drawing and all its labels. Manual screen-reader testing remains open.
+
 ## Human Biology nervous-system and baseline worked-model reuse
 
 | Source and instructional context | Outcome |
