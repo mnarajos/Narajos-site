@@ -477,6 +477,17 @@ var additions=[
  hintCue:"Which observation tells you about the response to infections?"
 },
 {
+ id:"f171-immune-target-comparison",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"written",level:"apply",
+ register:"3.2.1-r07",tariff:3,listGroup:"sentences",listTitle:"Comparing the evidence for two immune responses",tariffNote:"Credit each target linked to its case and the limitation of swelling alone.",
+ stem:"Maya’s nose swells after exposure to grass pollen. Dan’s joints are swollen, and tests show an immune response against his joint tissue. Compare the likely immune responses. Explain why swelling alone cannot distinguish them.",
+ markPoints:["Maya’s pattern suggests an allergy to a usually harmless external substance, grass pollen.","Dan’s immune response targets his own joint tissue, supporting autoimmunity.","Inflammation can cause swelling in either case, so swelling does not identify the target."],
+ markNotes:[{accept:["Maya may react to pollen as an allergen"],notEnough:["Maya has swelling"]},{accept:["Dan’s own tissue is the target of the immune response"],notEnough:["Dan has an allergy to his joints"]},{accept:["the trigger or target helps distinguish the responses because both can cause inflammation"],notEnough:["one affects the nose and one affects a joint"]}],
+ model:"Maya’s reaction after pollen exposure suggests an allergy to an external substance. Dan’s response targets his own joint tissue, which supports autoimmunity. Both responses can cause inflammation and swelling, so the swelling itself cannot tell us what the immune system targeted.",
+ explain:"Link each interpretation to the evidence about the target. The same outward sign can have different causes.",
+ misconception:"Swelling at different body sites does not by itself establish which immune response occurred.",
+ hintCue:"What evidence in each record points to the target of the response?"
+},
+{
  id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
  register:"3.2.1-r03",cras:"Complexity: link an immune response to a change in the airway.",
  stem:"Put these stages of an allergic asthma attack in order.",
