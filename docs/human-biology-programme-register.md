@@ -108,6 +108,8 @@ The denominator excludes ten F173 and two F175 rows reserved for centre assessme
 
 **F171 immune dysfunction (3.2.1-r07).** On #1943 the ordinary ten-question Revise lesson can now draw a two-part item asking which condition to investigate and which observation supports that decision. It distinguishes recurrent severe infections from a negative test for one allergen. The item retained its ID and scoring indices. Selection recovery and feedback passed at 320 and 1280 pixels. The same PR adds a three-mark written comparison of responses to pollen and self tissue. Students explain why swelling alone cannot distinguish them. Its model and written draft recovery passed on mobile and desktop. Production verification remains open.
 
+**Production after #1953 and #1957.** At 320 and 1280 pixels, the F171 confidentiality lesson selected the coded-records question and recovered its written draft. F170 Learn 3.1.2.effects opened 11 questions including the independent comparison of insulin deficiency and insulin resistance. Its written draft recovered after reload and the marking notes opened by keyboard. Across F170, 72 of 77 sessions reached 10–20 questions. The five shorter routes still await #1884.
+
 **F171 statement check after release of #1892.** At `7ed42549`, all 54 live Learn links opened Revise sessions of 10–14 distinct questions. Checking each linked lesson’s ordinary question pool against the citation in each requirement row gave these results:
 
 | F171 evidence | Rows |
