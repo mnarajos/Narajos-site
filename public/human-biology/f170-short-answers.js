@@ -39,6 +39,20 @@ window.KeystoneShortAnswerKit = kit;
 var made = kit("f170"), written = made.written, sentences = made.sentences, calculate = made.calculate;
 
 /* ---------- State and outline ---------- */
+written("two-tissue-section", "1.2.2", "apply", 3, "outline", "Two tissues in a section",
+ "This section passes through two tubes in the neck. Identify the tissues at A and B. Describe one visible feature that supports your identification of B.",
+ [["A is cartilage.", ["hyaline cartilage"], ["trachea (an organ)", "connective tissue alone"]],
+  ["B is epithelium.", ["epithelial tissue", "stratified squamous epithelium"], ["oesophagus (an organ)"]],
+  ["At B a continuous layer follows the folds along the edge of the lumen.", ["a sheet of tissue lines the inner surface", "the lining can be traced around the opening"], ["it is purple", "it is folded (without identifying what the fold borders)"]]],
+ "one for each tissue and one for visible evidence at B.",
+ "A is cartilage in the wall of the trachea. B is epithelium: its continuous layer follows the folded inner surface of the oesophagus.",
+ "Follow B along the border of the open space. The thicker tissue outside that lining belongs to another layer of the same organ.",
+ "The name of a tube identifies the organ. The question asks which tissue its pointer touches.",
+ "Trace the edge of the opening at B.", {
+  figure: {src:"/assets/own-photos/trachea-and-oesophagus-section.webp", width:960, height:1280,
+   alt:"Cross-section of two tubes. A points to a curved band containing many small pale spaces. B points to a darker layer following a folded opening on the right. C points farther out in the thick wall.",
+   credit:"Author’s own photograph", source:"/terms/", licenceName:"Site terms", licence:"/terms/", adaptation:"Lettered section."}
+ });
 written("reproductive-section", "3.3.1", "apply", 2, "outline", "Identify tissue in a micrograph",
  "This section is from a reproductive organ of a rhesus monkey. Identify the organ and describe one visible feature that supports your answer.",
  [["Ovary.", ["ovarian tissue", "ovarian cortex"], ["female reproductive system"]],
