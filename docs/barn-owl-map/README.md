@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. The brief for that review is the issue labelled `for-codex` titled "Barn owls: attack the map prototype and the plan".
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer.
 
 ## 1. What is in this folder
 
@@ -8,7 +8,7 @@ Status: **proposal and prototype**. Nothing in this folder is on the website, an
 | --- | --- |
 | `README.md` | This plan. |
 | `prototype.html` | Two rounds of the game played on a map, in plain shapes. One file, no network requests. Open it in a browser. It is not under `public/`, so it is not published. |
-| `board-numbers.mjs` | Reproduces every figure in section 6. Run `node docs/barn-owl-map/board-numbers.mjs` (about one minute, no browser). Add `--every-board` to judge every possible round 1 board as well (about four minutes). |
+| `board-numbers.mjs` | Reproduces every figure in section 6. Run `node docs/barn-owl-map/board-numbers.mjs` (about one minute, no browser). Add `--every-board` to judge every possible round 1 board as well (about four minutes), and `--land-b` for the probe of a different land (about one minute). |
 
 The live page that the plan would change is `/teaching/simulations/barn-owls/` (`public/teaching/simulations/barn-owls/index.html`). Its record is `docs/barn-owl-simulation.md` and its check is `scripts/check-barn-owls.mjs`. The model, its published figures and its estimates are described there and are not repeated here.
 
@@ -64,13 +64,13 @@ These follow `docs/visual-learning-guidance.md` (one place to look at a time, ea
 
 | Round | New idea | Piece to place | Goal | Matches |
 | --- | --- | --- | --- | --- |
-| 1 Food | Food limits the population | Meadows of rough grass | Both pairs still here after ten years | Level 1, steps 1 and 3 |
+| 1 Food | Food limits the population | Meadows of rough grass | At least two pairs on the land after ten years | Level 1, steps 1 and 3 |
 | 2 Homes | With enough food, nest sites become the limit | Nest boxes | Four pairs | Level 1, steps 2 and 3 |
 | 3 The road | Human impact, and a trade-off | Hedges; where the boxes go | Four pairs and few road deaths | Level 1, step 5 |
 | 4 Luck | Chance; small and cut-off populations | A link to neighbouring land; 20 runs | Owls still present in most of 20 runs | Level 2 |
 | 5 Poison (later) | Poison passes along a food chain | Farms that stop using rat poison | To be designed | New |
 
-Play would give the experience of each idea. Levels 1 and 2 would name it, explain it and test it in exam wording, as they do now.
+Play would give the experience of each idea. Levels 1 and 2 would name it, explain it and test it in exam wording, as they do now. Play does not cover the specifications by itself: a verdict does not name carrying capacity or say why a population changed, and no round shows competition between species.
 
 ### 4.3 One round on one phone screen
 
@@ -98,13 +98,13 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 
 `prototype.html` tests one idea: that the map can be the game board. It is in plain shapes on purpose.
 
-- **The board.** 25 squares, each 1 km across, each a button. Two barns with a pair of owls in each. Squares more than 2 km from every nest are hatched and labelled "too far". A ruler under the last column reads "1 km".
-- **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass. Goal: 2 pairs after ten years, which means keeping both pairs.
+- **The board.** 25 squares, each 1 km across, each a button. Two barns with a pair of owls in each. One owl face is one owl, and a pair is always drawn as two faces. Squares more than 2 km from every nest are hatched and labelled "too far". A ruler under the last column reads "1 km". The map is one Tab stop: the arrow keys move between squares, and Enter or Space places a piece.
+- **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass, drawn to scale as a band that covers a fifth of its square. Goal: 2 pairs after ten years.
 - **Round 2, homes.** Four meadows are already in place. Five pieces, each a nest box or a meadow. Goal: four pairs after ten years.
 - **Run 10 years.** A film of ten years, two beats a year, with Pause, Next year and Skip. Then the verdict, the record of the ten years, and "Watch again".
-- **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs.
-- **"Held back by".** After a second miss, one of four lines: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; too little food for this many pairs.
-- **The model** is a copy of the live page's model with the road taken out. The random draws the road would use are kept, so a run matches the page's model with its road switched off. Claude compared 500 runs (5 boards, seeds 400 to 499) with the page's model: 0 differences in pairs, chicks, deaths, departures and owls each year. The comparison script is not in the repository, so treat this as a claim to check.
+- **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs. A fold in the verdict, "How sure is this?", says in how many of the 100 runs the board reached the goal, as a count and a percentage.
+- **"Check".** After a second miss, one line points at what to look at: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; or possibly too little food for this many pairs. It states what is so on the board. It does not test the cause through the model, so it does not say "held back by".
+- **The model** is a copy of the live page's model with the road taken out. The random draws the road would use are kept, so a run matches the page's model with its road switched off. Claude compared 500 runs (5 boards, seeds 400 to 499) with the page's model: 0 differences in pairs, chicks, deaths, departures and owls each year. The comparison script is not in the repository; Codex repeated the comparison independently and found the same (section 12). The copy also accepts a list of starting nest sites, which the prototype does not use and `board-numbers.mjs --land-b` does.
 - **Words.** Uncommon words are explained in the live page's own wording: the field vole in round 1's first lines, and field vole, rough grass, meadow, hectare, pair and nest box in a fold called "Words".
 - **Not in it:** the road, chance, awards, the artwork, questions, and saved progress.
 
@@ -149,35 +149,53 @@ What this means: on a map 5 km across with a hunting range of 2 km, almost every
 - **B. A different board.** Keep the model's rules and change the land: for example both barns in one part of the map, so that nest boxes open up new ground and need meadows near them.
 - **C. Start on the road.** Make the road round the first round on the map, and keep the present buttons for food and homes.
 
+**A probe of B** (`board-numbers.mjs --land-b`; the same rules, 1,000 runs for each board). Both barns stand side by side in the south-west corner. Only 9 of the 25 squares are then within 2 km of a barn.
+
+| Board on land B | Runs that reach the goal | Middle run |
+| --- | --- | --- |
+| Round 1, no meadows | 7% with 2 or more pairs | 1 pair |
+| Round 1, four meadows in reach | 81% | 2 pairs |
+| Round 1, four meadows too far | 7% | 1 pair |
+| Round 2, three boxes beside the barns | 29% with 4 or more pairs | 3 pairs |
+| Round 2, three boxes in the north-east, by meadows that no barn can reach | 77% | 5 pairs |
+| Round 2, two boxes beside the barns | 24% | 3 pairs |
+| Round 2, two boxes in the north-east | 67% | 4 pairs |
+
+Round 2 here starts with two meadows by the barns and four in the north-east, too far from both barns. On this land the place of a piece decides the result about half the time: four meadows on random squares win round 1 on 170 of 400 boards (it was 98% on the first land), and two nest boxes on random squares win round 2 on 218 of 400 boards (it was 295 of 300). The idea it carries is true to the animal: rough grass feeds no owls until there is a nest site within reach of it.
+
+**Leans.** Codex favours B, with A as the fallback (section 12). Claude leaned to A before the probe and to B after it. The choice is the owner's.
+
 ## 7. Finish-line numbers
 
 Measured at 390 by 844 pixels.
 
 | Measure | Before (30 December) | Live page after #1899 | Prototype | Target |
 | --- | --- | --- | --- | --- |
-| Words on the first screen | About 90 | About 91 | 90 | 30 or fewer |
+| Words on the first screen | About 90 | About 91 | 87 | 30 or fewer |
 | Scrolling to reach Run | 1.6 to 2.0 screens | None | None | None |
-| The verdict | No verdict; a result of 263 words and 32 numbers | 25 words after a win, 27 after a second miss (rounds 1 and 2) | 15 words and 4 numbers after a win; 23 words and 5 numbers after a second miss | 40 words or fewer, 6 numbers or fewer |
+| The verdict | No verdict; a result of 263 words and 32 numbers | 25 words after a win, 27 after a second miss (rounds 1 and 2) | 19 words and 4 numbers after a win; 26 words and 5 numbers after a second miss (with the fold closed) | 40 words or fewer, 6 numbers or fewer |
 | Scrolling to try again | 1.9 screens | Choices 364 pixels below the top of the verdict | None | None |
 | Sets of choices that earn an award with the goal missed | 2 of 10 in round 1 | None, over every affordable set | No awards | None |
 | The film | 12.7 s; cannot be stepped | 9.45 s; pause, step, skip, replay | 9.4 s; pause, step, skip, replay | 10 s or less; pause, step, replay |
 | Things moving while the student reads | 23 groups | None | None | None |
 | Students who can say what each symbol means | Not tested | Not tested | Not tested | 4 of 5 with the word hidden; 5 of 5 with the word |
 | Students who can explain why nest boxes alone failed | Not tested | Not tested | Not tested | 4 of 5 |
-| A whole round by keyboard, and by screen reader | Automatic accessibility check passed; not played through | Keyboard tested by script (Tab order; arrow keys on the 20 tiles); screen reader not tested | Not tested: the 25 squares are 25 separate Tab stops | Playable by each |
+| A whole round by keyboard, and by screen reader | Automatic accessibility check passed; not played through | Keyboard tested by script (Tab order; arrow keys on the 20 tiles); screen reader not tested | Keyboard tested by script: a whole round, with 5 Tab stops from the top of the page to Run; screen reader not tested | Playable by each |
 
-The prototype misses the first target by a wide margin: 90 words against 30. Of the 90, 25 are round 1's first lines, which explain what a field vole is, as the owner asks for every uncommon word. The 30 was Claude's own figure. It may not fit with that rule, or with a word beside every symbol.
+The prototype misses the first target by a wide margin: 87 words against 30. Of the 87, 25 are round 1's first lines, which explain what a field vole is, as the owner asks for every uncommon word. The 30 was Claude's own figure, and Codex calls it a trial target, not a proven threshold. Claude proposes to the owner that it be replaced by what the student test measures: whether a student places the first piece without help.
 
 ## 8. Limits
 
 - Claude built the page, reviewed it, and built the prototype. The counts can be trusted. The judgements need a second reviewer.
 - No student has used the page or the prototype.
 - Screen sizes were emulated in Chrome: 390 by 844, 360 by 640 and 320 by 640. No physical phone, no Chromebook, no screen reader, no Firefox or Safari.
-- On small screens the pieces are below the first screen, and the Run bar covers the bottom edge of the map until the student scrolls: about a twentieth of the map at 360 by 640, and about a tenth at 320 by 640.
+- On screens 640 pixels tall (360 by 640 and 320 by 640) the pieces are below the first screen, and the Run bar covers the bottom tenth or so of the map until the student scrolls. The round cannot fit such a screen without squares smaller than 44 pixels.
 - Several model values are estimates. They are listed in `docs/barn-owl-simulation.md`.
 - The research behind the review was read as abstracts and summaries, not full papers.
 
 ## 9. Questions for a second attacker
+
+Asked on 31 December 2026 about the first version of the prototype. The answers are in section 12.
 
 Each needs an answer with what was tried, the evidence, a severity on the site's scale (High: can teach the wrong relationship, or makes a central mechanism hard to interpret. Medium: something can be misunderstood. Low: a presentation issue with limited effect) and a suggested change. "No fault found" is an answer if it says what was tried.
 
@@ -186,7 +204,7 @@ Each needs an answer with what was tried, the evidence, a severity on the site's
 3. **The verdict.** Is one typical ten years honest and understandable, when a winning board in round 1 still loses a pair in about one run in five? What should be shown?
 4. **Wrong ideas.** What wrong idea could a student aged 11 to 18 leave with? Consider the hatched "too far" squares, a meadow of 20 hectares drawn as filling a square of 100 hectares, and owls always shown at the nest.
 5. **The science.** Check every sentence a student reads in the prototype against the figures recorded in `docs/barn-owl-simulation.md`.
-6. **The first screen.** It has 90 words against a target of 30. What should go? Is 30 the right target?
+6. **The first screen.** It has 80 words against a target of 30. What should go? Is 30 the right target?
 7. **"Held back by".** Is the line right for the boards you try? Does it give the answer away?
 8. **The rounds.** Is the order in section 4.2 right, with one new idea each? What should round 1 be, if 98% of boards win it?
 9. **Keyboard and screen reader.** Can a whole round be played by each? What should the 25 squares do?
@@ -196,10 +214,11 @@ Each needs an answer with what was tried, the evidence, a severity on the site's
 
 ## 10. Next
 
-1. The second review (the issue named at the top) and the student test with the owner.
-2. Claude answers each finding here: accepted with the change, or rejected with the reason.
-3. The owner decides whether to rebuild Play on the map, and which of A, B and C.
-4. If so: build it beside the present Play and swap when the numbers in section 7 are met. Then carry the map and the symbols into Levels 1 and 2.
+1. Done: the second review, and Claude's answer to each finding (section 12).
+2. The owner chooses whether the prototype moves to land B before the student test.
+3. The student test with the owner.
+4. The owner decides whether to rebuild Play on the map, and which of A, B and C.
+5. If so: build it beside the present Play and swap when the numbers in section 7 are met. Then carry the map and the symbols into Levels 1 and 2.
 
 ## 11. Research read for the review
 
@@ -211,3 +230,29 @@ Read on 31 December 2026 as abstracts and summaries.
 - Galesic, Garcia-Retamero and Gigerenzer (2009), "Using Icon Arrays to Communicate Medical Risks: Overcoming Low Numeracy", Health Psychology.
 - Habgood and Ainsworth (2011), "Motivating Children to Learn Effectively: Exploring the Value of Intrinsic Integration in Educational Games", Journal of the Learning Sciences.
 - Sailer and Homner (2020), "The Gamification of Learning: a Meta-analysis", Educational Psychology Review 32(1).
+
+## 12. The second review, and Claude's answers
+
+Codex reviewed the first version of this folder on 31 December 2026 (its comment on issue #1907). It played both rounds at three screen sizes and by keyboard, compared 500 runs with the live page's model, and ran both commands of the numbers script. Claude checked each figure it relied on before accepting a finding. "Done" means changed in `prototype.html` in this folder.
+
+| No. | Codex found | Its severity | Claude's answer |
+| --- | --- | --- | --- |
+| 1 | The copy of the model agrees with the live page in 500 paired runs. The note "the model is the same, only the way of choosing has changed" claimed too much. | Low | Accepted. Done: the note says the calculation is the website's with its road switched off, and that the land and the way of choosing differ. |
+| 2 | The map shows the calculation, but the place of a piece barely decides rounds 1 and 2. Favours B, with A as the fallback. The 2 km must not be shortened to make the game harder. | High | Accepted as a finding. The choice of A, B or C is the owner's. Claude ran the probe of B in section 6: on a land with both barns in one corner, place decides the result about half the time. |
+| 3 | "Goal met" is shown for a board that ends below two pairs in 23 of its own 100 runs, and the same board always shows the same run. | High | Accepted. Done: the fold "How sure is this?" gives the count and the percentage. The main line stays one typical ten years, as the owner decided. Owed to the live page too. |
+| 4 | Three wrong ideas. "Both pairs still here" says the same owls survive, but owls die and are replaced. A green square showed 20 hectares as 100, and bare squares already hold 1 hectare. "Owls hunt within 2 km" states a rule of the model as a limit on real owls. | High | All three accepted. Done: the goal reads "2 pairs after 10 years"; a meadow is a band covering a fifth of its square, and the notes give the 1 hectare in every square; the notes say that in this model only rough grass within 2 km of a nest feeds the pair there, and that this is not a limit on how far a real owl can fly. |
+| 5 | Voles in the picture stand for voles, shrews and mice. The 20 hectares for a pair and the 2 km are the model's choices. "Young barn owls leave" needs its scope. | High | Accepted. Done: "Words" says voles stand for all the small mammals that barn owls eat; "Most young barn owls leave the place where they hatched in their first autumn". That fact is sourced (Barn Owl Trust, juvenile dispersal), and pull request #1899 records it in `docs/barn-owl-simulation.md`. |
+| 6 | 77 words on the first screen. The Run bar cut off the instruction for taking a piece back. Thirty is a trial target, not a proven threshold: test with students, do not trim names to reach it. | Medium | Partly accepted. Done: the instruction is one line and shows in full above the Run bar at 390 by 844. Kept: the tag "Prototype in plain shapes", because the page must say what it is, and "Now: a pair of owls in each barn", because it teaches that two faces are a pair. The target itself is the owner's to change (section 7). |
+| 7 | "Held back by" names something true of the board, not a tested cause, and one change may not be enough (boxes on squares 4 and 21). | Medium | Accepted. Done: the line starts "Check:" and says what is so. A rebuild should test each cause through the model, as the live page does for its own line. |
+| 8 | The order of rounds is coherent, but round 1 gives little evidence about place. One meadow on square 6 reaches the goal in 47 of 100 runs, on square 18 in 62. Try a first round with one meadow on a redesigned land, checked over many runs. | High | Accepted as a proposal, and both figures confirmed. Not built: it depends on the owner's choice. Claude's note: 47 against 62 is too small a difference to show with one typical run. Land B gives 7% against 81%. |
+| 9 | Both rounds took 62 Tab presses. The 25 squares were 25 stops. Use one stop with arrow keys. | Medium | Accepted. Done: the map is one Tab stop; the arrow keys, Home and End move between squares; 5 Tab stops from the top of the page to Run. Stepped years and the result are announced, and autoplay is not, which is what Codex asked for. A play-through with a screen reader is still not done. |
+| 10 | At 360 by 640 and 320 by 640 the Run bar overlaps the map and the pieces are below the screen. At 390 by 844 it covered part of the instruction. | High | Partly done. At 390 by 844 the whole round is above the Run bar. No sideways scrolling at the three sizes, and every button is at least 44 pixels each way (the round buttons were 37 wide). Not done: screens 640 pixels tall still need a scroll. Claude rates that Medium, because everything is reached by one obvious scroll. A rebuild needs a shorter header for such screens. |
+| 11 | AQA 3.7.4 was read. OCR was taken from this repository's record, not OCR's own document. Play alone shows no competition between species and does not name carrying capacity. | Medium | Accepted. Section 4.2 now says so. OCR's wording is still to be checked against OCR's own document. |
+| 12 | If one thing is built, build the map with the road comparison (29 owls killed against 9), still and labelled. Defer the film polish, the awards album and the poison round. | Medium | Recorded for the owner. It is way forward C. Claude agrees that the album and the poison round come last. |
+| Extra | One owl face meant one owl on the map and one pair in the goal and the record. | High | Accepted. Done: one face is one owl everywhere, and a pair is two faces in the goal, the verdict, the record and its key. |
+| Extra | "Found no place to breed" also counts young owls that found an empty nest box with too little food near it (five boxes on squares 0, 2, 4, 20 and 24). | Not given | Accepted. Done: "found no nest site with enough food". The live page has the same wording. |
+
+**Owed to the live page, and not changed by this folder:** the wording "found no nest site with enough food"; a "How sure is this?" fold on rounds 1 and 2; "Most young barn owls leave". On the live page one owl face always means one pair, so the symbol fault does not arise there.
+
+**Still not checked by anyone:** a screen reader, a physical phone, and students.
+

@@ -1,6 +1,8 @@
 // Reproduces the figures in docs/barn-owl-map/README.md, section 6 ("What tuning the prototype showed").
 // It takes the model out of prototype.html, so it tests exactly what the prototype runs.
 // Run: node docs/barn-owl-map/board-numbers.mjs        (about one minute; no browser, no network)
+//      add --every-board to judge every possible round 1 board (about four minutes)
+//      add --land-b for the probe of a different land, with both barns in the south-west corner (about one minute)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -80,4 +82,23 @@ if (process.argv.includes('--every-board')) {
       const t = tally.get(key) || [0, 0]; t[1]++; if (typicalRun(land(board), BARNS).typ.last >= 2) t[0]++; tally.set(key, t); visit(board, c + 1, left - 1); } };
   visit([], 0, 4);
   for (const key of [...tally.keys()].sort()) console.log(`  ${pad(key, 22)} ${String(tally.get(key)[0]).padStart(5)} of ${String(tally.get(key)[1]).padStart(5)}`);
+}
+
+// With --land-b: the same rules on a different land. Both barns stand side by side in the south-west corner,
+// so most of the map is too far from them until a nest box is put up. Does the place of a piece then decide the result?
+if (process.argv.includes('--land-b')) {
+  const barns = [idx(4, 0), idx(4, 1)], reach = all.filter((c) => barns.some((s) => RANGE[s].includes(c)));
+  const lastPairs = (meadows, boxes, n, first) => { const out = []; for (let i = 0; i < n; i++) { const seed = first + i; out.push(runOnce({ rough: land(meadows), sites: barns.concat(boxes), start: barns, env: chanceEnv(seed) }, seed).pairs[9]); } return out; };
+  const share = (a, k) => Math.round(100 * a.filter((x) => x >= k).length / a.length);
+  const middle = (meadows, boxes) => [...lastPairs(meadows, boxes, 100, FIRST_SEED)].sort((a, b) => a - b)[49];   // as the prototype judges a board
+  console.log(`\nLand B: barns on squares ${barns.join(' and ')}. Squares within 2 km of a barn: ${reach.length} of 25.`);
+  console.log('Round 1 on land B (4 meadows; goal 2 pairs)');
+  console.log(`  no meadows: 2 or more pairs in ${share(lastPairs([], [], RUNS, FIRST_SEED), 2)}% of runs; 4 meadows in reach: ${share(lastPairs([idx(3, 0), idx(3, 1), idx(3, 2), idx(4, 2)], [], RUNS, FIRST_SEED), 2)}%; 4 meadows too far: ${share(lastPairs([idx(0, 3), idx(0, 4), idx(1, 4), idx(1, 3)], [], RUNS, FIRST_SEED), 2)}%`);
+  { let met = 0; const B = 400; for (let b = 0; b < B; b++) if (middle(pick(all, 4), []) >= 2) met++; console.log(`  4 meadows anywhere: goal met on ${met} of ${B} random boards`); }
+  const near = [idx(3, 0), idx(3, 2)], farMeadows = [idx(0, 3), idx(0, 4), idx(1, 4), idx(1, 3)], meadows = near.concat(farMeadows);
+  console.log('Round 2 on land B (2 meadows by the barns, 4 in the north-east that no barn can reach; nest boxes to place; goal 4 pairs)');
+  for (const [label, boxes] of [['no boxes', []], ['3 boxes beside the barns', [idx(3, 0), idx(3, 1), idx(4, 2)]], ['3 boxes in the middle of the map', [idx(2, 2), idx(2, 1), idx(1, 2)]],
+    ['3 boxes in the north-east, by the far meadows', [idx(0, 3), idx(1, 4), idx(1, 3)]], ['2 boxes in the north-east', [idx(0, 3), idx(1, 4)]], ['2 boxes beside the barns', [idx(3, 0), idx(3, 1)]]]) {
+    const r = lastPairs(meadows, boxes, RUNS, FIRST_SEED); console.log(`  ${pad(label, 46)} 4 or more pairs ${num(share(r, 4))}%   3 or more ${num(share(r, 3))}%   middle run ${middle(meadows, boxes)}`); }
+  for (const k of [2, 3]) { let met = 0; const B = 400; for (let b = 0; b < B; b++) if (middle(meadows, pick(all.filter((c) => !barns.includes(c)), k)) >= 4) met++; console.log(`  ${k} boxes anywhere: goal met on ${met} of ${B} random boards`); }
 }
