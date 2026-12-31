@@ -27,12 +27,12 @@ var additions=[
 {
  id:"var-f171-health-aspects-sort",unit:"f171",area:1,section:"1.1",type:"sort",level:"core",
  register:"1.1-r02",
- stem:"The WHO describes health as physical, mental and social wellbeing. Sort each statement about a patient.",
+ stem:"Which aspect of health does each statement describe most directly?",
  groups:["Physical","Mental","Social"],
  rows:[["Gets out of breath climbing stairs",0],["Feels anxious most days",1],["Has stopped meeting friends",2],["Has a broken wrist",0],["Has lost interest in hobbies and feels low",1],["Can no longer take part in team activities at college",2]],
  model:"Physical: breathlessness, broken wrist. Mental: anxiety, low mood. Social: not meeting friends, not taking part in team activities.",
- explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health is about relationships and taking part in everyday life.",
- misconception:"Social health is not the same as being popular. It is about being able to take part in relationships and activities.",
+ explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health concerns relationships and participation. A broken wrist can affect all three aspects: the injury is physical, missing team practice affects participation, and the person may feel frustrated.",
+ misconception:"Missing a group activity tells us about participation. Ask how the person feels before drawing a conclusion about their mood.",
  hintCue:"Is the statement about the body, about feelings, or about other people and activities?"
 },
 {
