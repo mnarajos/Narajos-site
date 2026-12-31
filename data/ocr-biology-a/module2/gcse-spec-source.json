@@ -1,0 +1,399 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA GCSE Combined Science Trilogy",
+  "ocrTarget": "OCR Biology A H420 2.1.6(h–l)",
+  "sourceCommit": "3f2605e93bd8a1d90a0d78512025325b229fb958",
+  "concept": {
+    "id": "spec",
+    "st": 1,
+    "title": "Cell specialisation",
+    "spec": "4.1.1.3",
+    "needs": [
+      "cells"
+    ],
+    "key": [
+      "Cells <b>specialise</b> to carry out a particular job. Their <b>structure is related to their function</b>.",
+      "Animal examples: <b>sperm cells</b> (a tail and many mitochondria to swim to the egg), <b>nerve cells</b> (long, with branched connections, to carry electrical impulses), <b>muscle cells</b> (contract; many mitochondria).",
+      "Plant examples: <b>root hair cells</b> (large surface area to absorb water and mineral ions), <b>xylem</b> (hollow tubes that carry water and mineral ions), <b>phloem</b> (carry dissolved sugars)."
+    ],
+    "gate": "Explaining structure → function is a skill used in every biology topic, not just this one.",
+    "qs": [
+      {
+        "t": "match",
+        "tier": "F",
+        "q": "Match each specialised cell to its adaptation.",
+        "pairs": [
+          [
+            "Sperm cell",
+            "A tail and many mitochondria to swim to the egg"
+          ],
+          [
+            "Nerve cell",
+            "Long with branched endings to carry electrical impulses"
+          ],
+          [
+            "Root hair cell",
+            "A long projection that gives a large surface area"
+          ],
+          [
+            "Xylem cell",
+            "Hollow tubes that carry water and mineral ions"
+          ]
+        ],
+        "why": "In each case, a feature of the structure helps the cell carry out its function.",
+        "tp": true
+      },
+      {
+        "t": "match",
+        "tier": "F",
+        "fig": "specCells",
+        "q": "The diagram shows three specialised cells, P, Q and R. Match each letter to the cell.",
+        "pairs": [
+          [
+            "P",
+            "Sperm cell"
+          ],
+          [
+            "Q",
+            "Root hair cell"
+          ],
+          [
+            "R",
+            "Nerve cell"
+          ]
+        ],
+        "why": "P has a head and a tail for swimming. Q has a long projection to absorb water. R is long with branched endings to connect to other cells."
+      },
+      {
+        "t": "cloze",
+        "tier": "F",
+        "q": "Complete the sentences about specialised cells.",
+        "text": "Cells become {specialised} to carry out a particular job. A root hair cell has a large {surface area} to absorb water. Water is carried in hollow tubes made of {xylem} cells, and dissolved sugars are carried in {phloem} cells.",
+        "extra": [
+          "muscle",
+          "mitochondria"
+        ],
+        "why": "Xylem carries water and mineral ions; phloem carries dissolved sugars."
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "Why do sperm cells contain many mitochondria?",
+        "opts": [
+          "To release energy for swimming",
+          "To make proteins for the egg",
+          "To carry extra genetic material",
+          "To store food for the embryo"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Proteins are made at ribosomes.",
+          "Genetic material is in the nucleus, not the mitochondria.",
+          "Mitochondria use food in respiration; they do not store it."
+        ],
+        "why": "Mitochondria release energy by respiration, which powers the tail."
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What do phloem cells transport?",
+        "opts": [
+          "Dissolved sugars",
+          "Water and mineral ions",
+          "Oxygen and carbon dioxide",
+          "Grains of starch"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Water and mineral ions are carried in the xylem.",
+          "Gases move in and out of leaves by diffusion, not in the phloem.",
+          "Starch does not dissolve, so it cannot be transported – sugars are."
+        ],
+        "why": "Phloem carries dissolved sugars around the plant. Xylem carries water and mineral ions."
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "Why are nerve cells long, with branched endings?",
+        "opts": [
+          "To carry impulses and connect to other cells",
+          "To absorb water and mineral ions over a large surface area",
+          "To contract and move parts of the body",
+          "To store energy for the brain to use later"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "That describes a root hair cell.",
+          "That describes a muscle cell.",
+          "Nerve cells carry electrical impulses; they do not store energy for other cells."
+        ],
+        "why": "Their length carries impulses around the body, and the branches connect with many other cells."
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Xylem cells have no end walls and no cytoplasm. Why is this useful?",
+        "opts": [
+          "Water can flow up without obstruction",
+          "Sugars can move up and down the plant",
+          "Water can enter the cells by osmosis",
+          "Minerals can be made inside the tubes"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Sugars are moved in the phloem, not the xylem.",
+          "Osmosis needs a living cell with a membrane – xylem cells are dead tubes.",
+          "Mineral ions are absorbed from the soil, not made in the xylem."
+        ],
+        "why": "With nothing blocking the tube, water and mineral ions move up the plant easily."
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "A cell has a very large surface area and many mitochondria. What is it most likely adapted to do?",
+        "opts": [
+          "Absorbing ions by active transport",
+          "Absorbing water from the soil by osmosis",
+          "Carrying electrical impulses",
+          "Storing starch in the cell for later use"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Osmosis benefits from a large surface area, but it doesn’t need energy from mitochondria.",
+          "Nerve cells are long and branched; nothing here suggests that.",
+          "Storage cells don’t need a large surface area or many mitochondria."
+        ],
+        "why": "A large surface area helps absorption, and many mitochondria release the energy that active transport needs."
+      },
+      {
+        "t": "short",
+        "tier": "F",
+        "q": "Use the diagram. Cell P is a sperm cell. Explain two ways it is adapted for its function.",
+        "marks": [
+          "It has a tail, so it can swim to the egg",
+          "It has many mitochondria, which release energy for swimming"
+        ],
+        "why": "Give each adaptation and say how it helps. Two adaptations with no explanation earn only part of the marks.",
+        "fig": "specCells"
+      },
+      {
+        "t": "short",
+        "tier": "F",
+        "q": "Explain how a root hair cell is adapted to absorb water.",
+        "marks": [
+          "It has a long extension (the root hair), which gives it a large surface area",
+          "So more water is absorbed by osmosis in the same time"
+        ],
+        "why": "Say large surface area, not just large."
+      }
+    ]
+  },
+  "learnText": {
+    "idea": "Specialised cells have a structure that suits their job, so each type of cell does its job well.",
+    "parts": [
+      [
+        "Structure matches function",
+        "In a multicellular organism, cells have different jobs. The structure of each type of cell is adapted to its function. Cell differentiation makes this possible, because a cell develops the structures that its job needs."
+      ],
+      [
+        "Three animal examples",
+        "A sperm cell has a tail to swim, many mitochondria to release energy for swimming, and an acrosome with enzymes that digest proteins around the egg cell. A nerve cell is long, with branched endings, so it carries electrical impulses over a distance and connects with other nerve cells. A muscle cell contains protein filaments that slide past one another, allowing the cell to shorten, and many mitochondria to release the energy for contraction. The diagram shows the parts of a muscle cell, and the photo shows a nerve cell."
+      ],
+      [
+        "Three plant examples",
+        "A root hair cell has a long extension that gives a large surface area for taking in water and mineral ions. A xylem cell is hollow when mature and is strengthened with lignin, so it carries water and mineral ions up the plant and gives support. A phloem cell has end walls with pores, so dissolved sugars can pass between the cells. The photo below shows root hairs on a young plant."
+      ]
+    ],
+    "watch": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
+    "take": [
+      "A specialised cell has a structure that suits its function, so it does its job well.",
+      "Sperm cells have a tail, many mitochondria and an acrosome. Nerve cells are long and branched. Muscle cells contain protein filaments that slide past one another.",
+      "Root hair cells have a large surface area for absorption. Xylem cells are hollow and strengthened with lignin. Phloem cells have pores in their end walls."
+    ]
+  },
+  "learnQuestions": {
+    "prior": [
+      "Which structure in a cell releases energy from glucose?",
+      "Mitochondria",
+      "Mitochondria are where most of the energy is released by respiration.",
+      [
+        "The nucleus",
+        "The nucleus contains the genetic material. It does not release energy from glucose."
+      ],
+      [
+        "Chloroplasts",
+        "Chloroplasts make glucose in photosynthesis. They do not release energy from it."
+      ],
+      [
+        "The cell wall",
+        "The cell wall strengthens plant cells. It does not release energy."
+      ]
+    ],
+    "parts": [
+      [
+        "What does cell differentiation allow a cell to do?",
+        "Develop the structures that its job needs",
+        "Differentiation lets a cell develop the structures it needs, so it is adapted to its function.",
+        [
+          "Copy its DNA to make a new cell",
+          "Copying DNA to make new cells is mitosis, not differentiation."
+        ],
+        [
+          "Change into any other type of cell later",
+          "Most animal cells lose the ability to change once they have differentiated."
+        ],
+        [
+          "Take in water by the process of osmosis",
+          "Any cell can take in water by osmosis. This is not what differentiation does."
+        ]
+      ],
+      [
+        "What does the acrosome of a sperm cell contain?",
+        "Enzymes that digest proteins around the egg cell",
+        "The acrosome has enzymes. They digest proteins around the egg cell so the sperm can get to it.",
+        [
+          "Mitochondria that release energy for swimming",
+          "The mitochondria are in the middle part of the sperm cell, not in the acrosome."
+        ],
+        [
+          "Protein filaments that slide to make a cell contract",
+          "Those filaments are part of muscle cells, not the sperm acrosome."
+        ],
+        [
+          "DNA that makes the tail of the sperm cell",
+          "The DNA is in the nucleus. The acrosome holds enzymes."
+        ]
+      ],
+      [
+        "Why is a xylem cell strengthened with lignin?",
+        "It carries water upwards and gives support",
+        "Xylem cells are hollow and strengthened with lignin. They carry water and mineral ions up the plant and support it.",
+        [
+          "It lets sugars pass between cells through pores",
+          "That describes a phloem cell, which has end walls with pores."
+        ],
+        [
+          "It increases the surface area for taking in water",
+          "That describes a root hair cell, which has a long extension."
+        ],
+        [
+          "It releases energy for the movement of the cell",
+          "Xylem cells are hollow when mature and do not release energy for movement."
+        ]
+      ]
+    ],
+    "apply": [
+      "A muscle cell has many mitochondria. Which explanation is best?",
+      "They release energy for the cell to contract",
+      "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
+      [
+        "They build the protein filaments",
+        "Ribosomes make proteins; mitochondria release energy for contraction."
+      ],
+      [
+        "They digest proteins around an egg cell",
+        "That is the job of the enzymes in the acrosome of a sperm cell."
+      ],
+      [
+        "They give the cell a long shape for impulses",
+        "A long shape with branched endings suits a nerve cell, not mitochondria."
+      ]
+    ]
+  },
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:nerve-cell-lucifer-yellow",
+      "q": "The photograph shows one nerve cell. It has been stained so that it glows. A long, thin fibre and many short branches come out of the cell.\nHow is this cell adapted to its function?",
+      "opts": [
+        "It has many branches that connect with other cells",
+        "It has a tail that moves it towards an egg cell",
+        "It has a hair-like part that absorbs water from soil",
+        "It has a hollow centre that carries water up a plant"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This describes a sperm cell. A sperm cell has one tail and no branches.",
+        "This describes a root hair cell. It has one extension, not many branches.",
+        "This describes xylem. Xylem cells form long tubes."
+      ],
+      "hint": "Look at the shape of the cell. What comes out from the centre?",
+      "why": "A nerve cell has many branches. They connect with other cells, so it can carry electrical impulses from one part of the body to another."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:root-hairs-on-seedling",
+      "q": "The photograph shows a young plant that has just started to grow. The fine white threads near the end of its root are root hairs. A gardener moves the plant to new soil, and many of the root hairs break off.\nWhat is the most likely effect on the plant?",
+      "opts": [
+        "It takes in less water, so it may wilt",
+        "It takes in less light, so it may turn yellow",
+        "It takes in more water, so its cells may burst",
+        "It takes in less carbon dioxide, so it may not respire"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The leaves absorb light, not the root hairs.",
+        "With fewer root hairs, less water enters the root. Plant cells also have a strong cell wall.",
+        "Leaves take in carbon dioxide for photosynthesis. Respiration uses oxygen."
+      ],
+      "hint": "What do root hair cells absorb from the soil?",
+      "why": "Root hairs give the root a large surface area for absorbing water. With fewer root hairs, less water enters the plant by osmosis, so the plant may wilt."
+    }
+  ],
+  "photos": {
+    "nerve-cell-lucifer-yellow": {
+      "src": "/assets/catchup-photos/nerve-cell-lucifer-yellow.webp",
+      "w": 960,
+      "h": 698,
+      "alt": "Fluorescence microscope image of one nerve cell glowing yellow-green on a black background. Many thin branches spread out from a bright cell body. One long, thin fibre runs away from it to the bottom left.",
+      "credit": [
+        [
+          "Wellcome Collection",
+          "https://wellcomecollection.org/works/xe8dphau"
+        ],
+        [
+          "Richard Wingate"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "cropped, resized and converted to WebP"
+        ]
+      ]
+    },
+    "root-hairs-on-seedling": {
+      "src": "/assets/catchup-photos/root-hairs-on-seedling.webp",
+      "w": 960,
+      "h": 618,
+      "alt": "Close-up of a brown seed on dark soil. A short, pale root has grown out of it, and the end of the root is covered in many fine white threads.",
+      "credit": [
+        [
+          "Limonium sinuatum 2021-02-25 4228",
+          "https://commons.wikimedia.org/wiki/File:Limonium_sinuatum_2021-02-25_4228.jpg"
+        ],
+        [
+          "Salicyna"
+        ],
+        [
+          "CC BY-SA 4.0",
+          "https://creativecommons.org/licenses/by-sa/4.0/"
+        ],
+        [
+          "cropped, resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "sourceManifest": "data/ocr-biology-a/module2/specialised-gcse-source.json"
+}

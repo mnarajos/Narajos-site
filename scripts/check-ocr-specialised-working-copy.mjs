@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';const read=p=>JSON.parse(readFileSync(p,'utf8'));for(const [source,id,slug,extra] of [['spec','specialised','specialised-cells',6],['diff','differentiation','cell-differentiation',2]]){const a=read(`data/ocr-biology-a/module2/gcse-${source}-source.json`),b=read(`data/ocr-biology-a/module2/${id}-review.json`);assert.equal(b.status,'working-copy-not-for-learner-display');assert.equal(b.questions.length,a.concept.qs.length+a.photoQuestions.length+5+extra);assert.equal(b.questionEvidence.length,b.questions.length);assert.equal(b.learnText.parts.length,a.learnText.parts.length+2);assert.equal(b.learnQuestions.parts.length,a.learnQuestions.parts.length);assert.deepEqual(b.photos,a.photos);for(let i=0;i<a.concept.qs.length;i++)assert.equal(b.questions[i].t,a.concept.qs[i].t,`${id} source question ${i+1}`);assert(readFileSync(`public/ocr-biology-a/module2/${slug}/index.html`,'utf8').includes('LNLz7mswPkQ'));}console.log('Both GCSE source lessons retain their Learn text, checks, photos, linked recap video and original Revise positions; OCR review remains open.');
+const specialised=read('data/ocr-biology-a/module2/specialised-review.json');
+assert.match(specialised.learnText.parts[1][1],/enzymes that digest proteins around the egg cell/);
+const acrosome=specialised.questions.find(q=>q.q==='What does the acrosome of a sperm cell contain?');
+assert.equal(acrosome.opts[acrosome.a],'Enzymes that digest proteins around the egg cell');
+const {default:vm}=await import('node:vm');
+const context={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/cell-differentiation/lesson.js','utf8'),context);
+const differentiation=read('data/ocr-biology-a/module2/differentiation-review.json');
+assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrSpecialisedCopy.learnQuestions)),differentiation.learnQuestions,'Differentiation Learn questions and feedback must match the reviewed copy.');
+const specialisedContext={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/specialised-cells/lesson.js','utf8'),specialisedContext);
+assert.deepEqual(JSON.parse(JSON.stringify(specialisedContext.window.OcrSpecialisedCopy.learnQuestions)),specialised.learnQuestions,'Specialised-cell Learn questions and feedback must match the reviewed copy.');
