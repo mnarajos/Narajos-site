@@ -21,8 +21,9 @@ function decorate() {
     const card = CARDS.find(item => item.pattern.test(text));
     if (!card) return;
     done.add(paragraph);
-    if (card.replace) paragraph.replaceWith(cardFor(card.id));
-    else paragraph.after(cardFor(card.id));
+    paragraph.after(cardFor(card.id));
+    // Hidden rather than removed, so scripts that read the lesson text still find it.
+    if (card.replace) paragraph.hidden = true;
   });
 }
 new MutationObserver(decorate).observe(main, {childList: true, subtree: true});
