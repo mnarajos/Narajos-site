@@ -116,6 +116,11 @@
     .toptabs{margin-left:0;width:100%}
   }
 
+  .view-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .view-pick[hidden]{display:none}
+  .view-pick button{flex:1 1 auto;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 .85rem system-ui,sans-serif;cursor:pointer}
+  .view-pick button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .view-pick button:disabled{opacity:.45;cursor:default}
   .toptabs, .btn-row { flex-wrap: wrap; }
   .guide-panel { padding: .65rem .85rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
   .guide-instructions > p { margin: .2rem 0 .55rem; }
@@ -140,6 +145,8 @@
     .toptab { padding-inline: .65rem; }
     main[data-guide="true"] .loc { display: none; }
   }
+  /* Phones: the three processes on one row. */
+  @media (max-width:560px){.toptabs{flex-wrap:nowrap}.toptab{flex:1 1 auto;padding:8px 4px;min-height:44px}.toptab .more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -159,8 +166,8 @@
     </div>
     <div class="toptabs" role="group" aria-label="Choose a process">
       <button class="toptab" data-top="photosynthesis" aria-pressed="true">🌱 Photosynthesis</button>
-      <button class="toptab" data-top="aerobic" aria-pressed="false">🔥 Aerobic respiration</button>
-      <button class="toptab" data-top="anaerobic" aria-pressed="false">💤 Anaerobic respiration</button>
+      <button class="toptab" data-top="aerobic" aria-pressed="false">🔥 Aerobic<span class="more"> respiration</span></button>
+      <button class="toptab" data-top="anaerobic" aria-pressed="false">💤 Anaerobic<span class="more"> respiration</span></button>
     </div>
   </div>
   <div class="subtabs" id="subtabs"></div>
@@ -183,6 +190,7 @@
         <p id="guide-explanation" class="reading-copy"></p>
       </details>
     </section>
+    <div class="view-pick" id="view-pick" role="group" aria-label="View" hidden></div>
     <div class="vizwrap">
       <canvas id="viz" role="img"></canvas>
       <div class="loc" id="loc"><span class="pin"></span><span id="loc-txt"></span></div>
@@ -267,7 +275,64 @@ function size(){
   }
 }
 window.addEventListener("resize",size);
-function enter(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,CW,CH);
+/* Phones only: the diagrams are 940 units wide, too small to read when shrunk to fit.
+   The view moves in on the part that is changing; "Whole diagram" shows everything. Wider screens are unaffected. */
+const FOCUS={
+  glycolysis:[[40,150,370,200],[70,180,290,170],[190,180,300,170],[340,100,330,340],[440,100,340,340],[480,90,440,350],[520,90,400,350],[600,90,320,350],[500,90,420,390]],
+  link:[[80,200,300,180],[100,80,430,270],[240,100,360,260],[320,190,470,290],[340,90,590,370],[580,200,360,260],[560,200,380,290]],
+  krebs:[[220,70,360,260],[220,70,360,260],[220,190,470,270],[240,120,680,350],[190,110,610,370],[190,110,730,370]],
+  anaer:{glu:[30,140,320,290],inv:[30,140,320,290],split:[160,140,390,240],nadPi:[180,130,380,290],adp:[70,130,650,370],travel:[390,140,480,400],
+    wait:[180,280,520,260],co2:[180,260,540,280],react:[180,270,560,270],out:[360,260,590,290],last:[180,230,740,310]},
+  oxphos:{chain:[84,84,626,440],synthase:[560,180,300,350]},
+  /* photosynthesis: the student picks the part, so the view never moves by itself */
+  ldr:{psii:[80,110,300,340],psi:[390,110,300,340],synthase:[560,180,300,350],dark:[300,80,560,360]},
+  calvin:{fix:[95,70,455,250],red:[395,60,540,450],regen:[100,175,430,330],stopped:[120,100,620,340]}
+};
+const PICK={
+  oxphos:[["chain","Electron chain"],["synthase","ATP synthase"]],
+  ldr:[["psii","PSII"],["psi","PSI"],["synthase","ATP synthase"]],
+  calvin:[["fix","Fixation"],["red","Reduction"],["regen","Regeneration"]]
+};
+let VIEW="follow", FOLLOWING=false, CAM=null, camKey="", camAt=0;
+const narrow=()=>CW<500 && !isGuided();
+function focusRect(){
+  if(!narrow() || VIEW==="whole" || (S.sub==="glycolysis"&&S.glyAll)) return null;
+  if(S.sub==="glycolysis") return FOCUS.glycolysis[gly().step];
+  if(S.sub==="link") return FOCUS.link[lnk().step];
+  if(S.sub==="krebs") return FOCUS.krebs[krb().step];
+  if(S.sub==="oxphos") return chemiBlocked(CH_CFG.oxphos) ? [120,84,600,440]   /* keeps the "what has stopped" box in view */
+    : FOCUS.oxphos[VIEW];
+  if(S.sub==="ldr") return S.dark ? FOCUS.ldr.dark : FOCUS.ldr[VIEW];
+  if(S.sub==="calvin") return (S.dark||S.noCO2) ? FOCUS.calvin.stopped : FOCUS.calvin[VIEW];
+  const I=anaIdx(), st=anaAt(anaElapsed()/anaTotalTime()).st;
+  return FOCUS.anaer[Object.keys(FOCUS.anaer).find(k=>I[k]===st && !(k==="co2"&&!anaCfg().co2))||"last"];
+}
+let viewKey="";
+function viewButtons(){
+  const box=document.getElementById("view-pick"), show=narrow()&&!(S.sub==="glycolysis"&&S.glyAll);
+  const key=show?S.sub:"";
+  if(key!==viewKey){ viewKey=key;
+    const opts=[...(PICK[S.sub]||[["follow","Follow the reaction"]]),["whole",(PICK[S.sub]||[]).length>2?"Whole":"Whole diagram"]]; VIEW=opts[0][0];
+    box.replaceChildren(...(show?opts.map(([v,label])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=label;
+      b.setAttribute("aria-pressed",String(v===VIEW));
+      b.addEventListener("click",()=>{ VIEW=v; for(const o of box.children) o.setAttribute("aria-pressed",String(o===b)); });
+      return b; }):[]));
+    box.hidden=!show; size(); }
+  /* while the model is stopped the view is set to show why, so the part buttons rest */
+  const held=(S.sub==="oxphos"&&chemiBlocked(CH_CFG.oxphos))||(S.sub==="ldr"&&S.dark)||(S.sub==="calvin"&&(S.dark||S.noCO2));
+  for(const b of box.children) if(b.disabled!==held) b.disabled=held;
+}
+function follow(){
+  const r=focusRect(), now=performance.now(), key=S.sub+"|"+VIEW;
+  FOLLOWING=!!r;
+  if(!r){ CAM=null; if(narrow()){ VS=Math.min(CW/VW,CH/VH); OX=(CW-VW*VS)/2; OY=(CH-VH*VS)/2; } return; }
+  if(!CAM||camKey!==key){ CAM=r.slice(); camKey=key; }
+  else { const k=1-Math.exp(-Math.min(0.1,(now-camAt)/1000)*3); for(let i=0;i<4;i++) CAM[i]+=(r[i]-CAM[i])*k; }
+  camAt=now;
+  const top=44, [x,y,w,h]=CAM;
+  VS=Math.min(CW/w,(CH-top)/h,1.35); OX=CW/2-(x+w/2)*VS; OY=top+(CH-top)/2-(y+h/2)*VS;
+}
+function enter(){follow();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,CW,CH);
   const g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,"#14252f");g.addColorStop(1,"#0d1a24");
   ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);ctx.translate(OX,OY);ctx.scale(VS,VS);}
 if(!CanvasRenderingContext2D.prototype.roundRect){
@@ -342,6 +407,7 @@ function inOut(x,y,ins,outs,hl){ // ins consumed (red), outs produced (green), s
   ctx.restore();
 }
 function title(txt,sub){
+  if(FOLLOWING) return;
   ctx.save();ctx.textAlign="center";
   ctx.fillStyle="#e7f1f8";ctx.font="800 20px system-ui,sans-serif";ctx.fillText(txt,VW/2,40);
   if(sub){ctx.fillStyle="#7fa0b4";ctx.font="600 12.5px system-ui,sans-serif";ctx.fillText(sub,VW/2,62);}
@@ -382,10 +448,10 @@ STAGES.link={
 /* ---- KREBS CYCLE ---- */
 STAGES.krebs={
   top:"aerobic", loc:"Mitochondrial matrix", locColor:"#c85a2b", equation:"",
-  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b>, <b>1 reduced FAD</b> and <b>1 ATP</b>. Reduced FAD is not shown in this model. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and oxidation steps return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
+  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b>, <b>1 reduced FAD</b> and <b>1 ATP</b>. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and oxidation steps return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
   facts:["Acetyl CoA (2C) + oxaloacetate (4C) \u2192 citrate (6C); coenzyme A is released and reused.",
     "Two decarboxylations release 2 CO\u2082 per turn (6C \u2192 5C \u2192 4C).",
-    "Three oxidations produce 3 reduced NAD; another produces reduced FAD (not shown).",
+    "Three oxidations produce 3 reduced NAD; another produces 1 reduced FAD.",
     "1 ATP is made by substrate-level phosphorylation; oxaloacetate is regenerated."],
   type:"krebs"
 };
@@ -730,18 +796,6 @@ function drawChemi(){
     ctx.beginPath();ctx.roundRect(x0+2,ty-11,w+12,22,6);ctx.fill();
     ctx.fillStyle=col;ctx.fillText(txt,x0+8,ty); }
   ctx.restore();
-  // water + the slow visible split
-  for(const w of C.waters){ if(w.gone) continue;
-    ctx.fillStyle="#7fb8e0";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.fillText("H\u2082O",w.x,w.y); }
-  if(C.split){ const t=C.split.t, sx=C.split.x, sy=C.split.y;
-    ctx.save();ctx.globalAlpha=Math.max(0,1-t*1.6);
-    ctx.fillStyle="#9ad2f5";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText("H\u2082O",sx-20,sy); ctx.fillText("H\u2082O",sx+20,sy+8); ctx.restore();
-    ctx.save();ctx.globalAlpha=Math.min(1,t*1.7);
-    for(let i=0;i<4;i++) drawProtonC(sx-32+i*22, sy-12-t*16);
-    for(let i=0;i<4;i++) electronDot(sx-20+i*15, sy+8+t*18);
-    ctx.globalAlpha=Math.min(1,t*1.4); pill(sx-72,sy+4,"O\u2082","#3d8fd6",11);
-    ctx.restore(); }
   for(const p of C.protons){ if(p.state!=="low"&&p.state!=="high") continue;
     const a=(p.state==="low"&&p.age>5)?Math.max(0,1-(p.age-5)/0.9):1;
     ctx.globalAlpha=a; drawProtonC(p.x,p.y); ctx.globalAlpha=1; }
@@ -768,6 +822,19 @@ function drawChemi(){
   ctx.fillStyle="#e6f4fb";ctx.font="700 9px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
   if(cfg.enzLab.length===1){ ctx.font="800 20px system-ui";ctx.fillText(cfg.enzLab[0],LG.enz.x,LG.enz.y-22); }
   else { ctx.fillText(cfg.enzLab[0],LG.enz.x,LG.enz.y-27);ctx.fillText(cfg.enzLab[1],LG.enz.x,LG.enz.y-12); }
+  // water + the slow visible split: drawn after the electron path and complexes so it is in front
+  for(const w of C.waters){ if(w.gone) continue;
+    ctx.fillStyle="#7fb8e0";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.save();ctx.strokeStyle="#24272d";ctx.lineWidth=5;ctx.lineJoin="round";ctx.strokeText("H\u2082O",w.x,w.y);ctx.restore();ctx.fillText("H\u2082O",w.x,w.y); }
+  if(C.split){ const t=C.split.t, sx=C.split.x, sy=C.split.y;
+    ctx.save();ctx.globalAlpha=Math.max(0,1-t*1.6);
+    ctx.fillStyle="#9ad2f5";ctx.font="800 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("H\u2082O",sx-20,sy); ctx.fillText("H\u2082O",sx+20,sy+8); ctx.restore();
+    ctx.save();ctx.globalAlpha=Math.min(1,t*1.7);
+    for(let i=0;i<4;i++) drawProtonC(sx-32+i*22, sy-12-t*16);
+    for(let i=0;i<4;i++) electronDot(sx-20+i*15, sy+8+t*18);
+    ctx.globalAlpha=Math.min(1,t*1.4); pill(sx-72,sy+4,"O\u2082","#3d8fd6",11);
+    ctx.restore(); }
   drawSynthase(LG.synth.x, C.atp?C.atp.rotor:0);
   for(const p of C.protons){ if(p.state!=="low"&&p.state!=="high") drawProtonC(p.x,p.y); }   // in front of the complexes
   // substrate bound in the enzyme (pale) -> vivid product
@@ -1302,7 +1369,7 @@ function drawGly(){
   if(st>=5){ ctx.save();ctx.fillStyle="#8fa8b8";ctx.font="700 9.5px system-ui";
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("products",GG.prod.hdr[0],GG.prod.hdr[1]);ctx.restore(); }
   for(const c of G.curls) drawCurl(c.x,c.y,c.age);
-  ctx.save();ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="700 10.5px system-ui";
+  ctx.save();if(FOLLOWING)ctx.globalAlpha=0;ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="700 10.5px system-ui";
   ctx.fillStyle="#8fa8b8";
   ctx.fillText("this glucose \u2014 ATP used "+G.tot.used+"   made "+G.tot.made+"   net +"+(G.tot.made-G.tot.used)+
     "   reduced NAD "+G.tot.rnad+"   pyruvate "+G.tot.pyr, 76, 528);
@@ -1499,7 +1566,7 @@ function drawLnk(){
     ctx.fillText("\u2192 into the Krebs cycle",700,460); }
   for(const c of K.curls) drawCurl(c.x,c.y,c.age);
   const t=lnkTotals(st);
-  ctx.save();ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="700 10.5px system-ui";
+  ctx.save();if(FOLLOWING)ctx.globalAlpha=0;ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="700 10.5px system-ui";
   ctx.fillStyle="#8fa8b8";
   ctx.fillText("this pyruvate \u2014 CO\u2082 "+t.co2+"   reduced NAD "+t.rnad+"   acetyl CoA "+t.acoa+"   ATP 0", 76, 496);
   ctx.fillStyle="#c3d4e0";
@@ -1515,14 +1582,14 @@ function drawCO2Parked(){ ctx.save();
    THE KREBS CYCLE — acetyl CoA enters at the TOP, CoA is released and
    recycled, and the substrate travels round a colour-coded ring losing
    two carbons as CO2. Purple is reserved for the key products (reduced
-   NAD and ATP); the cycle intermediates stay grey. FAD is left out.
+   NAD and ATP); the cycle intermediates stay grey. FAD is reduced at the 4C.
    ====================================================================== */
 const KG={ cx:470, cy:296, rx:215, ry:126,
   aOAA:250*Math.PI/180, aWAIT:234*Math.PI/180, aCIT:320*Math.PI/180,
   aC5:30*Math.PI/180, aC4:130*Math.PI/180,
   entry:[396,96], coaOut:[812,104],
   prod:{x:854,y0:152,dy:38}, q:{x0:326,y:84,dx:58,shown:3} };
-const C_OX="#159b8a", C_KREG="#3d8fd6", C_OAA="#e6c84f";
+const C_OX="#159b8a", C_KREG="#3d8fd6", C_OAA="#e6c84f", C_FAD="#3f7d72", C_RFAD="#0f766e";
 function ovalAt(x){ return {x, y:LG.memY, rx:LG.ovalRx, ry:LG.ovalRy}; }
 function kPt(a){ return [KG.cx+KG.rx*Math.cos(a), KG.cy+KG.ry*Math.sin(a)]; }
 function kArc(a0,a1,n){ const o=[]; let d=a1-a0; while(d<0)d+=6.283;
@@ -1533,13 +1600,13 @@ const KSTA=[kPt(KG.aOAA), kPt(KG.aCIT), kPt(KG.aC5), kPt(KG.aC4)], KWAIT=kPt(KG.
 const KSTEPS=[
   {d:2.4, t:"Acetyl CoA (2C) comes down from the top and touches the oxaloacetate (4C) waiting at the front of the cycle."},
   {d:2.8, t:"Condensation: the two join to form citrate \u2014 a 6C chain. Coenzyme A is released and reused."},
-  {d:4.2, t:"NAD moves out from the matrix towards the citrate, the 5C and the 4C. ADP and Pi move in on the 4C."},
-  {d:5.4, t:"Two carbons come away as CO\u2082 and drift into the matrix. Three NAD are reduced, and ADP + Pi join on the 4C to make ATP."},
+  {d:4.2, t:"NAD moves out from the matrix towards the citrate, the 5C and the 4C. FAD, ADP and Pi move in on the 4C."},
+  {d:5.4, t:"Two carbons come away as CO\u2082 and drift into the matrix. Three NAD and one FAD are reduced, and ADP + Pi join on the 4C to make ATP."},
   {d:3.0, t:"Each molecule moves round to the next position, and the waiting oxaloacetate takes its place at the front."},
   {d:2.6, t:"The products move away from the cycle. Oxaloacetate is regenerated, so the cycle can turn again."}
 ];
 let KRB=null;
-function makeKrb(){ return {step:0,t:0,curls:[],cum:{acoa:0,co2:0,rnad:0,atp:0,turns:0},
+function makeKrb(){ return {step:0,t:0,curls:[],cum:{acoa:0,co2:0,rnad:0,rfad:0,atp:0,turns:0},
   queue:[{x:KG.q.x0,y:KG.q.y},{x:KG.q.x0+KG.q.dx,y:KG.q.y}]}; }
 function krb(){ if(!KRB) KRB=makeKrb(); return KRB; }
 function krbSlot(i){ return [KG.q.x0+Math.min(i,KG.q.shown-1)*KG.q.dx, KG.q.y]; }
@@ -1552,7 +1619,7 @@ function updateKrb(dt){ const K=krb(), sp=S.speed*krbRate();
   if(S.playing){ K.t+=dt*sp;
     if(K.t>=KSTEPS[K.step].d){ K.t=0; K.step++;
       if(K.step>=KSTEPS.length){ K.step=0; const n=Math.max(1,K.queue.length);
-        K.cum.turns+=n; K.cum.acoa+=n; K.cum.co2+=2*n; K.cum.rnad+=3*n; K.cum.atp+=1*n;
+        K.cum.turns+=n; K.cum.acoa+=n; K.cum.co2+=2*n; K.cum.rnad+=3*n; K.cum.rfad+=n; K.cum.atp+=1*n;
         K.queue.shift(); K.queue.push({x:krbSlot(KG.q.shown-1)[0],y:-40}); } } }
   for(let i=0;i<K.queue.length;i++){ const q=K.queue[i], t=krbSlot(i);
     q.x+=(t[0]-q.x)*Math.min(1,dt*sp*2.2); q.y+=(t[1]-q.y)*Math.min(1,dt*sp*2.2); }
@@ -1620,9 +1687,9 @@ function drawKrb(){
     if(st===2||st===3) drawKrbCoenzymes(st,f); }
   for(const c of K.curls) drawCurl(c.x,c.y,c.age);
   ctx.save();ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="700 11px system-ui";
-  ctx.fillStyle="#c3d4e0";
+  ctx.fillStyle="#c3d4e0";if(FOLLOWING)ctx.globalAlpha=0;
   ctx.fillText("acetyl CoA used "+K.cum.acoa+"    turns completed "+K.cum.turns+
-    "    CO\u2082 "+K.cum.co2+"    reduced NAD "+K.cum.rnad+"    ATP "+K.cum.atp, 76, 552);
+    "    CO\u2082 "+K.cum.co2+"    reduced NAD "+K.cum.rnad+"    reduced FAD "+K.cum.rfad+"    ATP "+K.cum.atp, 76, 552);
   ctx.restore(); }
 function drawKrbEntry(st,f){
   const K=krb(), L=(a,b,u)=>a+(b-a)*u, tgt=KSTA[0];
@@ -1661,6 +1728,11 @@ function drawKrbCoenzymes(st,f){
       ctx.strokeStyle="rgba(10,25,35,.55)";ctx.lineWidth=1.1;ctx.stroke();
       ctx.fillStyle="#9fc4d6";ctx.font="800 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.fillText("CO\u2082",cx,cy-20);ctx.restore(); } }
+  { // one FAD is also reduced, at the 4C
+    const c=KSTA[3], t=[c[0]+64,c[1]-8], d=kProdSlot(6);
+    if(st===2){ const u=seg(f,0.3,0.95); pill(L(430,t[0],u), L(364,t[1],u), "FAD", C_FAD, 10); }
+    else if(f<0.30) pill(t[0],t[1],"FAD",C_FAD,10);
+    else { const u=seg(f,0.46,0.96); pill(L(t[0],d[0],u), L(t[1],d[1],u), "reduced FAD", C_RFAD, 10); } }
   // ADP and Pi move in on the 4C and join there to make ATP
   const c4=KSTA[3], dA=kProdSlot(5), aL=[c4[0]-36,c4[1]+26], pR=[c4[0]+36,c4[1]+26];
   if(st===2){ const u=seg(f,0.10,0.95);
@@ -1690,6 +1762,7 @@ function drawKrbProducts(st,f){
   for(let i=0;i<3;i++){ const s=kProdSlot(2+i);
     if(st===3 && f<0.95) continue;
     pill(s[0]+shift,s[1],"reduced NAD",C_RNAD,10); }
+  if(!(st===3 && f<0.95)){ const s=kProdSlot(6); pill(s[0]+shift,s[1],"reduced FAD",C_RFAD,10); }
   { const s=kProdSlot(5);
     if(!(st===3 && f<0.95)) pill(s[0]+shift,s[1],"ATP",C_ATP,10); }
   ctx.restore(); }
@@ -1800,7 +1873,7 @@ function drawAna(){
   for(const c of A.curls) drawCurl(c.x,c.y,c.age);
   ctx.save();ctx.textAlign="right";ctx.textBaseline="middle";
   ctx.fillStyle=cfg.prodCol;ctx.font="800 11px system-ui";ctx.fillText(cfg.note,920,522);
-  ctx.textAlign="left";ctx.fillStyle="#c3d4e0";ctx.font="700 11px system-ui";
+  ctx.textAlign="left";ctx.fillStyle="#c3d4e0";ctx.font="700 11px system-ui";if(FOLLOWING)ctx.globalAlpha=0;
   ctx.fillText("glucose used "+A.cum.glucose+"    ATP made (net) "+A.cum.atp+"    "+
     (isP?"ethanol":"lactate")+" "+A.cum.prod+"    NAD regenerated "+A.cum.nad+
     (isP?("    CO\u2082 "+A.cum.co2):""), 76, 546);
@@ -2085,6 +2158,7 @@ function renderTally(){
       ["\u03a3","turns completed","#e0a021",K.cum.turns],
       ["C","CO\u2082 made","#7a8a96",K.cum.co2],
       ["N","reduced NAD made","#6b21a8",K.cum.rnad],
+      ["F","reduced FAD made","#0f766e",K.cum.rfad],
       ["\u26a1","ATP made","#8b5cf6",K.cum.atp]];
     box.innerHTML=rows.map(([ic,nm,col,v])=>'<div class="trow"><span class="ic" style="--tally-color:'+col+'">'+ic+'</span><span class="nm">'+nm+'</span><span class="ct">'+v+'</span></div>').join("");
     return;
@@ -2202,6 +2276,7 @@ function frame(now){
       const el=document.getElementById("s-glytime");
       if(el){ el.value=Math.round(fr*1000); document.getElementById("r-glytime").textContent=Math.round(fr*100)+"%"; } } }
   st.step=S.step; // expose to draw
+  viewButtons();
   enter();
   if(st.type==="chemi") drawChemi();
   else if(st.type==="calvin") drawCalvin();
@@ -2210,6 +2285,7 @@ function frame(now){
   else if(st.type==="krebs") drawKrb();
   else if(st.type==="anaer") drawAna();
   else st.draw(S.frac);
+  if(FOLLOWING){ ctx.save(); ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle="#14252f"; ctx.fillRect(0,0,CW,44); ctx.restore(); }   // clear strip behind the location label
   // step bar
   if(st.type==="path"){
     document.getElementById("step-num").textContent="Step "+(S.step+1)+" / "+st.steps.length;

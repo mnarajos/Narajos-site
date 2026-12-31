@@ -5,6 +5,7 @@ import { readdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import axe from "axe-core";
 import { servePublic } from "./browser-test-site.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 const { server, base } = await servePublic();
 // The last step reached, printed if the run fails, so a CI log says where it stopped.
@@ -14,6 +15,7 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: "dark", reducedMotion: "reduce" });
   await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await page.addInitScript(tickAllFlashcardTopics);
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   page.on("dialog", dialog => dialog.accept());
 

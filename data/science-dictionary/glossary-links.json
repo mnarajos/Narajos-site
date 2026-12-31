@@ -1,0 +1,4014 @@
+{
+  "aaq-adverse-effect": {
+    "entry": "SCI-0024"
+  },
+  "aaq-allele": {
+    "entry": "SCI-1304"
+  },
+  "aaq-anabolism": {
+    "entry": "SCI-0045"
+  },
+  "aaq-antibody": {
+    "entry": "SCI-1179"
+  },
+  "aaq-antigen": {
+    "entry": "SCI-0058"
+  },
+  "aaq-basal-metabolic-rate": {
+    "entry": "SCI-0082"
+  },
+  "aaq-catabolism": {
+    "entry": "SCI-0126"
+  },
+  "aaq-cell": {
+    "entry": "SCI-0133"
+  },
+  "aaq-diffusion": {
+    "entry": "SCI-0253"
+  },
+  "aaq-dose-response": {
+    "entry": "SCI-0272"
+  },
+  "aaq-false-negative": {
+    "entry": "SCI-0350"
+  },
+  "aaq-false-positive": {
+    "entry": "SCI-0351"
+  },
+  "aaq-fertilisation": {
+    "entry": "SCI-0356"
+  },
+  "aaq-follicle": {
+    "entry": "SCI-0624"
+  },
+  "aaq-genotype": {
+    "entry": "SCI-0394"
+  },
+  "aaq-homeostasis": {
+    "entry": "SCI-0430"
+  },
+  "aaq-immunosuppression": {
+    "entry": "SCI-0446"
+  },
+  "aaq-neurotransmitter": {
+    "entry": "SCI-0578",
+    "differs": "This lesson retains the synapse context for the broader nearby-target-cell dictionary meaning."
+  },
+  "aaq-ovulation": {
+    "entry": "SCI-0625"
+  },
+  "aaq-pathogen": {
+    "entry": "SCI-1303"
+  },
+  "aaq-pharmacokinetics": {
+    "entry": "SCI-0661"
+  },
+  "aaq-phenotype": {
+    "entry": "SCI-0666"
+  },
+  "aaq-placebo": {
+    "entry": "SCI-0673",
+    "differs": "This lesson specifies the absence of the active substance being tested in a medicine trial."
+  },
+  "aaq-placenta": {
+    "entry": "SCI-0674"
+  },
+  "aaq-randomised": {
+    "entry": "SCI-0736"
+  },
+  "aaq-screening": {
+    "entry": "SCI-0816"
+  },
+  "aaq-serial-dilution": {
+    "entry": "SCI-0827",
+    "differs": "The lesson explains that each dilution is made from the preceding solution, a useful practical step."
+  },
+  "aaq-tissue": {
+    "entry": "SCI-0917"
+  },
+  "aaq-zygote": {
+    "entry": "SCI-0989"
+  },
+  "accuracy": {
+    "entry": "SCI-0009"
+  },
+  "action-potential": {
+    "entry": "SCI-0013"
+  },
+  "activation-energy": {
+    "entry": "SCI-1106"
+  },
+  "active-site": {
+    "entry": "SCI-0016"
+  },
+  "active-transport": {
+    "entry": "SCI-0017",
+    "differs": "The A-level lesson also covers movement against a charge gradient; the shared dictionary describes a concentration gradient."
+  },
+  "allele": {
+    "entry": "SCI-0035"
+  },
+  "allele-frequency": {
+    "entry": "SCI-1078"
+  },
+  "allosteric-regulation": {
+    "entry": "SCI-1047"
+  },
+  "amino-acid": {
+    "entry": "SCI-0995"
+  },
+  "anomaly": {
+    "entry": "SCI-0051"
+  },
+  "antibody": {
+    "entry": "SCI-1185"
+  },
+  "anticodon": {
+    "entry": "SCI-1035"
+  },
+  "antigen": {
+    "entry": "SCI-1155"
+  },
+  "atp": {
+    "entry": "SCI-0996"
+  },
+  "autosomal-linkage": {
+    "entry": "SCI-1131"
+  },
+  "biodiversity": {
+    "entry": "SCI-0092"
+  },
+  "biomass": {
+    "entry": "SCI-0095"
+  },
+  "bohr-effect": {
+    "entry": "SCI-1026"
+  },
+  "calibration": {
+    "entry": "SCI-0108"
+  },
+  "calvin-cycle": {
+    "entry": "SCI-1056"
+  },
+  "cardiac-output": {
+    "entry": "SCI-0123"
+  },
+  "carrier-protein": {
+    "entry": "SCI-1015"
+  },
+  "carrying-capacity": {
+    "entry": "SCI-1079"
+  },
+  "cell-cycle": {
+    "entry": "SCI-0134"
+  },
+  "cellulose": {
+    "entry": "SCI-1099"
+  },
+  "chemiosmosis": {
+    "entry": "SCI-1048"
+  },
+  "chloroplast": {
+    "entry": "SCI-1191"
+  },
+  "chromosome": {
+    "entry": "SCI-0160"
+  },
+  "codon": {
+    "entry": "SCI-1036"
+  },
+  "cohesion-tension-theory": {
+    "entry": "SCI-1027"
+  },
+  "compare": {
+    "entry": "SCI-1187"
+  },
+  "complementary-base-pairing": {
+    "entry": "SCI-1115"
+  },
+  "concentration-gradient": {
+    "entry": "SCI-0188"
+  },
+  "condensation-reaction": {
+    "entry": "SCI-0998"
+  },
+  "confidence-interval": {
+    "entry": "SCI-0196"
+  },
+  "control-variable": {
+    "entry": "SCI-0214"
+  },
+  "correlation": {
+    "entry": "SCI-1330"
+  },
+  "correlation-coefficient": {
+    "entry": "SCI-0220"
+  },
+  "degenerate-genetic-code": {
+    "entry": "SCI-1128"
+  },
+  "denature": {
+    "entry": "SCI-1109",
+    "differs": "The glossary defines the verb, while the dictionary defines denaturation as a process."
+  },
+  "denitrification": {
+    "entry": "SCI-1057"
+  },
+  "dependent-variable": {
+    "entry": "SCI-0241"
+  },
+  "depolarisation": {
+    "entry": "SCI-0242"
+  },
+  "describe": {
+    "entry": "SCI-0247"
+  },
+  "diffusion": {
+    "entry": "SCI-0253"
+  },
+  "dipeptide": {
+    "entry": "SCI-1104"
+  },
+  "directional-selection": {
+    "entry": "SCI-1080"
+  },
+  "disaccharide": {
+    "entry": "SCI-0999"
+  },
+  "disruptive-selection": {
+    "entry": "SCI-1081"
+  },
+  "disulfide-bridge": {
+    "entry": "SCI-1105"
+  },
+  "dna": {
+    "entry": "SCI-1184"
+  },
+  "dna-ligase": {
+    "entry": "SCI-1068"
+  },
+  "dna-polymerase": {
+    "entry": "SCI-1116"
+  },
+  "dna-probe": {
+    "entry": "SCI-1130"
+  },
+  "ecosystem": {
+    "entry": "SCI-0278"
+  },
+  "enzyme": {
+    "entry": "SCI-0323"
+  },
+  "enzyme-substrate": {
+    "entry": "SCI-0886"
+  },
+  "enzyme-substrate-complex": {
+    "entry": "SCI-1107"
+  },
+  "epigenetics": {
+    "entry": "SCI-1069"
+  },
+  "error-bars": {
+    "entry": "SCI-1329"
+  },
+  "ester-bond": {
+    "entry": "SCI-1101",
+    "differs": "The lesson describes ester formation more generally; the dictionary gives the A-level lipid context."
+  },
+  "estimate": {
+    "entry": "SCI-0331"
+  },
+  "evaluate": {
+    "entry": "SCI-1331"
+  },
+  "evolution": {
+    "entry": "SCI-1165"
+  },
+  "exon": {
+    "entry": "SCI-1037"
+  },
+  "explain": {
+    "entry": "SCI-0344"
+  },
+  "extrapolate": {
+    "entry": "SCI-0348",
+    "differs": "The glossary uses the verb form; the dictionary defines extrapolation and adds a caution about certainty."
+  },
+  "facilitated-diffusion": {
+    "entry": "SCI-0992"
+  },
+  "fluid-mosaic-model": {
+    "entry": "SCI-1020"
+  },
+  "gcse-abiotic-factor": {
+    "entry": "SCI-0001"
+  },
+  "gcse-acceleration": {
+    "entry": "SCI-0008"
+  },
+  "gcse-accuracy": {
+    "entry": "SCI-0009"
+  },
+  "gcse-acid": {
+    "entry": "SCI-0010"
+  },
+  "gcse-acid-rain": {
+    "entry": "SCI-0012"
+  },
+  "gcse-activation-energy": {
+    "entry": "SCI-0015"
+  },
+  "gcse-active-site": {
+    "entry": "SCI-0016"
+  },
+  "gcse-active-transport": {
+    "entry": "SCI-0017"
+  },
+  "gcse-aerobic-respiration": {
+    "entry": "SCI-1208"
+  },
+  "gcse-alkali": {
+    "entry": "SCI-0031"
+  },
+  "gcse-alkane": {
+    "entry": "SCI-0033"
+  },
+  "gcse-alkene": {
+    "entry": "SCI-0034"
+  },
+  "gcse-allele": {
+    "entry": "SCI-0035"
+  },
+  "gcse-alloy": {
+    "entry": "SCI-0037"
+  },
+  "gcse-alpha-particle": {
+    "entry": "SCI-0038"
+  },
+  "gcse-alternating-current": {
+    "entry": "SCI-0039"
+  },
+  "gcse-amplitude": {
+    "entry": "SCI-0043"
+  },
+  "gcse-anaerobic-respiration": {
+    "entry": "SCI-1209"
+  },
+  "gcse-anomaly": {
+    "entry": "SCI-0051"
+  },
+  "gcse-antibiotic": {
+    "entry": "SCI-0055"
+  },
+  "gcse-antibody": {
+    "entry": "SCI-0057"
+  },
+  "gcse-antigen": {
+    "entry": "SCI-0058"
+  },
+  "gcse-artery": {
+    "entry": "SCI-0064"
+  },
+  "gcse-atmosphere": {
+    "entry": "SCI-0067"
+  },
+  "gcse-atom": {
+    "entry": "SCI-0068"
+  },
+  "gcse-atomic-number": {
+    "entry": "SCI-0070"
+  },
+  "gcse-avogadro-constant": {
+    "entry": "SCI-0076"
+  },
+  "gcse-bacterium": {
+    "entry": "SCI-0078"
+  },
+  "gcse-balanced-equation": {
+    "entry": "SCI-0080"
+  },
+  "gcse-base": {
+    "entry": "SCI-0083"
+  },
+  "gcse-benign-tumour": {
+    "entry": "SCI-0085"
+  },
+  "gcse-bile": {
+    "entry": "SCI-1206"
+  },
+  "gcse-biodiversity": {
+    "entry": "SCI-1169"
+  },
+  "gcse-biomass": {
+    "entry": "SCI-0095"
+  },
+  "gcse-biotic-factor": {
+    "entry": "SCI-0097"
+  },
+  "gcse-boiling-point": {
+    "entry": "SCI-0101",
+    "differs": "The GCSE lesson uses an observable boiling description rather than vapour pressure."
+  },
+  "gcse-braking-distance": {
+    "entry": "SCI-0104"
+  },
+  "gcse-cancer": {
+    "entry": "SCI-0110"
+  },
+  "gcse-capillary": {
+    "entry": "SCI-1207"
+  },
+  "gcse-carbon-cycle": {
+    "entry": "SCI-0118"
+  },
+  "gcse-carbon-footprint": {
+    "entry": "SCI-0119"
+  },
+  "gcse-catalyst": {
+    "entry": "SCI-0127"
+  },
+  "gcse-cell-biology": {
+    "entry": "SCI-0133",
+    "differs": "The GCSE lesson uses the shorter basic-unit wording; the shared dictionary adds structural and functional terminology."
+  },
+  "gcse-cell-cycle": {
+    "entry": "SCI-0134"
+  },
+  "gcse-cell-differentiation": {
+    "entry": "SCI-1163"
+  },
+  "gcse-cell-division": {
+    "entry": "SCI-0136"
+  },
+  "gcse-chromatography": {
+    "entry": "SCI-1224"
+  },
+  "gcse-chromosome": {
+    "entry": "SCI-1214"
+  },
+  "gcse-classification": {
+    "entry": "SCI-0164"
+  },
+  "gcse-climate-change": {
+    "entry": "SCI-0165"
+  },
+  "gcse-clone": {
+    "entry": "SCI-0167"
+  },
+  "gcse-closed-system": {
+    "entry": "SCI-0168"
+  },
+  "gcse-collision-theory": {
+    "entry": "SCI-0171"
+  },
+  "gcse-combustion": {
+    "entry": "SCI-1233"
+  },
+  "gcse-communicable-disease": {
+    "entry": "SCI-0176"
+  },
+  "gcse-competition": {
+    "entry": "SCI-0181"
+  },
+  "gcse-compound": {
+    "entry": "SCI-0185"
+  },
+  "gcse-concentration-chemistry": {
+    "entry": "SCI-0187",
+    "differs": "The GCSE chemistry lesson defines concentration for a solution; the shared dictionary entry covers concentration more generally."
+  },
+  "gcse-concentration-gradient": {
+    "entry": "SCI-0188"
+  },
+  "gcse-conservation": {
+    "entry": "SCI-0201"
+  },
+  "gcse-conservation-energy": {
+    "entry": "SCI-0202"
+  },
+  "gcse-conservation-of-mass": {
+    "entry": "SCI-0203",
+    "differs": "The lesson states the general closed-system principle; the dictionary explains its application to chemical reactions."
+  },
+  "gcse-contact-force": {
+    "entry": "SCI-0205"
+  },
+  "gcse-control-variable": {
+    "entry": "SCI-1181"
+  },
+  "gcse-coronary-heart-disease": {
+    "entry": "SCI-0218"
+  },
+  "gcse-covalent-bond": {
+    "entry": "SCI-1222"
+  },
+  "gcse-cracking": {
+    "entry": "SCI-0224"
+  },
+  "gcse-crude-oil": {
+    "entry": "SCI-0225"
+  },
+  "gcse-decay": {
+    "entry": "SCI-0233"
+  },
+  "gcse-decomposer": {
+    "entry": "SCI-1161"
+  },
+  "gcse-deforestation": {
+    "entry": "SCI-0237"
+  },
+  "gcse-delocalised-electron": {
+    "entry": "SCI-0238"
+  },
+  "gcse-denatured": {
+    "entry": "SCI-0239",
+    "differs": "The lesson defines the adjective “denatured”; the dictionary defines the verb “denature”."
+  },
+  "gcse-density": {
+    "entry": "SCI-0240"
+  },
+  "gcse-dependent-variable": {
+    "entry": "SCI-0241"
+  },
+  "gcse-desalination": {
+    "entry": "SCI-0246"
+  },
+  "gcse-diabetes": {
+    "entry": "SCI-0248"
+  },
+  "gcse-diamond": {
+    "entry": "SCI-0251"
+  },
+  "gcse-diffusion": {
+    "entry": "SCI-0253"
+  },
+  "gcse-digestive-system": {
+    "entry": "SCI-0255"
+  },
+  "gcse-displacement-reaction": {
+    "entry": "SCI-0263"
+  },
+  "gcse-distance": {
+    "entry": "SCI-0266"
+  },
+  "gcse-distribution": {
+    "entry": "SCI-0268"
+  },
+  "gcse-dominant": {
+    "entry": "SCI-1216"
+  },
+  "gcse-dynamic-equilibrium": {
+    "entry": "SCI-0275"
+  },
+  "gcse-efficiency": {
+    "entry": "SCI-0282"
+  },
+  "gcse-elastic-potential-energy": {
+    "entry": "SCI-0285"
+  },
+  "gcse-electric-current": {
+    "entry": "SCI-0228"
+  },
+  "gcse-electrode": {
+    "entry": "SCI-0293"
+  },
+  "gcse-electrolysis": {
+    "entry": "SCI-0295"
+  },
+  "gcse-electrolyte": {
+    "entry": "SCI-0296"
+  },
+  "gcse-electromagnet": {
+    "entry": "SCI-0297"
+  },
+  "gcse-electron-microscope": {
+    "entry": "SCI-0302"
+  },
+  "gcse-electronic-structure": {
+    "entry": "SCI-1235"
+  },
+  "gcse-element": {
+    "entry": "SCI-1221"
+  },
+  "gcse-endothermic": {
+    "entry": "SCI-0315"
+  },
+  "gcse-energy-store": {
+    "entry": "SCI-0318"
+  },
+  "gcse-enzyme": {
+    "entry": "SCI-0323"
+  },
+  "gcse-eukaryotic-cell": {
+    "entry": "SCI-0334"
+  },
+  "gcse-evolution": {
+    "entry": "SCI-0340"
+  },
+  "gcse-exothermic": {
+    "entry": "SCI-0343"
+  },
+  "gcse-extinction": {
+    "entry": "SCI-0345"
+  },
+  "gcse-field": {
+    "entry": "SCI-0357"
+  },
+  "gcse-finite-resource": {
+    "entry": "SCI-0359"
+  },
+  "gcse-fleming-s-left-hand-rule": {
+    "entry": "SCI-0362"
+  },
+  "gcse-force": {
+    "entry": "SCI-0366"
+  },
+  "gcse-formulation": {
+    "entry": "SCI-0367"
+  },
+  "gcse-fossil": {
+    "entry": "SCI-0368"
+  },
+  "gcse-fraction": {
+    "entry": "SCI-0369"
+  },
+  "gcse-fractional-distillation": {
+    "entry": "SCI-0370"
+  },
+  "gcse-frequency": {
+    "entry": "SCI-0376"
+  },
+  "gcse-fullerene": {
+    "entry": "SCI-0380"
+  },
+  "gcse-gamma-ray": {
+    "entry": "SCI-0385"
+  },
+  "gcse-gene": {
+    "entry": "SCI-1188"
+  },
+  "gcse-genetic-engineering": {
+    "entry": "SCI-1157"
+  },
+  "gcse-genome": {
+    "entry": "SCI-0393"
+  },
+  "gcse-genotype": {
+    "entry": "SCI-1215"
+  },
+  "gcse-giant-covalent-structure": {
+    "entry": "SCI-0395"
+  },
+  "gcse-glycogen": {
+    "entry": "SCI-1162"
+  },
+  "gcse-graphene": {
+    "entry": "SCI-0404"
+  },
+  "gcse-graphite": {
+    "entry": "SCI-0405"
+  },
+  "gcse-gravitational-field-strength": {
+    "entry": "SCI-0406"
+  },
+  "gcse-gravitational-potential-energy": {
+    "entry": "SCI-0408"
+  },
+  "gcse-greenhouse-effect": {
+    "entry": "SCI-0410"
+  },
+  "gcse-greenhouse-gas": {
+    "entry": "SCI-0411"
+  },
+  "gcse-group-0": {
+    "entry": "SCI-0413"
+  },
+  "gcse-group-1": {
+    "entry": "SCI-0414"
+  },
+  "gcse-group-7": {
+    "entry": "SCI-1237"
+  },
+  "gcse-half-life": {
+    "entry": "SCI-0420"
+  },
+  "gcse-homeostasis": {
+    "entry": "SCI-1211"
+  },
+  "gcse-hormone": {
+    "entry": "SCI-0435"
+  },
+  "gcse-hydrocarbon": {
+    "entry": "SCI-0438"
+  },
+  "gcse-incomplete-combustion": {
+    "entry": "SCI-0451"
+  },
+  "gcse-independent-variable": {
+    "entry": "SCI-1264"
+  },
+  "gcse-infrared-radiation": {
+    "entry": "SCI-0459"
+  },
+  "gcse-insulin": {
+    "entry": "SCI-1212"
+  },
+  "gcse-interdependence": {
+    "entry": "SCI-0467"
+  },
+  "gcse-intermolecular-forces": {
+    "entry": "SCI-1223"
+  },
+  "gcse-internal-energy": {
+    "entry": "SCI-0469"
+  },
+  "gcse-ion": {
+    "entry": "SCI-0474"
+  },
+  "gcse-ionic-bond": {
+    "entry": "SCI-0475"
+  },
+  "gcse-ionic-compound": {
+    "entry": "SCI-0476"
+  },
+  "gcse-ionic-lattice": {
+    "entry": "SCI-0477"
+  },
+  "gcse-ionising-radiation": {
+    "entry": "SCI-0479"
+  },
+  "gcse-isotope": {
+    "entry": "SCI-0481"
+  },
+  "gcse-kinetic-energy": {
+    "entry": "SCI-0487"
+  },
+  "gcse-le-chatelier-s-principle": {
+    "entry": "SCI-0493"
+  },
+  "gcse-life-cycle-assessment": {
+    "entry": "SCI-0496"
+  },
+  "gcse-light-intensity": {
+    "entry": "SCI-0500"
+  },
+  "gcse-light-microscope": {
+    "entry": "SCI-0501"
+  },
+  "gcse-limit-of-proportionality": {
+    "entry": "SCI-0502"
+  },
+  "gcse-limiting-factor": {
+    "entry": "SCI-0503"
+  },
+  "gcse-limiting-reactant": {
+    "entry": "SCI-0504"
+  },
+  "gcse-longitudinal-wave": {
+    "entry": "SCI-1236"
+  },
+  "gcse-magnetic-field": {
+    "entry": "SCI-0514"
+  },
+  "gcse-magnetic-field-line": {
+    "entry": "SCI-0515"
+  },
+  "gcse-magnetic-flux": {
+    "entry": "SCI-0516"
+  },
+  "gcse-malignant-tumour": {
+    "entry": "SCI-0521"
+  },
+  "gcse-mass": {
+    "entry": "SCI-0525"
+  },
+  "gcse-mean": {
+    "entry": "SCI-0530"
+  },
+  "gcse-meiosis": {
+    "entry": "SCI-0534"
+  },
+  "gcse-metabolism": {
+    "entry": "SCI-0540"
+  },
+  "gcse-metallic-bonding": {
+    "entry": "SCI-1199"
+  },
+  "gcse-microscope-resolution": {
+    "entry": "SCI-1159"
+  },
+  "gcse-mitosis": {
+    "entry": "SCI-0549",
+    "differs": "The GCSE glossary describes the resulting daughter cells; the dictionary specifies the nuclear division rather than cytokinesis."
+  },
+  "gcse-mixture": {
+    "entry": "SCI-0550"
+  },
+  "gcse-mobile-phase": {
+    "entry": "SCI-0551",
+    "differs": "The GCSE lesson describes liquid chromatography; the dictionary also covers a gas mobile phase."
+  },
+  "gcse-mole": {
+    "entry": "SCI-0555",
+    "differs": "The GCSE lesson introduces the unit and uses the rounded particle count required at this level; the dictionary gives the exact defined value."
+  },
+  "gcse-momentum": {
+    "entry": "SCI-1228"
+  },
+  "gcse-motor-effect": {
+    "entry": "SCI-0562"
+  },
+  "gcse-mutation": {
+    "entry": "SCI-0568"
+  },
+  "gcse-natural-selection": {
+    "entry": "SCI-1218"
+  },
+  "gcse-negative-feedback": {
+    "entry": "SCI-1164"
+  },
+  "gcse-neutralisation": {
+    "entry": "SCI-0581"
+  },
+  "gcse-newton-s-first-law": {
+    "entry": "SCI-0584"
+  },
+  "gcse-newton-s-second-law": {
+    "entry": "SCI-0585"
+  },
+  "gcse-newton-s-third-law": {
+    "entry": "SCI-0586"
+  },
+  "gcse-non-communicable-disease": {
+    "entry": "SCI-0591"
+  },
+  "gcse-non-contact-force": {
+    "entry": "SCI-0592"
+  },
+  "gcse-non-renewable": {
+    "entry": "SCI-0594"
+  },
+  "gcse-nucleus-atom": {
+    "entry": "SCI-0601"
+  },
+  "gcse-nucleus-cell": {
+    "entry": "SCI-1202"
+  },
+  "gcse-osmosis": {
+    "entry": "SCI-1177"
+  },
+  "gcse-oxidation": {
+    "entry": null,
+    "reason": "two meanings: SCI-0626 and SCI-0627"
+  },
+  "gcse-oxidation-foundation": {
+    "entry": "SCI-0627"
+  },
+  "gcse-parallel-circuit": {
+    "entry": "SCI-0633"
+  },
+  "gcse-partially-permeable": {
+    "entry": "SCI-0634",
+    "differs": "The lesson describes a partially permeable boundary generally; the dictionary uses the membrane context."
+  },
+  "gcse-particulate": {
+    "entry": "SCI-0637"
+  },
+  "gcse-pathogen": {
+    "entry": "SCI-0638"
+  },
+  "gcse-period": {
+    "entry": "SCI-0653"
+  },
+  "gcse-period-wave": {
+    "entry": "SCI-1240"
+  },
+  "gcse-periodic-table": {
+    "entry": "SCI-1232"
+  },
+  "gcse-permanent-magnet": {
+    "entry": "SCI-0657"
+  },
+  "gcse-phagocytosis": {
+    "entry": "SCI-0659"
+  },
+  "gcse-phenotype": {
+    "entry": "SCI-0666"
+  },
+  "gcse-photosynthesis": {
+    "entry": "SCI-1178"
+  },
+  "gcse-plasma": {
+    "entry": "SCI-0676"
+  },
+  "gcse-plasmid": {
+    "entry": "SCI-0678"
+  },
+  "gcse-platelet": {
+    "entry": "SCI-0680"
+  },
+  "gcse-polymer": {
+    "entry": "SCI-0686"
+  },
+  "gcse-potable-water": {
+    "entry": "SCI-0693"
+  },
+  "gcse-potential-difference": {
+    "entry": "SCI-0694",
+    "differs": "The GCSE lesson uses the clearer phrase “per unit of charge” and states the circuit context."
+  },
+  "gcse-power": {
+    "entry": "SCI-0695"
+  },
+  "gcse-precipitate": {
+    "entry": "SCI-0696"
+  },
+  "gcse-precision": {
+    "entry": "SCI-0698"
+  },
+  "gcse-prokaryotic-cell": {
+    "entry": "SCI-0716"
+  },
+  "gcse-pure-substance": {
+    "entry": "SCI-0726"
+  },
+  "gcse-quadrat": {
+    "entry": "SCI-0727"
+  },
+  "gcse-random-sampling": {
+    "entry": "SCI-0738"
+  },
+  "gcse-range": {
+    "entry": "SCI-0740"
+  },
+  "gcse-rate-reaction": {
+    "entry": "SCI-0745"
+  },
+  "gcse-reaction-profile": {
+    "entry": "SCI-0750"
+  },
+  "gcse-reaction-time": {
+    "entry": "SCI-1149"
+  },
+  "gcse-reactivity-series": {
+    "entry": "SCI-0753"
+  },
+  "gcse-receptor": {
+    "entry": "SCI-0754"
+  },
+  "gcse-recessive": {
+    "entry": "SCI-1217"
+  },
+  "gcse-recycling": {
+    "entry": "SCI-0757"
+  },
+  "gcse-red-blood-cell": {
+    "entry": "SCI-0758"
+  },
+  "gcse-reduction-foundation": {
+    "entry": "SCI-0763"
+  },
+  "gcse-reflex": {
+    "entry": "SCI-0767"
+  },
+  "gcse-refraction": {
+    "entry": "SCI-1262"
+  },
+  "gcse-refraction-foundation": {
+    "entry": "SCI-1262"
+  },
+  "gcse-relative-formula-mass": {
+    "entry": "SCI-0772"
+  },
+  "gcse-relative-mass": {
+    "entry": "SCI-0771"
+  },
+  "gcse-renewable-resource": {
+    "entry": "SCI-0778"
+  },
+  "gcse-repeatable": {
+    "entry": "SCI-1231"
+  },
+  "gcse-resistance": {
+    "entry": "SCI-1227"
+  },
+  "gcse-resolution-measurement": {
+    "entry": "SCI-0791"
+  },
+  "gcse-resolving-power": {
+    "entry": "SCI-1159"
+  },
+  "gcse-resultant-force": {
+    "entry": "SCI-0797"
+  },
+  "gcse-reversible-reaction": {
+    "entry": "SCI-0800"
+  },
+  "gcse-rf-value": {
+    "entry": "SCI-0801"
+  },
+  "gcse-salt": {
+    "entry": "SCI-0807"
+  },
+  "gcse-saturated": {
+    "entry": "SCI-0811"
+  },
+  "gcse-scalar": {
+    "entry": "SCI-0813"
+  },
+  "gcse-selective-breeding": {
+    "entry": "SCI-0822"
+  },
+  "gcse-series-circuit": {
+    "entry": "SCI-0828"
+  },
+  "gcse-solenoid": {
+    "entry": "SCI-0837"
+  },
+  "gcse-solution": {
+    "entry": "SCI-0841"
+  },
+  "gcse-solvent-front": {
+    "entry": "SCI-0843"
+  },
+  "gcse-species": {
+    "entry": "SCI-1160"
+  },
+  "gcse-specific-heat-capacity": {
+    "entry": "SCI-0848"
+  },
+  "gcse-specific-latent-heat": {
+    "entry": "SCI-0849"
+  },
+  "gcse-speed": {
+    "entry": "SCI-0852"
+  },
+  "gcse-statin": {
+    "entry": "SCI-0864"
+  },
+  "gcse-stationary-phase": {
+    "entry": "SCI-0865"
+  },
+  "gcse-stem-cell": {
+    "entry": "SCI-1259"
+  },
+  "gcse-stent": {
+    "entry": "SCI-1158"
+  },
+  "gcse-stimulus": {
+    "entry": "SCI-1213"
+  },
+  "gcse-stopping-distance": {
+    "entry": "SCI-0876"
+  },
+  "gcse-strong-acid": {
+    "entry": "SCI-0881"
+  },
+  "gcse-successful-collision": {
+    "entry": "SCI-0887"
+  },
+  "gcse-surface-area": {
+    "entry": "SCI-1189"
+  },
+  "gcse-surface-area-to-volume-ratio": {
+    "entry": "SCI-0891"
+  },
+  "gcse-sustainable-development": {
+    "entry": "SCI-0892"
+  },
+  "gcse-temperature": {
+    "entry": "SCI-0901"
+  },
+  "gcse-terminal-velocity": {
+    "entry": "SCI-0903"
+  },
+  "gcse-thinking-distance": {
+    "entry": "SCI-0913"
+  },
+  "gcse-toxin": {
+    "entry": "SCI-0919"
+  },
+  "gcse-transect": {
+    "entry": "SCI-1220"
+  },
+  "gcse-transverse-wave": {
+    "entry": "SCI-1234"
+  },
+  "gcse-ultraviolet": {
+    "entry": "SCI-0938"
+  },
+  "gcse-uncertainty": {
+    "entry": "SCI-1263"
+  },
+  "gcse-unsaturated": {
+    "entry": "SCI-0945",
+    "differs": "The GCSE lesson focuses on carbon–carbon double bonds; the broader dictionary meaning also includes triple bonds."
+  },
+  "gcse-vaccination": {
+    "entry": "SCI-0947"
+  },
+  "gcse-vector": {
+    "entry": "SCI-0956"
+  },
+  "gcse-vector-gene": {
+    "entry": "SCI-1156"
+  },
+  "gcse-vector-physics": {
+    "entry": "SCI-1239"
+  },
+  "gcse-vein": {
+    "entry": "SCI-0959"
+  },
+  "gcse-velocity": {
+    "entry": "SCI-0960"
+  },
+  "gcse-virus": {
+    "entry": "SCI-0964"
+  },
+  "gcse-water-cycle": {
+    "entry": "SCI-0969"
+  },
+  "gcse-wave-speed": {
+    "entry": "SCI-0972"
+  },
+  "gcse-wavelength": {
+    "entry": "SCI-1229"
+  },
+  "gcse-weak-acid": {
+    "entry": "SCI-0974"
+  },
+  "gcse-weight": {
+    "entry": "SCI-0976"
+  },
+  "gcse-white-blood-cell": {
+    "entry": "SCI-0977"
+  },
+  "gcse-work": {
+    "entry": "SCI-0979"
+  },
+  "gcse-work-done": {
+    "entry": "SCI-1226"
+  },
+  "gcse-yield": {
+    "entry": "SCI-0985"
+  },
+  "gel-electrophoresis": {
+    "entry": "SCI-1070"
+  },
+  "gene": {
+    "entry": "SCI-1153"
+  },
+  "gene-mutation": {
+    "entry": "SCI-1038"
+  },
+  "gene-pool": {
+    "entry": "SCI-1144"
+  },
+  "genetic-diversity": {
+    "entry": "SCI-1148"
+  },
+  "genetic-drift": {
+    "entry": "SCI-1082"
+  },
+  "genetic-fingerprinting": {
+    "entry": "SCI-1071"
+  },
+  "genotype": {
+    "entry": "SCI-1171"
+  },
+  "glucagon": {
+    "entry": "SCI-1154"
+  },
+  "glycogen": {
+    "entry": "SCI-0400"
+  },
+  "glycosidic-bond": {
+    "entry": "SCI-1001"
+  },
+  "gradient-maths": {
+    "entry": "SCI-0402"
+  },
+  "haemoglobin": {
+    "entry": "SCI-1028"
+  },
+  "hardy-weinberg": {
+    "entry": "SCI-1083"
+  },
+  "homeostasis": {
+    "entry": "SCI-1170"
+  },
+  "homologous-chromosomes": {
+    "entry": "SCI-1141"
+  },
+  "hydrolysis": {
+    "entry": "SCI-1002"
+  },
+  "independent-variable": {
+    "entry": "SCI-0453"
+  },
+  "index-of-diversity": {
+    "entry": "SCI-1039"
+  },
+  "induced-fit": {
+    "entry": "SCI-1108"
+  },
+  "instrument-resolution": {
+    "entry": "SCI-0791"
+  },
+  "interpolate": {
+    "entry": "SCI-0471",
+    "differs": "The glossary uses the verb form; the dictionary defines interpolation."
+  },
+  "intron": {
+    "entry": "SCI-1040"
+  },
+  "isomer": {
+    "entry": "SCI-1100"
+  },
+  "krebs-cycle": {
+    "entry": "SCI-1059"
+  },
+  "ks3-adaptation": {
+    "entry": "SCI-0021",
+    "differs": "KS3 retains simpler wording for younger pupils."
+  },
+  "ks3-aerobic-respiration": {
+    "entry": "SCI-1257"
+  },
+  "ks3-atom": {
+    "entry": "SCI-0068",
+    "differs": "The KS3 lesson describes the element retaining its identity in introductory language."
+  },
+  "ks3-balanced-forces": {
+    "entry": "SCI-0081",
+    "differs": "The KS3 lesson explains cancellation and zero total force before velocity terminology."
+  },
+  "ks3-carbohydrate": {
+    "entry": "SCI-0115",
+    "differs": "The KS3 lesson retains the familiar examples sugars and starch."
+  },
+  "ks3-cell": {
+    "entry": "SCI-0133",
+    "differs": "KS3 uses the familiar building-block description before introducing structural and functional terminology."
+  },
+  "ks3-cell-membrane": {
+    "entry": "SCI-0137"
+  },
+  "ks3-cell-wall": {
+    "entry": "SCI-0138",
+    "differs": "The KS3 lesson describes the plant-cell context rather than the wider range of cell walls."
+  },
+  "ks3-chemical-reaction": {
+    "entry": "SCI-0151"
+  },
+  "ks3-chlorophyll": {
+    "entry": "SCI-0156"
+  },
+  "ks3-compound": {
+    "entry": "SCI-1256"
+  },
+  "ks3-control-variable": {
+    "entry": "SCI-0214",
+    "differs": "The KS3 lesson uses a simpler description of a controlled investigation."
+  },
+  "ks3-cytoplasm": {
+    "entry": "SCI-1253"
+  },
+  "ks3-dependent-variable": {
+    "entry": "SCI-0241",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
+  },
+  "ks3-diffusion": {
+    "entry": "SCI-0253",
+    "differs": "KS3 uses “more crowded” and “less crowded” to introduce the concentration difference in accessible language."
+  },
+  "ks3-displacement": {
+    "entry": "SCI-0261"
+  },
+  "ks3-dna": {
+    "entry": "SCI-0269",
+    "differs": "The introductory KS3 lesson uses familiar material language before molecular detail."
+  },
+  "ks3-electric-current": {
+    "entry": "SCI-0287",
+    "differs": "The KS3 lesson uses the introductory description of a flow of charge."
+  },
+  "ks3-electromagnet": {
+    "entry": "SCI-0297"
+  },
+  "ks3-element": {
+    "entry": "SCI-0308",
+    "differs": "KS3 describes one type of atom before using proton number to identify an element."
+  },
+  "ks3-energy-transfer": {
+    "entry": "SCI-0319",
+    "differs": "KS3 describes energy moving between objects and to surroundings in familiar introductory language."
+  },
+  "ks3-enzyme": {
+    "entry": "SCI-1258"
+  },
+  "ks3-fertilisation": {
+    "entry": "SCI-0356",
+    "differs": "KS3 introduces the joining of sex cells; the shared dictionary gives the more specific fusion of their nuclei."
+  },
+  "ks3-filtration": {
+    "entry": "SCI-0358",
+    "differs": "The KS3 lesson retains the insoluble solid and liquid context of the school practical."
+  },
+  "ks3-group": {
+    "entry": "SCI-0412"
+  },
+  "ks3-independent-variable": {
+    "entry": "SCI-0453",
+    "differs": "The KS3 lesson uses simpler language for younger pupils."
+  },
+  "ks3-inherited": {
+    "entry": "SCI-0462"
+  },
+  "ks3-kinetic-energy": {
+    "entry": "SCI-0487",
+    "differs": "KS3 explicitly includes moving particles and does not need the kinetic-energy formula in its definition."
+  },
+  "ks3-lipid": {
+    "entry": "SCI-0508",
+    "differs": "The KS3 lesson retains the role of lipids in supplying energy as well as storage."
+  },
+  "ks3-mixture": {
+    "entry": "SCI-0550"
+  },
+  "ks3-neutralisation": {
+    "entry": "SCI-0581"
+  },
+  "ks3-nucleus": {
+    "entry": "SCI-0602",
+    "differs": "KS3 names plant and animal cells rather than using the broader term eukaryotic."
+  },
+  "ks3-nutrient": {
+    "entry": "SCI-0604",
+    "differs": "The KS3 lesson retains the explicit role of nutrients in supplying energy."
+  },
+  "ks3-orbit": {
+    "entry": "SCI-0613",
+    "differs": "The KS3 keyword covers both the path and the movement along it; the dictionary describes the path."
+  },
+  "ks3-particle": {
+    "entry": "SCI-0635"
+  },
+  "ks3-ph": {
+    "entry": "SCI-0658",
+    "differs": "KS3 uses the simpler acidity and alkalinity meaning before the hydrogen-ion detail."
+  },
+  "ks3-photosynthesis": {
+    "entry": "SCI-1178",
+    "differs": "KS3 uses a simpler introductory wording for the same process."
+  },
+  "ks3-pollination": {
+    "entry": "SCI-0685"
+  },
+  "ks3-population": {
+    "entry": "SCI-0688"
+  },
+  "ks3-pressure": {
+    "entry": "SCI-0702",
+    "differs": "The introductory KS3 lesson explains force per unit area before perpendicular-force terminology."
+  },
+  "ks3-protein": {
+    "entry": "SCI-0720"
+  },
+  "ks3-reactivity": {
+    "entry": "SCI-0752"
+  },
+  "ks3-resultant-force": {
+    "entry": "SCI-0797",
+    "differs": "KS3 uses the familiar overall-force wording for the same introductory concept."
+  },
+  "ks3-solution": {
+    "entry": "SCI-0841",
+    "differs": "The KS3 lesson explains dissolving without requiring the terms solute and solvent."
+  },
+  "ks3-substrate": {
+    "entry": "SCI-0886"
+  },
+  "ks3-vacuole": {
+    "entry": "SCI-0948",
+    "differs": "The KS3 lesson uses the familiar term “space” for younger pupils."
+  },
+  "ks3-variation": {
+    "entry": "SCI-0955"
+  },
+  "ks3-vibration": {
+    "entry": "SCI-0962"
+  },
+  "ks3-volume": {
+    "entry": "SCI-0967",
+    "differs": "The introductory KS3 lesson uses simpler language for space occupied."
+  },
+  "ks3-work-done": {
+    "entry": "SCI-0980",
+    "differs": "The KS3 lesson retains movement through a distance in the force direction."
+  },
+  "lactose": {
+    "entry": "SCI-1096"
+  },
+  "latent-heat-of-vaporisation": {
+    "entry": "SCI-1121"
+  },
+  "light-dependent-reaction": {
+    "entry": "SCI-1060"
+  },
+  "locus": {
+    "entry": "SCI-1125"
+  },
+  "maltose": {
+    "entry": "SCI-1097"
+  },
+  "mark-recapture": {
+    "entry": "SCI-1084"
+  },
+  "measurement-uncertainty": {
+    "entry": "SCI-1195"
+  },
+  "meiosis": {
+    "entry": "SCI-1166"
+  },
+  "messenger-rna": {
+    "entry": "SCI-1089"
+  },
+  "metabolite": {
+    "entry": "SCI-1119"
+  },
+  "mitosis": {
+    "entry": "SCI-1311"
+  },
+  "monoclonal-antibody": {
+    "entry": "SCI-1022",
+    "differs": "The A-level lesson includes antibodies made using copies of antibody-producing DNA; the dictionary describes the cloned-cell context."
+  },
+  "monomer": {
+    "entry": "SCI-1175"
+  },
+  "monosaccharide": {
+    "entry": "SCI-1003"
+  },
+  "mutagen": {
+    "entry": "SCI-1124"
+  },
+  "negative-feedback": {
+    "entry": "SCI-0574"
+  },
+  "neuromuscular-junction": {
+    "entry": "SCI-1051"
+  },
+  "nitrification": {
+    "entry": "SCI-1062"
+  },
+  "nitrogen-fixation": {
+    "entry": "SCI-1063"
+  },
+  "non-coding-dna": {
+    "entry": "SCI-1145"
+  },
+  "non-overlapping-genetic-code": {
+    "entry": "SCI-1127"
+  },
+  "nucleotide": {
+    "entry": "SCI-1091"
+  },
+  "null-hypothesis": {
+    "entry": "SCI-0603"
+  },
+  "osmosis": {
+    "entry": "SCI-0622"
+  },
+  "oxidative-phosphorylation": {
+    "entry": "SCI-1050"
+  },
+  "oxygen-dissociation-curve": {
+    "entry": "SCI-1030"
+  },
+  "partial-pressure": {
+    "entry": "SCI-1031"
+  },
+  "pcr": {
+    "entry": "SCI-1072"
+  },
+  "peptide-bond": {
+    "entry": "SCI-1005"
+  },
+  "phenotype": {
+    "entry": "SCI-1172"
+  },
+  "phloem-sink": {
+    "entry": "SCI-1032"
+  },
+  "phloem-source": {
+    "entry": "SCI-1033"
+  },
+  "phosphodiester-bond": {
+    "entry": "SCI-1112"
+  },
+  "phospholipid": {
+    "entry": "SCI-1006"
+  },
+  "phospholipid-bilayer": {
+    "entry": "SCI-1023"
+  },
+  "phosphorylation": {
+    "entry": "SCI-1118"
+  },
+  "photolysis": {
+    "entry": "SCI-1064"
+  },
+  "phylogeny": {
+    "entry": "SCI-1041"
+  },
+  "plasmid": {
+    "entry": "SCI-1190"
+  },
+  "plasmolysis": {
+    "entry": "SCI-1024"
+  },
+  "polymer": {
+    "entry": "SCI-1168"
+  },
+  "polypeptide": {
+    "entry": "SCI-1092"
+  },
+  "polysaccharide": {
+    "entry": "SCI-1007"
+  },
+  "population": {
+    "entry": "SCI-1173"
+  },
+  "positive-feedback": {
+    "entry": "SCI-1052"
+  },
+  "precision": {
+    "entry": "SCI-0698"
+  },
+  "primary-structure": {
+    "entry": "SCI-1008"
+  },
+  "primer": {
+    "entry": "SCI-1073"
+  },
+  "proportion": {
+    "entry": "SCI-1327"
+  },
+  "proportional": {
+    "entry": "SCI-1326"
+  },
+  "proteome": {
+    "entry": "SCI-1129"
+  },
+  "quadrat": {
+    "entry": "SCI-0727"
+  },
+  "qualitative": {
+    "entry": "SCI-0728"
+  },
+  "quantitative": {
+    "entry": "SCI-0730"
+  },
+  "quaternary-structure": {
+    "entry": "SCI-1009"
+  },
+  "random-error": {
+    "entry": "SCI-0737"
+  },
+  "refractory-period": {
+    "entry": "SCI-1053"
+  },
+  "repeatable": {
+    "entry": "SCI-0781"
+  },
+  "repolarisation": {
+    "entry": "SCI-0784"
+  },
+  "reproducible": {
+    "entry": "SCI-0787"
+  },
+  "resting-potential": {
+    "entry": "SCI-0796"
+  },
+  "restriction-endonuclease": {
+    "entry": "SCI-1074"
+  },
+  "ribosome": {
+    "entry": "SCI-1183"
+  },
+  "rna": {
+    "entry": "SCI-1088"
+  },
+  "rna-interference": {
+    "entry": "SCI-1075"
+  },
+  "rubisco": {
+    "entry": "SCI-1067"
+  },
+  "saltatory-conduction": {
+    "entry": "SCI-1054"
+  },
+  "saturated-fatty-acid": {
+    "entry": "SCI-1102",
+    "differs": "The lesson defines a saturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
+  },
+  "second-messenger": {
+    "entry": "SCI-1055"
+  },
+  "secondary-structure": {
+    "entry": "SCI-1010"
+  },
+  "selection-pressure": {
+    "entry": "SCI-1085"
+  },
+  "semi-conservative-replication": {
+    "entry": "SCI-1011"
+  },
+  "significant-figures": {
+    "entry": "SCI-1328"
+  },
+  "solvent": {
+    "entry": "SCI-1310"
+  },
+  "species": {
+    "entry": "SCI-1094",
+    "differs": "The A-level lesson uses the biological-species interbreeding criterion; the dictionary also covers organisms for which that criterion is not appropriate."
+  },
+  "species-richness": {
+    "entry": "SCI-1042"
+  },
+  "stabilising-selection": {
+    "entry": "SCI-1086"
+  },
+  "standard-deviation": {
+    "entry": "SCI-0855"
+  },
+  "standard-error": {
+    "entry": "SCI-0860"
+  },
+  "starch": {
+    "entry": "SCI-1098"
+  },
+  "statistical-significance": {
+    "entry": "SCI-0867"
+  },
+  "stroke-volume": {
+    "entry": "SCI-0880"
+  },
+  "succession": {
+    "entry": "SCI-1087"
+  },
+  "sucrose": {
+    "entry": "SCI-1095"
+  },
+  "systematic-error": {
+    "entry": "SCI-1174"
+  },
+  "taxonomy": {
+    "entry": "SCI-1043"
+  },
+  "tertiary-structure": {
+    "entry": "SCI-1012"
+  },
+  "tissue": {
+    "entry": "SCI-0917"
+  },
+  "transcription": {
+    "entry": "SCI-1044"
+  },
+  "transcription-factor": {
+    "entry": "SCI-1076"
+  },
+  "transfer-rna": {
+    "entry": "SCI-1090"
+  },
+  "translation": {
+    "entry": "SCI-1045"
+  },
+  "translocation": {
+    "entry": "SCI-0926"
+  },
+  "transpiration": {
+    "entry": "SCI-0928"
+  },
+  "transpiration-stream": {
+    "entry": "SCI-1034"
+  },
+  "triglyceride": {
+    "entry": "SCI-1013"
+  },
+  "unsaturated-fatty-acid": {
+    "entry": "SCI-1103",
+    "differs": "The lesson defines an unsaturated fatty acid; the dictionary heading is the adjective in its fatty-acid context."
+  },
+  "validity": {
+    "entry": "SCI-0951"
+  },
+  "vector-genetics": {
+    "entry": "SCI-1077"
+  },
+  "water-potential": {
+    "entry": "SCI-0970"
+  },
+  "gcse-limewater": {
+    "entry": null
+  },
+  "gcse-litmus-paper": {
+    "entry": null
+  },
+  "gcse-water-vapour": {
+    "entry": null
+  },
+  "gcse-biofuel": {
+    "entry": null
+  },
+  "gcse-geothermal": {
+    "entry": null
+  },
+  "gcse-micrometre": {
+    "entry": null
+  },
+  "gcse-standard-form": {
+    "entry": null
+  },
+  "gcse-glowing-splint": {
+    "entry": null
+  },
+  "gcse-lit-splint": {
+    "entry": null
+  },
+  "gcse-sewage": {
+    "entry": null
+  },
+  "gcse-effluent": {
+    "entry": null
+  },
+  "gcse-sludge": {
+    "entry": null
+  },
+  "gcse-ground-water": {
+    "entry": null
+  },
+  "gcse-raw-material": {
+    "entry": null
+  },
+  "aaq-quiescent": {
+    "entry": null
+  },
+  "aaq-meninges": {
+    "entry": "SCI-1512"
+  },
+  "aaq-cerebrospinal-fluid": {
+    "entry": "SCI-1513"
+  },
+  "aaq-cirrhosis": {
+    "entry": "SCI-1494"
+  },
+  "aaq-spirometry": {
+    "entry": "SCI-1759"
+  },
+  "aaq-blastocyst": {
+    "entry": null
+  },
+  "aaq-supernatant": {
+    "entry": null
+  },
+  "aaq-macronutrient": {
+    "entry": null
+  },
+  "myofibril": {
+    "entry": null
+  },
+  "sarcomere": {
+    "entry": "SCI-1556"
+  },
+  "troponin": {
+    "entry": null
+  },
+  "tropomyosin": {
+    "entry": "SCI-1446"
+  },
+  "myosin": {
+    "entry": "SCI-1409"
+  },
+  "actin": {
+    "entry": "SCI-1408"
+  },
+  "osmoreceptor": {
+    "entry": null
+  },
+  "aquaporin": {
+    "entry": "SCI-1403"
+  },
+  "podocyte": {
+    "entry": null
+  },
+  "glomerulus": {
+    "entry": "SCI-1381"
+  },
+  "bowmans-capsule": {
+    "entry": null
+  },
+  "phosphocreatine": {
+    "entry": null
+  },
+  "glycogenesis": {
+    "entry": "SCI-1379"
+  },
+  "glycogenolysis": {
+    "entry": "SCI-1378"
+  },
+  "gluconeogenesis": {
+    "entry": "SCI-1380"
+  },
+  "autosome": {
+    "entry": null
+  },
+  "epistasis": {
+    "entry": "SCI-1383"
+  },
+  "oestrogen-receptor-positive": {
+    "entry": null
+  },
+  "oestrogen-receptor-negative": {
+    "entry": null
+  },
+  "thermocycler": {
+    "entry": null
+  },
+  "cuvette": {
+    "entry": null
+  },
+  "casein": {
+    "entry": null
+  },
+  "ks3-incompressible": {
+    "entry": null
+  },
+  "ks3-ovule": {
+    "entry": null
+  },
+  "ks3-vacuum": {
+    "entry": null
+  },
+  "ks3-rotation": {
+    "entry": null
+  },
+  "ks3-axis": {
+    "entry": null
+  },
+  "ks3-pivot": {
+    "entry": null
+  },
+  "ks3-universal-indicator": {
+    "entry": null
+  },
+  "pentose": {
+    "entry": null
+  },
+  "hexose": {
+    "entry": null
+  },
+  "amylose": {
+    "entry": null
+  },
+  "amylopectin": {
+    "entry": null
+  },
+  "microfibril": {
+    "entry": null
+  },
+  "reducing-sugar": {
+    "entry": null
+  },
+  "non-reducing-sugar": {
+    "entry": null
+  },
+  "emulsion": {
+    "entry": null
+  },
+  "spidroin": {
+    "entry": null
+  },
+  "beta-pleated-sheet": {
+    "entry": null
+  },
+  "nucleolus": {
+    "entry": null
+  },
+  "rough-endoplasmic-reticulum": {
+    "entry": "SCI-1332"
+  },
+  "smooth-endoplasmic-reticulum": {
+    "entry": "SCI-1416"
+  },
+  "golgi-apparatus": {
+    "entry": "SCI-1333"
+  },
+  "vesicle": {
+    "entry": null
+  },
+  "lysosome": {
+    "entry": "SCI-1334"
+  },
+  "chitin": {
+    "entry": null
+  },
+  "peptidoglycan": {
+    "entry": "SCI-1404"
+  },
+  "capsid": {
+    "entry": "SCI-1335"
+  },
+  "bacteriophage": {
+    "entry": null
+  },
+  "binary-fission": {
+    "entry": null
+  },
+  "micrograph": {
+    "entry": null
+  },
+  "eyepiece-graticule": {
+    "entry": null
+  },
+  "stage-micrometer": {
+    "entry": null
+  },
+  "ultracentrifugation": {
+    "entry": null
+  },
+  "isotonic": {
+    "entry": null
+  },
+  "interphase": {
+    "entry": null
+  },
+  "sister-chromatid": {
+    "entry": null
+  },
+  "centromere": {
+    "entry": null
+  },
+  "spindle-fibre": {
+    "entry": null
+  },
+  "cytokinesis": {
+    "entry": null
+  },
+  "meristem": {
+    "entry": null
+  },
+  "mitotic-index": {
+    "entry": "SCI-1338"
+  },
+  "tonoplast": {
+    "entry": null
+  },
+  "betalain": {
+    "entry": null
+  },
+  "phagosome": {
+    "entry": null
+  },
+  "lysozyme": {
+    "entry": "SCI-1414"
+  },
+  "clonal-selection": {
+    "entry": null
+  },
+  "clonal-expansion": {
+    "entry": null
+  },
+  "agglutination": {
+    "entry": null
+  },
+  "spiracle": {
+    "entry": "SCI-1342"
+  },
+  "tracheole": {
+    "entry": "SCI-1553"
+  },
+  "gill-filament": {
+    "entry": null
+  },
+  "gill-lamella": {
+    "entry": "SCI-1417"
+  },
+  "guard-cell": {
+    "entry": "SCI-1550"
+  },
+  "spongy-mesophyll": {
+    "entry": null
+  },
+  "xerophyte": {
+    "entry": "SCI-1344"
+  },
+  "cartilage": {
+    "entry": null
+  },
+  "bronchus": {
+    "entry": null
+  },
+  "bronchiole": {
+    "entry": null
+  },
+  "intercostal-muscle": {
+    "entry": null
+  },
+  "trypsin": {
+    "entry": null
+  },
+  "endopeptidase": {
+    "entry": "SCI-1434"
+  },
+  "exopeptidase": {
+    "entry": "SCI-1346"
+  },
+  "dipeptidase": {
+    "entry": "SCI-1410"
+  },
+  "micelle": {
+    "entry": "SCI-1347"
+  },
+  "ileum": {
+    "entry": "SCI-1418"
+  },
+  "lacteal": {
+    "entry": "SCI-1348"
+  },
+  "systole": {
+    "entry": null
+  },
+  "diastole": {
+    "entry": null
+  },
+  "endothelium": {
+    "entry": null
+  },
+  "arteriole": {
+    "entry": null
+  },
+  "aphid-stylet": {
+    "entry": null
+  },
+  "histone": {
+    "entry": "SCI-1351"
+  },
+  "rna-splicing": {
+    "entry": "SCI-1352"
+  },
+  "frameshift": {
+    "entry": "SCI-1390"
+  },
+  "non-disjunction": {
+    "entry": "SCI-1353"
+  },
+  "polyploid": {
+    "entry": null
+  },
+  "haploid": {
+    "entry": "SCI-1354"
+  },
+  "diploid": {
+    "entry": null
+  },
+  "thylakoid": {
+    "entry": null
+  },
+  "photosynthetic-pigment": {
+    "entry": null
+  },
+  "glycerate-phosphate": {
+    "entry": "SCI-1358"
+  },
+  "triose-phosphate": {
+    "entry": null
+  },
+  "dcpip": {
+    "entry": null
+  },
+  "dehydrogenase": {
+    "entry": null
+  },
+  "glycolysis": {
+    "entry": "SCI-1359"
+  },
+  "hexose-bisphosphate": {
+    "entry": null
+  },
+  "pyruvate": {
+    "entry": null
+  },
+  "lactate": {
+    "entry": "SCI-1360"
+  },
+  "decarboxylation": {
+    "entry": null
+  },
+  "deamination": {
+    "entry": null
+  },
+  "respirometer": {
+    "entry": null
+  },
+  "methylene-blue": {
+    "entry": null
+  },
+  "photoautotroph": {
+    "entry": null
+  },
+  "saprobiont": {
+    "entry": "SCI-1366"
+  },
+  "root-nodule": {
+    "entry": "SCI-1424"
+  },
+  "mycorrhiza": {
+    "entry": "SCI-1364"
+  },
+  "hypha": {
+    "entry": null
+  },
+  "algal-bloom": {
+    "entry": null
+  },
+  "coral-bleaching": {
+    "entry": null
+  },
+  "phototropism": {
+    "entry": null
+  },
+  "gravitropism": {
+    "entry": null
+  },
+  "choice-chamber": {
+    "entry": null
+  },
+  "habituation": {
+    "entry": null
+  },
+  "pacinian-corpuscle": {
+    "entry": "SCI-1371"
+  },
+  "generator-potential": {
+    "entry": "SCI-1372"
+  },
+  "visual-acuity": {
+    "entry": "SCI-1373"
+  },
+  "fovea": {
+    "entry": null
+  },
+  "sinoatrial-node": {
+    "entry": "SCI-1375"
+  },
+  "atrioventricular-node": {
+    "entry": "SCI-1376"
+  },
+  "medulla-oblongata": {
+    "entry": null
+  },
+  "myelin": {
+    "entry": null
+  },
+  "sodium-potassium-pump": {
+    "entry": null
+  },
+  "threshold-potential": {
+    "entry": "SCI-1399"
+  },
+  "node-of-ranvier": {
+    "entry": "SCI-1401"
+  },
+  "synaptic-cleft": {
+    "entry": "SCI-1423"
+  },
+  "acetylcholine": {
+    "entry": "SCI-1400"
+  },
+  "acetylcholinesterase": {
+    "entry": "SCI-1444"
+  },
+  "sarcoplasmic-reticulum": {
+    "entry": "SCI-1377"
+  },
+  "glut4": {
+    "entry": null
+  },
+  "nephron": {
+    "entry": null
+  },
+  "proximal-tubule": {
+    "entry": "SCI-1419"
+  },
+  "distal-tubule": {
+    "entry": null
+  },
+  "afferent-arteriole": {
+    "entry": null
+  },
+  "efferent-arteriole": {
+    "entry": null
+  },
+  "loop-of-henle": {
+    "entry": null
+  },
+  "renal-medulla": {
+    "entry": null
+  },
+  "collecting-duct": {
+    "entry": "SCI-1420"
+  },
+  "hypothalamus": {
+    "entry": "SCI-1421"
+  },
+  "posterior-pituitary": {
+    "entry": "SCI-1422"
+  },
+  "monohybrid-cross": {
+    "entry": null
+  },
+  "codominance": {
+    "entry": "SCI-1448"
+  },
+  "dihybrid-cross": {
+    "entry": null
+  },
+  "motile": {
+    "entry": null
+  },
+  "totipotent": {
+    "entry": "SCI-1391"
+  },
+  "pluripotent": {
+    "entry": "SCI-1430"
+  },
+  "multipotent": {
+    "entry": null
+  },
+  "unipotent": {
+    "entry": null
+  },
+  "dna-methylation": {
+    "entry": "SCI-1449"
+  },
+  "histone-acetylation": {
+    "entry": null
+  },
+  "chromatin": {
+    "entry": null
+  },
+  "sirna": {
+    "entry": "SCI-1393"
+  },
+  "metastasis": {
+    "entry": null
+  },
+  "proto-oncogene": {
+    "entry": "SCI-1450"
+  },
+  "oncogene": {
+    "entry": null
+  },
+  "reverse-transcriptase": {
+    "entry": "SCI-1341"
+  },
+  "cdna": {
+    "entry": null
+  },
+  "palindromic-sequence": {
+    "entry": "SCI-1405"
+  },
+  "transgenic": {
+    "entry": null
+  },
+  "dna-hybridisation": {
+    "entry": "SCI-1397"
+  },
+  "colorimeter": {
+    "entry": null
+  },
+  "chi-squared-test": {
+    "entry": "SCI-1384"
+  },
+  "degrees-of-freedom": {
+    "entry": null
+  },
+  "students-t-test": {
+    "entry": null
+  },
+  "meniscus": {
+    "entry": null
+  },
+  "gcse-fossil-fuel": {
+    "entry": null
+  },
+  "gcse-order-of-magnitude": {
+    "entry": null
+  },
+  "gcse-thyroxine": {
+    "entry": null
+  },
+  "gcse-adrenaline": {
+    "entry": null
+  },
+  "gcse-thyroid-gland": {
+    "entry": null
+  },
+  "gcse-adrenal-gland": {
+    "entry": null
+  },
+  "gcse-hydrogen": {
+    "entry": "SCI-1543"
+  },
+  "gcse-oxygen": {
+    "entry": "SCI-1544"
+  },
+  "gcse-carbon-dioxide": {
+    "entry": "SCI-1545"
+  },
+  "gcse-chlorine": {
+    "entry": null
+  },
+  "gcse-nitrogen": {
+    "entry": null
+  },
+  "gcse-driving-force": {
+    "entry": null
+  },
+  "ks3-mitochondria": {
+    "entry": "SCI-0548",
+    "differs": "The lesson uses the plural for cell structures; the dictionary defines the singular mitochondrion."
+  },
+  "ks3-ribosomes": {
+    "entry": "SCI-0802",
+    "differs": "The lesson uses the plural for cell structures; the dictionary defines the singular ribosome."
+  },
+  "ks3-chloroplasts": {
+    "entry": "SCI-0157",
+    "differs": "The lesson uses the plural for cell structures; the dictionary defines the singular chloroplast."
+  },
+  "ks3-sedimentary-rock": {
+    "entry": "SCI-0820",
+    "differs": "The glossary names the rock, while the dictionary defines the adjective sedimentary."
+  },
+  "ks3-igneous-rock": {
+    "entry": "SCI-0442",
+    "differs": "The glossary names the rock, while the dictionary defines the adjective igneous."
+  },
+  "ks3-metamorphic-rock": {
+    "entry": "SCI-0543"
+  },
+  "ks3-average-speed": {
+    "entry": "SCI-0852",
+    "differs": "The lesson explicitly says total distance and total time for average speed."
+  },
+  "ks3-moment": {
+    "entry": "SCI-0558",
+    "differs": "The glossary defines one moment in the singular; the dictionary describes moments and adds the calculation."
+  },
+  "ks3-breathing": {
+    "entry": "SCI-0961"
+  },
+  "ks3-vibrate": {
+    "entry": "SCI-0962",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun vibration."
+  },
+  "ks3-glucose": {
+    "entry": null
+  },
+  "ks3-complete-circuit": {
+    "entry": null
+  },
+  "ks3-generation": {
+    "entry": null
+  },
+  "ks3-collision": {
+    "entry": null
+  },
+  "ks3-chemical-properties": {
+    "entry": null
+  },
+  "ks3-sediment": {
+    "entry": null
+  },
+  "ks3-conserved": {
+    "entry": null
+  },
+  "aaq-infer": {
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun inference."
+  },
+  "aaq-autoimmune": {
+    "entry": "SCI-0073",
+    "differs": "The glossary defines an adjective, while the dictionary defines autoimmunity as a process."
+  },
+  "aaq-physiology": {
+    "entry": null,
+    "reason": "This lesson defines physiology for living organisms generally; the Human Biology flashcard entry is specifically about human physiology."
+  },
+  "aaq-assay": {
+    "entry": null
+  },
+  "aaq-endothelium": {
+    "entry": null
+  },
+  "aaq-alveolus": {
+    "entry": "SCI-1345",
+    "differs": "The dictionary includes gas exchange in the definition; the lesson gives the same context in its extra explanation."
+  },
+  "aaq-ventricle": {
+    "entry": null
+  },
+  "aaq-microvilli": {
+    "entry": null
+  },
+  "aaq-lumen": {
+    "entry": null
+  },
+  "aaq-interstitial-fluid": {
+    "entry": null
+  },
+  "aaq-erythrocyte-sedimentation": {
+    "entry": null
+  },
+  "aaq-immunodeficiency": {
+    "entry": null
+  },
+  "aaq-haploid": {
+    "entry": null
+  },
+  "aaq-gene-expression": {
+    "entry": null
+  },
+  "aaq-centrifugation": {
+    "entry": null
+  },
+  "aaq-pipette": {
+    "entry": null
+  },
+  "aaq-substrate-respiration": {
+    "entry": null,
+    "reason": "The available substrate entry is the substance acted on by an enzyme; the lesson means a respiratory fuel."
+  },
+  "aaq-oviduct": {
+    "entry": "SCI-1514"
+  },
+  "aaq-cleavage": {
+    "entry": null
+  },
+  "aaq-cerebellum": {
+    "entry": "SCI-1511"
+  },
+  "aaq-cerebrum": {
+    "entry": null
+  },
+  "aaq-agonist": {
+    "entry": null
+  },
+  "aaq-antagonist": {
+    "entry": null
+  },
+  "antiparallel": {
+    "entry": null
+  },
+  "dna-helicase": {
+    "entry": "SCI-1411"
+  },
+  "template-strand": {
+    "entry": null
+  },
+  "atp-synthase": {
+    "entry": "SCI-1413"
+  },
+  "lactase": {
+    "entry": null
+  },
+  "flagellum": {
+    "entry": null
+  },
+  "scale-bar": {
+    "entry": null
+  },
+  "artefact": {
+    "entry": null
+  },
+  "homogenise": {
+    "entry": null
+  },
+  "pellet": {
+    "entry": null
+  },
+  "permeability": {
+    "entry": null
+  },
+  "turgid": {
+    "entry": null
+  },
+  "co-transport": {
+    "entry": "SCI-1433"
+  },
+  "co-transporter": {
+    "entry": null
+  },
+  "phagocyte": {
+    "entry": "SCI-1548"
+  },
+  "cell-mediated-response": {
+    "entry": null
+  },
+  "humoral-response": {
+    "entry": null
+  },
+  "exchange-surface": {
+    "entry": null
+  },
+  "insect-trachea": {
+    "entry": "SCI-1463"
+  },
+  "mammal-trachea": {
+    "entry": "SCI-1468"
+  },
+  "alveolus": {
+    "entry": "SCI-1345"
+  },
+  "villus": {
+    "entry": null
+  },
+  "microvillus": {
+    "entry": "SCI-1549"
+  },
+  "atrium": {
+    "entry": null
+  },
+  "ventricle": {
+    "entry": null
+  },
+  "lumen": {
+    "entry": null
+  },
+  "interstitial-fluid": {
+    "entry": "SCI-1349"
+  },
+  "mass-flow-hypothesis": {
+    "entry": null
+  },
+  "base-substitution": {
+    "entry": null
+  },
+  "base-deletion": {
+    "entry": null
+  },
+  "crossing-over": {
+    "entry": null
+  },
+  "independent-segregation": {
+    "entry": "SCI-1355"
+  },
+  "courtship": {
+    "entry": "SCI-1555"
+  },
+  "phylogenetic-tree": {
+    "entry": null
+  },
+  "binomial-name": {
+    "entry": null
+  },
+  "granum": {
+    "entry": null
+  },
+  "stroma": {
+    "entry": null
+  },
+  "rubp": {
+    "entry": "SCI-1357"
+  },
+  "origin-line": {
+    "entry": null
+  },
+  "chromatogram": {
+    "entry": null
+  },
+  "fad": {
+    "entry": null
+  },
+  "intermembrane-space": {
+    "entry": null
+  },
+  "soda-lime": {
+    "entry": null
+  },
+  "calorimetry": {
+    "entry": null
+  },
+  "nitrate": {
+    "entry": "SCI-1475"
+  },
+  "weathering": {
+    "entry": null
+  },
+  "leaching": {
+    "entry": "SCI-1365"
+  },
+  "tropism": {
+    "entry": "SCI-1367"
+  },
+  "auxin": {
+    "entry": "SCI-1368"
+  },
+  "elongation": {
+    "entry": null
+  },
+  "taxis": {
+    "entry": "SCI-1369"
+  },
+  "kinesis": {
+    "entry": "SCI-1370"
+  },
+  "transducer": {
+    "entry": null
+  },
+  "visual-pigment": {
+    "entry": null
+  },
+  "retinal-convergence": {
+    "entry": null
+  },
+  "myogenic": {
+    "entry": "SCI-1374"
+  },
+  "apex": {
+    "entry": null
+  },
+  "sympathetic": {
+    "entry": "SCI-1427"
+  },
+  "parasympathetic": {
+    "entry": "SCI-1428"
+  },
+  "all-or-nothing": {
+    "entry": null
+  },
+  "presynaptic": {
+    "entry": null
+  },
+  "postsynaptic": {
+    "entry": null
+  },
+  "summation": {
+    "entry": null
+  },
+  "spatial-summation": {
+    "entry": "SCI-1479"
+  },
+  "temporal-summation": {
+    "entry": "SCI-1480"
+  },
+  "a-band": {
+    "entry": null
+  },
+  "i-band": {
+    "entry": "SCI-1406"
+  },
+  "h-zone": {
+    "entry": "SCI-1407"
+  },
+  "cross-bridge": {
+    "entry": null
+  },
+  "slow-twitch": {
+    "entry": null
+  },
+  "fast-twitch": {
+    "entry": null
+  },
+  "set-point": {
+    "entry": null
+  },
+  "target-cell": {
+    "entry": null
+  },
+  "type-1-diabetes": {
+    "entry": null
+  },
+  "type-2-diabetes": {
+    "entry": null
+  },
+  "filtrate": {
+    "entry": null
+  },
+  "impermeable": {
+    "entry": null
+  },
+  "sex-linkage": {
+    "entry": "SCI-1382"
+  },
+  "segregation": {
+    "entry": null
+  },
+  "recombinant-offspring": {
+    "entry": null
+  },
+  "gene-flow": {
+    "entry": null
+  },
+  "ecological-niche": {
+    "entry": null
+  },
+  "predation": {
+    "entry": null
+  },
+  "pioneer-species": {
+    "entry": "SCI-1388"
+  },
+  "insertion-mutation": {
+    "entry": null
+  },
+  "inversion-mutation": {
+    "entry": null
+  },
+  "promoter": {
+    "entry": null
+  },
+  "recognition-sequence": {
+    "entry": null
+  },
+  "sticky-ends": {
+    "entry": "SCI-1394"
+  },
+  "in-vivo": {
+    "entry": null
+  },
+  "recombinant-dna": {
+    "entry": null
+  },
+  "marker-gene": {
+    "entry": "SCI-1396"
+  },
+  "personalised-medicine": {
+    "entry": null
+  },
+  "true-value": {
+    "entry": null
+  },
+  "independent-repeats": {
+    "entry": null
+  },
+  "sampling-bias": {
+    "entry": null
+  },
+  "dilution-series": {
+    "entry": null
+  },
+  "dilution-factor": {
+    "entry": null
+  },
+  "pigment": {
+    "entry": null
+  },
+  "suspension": {
+    "entry": null
+  },
+  "yeast": {
+    "entry": null
+  },
+  "endpoint": {
+    "entry": null
+  },
+  "equilibrate": {
+    "entry": null
+  },
+  "reciprocal": {
+    "entry": null
+  },
+  "initial-rate": {
+    "entry": null
+  },
+  "tangent": {
+    "entry": null
+  },
+  "intercept": {
+    "entry": null
+  },
+  "logarithmic-scale": {
+    "entry": null
+  },
+  "significance-level": {
+    "entry": null
+  },
+  "critical-value": {
+    "entry": null
+  },
+  "causal": {
+    "entry": "SCI-0131",
+    "differs": "The lesson defines the adjective causal; the dictionary defines the related noun causation."
+  },
+  "immerse": {
+    "entry": null
+  },
+  "transverse-section": {
+    "entry": null
+  },
+  "germination": {
+    "entry": null
+  },
+  "humidity": {
+    "entry": null
+  },
+  "fatty-acid": {
+    "entry": null
+  },
+  "hydrophilic": {
+    "entry": null
+  },
+  "hydrophobic": {
+    "entry": null
+  },
+  "nitrogenous-base": {
+    "entry": null
+  },
+  "oxygen-affinity": {
+    "entry": null
+  },
+  "aorta": {
+    "entry": null
+  },
+  "interstitial": {
+    "entry": null
+  },
+  "mitochondrial-matrix": {
+    "entry": "SCI-1415"
+  },
+  "camp": {
+    "entry": null
+  },
+  "gene-expression": {
+    "entry": null
+  },
+  "transformation": {
+    "entry": "SCI-1395"
+  },
+  "control-treatment": {
+    "entry": null,
+    "reason": "The available entry describes a control group; the lesson describes the comparison treatment."
+  },
+  "colorimeter-blank": {
+    "entry": null
+  },
+  "assay": {
+    "entry": null
+  },
+  "order-of-magnitude": {
+    "entry": null
+  },
+  "p-value": {
+    "entry": null
+  },
+  "plausible": {
+    "entry": null
+  },
+  "suggest": {
+    "entry": null
+  },
+  "reagent": {
+    "entry": null
+  },
+  "r-group": {
+    "entry": null
+  },
+  "inorganic-phosphate": {
+    "entry": null
+  },
+  "cohesion": {
+    "entry": "SCI-1350"
+  },
+  "immobilised-enzyme": {
+    "entry": null
+  },
+  "acellular": {
+    "entry": "SCI-1336"
+  },
+  "cell-fractionation": {
+    "entry": null
+  },
+  "turgor-pressure": {
+    "entry": null
+  },
+  "active-immunity": {
+    "entry": "SCI-1426"
+  },
+  "passive-immunity": {
+    "entry": "SCI-1339"
+  },
+  "herd-immunity": {
+    "entry": "SCI-1340"
+  },
+  "countercurrent-exchange": {
+    "entry": null
+  },
+  "epithelium": {
+    "entry": null
+  },
+  "positive-cooperativity": {
+    "entry": null
+  },
+  "hydrostatic-pressure": {
+    "entry": null
+  },
+  "oncotic-pressure": {
+    "entry": null
+  },
+  "lymph": {
+    "entry": null
+  },
+  "sieve-tube-element": {
+    "entry": null
+  },
+  "companion-cell": {
+    "entry": null
+  },
+  "rna-polymerase": {
+    "entry": "SCI-1412"
+  },
+  "taxon": {
+    "entry": null
+  },
+  "phylogenetic-classification": {
+    "entry": null
+  },
+  "species-diversity": {
+    "entry": null
+  },
+  "photoionisation": {
+    "entry": "SCI-1356"
+  },
+  "reduced-nadp": {
+    "entry": null
+  },
+  "electron-transfer-chain": {
+    "entry": null
+  },
+  "proton-gradient": {
+    "entry": null
+  },
+  "electron-acceptor": {
+    "entry": "SCI-1362"
+  },
+  "carbon-fixation": {
+    "entry": null
+  },
+  "substrate-level-phosphorylation": {
+    "entry": null
+  },
+  "link-reaction": {
+    "entry": "SCI-1361"
+  },
+  "acetyl-coa": {
+    "entry": null
+  },
+  "coenzyme": {
+    "entry": null
+  },
+  "uncoupler": {
+    "entry": null
+  },
+  "respiratory-substrate": {
+    "entry": null
+  },
+  "net-production-consumer": {
+    "entry": null
+  },
+  "ecosystem-productivity": {
+    "entry": null
+  },
+  "ammonification": {
+    "entry": "SCI-1363"
+  },
+  "glucose-carrier": {
+    "entry": null
+  },
+  "sensory-receptor": {
+    "entry": "SCI-1318"
+  },
+  "photoreceptor": {
+    "entry": null
+  },
+  "purkyne-tissue": {
+    "entry": null
+  },
+  "chemoreceptor": {
+    "entry": null
+  },
+  "baroreceptor": {
+    "entry": null
+  },
+  "neurone": {
+    "entry": null
+  },
+  "hyperpolarisation": {
+    "entry": null
+  },
+  "cholinergic-synapse": {
+    "entry": null
+  },
+  "inhibitory-synapse": {
+    "entry": null
+  },
+  "sliding-filament": {
+    "entry": null
+  },
+  "power-stroke": {
+    "entry": "SCI-1402"
+  },
+  "insulin-resistance": {
+    "entry": null
+  },
+  "adh": {
+    "entry": "SCI-1447"
+  },
+  "multiple-alleles": {
+    "entry": null
+  },
+  "differential-reproduction": {
+    "entry": null
+  },
+  "reproductive-isolation": {
+    "entry": null
+  },
+  "allopatric-speciation": {
+    "entry": "SCI-1385"
+  },
+  "sympatric-speciation": {
+    "entry": "SCI-1429"
+  },
+  "intraspecific-competition": {
+    "entry": "SCI-1386"
+  },
+  "interspecific-competition": {
+    "entry": "SCI-1387"
+  },
+  "percentage-cover": {
+    "entry": null
+  },
+  "primary-succession": {
+    "entry": null
+  },
+  "secondary-succession": {
+    "entry": null
+  },
+  "climax-community": {
+    "entry": "SCI-1389"
+  },
+  "colonisation": {
+    "entry": null
+  },
+  "deflected-succession": {
+    "entry": null
+  },
+  "duplication-mutation": {
+    "entry": null
+  },
+  "translocation-mutation": {
+    "entry": null,
+    "reason": "The available translocation entry describes movement in plant phloem, not a chromosomal mutation."
+  },
+  "silent-mutation": {
+    "entry": null
+  },
+  "ips-cell": {
+    "entry": "SCI-1392"
+  },
+  "tumour-suppressor": {
+    "entry": "SCI-1451"
+  },
+  "in-vitro": {
+    "entry": null
+  },
+  "genetic-screening": {
+    "entry": null
+  },
+  "vntr": {
+    "entry": "SCI-1398"
+  },
+  "sampling-interval": {
+    "entry": null
+  },
+  "stock-solution": {
+    "entry": null
+  },
+  "capillary-tube": {
+    "entry": null
+  },
+  "calibration-standard": {
+    "entry": null
+  },
+  "inversely-proportional": {
+    "entry": null
+  },
+  "percentage-points": {
+    "entry": null
+  },
+  "inhibit": {
+    "entry": null
+  },
+  "stain": {
+    "entry": null
+  },
+  "moisture-gradient": {
+    "entry": null
+  },
+  "triplet": {
+    "entry": "SCI-1046"
+  },
+  "infer": {
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb, while the dictionary defines the corresponding noun inference."
+  },
+  "supernatant": {
+    "entry": "SCI-1337"
+  },
+  "emulsify": {
+    "entry": null
+  },
+  "axon": {
+    "entry": null
+  },
+  "competitive-inhibition": {
+    "entry": null,
+    "reason": "The available entry defines a competitive inhibitor molecule; the lesson defines the inhibition process."
+  },
+  "non-competitive-inhibition": {
+    "entry": null,
+    "reason": "The available entry defines a non-competitive inhibitor molecule; the lesson defines the inhibition process."
+  },
+  "nad": {
+    "entry": "SCI-1425"
+  },
+  "frequency-ecology": {
+    "entry": null
+  },
+  "aaq-inhibit": {
+    "entry": null
+  },
+  "aaq-epithelium": {
+    "entry": null
+  },
+  "aaq-neurone": {
+    "entry": "SCI-1558"
+  },
+  "gcse-substrate-enzyme": {
+    "entry": "SCI-0886"
+  },
+  "gcse-infer": {
+    "entry": "SCI-0456",
+    "differs": "The glossary defines the verb infer; the dictionary defines the related noun inference."
+  },
+  "gcse-eukaryotic": {
+    "entry": "SCI-0334",
+    "differs": "The glossary defines an adjective, while the dictionary defines a eukaryotic cell."
+  },
+  "gcse-alveolus": {
+    "entry": "SCI-1345"
+  },
+  "gcse-vaccine": {
+    "entry": null
+  },
+  "gcse-extension-spring": {
+    "entry": "SCI-1572"
+  },
+  "gcse-inhibit": {
+    "entry": null
+  },
+  "gcse-metabolic-rate": {
+    "entry": null
+  },
+  "gcse-ratio": {
+    "entry": null
+  },
+  "gcse-sedimentation": {
+    "entry": null
+  },
+  "gcse-microbe": {
+    "entry": null
+  },
+  "gcse-resistive-force": {
+    "entry": null
+  },
+  "gcse-reduction": {
+    "entry": null,
+    "reason": "two meanings: SCI-0762 and SCI-0763"
+  },
+  "gcse-cellulose": {
+    "entry": null,
+    "reason": "The existing dictionary entry introduces beta-glucose, which is not required for this GCSE course."
+  },
+  "gcse-starch": {
+    "entry": "SCI-1565"
+  },
+  "gcse-amino-acid": {
+    "entry": "SCI-1642"
+  },
+  "gcse-thermal-energy": {
+    "entry": "SCI-1265"
+  },
+  "precipitate": {
+    "entry": null,
+    "reason": "The available entry limits precipitates to reactions between ions; the glossary meaning is broader."
+  },
+  "lipid": {
+    "entry": null,
+    "reason": "The available KS3 entries focus on fats and oils; this course also needs phospholipids."
+  },
+  "ventilation": {
+    "entry": null,
+    "reason": "The available entry describes lungs only; this course also covers air or water passing other gas-exchange surfaces."
+  },
+  "fermentation": {
+    "entry": null,
+    "reason": "The GCSE entry describes yeast fermentation; this course also covers fermentation in muscles."
+  },
+  "carrier-genetics": {
+    "entry": null,
+    "reason": "The available entry describes a person; this glossary meaning includes individuals of other species."
+  },
+  "limiting-factor": {
+    "entry": "SCI-0503"
+  },
+  "gcse-protein": {
+    "entry": "SCI-1643"
+  },
+  "gcse-radioactive-decay": {
+    "entry": null,
+    "reason": "The available radioactivity entry describes emitted radiation rather than the nuclear change itself."
+  },
+  "gross-primary-production": {
+    "entry": "SCI-1443"
+  },
+  "net-primary-production": {
+    "entry": "SCI-1442"
+  },
+  "partially-permeable": {
+    "entry": null,
+    "reason": "The available entry describes a membrane and says substances pass more readily; the glossary describes selective passage more generally."
+  },
+  "aaq-efficacy": {
+    "entry": null,
+    "reason": "The available entry describes drugs only, while the glossary covers treatments more generally."
+  },
+  "aaq-carbohydrate": {
+    "entry": null,
+    "reason": "The available entry describes a nutrient use rather than the chemical group, which also has structural roles."
+  },
+  "synapse": {
+    "entry": null,
+    "reason": "The available GCSE entry describes a junction between neurones; this lesson also covers junctions with other target cells."
+  },
+  "aaq-synapse": {
+    "entry": null,
+    "reason": "The available GCSE entry describes a junction between neurones; this lesson also covers junctions with other target cells."
+  },
+  "chlorophyll": {
+    "entry": null,
+    "reason": "The available entry places chlorophyll in chloroplasts, but chlorophyll also occurs in photosynthetic prokaryotes."
+  },
+  "gcse-cell-membrane": {
+    "entry": "SCI-0137"
+  },
+  "gcse-cytoplasm": {
+    "entry": "SCI-1203"
+  },
+  "gcse-ribosome": {
+    "entry": "SCI-0802"
+  },
+  "gcse-tissue": {
+    "entry": "SCI-0917"
+  },
+  "gcse-organ": {
+    "entry": "SCI-1204"
+  },
+  "gcse-organ-system": {
+    "entry": "SCI-0618"
+  },
+  "gcse-specialised-cell": {
+    "entry": "SCI-1194"
+  },
+  "gcse-magnification": {
+    "entry": "SCI-0519"
+  },
+  "gcse-digestion": {
+    "entry": "SCI-1205"
+  },
+  "gcse-gas-exchange": {
+    "entry": "SCI-0387"
+  },
+  "gcse-ecosystem": {
+    "entry": "SCI-0278"
+  },
+  "gcse-population": {
+    "entry": "SCI-0688"
+  },
+  "gcse-community": {
+    "entry": "SCI-1219"
+  },
+  "gcse-cell-wall": {
+    "entry": "SCI-0138"
+  },
+  "gcse-organism": {
+    "entry": "SCI-0620"
+  },
+  "gcse-habitat": {
+    "entry": "SCI-0417"
+  },
+  "gcse-mitochondria": {
+    "entry": "SCI-0548",
+    "differs": "The lesson uses the plural “mitochondria”; the dictionary defines the singular mitochondrion."
+  },
+  "gcse-anaerobic": {
+    "entry": "SCI-0046"
+  },
+  "gcse-aerobic": {
+    "entry": "SCI-0025"
+  },
+  "gcse-heart-rate": {
+    "entry": "SCI-1029"
+  },
+  "predator": {
+    "entry": null,
+    "reason": "The available entry restricts prey to animals; the glossary includes other organisms."
+  },
+  "abundance": {
+    "entry": null,
+    "reason": "The available entry counts individuals only; ecological abundance can also be measured by cover."
+  },
+  "stem-cell": {
+    "entry": null,
+    "reason": "The available definition does not explicitly include self-renewal, which the A-level glossary retains."
+  },
+  "benign": {
+    "entry": null,
+    "reason": "The available definition omits that a benign tumour does not spread, which the A-level glossary retains."
+  },
+  "calibration-curve": {
+    "entry": null,
+    "reason": "The available entry is limited to concentrations; the glossary defines calibration curves more generally."
+  },
+  "gcse-reactant": {
+    "entry": "SCI-1200"
+  },
+  "gcse-product-chemistry": {
+    "entry": "SCI-0712"
+  },
+  "gcse-product": {
+    "entry": "SCI-0712"
+  },
+  "gcse-solvent": {
+    "entry": "SCI-1225"
+  },
+  "gcse-solute": {
+    "entry": "SCI-0840"
+  },
+  "gcse-noble-gases": {
+    "entry": "SCI-1238"
+  },
+  "gcse-proton": {
+    "entry": "SCI-0722"
+  },
+  "gcse-neutron": {
+    "entry": "SCI-0582"
+  },
+  "gcse-solid": {
+    "entry": "SCI-1241"
+  },
+  "gcse-liquid": {
+    "entry": "SCI-1242"
+  },
+  "gcse-melting": {
+    "entry": "SCI-0535"
+  },
+  "gcse-freezing": {
+    "entry": "SCI-0375"
+  },
+  "gcse-molecule": {
+    "entry": "SCI-0557"
+  },
+  "gcse-particle": {
+    "entry": "SCI-1243"
+  },
+  "gcse-metal": {
+    "entry": "SCI-0541"
+  },
+  "gcse-fuel": {
+    "entry": "SCI-0379"
+  },
+  "gcse-distillation": {
+    "entry": "SCI-1244"
+  },
+  "gcse-pressure": {
+    "entry": "SCI-0702"
+  },
+  "gcse-joule": {
+    "entry": "SCI-1245"
+  },
+  "gcse-air-resistance": {
+    "entry": "SCI-0029"
+  },
+  "gcse-newton": {
+    "entry": "SCI-1201"
+  },
+  "gcse-gravity": {
+    "entry": "SCI-1246"
+  },
+  "gcse-balanced-forces": {
+    "entry": "SCI-1247"
+  },
+  "gcse-north-pole": {
+    "entry": "SCI-1248"
+  },
+  "gcse-south-pole": {
+    "entry": "SCI-1249"
+  },
+  "gcse-radiation": {
+    "entry": "SCI-0733"
+  },
+  "gcse-wave": {
+    "entry": "SCI-0971"
+  },
+  "gcse-sound": {
+    "entry": "SCI-1250"
+  },
+  "gcse-light": {
+    "entry": "SCI-1251"
+  },
+  "gcse-vibration": {
+    "entry": "SCI-0962"
+  },
+  "gcse-unbalanced-forces": {
+    "entry": "SCI-1252"
+  },
+  "gcse-graph-gradient": {
+    "entry": "SCI-0402"
+  },
+  "ks3-particle-model": {
+    "entry": "SCI-1254"
+  },
+  "ks3-change-of-state": {
+    "entry": "SCI-1255"
+  },
+  "ks3-closed-system": {
+    "entry": "SCI-0168",
+    "differs": "The KS3 lesson uses simpler language about substances entering and leaving."
+  },
+  "aaq-concentration": {
+    "entry": "SCI-1301"
+  },
+  "aaq-erythrocyte": {
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
+  },
+  "aaq-partial-pressure": {
+    "entry": "SCI-1031"
+  },
+  "aaq-homologous": {
+    "entry": "SCI-1141"
+  },
+  "aaq-heterozygous": {
+    "entry": "SCI-0428"
+  },
+  "aaq-microscope": {
+    "entry": "SCI-0546"
+  },
+  "aaq-magnification": {
+    "entry": "SCI-0519"
+  },
+  "aaq-chromatography": {
+    "entry": "SCI-1306"
+  },
+  "aaq-amino-acid": {
+    "entry": "SCI-0995"
+  },
+  "aaq-metabolism": {
+    "entry": "SCI-1307"
+  },
+  "aaq-gamete": {
+    "entry": "SCI-0383"
+  },
+  "catalyst": {
+    "entry": "SCI-0127"
+  },
+  "metabolism": {
+    "entry": "SCI-1308"
+  },
+  "solute": {
+    "entry": "SCI-1309"
+  },
+  "ion": {
+    "entry": "SCI-0474"
+  },
+  "specific-heat-capacity": {
+    "entry": "SCI-0848"
+  },
+  "organelle": {
+    "entry": "SCI-0619"
+  },
+  "mitochondrion": {
+    "entry": "SCI-1182"
+  },
+  "prokaryotic-cell": {
+    "entry": "SCI-1192"
+  },
+  "magnification": {
+    "entry": "SCI-0519"
+  },
+  "lymphocyte": {
+    "entry": "SCI-1196"
+  },
+  "surface-area-to-volume-ratio": {
+    "entry": "SCI-0891"
+  },
+  "tidal-volume": {
+    "entry": "SCI-0915"
+  },
+  "amylase": {
+    "entry": "SCI-0044"
+  },
+  "lipase": {
+    "entry": "SCI-1198"
+  },
+  "erythrocyte": {
+    "entry": "SCI-0758",
+    "differs": "The keyword is a scientific synonym of the dictionary heading, so naming the red blood cell in this lesson would make the dictionary definition circular."
+  },
+  "capillary": {
+    "entry": "SCI-1312"
+  },
+  "xylem": {
+    "entry": "SCI-0984"
+  },
+  "phloem": {
+    "entry": "SCI-1313"
+  },
+  "genome": {
+    "entry": "SCI-0393"
+  },
+  "gamete": {
+    "entry": "SCI-0383"
+  },
+  "natural-selection": {
+    "entry": "SCI-1314"
+  },
+  "adaptation": {
+    "entry": "SCI-0021"
+  },
+  "aseptic-technique": {
+    "entry": "SCI-1315"
+  },
+  "zone-of-inhibition": {
+    "entry": "SCI-0988"
+  },
+  "proton": {
+    "entry": "SCI-0722"
+  },
+  "reduction-redox": {
+    "entry": "SCI-0762"
+  },
+  "oxidation-redox": {
+    "entry": "SCI-0626"
+  },
+  "chromatography": {
+    "entry": "SCI-1316"
+  },
+  "solvent-front": {
+    "entry": "SCI-0843"
+  },
+  "rf-value": {
+    "entry": "SCI-0801"
+  },
+  "mobile-phase": {
+    "entry": "SCI-0551"
+  },
+  "stationary-phase": {
+    "entry": "SCI-1317"
+  },
+  "buffer": {
+    "entry": "SCI-0105"
+  },
+  "trophic-level": {
+    "entry": "SCI-0933"
+  },
+  "eutrophication": {
+    "entry": "SCI-0335"
+  },
+  "stimulus": {
+    "entry": "SCI-0874"
+  },
+  "reflex-arc": {
+    "entry": "SCI-0768"
+  },
+  "effector": {
+    "entry": "SCI-0280"
+  },
+  "sensory-neurone": {
+    "entry": "SCI-0826"
+  },
+  "relay-neurone": {
+    "entry": "SCI-0773"
+  },
+  "motor-neurone": {
+    "entry": "SCI-0563"
+  },
+  "neurotransmitter": {
+    "entry": "SCI-0578"
+  },
+  "insulin": {
+    "entry": "SCI-0466"
+  },
+  "selective-reabsorption": {
+    "entry": "SCI-1320"
+  },
+  "dominant": {
+    "entry": "SCI-0271"
+  },
+  "recessive": {
+    "entry": "SCI-0756"
+  },
+  "heterozygous": {
+    "entry": "SCI-0428"
+  },
+  "homozygous": {
+    "entry": "SCI-0433"
+  },
+  "speciation": {
+    "entry": "SCI-0847"
+  },
+  "habitat": {
+    "entry": "SCI-0417"
+  },
+  "community-ecology": {
+    "entry": "SCI-0177"
+  },
+  "abiotic-factor": {
+    "entry": "SCI-0001"
+  },
+  "biotic-factor": {
+    "entry": "SCI-0097"
+  },
+  "transect": {
+    "entry": "SCI-0920"
+  },
+  "conservation": {
+    "entry": "SCI-1323"
+  },
+  "differentiation": {
+    "entry": "SCI-0135"
+  },
+  "malignant": {
+    "entry": "SCI-0521"
+  },
+  "dna-sequencing": {
+    "entry": "SCI-0270"
+  },
+  "genetic-counselling": {
+    "entry": "SCI-1324"
+  },
+  "percentage-uncertainty": {
+    "entry": "SCI-0649"
+  },
+  "confounding-variable": {
+    "entry": "SCI-0198"
+  },
+  "serial-dilution": {
+    "entry": "SCI-1197"
+  },
+  "absorbance": {
+    "entry": "SCI-1325"
+  },
+  "aaq-microscopy-resolution": {
+    "entry": "SCI-1302"
+  },
+  "anaerobic-respiration": {
+    "entry": null,
+    "reason": "The available entry limits the fuel to glucose, whereas this lesson describes respiration using fuel more generally."
+  },
+  "antimicrobial": {
+    "entry": null,
+    "reason": "The available entry says microorganisms are killed or stopped growing; the lesson also covers agents that slow growth."
+  },
+  "ultrafiltration": {
+    "entry": null,
+    "reason": "The available entry describes kidney filtration; the lesson uses the broader filtration meaning."
+  },
+  "gcse-chloroplast": {
+    "entry": "SCI-1191"
+  },
+  "gcse-respiration": {
+    "entry": "SCI-1210"
+  },
+  "gcse-proportional": {
+    "entry": "SCI-1230"
+  },
+  "gcse-adaptation": {
+    "entry": "SCI-0021"
+  },
+  "covalent-bond": {
+    "entry": "SCI-0223"
+  },
+  "neutralise": {
+    "entry": "SCI-0581",
+    "differs": "The lesson defines the verb neutralise, while the dictionary defines the related process neutralisation."
+  },
+  "microscopy-resolution": {
+    "entry": "SCI-1186"
+  },
+  "stoma": {
+    "entry": "SCI-0875",
+    "differs": "The singular A-level lesson names gas exchange; the plural dictionary entry emphasises guard-cell control."
+  },
+  "antagonistic-pair": {
+    "entry": "SCI-0053"
+  },
+  "phagocytosis": {
+    "entry": "SCI-1467"
+  },
+  "oestrogen": {
+    "entry": "SCI-1464"
+  },
+  "random-sampling": {
+    "entry": null,
+    "reason": "The available entry specifies equal selection chances; the lesson specifies known selection chances, which can be unequal."
+  },
+  "gcse-energy-level": {
+    "entry": null,
+    "reason": "The available course entry describes reaction-profile energy, not the electron shell taught here."
+  },
+  "gcse-energy-level-profile": {
+    "entry": "SCI-0317"
+  },
+  "eukaryotic-cell": {
+    "entry": "SCI-1176"
+  },
+  "gcse-nebula": {
+    "entry": "SCI-1591"
+  },
+  "gcse-galaxy": {
+    "entry": "SCI-1601"
+  },
+  "gcse-protostar": {
+    "entry": "SCI-1592"
+  },
+  "gcse-supernova": {
+    "entry": "SCI-1598"
+  },
+  "gcse-satellite": {
+    "entry": "SCI-0810"
+  },
+  "gcse-red-shift": {
+    "entry": "SCI-1603"
+  },
+  "gcse-cerebral-cortex": {
+    "entry": "SCI-1616"
+  },
+  "gcse-cerebellum": {
+    "entry": "SCI-1511"
+  },
+  "gcse-myopia": {
+    "entry": "SCI-1587"
+  },
+  "gcse-hyperopia": {
+    "entry": "SCI-1588"
+  },
+  "gcse-thermoregulatory-centre": {
+    "entry": "SCI-1618"
+  },
+  "gcse-urea": {
+    "entry": "SCI-1623"
+  },
+  "gcse-selective-reabsorption": {
+    "entry": "SCI-1621"
+  },
+  "gcse-dialysis": {
+    "entry": "SCI-0250"
+  },
+  "gcse-dialysis-fluid": {
+    "entry": "SCI-1775"
+  },
+  "gcse-phototropism": {
+    "entry": "SCI-1625"
+  },
+  "gcse-gravitropism": {
+    "entry": "SCI-1626"
+  },
+  "gcse-auxin": {
+    "entry": "SCI-1627"
+  },
+  "gcse-gibberellin": {
+    "entry": "SCI-1628"
+  },
+  "gcse-ethene": {
+    "entry": "SCI-1629"
+  },
+  "gcse-zone-of-inhibition": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-hybridoma": {
+    "entry": "SCI-1608"
+  },
+  "gcse-monoclonal-antibody": {
+    "entry": "SCI-1022"
+  },
+  "gcse-aphid": {
+    "entry": "SCI-1610"
+  },
+  "gcse-chlorosis": {
+    "entry": "SCI-1609"
+  },
+  "gcse-nucleotide": {
+    "entry": "SCI-1635"
+  },
+  "gcse-tissue-culture": {
+    "entry": "SCI-1638"
+  },
+  "gcse-adult-cell-cloning": {
+    "entry": "SCI-1641"
+  },
+  "gcse-asexual-reproduction": {
+    "entry": "SCI-0066"
+  },
+  "gcse-speciation": {
+    "entry": "SCI-0847"
+  },
+  "gcse-mendel": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-biogas": {
+    "entry": "SCI-1649"
+  },
+  "gcse-trophic-level": {
+    "entry": "SCI-0933"
+  },
+  "gcse-apex-predator": {
+    "entry": "SCI-1653"
+  },
+  "gcse-food-security": {
+    "entry": "SCI-1655"
+  },
+  "gcse-mycoprotein": {
+    "entry": "SCI-1658"
+  },
+  "gcse-nanoparticle": {
+    "entry": "SCI-0569"
+  },
+  "gcse-percentage-yield": {
+    "entry": "SCI-0650"
+  },
+  "gcse-atom-economy": {
+    "entry": "SCI-0069"
+  },
+  "gcse-room-temperature-and-pressure": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-titration": {
+    "entry": "SCI-1670"
+  },
+  "gcse-burette": {
+    "entry": "SCI-1671"
+  },
+  "gcse-titre": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-fuel-cell": {
+    "entry": "SCI-1675"
+  },
+  "gcse-fermentation": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-ester": {
+    "entry": "SCI-1678"
+  },
+  "gcse-repeating-unit": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-condensation-polymerisation": {
+    "entry": "SCI-0191"
+  },
+  "gcse-polypeptide": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-flame-test": {
+    "entry": "SCI-0361"
+  },
+  "gcse-halide": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-flame-emission-spectroscopy": {
+    "entry": "SCI-1692"
+  },
+  "gcse-sacrificial-protection": {
+    "entry": "SCI-1696"
+  },
+  "gcse-stainless-steel": {
+    "entry": "SCI-1699"
+  },
+  "gcse-composite": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-haber-process": {
+    "entry": "SCI-1704"
+  },
+  "gcse-thermal-insulator": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-electric-field": {
+    "entry": "SCI-1708"
+  },
+  "gcse-compressed": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-background-radiation": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-sievert": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-chain-reaction": {
+    "entry": "SCI-0143"
+  },
+  "gcse-moment": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-pivot": {
+    "entry": "SCI-1717"
+  },
+  "gcse-lever": {
+    "entry": "SCI-1718"
+  },
+  "gcse-upthrust": {
+    "entry": "SCI-1721"
+  },
+  "gcse-atmospheric-pressure": {
+    "entry": "SCI-1722"
+  },
+  "gcse-rate-of-change-of-momentum": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-angle-of-incidence": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-eardrum": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-echo-sounding": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-seismic-wave": {
+    "entry": "SCI-1725"
+  },
+  "gcse-principal-focus": {
+    "entry": "SCI-1728"
+  },
+  "gcse-virtual-image": {
+    "entry": "SCI-1731"
+  },
+  "gcse-colour-filter": {
+    "entry": "SCI-1738"
+  },
+  "gcse-black-body": {
+    "entry": "SCI-1737"
+  },
+  "gcse-relay": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-loudspeaker": {
+    "entry": null,
+    "reason": "no GCSE dictionary entry linked yet for this Triple word"
+  },
+  "gcse-generator-effect": {
+    "entry": "SCI-1739"
+  },
+  "gcse-alternator": {
+    "entry": "SCI-1741"
+  },
+  "gcse-transformer": {
+    "entry": "SCI-1743"
+  }
+}

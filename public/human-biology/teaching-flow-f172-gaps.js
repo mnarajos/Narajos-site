@@ -30,7 +30,10 @@
     chromosomes: () => [{ src: "/assets/own-photos/bank/own-024-chromosome-spreads.webp", width: 860, height: 530, compact: true,
       alt: "Stained human cells seen with a microscope, with a measuring scale across the view. Most cells show a round purple nucleus. In three places a cluster of small, separate purple rods and X shapes can be seen: the chromosomes of a dividing cell, spread out.",
       caption: "A human chromosome preparation. Find the three clusters of separate chromosomes. The round purple shapes are nuclei of cells that were not dividing.",
-      source: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "https://github.com/mnarajos/Narajos-site/blob/main/docs/own-photo-bank.md", changes: "Cropped" }].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
+      source: "/terms/", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "/terms/", changes: "Cropped" }].concat(window.KeystoneCourseworkPhotos?.karyotype || [], [{ src: "/assets/own-photos/human-female-chromosome-spread.webp", width: 1280, height: 904, compact: true,
+      alt: "Many short and long purple rods, the chromosomes of one human cell, spread apart on a pale background. Some overlap and they are not arranged in order.",
+      caption: "Chromosomes from a woman or girl with Down syndrome, who has an extra copy of chromosome 21. You cannot pick out the extra copy in this spread. A karyotype, which sorts the chromosomes by size and banding pattern, is needed to show it.",
+      source: "/terms/", credit: "Author's own photograph", licence: "Used by the author", licenceUrl: "/terms/", changes: "Cropped" }]),
     expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
@@ -68,14 +71,13 @@
     ]),
     input("message-level", "How can we measure expression?", [
       "A cell can respond to a signal by changing the amount of mRNA for a particular protein. For example, in cells that make the hormone erythropoietin, a fall in oxygen supply can increase expression of its gene. The hormone helps increase red blood cell production.",
-      "To compare expression, measure the amount of the gene’s mRNA in comparable samples. Suppose equal numbers of the same type of cell give 4 units of mRNA before a signal and 12 units afterwards. The later sample has three times as much message per cell on average. The result alone does not tell us the amount or activity of the protein."
+      "To compare expression, measure the amount of the gene’s mRNA in comparable samples. Suppose equal numbers of the same type of cell give 4 units of mRNA before a signal and 12 units afterwards. The later sample has three times as much message per cell on average."
     ]),
     ask("message-evidence", mc("message-evidence", "Interpret", "Equal numbers of cells from one tissue give 8 units of a gene’s mRNA in sample A and 4 units in B. Which conclusion follows from these measurements?", 1,
       "Sample A has twice as much of this message per cell on average.",
       [["Sample A has twice as many copies of the DNA gene per cell.", "The measurement is of mRNA. Gene copy number was not measured."],
-       ["Sample A has exactly twice as much working protein per cell.", "Translation and protein activity were not measured."],
        ["Every cell in sample A has exactly twice as much message as every cell in B.", "A total from many cells gives an average and does not show the variation between cells."]],
-      "⟦8|4⟧ = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A. A protein measurement would answer a different question.",
+      "⟦8|4⟧ = 2. With equal cell numbers, the mean amount of this mRNA per cell is twice as high in A.",
       ["Which molecule did the investigation measure?"], "Return to the two samples in the worked example.")),
     ask("express", mc("express", "Link", "Skin cells make keratin and do not make insulin, although they contain the insulin gene. Which explanation is correct?", 2,
       "The insulin gene is not expressed in skin cells.",
@@ -132,7 +134,7 @@
     ]),
     ask("chromosome-bands", mc("chromosome-bands", "Interpret", "A cell has 46 chromosomes. Part of the band pattern normally seen on chromosome 4 is attached to chromosome 8. Which observation supports a change in structure?", 1,
       "Bands from one chromosome occur on another chromosome.",
-      [["There are three whole copies of chromosome 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
+      [["There are three whole copies of chromosome number 4.", "The record describes a moved segment. It does not show an extra whole chromosome."],
        ["There are 46 chromosomes in total.", "A count alone cannot locate the segment."],
        ["One DNA base has been replaced by another.", "Individual bases cannot be resolved in this picture."]],
       "A change in location of a chromosome segment is a translocation. The band positions supply the evidence, even when the total chromosome count is unchanged.",
@@ -185,9 +187,22 @@
 
   // ------------------------------------------------------------ a4 therapy and engineering
   add("f172/a4", mc => [
-    input("delivery", "Delivering a gene therapy", [
-      "In vivo therapy delivers the gene to cells while they are inside the body. In ex vivo therapy, cells such as blood stem cells are removed, treated in a laboratory and returned, so they can be checked first. Genes are often delivered by a modified virus. The immune system can respond to it, which can make later doses less effective.",
-      "Somatic therapy changes treated body cells and is not inherited. Germline editing would change eggs, sperm or embryos, so changes, including unintended ones, would pass to future generations. Editing tools can act at unintended sites, called off-target effects."
+    input("ways", "Four ways to correct a genetic defect", [
+      "Gene therapy can replace a defective gene with a working copy. It can turn off a defective gene, or turn on a healthy gene. It can also train cells of the immune system to recognise diseased cells, such as cancer cells."
+    ]),
+    ask("turn-off", mc("turn-off", "Link", "A defective gene makes a harmful protein. Which approach would stop more of the protein being made?", 1,
+      "Turning off the defective gene.",
+      [["Turning on the defective gene.", "This would make more of the harmful protein."],
+       ["Adding more copies of the defective gene.", "Extra copies could make more of the harmful protein."],
+       ["Training red blood cells to find the gene.", "The approach trains immune cells, and they recognise diseased cells."]],
+      "A gene that is turned off is not used to make its protein.",
+      ["What must happen to a gene before its protein is made?"], "Read the four ways again.")),
+    input("vectors", "Carrying a gene into cells", [
+      "A vector carries a gene into cells. Viruses are often used as vectors, because they naturally enter cells and deliver their genetic material. The virus is changed first, so that it does not cause disease.",
+      "The immune system can respond to a virus. This can make later doses less effective."
+    ]),
+    input("delivery", "Where the cells are treated", [
+      "In ex vivo therapy, cells such as blood stem cells are removed, treated in a laboratory and returned, so they can be checked first. In vivo therapy treats cells while they are inside the body, for example after an injection into the blood. In situ therapy puts the gene directly into the affected tissue."
     ]),
     ask("exvivo", mc("exvivo", "Link", "What is one advantage of ex vivo gene therapy over in vivo therapy?", 2,
       "The treated cells can be checked before they are returned.",
@@ -196,9 +211,11 @@
        ["It needs no laboratory work at all.", "Cells are treated in a laboratory before being returned."]],
       "Treating cells outside the body lets them be checked before they go back. In vivo delivery treats cells inside the body.",
       ["Where are the cells when they are treated?"], "Read the paragraph on delivery.")),
-    input("engineering", "Genetic engineering and genome editing", [
-      "Genetic engineering moves a gene into another organism to make a product. Bacteria given the human insulin gene make human insulin for people with diabetes. This is different from gene therapy, which changes gene activity in the patient's own cells.",
-      "Genome editing changes a chosen DNA sequence. It may treat disorders, but edits can occur at unintended sites, and editing embryos raises ethical concerns because future generations cannot consent."
+    input("germline", "Somatic cells and germline cells", [
+      "Somatic therapy changes treated body cells and is not inherited. Germline editing would change eggs, sperm or embryos, so changes, including unintended ones, would pass to future generations."
+    ]),
+    input("engineering", "What is genetic engineering?", [
+      "Genetic engineering moves a gene into another organism to make a product. Bacteria given the human insulin gene make human insulin for people with diabetes. This is different from gene therapy, which changes gene activity in the patient's own cells."
     ]),
     ask("engineer", mc("engineer", "Evaluate", "Which is an example of genetic engineering rather than gene therapy?", 0,
       "Bacteria given the human insulin gene to make insulin.",
@@ -206,6 +223,17 @@
        ["A virus delivering a gene to a patient's lung cells.", "Delivering a gene to the patient's cells is gene therapy."],
        ["Editing a faulty gene in a patient's liver cells.", "Changing the patient's own cells is a form of gene therapy."]],
       "Engineering bacteria to make a product does not change the patient's cells, so it is genetic engineering, not therapy.",
-      ["Whose cells are changed?"], "Read the paragraph on genetic engineering."))
+      ["Whose cells are changed?"], "Read the paragraph on genetic engineering.")),
+    input("crispr", "Editing a gene with CRISPR", [
+      "Genome editing changes a chosen DNA sequence. CRISPR is one method. A guide molecule finds the chosen sequence, and an enzyme cuts the DNA there. The cell repairs the cut, and this can change the gene.",
+      "CRISPR may treat some genetic disorders. However, the enzyme can also cut DNA at the wrong place. This is called an off-target effect. Editing embryos raises ethical concerns, because future generations cannot consent."
+    ]),
+    ask("crispr-cut", mc("crispr-cut", "Link", "In CRISPR, what does the guide molecule do?", 2,
+      "It finds the chosen DNA sequence.",
+      [["It repairs the DNA after it has been cut.", "The cell repairs the cut."],
+       ["It carries oxygen to the cell being edited.", "It has no role in carrying oxygen."],
+       ["It joins two whole chromosomes together.", "It leads the enzyme to one chosen place."]],
+      "The guide molecule leads the enzyme to the chosen sequence. The enzyme cuts the DNA.",
+      ["What does a guide do?"], "Read the section on CRISPR."))
   ]);
 })();

@@ -150,6 +150,45 @@
   details.notes p{font-size:12px;color:var(--muted);line-height:1.45}
   body.booting .lvl2,body.booting .lvl3{display:none}
   .hint-strip{font-size:11px;color:var(--muted);text-align:center}
+  .hint-strip:empty{display:none}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:#f5f8f9;color:var(--ink);padding:8px 14px;border-radius:10px;font:700 13px system-ui;cursor:pointer;min-height:36px}
+  .tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sim-utility-nav .board-seg a{padding:6px 11px;border-radius:7px;font:700 12px system-ui;color:var(--ink);text-decoration:none;min-height:32px;display:flex;align-items:center}
+  .sim-utility-nav .board-seg a[aria-current="true"]{background:var(--ink);color:#fff}
+  .sim-utility-nav .board-seg a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .board-group{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:12px}
+  .board-group>span:first-child{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .sim-utility-nav .board-seg a{white-space:nowrap}
+  @media(max-width:600px){ .board-group>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .board-group{margin-right:8px} }
+  @media(max-width:430px){ .sim-utility-nav{flex-wrap:wrap} .sim-utility-nav .board-group{order:3;margin:0 0 6px}
+    .board-group>span:first-child{position:static;width:auto;height:auto;clip-path:none} }
+  body[data-board="ocr"] .aqa-only, body[data-board="aqa"] .ocr-only{display:none!important}
+  body:is([data-view="ask"],[data-view="path"]) :is(.stage,aside.panel,.level-group){display:none}
+  #path-canvas{display:block;width:100%;aspect-ratio:760/320;border-radius:10px}
+  #path-graph{display:block;width:100%;height:130px}
+  .path-side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px}
+  .path-side h2{margin:0;font-size:14px}
+  .path-side p{margin:0;font-size:13.5px;line-height:1.45}
+  #path-msg{margin:0;font-size:14px;line-height:1.45;background:#eef6ff;border:1px solid #c2ddf5;color:#1c4f7c;border-radius:11px;padding:8px 11px;font-weight:600;min-height:62px}
+  .path-side .seg{display:flex;gap:8px}
+  .path-side .seg button,.nonrev button{flex:1;border:1.5px solid var(--line);background:#f6f9fb;color:var(--ink);border-radius:11px;min-height:44px;font:700 13px system-ui;cursor:pointer}
+  .path-side .seg button[aria-pressed="true"],.nonrev button[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+  .nonrev .seg{display:flex;gap:8px;margin-top:6px}
+  .path-key{display:inline-block;width:14px;height:12px;background:#e9defc;border:1px solid #b9a0ea;vertical-align:-1px}
+  @media(min-width:1001px){ #path-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.7fr) minmax(0,1fr)} #path-msg{grid-area:msg} .path-view{grid-area:view} .path-side{grid-area:side} }
+  @media(max-width:600px){ #path-canvas{aspect-ratio:400/500} }
+  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  @media(min-width:1001px){ #ask-canvas{height:300px} }
+  @media(max-width:1000px){ #ask-canvas{height:170px}
+    #ask-panel.sliding #qh,#ask-panel.sliding #fb,#ask-panel.sliding .rt-box,#ask-panel.sliding .hint{scroll-margin-top:330px} }
+  @media(max-width:600px){ #ask-cap{display:none} }   /* the figure stays on screen on phones, so keep it short */
+  .ask-slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700}
+  .ask-slide[hidden]{display:none}
+  .ask-slide input{flex:1 1 140px}
+  .ask-slide output{font-family:var(--mono);min-width:7ch}
+  .ask-slide p{flex:1 0 100%;margin:0;font-weight:600;color:var(--ink)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media (max-width:1000px){
     main{flex-direction:column;overflow-y:auto}
@@ -161,6 +200,7 @@
     .level-group{margin-left:0}
   }
 </style>
+<link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
@@ -168,13 +208,18 @@
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
 </head>
-<body class="booting sim-fullscreen" data-level="1">
-<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+<body class="booting sim-fullscreen" data-level="1" data-view="model">
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><span class="board-group"><span id="board-label">Exam board</span><span class="level-seg board-seg" role="group" aria-labelledby="board-label"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></span></span><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
 
 <header>
   <div class="brand">
     <h1 class="t">Enzyme Inhibition</h1>
-    <div class="s">Competitive &amp; non-competitive · AQA A-level 1.4.2</div>
+    <div class="s">Competitive &amp; non-competitive · <span class="aqa-only">AQA A-level 3.1.4.2</span><span class="ocr-only">OCR A 2.1.4(d)–(f)</span></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button class="tab" data-view="model" aria-pressed="true">Model</button>
+    <button class="tab ocr-only" data-view="path" aria-pressed="false">End-product inhibition</button>
+    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
   </div>
   <div class="level-group">
     <span>Detail</span>
@@ -243,7 +288,7 @@
       </div>
     </details>
 
-    <div class="hint-strip" id="hint">A competitive inhibitor is a similar shape to the substrate, so it fits the active site. A non-competitive inhibitor fits the allosteric site instead.</div>
+    <div class="hint-strip" id="hint"></div>
   </section>
 
   <aside class="panel">
@@ -288,6 +333,12 @@
       <div class="sub">Binds the allosteric site, changing the shape of the active site so substrate no longer fits. Also reversible.</div>
     </div>
 
+    <div class="nonrev ocr-only">
+      <div class="sectlabel" id="rev-label">Inhibitor binding</div>
+      <div class="seg" role="group" aria-labelledby="rev-label"><button data-rev="1" aria-pressed="true">Reversible</button><button data-rev="0" aria-pressed="false">Non-reversible</button></div>
+      <div class="sub" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4">Non-reversible inhibitors form strong covalent bonds with the enzyme, so they do not leave.</div>
+    </div>
+
     <div class="ctrl lvl2">
       <div class="head"><label for="s-temp">Temperature</label><span class="read" id="r-temp">37 °C</span></div>
       <input type="range" id="s-temp" class="track-temp" min="0" max="80" value="37" step="1">
@@ -305,20 +356,51 @@
       <summary>The science behind the model</summary>
       <p><b>Competitive inhibition.</b> The inhibitor is a similar shape to the substrate and is complementary to part of the active site, so the two compete for it. Only one can occupy the site at a time, so fewer enzyme–substrate complexes form. Raising the substrate concentration means substrate wins the competition more often, so the inhibition is overcome and the same V<sub>max</sub> is still reached — it just takes more substrate.</p>
       <p><b>Non-competitive inhibition.</b> The inhibitor binds the allosteric site, a site other than the active site. This changes the tertiary structure, so the active site is no longer complementary to the substrate and no enzyme–substrate complex can form. Adding more substrate cannot help, because substrate and inhibitor are not competing for the same site, so V<sub>max</sub> is lowered.</p>
-      <p><b>Both are reversible here.</b> Each inhibitor stays bound only for a while and then leaves, free to bind again. Inhibitors are not used up and do not denature the enzyme.</p>
+      <p class="ocr-only"><b>Two models of enzyme action.</b> In the lock and key hypothesis, the active site always has the right shape for the substrate, as a lock does for its key. In the induced-fit hypothesis, the active site is close to the right shape, and it changes shape slightly as the substrate binds.</p>
+      <p class="ocr-only"><b>Two complexes.</b> When the substrate binds, an enzyme–substrate complex forms. The reaction happens in the active site, and there is then an enzyme–product complex. The products leave, and the enzyme can be used again.</p>
+      <p><span class="aqa-only"><b>Both are reversible here.</b> Each</span><span class="ocr-only"><b>Reversible binding.</b> A reversible</span> inhibitor stays bound only for a while and then leaves, free to bind again. Inhibitors are not used up and do not denature the enzyme.</p>
       <p><b>What the chamber shows and what the graph computes.</b> The chamber illustrates the <em>mechanism</em> — which molecule binds where, and what is turned away. The rate readout and the graphs come from the kinetic model above, so they are exact and repeatable rather than depending on the luck of individual collisions. Counting products by eye over a few seconds will be noisy, exactly as a real experiment is.</p>
       <p><b>Arbitrary units.</b> Rate is scaled so 1.00 AU is V<sub>max</sub> for 4 enzymes at 37 °C and optimum pH with no inhibitor — the rate approached when every active site is saturated with substrate.</p>
     </details>
   </aside>
+  <section id="path-panel" class="read" hidden aria-label="End-product inhibition">
+    <p id="path-msg"></p>
+    <div class="path-view">
+      <canvas id="path-canvas" role="img" aria-label="A pathway model. Enzyme 1 changes A to B, enzyme 2 changes B to C, and enzyme 3 changes C to D. D can bind to the allosteric site of enzyme 1. The message beside the model says whether D is bound."></canvas>
+    </div>
+    <div class="path-side">
+      <div class="btn-row"><button class="act primary" id="path-run">▶ Start</button><button class="act ghost" id="path-reset">↻ Restart</button></div>
+      <h2 id="use-label">How quickly does the cell use D?</h2>
+      <div class="seg" role="group" aria-labelledby="use-label"><button data-use="slow" aria-pressed="true">Slowly</button><button data-use="medium" aria-pressed="false">Steadily</button><button data-use="fast" aria-pressed="false">Quickly</button></div>
+      <h2>Amount of D: <span id="path-d">1</span></h2>
+      <canvas id="path-graph" role="img" aria-label="Graph of the amount of D against time. Shaded parts show when D is bound to enzyme 1."></canvas>
+      <p><span class="path-key"></span> D is bound to enzyme 1</p>
+      <details class="notes"><summary>What is end-product inhibition?</summary><p>D is the end product of the pathway. When there is a lot of D, it often binds to the allosteric site of enzyme 1. The active site changes shape, so A cannot bind and less D is made. When the cell uses D, less D is bound, and the pathway speeds up again. This stops the cell from making more D than it needs.</p><p>The binding is reversible: D leaves enzyme 1 and can bind again.</p></details>
+    </div>
+  </section>
+  <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
+    <div class="read-trace">
+      <h2 id="ask-title">One enzyme and one inhibitor</h2>
+      <canvas id="ask-canvas" class="read-fig" role="img" aria-label="An enzyme and an inhibitor"></canvas>
+      <div class="ask-slide" id="ask-slide" hidden><label for="ask-sub">Substrate concentration</label><input type="range" id="ask-sub" min="10" max="200" step="10" value="20"><output id="ask-sub-out" for="ask-sub">20 AU</output><p id="ask-read"></p></div>
+      <p class="read-cap" id="ask-cap"></p>
+    </div>
+    <div class="read-q">
+      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section>
+    </div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script src="/assets/graph-series.js"></script>
 <script>
 "use strict";
 /* ============================================================
    ENZYME INHIBITION — A-level extension. Self-contained, offline.
-   Models AQA 1.4.2: effect of enzyme conc, substrate conc, and the
+   Models AQA 3.1.4.2: effect of enzyme conc, substrate conc, and the
    concentration of competitive and non-competitive inhibitors, plus
    pH and temperature, on the rate of an enzyme-controlled reaction.
    ============================================================ */
@@ -334,8 +416,10 @@ const ACT_HALF=0.90, ALLO_HALF=0.45;  // angular half-width of each site
 const R_ENZ=34;
 const STD={enz:4, sub:20, temp:37, ph:7};
 
+const BOARD=new URLSearchParams(location.search).get("board")==="ocr"?"ocr":"aqa";
+document.body.dataset.board=BOARD;
 const S={
-  level:1, running:false, showLabels:false,
+  level:1, running:false, nonrev:false, showLabels:false,
   temp:37, ph:7, subN:20, enzN:4, compN:0, nonN:0,
   enzymes:[], mols:[], products:[],
   productCount:0, rateEMA:0,
@@ -348,6 +432,7 @@ const chamber=document.getElementById("chamber"), ctx=chamber.getContext("2d");
 const plot=document.getElementById("plot"), pctx=plot.getContext("2d");
 let W=800,H=500,DPR=1,VS=1,VOX=0,VOY=0;
 function sizeCanvas(){
+  if(document.body.dataset.view!=="model") return;
   const r=chamber.parentElement.getBoundingClientRect();
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=Math.max(200,r.width); H=Math.max(220,r.height);
@@ -375,6 +460,7 @@ function tempFactor(){return Math.pow(2,(S.temp-37)/10);}
 function phFit(){return gauss(S.ph,7,1.9);}
 function kCat(){return clamp(tempFactor()*phFit(),0,2.5);}
 function workingEnz(){return S.enzymes.filter(e=>!e.denatured).length;}
+function uninhibited(){return S.enzymes.filter(e=>!e.denatured&&!e.allo&&!(e.act&&e.act.kind==="comp")).length;}
 function vmaxOf(nEnz,k,In){return (nEnz/4)*k/(1+In/KIN);}
 function kmOf(Ic){return KM0*(1+Ic/KIC);}
 function rateOf(Sc,Ic,In,nEnz,k){
@@ -507,7 +593,7 @@ function step(){
 
     /* ---- allosteric site: non-competitive inhibitor, reversible ---- */
     if(en.allo){
-      en.alloDwell--;
+      if(!S.nonrev) en.alloDwell--;
       if(en.alloDwell<=0){
         const m=en.allo;m.state="free";
         const a=en.face+Math.PI+rand(-0.6,0.6);
@@ -538,7 +624,7 @@ function step(){
           en.act=null;S.productCount++;
         }
       } else {                       /* competitive inhibitor: reversible */
-        en.dwell--;
+        if(!S.nonrev) en.dwell--;
         if(en.dwell<=0){
           const m=en.act;m.state="free";
           const a=en.face+rand(-0.6,0.6);
@@ -583,7 +669,8 @@ function step(){
 
   /* readout rate: the model above, evaluated at the substrate still present */
   const freeS=S.mols.filter(m=>m.kind==="sub").length;
-  const raw=rateOf(freeS,S.compN,S.nonN,workingEnz(),k);
+  // a non-reversible inhibitor takes its enzyme out of action, so only enzymes with no inhibitor count
+  const raw=S.nonrev?rateOf(freeS,0,0,uninhibited(),k):rateOf(freeS,S.compN,S.nonN,workingEnz(),k);
   S.rateEMA+=(raw-S.rateEMA)*0.08;
   return {den};
 }
@@ -756,6 +843,8 @@ function coach(){
   if(!S.running) msg="Press Start. Watch substrate bind the active site and be converted to product.";
   else if(workingEnz()===0) msg="All enzymes are denatured. Press Restart.";
   else if(freeS===0) msg="All substrate has been converted. The enzymes and inhibitors are unchanged — press Restart.";
+  else if(S.nonrev&&S.nonN+S.compN>0&&uninhibited()===0) msg="An inhibitor is permanently bound to every enzyme, so the reaction has stopped. Adding more substrate will not help.";
+  else if(S.nonrev&&S.nonN+S.compN>0) msg="Each inhibitor that binds stays bound, so the number of working enzymes falls. Adding more substrate cannot remove an inhibitor.";
   else if(S.nonN>0&&S.compN>0) msg="Both inhibitors present. Raise the substrate concentration: it will overcome the competitive one, but not the non-competitive one.";
   else if(S.nonN>0){ic="🟣";msg="The non-competitive inhibitor binds the allosteric site and changes the active site's shape, so substrate is turned away. Adding more substrate will NOT help — Vmax is lowered.";}
   else if(S.compN>0){ic="🔴";msg="The competitive inhibitor is competing for the active site. Raise the substrate concentration and substrate wins more often — the same Vmax is still reachable.";}
@@ -772,7 +861,7 @@ function updateUI(info){
   document.getElementById("v-prod").textContent=S.productCount;
   document.getElementById("v-rate").textContent=S.rateEMA.toFixed(2);
   document.getElementById("env-rate").textContent=S.rateEMA.toFixed(2);
-  document.getElementById("v-vmax").textContent=vmaxOf(workingEnz(),kCat(),S.nonN).toFixed(2);
+  document.getElementById("v-vmax").textContent=(S.nonrev?vmaxOf(uninhibited(),kCat(),0):vmaxOf(workingEnz(),kCat(),S.nonN)).toFixed(2);
   updateChips();coach();
   if(S.level>=3) drawPlot();
 }
@@ -954,7 +1043,13 @@ function drawPlot(){
 }
 
 /* ---------- frame ---------- */
-function frame(){
+let lastPath=0;
+function frame(now){
+  const view=document.body.dataset.view;
+  if(view!=="model"){                                    // the chamber is off screen
+    if(view==="path"&&PA.run&&now-lastPath>14){lastPath=now;pathFrame();}
+    requestAnimationFrame(frame);return;
+  }
   let info={den:S.enzymes.filter(e=>e.denatured).length};
   if(S.running) info=step();
   drawChamber();
@@ -966,6 +1061,431 @@ function frame(){
   requestAnimationFrame(frame);
 }
 
+
+/* ---------- End-product inhibition: OCR A 2.1.4(f) ----------
+   A → B → C → D, one enzyme for each step. D fits the allosteric site of enzyme 1 and binds there reversibly.
+   Every molecule moves at random until it touches the site it fits; nothing is steered or moved between places.
+   The cell uses D in one zone, at a rate the student chooses. More D means enzyme 1 is inhibited more of the time. */
+const PW={A:"#4fa3e8",B:"#3fa35a",C:"#e59a2c",D:"#a47bff"}, PW_NEXT={A:"B",B:"C",C:"D"};
+const PW_USE={slow:0.0015,medium:0.008,fast:0.045}, PW_LAY={
+  wide:{W:760,H:320,e:[[165,160],[355,160],[545,160]],zone:[665,0,95,320]},
+  tall:{W:400,H:500,e:[[115,115],[285,235],[115,355]],zone:[0,430,400,70]}};
+const PA={run:false,use:"slow",mols:[],enz:[],hist:[],t:0,lay:null};
+function pwShape(c,k,r){                                       // each substrate has its own shape
+  c.beginPath();
+  if(k==="A") c.arc(0,0,r,0,6.29);
+  else if(k==="B") c.rect(-r*.88,-r*.88,r*1.76,r*1.76);
+  else if(k==="C"){for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(Math.cos(a)*r*1.1,Math.sin(a)*r*1.1);}c.closePath();}
+  else {c.moveTo(0,-r*1.15);c.lineTo(r*1.1,r*.85);c.lineTo(-r*1.1,r*.85);c.closePath();}
+}
+const PW_R=14, PW_E=44;
+const pwMol=(k,x,y)=>({k,x,y,vx:rand(-2,2),vy:rand(-2,2),st:"free",cool:0,fade:1});
+function pwReset(){
+  const L=PA.lay;PA.mols=[];PA.hist=[];PA.t=0;
+  PA.enz=L.e.map(([x,y],i)=>({x,y,n:i+1,s:"ABC"[i],act:null,time:0,allo:null,dwell:0,morph:0}));
+  for(const [k,n] of [["A",11],["B",4],["C",4],["D",1]]) for(let i=0;i<n;i++) PA.mols.push(pwMol(k,...pwFree()));
+}
+function pwFree(){                                             // a random place clear of the enzymes and the zone
+  const L=PA.lay,z=L.zone;
+  for(;;){const x=rand(20,L.W-20),y=rand(20,L.H-20);
+    if(x>z[0]-10&&x<z[0]+z[2]&&y>z[1]-10) continue;
+    if(L.e.every(e=>Math.hypot(e[0]-x,e[1]-y)>PW_E+24)) return [x,y];}
+}
+function pwStep(){
+  const L=PA.lay,z=L.zone;PA.t++;
+  for(const m of PA.mols){
+    if(m.st==="used"){m.fade-=0.03;continue;}
+    if(m.st!=="free") continue;
+    if(m.cool>0) m.cool--;
+    m.vx=clamp(m.vx+rand(-.35,.35),-3,3);m.vy=clamp(m.vy+rand(-.35,.35),-3,3);
+    m.x+=m.vx;m.y+=m.vy;
+    if(m.x<PW_R){m.x=PW_R;m.vx=Math.abs(m.vx);} if(m.x>L.W-PW_R){m.x=L.W-PW_R;m.vx=-Math.abs(m.vx);}
+    if(m.y<PW_R){m.y=PW_R;m.vy=Math.abs(m.vy);} if(m.y>L.H-PW_R){m.y=L.H-PW_R;m.vy=-Math.abs(m.vy);}
+    if(m.k==="D"&&m.x>z[0]&&m.y>z[1]&&Math.random()<PW_USE[PA.use]) m.st="used";
+  }
+  PA.mols=PA.mols.filter(m=>m.fade>0);
+  for(const e of PA.enz){
+    const px=e.x,py=e.y-PW_E*.86, ax=e.x,ay=e.y+PW_E*.86;      // active site at the top, allosteric site at the bottom
+    e.morph+=((e.allo?1:0)-e.morph)*.08;
+    for(const m of PA.mols){
+      if(m.st!=="free"||m.cool>0) continue;
+      if(e.n===1&&m.k==="D"&&!e.allo&&!e.act&&Math.hypot(m.x-ax,m.y-ay)<34){m.st="bound";e.allo=m;e.dwell=Math.round(rand(220,420));continue;}
+      if(m.k===e.s&&!e.act&&!e.allo&&e.morph<.2&&Math.hypot(m.x-px,m.y-py)<38){m.st="bound";e.act=m;e.time=0;}
+    }
+    const seat=(m,x,y)=>{m.x+=(x-m.x)*.22;m.y+=(y-m.y)*.22;};
+    const leave=(m,dir)=>{m.st="free";m.cool=70;m.vx=rand(-1.2,1.2);m.vy=dir*2.6;};
+    if(e.act){seat(e.act,px,py);if(++e.time===45)e.act.k=PW_NEXT[e.s];if(e.time>75){leave(e.act,-1);e.act=null;}}
+    if(e.allo){seat(e.allo,ax,ay);if(--e.dwell<=0){leave(e.allo,1);e.allo=null;}}
+    for(const m of PA.mols){                                   // molecules bounce off the enzyme surface
+      if(m.st!=="free") continue;const dx=m.x-e.x,dy=m.y-e.y,d=Math.hypot(dx,dy)||1,min=PW_E+PW_R-3;
+      if(d<min){m.x=e.x+dx/d*min;m.y=e.y+dy/d*min;const v=m.vx*dx/d+m.vy*dy/d;if(v<0){m.vx-=2*v*dx/d;m.vy-=2*v*dy/d;}}
+    }
+  }
+  while(PA.mols.filter(m=>m.k==="A").length<11){               // the cell keeps supplying A at the edge
+    const m=pwMol("A",PW_R,rand(30,L.zone[0]===0?L.zone[1]-30:L.H-30));m.vx=2;PA.mols.push(m);}
+  if(PA.t%12===0){PA.hist.push([PA.mols.filter(m=>m.k==="D"&&m.st!=="used").length,PA.enz[0].allo?1:0]);if(PA.hist.length>300)PA.hist.shift();}
+}
+function pwText(c,x,y,t,size=13,bg="rgba(6,20,32,.82)",ink="#e9f3ff"){
+  c.font="650 "+size+"px system-ui,sans-serif";const w=c.measureText(t).width+12;
+  if(bg){c.fillStyle=bg;c.beginPath();c.roundRect(x-w/2,y-size*.8,w,size*1.6,5);c.fill();}
+  c.fillStyle=ink;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y);
+}
+function pwDrawMol(c,m){
+  c.save();c.globalAlpha=Math.max(0,m.fade);c.translate(m.x,m.y);pwShape(c,m.k,PW_R);
+  c.fillStyle=PW[m.k];c.fill();c.lineWidth=2;c.strokeStyle="rgba(255,255,255,.75)";c.stroke();
+  c.fillStyle="#06131f";c.font="800 14px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(m.k,0,m.k==="D"?3:1);c.restore();
+}
+function pwDrawEnzyme(c,e){
+  const BG="#12324d";
+  c.save();c.translate(e.x,e.y);
+  c.beginPath();c.arc(0,0,PW_E,0,6.29);c.fillStyle="#edb04a";c.fill();c.lineWidth=3;c.strokeStyle=e.morph>.4?"#a47bff":"#b8801f";c.stroke();
+  c.save();c.translate(0,-PW_E*.86);c.scale(1+e.morph*.35,1-e.morph*.6);pwShape(c,e.s,PW_R+2);c.fillStyle=BG;c.fill();c.restore();
+  c.fillStyle=BG;c.fillRect(-26,-PW_E-22,52,13+e.morph*6);
+  if(e.n===1){c.save();c.translate(0,PW_E*.86);pwShape(c,"D",PW_R+2);c.fillStyle=BG;c.fill();c.restore();}
+  c.fillStyle="#3a2600";c.font="750 13px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillText("enzyme "+e.n,0,2);c.restore();
+}
+function drawPath(){
+  const cv=document.getElementById("path-canvas"),b=cv.getBoundingClientRect();if(b.width<40)return;
+  const L=PA.lay,d=Math.min(window.devicePixelRatio||1,2),c=cv.getContext("2d"),k=b.width/L.W;
+  if(cv.width!==Math.round(b.width*d)||cv.height!==Math.round(b.height*d)){cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d);}
+  c.setTransform(d*k,0,0,d*k,0,0);c.fillStyle="#12324d";c.fillRect(0,0,L.W,L.H);
+  const z=L.zone,tall=z[0]===0;c.fillStyle="rgba(255,255,255,.09)";c.fillRect(...z);
+  for(const e of PA.enz) pwDrawEnzyme(c,e);
+  for(const m of PA.mols) if(m.st!=="bound") pwDrawMol(c,m);
+  for(const m of PA.mols) if(m.st==="bound") pwDrawMol(c,m);
+  if(tall) pwText(c,z[2]/2,z[1]+z[3]-15,"The cell uses D here",12); else {pwText(c,z[0]+z[2]/2,18,"The cell",12);pwText(c,z[0]+z[2]/2,36,"uses D here",12);}
+  const e=PA.enz[0];
+  pwText(c,e.x,e.y+PW_E+(tall?34:36),"allosteric site",12);
+  pwText(c,e.x,e.y-PW_E-(tall?32:34),e.morph>.4?"active site changed shape":"active site",12);
+}
+function drawPathGraph(){
+  const cv=document.getElementById("path-graph"),b=cv.getBoundingClientRect();if(b.width<40)return;
+  const d=Math.min(window.devicePixelRatio||1,2),c=cv.getContext("2d"),w=b.width,h=b.height;
+  cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,w,h);
+  const L=36,R=10,T=8,B=22,px=i=>L+i/300*(w-L-R),py=v=>h-B-Math.min(v,16)/16*(h-T-B);
+  c.fillStyle="#e9defc";PA.hist.forEach((q,i)=>{if(q[1])c.fillRect(px(i),T,(w-L-R)/300+.6,h-T-B);});
+  c.strokeStyle="#7c92a6";c.lineWidth=1.3;c.beginPath();c.moveTo(L,T);c.lineTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
+  c.fillStyle="#41576a";c.font="600 11px system-ui,sans-serif";c.textBaseline="middle";c.textAlign="right";
+  for(const v of [0,8,16]) c.fillText(v,L-5,py(v));
+  c.textAlign="center";c.fillText("Time",(L+w-R)/2,h-9);
+  c.beginPath();PA.hist.forEach((q,i)=>i?c.lineTo(px(i),py(q[0])):c.moveTo(px(i),py(q[0])));c.strokeStyle="#5b34ac";c.lineWidth=2.2;c.lineJoin="round";c.stroke();
+}
+function pathUI(){
+  const D=PA.mols.filter(m=>m.k==="D"&&m.st!=="used").length,on=!!PA.enz[0].allo;
+  document.getElementById("path-d").textContent=D;
+  document.getElementById("path-msg").textContent=!PA.run&&PA.t===0?"Press Start. Follow A as enzymes 1, 2, and 3 change it into the end product, D."
+    :on?"D is bound to the allosteric site of enzyme 1. A cannot bind to enzyme 1, so less D is made.":"The allosteric site is empty. A can bind to enzyme 1, so the pathway can make more D.";
+}
+function pathFrame(){pwStep();drawPath();if(PA.t%6===0){drawPathGraph();pathUI();}}
+function pathLayout(){
+  const next=matchMedia("(max-width:600px)").matches?"tall":"wide";
+  if(PA.lay!==PW_LAY[next]){PA.lay=PW_LAY[next];document.getElementById("path-canvas").style.aspectRatio=PA.lay.W+"/"+PA.lay.H;pwReset();}
+  drawPath();drawPathGraph();pathUI();
+}
+function pathRun(on){PA.run=on;document.getElementById("path-run").textContent=on?"⏸ Pause":"▶ Start";}
+function bootPath(){
+  document.getElementById("path-run").addEventListener("click",()=>{pathRun(!PA.run);pathUI();});
+  document.getElementById("path-reset").addEventListener("click",()=>{pathRun(false);pwReset();pathLayout();});
+  document.querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>{PA.use=b.dataset.use;
+    document.querySelectorAll("[data-use]").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+  window.addEventListener("resize",()=>{if(document.body.dataset.view==="path")pathLayout();});
+}
+
+/* ---------- Questions ----------
+   Built on what AQA and OCR A both ask: describe how each inhibitor works, tell them apart from a rate graph, and say how
+   to confirm that an inhibitor is competitive. Wrong options are errors named in examiners' reports ("same shape",
+   "second active site", "denatures", the two types confused). Each question has one still figure: an enzyme or a graph. */
+const Q_CURVES={
+  comp:{label:"With inhibitor X",colour:"#b83c54",dash:[7,4],Ic:14,In:0,
+    say:"With inhibitor X the rate rises more slowly, and gets close to the same maximum rate at high substrate concentration."},
+  non:{label:"With inhibitor Y",colour:"#653baa",dash:[1,4],Ic:0,In:12,
+    say:"With inhibitor Y the rate levels off at half the maximum rate without an inhibitor, even at high substrate concentration."}
+};
+const Q_SMAX=200;
+/* figures for the OCR questions */
+function figPath(c,w,h){
+  const z=Math.min(w/430,h/150),x0=(w-430*z)/2;c.save();c.translate(x0,(h-150*z)/2);c.scale(z,z);
+  const X={A:30,B:153,C:276,D:399},y=60;
+  c.strokeStyle="#41576a";c.lineWidth=2;c.fillStyle="#41576a";c.font="650 12px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+  [["A","B"],["B","C"],["C","D"]].forEach(([a,b],i)=>{const s=X[a]+22,e=X[b]-24;c.beginPath();c.moveTo(s,y);c.lineTo(e,y);c.stroke();
+    c.beginPath();c.moveTo(e+6,y);c.lineTo(e-4,y-5);c.lineTo(e-4,y+5);c.closePath();c.fill();c.fillText("enzyme "+(i+1),(s+e)/2,y-16);});
+  c.strokeStyle="#5b34ac";c.setLineDash([5,4]);c.beginPath();c.moveTo(X.D,y+24);c.lineTo(X.D,118);c.lineTo(91,118);c.lineTo(91,y+12);c.stroke();c.setLineDash([]);
+  c.beginPath();c.moveTo(82,y+10);c.lineTo(100,y+10);c.lineWidth=3.5;c.stroke();
+  c.fillStyle="#5b34ac";c.fillText("D inhibits enzyme 1",245,134);
+  for(const k in X) pwDrawMol(c,{k,x:X[k],y,fade:1});
+  c.restore();
+}
+function figCofactor(c,w,h,ion){
+  const z=Math.min(h/125,w/250),cx=w*.46,cy=h*.52,at=(x,y)=>[cx+x*z,cy+y*z];
+  c.save();c.translate(cx,cy);c.scale(z,z);enzymePath(c,R_ENZ,0,0,0);c.fillStyle="#edb04a";c.fill();c.lineWidth=2;c.strokeStyle="#b8801f";c.stroke();
+  c.beginPath();c.arc(12,0,6.5,0,6.29);c.fillStyle="#17766e";c.fill();
+  c.save();c.translate(72,0);c.rotate(Math.PI/2);drawMolOn(c,"sub",1);c.restore();c.restore();
+  c.font="650 12px system-ui,sans-serif";const tag=(x,y,t,a,b)=>figTag(c,...at(x,y),t,...at(a,b));
+  tag(-4,-50,"enzyme",-6,-30);tag(82,-44,"substrate",73,-20);tag(38,49,"active site",27,11);tag(-60,34,ion,8,3);
+}
+function figQ10(c,w,h){
+  const L=40,R=16,T=12,B=34,px=t=>L+(t-10)/40*(w-L-R),f=t=>.35*Math.pow(2.2,(t-20)/10)/(1+Math.exp((t-41)/1.5)),py=v=>h-B-v/1.5*(h-T-B);
+  c.strokeStyle="#7c92a6";c.lineWidth=1.4;c.beginPath();c.moveTo(L,T);c.lineTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
+  c.beginPath();for(let t=10;t<=49;t+=.25)t===10?c.moveTo(px(t),py(f(t))):c.lineTo(px(t),py(f(t)));c.strokeStyle="#2269a9";c.lineWidth=2.6;c.stroke();
+  c.fillStyle="#41576a";c.font="600 12px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+  for(const t of [10,20,30,40]) c.fillText(t,px(t),h-B+10);
+  c.fillText("Temperature / °C",(L+w-R)/2,h-9);c.save();c.translate(15,(T+h-B)/2);c.rotate(-Math.PI/2);c.fillText("Rate of reaction",0,0);c.restore();
+  for(const t of [20,30]){c.setLineDash([3,3]);c.strokeStyle="#8fa3b5";c.lineWidth=1.2;c.beginPath();c.moveTo(px(t),h-B);c.lineTo(px(t),py(f(t)));c.stroke();c.setLineDash([]);
+    c.beginPath();c.arc(px(t),py(f(t)),5,0,6.29);c.fillStyle="#2269a9";c.fill();}
+}
+const FIG_OCR={
+  free:{title:"An enzyme and its substrate",cap:"The shapes are simplified. The substrate has not bound yet.",say:"An enzyme with nothing bound to it. A substrate molecule with two rounded ends is outside the enzyme, near the active site.",draw:(c,w,h)=>figEnzyme(c,w,h,"free")},
+  path:{draw:figPath,title:"A metabolic pathway",cap:"A metabolic pathway is a series of reactions. Each reaction has its own enzyme.",say:"A pathway. Enzyme 1 changes A to B, enzyme 2 changes B to C, and enzyme 3 changes C to D. A dashed line shows that D inhibits enzyme 1."},
+  chloride:{draw:(c,w,h)=>figCofactor(c,w,h,"chloride ion"),title:"Amylase and a chloride ion",cap:"The shapes are simplified.",say:"An enzyme with a chloride ion bound near the active site. A substrate molecule is outside the enzyme."},
+  zinc:{draw:(c,w,h)=>figCofactor(c,w,h,"zinc ion"),title:"Carbonic anhydrase and a zinc ion",cap:"The shapes are simplified.",say:"An enzyme with a zinc ion bound near the active site. A substrate molecule is outside the enzyme."},
+  q10:{draw:figQ10,title:"Rate of reaction and temperature",cap:"The points show the rates at 20 °C and 30 °C.",say:"Graph of rate against temperature. The rate rises more and more steeply up to an optimum near 38 degrees Celsius, then falls. Points mark 20 and 30 degrees Celsius."}
+};
+const OCR_TASKS=[
+  {id:"o1",area:"core",type:"mcq",fig:"path",short:"End-product inhibition: the last product inhibits an earlier enzyme",
+    q:"D binds to the allosteric site of enzyme 1. What is this type of inhibition called?",
+    opts:[{t:"End-product inhibition",ok:true},{t:"End-point inhibition",fb:"The word is “product”. D is the product at the end of the pathway."},
+      {t:"Competitive inhibition",fb:"D binds to the allosteric site, so it does not compete with A for the active site."},
+      {t:"Non-reversible inhibition",fb:"D can leave the allosteric site again. This lets the cell restart the pathway when it needs more D."}],
+    hint:"What is D, and where is it in the pathway?",
+    why:"D is the product at the end of the pathway, and it inhibits an enzyme earlier in the same pathway."},
+  {id:"o2",area:"core",type:"mcq",fig:"comp",short:"Non-reversible inhibitors bind permanently, often by covalent bonds",
+    q:"An inhibitor forms strong covalent bonds with an enzyme and does not leave. What is this type of inhibitor called?",
+    opts:[{t:"Non-reversible",ok:true},{t:"Non-competitive",fb:"“Non-competitive” tells you where an inhibitor binds. The question describes how strongly it binds."},
+      {t:"End-product",fb:"An end-product inhibitor is a product of the pathway and can leave the enzyme. This inhibitor cannot leave."},
+      {t:"Competitive",fb:"“Competitive” tells you where an inhibitor binds. The question describes how strongly it binds."}],
+    hint:"“Strong covalent bonds” is the key phrase. Can the inhibitor leave the enzyme?",
+    why:"Strong covalent bonds hold the inhibitor on the enzyme, so the inhibition cannot be reversed. You can also write “irreversible”."},
+  {id:"o3",area:"core",type:"mcq",fig:"chloride",short:"Chloride ions are a cofactor for amylase",
+    q:"Amylase works properly only when chloride ions are bound to it. The ions bind for a short time. What are the chloride ions?",
+    opts:[{t:"A cofactor",ok:true},{t:"A coenzyme",fb:"A coenzyme is an organic (carbon-containing) molecule. Many are made from vitamins. A chloride ion is inorganic."},
+      {t:"A substrate",fb:"The enzyme does not change chloride ions into a product. They help the enzyme to work."},
+      {t:"A prosthetic group",fb:"A prosthetic group is bound permanently. These ions bind only for a short time."}],
+    hint:"The ions are inorganic, they bind for a short time, and they are not used up.",
+    why:"A cofactor is a non-protein substance that an enzyme needs in order to work. Chloride ions are an inorganic cofactor for amylase."},
+  {id:"o7",area:"core",type:"mcq",fig:"free",short:"Induced fit: the active site changes shape slightly as substrate binds",
+    q:"How is the induced-fit hypothesis different from the lock and key hypothesis?",
+    opts:[{t:"The active site changes shape slightly as the substrate binds",ok:true},{t:"The active site already has exactly the right shape for the substrate",fb:"That describes the lock and key hypothesis. A lock does not change shape when the key goes in."},
+      {t:"The substrate changes into a product before it reaches the active site",fb:"In both hypotheses, the reaction happens while the substrate is in the active site."},
+      {t:"The substrate binds to the allosteric site and not to the active site",fb:"In both hypotheses, the substrate binds to the active site."}],
+    hint:"“Induced” means caused to happen. What does the substrate cause when it binds?",
+    why:"In induced fit, the active site and the substrate are not a perfect match at first. As the substrate binds, the active site changes shape slightly and fits more closely around it."},
+  {id:"o8",area:"further",type:"mcq",fig:"free",short:"Many coenzymes are made from vitamins",
+    q:"Many coenzymes cannot be made without a certain type of substance in the diet. Which type?",
+    opts:[{t:"Vitamins",ok:true},{t:"Enzymes",fb:"Enzymes in food are proteins, so they are digested. Think about substances that are needed in very small amounts."},
+      {t:"Chloride ions",fb:"Chloride ions are a cofactor themselves. They are inorganic, but coenzymes are organic molecules."},{t:"Starch",fb:"Starch is a store of glucose. Think about substances that are needed in very small amounts."}],
+    hint:"These organic substances are needed in very small amounts, and a lack of one can cause a deficiency disease.",
+    why:"Vitamins are a source of coenzymes. Coenzymes are organic molecules that help enzymes to work, often by carrying chemical groups from one reaction to another."},
+  {id:"o4",area:"further",type:"mcq",fig:"zinc",short:"A prosthetic group is a permanently bound cofactor",
+    q:"Carbonic anhydrase always has a zinc ion as part of its structure. What is the zinc ion called?",
+    opts:[{t:"A prosthetic group, because it is permanently bound to the enzyme",ok:true},{t:"A coenzyme, because it is an organic molecule made from a vitamin",fb:"Coenzymes are organic molecules, and many are made from vitamins. A zinc ion is inorganic."},
+      {t:"An end product, because it is made at the end of the reaction",fb:"The reaction does not make zinc ions. The ion is part of the enzyme."},
+      {t:"An inhibitor, because it is bound to the enzyme near the active site",fb:"The enzyme needs the zinc ion to work. An inhibitor would reduce the rate."}],
+    hint:"“Always has” tells you how long the ion is bound for.",
+    why:"A prosthetic group is a cofactor that is permanently bound to its enzyme. Zinc ions do this in carbonic anhydrase."},
+  {id:"o5",area:"further",type:"mcq",fig:"path",short:"When the cell uses more D, less D is bound and the pathway speeds up",
+    q:"The cell starts to use D more quickly. What happens to enzyme 1?",
+    opts:[{t:"It is inhibited less, because there is less D to bind to its allosteric site",ok:true},{t:"It is inhibited more, because there is less D to bind to its allosteric site",fb:"You are right that there is less D. D is the inhibitor, so what effect does less D have?"},
+      {t:"It is inhibited less, because there is more D to bind to its allosteric site",fb:"If the cell uses D more quickly, does the amount of D rise or fall?"},
+      {t:"It is not affected, because D is made by enzyme 3 and not by enzyme 1",fb:"Follow the dashed line. D is made by enzyme 3, but it binds to enzyme 1."}],
+    hint:"First decide whether the amount of D rises or falls. The “End-product inhibition” tab lets you try it.",
+    why:"Less D is bound to enzyme 1, so more A is changed to B, and the pathway makes more D. The amount made changes to match the amount that the cell uses."},
+  {id:"o6",area:"apply",type:"num",fig:"q10",ans:2.2,short:"Q₁₀ = rate at the higher temperature ÷ rate 10 °C lower",
+    q:"The temperature coefficient, Q₁₀, shows how many times faster a reaction is after a 10 °C rise. Calculate Q₁₀ for this reaction between 20 °C and 30 °C. Give your answer to 2 significant figures.",
+    data:["Temperature / °C","Rate / cm³ s⁻¹",[["20","0.35"],["30","0.77"]]],
+    hint:"Q₁₀ = rate at the higher temperature ÷ rate at the lower temperature.",
+    near:v=>Math.abs(v-.45)<.03?"You divided the lower rate by the higher rate. Divide the other way round.":Math.abs(v-.42)<.005?"0.42 is the difference between the rates. Q₁₀ is one rate divided by the other.":"Q₁₀ = rate at 30 °C ÷ rate at 20 °C.",
+    why:()=>"Q₁₀ = 0.77 ÷ 0.35 = 2.2. The reaction is 2.2 times faster after a 10 °C rise. Q₁₀ has no unit."}
+];
+
+let ASK=null;
+function figTag(c,x,y,txt,tx,ty){                    // a label with a line to what it names
+  c.strokeStyle="#41576a";c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke();
+  const w=c.measureText(txt).width+12;c.fillStyle="#fff";c.fillRect(x-w/2,y-10,w,20);
+  c.fillStyle="#101f2e";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
+}
+function figEnzyme(c,w,h,kind){
+  const z=Math.min(h/125,w/250), cx=w*0.46, cy=h*0.52, at=(x,y)=>[cx+x*z,cy+y*z];
+  c.save();c.translate(cx,cy);c.scale(z,z);
+  enzymePath(c,R_ENZ,0,0,kind==="non"?1:0);
+  c.fillStyle="#edb04a";c.fill();c.lineWidth=2;c.strokeStyle="#b8801f";c.stroke();
+  const mol=(k,x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);drawMolOn(c,k,1);c.restore();};
+  if(kind==="comp") mol("comp",Math.cos(-0.45)*26,Math.sin(-0.45)*26,0);
+  if(kind==="non")  mol("non",-27,0,0);
+  mol("sub",72,0,Math.PI/2);
+  c.restore();
+  c.font="650 12px system-ui,sans-serif";
+  const tag=(x,y,t,tx,ty)=>figTag(c,...at(x,y),t,...at(tx,ty));
+  tag(-4,-50,"enzyme",-6,-30);
+  tag(82,-44,"substrate",73,-20);
+  tag(38,49,"active site",27,11);
+  if(kind==="comp") tag(40,-50,"inhibitor",25,-17);
+  if(kind==="non")  tag(-66,-30,"inhibitor",-30,-5);
+}
+function figGraph(c,w,h,curve,mark){
+  const list=[{label:"No inhibitor",colour:"#2269a9",dash:[],Ic:0,In:0}].concat(curve?[Q_CURVES[curve]]:[]);
+  const L=34,R=NarajosGraphSeries.labelMargin(c,list.map(s=>s.label)),T=14,B=28;
+  const px=v=>L+v/Q_SMAX*(w-L-R),py=v=>h-B-v/1.08*(h-T-B),y=(s,v)=>rateOf(v,s.Ic,s.In,4,1);
+  c.strokeStyle="#7c92a6";c.lineWidth=1.4;c.beginPath();c.moveTo(L,T);c.lineTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
+  c.fillStyle="#41576a";c.font="600 12px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillText("Substrate concentration",(L+w-R)/2,h-12);
+  c.save();c.translate(15,(T+h-B)/2);c.rotate(-Math.PI/2);c.fillText("Rate of reaction",0,0);c.restore();
+  for(const s of list){
+    c.beginPath();for(let i=0;i<=200;i++){const v=Q_SMAX*i/200;i?c.lineTo(px(v),py(y(s,v))):c.moveTo(px(v),py(y(s,v)));}
+    c.setLineDash(s.dash);c.lineCap="round";c.strokeStyle=s.colour;c.lineWidth=2.6;c.stroke();c.setLineDash([]);
+  }
+  if(mark!=null){
+    c.strokeStyle="#8fa3b5";c.setLineDash([3,3]);c.lineWidth=1.2;c.beginPath();c.moveTo(px(mark),T);c.lineTo(px(mark),h-B);c.stroke();c.setLineDash([]);
+    for(const s of list){c.beginPath();c.arc(px(mark),py(y(s,mark)),5,0,6.29);c.fillStyle=s.colour;c.fill();c.lineWidth=2;c.strokeStyle="#fff";c.stroke();}
+  }
+  NarajosGraphSeries.labelEnds(c,px(Q_SMAX),T+7,h-B-5,list.map(s=>({text:s.label,colour:s.colour,dash:s.dash,y:py(y(s,Q_SMAX))})));
+}
+function drawAsk(){
+  const cv=document.getElementById("ask-canvas"),box=cv.getBoundingClientRect();
+  if(box.width<40||box.height<40) return;
+  const t=(ASK&&ASK.cur())||{fig:"comp"}, slide=!!t.slider, sc=+document.getElementById("ask-sub").value;
+  document.getElementById("ask-slide").hidden=!slide;document.getElementById("ask-panel").classList.toggle("sliding",slide);
+  const own=FIG_OCR[t.fig], graph=t.fig.startsWith("graph-")?t.fig.slice(6):null, a=rateOf(sc,0,0,4,1), b=graph?rateOf(sc,Q_CURVES[graph].Ic,Q_CURVES[graph].In,4,1):0;
+  document.getElementById("ask-sub-out").textContent=sc+" AU";
+  document.getElementById("ask-read").textContent="Rate without inhibitor: "+a.toFixed(2)+" AU. Rate with inhibitor X: "+b.toFixed(2)+" AU.";
+  document.getElementById("ask-title").textContent=own?own.title:graph?"Rate of reaction and substrate concentration":"One enzyme and one inhibitor";
+  document.getElementById("ask-cap").textContent=own?own.cap:graph?"The enzyme concentration, the inhibitor concentration, the temperature and the pH are constant.":"The shapes are simplified so that you can see which molecule fits which site.";
+  cv.setAttribute("aria-label",own?own.say:graph?"Graph of rate of reaction against substrate concentration. Without an inhibitor, the rate rises steeply, then levels off. "+Q_CURVES[graph].say
+    :t.fig==="non"?"An enzyme with an inhibitor bound on the side opposite the active site. The active site has changed shape. A substrate molecule with two rounded ends is outside the enzyme."
+    :"An enzyme with an inhibitor bound in part of the active site. A substrate molecule with two rounded ends is outside the enzyme.");
+  const d=Math.min(window.devicePixelRatio||1,2),c=cv.getContext("2d");
+  cv.width=box.width*d;cv.height=box.height*d;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,box.width,box.height);
+  if(own) own.draw(c,box.width,box.height); else if(graph) figGraph(c,box.width,box.height,graph,slide?sc:null); else figEnzyme(c,box.width,box.height,t.fig);
+}
+const ASK_TASKS=[
+  {id:"c1",area:"core",type:"mcq",fig:"comp",short:"A competitive inhibitor binds to the active site",
+    q:"Look at where this inhibitor is bound. How does it reduce the rate of reaction?",
+    opts:[{t:"It binds to the active site, so fewer enzyme–substrate complexes form",ok:true},
+      {t:"It binds to the substrate, so fewer enzyme–substrate complexes form",fb:"Look at the figure. The inhibitor is attached to the enzyme, not to the substrate."},
+      {t:"It binds away from the active site, so the active site changes shape",fb:"That describes a non-competitive inhibitor. Here the inhibitor is in the active site."},
+      {t:"It denatures the enzyme, so the active site can never bind substrate",fb:"The inhibitor does not denature the enzyme. When it leaves, substrate can bind again."}],
+    hint:"Find the active site in the figure. What is in it?",
+    why:"This is a competitive inhibitor. While it is in the active site, substrate cannot bind, so fewer enzyme–substrate complexes form."},
+  {id:"c2",area:"core",type:"mcq",fig:"comp",short:"A competitive inhibitor has a similar shape to the substrate",
+    q:"Why can this inhibitor bind to the active site?",
+    opts:[{t:"Its shape is similar to the shape of the substrate",ok:true},
+      {t:"Its shape is identical to the shape of the substrate",fb:"Compare the two molecules. The shapes are similar, not identical. The word “similar” matters in an exam answer."},
+      {t:"Its shape is identical to the shape of the active site",fb:"A molecule that fits a site is complementary to it, like a key and a lock. It is not the same shape as the site."},
+      {t:"Its shape is similar to the shape of the allosteric site",fb:"The allosteric site is a site away from the active site. A competitive inhibitor does not bind there."}],
+    hint:"Compare one rounded end of the substrate with the inhibitor.",
+    why:"A competitive inhibitor has a similar shape to the substrate, so it is complementary to the active site and can bind there."},
+  {id:"c3",area:"core",type:"mcq",fig:"non",short:"A non-competitive inhibitor binds to the allosteric site",
+    q:"This is a different inhibitor. Where does it bind?",
+    opts:[{t:"The allosteric site, which is away from the active site",ok:true},
+      {t:"A second active site, on the other side of the enzyme",fb:"The active site is where substrate binds. Substrate does not bind here, so this is not a second active site."},
+      {t:"The active site, in the place where substrate binds",fb:"Find the active site label. The inhibitor is on the opposite side of the enzyme."},
+      {t:"The substrate, before the substrate reaches the enzyme",fb:"The substrate has nothing attached to it. The inhibitor is bound to the enzyme."}],
+    hint:"Find the active site label, then find the inhibitor.",
+    why:"A non-competitive inhibitor binds to the allosteric site. This is a site on the enzyme away from the active site."},
+  {id:"c4",area:"core",type:"mcq",fig:"non",short:"A non-competitive inhibitor changes the shape of the active site",
+    q:"Substrate cannot bind to this enzyme. Why?",
+    opts:[{t:"The tertiary structure has changed, so the active site is not complementary to the substrate",ok:true},
+      {t:"The enzyme has been denatured, so the active site is not complementary to the substrate",fb:"Do not write “denatured” for an inhibitor. Denaturing is caused by high temperature or an unsuitable pH."},
+      {t:"The primary structure has changed, so the active site is not complementary to the substrate",fb:"The primary structure is the sequence of amino acids. Binding an inhibitor does not change that sequence."},
+      {t:"The inhibitor is in the active site, so there is no space there for the substrate to bind",fb:"That describes a competitive inhibitor. Here the active site is empty, but its shape has changed."}],
+    hint:"The active site is empty. Compare its shape with the two rounded ends of the substrate.",
+    why:"When the inhibitor binds to the allosteric site, the tertiary structure of the enzyme changes. The active site changes shape, so it is no longer complementary to the substrate."},
+  {id:"c5",area:"core",type:"mcq",fig:"graph-comp",short:"Competitive: high substrate concentration overcomes the inhibitor",
+    q:"Which type of inhibitor is X, and what is the evidence?",
+    opts:[{t:"Competitive: at high substrate concentration, the rate gets close to the rate without the inhibitor",ok:true},
+      {t:"Competitive: at low substrate concentration, the rate is lower than the rate without the inhibitor",fb:"X is competitive, but this is not the evidence. Both types lower the rate at low substrate concentration."},
+      {t:"Non-competitive: at high substrate concentration, the rate gets close to the rate without the inhibitor",fb:"The evidence is correct, but think about what it means. Which type can extra substrate overcome?"},
+      {t:"Non-competitive: at low substrate concentration, the rate is lower than the rate without the inhibitor",fb:"Both types lower the rate at low substrate concentration. Compare the right-hand ends of the curves."}],
+    hint:"Compare the two curves at the highest substrate concentration.",
+    why:"At high substrate concentration, substrate is much more likely than the inhibitor to reach an active site first. The inhibitor has little effect, so it is competitive."},
+  {id:"c6",area:"core",type:"mcq",fig:"graph-non",short:"Non-competitive: high substrate concentration does not overcome the inhibitor",
+    q:"Inhibitor Y is non-competitive. Which evidence from the graph supports this?",
+    opts:[{t:"Increasing the substrate concentration does not overcome the effect of the inhibitor",ok:true},
+      {t:"The rate is lower with the inhibitor than without it at a low substrate concentration",fb:"This is true for a competitive inhibitor too, so it does not tell you the type."},
+      {t:"The rate with the inhibitor increases at first as the substrate concentration increases",fb:"This is true for every curve on this type of graph. It does not tell you the type."},
+      {t:"The rate with the inhibitor is zero when there is no substrate in the reaction mixture",fb:"With no substrate there is no reaction, with or without an inhibitor."}],
+    hint:"Which statement is true for a non-competitive inhibitor but not for a competitive one?",
+    why:"Even at a high substrate concentration, the rate stays well below the rate without the inhibitor. Substrate and inhibitor bind to different sites, so extra substrate cannot stop the inhibitor binding."},
+
+  {id:"f1",area:"further",type:"mcq",fig:"graph-comp",slider:true,short:"More substrate makes a competitive inhibitor less effective",
+    q:"Move the slider from a low to a high substrate concentration. What happens to the difference between the two rates?",
+    opts:[{t:"It gets smaller, because substrate is more likely to bind to an active site before the inhibitor does",ok:true},
+      {t:"It gets smaller, because the inhibitor is used up as more and more of the substrate is broken down",fb:"The rates do get closer, but the inhibitor is not used up. It can leave an active site and bind again."},
+      {t:"It gets larger at first and then stays the same, because every active site contains an inhibitor",fb:"Compare the rates at 100 AU and at 200 AU. The difference is still changing."},
+      {t:"It does not change, because the substrate and the inhibitor bind to different sites on the enzyme",fb:"Compare the two rates at 20 AU and at 200 AU. This inhibitor binds to the same site as the substrate."}],
+    hint:"Read the two rates at 20 AU, then at 200 AU.",
+    why:"The two rates get closer. With more substrate, an active site is more likely to be filled by substrate than by the inhibitor."},
+  {id:"f2",area:"further",type:"mcq",fig:"comp",short:"To confirm competitive: increase the substrate concentration",
+    q:"A student thinks an inhibitor is competitive. Which change to the method, and which result, would confirm this?",
+    opts:[{t:"Increase the substrate concentration. The rate gets closer to the rate without the inhibitor",ok:true},
+      {t:"Increase the inhibitor concentration. The rate falls further below the rate without the inhibitor",fb:"More inhibitor lowers the rate for both types, so this result does not confirm which type it is."},
+      {t:"Increase the enzyme concentration. The rate with the inhibitor rises, because there are more active sites",fb:"More enzyme raises the rate for both types, so this result does not confirm which type it is."},
+      {t:"Increase the temperature to the optimum. The rate with the inhibitor rises, as there are more collisions",fb:"Warming to the optimum raises the rate for both types, so this result does not confirm which type it is."}],
+    hint:"Which change has a different result for a competitive and a non-competitive inhibitor?",
+    why:"Only a competitive inhibitor competes with substrate for the active site. Extra substrate therefore overcomes a competitive inhibitor, but not a non-competitive one."},
+  {id:"f3",area:"further",type:"num",fig:"graph-non",ans:35,unit:"%",short:"Percentage decrease = decrease ÷ starting value × 100%",
+    q:"A student measured the rate of a different reaction with and without an inhibitor. Calculate the percentage decrease in rate caused by the inhibitor.",
+    data:["Reaction mixture","Rate / cm³ s⁻¹",[["Without inhibitor","0.80"],["With inhibitor","0.52"]]],
+    hint:"Find the decrease first. Then divide it by the rate without the inhibitor.",
+    near:v=>Math.abs(v-.28)<.01||Math.abs(v-28)<.01?"0.28 is the decrease in rate. Divide it by the rate without the inhibitor, then multiply by 100%.":Math.abs(v-65)<.1?"65% is the rate with the inhibitor as a percentage of the rate without it. The question asks for the decrease.":Math.abs(v-53.8)<.4?"You divided by the rate with the inhibitor. Divide by the starting value: the rate without the inhibitor.":"Decrease = rate without inhibitor − rate with inhibitor. Then: decrease ÷ rate without inhibitor × 100%.",
+    why:()=>"Decrease = 0.80 − 0.52 = 0.28. Percentage decrease = 0.28 ÷ 0.80 × 100% = 35%."},
+
+  {id:"a1",area:"apply",type:"mcq",fig:"graph-comp",short:"A product can act as a competitive inhibitor",
+    q:"Lactase breaks down lactose into glucose and galactose. Galactose is a competitive inhibitor of lactase. A student mixes lactase and lactose in a tube. What effect does galactose have as the reaction continues?",
+    opts:[{t:"It slows the reaction more and more, because its concentration rises as the lactose concentration falls",ok:true},
+      {t:"It slows the reaction less and less, because it is broken down by lactase as the lactose is used up",fb:"Galactose is a product of this reaction. Lactase does not break it down."},
+      {t:"It speeds up the reaction, because it has a similar shape to lactose and is an extra substrate for lactase",fb:"A similar shape lets galactose bind to the active site, but no reaction happens. It is an inhibitor, not a substrate."},
+      {t:"It stops the reaction at once, because it changes the shape of the active site of every lactase molecule",fb:"A competitive inhibitor does not work by changing the shape of the active site. It also slows the reaction rather than stopping it at once."}],
+    hint:"As lactose is broken down, what happens to the concentrations of lactose and galactose?",
+    why:"Each reaction uses up lactose and releases galactose. Galactose becomes more likely to bind to an active site, and lactose less likely, so fewer enzyme–substrate complexes form."},
+  {id:"a2",area:"apply",type:"mcq",fig:"non",short:"A molecule with a very different shape is not a competitive inhibitor",
+    q:"Molecule Z inhibits an enzyme. The shape of Z is very different from the shape of the substrate. Why is Z unlikely to be a competitive inhibitor?",
+    opts:[{t:"Z is not complementary to the active site",ok:true},
+      {t:"Z is not complementary to the substrate",fb:"An inhibitor does not need to fit the substrate. It has to fit a site on the enzyme."},
+      {t:"Z does not have the same shape as the active site",fb:"No inhibitor has the same shape as the active site. A competitive inhibitor is complementary to it."},
+      {t:"Z does not have a site where the substrate can bind",fb:"The substrate binds to the enzyme, not to the inhibitor."}],
+    hint:"To compete with substrate, which site must a molecule fit?",
+    why:"A competitive inhibitor must fit the active site, so it needs a shape similar to the substrate. Z does not have this, so it is not complementary to the active site."},
+  {id:"a3",area:"apply",type:"written",fig:"non",short:"Describing how a non-competitive inhibitor works",
+    q:"Describe how a non-competitive inhibitor reduces the rate of an enzyme-controlled reaction. (3 marks)",
+    pts:["It binds to the enzyme at the allosteric site, or at a site other than the active site","It changes the tertiary structure of the enzyme, or the shape of the active site","The active site is no longer complementary to the substrate, so fewer enzyme–substrate complexes form"],
+    model:"The inhibitor binds to the allosteric site, away from the active site. This changes the tertiary structure of the enzyme, so the shape of the active site changes. The active site is no longer complementary to the substrate, so fewer enzyme–substrate complexes form."},
+  {id:"a4",area:"apply",type:"written",fig:"comp",short:"Explaining how a competitive inhibitor works",
+    q:"Explain how a competitive inhibitor decreases the rate of an enzyme-controlled reaction. (3 marks)",
+    pts:["The inhibitor has a similar shape to the substrate","It binds to the active site of the enzyme","It stops substrate binding, so fewer enzyme–substrate complexes form"],
+    model:"The inhibitor has a similar shape to the substrate, so it can bind to the active site. While it is there, substrate cannot bind. Fewer enzyme–substrate complexes form, so the rate decreases."}
+];
+function bootAsk(){
+  const TWO=["Two types of inhibitor",["Competitive: similar shape to the substrate. It binds to the active site and stops substrate binding.","Non-competitive: binds to the allosteric site, a site away from the active site. The tertiary structure changes, so the active site is no longer complementary to the substrate.","With both types, fewer enzyme–substrate complexes form, so the rate is lower."],"Neither type denatures the enzyme.",true];
+  const GRAPH=["Telling the two types apart on a graph",["Go to the right-hand end of the graph, where the substrate concentration is high.","Compare the curve with the inhibitor and the curve without it.","If the curves are close together, extra substrate has overcome the inhibitor. It is competitive.","If the curve with the inhibitor levels off much lower, extra substrate has not overcome it. It is non-competitive."],"A lower rate at low substrate concentration does not tell you the type."];
+  const PERCENT=["Percentage decrease",["Find the starting value and the new value. Suppose a rate falls from 0.50 to 0.40.","Decrease = 0.50 − 0.40 = 0.10.","Divide the decrease by the starting value: 0.10 ÷ 0.50 = 0.20.","Multiply by 100%: 0.20 × 100% = 20%."],"Divide by the starting value, not the new value."];
+  const teach={c1:TWO,c2:TWO,c3:TWO,c4:TWO,c5:GRAPH,c6:GRAPH,f1:GRAPH,f2:GRAPH,f3:PERCENT,a1:TWO,a2:TWO,a3:TWO,a4:TWO};
+  if(BOARD==="ocr"){
+    const PATH=["End-product inhibition",["Suppose a pathway changes P to Q, and then Q to R. R is the end product.","When there is a lot of R, it binds to the enzyme that changes P to Q.","Less Q is made, so less R is made.","When the cell uses R, less R is bound to that enzyme. The pathway speeds up again."],"The end product inhibits an enzyme earlier in its own pathway."];
+    const STAY=["Where it binds, and whether it leaves",["Competitive or non-competitive tells you where the inhibitor binds.","Reversible or non-reversible tells you whether it can leave.","A non-reversible inhibitor forms strong covalent bonds and stays bound."],"An inhibitor can be described in both ways, for example “a non-reversible, non-competitive inhibitor”.",true];
+    const HELP=["Cofactors, coenzymes, and prosthetic groups",["Cofactor: a non-protein substance that an enzyme needs in order to work.","Coenzyme: an organic cofactor. Many are made from vitamins.","Prosthetic group: a cofactor that is permanently bound to the enzyme."],"Ask two questions: is it organic, and is it permanently bound?",true];
+    const Q10=["Calculating Q₁₀",["Find two rates at temperatures 10 °C apart. Suppose the rate is 0.40 at 25 °C and 0.72 at 35 °C.","Divide the rate at the higher temperature by the rate at the lower temperature: 0.72 ÷ 0.40.","Q₁₀ = 1.8. It has no unit."],"A Q₁₀ of 2 means that the rate doubles for each 10 °C rise."];
+    const FIT=["Two models of enzyme action",["Lock and key: the active site always has the right shape for the substrate. Nothing changes shape.","Induced fit: the active site is close to the right shape. It changes shape slightly as the substrate binds."],"In both models, only a substrate with a complementary shape can bind.",true];
+    Object.assign(teach,{o1:PATH,o5:PATH,o2:STAY,o3:HELP,o8:HELP,o7:FIT,o4:HELP,o6:Q10});
+  }
+  ASK=simQuestions({tasks:BOARD==="ocr"?ASK_TASKS.concat(OCR_TASKS):ASK_TASKS,teach,key:BOARD==="ocr"?"nj-enzyme-inhibition-ocr-v1":"nj-enzyme-inhibition-v1",changed:drawAsk});
+  document.getElementById("ask-sub").addEventListener("input",drawAsk);
+  window.addEventListener("resize",drawAsk);
+}
+function setRunning(on){
+  S.running=on;
+  document.getElementById("run-ic").textContent=on?"⏸":"▶";
+  document.getElementById("run-tx").textContent=on?"Pause":"Start";
+}
+function setView(v){
+  document.body.dataset.view=v;
+  document.getElementById("ask-panel").hidden=v!=="ask";document.getElementById("path-panel").hidden=v!=="path";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
+  if(v!=="model") setRunning(false);
+  if(v!=="path"&&PA.run) pathRun(false);
+  if(v==="ask") drawAsk(); else if(v==="path") pathLayout(); else {sizeCanvas();if(S.level>=3)drawPlot();}
+}
+
 /* ---------- wiring ---------- */
 function setLevel(n){
   S.level=n;document.body.dataset.level=n;
@@ -975,8 +1495,8 @@ function setLevel(n){
   document.querySelectorAll(".lvl1only").forEach(el=>el.style.display=n===1?"":"none");
   document.body.classList.remove("booting");
   document.getElementById("hint").textContent = n>=3
-    ? "Compare the curves: a competitive inhibitor reaches the same Vmax at higher [S]; a non-competitive inhibitor lowers Vmax whatever the [S]."
-    : "A competitive inhibitor is a similar shape to the substrate, so it fits the active site. A non-competitive inhibitor fits the allosteric site instead.";
+    ? (BOARD==="ocr"?"These curves are for reversible inhibitors. ":"")+"Compare the curves: a competitive inhibitor reaches the same Vmax at higher [S]; a non-competitive inhibitor lowers Vmax whatever the [S]."
+    : "";   // the key beside the model already says where each inhibitor binds
   sizeCanvas();
   if(n>=3){buildSeriesList();drawPlot();}
 }
@@ -987,15 +1507,11 @@ function resetRun(){
 }
 document.querySelectorAll(".level-seg button").forEach(b=>b.addEventListener("click",()=>setLevel(+b.dataset.level)));
 document.getElementById("btn-run").addEventListener("click",()=>{
-  S.running=!S.running;
-  document.getElementById("run-ic").textContent=S.running?"⏸":"▶";
-  document.getElementById("run-tx").textContent=S.running?"Pause":"Start";
+  setRunning(!S.running);
 });
 document.getElementById("btn-reset").addEventListener("click",()=>{
   resetRun();
-  S.running=true;                              // restart means restart
-  document.getElementById("run-ic").textContent="⏸";
-  document.getElementById("run-tx").textContent="Pause";
+  setRunning(true);                            // restart means restart
 });
 
 const sSub=document.getElementById("s-sub"),sEnz=document.getElementById("s-enz");
@@ -1039,6 +1555,10 @@ document.getElementById("o-vmax").addEventListener("change",e=>{S.optVmax=e.targ
 document.getElementById("o-km").addEventListener("change",e=>{S.optKm=e.target.checked;drawPlot();});
 document.getElementById("o-mark").addEventListener("change",e=>{S.optMark=e.target.checked;drawPlot();});
 
+document.querySelectorAll("[data-rev]").forEach(b=>b.addEventListener("click",()=>{S.nonrev=b.dataset.rev==="0";
+  document.querySelectorAll("[data-rev]").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+
 /* legend */
 function buildLegend(){
   const rows=[["enz","Enzyme — active site (front) and allosteric site (back)"],
@@ -1055,10 +1575,17 @@ function buildLegend(){
   document.querySelectorAll(".inhtoggle button").forEach(b=>drawIcon(b.querySelector("canvas"),b.dataset.k));
 }
 function boot(){
-  sizeCanvas();buildLegend();syncInhToggles();setLevel(1);resetRun();
+  sizeCanvas();buildLegend();syncInhToggles();setLevel(1);resetRun();bootAsk();if(BOARD==="ocr")bootPath();
+  document.querySelectorAll(".board-seg a").forEach(a=>{ if(a.dataset.board===BOARD) a.setAttribute("aria-current","true"); });
+  if(BOARD==="ocr") document.title="Enzyme Inhibition — OCR A-level Biology A";
+  if(new URLSearchParams(location.search).get("view")==="questions") setView("ask");
+  if(BOARD==="ocr"&&new URLSearchParams(location.search).get("view")==="pathway") setView("path");
   requestAnimationFrame(frame);
 }
 boot();
+/* On a narrow screen, Start goes straight under the model, so its effect can be seen without scrolling. */
+(function(){const mq=matchMedia("(max-width:1000px)"),row=document.querySelector("aside.panel .btn-row"),panel=document.querySelector("aside.panel"),wrap=document.querySelector(".chamber-wrap");
+  const place=()=>{if(mq.matches)wrap.after(row);else panel.prepend(row);};mq.addEventListener("change",place);place();})();
 </script>
 </body>
 </html>

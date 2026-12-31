@@ -152,6 +152,10 @@ async function checkInvestigation(width,height){
   assert.equal((await shownRun()).investigation.status,'incorrect','Reload restores the review state');
 
   await p.clock.install();await p.clock.pauseAt((await p.evaluate(()=>Date.now()))+1000);
+  await p.locator('#support-reteach').press('Enter');
+  assert.match(await p.locator('#estimate-reteach').innerText(),/line of best fit/,'Reteach is there from the start');
+  await p.locator('#estimate-reteach-back').press('Enter');
+  assert(!(await p.locator('#estimate-reteach').isVisible()));assert.equal(await p.locator('#estimate').inputValue(),outside,'Reteach keeps the response');
   await p.locator('#support-hint').press('Enter');
   assert(!(await p.locator('#support-help').isVisible()),'Help follows Hint without a visible timer');
   await p.clock.fastForward(9999);assert(!(await p.locator('#support-help').isVisible()));
@@ -390,6 +394,9 @@ try {
  assert(await resumePractice.isVisible(),'Existing practice progress offers a resume link');
  assert.equal(await resumePractice.getAttribute('href'),'?activity=practice');
  await resumePractice.click();
+ // The link loads the practice page. Read at once, the task list was still empty in 8 of 40 WebKit tries
+ // (23 December 2026) and filled every time a moment later, so wait for it before reading.
+ await page.locator('#tasks').filter({hasText:/complete/i}).waitFor({timeout:10000});
  assert.match(await page.locator('#tasks').innerText(),/complete/i);
  assert.equal((await state()).st.adv.a9,true,'Resuming keeps the previous practice result');
 

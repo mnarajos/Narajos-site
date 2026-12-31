@@ -26,13 +26,15 @@ load("gcse/flashcards-app.js");
 load("assets/flashcard-runner.js");
 const decks=box.window.KeystoneGcseDecks;
 const topics=["b1","b2","b3","b4","b5","b6","b7","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","p1","p2","p3","p4","p5","p6","p7"];
-assert.deepEqual(Object.keys(decks).sort(),topics.slice().sort(),"All 24 Trilogy topics must have cards");
-const count=topics.reduce((sum,topic)=>{
+const allTopics=[...topics,"p8"];
+assert.deepEqual(Object.keys(decks).sort(),allTopics.slice().sort(),"All Combined topics and Triple Space physics must have cards");
+const count=allTopics.reduce((sum,topic)=>{
  const rows=decks[topic];assert(rows.length>=9,"Too few cards for "+topic);
  rows.forEach((row,i)=>{
   assert(typeof row[0]==="string"&&row[0].length>7&&row[0].length<175,"Invalid prompt "+topic+" "+i);
   assert(typeof row[1]==="string"&&row[1].length>0&&row[1].length<175,"Invalid answer "+topic+" "+i);
-  if(row[3])assert(row[3]==="H","Unrecognised tier");
+  if(row[3])assert(row[3]==="F"||row[3]==="H","Unrecognised tier");
+  if(row[4])assert(row[4]==="triple","Unrecognised course scope");
   if(row[2])assert(Array.isArray(row[2]),"Alternatives must be array");
  });
  return sum+rows.length;
@@ -79,7 +81,7 @@ let last="",guards=0,renders=0;
 const display=(html)=>{last=html;renders++;};
 const GCSE=box.window.KeystoneGcseFlash.create({
  SCI,PAPERS,render:display,esc:s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;"),
- getTier:()=>"FH"
+ getTier:()=>"FH",isTriple:()=>false
 });
 assert.equal(GCSE.count(),count);
 GCSE.route("flashcards");
@@ -95,6 +97,7 @@ assert.equal(box.history.state.deckReturn,"#topic-b1");
 // Long definitions cannot be typed word for word, so those cards use Flip it; short answers use Type it.
 for(let i=0;i<40&&GCSE.isActive()&&!last.includes("Type your answer");i++)gFlipStep();
 assert(GCSE.isActive()&&last.includes("Type your answer")&&last.includes("Check")&&!last.includes('id="kr-reveal"'),"GCSE: a short-answer card uses Type it by default");
+assert(!last.includes("Needs more work"),"GCSE: a card with no misses is not labelled");
 el("kr-input").value="definitely not an answer";el("kr-form").onsubmit({preventDefault(){}});
 assert.equal(el("kr-result").hidden,false,"GCSE: a wrong typed answer shows the expected answer");
 assert.equal(el("kr-claim").hidden,false,"GCSE: a miss offers my answer was right too");
@@ -186,6 +189,21 @@ assert.deepEqual(Object.keys(sent).sort(),["answer","clue","deck","id","typed","
 assert.equal(sent.typed,"my own wording");assert.equal(posts[0].opts.credentials,"omit");assert.equal(posts[0].opts.referrerPolicy,"no-referrer");
 assert.equal(el("kr-claim").hidden,true);el("kr-next").click();
 assert.equal(eng().get(sent.id).lastEvidence,"claimed");assert(!eng().secure(sent.id),"A claimed answer never makes a card secure");
+// A card missed four times that is not secure is labelled, and offers the way back to its lesson after the answer.
+{const A3=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},learn:base=>({href:"#topic-"+base.deck})});
+ data.delete(ACTIVE);nextCard();A3.route("spaced-weak");assert(A3.isActive());
+ const ids=JSON.parse(box.localStorage.getItem(ACTIVE)).original;
+ for(const id of ids){const before=eng().get(id)?.again||0;for(let i=before;i<4;i++)eng().mark(id,false,Date.now());assert(eng().get(id).again>=4);}
+ // A review reads its records when it is created, so make a fresh one after the misses are recorded.
+ const A4=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){},learn:base=>({href:"#topic-"+base.deck})});
+ data.delete(ACTIVE);nextCard();A4.route("spaced-weak");
+ assert(last.includes('<p class="kr-flag">Needs more work <span aria-hidden="true">💪🏼</span></p>'),"a card missed four times is labelled");
+ assert(last.includes('<p class="kr-relearn"><a class="kr-linkbtn" href="#topic-a1">Go back to the lesson</a></p>'),"the labelled card links back to its lesson");
+ assert(last.indexOf("kr-relearn")>last.indexOf('id="kr-result"'),"the link sits with the answer, not before it");
+ assert(!/missed|4 times|\b4\b misses/i.test(last),"no count is shown");
+ const plain=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn(){}});
+ data.delete(ACTIVE);nextCard();plain.route("spaced-weak");assert(last.includes("kr-flag")&&!last.includes("kr-relearn"),"without a lesson to link to, only the label shows");
+ data.delete(ACTIVE);nextCard();}
 // With reports switched off the button stays hidden.
 data.delete(ACTIVE);nextCard();reportsOn="";A2.route("spaced-weak");assert(A2.isActive());
 el("kr-input").value="another wording";el("kr-form").onsubmit({preventDefault(){}});
@@ -199,4 +217,4 @@ assert.match(last,/data-learning-feedback="complete"[^>]*>.*Review complete/);
 data.delete("narajos-alevel-review-mode-v1");
 // The report button may only be switched on while the privacy page says so.
 if(/var ANSWER_REPORTS_URL="\/api\/answer-reports"/.test(read("alevel/index.html")))assert(read("privacy/index.html").includes("My answer was right too"),"Privacy page must describe the answer report before the button is switched on");
-console.log("Flashcard checks passed:",count,"GCSE cards across",topics.length,"topics; scheduler, aliases and review controls verified.");
+console.log("Flashcard checks passed:",count,"GCSE cards across",allTopics.length,"topics; scheduler, aliases and review controls verified.");

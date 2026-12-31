@@ -127,7 +127,7 @@
         intro: '<p>Twenty birds are blown to an island. In this founding population, 4 of the 40 copies of a gene are allele B. By chance, in the next generation 10 of 40 copies are allele B.</p>',
         prompt: 'What is the frequency of allele B in the next generation?', kind: 'number', answer: 0.25, tolerance: 0.001,
         hints: ['⟦10|40⟧.'],
-        correct: '⟦10|40⟧ = 0.25, up from ⟦4|40⟧ = 0.10.', retry: 'Divide the copies of B by all copies of the gene.',
+        correct: 'The frequency has risen. Before: ⟦4|40⟧ = 0.10. Now: ⟦10|40⟧ = 0.25.', retry: 'Divide the copies of B by all copies of the gene.',
         model: '0.25.', next: 'sp-small'
       },
       'sp-small': {
