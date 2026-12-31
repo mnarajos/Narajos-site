@@ -1,4 +1,4 @@
-/* Take home messages for A-level Learn pages: two to four short messages, shown first.
+/* Take home messages for A-level Learn pages: two to four short messages, shown at the end of the lesson.
    The last message is exam-ready wording. Data lives in take-home-data-*.js. */
 (function () {
   "use strict";
