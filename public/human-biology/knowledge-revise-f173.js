@@ -56,7 +56,7 @@
     accepted: ["fine focus","fine adjustment","fine focus knob","fine adjustment knob","fine focusing knob","fine focus control","fine adjustment control"], model: "Fine focus",
     explain: "Fine focus gives small changes in position when the objective is close to the slide.", misconception: "A large focus movement can drive the lens against the glass.", hintCue: "How large a movement is needed?" });
   X("mount-curl", "2.1", "apply", "produce", "f173/2.1.mounts#choice", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "A thin strip of plant tissue curls as it dries. You need to measure its width while flat. Choose a mount and explain your choice.",
+    catchup: "2.1.mounts", type: "written", stem: "A thin strip of plant tissue curls as it dries. You need to measure its width while flat. Justify a suitable mount.",
     markPoints: ["Use a wet mount with a suitable liquid.", "Keeping the strip hydrated helps it stay flat so its two edges can be identified."],
     markNotes: [{accept: ["wet mount"], notEnough: ["add a lens"]}, {accept: ["prevents drying that would distort the outline"], notEnough: ["a clearer view"]}],
     model: "Use a wet mount. Keeping the strip hydrated reduces curling, making the edges used for the measurement easier to locate.", explain: "Keeping the strip hydrated helps it stay flat so its two edges can be identified.",
@@ -68,31 +68,31 @@
     model: "Use a liquid in which the specimen normally remains viable. A change in movement in an unsuitable liquid could be caused by the mount itself.", explain: "An unsuitable medium could affect movement, so the observation might not reflect normal behaviour.",
     misconception: "A wet mount alone does not establish that the specimen is behaving normally.", hintCue: "What needs to stay unchanged for the observation to be meaningful?" });
   X("mount-ring", "2.1", "apply", "produce", "f173/2.1.mounts#error", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "A dark ring crosses several adjoining cells in a leaf peel. What visible evidence makes an air bubble more plausible than a single cell boundary?",
+    catchup: "2.1.mounts", type: "written", stem: "A dark ring crosses several adjoining cells in a leaf peel. Describe the visible evidence that favours an air bubble over a single cell boundary.",
     markPoints: ["The ring crosses several cells rather than enclosing one cell.", "The surrounding cell walls form a repeated pattern that the ring does not follow."],
     markNotes: [{accept: ["the rim cuts across several cell walls"], notEnough: ["it looks unusual"]}, {accept: ["it does not fit the repeated cell pattern"], notEnough: ["it is visible"]}],
     model: "The ring cuts across several outlines in the repeating tissue pattern. This supports a trapped bubble as an explanation, although one field alone cannot confirm it.", explain: "The surrounding cell walls form a repeated pattern that the ring does not follow.",
     misconception: "Roundness alone is insufficient to identify a bubble.", hintCue: "Compare the ring with the surrounding outlines." });
   X("mount-fold", "2.1", "apply", "produce", "f173/2.1.mounts#error", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "In one part of a peel, two sets of cell outlines cross. What should you change before measuring an individual cell, and why?",
+    catchup: "2.1.mounts", type: "written", stem: "In one part of a peel, two sets of cell outlines cross. Justify a change to the preparation before measuring an individual cell.",
     markPoints: ["Select a flat area with a single layer.", "This lets you locate two edges belonging to the same cell."],
     markNotes: [{accept: ["choose an unfolded region"], notEnough: ["zoom in"]}, {accept: ["avoid mixing the boundaries of adjacent layers"], notEnough: ["it looks larger"]}],
     model: "Move to a flat region and follow the outline of one cell. Overlapping layers can make an apparent width run between edges of different cells.", explain: "This lets you locate two edges belonging to the same cell.",
     misconception: "Increasing magnification enlarges the overlapping layers together.", hintCue: "Which two edges should define a width?" });
   X("mount-crack", "2.1", "apply", "produce", "f173/2.1.mounts#handling", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "A cracked slide produces a sharp image. Why should the observation still stop, and what should happen to the slide?",
+    catchup: "2.1.mounts", type: "written", stem: "A cracked slide produces a sharp image. Explain why the observation should stop and describe how to deal with the slide.",
     markPoints: ["Cracked glass can break or cut skin even if the image looks clear.", "Stop using the slide and follow the laboratory procedure for reporting and disposing of damaged glass."],
     markNotes: [{accept: ["risk of a cut"], notEnough: ["a bad image"]}, {accept: ["report and use the designated damaged-glass procedure"], notEnough: ["continue at low power"]}],
     model: "Image quality does not remove the physical hazard. Stop, report the damaged slide and follow the glass-disposal procedure.", explain: "Stop using the slide and follow the laboratory procedure for reporting and disposing of damaged glass.",
     misconception: "Refocusing cannot remove a hazard from broken glass.", hintCue: "What risk remains when the image is sharp?" });
   X("mount-centre", "2.1", "apply", "produce", "f173/2.1.mounts#handling", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "A small specimen disappears from view when a higher-power objective is selected. How could starting at low power help prevent this?",
+    catchup: "2.1.mounts", type: "written", stem: "A small specimen disappears from view when a higher-power objective is selected. Explain how starting at low power could help prevent this.",
     markPoints: ["Locate the specimen in the wider field at low power.", "Centre it before changing objectives so it remains within the narrower field at higher power."],
     markNotes: [{accept: ["use the wider field first"], notEnough: ["increase the light"]}, {accept: ["centre the feature before increasing magnification"], notEnough: ["use more power"]}],
     model: "Find and centre the specimen at low power. A specimen near the edge of that field may be outside the smaller high-power field.", explain: "Centre it before changing objectives so it remains within the narrower field at higher power.",
     misconception: "Loss from the field does not show that the specimen has disappeared from the slide.", hintCue: "How does the field of view change?" });
   X("mount-compare", "2.1", "apply", "produce", "f173/2.1.mounts#error", "C:M R:M A:M S:M", {
-    catchup: "2.1.mounts", type: "written", stem: "An unfamiliar outline appears in one field but not in several neighbouring fields of the same peel. What can you conclude about the outline?",
+    catchup: "2.1.mounts", type: "written", stem: "An unfamiliar outline appears in one field but not in several neighbouring fields of the same peel. Assess whether the outline is typical of the peel.",
     markPoints: ["It is not a feature seen consistently across the fields examined.", "A local artefact is possible, but its absence elsewhere does not by itself rule out a genuine local structure."],
     markNotes: [{accept: ["not repeated in the other fields"], notEnough: ["not present anywhere"]}, {accept: ["could be a local preparation effect or a genuine local feature"], notEnough: ["definitely a bubble"]}],
     model: "The outline is local to the fields examined. Check its relation to nearby cell walls before deciding whether it belongs to the tissue or the mount.", explain: "A local artefact is possible, but its absence elsewhere does not by itself rule out a genuine local structure.",
@@ -125,7 +125,7 @@
     correct: 5.2, tolerance: 0, answerUnit: "million cells/µL", model: "5.2 million cells/µL",
     explain: "312 ÷ 0.012 = 26,000 cells per µL after dilution. Multiply by 200 to get 5.2 million cells per µL.", misconception: "Using the mean of 104 with the combined volume would underestimate the result threefold.", hintCue: "Pair either the total or the mean with its matching volume." });
   X("count-countability", "2.1", "apply", "produce", "f173/2.1.count#region", "C:M R:M A:M S:M", {
-    catchup: "2.1.count", type: "written", stem: "Two red-cell samples look equally crowded under a microscope. One was diluted 50-fold and the other 100-fold. Why should their raw counts alone not be used to compare the original blood samples?",
+    catchup: "2.1.count", type: "written", stem: "Two red-cell samples look equally crowded under a microscope. One was diluted 50-fold and the other 100-fold. Explain why the raw counts alone cannot be used to compare the original samples.",
     markPoints: ["The counts describe the diluted samples in the volumes examined.", "To compare the originals, first calculate the count per unit volume, then multiply by the appropriate dilution factor for each."],
     markNotes: [{accept: ["the measured blood was diluted"], notEnough: ["both look similar"]}, {accept: ["multiply each concentration by its own factor"], notEnough: ["compare the counts directly"]}],
     model: "Even equal counts in equal volumes can represent different original concentrations when the dilution factors differ.", explain: "To compare the originals, first calculate the count per unit volume, then multiply by the appropriate dilution factor for each.",
@@ -137,13 +137,13 @@
     model: "Distinguishable cells reduce missed counts. The dilution factor connects the diluted estimate to the original sample.", explain: "A known factor allows the measured concentration to be converted back to the original concentration.",
     misconception: "A clearer image alone does not supply the original concentration.", hintCue: "Why must the dilution factor be recorded?" });
   X("count-discordant", "2.1", "apply", "produce", "f173/2.1.count#region", "C:M R:M A:M S:M", {
-    catchup: "2.1.count", type: "written", stem: "Four equal regions give counts of 91, 95, 94 and 48. A student crosses out 48 because it lowers the mean. What should they check before deciding whether to exclude it?",
+    catchup: "2.1.count", type: "written", stem: "Four equal regions give counts of 91, 95, 94 and 48. A student crosses out 48 because it lowers the mean. Describe what should be checked before deciding whether to exclude that count.",
     markPoints: ["Check for an identifiable counting error, for example a missed part of the region or an inconsistent boundary rule.", "Recount or examine further comparable regions. Retain the reading unless there is evidence to justify exclusion."],
     markNotes: [{accept: ["check that the whole region was counted"], notEnough: ["the result looks unusual"]}, {accept: ["repeat and keep a record of any reason for excluding it"], notEnough: ["remove it to improve the mean"]}],
     model: "The low reading could reflect uneven cell distribution. Check the counting method and repeat before deciding whether a documented error justifies exclusion.", explain: "Recount or examine further comparable regions. Retain the reading unless there is evidence to justify exclusion.",
     misconception: "A value does not become invalid simply because it changes the mean.", hintCue: "Could the low count be genuine?" });
   X("count-equal-volume", "2.1", "apply", "produce", "f173/2.1.count#worked", "C:M R:M A:M S:M", {
-    catchup: "2.1.count", type: "written", stem: "Two regions of the same chamber contain 60 cells each. Region B has twice the area of region A and the depth is the same. Which region gives the higher concentration estimate? Explain.",
+    catchup: "2.1.count", type: "written", stem: "Two regions of the same chamber contain 60 cells each. Region B has twice the area of region A and the depth is the same. Justify which region gives the higher concentration estimate.",
     markPoints: ["Region B represents twice the volume because it has twice the area at the same depth.", "The same count divided by twice the volume gives half the concentration. Region A therefore gives the higher estimate."],
     markNotes: [{accept: ["B has double the counted volume"], notEnough: ["B is bigger"]}, {accept: ["A gives twice the concentration of B"], notEnough: ["equal counts mean equal concentrations"]}],
     model: "Region A contains the same number in half the volume, so its concentration estimate is twice as high.", explain: "The same count divided by twice the volume gives half the concentration. Region A therefore gives the higher estimate.",
