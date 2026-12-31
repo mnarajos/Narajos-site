@@ -3504,6 +3504,18 @@
       "aqa": "88e1343e229aa14d61e231ad1e70118dc15776cb0431f90e9a208afcbd89e609",
       "ocr": "d55dca0cdeab1a0d063455ad8a3a79f7ae7a6f642a3853279e9b7aa33e3f5255",
       "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "4a7ea83079ba13bea7de70e4aa6ab9a1bc3c21dd0053493a9ce18895752600c1",
+      "ocr": "c9722fbe75e53822d25c5c608d57ffee719e5b644118418152cab2de5d9b4c76",
+      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
+      "ocr": "c9722fbe75e53822d25c5c608d57ffee719e5b644118418152cab2de5d9b4c76",
+      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
     }
   ]
 }
