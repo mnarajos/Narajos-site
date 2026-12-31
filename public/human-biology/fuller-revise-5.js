@@ -106,6 +106,10 @@ w("f170-insulin-not-exercise","3.1.2.effects","apply","A man with type 1 diabete
   ["Without insulin, his blood glucose would become too high.",["glucose cannot be taken up normally"],["he would be ill (without a reason)"]]],
  "In type 1 diabetes, the body does not make insulin. Exercise can lower blood glucose for a time, but it cannot replace the hormone. Without insulin, his blood glucose would become dangerously high.","Say what is missing, and then what exercise can and cannot do.","Exercise is still good for him. He needs both.","What does his body not make? Can exercise supply it?"),
 /* ---------- 3.1.2 Water balance ---------- */
+w("f170-plasma-pressure","3.1.2.water","apply","A second plasma sample has a higher concentration of dissolved particles than the first. Both samples are at the same temperature. State how osmotic pressure and osmotic potential differ in the second sample.",
+ [["Osmotic pressure is higher.",["more pressure would be needed to prevent net water entry by osmosis"],["arterial pressure must rise"]],
+  ["Osmotic potential is more negative.",["the solute potential is lower"],["water potential increases"]]],
+ "The second sample has a higher osmotic pressure and a more negative osmotic potential.","A greater concentration of dissolved particles increases the pressure needed to prevent net water entry.","A cuff measures arterial pressure. It cannot give the osmotic pressure of a plasma sample.","Consider each quantity separately.",{tariff:2,unlisted:true,tariffNote:"one mark for each correct comparison."}),
 match("f170-water-parts","3.1.2.water","core","Match each part to its role in water balance.",[["Hypothalamus","Detects a change in the blood"],["Pituitary gland","Releases ADH"],["Collecting ducts","Reabsorb more water"],["Thirst","Makes a person drink"]],
  "The order is: detect, release, respond.","ADH is released by the pituitary gland, but it acts on the kidneys.","Which part detects? Which part responds?"),
 s("f170-adh-does","3.1.2.water","core","What does ADH do to the collecting ducts?","It makes them more permeable to water.",
