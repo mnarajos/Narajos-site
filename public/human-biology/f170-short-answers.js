@@ -101,7 +101,7 @@ written("bone-connective", "1.2.2.nervousblood", "apply", 2, "outline", "Why bon
   ["Its matrix contains calcium, which is what makes it a special type.", ["a calcified matrix"], ["it is hard", "it contains calcium (without mentioning the matrix)"]]],
  "any two of these features.",
  "Bone has cells called osteocytes inside a matrix. The matrix contains collagen fibres.",
- "All connective tissue has cells, a matrix and fibres. Bone is special because its matrix is hardened with calcium.",
+ "Osteocytes sit in a matrix containing collagen fibres. Deposits of calcium salts make the matrix hard.",
  "‘It is strong’ and ‘it helps us to move’ are functions. The question asks for features of the tissue.", "What is between the cells in bone? What does it contain?");
 written("hrt-symptoms", "3.3.3", "core", 2, "outline", "Symptoms that HRT can reduce",
  "State two symptoms of the menopause that hormone replacement therapy (HRT) can reduce.",
