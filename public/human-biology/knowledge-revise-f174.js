@@ -45,6 +45,203 @@
 
 
 
+  X("rate-asleep", "3.1.2", "core", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy even while asleep. Give one example.",
+    markPoints: ["An essential process continues during sleep, for example the heartbeat.", "Energy is needed to keep that process going, for example to contract cardiac muscle."],
+    markNotes: [
+      {accept: ["The heart still beats.", "Breathing continues."], notEnough: ["The person is alive. Name a process."]},
+      {accept: ["Cardiac muscle uses energy to contract.", "The diaphragm uses energy to contract during inhalation."], notEnough: ["Energy is used. Say what for."]}
+    ],
+    model: "The heart continues to pump blood. Cardiac muscle uses energy each time it contracts.",
+    explain: "Movement during exercise is one source of energy demand. Essential processes also use energy at rest.",
+    misconception: "A sleeping person still uses energy to breathe and pump blood.",
+    hintCue: "What movement continues inside the body during sleep?"
+  });
+  X("rate-term", "3.1.2", "core", "produce", "f174/3.1.2", "C:L R:M A:L S:L", {
+    "catchup": "3.1.2",
+    "type": "short",
+    "stem": "What term means the energy a body uses per unit of time?",
+    "accepted": [
+      "metabolic rate"
+    ],
+    "misconception": "Energy intake measures energy consumed in food.",
+    "model": "Metabolic rate.",
+    "explain": "A rate relates the energy used to the time taken.",
+    "hintCue": "Think of the term for the body’s rate of energy use."
+  });
+  X("rate-time", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A monitor records 210 kJ used in 35 minutes. Calculate the average energy used per minute.",
+    "correct": 6,
+    "tolerance": 0,
+    "answerUnit": "kJ/min",
+    "misconception": "Multiplying energy by time does not give energy per minute.",
+    "model": "6 kJ/min",
+    "explain": "Divide 210 kJ by 35 minutes to get 6 kJ/min.",
+    "hintCue": "What does “per minute” mean?"
+  });
+  X("rate-duration", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "During a walk a person uses 18 kJ each minute. Calculate the energy used in a quarter of an hour.",
+    "correct": 270,
+    "tolerance": 0,
+    "answerUnit": "kJ",
+    "misconception": "Use the same time unit as the rate.",
+    "model": "270 kJ",
+    "explain": "A quarter of an hour is 15 minutes. The walker uses 18 × 15 = 270 kJ.",
+    "hintCue": "How many minutes did the walk last?"
+  });
+  X("rate-mass", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A 75 kg person uses 900 kJ over two hours. Calculate the average rate in kJ per kilogram per hour.",
+    "correct": 6,
+    "tolerance": 0,
+    "answerUnit": "kJ/kg/h",
+    "misconception": "Dividing by mass alone leaves a total for two hours.",
+    "model": "6 kJ/kg/h",
+    "explain": "900 ÷ 2 = 450 kJ per hour. Dividing by 75 kg gives 6 kJ per kilogram per hour.",
+    "hintCue": "Which two quantities are in the denominator?"
+  });
+  X("rate-percent", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "number",
+    "stem": "A person uses 240 kJ per hour at rest and 360 kJ per hour during an activity. Calculate the percentage increase from rest.",
+    "correct": 50,
+    "tolerance": 0,
+    "answerUnit": "%",
+    "misconception": "Use the starting rate as the denominator.",
+    "model": "50 %",
+    "explain": "The increase is 120 kJ per hour. Divide 120 by 240 kJ per hour and multiply by 100 to get 50%.",
+    "hintCue": "Find the difference before converting it to a percentage."
+  });
+  X("rate-rest", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "Two adults have the same mass and are resting. One has more muscle tissue. Explain why their resting energy use per hour could differ.",
+    "markPoints": [
+      "Body composition differs even at the same total mass.",
+      "Muscle generally uses more energy at rest than the same mass of fat tissue."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Their proportions of muscle and fat differ."
+        ],
+        "notEnough": [
+          "They weigh different amounts."
+        ]
+      },
+      {
+        "accept": [
+          "More metabolically active tissue can increase resting energy demand."
+        ],
+        "notEnough": [
+          "One must have exercised during the measurement."
+        ]
+      }
+    ],
+    "misconception": "One must have exercised during the measurement.",
+    "model": "The same mass can include different amounts of muscle and fat. More muscle can raise resting energy use because it uses more energy at rest than an equal mass of fat.",
+    "explain": "Use the tissue difference to explain variation at rest.",
+    "hintCue": "What can differ even when two people have the same total mass?"
+  });
+  X("rate-total", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "Adult A uses 600 kJ in two hours. Adult B uses 450 kJ in one hour. Explain which adult has the higher average metabolic rate during the measurement.",
+    "markPoints": [
+      "A uses 300 kJ per hour and B uses 450 kJ per hour.",
+      "B has the higher rate despite using less energy over the full measurement."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "600 divided by 2 gives 300 per hour, compared with 450 per hour."
+        ],
+        "notEnough": [
+          "Compare 600 with 450 directly."
+        ]
+      },
+      {
+        "accept": [
+          "B uses more energy in the same time."
+        ],
+        "notEnough": [
+          "A used more overall."
+        ]
+      }
+    ],
+    "misconception": "A used more overall.",
+    "model": "B has the higher rate. A averages 300 kJ per hour, while B averages 450 kJ per hour.",
+    "explain": "Use the same time interval for both people.",
+    "hintCue": "How much energy does each use in one hour?"
+  });
+  X("rate-reference", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "A group’s estimated energy requirement is 9,000 kJ a day. Explain why this value alone cannot establish how much energy one member used yesterday.",
+    "markPoints": [
+      "The value is an estimate for a group.",
+      "Individual activity or another relevant factor may differ from the group assumption."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "The estimate does not measure this individual."
+        ],
+        "notEnough": [
+          "It is a number in kJ."
+        ]
+      },
+      {
+        "accept": [
+          "A long walk yesterday could increase their energy use."
+        ],
+        "notEnough": [
+          "People are different. Identify one relevant difference."
+        ]
+      }
+    ],
+    "misconception": "People are different. Identify one relevant difference.",
+    "model": "The estimate describes typical needs. A member who was unusually active yesterday could have used more energy than the estimate.",
+    "explain": "Distinguish a group estimate from an individual measurement.",
+    "hintCue": "What information is available about that person’s day?"
+  });
+  X("rate-compare", "3.1.2", "apply", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
+    "catchup": "3.1.2",
+    "type": "written",
+    "stem": "A researcher measures one adult immediately after climbing stairs and another after sitting quietly. Describe one change that would make this a fairer comparison of resting metabolic rates. Explain your choice.",
+    "markPoints": [
+      "Allow both to rest under comparable conditions before measuring.",
+      "Recent activity raises energy use, so it could explain a difference between the readings."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Measure both after an equivalent period of quiet rest."
+        ],
+        "notEnough": [
+          "Use the same calculator."
+        ]
+      },
+      {
+        "accept": [
+          "Muscles use extra energy during activity and recovery."
+        ],
+        "notEnough": [
+          "It makes it fair. Explain what could affect the rate."
+        ]
+      }
+    ],
+    "misconception": "It makes it fair. Explain what could affect the rate.",
+    "model": "Let both adults rest before taking the measurements. Recent exercise can raise energy demand, so the first reading may include the effect of climbing stairs.",
+    "explain": "Control the recent activity when the question is about resting rates.",
+    "hintCue": "Which condition differs before the readings?"
+  });
+
   // ------------------------------------------------------------ Area 1 nutrients and health
   S("a1-protein", "1.1", "warmup", "recognise", "f174/a1#macro", "C:L R:M A:L S:L",
     "What are proteins made of?",
