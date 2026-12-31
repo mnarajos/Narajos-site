@@ -22,7 +22,7 @@ try {
     const first = page.locator('.al-scroll-section:visible .al-step-check').first();
     await first.getByRole('radio', { name: '¼', exact: true }).check();
     await first.getByRole('button', { name: 'Check', exact: true }).click();
-    await heading('Gametes').waitFor({ state: 'visible' });
+    await heading('Two genes at once').waitFor({ state: 'visible' });
     // No stepper controls on a one-page lesson; a question can be skipped to look ahead.
     for (const name of ['Next step', 'Previous step', 'Skip the worked example'])
       assert.equal(await page.getByRole('button', { name, exact: true }).count(), 0, name + ' is gone');

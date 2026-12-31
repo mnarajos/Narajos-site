@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 395" role="img" aria-labelledby="title desc">
-<title id="title">Features of a hepatocyte</title><desc id="desc">A simplified liver cell contains rough ER with ribosomes, smooth ER without ribosomes and glycogen granules. Proteins made on rough ER can be sent out of the cell; smooth ER participates in lipid and drug processing and glycogen stores glucose units.</desc>
-<rect width="280" height="395" rx="12" fill="#f5faf9"/>
-<g font-family="system-ui,sans-serif" font-size="16.5" text-anchor="middle" fill="#263e4a">
-<text x="140" y="25" font-weight="700">Hepatocyte</text>
-<rect x="33" y="45" width="214" height="190" rx="54" fill="#e7f3ef" stroke="#23656c" stroke-width="3"/>
-<circle cx="140" cy="140" r="35" fill="#e5d9ec" stroke="#69447f" stroke-width="2"/><text x="140" y="145">Nucleus</text>
-<path d="M55 85q23-16 47 0M54 94q24-16 48 0M55 103q23-16 47 0" fill="none" stroke="#23558c" stroke-width="3"/>
-<g fill="#23558c"><circle cx="60" cy="79" r="2.5"/><circle cx="76" cy="74" r="2.5"/><circle cx="93" cy="78" r="2.5"/><circle cx="60" cy="98" r="2.5"/><circle cx="76" cy="93" r="2.5"/><circle cx="93" cy="97" r="2.5"/></g>
-<path d="M178 86q12-13 24 0t24 0m-48 11q12-13 24 0t24 0m-48 11q12-13 24 0t24 0" fill="none" stroke="#98451e" stroke-width="3"/>
-<g fill="#8b6b2d"><circle cx="78" cy="187" r="4"/><circle cx="90" cy="193" r="4"/><circle cx="100" cy="182" r="4"/><circle cx="193" cy="188" r="4"/><circle cx="205" cy="196" r="4"/><circle cx="215" cy="184" r="4"/></g>
-<path d="M55 83H12m8-6-8 6 8 6" fill="none" stroke="#23558c" stroke-width="2"/>
-<text x="140" y="267">Dotted rough ER:</text><text x="140" y="288">proteins for secretion</text>
-<text x="140" y="316">Smooth ER: lipid and</text><text x="140" y="337">drug processing</text>
-<text x="140" y="371">Dots below: glycogen</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="262" viewBox="0 0 280 262" role="img" aria-labelledby="title desc">
+<title id="title">Features of a hepatocyte</title><desc id="desc">A simplified liver cell. Rough ER, drawn as curved membranes with dots for ribosomes, lies in the upper left. Smooth ER, drawn as wavy tubes with no dots, lies in the upper right. The nucleus is in the centre and glycogen granules are near the bottom. A wavy arrow labelled protein runs from the rough ER out across the cell membrane, showing that proteins made on rough ER can be sent out of the cell. Thin straight lines name the rough ER, the smooth ER, the nucleus and the glycogen.</desc>
+<rect width="280" height="262" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif" fill="#111">
+<text x="140" y="25" text-anchor="middle" font-size="16.5" font-weight="700" fill="#243c48">Hepatocyte (liver cell)</text>
+<rect x="70" y="52" width="120" height="188" rx="34" fill="#e7f3ef" stroke="#23656c" stroke-width="3"/>
+<circle cx="130" cy="150" r="26" fill="#e5d9ec" stroke="#69447f" stroke-width="2"/>
+<!-- Rough ER: flattened membranes studded with ribosomes (dots). -->
+<path d="M86 82q20-13 40 0M86 92q20-13 40 0M86 102q20-13 40 0" fill="none" stroke="#23558c" stroke-width="2.6"/>
+<g fill="#23558c"><circle cx="93" cy="72" r="2"/><circle cx="106" cy="72" r="2"/><circle cx="119" cy="72" r="2"/><circle cx="93" cy="82" r="2"/><circle cx="106" cy="82" r="2"/><circle cx="119" cy="82" r="2"/><circle cx="93" cy="92" r="2"/><circle cx="106" cy="92" r="2"/><circle cx="119" cy="92" r="2"/></g>
+<!-- Smooth ER: tubes with no ribosomes. -->
+<path d="M140 80q9-11 18 0t18 0m-36 11q9-11 18 0t18 0m-36 11q9-11 18 0t18 0" fill="none" stroke="#98451e" stroke-width="2.6"/>
+<g fill="#8b6b2d"><circle cx="92" cy="204" r="4"/><circle cx="104" cy="212" r="4"/><circle cx="114" cy="200" r="4"/><circle cx="150" cy="206" r="4"/><circle cx="162" cy="214" r="4"/><circle cx="172" cy="204" r="4"/></g>
+<!-- Protein made on rough ER leaves the cell: a thin wavy arrow that crosses the cell membrane (not blue: blue wavy arrows mean water). -->
+<path d="M92.0 116.0L91.2 115.8L90.4 115.4L89.6 114.9L88.8 114.5L88.0 114.3L87.2 114.6L86.4 115.5L85.6 116.5L84.8 117.4L84.0 118.1L83.2 118.4L82.4 118.3L81.6 117.8L80.8 117.0L80.0 116.0L79.2 115.0L78.4 114.2L77.6 113.7L76.8 113.6L76.0 113.9L75.2 114.6L74.4 115.5L73.6 116.5L72.8 117.4L72.0 118.1L71.2 118.4L70.4 118.3L69.6 117.8L68.8 117.0L68.0 116.0L67.2 115.0L66.4 114.2L65.6 113.7L64.8 113.6L64.0 113.9L63.2 114.6L62.4 115.5L61.6 116.5L60.8 117.4L60.0 118.1L59.2 118.4L58.4 118.3L57.6 117.8L56.8 117.0L56.0 116.0L55.2 115.0L54.4 114.2L53.6 113.7L52.8 113.6L52.0 113.9L51.2 114.6L50.4 115.5L49.6 116.5L48.8 117.4L48.0 118.1L47.2 118.4L46.4 118.3L45.6 117.8L44.8 117.0L44.0 116.0L43.2 115.0L42.4 114.2L41.6 113.7L40.8 113.7L40.0 114.3L39.2 115.1L38.4 115.8L37.6 116.2L36.8 116.2L36.0 116.0" fill="none" stroke="#5b3a9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.0 113.3L30 116L36.0 118.7Z" fill="#5b3a9c"/>
+<g fill="none" stroke="#111" stroke-width="1"><path d="M46 56 L96 74"/><path d="M194 86 L170 86"/><path d="M194 150 L154 150"/><path d="M194 204 L174 204"/></g>
+<text x="8" y="50" text-anchor="start" font-size="14.5">Rough ER</text><text x="30" y="138" text-anchor="middle" font-size="14.5">Protein</text><text x="198" y="91.1" text-anchor="start" font-size="14.5">Smooth ER</text><text x="198" y="155.1" text-anchor="start" font-size="14.5">Nucleus</text><text x="198" y="209.1" text-anchor="start" font-size="14.5">Glycogen</text>
+</g>
+</svg>

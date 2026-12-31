@@ -91,7 +91,7 @@
       intro: `<p>In required practical 3, a potato cylinder of mass 2.50 g was left in 0.6 mol dm⁻³ sucrose solution. Its final mass was 2.30 g.</p>`,
       prompt: "Calculate the percentage change in mass. Enter a signed number.", unitLabel: "%", kind: "number", signed: true, answer: -8, tolerance: 0.05,
       hints: ["(final − initial) ÷ initial × 100. A loss is negative."],
-      correct: "(2.30 − 2.50) ÷ 2.50 × 100 = −8.0%.", retry: "Subtract the initial mass from the final mass first; a loss gives a negative value.",
+      correct: "⟦2.30 − 2.50|2.50⟧ × 100% = −8.0%.", retry: "Subtract the initial mass from the final mass first; a loss gives a negative value.",
       model: "−8.0%.", next: "challenge-curve"
     },
     "challenge-curve": {
@@ -99,7 +99,7 @@
       intro: osmosisRP3Table('osm-curve-fig'),
       prompt: "Assume the change is linear between 0.2 and 0.4 mol dm⁻³. Estimate the sucrose concentration that would give no change in mass. Give your answer to two decimal places.", unitLabel: "mol dm⁻³", kind: "number", answer: 0.34, tolerance: 0.02,
       hints: ["Find where the line crosses zero. Or calculate: between 0.2 and 0.4 the change falls by 7 percentage points. How far along must it go to fall by 5?"],
-      correct: "0.2 + 0.2 × 5 ÷ 7 = 0.34 mol dm⁻³.", retry: "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
+      correct: "0.2 + 0.2 × ⟦5|7⟧ = 0.34 mol dm⁻³.", retry: "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
       model: "0.34 mol dm⁻³ (0.2 + 0.2 × 5/7).", next: "challenge-explain"
     },
     "challenge-explain": {
@@ -124,7 +124,7 @@
       intro: `${osmosisRP3Table('osm-evaluate-fig')}<p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>`,
       prompt: "Evaluate this conclusion. (3 marks)", kind: "written",
       hints: ["How was 0.34 found? How many concentrations and repeats were there?"],
-      criteria: "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so it is hard to judge reliability.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
+      criteria: "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so an anomalous result could not be identified.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
       model: "Assuming mass change mainly reflects water movement, the zero-change estimate is consistent with the potato tissue and solution having similar initial water potentials. The estimate of 0.34 mol dm⁻³ assumes a straight line between the two tested concentrations. Closely spaced concentrations and replicate cylinders would help assess the uncertainty. These simulated results do not establish exact equality or a value for other potatoes.", next: null
     }
   };

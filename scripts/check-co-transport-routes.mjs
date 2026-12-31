@@ -1,5 +1,5 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {servePublic} from './browser-test-site.mjs';
 
 const {server,base}=await servePublic();
@@ -16,7 +16,7 @@ try {
  const html=await direct.text();
  assert.ok(html.includes(`<link rel="canonical" href="https://narajos.com${newPath}"`),'canonical metadata must use the new route');
  assert.ok(html.includes(`<meta property="og:url" content="https://narajos.com${newPath}"`),'social metadata must use the new route');
- const navigation=await readFile('public/alevel/index.html','utf8');
+ const navigation=alevelSource();
  assert.ok(navigation.includes(`href="${newPath}"`),'A-level navigation should link to the new route');
  assert.ok(!navigation.includes(`href="${oldPath}"`),'A-level navigation should not link to the old route');
  const followed=await fetch(base+oldPath);

@@ -45,7 +45,7 @@
     "A flat count can hide cells dividing and dying at the same rate."
   ],
   "f170/1.1.2": [
-    "Magnification = image size ÷ actual size.",
+    "Magnification = ⟦image size|actual size⟧.",
     "Resolution is the ability to tell two nearby points apart; enlarging a blurred image does not improve it.",
     "Thin sections and stains help you see structures, but a preparation that kills cells cannot show movement."
   ],
@@ -212,7 +212,7 @@
   "f171/1.2.1.pkd": [
     "Polycystic kidney disease is inherited: fluid-filled cysts grow in the kidneys.",
     "Cysts reduce the kidneys' ability to remove wastes and regulate water and ions.",
-    "Kidney function can decline even while a person still passes urine."
+    "A rising level of urea in the blood shows the kidneys are filtering less well."
   ],
   "f171/4.1": [
     "Diagnosis starts with a medical history, then examination: inspection (looking), palpation (feeling), percussion (tapping) and auscultation (listening, for example with a stethoscope).",

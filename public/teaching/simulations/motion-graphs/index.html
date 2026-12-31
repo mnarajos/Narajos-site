@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion graphs simulation – Narajos Keystone</title>
+<meta name="description" content="Drive a car and see its distance–time and velocity–time graphs, then practise gradient and area questions.">
+<link rel="canonical" href="https://narajos.com/teaching/simulations/motion-graphs/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Motion graphs simulation – Narajos Keystone">
+<meta property="og:description" content="Drive a car and see its distance–time and velocity–time graphs, then practise gradient and area questions.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/motion-graphs/">
+<meta property="og:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Motion graphs simulation – Narajos Keystone"><meta name="twitter:description" content="Drive a car and see its distance–time and velocity–time graphs, then practise gradient and area questions."><meta name="twitter:image" content="https://narajos.com/assets/social/gcse-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA GCSE Science">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<style>
+/* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:50;background:var(--card);padding:.6rem 1rem;border-radius:8px}
+/* Page-specific: the car, the two graphs and their controls */
+.sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
+.pick{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 0 .8rem}
+#modes{gap:0;max-width:44rem;grid-template-columns:repeat(5,minmax(0,1fr));margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
+#modes button{min-height:52px;padding:.3rem .25rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
+#modes button span{display:block;font-size:.875rem;font-weight:400}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
+#verdict{display:flex;gap:.5rem;margin:.3rem 0;font-weight:700;font-size:.92rem}#verdict[hidden]{display:none}#verdict span{flex:1;text-align:center;border:2px solid;border-radius:10px;padding:.3rem}#verdict .good{border-color:#1b6b3a;background:#e4f3e8}#verdict .bad{border-color:#a3231f;background:#fbe9e7}#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
+#modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+.pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
+.pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
+figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
+.pic text,.q-fig text{font-size:14px;fill:#1f2937}#scene text{font-size:12px}
+.minor{stroke:#eceef1;stroke-width:1;fill:none}.major{stroke:#cfd3d9;stroke-width:1;fill:none}.axis{stroke:#1f2937;stroke-width:1.5;fill:none}
+.line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.line.d{stroke:#1d5fa8}.line.v{stroke:#a3451a}
+.band{fill:#fff0b8;opacity:.6}.area{fill:#f4a261;opacity:.45}.rise{fill:none;stroke:#111;stroke-width:2;stroke-dasharray:6 4}.guide{fill:none;stroke:#111;stroke-width:1;stroke-dasharray:3 4}
+.pic text.sec{font-weight:800}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .8rem;margin:0 0 .6rem;font-variant-numeric:tabular-nums;max-width:30rem}
+.drive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem;max-width:30rem}.drive .btn{padding:.6rem .3rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.row .btn{flex:1 1 6rem}
+#ctl{margin-bottom:.8rem}#ctl .row{max-width:30rem}
+.areas{margin:0 0 .6rem}.areas .btn{flex:1 1 7rem;padding:.45rem .6rem}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:0 0 .7rem}
+.shape{background:#fff;border:2px solid var(--line);border-radius:10px;padding:.2rem;cursor:pointer;min-height:52px}.shape svg{display:block;width:100%}
+.shape[aria-pressed=true]{border-color:var(--acc);border-width:4px;padding:0;background:#e1f0ee}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.9rem 1rem 1rem;margin:.6rem 0 1.2rem;box-shadow:var(--shadow);max-width:46rem}
+.task .n{font-size:.875rem;font-weight:700;color:var(--muted);margin:0 0 .3rem}.task p.q{margin:0 0 .25rem;font-weight:700}
+.task h2,.task h3{font-size:1.1rem;line-height:1.45;margin:.2rem 0 .5rem}
+.task .ask{margin-top:.8rem}.task .ask .btn{width:100%}
+.task textarea,.task input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%}
+.task textarea{min-height:8rem}.task input[type=text]{max-width:9rem;min-height:44px}
+.q-fig{background:#fff;border-radius:10px;padding:.2rem;margin:.3rem 0 .7rem}.q-fig svg{display:block;max-width:100%;height:auto}
+.pts{list-style:none;padding:0;margin:.5rem 0}.pts label{display:flex;gap:.7rem;padding:.5rem 0;align-items:flex-start;min-height:44px}.pts input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.done-list{margin:.4rem 0 1rem;padding-left:1.2rem}
+.opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
+.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:1rem}
+.more summary{min-height:48px;display:flex;align-items:center;gap:.6rem;font-weight:700;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center;max-width:100%}
+.frac>span{display:block;padding:0 .25em}.frac>span:first-child{border-bottom:.09em solid currentColor}
+.frac-eq{display:block;margin:.45em 0}.frac-nb{white-space:nowrap}.frac-nb.frac-wide{white-space:normal}
+@media(min-width:860px){.graphs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}.graphs .pic{max-width:none}}
+</style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
+</head>
+<body data-tc="p5"><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/gcse/" aria-label="AQA GCSE Science, Narajos Keystone"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>AQA GCSE Science</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-dtgraph">← Motion graph lessons</a> · <a href="/teaching/simulations/">All simulations</a></nav>
+  <h1>Motion graphs</h1>
+  <p class="lead">Drive the car, then read, describe and calculate from motion graphs, one step at a time.</p>
+  <h2 class="sr-only">The model</h2>
+  <div class="pick" id="modes" role="group" aria-label="What to do"></div>
+  <div id="predict"></div>
+  <figure class="pic" id="scenefig"><svg id="scene" viewBox="0 0 360 120" role="img" aria-label="A car on a flat, straight road. The car stays in the middle of the picture while the road and distance posts move past it."></svg></figure>
+  <p class="readout" id="readout"></p>
+  <div id="ctl"></div>
+  <p class="sr-only" id="say" role="status" aria-live="polite"></p>
+  <p id="verdict" hidden></p>
+  <div class="graphs" id="graphs">
+    <figure class="pic"><figcaption id="capv">Velocity against time.</figcaption><svg id="gv" role="img"></svg></figure>
+    <figure class="pic"><figcaption id="capd">Distance from the start against time.</figcaption><svg id="gd" role="img"></svg></figure>
+  </div>
+  <div id="result"></div>
+  <div id="work"></div>
+  <details class="more" id="ask"><summary>Exam traps: questions</summary>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section></details>
+  <p class="spec" style="margin-top:1.4rem">A model: a flat, straight road, with a constant acceleration or deceleration each time.</p>
+</main>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+<script>
+(function(){"use strict";
+const $=id=>document.getElementById(id);
+const say=t=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=t;},30);};
+const num=x=>String(Math.round(x*10)/10);
+
+/* ---------- graphs ---------- */
+/* g: {kind:"d"|"v", tmax, tstep, ymax, ystep, lines:[[[t,y],...]], under:svg drawn below the line, over:fn(X,Y) } */
+function graph(svg,g){
+ const W=Math.max(260,Math.round(svg.parentNode.clientWidth-14)||330),H=g.h||208,L=54,R=14,T=10,B=42;
+ const X=t=>L+(W-L-R)*t/g.tmax,Y=y=>H-B-(H-B-T)*y/g.ymax;
+ let s="";
+ for(let t=0;t<=g.tmax+1e-9;t+=g.tstep/(g.tminor||5))s+=`<path class="minor" d="M${X(t)} ${T}V${H-B}"/>`;
+ for(let y=0;y<=g.ymax+1e-9;y+=g.ystep/(g.yminor||5))s+=`<path class="minor" d="M${L} ${Y(y)}H${W-R}"/>`;
+ for(let t=0;t<=g.tmax+1e-9;t+=g.tstep)s+=`<path class="major" d="M${X(t)} ${T}V${H-B}"/><path class="axis" d="M${X(t)} ${H-B}v5"/><text x="${X(t)}" y="${H-B+19}" text-anchor="middle">${t}</text>`;
+ for(let y=0;y<=g.ymax+1e-9;y+=g.ystep)s+=`<path class="major" d="M${L} ${Y(y)}H${W-R}"/><path class="axis" d="M${L} ${Y(y)}h-5"/><text x="${L-9}" y="${Y(y)+5}" text-anchor="end">${y}</text>`;
+ s+=`<path class="axis" d="M${L} ${T}V${H-B}H${W-R}"/><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">time (s)</text><text transform="translate(13 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${g.kind==="d"?"distance (m)":"velocity (m/s)"}</text>`;
+ if(g.under)s+=g.under(X,Y);
+ for(const l of g.lines)if(l.length)s+=`<polyline class="line ${g.kind}" points="${l.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`;
+ if(g.over)s+=g.over(X,Y);
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);svg.innerHTML=s;
+}
+
+/* ---------- the car ---------- */
+const PXM=8; /* pixels for each metre */
+function scene(dist,a,v){
+ const mod=(x,m)=>((x%m)+m)%m;let s=`<rect x="0" y="0" width="360" height="120" fill="#eaf4fb"/><rect x="0" y="88" width="360" height="32" fill="#8b9096"/><rect x="0" y="84" width="360" height="5" fill="#8fb879"/>`;
+ for(let i=-1;i<5;i++){const x=i*110-mod(dist*PXM*.35,110);s+=`<path d="M${x+55} 62v22" stroke="#8a6d4b" stroke-width="4"/><circle cx="${x+55}" cy="54" r="15" fill="#a9cf94"/>`;}
+ for(let x=-mod(dist*PXM,40);x<360;x+=40)s+=`<rect x="${x}" y="108" width="20" height="3" fill="#fff"/>`;
+ const first=Math.floor((dist-20)/10)*10;
+ for(let m=first;m<=dist+40;m+=10){if(m<0)continue;const x=178+(m-dist)*PXM;if(x<-30||x>390)continue;s+=`<path d="M${x} 36v52" stroke="#5b6068" stroke-width="3"/><rect x="${x-22}" y="20" width="44" height="18" rx="3" fill="#fff" stroke="#5b6068"/><text x="${x}" y="33" text-anchor="middle" font-size="12" fill="#1f2937">${m} m</text>`;}
+ const wheel=x=>{const r=dist/.33;return`<circle cx="${x}" cy="98" r="11" fill="#23262b"/><circle cx="${x}" cy="98" r="6" fill="#d7dade"/><path d="M${x-6*Math.cos(r)} ${98-6*Math.sin(r)}L${x+6*Math.cos(r)} ${98+6*Math.sin(r)}M${x+6*Math.sin(r)} ${98-6*Math.cos(r)}L${x-6*Math.sin(r)} ${98+6*Math.cos(r)}" stroke="#555b63" stroke-width="1.6"/>`;};
+ s+=`<path d="M122 97V84q1-8 10-9l18-3 14-15q3-3 8-3h27q6 0 10 4l13 14 20 4q8 2 8 10v11q0 2-3 2H125q-3 0-3-2z" fill="#d9612c" stroke="#8f3b14" stroke-width="1.5"/><path d="M155 72l12-13q2-2 5-2h13v15zM190 57h9q4 0 7 3l11 12h-27z" fill="#cfe6f5" stroke="#8f3b14"/><rect x="243" y="80" width="7" height="6" rx="2" fill="#ffe9a3"/><rect x="122" y="79" width="6" height="8" rx="2" fill="${a<0&&v>0?"#ff2b1f":"#8f2a1a"}"/>`+wheel(148)+wheel(224);
+ $("scene").innerHTML=s;
+}
+
+/* ---------- motion ---------- */
+const VMAX=20,TMAX=20,ACC={up:2,hold:0,brake:-4};
+const S={mode:"drive",act:"hold",t:0,v:0,d:0,run:false,d_:[[0,0]],v_:[[0,0]],stop:TMAX,sec:0,tool:"gradient",task:0,pd:null,pv:null,done:false};
+let raf=0,last=0;
+function step(dt){
+ if(!S.run)return;
+ dt=Math.min(dt,S.stop-S.t);
+ const a=ACC[S.act],v1=Math.max(0,Math.min(VMAX,S.v+a*dt));
+ /* exact distance even when the car reaches rest or top speed part way through the step */
+ const ta=a?Math.min(dt,(v1-S.v)/a):dt;S.d+=a?(S.v+v1)/2*ta+v1*(dt-ta):S.v*dt;S.v=v1;S.t+=dt;
+ S.d_.push([S.t,S.d]);S.v_.push([S.t,S.v]);
+ if(S.t>=S.stop-1e-9){S.run=false;finish();}
+ drawLive();
+}
+function loop(n){if(!S.run){raf=0;return;}if(last)step(Math.min(.1,(n-last)/1000));last=n;if(S.run)raf=requestAnimationFrame(loop);else raf=0;}
+function start(){S.run=true;last=0;if(!raf)raf=requestAnimationFrame(loop);}
+function halt(){S.run=false;cancelAnimationFrame(raf);raf=0;}
+function reset(v,d){halt();S.t=0;S.d=d||0;S.v=v||0;S.d_=[[0,S.d]];S.v_=[[0,S.v]];S.done=false;}
+function readout(){const a=S.run?((S.act==="up"&&S.v<VMAX)?2:(S.act==="brake"&&S.v>0)?-4:0):0;
+ $("readout").innerHTML=`<span>velocity <b>${num(S.v)} m/s</b></span><span>distance <b>${Math.round(S.d)} m</b></span>`;scene(S.d,a,S.v);}
+const AX=()=>free()?{tmax:20,tstep:5,d:[400,100],v:[20,5]}:{tmax:6,tstep:1,tminor:2,d:[80,20],v:[20,5]};
+function drawLive(){readout();const x=AX();
+ graph($("gd"),{kind:"d",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.d[0],ystep:x.d[1],lines:[S.d_]});
+ graph($("gv"),{kind:"v",tmax:x.tmax,tstep:x.tstep,tminor:x.tminor,h:160,ymax:x.v[0],ystep:x.v[1],lines:[S.v_]});
+ $("gd").setAttribute("aria-label",`Distance–time graph. At ${num(S.t)} seconds the distance is ${Math.round(S.d)} metres.`);
+ $("gv").setAttribute("aria-label",`Velocity–time graph. At ${num(S.t)} seconds the velocity is ${num(S.v)} metres per second.`);}
+function finish(){if(!free()){S.done=true;controls();predict();say("Journey finished.");$("verdict").scrollIntoView({block:"start"});}else{controls();say("The journey has finished at 20 seconds.");}}
+
+/* ---------- stage 1: predict, then drive ---------- */
+const SHAPES={v:[["flat","a flat line above zero","M6 18H54"],["up","a straight line sloping up","M6 40L54 8"],["down","a straight line sloping down","M6 8L54 40"],["zero","a flat line along zero","M6 42H54"]],
+ d:[["flat","a flat line above zero","M6 22H54"],["line","a straight line sloping up","M6 40L54 8"],["steeper","a curve that gets steeper","M6 40Q40 38 54 6"],["levels","a curve that levels off","M6 40Q20 10 54 8"]]};
+const PT=[{name:"Speed up",ask:"The car starts at rest and speeds up steadily.",act:"up",v:0,d0:0,vv:"up",d:"steeper",why:"The velocity rises by the same amount each second. The car covers more distance each second, so the distance–time graph gets steeper."},
+ {name:"Steady",ask:"The car moves at a steady 10 m/s.",act:"hold",v:10,d0:0,vv:"flat",d:"line",why:"Flat on a velocity–time graph means constant velocity. The distance rises by the same amount each second."},
+ {name:"Brake",ask:"The car is moving at 20 m/s and brakes steadily.",act:"brake",v:20,d0:0,vv:"down",d:"levels",why:"The car is still moving forwards, so the distance keeps increasing, but by less each second."},
+ {name:"Stopped",ask:"The car waits, not moving, 40 m from the start.",act:"hold",v:0,d0:40,vv:"zero",d:"flat",why:"The car is stationary. Its velocity stays at zero and its distance stays at 40 m. A flat line means something different on each graph."}];
+const free=()=>S.task===PT.length;
+const shapeName=(k,key)=>SHAPES[k].find(x=>x[0]===key)[1];
+const shape=(k,key,label,path)=>`<button type="button" class="shape" data-shape="${k}" data-key="${key}" aria-label="${k==="d"?"Distance":"Velocity"}: ${label}"><svg viewBox="0 0 60 48" aria-hidden="true"><path class="axis" d="M6 4V42H56" fill="none"/><path class="line ${k}" d="${path}"/></svg></button>`;
+function predict(){const el=$("predict");$("result").innerHTML="";$("verdict").hidden=true;if(S.mode!=="drive"){el.innerHTML="";return;}
+ const top=`<div class="row areas" role="group" aria-label="Journey">${[...PT.map(p=>p.name),"Free drive"].map((n,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${n}</button>`).join("")}</div>`;
+ if(free()){el.innerHTML=top;return;}
+ const t=PT[S.task];
+ if(S.done){const right=S.pv===t.vv&&S.pd===t.d;
+  $("result").innerHTML=`<div class="task"><div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div><div class="row"><button type="button" class="btn" data-go="1">Drive it again</button></div></div>`;
+  const mark=(ok,l)=>`<span class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${l}</span>`;
+  $("verdict").innerHTML=mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=false;
+  el.innerHTML=top;return;}
+ let body;
+ if(S.run)body=`<p>Watch both graphs.</p>`;
+ else{const k=!S.pv?"v":!S.pd?"d":"";
+  body=k?`<p class="q">Which shape will the ${k==="v"?"velocity":"distance"}–time graph be?</p><div class="shapes">${SHAPES[k].map(x=>shape(k,x[0],x[1],x[2])).join("")}</div>`
+   :`<p>Velocity–time: ${shapeName("v",S.pv)}.<br>Distance–time: ${shapeName("d",S.pd)}.</p><div class="row"><button type="button" class="btn" data-change="1">Change</button><button type="button" class="btn primary" data-go="1">Drive it</button></div>`;}
+ el.innerHTML=top+`<div class="task"><p>${t.ask}</p>${body}</div>`;}
+function drivePrediction(){const t=PT[S.task];reset(t.v,t.d0);S.act=t.act;S.stop=6;S.done=false;start();predict();drawLive();$("scenefig").scrollIntoView({block:"start"});}
+
+/* ---------- stages 2 to 5: one graph, one step at a time ---------- */
+const J=[{k:"A",t0:0,t1:5,v0:0,v1:10,d0:0},{k:"B",t0:5,t1:11,v0:10,v1:10,d0:25},{k:"C",t0:11,t1:16,v0:10,v1:0,d0:85},{k:"D",t0:16,t1:20,v0:0,v1:0,d0:110}];
+const jd=(p,t)=>{const x=t-p.t0,a=(p.v1-p.v0)/(p.t1-p.t0);return p.d0+p.v0*x+a*x*x/2;};
+const jline=k=>{const out=[];for(const p of J)for(let i=0;i<=20;i++){const t=p.t0+(p.t1-p.t0)*i/20;out.push([t,k==="d"?jd(p,t):p.v0+(p.v1-p.v0)*i/20]);}return out;};
+const frac=(a,b)=>`⟦${a}|${b}⟧`;
+const N=(ask,ans,fb,line,x={})=>({ask,ans,fb,line,...x});
+const M=(ask,opts,line,x={})=>({ask,opts,line,...x});
+/* graph spec: kind, points, tmax, tstep, small squares per step, ymax, ystep, small squares per step, words */
+const G=(kind,pts,tmax,tstep,tminor,ymax,ystep,yminor,alt)=>({kind,pts,tmax,tstep,tminor,ymax,ystep,yminor,alt});
+const tri=(a,b)=>(X,Y)=>`<path class="rise" d="M${X(a[0])} ${Y(a[1])}H${X(b[0])}V${Y(b[1])}"/>`;
+const dot=(t,y)=>(X,Y)=>`<path class="guide" d="M${X(0)} ${Y(y)}H${X(t)}V${Y(0)}"/><circle cx="${X(t)}" cy="${Y(y)}" r="4"/>`;
+const cursor=t=>(X,Y,g)=>`<path class="guide" d="M${X(t)} ${Y(0)}V${Y(g.ymax)}"/>`;
+
+const g1=G("v",[[0,0],[5,15],[10,25]],10,5,5,30,10,5,"Velocity rises from 0 to 15 m/s in 5 s, then to 25 m/s at 10 s.");
+const g2=G("d",[[0,0],[4,40],[10,85]],10,2,2,100,20,4,"Distance rises from 0 to 40 m in 4 s, then to 85 m at 10 s.");
+const read=(g,t,y,unit,square,what,other,worth)=>({graph:g,title:`Find the ${what} at ${t} s.`,steps:[
+ N(`On the ${what} axis, what is one small square worth?`,square,v=>v===g.ystep?`${g.ystep} is the gap between two numbers. It is split into small squares.`:`Count the small squares between 0 and ${g.ystep}, then divide ${g.ystep} by that number.`,`one small square = ${square} ${unit}`,{unit}),
+ N(`What is the ${what} at ${t} s?`,y,v=>v===t?"That is the time. Read across to the other axis.":`Go up from ${t} s to the line, then straight across. Count up in small squares of ${square} ${unit}.`,`${what} at ${t} s = ${y} ${unit}`,{unit,show:cursor(t),done:dot(t,y)})]});
+
+const SEC=["A","B","C","D"];
+const describe=(kind,answers,why)=>{const g={...(kind==="v"?G("v",jline("v"),20,5,5,12,2,2,"A: rises from 0 to 10 m/s in 5 s. B: flat at 10 m/s. C: falls to 0. D: flat at zero."):G("d",jline("d"),20,5,5,140,20,4,"A: curve getting steeper, 0 to 25 m. B: straight line to 85 m. C: curve levelling off to 110 m. D: flat.")),letters:1};
+ const opts=kind==="v"?["stationary","constant velocity","accelerating","decelerating"]:["stationary","constant speed","increasing speed","decreasing speed"];
+ const name=kind==="v"?"velocity":"distance";
+ return{graph:g,title:`Describe this ${name}–time graph.`,steps:[
+  M(`What does the gradient (steepness) of a ${name}–time graph tell you?`,(kind==="v"?["acceleration","speed","distance travelled","time taken"]:["speed","acceleration","distance travelled","time taken"]).map((o,i)=>[o,i===0?"":o==="distance travelled"?(kind==="v"?"Distance comes from the area under a velocity–time graph, not the gradient.":"Read the distance from the axis. The gradient is how quickly it changes."):o==="time taken"?"Time is read along the bottom axis.":kind==="v"?"Here the line shows velocity. Its gradient is how quickly the velocity changes.":"Acceleration is the gradient of a velocity–time graph. Check this axis."]),`gradient = ${kind==="v"?"acceleration":"speed"}`),
+  ...answers.map((a,i)=>M(`What is the car doing in section ${SEC[i]}?`,opts.map(o=>[o,o===opts[a]?"":why[i]]),`${SEC[i]}: ${opts[a]}`,{band:i}))]};};
+
+const grad=(o)=>{const g=o.graph,[a,b]=o.pts,dy=Math.abs(b[1]-a[1]),dt=b[0]-a[0],ans=Math.round(dy/dt*100)/100,q=o.q,unit=o.unit;
+ return{graph:g,title:o.title,steps:[
+  N(o.first,dy,v=>v===b[1]||v===a[1]?`${v} ${o.yu} is one value. Find the difference between the two values.`:`Read the ${q} at ${a[0]} s and at ${b[0]} s, then subtract.`,`${o.change} = ${Math.max(a[1],b[1])} − ${Math.min(a[1],b[1])} = ${dy} ${o.yu}`,{unit:o.yu,show:(X,Y,g)=>cursor(a[0])(X,Y,g)+cursor(b[0])(X,Y,g),done:tri(a,b)}),
+  N("What is the time taken for that change?",dt,v=>v===b[0]?`${b[0]} s is the time at the end. Take away the time at the start.`:`Subtract ${a[0]} s from ${b[0]} s.`,`time taken = ${b[0]} − ${a[0]} = ${dt} s`,{unit:"s"}),
+  N(`Now calculate the ${o.what}.`,ans,v=>Math.abs(v-dt/dy)<.05?"You divided the time by the change. Divide the change by the time.":`Divide the change in ${q} by the time taken.`,`<div>${o.what} = ${frac(o.change,"time taken")}</div><div>${o.what} = ${frac(dy,dt)} = ${ans}</div>`,{abs:o.abs}),
+  M(`What is the unit of ${o.what}?`,["m/s","m/s²","m","s"].map(u=>[u,u===unit?"":u==="m/s"?"m/s is the unit of speed and velocity.":u==="m/s²"?"m/s² is the unit of acceleration.":u==="m"?"m is the unit of distance.":"s is the unit of time."]),`${o.what} = ${ans} ${unit}`)]};};
+
+const g3=G("v",[[0,4],[2,4],[7,20],[9,20]],10,2,2,24,4,2,"Velocity is 4 m/s until 2 s, rises to 20 m/s at 7 s, then stays at 20 m/s.");
+const g4=G("v",[[0,18],[3,18],[8,6],[10,6]],10,2,2,24,4,2,"Velocity is 18 m/s until 3 s, falls to 6 m/s at 8 s, then stays at 6 m/s.");
+const g5=G("d",[[0,10],[3,10],[8,50],[10,50]],10,2,2,60,10,2,"Distance is 10 m until 3 s, rises to 50 m at 8 s, then stays at 50 m.");
+
+const shade=pts=>(X,Y)=>`<polygon class="area" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`;
+const area2={graph:G("v",[[0,4],[6,16]],8,2,2,20,4,2,"Velocity rises in a straight line from 4 m/s at 0 s to 16 m/s at 6 s."),title:"Calculate the distance travelled in the first 6 s.",under:shade([[0,0],[0,4],[6,16],[6,0]]),over:(X,Y)=>`<path class="rise" d="M${X(0)} ${Y(4)}H${X(6)}"/>`,steps:[
+ N("The shaded area is split into two shapes. What is the area of the rectangle at the bottom?",24,v=>v===96?"That uses 16 m/s for the whole time. The rectangle only goes up to 4 m/s.":"The area of a rectangle is base × height. The height is 4 m/s.","rectangle = 6 × 4 = 24 m",{unit:"m"}),
+ N("What is the area of the triangle on top?",36,v=>v===72?"Halve it: a triangle is ½ × base × height.":v===48?"The height of the triangle is from 4 to 16, not from 0.":"triangle = ½ × base × height. Find the height first.","triangle = ½ × 6 × 12 = 36 m",{unit:"m"}),
+ N("What distance did the car travel?",60,()=>"Add the two areas.","distance = 24 + 36 = 60 m",{unit:"m"})]};
+const curveV=Array.from({length:25},(_,i)=>{const t=i/4;return[t,8*t*t/36];});
+const squares={graph:G("v",curveV,6,1,1,10,2,1,"Velocity rises along a curve from 0 at 0 s to 8 m/s at 6 s."),title:"Estimate the distance travelled in 6 s by counting squares.",under:shade([[0,0],...curveV,[6,0]]),steps:[
+ N("What distance does one square stand for? (width × height)",2,v=>v===1?"A square is 1 s wide and 2 m/s tall.":"Multiply the width in seconds by the height in m/s.","one square = 1 s × 2 m/s = 2 m",{unit:"m"}),
+ N("Count the shaded squares. Count a part square if it is half or more shaded. How many?",8,()=>"Count whole squares first, then the part squares that are at least half shaded.","number of squares = about 8",{lo:7,hi:9}),
+ N("Estimate the distance travelled.",16,()=>"Multiply the number of squares by the distance for one square.","distance = 8 × 2 = about 16 m",{lo:14,hi:18,unit:"m"})]};
+const curveD=Array.from({length:33},(_,i)=>{const t=i/4;return[t,t*t];});
+const tangent=grad({graph:G("d",curveD,8,1,1,70,10,2,"A curved distance–time graph through 25 m at 5 s, with a tangent touching it there, from 0 m at 2.5 s to 50 m at 7.5 s."),title:"Find the speed at 5 s. The dashed line is a tangent at 5 s.",pts:[[2.5,0],[7.5,50]],q:"distance",change:"change in distance",first:"On the tangent, what is the change in distance from 2.5 s to 7.5 s?",yu:"m",what:"speed",unit:"m/s"});
+tangent.over=(X,Y)=>`<path class="rise" d="M${X(2.5)} ${Y(0)}L${X(7.5)} ${Y(50)}"/><circle cx="${X(5)}" cy="${Y(25)}" r="4"/>`;
+for(const s of tangent.steps){delete s.show;delete s.done;}
+
+const STAGES={
+ read:[read(g1,3,9,"m/s",2,"velocity"),read(g1,7,19,"m/s",2,"velocity"),read(g2,3,30,"m",5,"distance"),read(g2,8,70,"m",5,"distance")],
+ describe:[describe("v",[2,1,3,0],["The velocity is rising.","The line is flat above zero. The velocity is not changing.","The velocity is falling.","The velocity is zero."]),describe("d",[2,1,3,0],["The line gets steeper.","The line is straight and sloping: the same distance every second.","The line gets less steep.","The distance is not changing."])],
+ calc:[grad({graph:g3,title:"Calculate the acceleration between 2 s and 7 s.",pts:[[2,4],[7,20]],q:"velocity",change:"change in velocity",first:"What is the change in velocity?",yu:"m/s",what:"acceleration",unit:"m/s²"}),
+  grad({graph:g4,title:"Calculate the deceleration between 3 s and 8 s.",pts:[[3,18],[8,6]],q:"velocity",change:"change in velocity",first:"How much does the velocity fall?",yu:"m/s",what:"deceleration",unit:"m/s²",abs:1}),
+  grad({graph:g5,title:"Calculate the speed between 3 s and 8 s.",pts:[[3,10],[8,50]],q:"distance",change:"change in distance",first:"What is the change in distance?",yu:"m",what:"speed",unit:"m/s"})],
+ higher:[area2,squares,tangent]};
+const INTRO={read:"Read values from the axes",describe:"Say what the line shows",calc:"Use the gradient",higher:"Area and tangents (Higher tier)"};
+const W={}; /* where the student is in each stage */
+const at=()=>W[S.mode]||(W[S.mode]={item:0,step:0,fb:null,misses:0});
+const item=()=>STAGES[S.mode][at().item];
+function drawWork(){const el=$("gw");if(!el)return;const w=at(),it=item(),g=it.graph,done=it.steps.slice(0,w.step),now=it.steps[w.step];
+ graph(el,{kind:g.kind,tmax:g.tmax,tstep:g.tstep,tminor:g.tminor,ymax:g.ymax,ystep:g.ystep,yminor:g.yminor,h:204,lines:[g.pts],
+  under:(X,Y)=>{let s=it.under?it.under(X,Y):"";if(g.letters){if(now&&now.band!==undefined){const p=J[now.band];s+=`<rect class="band" x="${X(p.t0)}" y="${Y(g.ymax)}" width="${X(p.t1)-X(p.t0)}" height="${Y(0)-Y(g.ymax)}"/>`;}s+=J.map(q=>`<text class="sec" x="${X((q.t0+q.t1)/2)}" y="${Y(g.ymax)+14}" text-anchor="middle">${q.k}</text>`).join("");}return s;},
+  over:(X,Y)=>(it.over?it.over(X,Y):"")+(now&&now.show?now.show(X,Y,g):"")+done.map(s=>s.done?s.done(X,Y,g):"").join("")});
+ el.setAttribute("aria-label",g.alt);}
+function work(){const el=$("work"),list=STAGES[S.mode];if(!list){el.innerHTML="";return;}
+ const w=at(),it=item(),st=it.steps[w.step],g=it.graph;
+ const lines=it.steps.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
+ let h=`<p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2>`;
+ let q="";
+ if(st){q=`<p class="q">${st.ask}</p>`;
+  if(st.opts)q+=`<div class="choices">${st.opts.map((o,i)=>`<button type="button" class="btn" data-pick="${i}">${o[0]}</button>`).join("")}</div>`;
+  else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer${st.unit?" in "+st.unit:""}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off">${st.unit?`<span>${st.unit}</span>`:""}<button type="button" class="btn primary" data-check="1">Check</button></div>`;}
+ const fb=w.fb?`<div class="fb ${w.fb.ok?"good":"bad"}" id="wfb" tabindex="-1"><p><b>${w.fb.ok?"Correct.":"Not yet."}</b> ${w.fb.text||""}</p></div>`:"";
+ const show=st&&w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"";
+ const nav=`<div class="row">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next graph"}</button>`:!st&&S.mode!=="higher"?`<button type="button" class="btn primary" data-next="1">Next stage</button>`:""}</div>`;
+ el.innerHTML=`<div class="task">${h}</div><figure class="pic"><figcaption>${g.kind==="d"?"Distance from the start against time.":"Velocity against time."}</figcaption><svg id="gw" role="img"></svg></figure><div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fb}${q}${show}${nav}</div>`;
+ drawWork();if(window.narajosFractions)window.narajosFractions(el);}
+function answer(ok,text){const w=at();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
+ work();say(ok?"Correct.":"Not yet. "+text);const f=$("wfb");if(f)f.focus({preventScroll:true});fit();}
+function checkStep(){const st=item().steps[at().step],raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
+ const v=+raw,x=st.abs?Math.abs(v):v,ok=st.lo!==undefined?x>=st.lo&&x<=st.hi:Math.abs(x-st.ans)<.05;answer(ok,ok?"":st.fb(v));}
+
+/* ---------- controls ---------- */
+function controls(){
+ $("modes").innerHTML=[["drive","Drive"],["read","Read"],["describe","Describe"],["calc","Calculate"],["higher","Higher"]].map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
+ const c=$("ctl");if(S.mode!=="drive"||!free()){c.innerHTML="";return;}
+ const over=S.t>=TMAX-1e-9;
+ c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${(S.run||S.t)&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
+function mode(m){halt();S.mode=m;const d=m==="drive";$("scenefig").hidden=!d;$("readout").hidden=!d;$("graphs").hidden=!d;
+ const t=d&&!free()?PT[S.task]:null;S.stop=t?6:TMAX;reset(t?t.v:0,t?t.d0:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(STAGES[m])at().fb=null;work();if(d)drawLive();}
+/* puts the stage at the top of the screen, then moves down only as far as needed to show the answer buttons */
+function fit(top){const from=$(top||"work");from.scrollIntoView({block:"start",behavior:"auto"});
+ const need=document.querySelector("#work .enter, #work .choices, #work .row");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy({top:over,behavior:"auto"});}}
+const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#tasks"))return;const d=b.dataset;
+ if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);if(STAGES[d.mode])fit("modes");}
+ else if(d.task){S.task=+d.task;mode("drive");keep(`[data-task="${d.task}"]`);if(free())$("scenefig").scrollIntoView({block:"start"});}
+ else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep("#predict .shape, #predict [data-go]");}
+ else if(d.change){S.pv=S.pd=null;predict();keep("#predict .shape");}
+ else if(d.go){drivePrediction();}
+ else if(/^(up|hold|brake)$/.test(d.act)){if(S.t>=TMAX)return;if(!S.t)$("scenefig").scrollIntoView({block:"start"});S.act=d.act;start();controls();keep(`#ctl [data-act="${d.act}"]`);readout();say(b.textContent);}
+ else if(d.run==="pause"){if(S.run)halt();else start();controls();keep('[data-run="pause"]');readout();}
+ else if(d.run==="again"){mode("drive");keep('[data-run="again"]');}
+ else if(d.pick){const o=item().steps[at().step].opts[+d.pick];answer(!o[1],o[1]);}
+ else if(d.check){checkStep();}
+ else if(d.reveal){const w=at();w.step++;w.misses=0;w.fb=null;work();keep("#wn, #work .choices button, #work [data-item='1'], #wh");fit();}
+ else if(d.item){const w=at();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.redo){const w=at();w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
+ else if(d.next){const n=["read","describe","calc","higher"];mode(n[n.indexOf(S.mode)+1]);keep(`[data-mode="${S.mode}"]`);fit("modes");}});
+$("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();checkStep();}});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="drive")drawLive();else drawWork();if($("ask").open)show();},120);});
+window.__motion={S,step,halt,J,jd,PT,STAGES};
+
+/* ---------- exam trap questions ---------- */
+const KEY="narajos-sim-motion-graphs-v1";
+const O=(t,fb)=>fb?{t,fb}:{t,ok:1};
+const AREAS=[["core","Read the graph"],["further","Calculate"],["higher","Higher"]];
+/* A question graph. pts are [time, value]; extra draws a tangent. */
+const F=(kind,pts,tmax,tstep,ymax,ystep,alt,extra)=>({kind,pts,tmax,tstep,ymax,ystep,alt,extra});
+const curve=Array.from({length:41},(_,i)=>{const t=i/4;return[t,t*t/2];});
+const TASKS=[
+{id:"r1",area:"core",type:"mcq",short:"A flat line on a velocity–time graph",q:"What is the car doing from 4 s to 10 s?",fig:F("v",[[0,0],[4,10],[10,10]],10,2,12,2,"Velocity rises from 0 to 10 m/s in 4 s, then stays at 10 m/s until 10 s."),
+ opts:[O("Moving at a constant velocity of 10 m/s"),O("Stationary, 10 m from the start","Look at the axis. It shows velocity, and the velocity is not zero."),O("Accelerating at 10 m/s²","The velocity is not changing in this time, so there is no acceleration."),O("Speeding up, then stopping at 10 s","The line does not return to zero. The graph just ends at 10 s.")],
+ hint:"Read the title on the vertical axis first. Is the value changing?",why:"A flat line on a velocity–time graph means the velocity is not changing."},
+{id:"r2",area:"core",type:"mcq",short:"A flat line on a distance–time graph",q:"What is the car doing from 4 s to 10 s?",fig:F("d",[[0,0],[4,30],[10,30]],10,2,40,10,"Distance rises from 0 to 30 m in 4 s, then stays at 30 m until 10 s."),
+ opts:[O("It is stationary"),O("It is moving at a constant velocity","A constant velocity would make the distance keep increasing."),O("It is slowly decelerating","A decelerating car still covers distance, so the line would still rise in a curve."),O("It is driving on a flat road","A graph is not a picture of the road.")],
+ hint:"How does the distance change between 4 s and 10 s?",why:"The distance from the start does not change, so the car is not moving."},
+{id:"r3",area:"core",type:"mcq",short:"A line sloping down",q:"What is the car doing from 2 s to 8 s?",fig:F("v",[[0,12],[2,12],[8,0]],10,2,14,2,"Velocity is 12 m/s until 2 s, then falls steadily to zero at 8 s."),
+ opts:[O("Moving forwards and decelerating"),O("Moving backwards towards the start","The velocity is still above zero, so the car is still moving forwards."),O("Driving down a hill","A graph is not a picture of the road."),O("Moving forwards at a constant velocity","The velocity is changing: read its value at 2 s and at 8 s.")],
+ hint:"Is the velocity ever less than zero? How does it change?",why:"The velocity is above zero but getting smaller, so the car is decelerating while it moves forwards."},
+{id:"r4",area:"core",type:"mcq",short:"A curve that gets steeper",q:"This distance–time graph gets steeper. What does that show?",fig:F("d",curve,10,2,60,10,"Distance rises along a curve that gets steeper, reaching 50 m at 10 s."),
+ opts:[O("The speed of the car is increasing"),O("The speed of the car is constant","A constant speed gives a straight line."),O("The speed of the car is decreasing","If the car slowed, the line would become less steep."),O("The car is driving up a steeper hill","A graph is not a picture of the road.")],
+ hint:"On a distance–time graph, what does the steepness of the line tell you?",why:"The gradient of a distance–time graph is the speed. The gradient is increasing, so the speed is increasing."},
+{id:"r5",area:"core",type:"written",short:"Describe a journey",q:"Describe the motion of the car in each of the three parts of this graph. Use values from the graph.",fig:F("v",[[0,0],[4,8],[7,8],[10,0]],10,2,10,2,"Velocity rises from 0 to 8 m/s in 4 s, stays at 8 m/s until 7 s, then falls to 0 at 10 s."),
+ pts:["0 to 4 s: it accelerates from rest to 8 m/s","The acceleration from 0 to 4 s is constant (2 m/s²)","4 to 7 s: it moves at a constant velocity of 8 m/s","7 to 10 s: it decelerates to rest"],
+ model:"From 0 to 4 s the car accelerates at a constant rate from rest to 8 m/s. From 4 s to 7 s it moves at a constant velocity of 8 m/s. From 7 s to 10 s it decelerates and comes to rest.",hint:"Write one sentence for each part. Give the times and the velocities."},
+{id:"n1",area:"further",type:"num",short:"Acceleration",q:"Calculate the acceleration of the car between 2 s and 6 s.",unit:"m/s²",ans:3,fig:F("v",[[0,4],[2,4],[6,16],[8,16]],8,2,18,2,"Velocity is 4 m/s until 2 s, rises to 16 m/s at 6 s, then stays at 16 m/s."),
+ near:v=>v===12?"12 m/s is the change in velocity. Now divide by the time taken.":Math.abs(v-16/6)<.05?"You divided one velocity by one time. Use the change in velocity and the time taken for that change.":v===4?"Subtract the starting velocity before you divide.":"Find the change in velocity, then divide by the time taken for that change.",
+ hint:"What is the velocity at 2 s? The car does not start from rest.",why:"acceleration = ⟦change in velocity|time taken⟧<br>= ⟦16 − 4|6 − 2⟧<br>= 3 m/s²"},
+{id:"n2",area:"further",type:"num",either:1,short:"Deceleration",q:"Calculate the deceleration of the car between 3 s and 7 s.",unit:"m/s²",ans:2.5,fig:F("v",[[0,12],[3,12],[7,2],[9,2]],10,1,14,2,"Velocity is 12 m/s until 3 s, falls to 2 m/s at 7 s, then stays at 2 m/s."),
+ near:v=>v===10?"10 m/s is the change in velocity. Now divide by the time taken.":v===3?"You used a final velocity of zero. Read the velocity at 7 s.":"Find how much the velocity falls, then divide by the time it takes.",
+ hint:"The car does not stop. Read the velocity at both times.",why:"deceleration = ⟦fall in velocity|time taken⟧<br>= ⟦12 − 2|7 − 3⟧<br>= 2.5 m/s²"},
+{id:"n3",area:"further",type:"num",short:"Speed from a distance–time graph",q:"Calculate the speed of the car between 4 s and 10 s.",unit:"m/s",ans:8,fig:F("d",[[0,20],[4,20],[10,68]],10,2,80,20,"Distance is 20 m until 4 s, then rises in a straight line to 68 m at 10 s."),
+ near:v=>Math.abs(v-6.8)<.05?"68 m in 10 s includes the time when the car was stationary. Use the change between 4 s and 10 s.":v===48?"48 m is the distance travelled. Now divide by the time taken.":"Find the change in distance, then divide by the time taken for that change.",
+ hint:"What is the distance at 4 s, and at 10 s?",why:"speed = ⟦change in distance|time taken⟧<br>= ⟦68 − 20|10 − 4⟧<br>= 8 m/s"},
+{id:"n4",area:"further",type:"num",short:"Time spent stationary",q:"For how many seconds is the car stationary?",unit:"s",ans:5,fig:F("d",[[0,0],[3,30],[8,30],[10,50]],10,1,60,10,"Distance rises to 30 m at 3 s, stays at 30 m until 8 s, then rises to 50 m."),
+ near:v=>v===8?"8 s is when the car moves off again. Take away the time when it stopped.":v===3?"3 s is when the car stops. How long does it stay stopped?":"Find the flat part of the line, then work out how long it lasts.",
+ hint:"Which part of the line shows that the distance is not changing?",why:"The line is flat from 3 s to 8 s.<br>8 − 3 = 5 s"},
+{id:"h1",area:"higher",type:"num",short:"Distance from the area",q:"Calculate the distance the car travels in 10 s.",unit:"m",ans:96,fig:F("v",[[0,0],[4,12],[10,12]],10,2,14,2,"Velocity rises from 0 to 12 m/s in 4 s, then stays at 12 m/s until 10 s."),
+ near:v=>v===120?"You multiplied 12 by 10. The car was not moving at 12 m/s for the whole time. Find the area under the line.":v===72?"72 m is the rectangle only. Add the area of the triangle.":v===24?"24 m is the triangle only. Add the area of the rectangle.":"Split the area under the line into a triangle and a rectangle.",
+ hint:"The distance is the area under the line. Which two shapes can you see?",why:"triangle: ½ × 4 × 12 = 24 m<br>rectangle: 6 × 12 = 72 m<br>distance = 24 + 72 = 96 m"},
+{id:"h2",area:"higher",type:"num",short:"Distance while braking",q:"Calculate the distance the car travels between 2 s and 7 s.",unit:"m",ans:55,fig:F("v",[[0,16],[2,16],[7,6],[9,6]],10,1,18,2,"Velocity is 16 m/s until 2 s, falls to 6 m/s at 7 s, then stays at 6 m/s."),
+ near:v=>v===80?"You multiplied 16 by 5. The velocity was falling, so the area is smaller than that.":v===25?"25 m is the triangle only. There is also a rectangle under it, down to the time axis.":v===30?"30 m is the rectangle only. Add the triangle above it.":"Find the whole area between the line and the time axis, from 2 s to 7 s.",
+ hint:"The area goes all the way down to the time axis, not just to where the line ends.",why:"rectangle: 5 × 6 = 30 m<br>triangle: ½ × 5 × 10 = 25 m<br>distance = 30 + 25 = 55 m"},
+{id:"h3",area:"higher",type:"num",short:"Speed from a tangent",q:"The straight line is a tangent to the curve at 6 s. Calculate the speed of the car at 6 s.",unit:"m/s",ans:6,fig:F("d",curve,10,1,60,6,"A curved distance–time graph through 18 m at 6 s, with a tangent through 0 m at 3 s and 36 m at 9 s.",[[3,0],[9,36]]),
+ near:v=>v===3?"18 m divided by 6 s is the mean speed. For the speed at 6 s, use the gradient of the tangent.":v===36?"36 m is the rise of the tangent. Divide it by the time.":"Choose two points far apart on the straight line, then find its gradient.",
+ hint:"Use the straight line, not the curve. It crosses the time axis at 3 s.",why:"gradient of tangent = ⟦36 − 0|9 − 3⟧<br>= 6 m/s"}];
+for(const t of TASKS)if(t.type==="num")t.answer=()=>`<p>${t.why}</p>`;
+const TEACH={
+r1:["Check the axis first",["A velocity–time graph shows how fast something moves at each time.","A line at zero means stationary.","A sloping line means the velocity is changing."],"Now decide what a line that stays level, above zero, shows."],
+r2:["Check the axis first",["A distance–time graph shows how far something is from the start.","A rising line means the distance is increasing."],"Now decide what it means if the distance stays the same."],
+r3:["Velocity and direction",["A velocity above zero means moving forwards.","The height of the line is the velocity at that moment.","A graph shows how a value changes. It does not draw the road."],"Read the height of the line at the start and end of the slope."],
+r4:["Steepness",["The gradient of a distance–time graph is the speed.","A steeper line means more distance in each second."],"Compare the steepness at the start and at the end."],
+r5:["A good description",["Name the type of motion for each part.","Give the times it starts and ends.","Give the velocity values."],"For example: from 0 s to 3 s the bike accelerates from rest to 6 m/s."],
+n1:["Gradient of a velocity–time graph",["acceleration = ⟦change in velocity|time taken⟧","A bike speeds up from 2 m/s at 1 s to 8 m/s at 4 s.","acceleration = ⟦8 − 2|4 − 1⟧","= 2 m/s²"],"Use the change in each quantity."],
+n2:["Deceleration",["A van slows from 20 m/s to 5 m/s in 5 s.","The velocity falls by 15 m/s.","deceleration = ⟦15|5⟧","= 3 m/s²"],"Read both velocities from the graph before you subtract."],
+n3:["Gradient of a distance–time graph",["speed = ⟦change in distance|time taken⟧","A runner goes from 10 m at 2 s to 40 m at 7 s.","speed = ⟦40 − 10|7 − 2⟧","= 6 m/s"],"Use only the part of the graph the question asks about."],
+n4:["Stationary",["Stationary means not moving.","The distance from the start then stays the same.","If a bus waits from 12 s to 20 s, it waits for 20 − 12 = 8 s."],"Find the two times for the flat part."],
+h1:["Area under a velocity–time graph",["The area under the line is the distance travelled.","rectangle = base × height","triangle = ½ × base × height","Split the area into these shapes and add them."],"Do not multiply the last velocity by the whole time."],
+h2:["Area while slowing down",["Mark the two times on the time axis.","Shade everything between the line and the axis.","Split the shading into a rectangle and a triangle."],"Work out each shape, then add."],
+h3:["Tangents",["A tangent is a straight line that just touches the curve.","Its gradient is the speed at the point where it touches.","gradient = ⟦change in distance|change in time⟧"],"Pick two points that are easy to read, far apart on the tangent."]};
+let P={area:"core",at:{},res:{},hint:{},vr:{},wr:{},tried:{},teach:{},ans:{},sel:{},txt:{},ord:{},pts:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")P={...P,...d};}catch(e){}
+if(!AREAS.some(a=>a[0]===P.area))P.area="core";P.ans={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){$("save-warning").hidden=false;}}
+const HELP=simHelp({st:()=>P,save,say,run:()=>null,teach:TEACH});
+const inArea=a=>TASKS.filter(t=>t.area===a),cur=()=>inArea(P.area)[P.at[P.area]||0];
+function order(t){if(!P.ord[t.id]){const a=t.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}P.ord[t.id]=a;}return P.ord[t.id];}
+let msg=null;
+const go=(act,label,cls="")=>`<button type="button" class="btn${cls}" data-act="${act}">${label}</button>`;
+function card(){
+ const list=inArea(P.area),n=P.at[P.area]||0,t=list[n];
+ const top=`<div class="row areas" role="group" aria-label="Sets of questions">${AREAS.map(([k,l])=>`<button type="button" class="btn" data-area="${k}" aria-pressed="${k===P.area}">${l}</button>`).join("")}</div>`;
+ if(!t){const c=list.filter(x=>P.res[x.id]).length;return top+`<div class="task"><h2 tabindex="-1" id="qh">Answers checked: ${c} of ${list.length}</h2><ul class="done-list">${list.filter(x=>P.res[x.id]).map(x=>`<li>${x.short}</li>`).join("")}</ul><div class="row">${go("first","Back to the first question")}${(i=>i<AREAS.length-1?`<button type="button" class="btn primary" data-area="${AREAS[i+1][0]}">Go to ${AREAS[i+1][1]}</button>`:"")(AREAS.findIndex(a=>a[0]===P.area))}</div></div>`;}
+ const done=!!P.res[t.id],wr=P.wr[t.id+":0"]||[];let h=`<p class="n">Question ${n+1} of ${list.length}</p>`;
+ const data=`<div class="q-fig"><svg id="qfig" role="img"></svg></div>`;
+ if(t.type==="mcq")h+=`<fieldset class="q"><legend tabindex="-1" id="qh">${t.q}</legend>${data}${order(t).map(i=>{const o=t.opts[i],w=wr.includes(i),r=done&&o.ok;return`<label class="opt${r?" right":w?" wrong":done?" out":""}"><input type="radio" name="o" value="${i}"${P.sel[t.id]===i?" checked":""}${done?" disabled":""}><span class="otext">${o.t}</span>${r?'<span class="mark">✓ Correct</span>':w?'<span class="mark">✗ Not this one</span>':""}</label>`;}).join("")}</fieldset>`;
+ else h+=`<h2 tabindex="-1" id="qh">${t.q}</h2>${data}`;
+ if(t.type==="num")h+=`<label><span class="sr-only">Your answer</span><input type="text" inputmode="decimal" id="num" autocomplete="off" value="${(P.txt[t.id]||"").replace(/[^0-9.,%\s-]/g,"")}"${done?" disabled":""}></label> <b>${t.unit||""}</b>`;
+ if(t.type==="written")h+=`<label class="sr-only" for="wr">Your answer</label><textarea id="wr"></textarea>`;
+ if(t.type==="written"&&done)h+=`<h3>Mark points</h3><p>Tick each point that your answer makes.</p><ul class="pts">${t.pts.map((p,i)=>`<li><label><input type="checkbox" data-pt="${i}"${(P.pts[t.id]||[]).includes(i)?" checked":""}><span>${p}</span></label></li>`).join("")}</ul><h3>Model answer</h3><p>${t.model}</p>`;
+ const why=typeof t.why==="function"?t.why():t.why;
+ h+=`<div id="fb" tabindex="-1">${done&&t.type!=="written"?`<div class="fb good"><h3>Correct</h3><p>${why}</p></div>`:msg?`<div class="fb bad"><h3>Not yet</h3><p>${msg}</p></div>`:""}</div>`;
+ h+=`<div class="ask">${done?go("next",n<list.length-1?"Next question":"Finish"," primary"):go("check",t.type==="written"?"Check with the mark points":"Check"," primary")}</div>`+HELP.helpRow(t);
+ h+=`<div class="row" style="margin-top:.8rem">${n?go("prev","Previous"):""}${done&&t.type!=="written"?go("redo","Try again"):""}${done?"":go("next",n<list.length-1?"Skip":"Finish")}</div>`;
+ return top+`<div class="task">${h}</div>`;}
+
+function drawFig(){const t=cur(),el=$("qfig");if(!t||!el)return;const f=t.fig;
+ graph(el,{kind:f.kind,tmax:f.tmax,tstep:f.tstep,tminor:f.tstep>1?f.tstep:2,ymax:f.ymax,ystep:f.ystep,yminor:2,h:230,lines:[f.pts],over:f.extra?(X,Y)=>`<path class="rise" d="M${f.extra.map(p=>X(p[0])+" "+Y(p[1])).join("L")}"/>`:null});
+ el.setAttribute("aria-label",f.alt);}
+function show(focus){const el=$("tasks");el.innerHTML=card();const t=cur();if(t&&t.type==="written")$("wr").value=P.txt[t.id]||"";
+ drawFig();if(window.narajosFractions)window.narajosFractions(el);
+ if(focus){const f=$(focus);if(f){f.focus({preventScroll:true});f.scrollIntoView({block:focus==="fb"?"center":"nearest",behavior:"auto"});}}}
+function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
+ if(t.type==="written"){P.res[t.id]=1;save();show("qh");say("The mark points and a model answer are below your answer.");return;}
+ if(t.type==="control"){const m=t.check();if(m){msg=m;P.tried[t.id]=1;}else P.res[t.id]=1;}
+ else if(t.type==="num"){const raw=$("num").value.trim().replace(/%$/,"").trim().replace(",","."),v=Number(raw);P.txt[t.id]=$("num").value;if(raw===""||!isFinite(v)){msg="Enter a number.";}else if(Math.abs((t.either?Math.abs(v):v)-t.ans)<.05)P.res[t.id]=1;else{msg=t.near(v);P.tried[t.id]=1;}}
+ else{const i=P.sel[t.id];if(i==null){msg="Choose an answer first.";}else if(t.opts[i].ok)P.res[t.id]=1;else{msg=t.opts[i].fb;const k=t.id+":0";P.wr[k]=[...new Set([...(P.wr[k]||[]),i])];}}
+ save();show("fb");}
+const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");};
+$("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
+ const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
+ if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
+ else if(a==="redo"){for(const k of["res","tried","sel","ord","hint"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
+$("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
+ else if(e.target.dataset.pt!=null){const s=new Set(P.pts[t.id]||[]),i=+e.target.dataset.pt;e.target.checked?s.add(i):s.delete(i);P.pts[t.id]=[...s];save();}});
+$("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="num"){P.txt[cur().id]=e.target.value;save();}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
+Object.assign(window.__motion,{TASKS,TEACH,get saved(){return P;}});
+
+$("ask").addEventListener("toggle",()=>{if($("ask").open)show();});
+mode("drive");
+})();
+</script>
+</body>
+</html>

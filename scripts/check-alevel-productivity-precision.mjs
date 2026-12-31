@@ -1,9 +1,10 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function section(id,next){return source.slice(source.indexOf(`{id:"${id}"`),source.indexOf(`{id:"${next}"`));}
 function qs(s){return s.split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));}
 const biomass=qs(section('biomass','productivity')), productivity=qs(section('productivity','farming')), farming=qs(section('farming','nitrogen'));

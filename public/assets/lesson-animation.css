@@ -119,3 +119,38 @@ lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge {
 lesson-animation[resource="gas-exchange-alveolus"] .lesson-animation-badge::before {
   border-width: .55rem 0 .55rem .85rem;
 }
+
+lesson-animation .lesson-animation-stage {
+  position: relative;
+}
+
+/* Speaker button on the corner of the picture, as on an ordinary video player. */
+lesson-animation .lesson-animation-sound {
+  position: absolute;
+  inset-block-end: .625rem;
+  inset-inline-end: .625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(16, 38, 32, .84);
+  border: 2px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+lesson-animation .lesson-animation-sound:focus-visible {
+  outline: 3px solid var(--narajos-focus-ring, #1a5fb4);
+  outline-offset: 3px;
+}
+
+@media print {
+  lesson-animation .lesson-animation-sound {
+    display: none;
+  }
+}

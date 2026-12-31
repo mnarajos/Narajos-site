@@ -2,8 +2,105 @@
 
 
 .views button[aria-pressed="true"]{font-weight:700;outline:2px solid currentColor;outline-offset:2px}
-.dictionary-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin:1rem 0}
+.dictionary-pages {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: 8px;
+  margin: 1rem 0;
+}
+.dictionary-page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.dictionary .dictionary-pages button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+}
+.dictionary-pages > button { font-size: 1.5rem; line-height: 1; }
+.dictionary-pages button[aria-current="page"] {
+  background: #e9eef3;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.dictionary-pages button:disabled { opacity: .45; cursor: default; }
 #notice{scroll-margin-top:6rem}
 
 .dictionary .controls{grid-template-columns:minmax(0,1fr)}
 .dictionary .controls input,.dictionary .controls select{min-width:0;width:100%;box-sizing:border-box}
+
+.dictionary article.dictionary-word-card {
+  background: #fff;
+  border: 1px solid #c8d2dc;
+  border-top: 3px solid #c46e32;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgb(23 47 72 / 6%);
+}
+.dictionary-word-card h2 { color: #203b5d; font-size: 1.5rem; }
+.dictionary-word-card .meta { color: #536579; }
+.dictionary button.flashcard-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 4px 8px 4px 0;
+  text-align: left;
+  background: #f0f4f8;
+  border-color: #9aabbb;
+  font-weight: 600;
+}
+.dictionary .flashcard-icon { flex: none; font-size: 1.25rem; line-height: 1; }
+.dictionary button.flashcard-toggle:hover { background: #e2ebf3; }
+.dictionary button.flashcard-toggle[aria-pressed="true"] {
+  background: #203b5d;
+  border-color: #203b5d;
+  color: #fff;
+}
+
+/* My flashcards: the shared review panel and screens. */
+.dictionary .kr-entry, .dictionary .kr-review-card { margin: 1rem 0; }
+.dictionary .kr-entry [hidden], .dictionary .kr-review-card [hidden], .dictionary .kr-actions [hidden] { display: none !important; }
+.dictionary .controls[hidden] { display: none; }
+.dictionary a.btn { text-decoration: none; }
+.dictionary.is-reviewing > h1, .dictionary.is-reviewing > h1 + p, .dictionary.is-reviewing > .views { display: none; }
+.dictionary .btn { justify-content: center; min-height: 48px; border: 1px solid #9aabbb; background: #fff; color: #203b5d; font-size: 1rem; }
+.dictionary .btn.primary { background: #203b5d; border-color: #203b5d; color: #fff; }
+.dictionary .btn.primary:hover { background: #162c47; color: #fff; }
+
+/* A picture under a definition. The definition is its caption, so only the credit is printed.
+   White panel in light and dark mode (docs/assessable-rules.md V8). The lesson pop-up has the same rules (assets/vocabulary-panel.css). */
+.keyword-picture {
+  margin: .35rem 0 .7rem;
+}
+.keyword-picture img {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  inline-size: 24rem;
+  block-size: auto;
+  border: 1px solid var(--line, #a0a6ab);
+  border-radius: .5rem;
+  background: #fff;
+}
+/* Tall photographs stop short of filling the pop-up. Drawings keep their full width so the labels stay readable. */
+.keyword-picture.is-photo img {
+  inline-size: auto;
+  max-block-size: 17rem;
+}
+.keyword-picture figcaption {
+  margin-top: .3rem;
+  color: var(--muted, CanvasText);
+  font-size: .8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.keyword-picture figcaption small { font-size: inherit; }
+.keyword-picture figcaption a { color: inherit; text-decoration: underline dotted; text-underline-offset: .15em; }
+
+/* A word that only GCSE Triple students need. */
+.dictionary-word-card .dictionary-triple{display:inline-block;width:auto;margin:0 0 .4rem;padding:.1rem .6rem;border:1px solid #c2500f;border-radius:999px;background:#fff1e6;color:#8a3a0b;font-size:.8rem;font-weight:800}

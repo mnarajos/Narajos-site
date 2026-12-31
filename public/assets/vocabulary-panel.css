@@ -261,6 +261,36 @@ html:has(.vocabulary-panel[data-modal][open]) {
   }
 }
 
+/* A picture under a definition. The definition is its caption, so only the credit is printed.
+   White panel in light and dark mode (docs/assessable-rules.md V8). The dictionary page has the same rules. */
+.keyword-picture {
+  margin: .35rem 0 .7rem;
+}
+.keyword-picture img {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  inline-size: 24rem;
+  block-size: auto;
+  border: 1px solid var(--line, #a0a6ab);
+  border-radius: .5rem;
+  background: #fff;
+}
+/* Tall photographs stop short of filling the pop-up. Drawings keep their full width so the labels stay readable. */
+.keyword-picture.is-photo img {
+  inline-size: auto;
+  max-block-size: 17rem;
+}
+.keyword-picture figcaption {
+  margin-top: .3rem;
+  color: var(--muted, CanvasText);
+  font-size: .8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.keyword-picture figcaption small { font-size: inherit; }
+.keyword-picture figcaption a { color: inherit; text-decoration: underline dotted; text-underline-offset: .15em; }
+
 /* Course skin: the pop-up sits on top of the lesson, so it takes the course's
    corners, accent edge and heading font. See docs/course-skin-standard.md. */
 :is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-panel[data-modal] {

@@ -49,6 +49,8 @@ html body.course-gcse[data-skin-learn] :is(.school-check,.school-check-inline){b
   html body[data-skin-learn][data-skin-dark] main :is(figure,.ks3-diagram,.ks3-diagram-panels,.ks3-states-model,.gas-model,.gas-exploration,.catchup-picture,.school-question-diagram,.school-evidence-visual,.ks-sequence-art,.trolley-setup,.writing-visual,.ks3-cell-diagrams,.enzyme-drawing,.dp-question,.topic-diagram-activity,.lesson-animation,.ks3-model,svg,canvas,img,video){color-scheme:light;background-color:#fff;color:#24323e;--bg:#faf9f6;--surface:#fff;--ink:#24323e;--muted:#586677;--line:#e3e4e2;--skin-accent:#175466;--skin-accent-soft:#e7f1f0;--skin-on-accent:#fff;--skin-panel:#fff;--skin-line:#d4dcd8;--narajos-choice-fill:#eff5f4;--narajos-choice-line:#78938f;--narajos-choice-selected:#dceeea;--narajos-focus-ring:#a34b1c}
   /* Leader overlays must stay transparent so the picture underneath remains visible. */
   html body[data-skin-learn][data-skin-dark] main svg.dp-leaders{background-color:transparent}
+  /* The hand-drawn underline on a course front heading is a decoration, not a picture. */
+  html body[data-skin-learn][data-skin-dark] main svg.cf-squiggle{background-color:transparent;border-radius:0}
   html body[data-skin-learn][data-skin-dark] main :is(svg,canvas,img,video,figure){border-radius:8px}
   html body[data-skin-learn][data-skin-dark] :is(.vocabulary-open,.narajos-word-help){color:var(--skin-accent)}
 }

@@ -107,14 +107,16 @@ try {
           top:r.top+(c.y-16)*scale,bottom:r.top+(c.y+16)*scale};
         const overlay=section.querySelector('.dp-leaders');
         if (getComputedStyle(overlay).backgroundColor!=='rgba(0, 0, 0, 0)') return false;
-        const leader=overlay.querySelector('path');
+        // The line to C can be straight (a line element) or bent (a path). It must end on the pore.
+        const endOf=mark=>mark.getPointAtLength(mark.getTotalLength()).matrixTransform(mark.getScreenCTM());
+        const leader=[...overlay.querySelectorAll('path,line')].find(mark=>Math.hypot(endOf(mark).x-(r.left+c.x*scale),endOf(mark).y-(r.top+c.y*scale))<2);
         if (!leader) return false;
-        const end=leader.getPointAtLength(leader.getTotalLength()).matrixTransform(leader.getScreenCTM());
+        const end=endOf(leader);
         return target.width>=44&&target.height>=44&&target.left>=stage.left&&target.right<=stage.right
           &&target.top>=stage.top&&target.bottom<=stage.bottom
           &&!(target.left<pore.right&&target.right>pore.left&&target.top<pore.bottom&&target.bottom>pore.top)
           &&Math.abs(end.x-(r.left+c.x*scale))<2&&Math.abs(end.y-(r.top+c.y*scale))<2
-          &&getComputedStyle(leader).fill==='none'&&getComputedStyle(leader).stroke==='rgb(0, 0, 0)';
+          &&(leader.tagName==='line'||getComputedStyle(leader).fill==='none')&&getComputedStyle(leader).stroke==='rgb(0, 0, 0)';
       });
       assert.ok(clear,`Leaf pore and callout frame, ${url} ${width}px ${colorScheme}`);
       const point=activity.locator('.dp-question').nth(1);

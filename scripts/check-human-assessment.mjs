@@ -26,12 +26,12 @@ export async function checkHumanAssessment(browser, base) {
       first: {}, outcomes: {}, objectiveFirst: {}, retries: {}, hintsUsed: {}
     })), [session, originalRun, diagnostic]);
     await page.reload();
-    const misleading = page.getByRole("radio", { name: /establishes disease and follow-up/ });
+    const misleading = page.getByRole("radio", { name: /he needs to start treatment/ });
     assert.match(await misleading.locator("..").innerText(), /^B/);
     await misleading.locator("..").tap();
     assert.equal(await page.locator("[data-feedback-heading]").count(), 0, "Selection must not submit");
     await action("check").press("Enter");
-    const note = page.getByText("A positive screen can be a false positive. Diagnosis investigates whether the condition is present.", { exact: true });
+    const note = page.getByText("A screening test can give a false positive.", { exact: true });
     await note.waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Wrong-check feedback must not expose the model answer");
     assert(await page.locator("[data-feedback-heading]").evaluate(el => document.activeElement === el));
@@ -86,10 +86,13 @@ export async function checkHumanAssessment(browser, base) {
     await page.getByText("Check your comparison", { exact: true }).press("Enter");
     await page.getByText("Conditional judgement", { exact: true }).waitFor();
     await page.locator("[data-review-criterion]").first().selectOption("work");
+    await page.getByRole("radio", { name: /Level 2/ }).check();
+    assert.match(await page.locator("[data-level-tip]").innerText(), /To reach the next level/, "Choosing a level gives one next step");
     const revised = page.getByLabel("Improve your answer", { exact: true });
     await revised.fill("Urgency of pressure symptoms can change which option takes priority.");
     await page.reload();
     assert.match(await revised.inputValue(), /urgency/i);
+    assert(await page.getByRole("radio", { name: /Level 2/ }).isChecked(), "The chosen level is kept after a reload");
     await action("finish-review").press("Enter");
     await page.getByText(/Self-reviewed/).waitFor();
     assert.equal((await read(progress))["case-treatment-spread"].checked, 0);
@@ -104,6 +107,8 @@ export async function checkHumanAssessment(browser, base) {
     assert.deepEqual(findings, []);
 
     await page.goto(root + "?stretch#challenge/f171/clinical");
+    await page.getByRole("heading", { name: "6- and 9-mark questions", level: 1 }).waitFor();
+    assert(await fits(), "The list of long questions overflows");
     await page.getByRole("link", { name: /Comparing fracture support outcomes.*optional Stretch/ }).press("Enter");
     await page.locator("#k-written").fill("The groups differ in fracture stability. That can affect alignment without a difference between treatments.");
     await action("reveal").press("Enter");
@@ -117,34 +122,39 @@ export async function checkHumanAssessment(browser, base) {
     assert(await stretchComplete.isVisible());
     assert.equal(await stretchComplete.getAttribute("data-feedback-animate"), null);
 
+    await page.addInitScript(() => localStorage.setItem("narajos-human-biology-review-mode-v1", "flip"));
     await page.goto(root + "?flash#cards/f171-2.1");
-    await page.getByRole("heading", { name: "Recall the biology" }).waitFor();
+    await page.getByRole("heading", { name: "Flashcard review" }).waitFor();
     const first = (await read(flash)).queue[0];
     await page.evaluate(([key, id]) => localStorage.setItem(key, JSON.stringify({
       v: 1, cards: { [id]: { seen: 8, good: 7, stage: 4, due: 9999999999999 } }
     })), [scheduler, first]);
     await page.reload();
-    const gotIt = page.getByRole("button", { name: "Got it", exact: true });
+    const gotIt = page.getByRole("button", { name: "I knew it", exact: true });
     await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
     assert(await gotIt.isHidden(), "A blank reveal must not count as recall");
-    assert.equal(await page.locator("#comparison [data-learning-feedback]").count(), 0);
+    assert.equal(await page.locator("#kr-comparison [data-learning-feedback]").count(), 0);
     await page.reload();
     assert(await gotIt.isHidden(), "A refreshed blank reveal must not count as recall");
     assert.equal((await read(scheduler)).cards[first].good, 7);
-    await page.getByRole("button", { name: "Not yet · show again", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Not yet", exact: true }).press("Enter");
     const second = (await read(flash)).queue[0];
-    await page.getByRole("button", { name: "I recalled it without typing", exact: true }).press("Enter");
-    assert.equal(await page.locator("#comparison [data-learning-feedback]").count(), 0);
+    await page.locator("#kr-input").fill("my own attempt");
+    await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
+    assert.equal(await page.locator("#kr-comparison [data-learning-feedback]").count(), 0);
     await gotIt.press("Enter");
     assert.equal((await read(scheduler)).cards[second].good, 1);
     const third = (await read(flash)).queue[0];
     const answer = await page.evaluate(id => {
       const [, section, position] = id.split("-");
+      // Photo cards join the same queue with their own IDs, such as f171-2.1-photo3.
+      const photo = window.KeystoneFlashPhotos?.cards("human").find(card => card.deck === "f171-" + section && "photo" + card.key === position);
+      if (photo) return photo.back;
       return window.KeystoneF171Recall.find(([name]) => section === name)[2][Number(position) - 1][1];
     }, third);
-    await page.locator("#typed").fill(answer);
+    await page.locator("#kr-input").fill(answer);
     await page.getByRole("button", { name: "Reveal answer", exact: true }).press("Enter");
-    const match = page.locator('#comparison [data-learning-feedback="correct"]');
+    const match = page.locator('#kr-comparison [data-learning-feedback="correct"]');
     assert(await match.isVisible());
     assert.equal(await match.getAttribute("data-feedback-animate"), "");
     await page.reload();

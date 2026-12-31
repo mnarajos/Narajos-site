@@ -1,0 +1,2234 @@
+[
+  {
+    "id": "aaq-cell",
+    "course": "aaq",
+    "term": "Cell",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "The smallest unit of a living organism.",
+        "after": "The smallest structural and functional unit of a living organism."
+      }
+    ],
+    "choice": "kept",
+    "final": "The smallest structural and functional unit of a living organism.",
+    "dictionary": "SCI-0133",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-antibody",
+    "course": "aaq",
+    "term": "Antibody",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "A protein made by B cells that binds a particular antigen.",
+        "after": "A protein produced by B cells that binds specifically to an antigen."
+      },
+      {
+        "pullRequest": "1456",
+        "replaced": "A protein produced by B cells that binds specifically to an antigen.",
+        "after": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen."
+      }
+    ],
+    "choice": "kept",
+    "final": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen.",
+    "dictionary": "SCI-1179",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-false-positive",
+    "course": "aaq",
+    "term": "False positive",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "A positive test result in a person who does not have the condition being tested for.",
+        "after": "A positive test result when the condition being tested for is not present."
+      }
+    ],
+    "choice": "kept",
+    "final": "A positive test result when the condition being tested for is not present.",
+    "dictionary": "SCI-0351",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-false-negative",
+    "course": "aaq",
+    "term": "False negative",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "A negative test result in a person who has the condition being tested for.",
+        "after": "A negative test result when the condition being tested for is present."
+      }
+    ],
+    "choice": "kept",
+    "final": "A negative test result when the condition being tested for is present.",
+    "dictionary": "SCI-0350",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-anabolism",
+    "course": "aaq",
+    "term": "Anabolism",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "Reactions that build larger molecules from smaller ones.",
+        "after": "Metabolic reactions that build larger molecules from smaller ones, requiring energy."
+      }
+    ],
+    "choice": "kept",
+    "final": "Metabolic reactions that build larger molecules from smaller ones, requiring energy.",
+    "dictionary": "SCI-0045",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-basal-metabolic-rate",
+    "course": "aaq",
+    "term": "Basal metabolic rate",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "The rate of energy expenditure needed to maintain vital functions under standard resting conditions.",
+        "after": "The rate at which a resting body uses energy to maintain essential functions under standard conditions."
+      }
+    ],
+    "choice": "kept",
+    "final": "The rate at which a resting body uses energy to maintain essential functions under standard conditions.",
+    "dictionary": "SCI-0082",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-follicle",
+    "course": "aaq",
+    "term": "Ovarian follicle",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "A structure in an ovary containing a developing egg cell.",
+        "after": "A structure in the ovary containing a developing egg cell and surrounding support cells."
+      }
+    ],
+    "choice": "kept",
+    "final": "A structure in the ovary containing a developing egg cell and surrounding support cells.",
+    "dictionary": "SCI-0624",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-randomised",
+    "course": "aaq",
+    "term": "Random allocation",
+    "comparisons": [
+      {
+        "pullRequest": "1438",
+        "replaced": "Assigning participants to groups by chance.",
+        "after": "Assigning participants to study groups by chance to reduce selection bias."
+      }
+    ],
+    "choice": "kept",
+    "final": "Assigning participants to study groups by chance to reduce selection bias.",
+    "dictionary": "SCI-0736",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-homeostasis",
+    "course": "aaq",
+    "term": "Homeostasis",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Regulation of internal conditions within suitable limits for normal body function.",
+        "after": "The regulation of internal conditions to keep them within limits needed for healthy functioning."
+      }
+    ],
+    "choice": "board",
+    "final": "The maintenance of a constant internal body environment.",
+    "dictionary": "SCI-0430",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "OCR F171 §3.1.1 defines homeostasis as maintenance of a constant internal body environment."
+  },
+  {
+    "id": "aaq-concentration",
+    "course": "aaq",
+    "term": "Concentration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The amount of a named substance per unit volume of a solution or mixture.",
+        "after": "The amount of a substance per unit volume; in cells, concentration differences help drive passive movement."
+      }
+    ],
+    "choice": "restored",
+    "final": "The amount of a named substance per unit volume of a solution or mixture.",
+    "dictionary": "SCI-1301",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-diffusion",
+    "course": "aaq",
+    "term": "Diffusion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The net movement of particles from higher to lower concentration.",
+        "after": "The net movement of particles from higher to lower concentration due to their random motion."
+      }
+    ],
+    "choice": "kept",
+    "final": "The net movement of particles from higher to lower concentration due to their random motion.",
+    "dictionary": "SCI-0253",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-partial-pressure",
+    "course": "aaq",
+    "term": "Partial pressure",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The contribution made by one gas to the total pressure of a gas mixture.",
+        "after": "The share of the total pressure contributed by one gas in a mixture."
+      }
+    ],
+    "choice": "kept",
+    "final": "The share of the total pressure contributed by one gas in a mixture.",
+    "dictionary": "SCI-1031",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-microscopy-resolution",
+    "course": "aaq",
+    "term": "Resolution (microscopy)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The ability to distinguish two close points as separate in an image.",
+        "after": "How well a microscope can show two nearby objects as separate objects."
+      }
+    ],
+    "choice": "restored",
+    "final": "The ability to distinguish two close points as separate in an image.",
+    "dictionary": "SCI-1302",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording explicitly identifies two close points as separate in an image; the GCSE owner-selected entry is unchanged."
+  },
+  {
+    "id": "aaq-pathogen",
+    "course": "aaq",
+    "term": "Pathogen",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A microorganism or other infectious agent that can cause disease.",
+        "after": "A microorganism or other infectious agent that causes disease."
+      }
+    ],
+    "choice": "restored",
+    "final": "A microorganism or other infectious agent that can cause disease.",
+    "dictionary": "SCI-1303",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier wording makes clear that a pathogen can cause disease, without implying every exposure causes disease."
+  },
+  {
+    "id": "aaq-screening",
+    "course": "aaq",
+    "term": "Screening",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Testing people, often without symptoms, to identify those who may need further assessment.",
+        "after": "Testing people without known symptoms to identify those more likely to have a condition."
+      }
+    ],
+    "choice": "kept",
+    "final": "Testing people without known symptoms to identify those more likely to have a condition.",
+    "dictionary": "SCI-0816",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-allele",
+    "course": "aaq",
+    "term": "Allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A version of a gene.",
+        "after": "One of the different versions of a gene."
+      }
+    ],
+    "choice": "restored",
+    "final": "A version of a gene.",
+    "dictionary": "SCI-1304",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-genotype",
+    "course": "aaq",
+    "term": "Genotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The alleles an individual has for a gene or genes.",
+        "after": "The alleles or genetic makeup of an organism, often for a particular gene."
+      }
+    ],
+    "choice": "restored",
+    "final": "The alleles an individual has for a gene or genes.",
+    "dictionary": "SCI-0394",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-phenotype",
+    "course": "aaq",
+    "term": "Phenotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An observable characteristic influenced by genotype and environment.",
+        "after": "The observable characteristics produced by genes and the environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "The observable characteristics produced by genes and the environment.",
+    "dictionary": "SCI-0666",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-homologous",
+    "course": "aaq",
+    "term": "Homologous chromosomes",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A pair of chromosomes carrying the same genes at corresponding positions, potentially with different alleles.",
+        "after": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes."
+      }
+    ],
+    "choice": "kept",
+    "final": "A pair of chromosomes carrying the same genes at the same positions. They can carry different alleles of those genes.",
+    "dictionary": "SCI-1141",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-heterozygous",
+    "course": "aaq",
+    "term": "Heterozygous",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Having two different alleles of a gene.",
+        "after": "Having two different alleles for a particular gene."
+      }
+    ],
+    "choice": "kept",
+    "final": "Having two different alleles for a particular gene.",
+    "dictionary": "SCI-0428",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-microscope",
+    "course": "aaq",
+    "term": "Microscope",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An instrument that produces a magnified image of a small object.",
+        "after": "An instrument that makes small objects appear larger so their details can be seen."
+      }
+    ],
+    "choice": "kept",
+    "final": "An instrument that makes small objects appear larger so their details can be seen.",
+    "dictionary": "SCI-0546",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-magnification",
+    "course": "aaq",
+    "term": "Magnification",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How many times larger an image is than the actual object.",
+        "after": "How many times larger an image is than the object itself."
+      }
+    ],
+    "choice": "kept",
+    "final": "How many times larger an image is than the object itself.",
+    "dictionary": "SCI-0519",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-chromatography",
+    "course": "aaq",
+    "term": "Chromatography",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A method that separates substances as they move at different rates through or over another material.",
+        "after": "Separating a mixture because different substances move at different rates through a stationary medium."
+      }
+    ],
+    "choice": "restored",
+    "final": "A method that separates substances as they move at different rates through or over another material.",
+    "dictionary": "SCI-1306",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier wording describes substances moving at different rates without requiring the phrase “stationary medium”; the phases are explained as help."
+  },
+  {
+    "id": "aaq-amino-acid",
+    "course": "aaq",
+    "term": "Amino acid",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A small molecule that can join with others to build a protein.",
+        "after": "A small molecule with an amino group and carboxyl group; amino acids build proteins."
+      }
+    ],
+    "choice": "kept",
+    "final": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
+    "dictionary": "SCI-0995",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-metabolism",
+    "course": "aaq",
+    "term": "Metabolism",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "All the chemical reactions taking place in an organism or cell.",
+        "after": "The sum of all the chemical reactions occurring in an organism or cell."
+      }
+    ],
+    "choice": "restored",
+    "final": "All the chemical reactions taking place in an organism or cell.",
+    "dictionary": "SCI-1307",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-catabolism",
+    "course": "aaq",
+    "term": "Catabolism",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Reactions that break larger molecules into smaller ones.",
+        "after": "Metabolic reactions that break down molecules, often releasing usable energy."
+      }
+    ],
+    "choice": "kept",
+    "final": "Metabolic reactions that break down molecules, often releasing usable energy.",
+    "dictionary": "SCI-0126",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-zygote",
+    "course": "aaq",
+    "term": "Zygote",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The cell formed when the nuclei of sperm and egg fuse.",
+        "after": "The single cell formed when the nuclei of sperm and egg combine."
+      }
+    ],
+    "choice": "restored",
+    "final": "The cell formed when the nuclei of sperm and egg fuse.",
+    "dictionary": "SCI-0989",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-gamete",
+    "course": "aaq",
+    "term": "Gamete",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A reproductive cell, such as a sperm cell or an egg cell, with one set of chromosomes.",
+        "after": "A sex cell with one set of chromosomes, such as a sperm or egg cell."
+      }
+    ],
+    "choice": "kept",
+    "final": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+    "dictionary": "SCI-0383",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aaq-fertilisation",
+    "course": "aaq",
+    "term": "Fertilisation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The fusion of male and female gamete nuclei.",
+        "after": "The fusion of the nuclei of two gametes to form a zygote."
+      }
+    ],
+    "choice": "kept",
+    "final": "The fusion of the nuclei of two gametes to form a zygote.",
+    "dictionary": "SCI-0356",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-placenta",
+    "course": "aaq",
+    "term": "Placenta",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An organ that enables exchange between maternal and foetal blood supplies during pregnancy.",
+        "after": "An organ linking maternal and foetal circulations for exchange without normally mixing their blood."
+      }
+    ],
+    "choice": "restored",
+    "final": "An organ that enables exchange between maternal and foetal blood supplies during pregnancy.",
+    "dictionary": "SCI-0674",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier wording states exchange between maternal and foetal blood supplies during pregnancy; the usual separation of the blood remains as help and a note."
+  },
+  {
+    "id": "aaq-pharmacokinetics",
+    "course": "aaq",
+    "term": "Pharmacokinetics",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How a drug is absorbed, distributed, changed and removed by the body.",
+        "after": "What the body does to a drug through absorption, distribution, metabolism and elimination."
+      }
+    ],
+    "choice": "kept",
+    "final": "What the body does to a drug through absorption, distribution, metabolism and elimination.",
+    "dictionary": "SCI-0661",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "aaq-adverse-effect",
+    "course": "aaq",
+    "term": "Adverse effect",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An unwanted harmful effect associated with a treatment.",
+        "after": "A harmful or unwanted effect resulting from treatment."
+      }
+    ],
+    "choice": "restored",
+    "final": "An unwanted harmful effect associated with a treatment.",
+    "dictionary": "SCI-0024",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "aaq-dose-response",
+    "course": "aaq",
+    "term": "Dose–response relationship",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How the size of an effect changes as the dose changes.",
+        "after": "The relationship between the amount of drug given and the effect produced."
+      }
+    ],
+    "choice": "kept",
+    "final": "The relationship between the amount of drug given and the effect produced.",
+    "dictionary": "SCI-0272",
+    "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "polymer",
+    "course": "alevel-biology",
+    "term": "Polymer",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A large molecule made from many smaller units joined together.",
+        "after": "A molecule made from a large number of monomers joined together."
+      }
+    ],
+    "choice": "kept",
+    "final": "A molecule made from a large number of monomers joined together.",
+    "dictionary": "SCI-1168",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "covalent-bond",
+    "course": "alevel-biology",
+    "term": "Covalent bond",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A bond formed when atoms share a pair of electrons.",
+        "after": "A strong bond formed when atoms share a pair of electrons."
+      }
+    ],
+    "choice": "kept",
+    "final": "A strong bond formed when atoms share a pair of electrons.",
+    "dictionary": "SCI-0223",
+    "source": "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "disaccharide",
+    "course": "alevel-biology",
+    "term": "Disaccharide",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A sugar made from two single sugar units joined together.",
+        "after": "A sugar formed by the condensation of two monosaccharides."
+      }
+    ],
+    "choice": "kept",
+    "final": "A sugar formed by the condensation of two monosaccharides.",
+    "dictionary": "SCI-0999",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current definition retains the condensation reaction required by the A-level course."
+  },
+  {
+    "id": "glycosidic-bond",
+    "course": "alevel-biology",
+    "term": "Glycosidic bond",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The chemical bond that joins sugar units in a carbohydrate.",
+        "after": "The bond formed by a condensation reaction between two monosaccharides."
+      }
+    ],
+    "choice": "kept",
+    "final": "The bond formed by a condensation reaction between two monosaccharides.",
+    "dictionary": "SCI-1001",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current definition retains the condensation reaction and the joined monosaccharides."
+  },
+  {
+    "id": "isomer",
+    "course": "alevel-biology",
+    "term": "Isomer",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "One of two or more compounds with the same molecular formula and different arrangements of atoms.",
+        "after": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose."
+      }
+    ],
+    "choice": "kept",
+    "final": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
+    "dictionary": "SCI-1100",
+    "source": "https://goldbook.iupac.org/terms/view/I03289",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "glycogen",
+    "course": "alevel-biology",
+    "term": "Glycogen",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A highly branched chain of glucose units. Animals store glucose in this form.",
+        "after": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle."
+      }
+    ],
+    "choice": "kept",
+    "final": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
+    "dictionary": "SCI-0400",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "triglyceride",
+    "course": "alevel-biology",
+    "term": "Triglyceride",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A lipid with three fatty acids attached to one glycerol molecule.",
+        "after": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules."
+      }
+    ],
+    "choice": "kept",
+    "final": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
+    "dictionary": "SCI-1013",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current definition retains the condensation and the one-glycerol/three-fatty-acid composition."
+  },
+  {
+    "id": "dipeptide",
+    "course": "alevel-biology",
+    "term": "Dipeptide",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two amino acids linked by one peptide bond.",
+        "after": "Two amino acids joined by a peptide bond, which forms in a condensation reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
+    "dictionary": "SCI-1104",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current definition retains the peptide bond and condensation reaction."
+  },
+  {
+    "id": "polypeptide",
+    "course": "alevel-biology",
+    "term": "Polypeptide",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
+        "after": "A chain of many amino acids joined by peptide bonds."
+      }
+    ],
+    "choice": "restored",
+    "final": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
+    "dictionary": "SCI-1092",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The earlier wording explains peptide-linked chains and their relationship to proteins in one place."
+  },
+  {
+    "id": "disulfide-bridge",
+    "course": "alevel-biology",
+    "term": "Disulfide bridge",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A strong bond that can form between sulfur atoms in two cysteine side chains and help hold a protein in shape.",
+        "after": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape."
+      }
+    ],
+    "choice": "kept",
+    "final": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
+    "dictionary": "SCI-1105",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "enzyme",
+    "course": "alevel-biology",
+    "term": "Enzyme",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A biological catalyst. Most enzymes are proteins that speed up a reaction and can be used again.",
+        "after": "A biological catalyst that speeds up a reaction without being used up."
+      }
+    ],
+    "choice": "kept",
+    "final": "A biological catalyst that speeds up a reaction without being used up.",
+    "dictionary": "SCI-0323",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "catalyst",
+    "course": "alevel-biology",
+    "term": "Catalyst",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance that speeds up a reaction and is still available at the end.",
+        "after": "A substance that increases the rate of a reaction without being used up."
+      }
+    ],
+    "choice": "kept",
+    "final": "A substance that increases the rate of a reaction without being used up.",
+    "dictionary": "SCI-0127",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "activation-energy",
+    "course": "alevel-biology",
+    "term": "Activation energy",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The energy needed for reacting particles to reach a state from which the reaction can proceed.",
+        "after": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse."
+      }
+    ],
+    "choice": "kept",
+    "final": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+    "dictionary": "SCI-1106",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "metabolism",
+    "course": "alevel-biology",
+    "term": "Metabolism",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "All the chemical reactions occurring in a cell or organism.",
+        "after": "The sum of all the chemical reactions occurring in an organism or cell."
+      }
+    ],
+    "choice": "restored",
+    "final": "All the chemical reactions occurring in a cell or organism.",
+    "dictionary": "SCI-1308",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "solute",
+    "course": "alevel-biology",
+    "term": "Solute",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance dissolved in a liquid.",
+        "after": "The substance that dissolves in a solvent."
+      }
+    ],
+    "choice": "restored",
+    "final": "A substance dissolved in a liquid.",
+    "dictionary": "SCI-1309",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "solvent",
+    "course": "alevel-biology",
+    "term": "Solvent",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance that dissolves another substance. Water is the main solvent in cells.",
+        "after": "The liquid that dissolves a solute."
+      }
+    ],
+    "choice": "restored",
+    "final": "A substance that dissolves another substance. Water is the main solvent in cells.",
+    "dictionary": "SCI-1310",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "ion",
+    "course": "alevel-biology",
+    "term": "Ion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An atom or group of atoms with an overall electric charge.",
+        "after": "A charged particle formed when an atom or group of atoms gains or loses electrons."
+      }
+    ],
+    "choice": "kept",
+    "final": "A charged particle formed when an atom or group of atoms gains or loses electrons.",
+    "dictionary": "SCI-0474",
+    "source": "https://openstax.org/books/biology-2e/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "specific-heat-capacity",
+    "course": "alevel-biology",
+    "term": "Specific heat capacity",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The energy needed to raise the temperature of one kilogram of a substance by one degree Celsius.",
+        "after": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C."
+      }
+    ],
+    "choice": "kept",
+    "final": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+    "dictionary": "SCI-0848",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "latent-heat-of-vaporisation",
+    "course": "alevel-biology",
+    "term": "Latent heat of vaporisation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The energy needed for a liquid to turn into vapour at the same temperature.",
+        "after": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface."
+      }
+    ],
+    "choice": "kept",
+    "final": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+    "dictionary": "SCI-1121",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "organelle",
+    "course": "alevel-biology",
+    "term": "Organelle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A specialised structure inside a cell that performs a particular job.",
+        "after": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast."
+      }
+    ],
+    "choice": "kept",
+    "final": "A structure within a cell that performs a particular job, such as a nucleus or chloroplast.",
+    "dictionary": "SCI-0619",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "magnification",
+    "course": "alevel-biology",
+    "term": "Magnification",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How many times larger an image is than the object it shows.",
+        "after": "How many times larger an image is than the object itself."
+      }
+    ],
+    "choice": "kept",
+    "final": "How many times larger an image is than the object itself.",
+    "dictionary": "SCI-0519",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "mitosis",
+    "course": "alevel-biology",
+    "term": "Mitosis",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.",
+        "after": "Division of a eukaryotic cell's nucleus in which duplicated chromosomes are separated into two genetically identical sets."
+      }
+    ],
+    "choice": "restored",
+    "final": "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.",
+    "dictionary": "SCI-1311",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+    "reason": "The earlier wording states clearly that nuclear division produces two nuclei with the same chromosome set; duplicated-chromosome detail remains as help."
+  },
+  {
+    "id": "fluid-mosaic-model",
+    "course": "alevel-biology",
+    "term": "Fluid-mosaic model",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A model of membranes in which lipids can move sideways and different proteins are scattered through the membrane.",
+        "after": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components."
+      }
+    ],
+    "choice": "kept",
+    "final": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
+    "dictionary": "SCI-1020",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "surface-area-to-volume-ratio",
+    "course": "alevel-biology",
+    "term": "Surface area to volume ratio",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The amount of surface area for each unit of volume.",
+        "after": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units."
+      }
+    ],
+    "choice": "kept",
+    "final": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units.",
+    "dictionary": "SCI-0891",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "tidal-volume",
+    "course": "alevel-biology",
+    "term": "Tidal volume",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The volume of air moved in or out in one breath.",
+        "after": "The volume of air moved in or out during one normal breath."
+      }
+    ],
+    "choice": "kept",
+    "final": "The volume of air moved in or out during one normal breath.",
+    "dictionary": "SCI-0915",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The current definition makes clear that this is a normal breath."
+  },
+  {
+    "id": "amylase",
+    "course": "alevel-biology",
+    "term": "Amylase",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An enzyme that breaks bonds in starch to produce smaller sugars.",
+        "after": "An enzyme that breaks down starch into smaller sugars."
+      }
+    ],
+    "choice": "kept",
+    "final": "An enzyme that breaks down starch into smaller sugars.",
+    "dictionary": "SCI-0044",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "lipase",
+    "course": "alevel-biology",
+    "term": "Lipase",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An enzyme that breaks bonds in lipids, releasing fatty acids.",
+        "after": "Lipase hydrolyses ester bonds in triglycerides, producing monoglycerides and fatty acids."
+      }
+    ],
+    "choice": "kept",
+    "final": "Lipase hydrolyses ester bonds in triglycerides, producing monoglycerides and fatty acids.",
+    "dictionary": "SCI-1198",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The current definition preserves the course-specific hydrolysis and monoglyceride/fatty-acid products."
+  },
+  {
+    "id": "capillary",
+    "course": "alevel-biology",
+    "term": "Capillary (blood vessel)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+        "after": "A tiny blood vessel with thin walls allowing substances to exchange with tissues."
+      }
+    ],
+    "choice": "restored",
+    "final": "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+    "dictionary": "SCI-1312",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "xylem",
+    "course": "alevel-biology",
+    "term": "Xylem",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Plant tissue that transports water and mineral ions, mostly from the roots towards the leaves.",
+        "after": "Plant tissue that transports water and mineral ions, mainly from roots to leaves."
+      }
+    ],
+    "choice": "kept",
+    "final": "Plant tissue that transports water and mineral ions, mainly from roots to leaves.",
+    "dictionary": "SCI-0984",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "transpiration",
+    "course": "alevel-biology",
+    "term": "Transpiration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Loss of water vapour from a plant, mainly through pores in the leaves.",
+        "after": "The loss of water vapour from a plant, mainly through stomata in its leaves."
+      }
+    ],
+    "choice": "kept",
+    "final": "The loss of water vapour from a plant, mainly through stomata in its leaves.",
+    "dictionary": "SCI-0928",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The current definition explicitly names stomata, the course-specific route of water-vapour loss."
+  },
+  {
+    "id": "transpiration-stream",
+    "course": "alevel-biology",
+    "term": "Transpiration stream",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The flow of water through a plant from the roots to the leaves, where water is lost to the air.",
+        "after": "The movement of water through the xylem from roots towards leaves."
+      }
+    ],
+    "choice": "kept",
+    "final": "The movement of water through the xylem from roots towards leaves.",
+    "dictionary": "SCI-1034",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The current definition explicitly names the xylem pathway."
+  },
+  {
+    "id": "phloem",
+    "course": "alevel-biology",
+    "term": "Phloem",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.",
+        "after": "Plant tissue that transports dissolved sugars and other organic substances."
+      }
+    ],
+    "choice": "restored",
+    "final": "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.",
+    "dictionary": "SCI-1313",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The earlier wording names sucrose and transport between plant parts; amino acids remain in help and a note."
+  },
+  {
+    "id": "translocation",
+    "course": "alevel-biology",
+    "term": "Translocation (plants)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Movement of dissolved sugars and other substances through the phloem.",
+        "after": "Movement of dissolved sugars and other organic substances through phloem."
+      }
+    ],
+    "choice": "kept",
+    "final": "Movement of dissolved sugars and other organic substances through phloem.",
+    "dictionary": "SCI-0926",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "phloem-source",
+    "course": "alevel-biology",
+    "term": "Source (phloem)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A part of a plant that supplies sugars to the phloem.",
+        "after": "A part of a plant where assimilates are produced or released into phloem."
+      }
+    ],
+    "choice": "clarified",
+    "final": "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
+    "dictionary": "SCI-1033",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The earlier wording uses sugar before the technical term; the existing explanation that assimilates include sugars and amino acids is included in the definition."
+  },
+  {
+    "id": "phloem-sink",
+    "course": "alevel-biology",
+    "term": "Sink (phloem)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A part of a plant that takes up sugar from the phloem to use or store.",
+        "after": "A part of a plant where assimilates are used or stored after transport in phloem."
+      }
+    ],
+    "choice": "clarified",
+    "final": "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
+    "dictionary": "SCI-1032",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+    "reason": "The earlier wording explains uptake, use and storage using sugar; the existing explanation of assimilates is included in the definition."
+  },
+  {
+    "id": "allele",
+    "course": "alevel-biology",
+    "term": "Allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "One version of a DNA sequence at a particular position. In inheritance questions it usually means one version of a gene.",
+        "after": "One of the different versions of a gene."
+      }
+    ],
+    "choice": "kept",
+    "final": "One of the different versions of a gene.",
+    "dictionary": "SCI-0035",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "triplet",
+    "course": "alevel-biology",
+    "term": "Triplet (DNA)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A group of three bases that corresponds to a genetic instruction.",
+        "after": "Three DNA bases that specify an amino acid or a signal via the genetic code."
+      }
+    ],
+    "choice": "kept",
+    "final": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+    "dictionary": "SCI-1046",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "genome",
+    "course": "alevel-biology",
+    "term": "Genome",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The complete set of genetic material in a cell or organism, including DNA that does not code for proteins.",
+        "after": "All of the genetic material (DNA) that an organism has in its cells, including all its genes."
+      }
+    ],
+    "choice": "kept",
+    "final": "All of the genetic material (DNA) that an organism has in its cells, including all its genes.",
+    "dictionary": "SCI-0393",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "messenger-rna",
+    "course": "alevel-biology",
+    "term": "Messenger RNA",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An RNA copy of genetic instructions that a ribosome can read to make a protein chain.",
+        "after": "Messenger RNA: a copy of genetic information transcribed from DNA that carries codons to a ribosome."
+      }
+    ],
+    "choice": "clarified",
+    "final": "A copy of genetic information transcribed from DNA that carries codons to a ribosome.",
+    "dictionary": "SCI-1089",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The current course-relevant DNA and codon detail is retained, with the repeated term removed from the start of the definition."
+  },
+  {
+    "id": "transfer-rna",
+    "course": "alevel-biology",
+    "term": "Transfer RNA",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An RNA molecule that brings an amino acid to the ribosome and matches it to the messenger RNA instruction.",
+        "after": "Transfer RNA: a molecule with an anticodon that carries a specific amino acid to a ribosome during translation."
+      }
+    ],
+    "choice": "clarified",
+    "final": "A molecule with an anticodon that carries a specific amino acid to a ribosome during translation.",
+    "dictionary": "SCI-1090",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The current anticodon, amino acid and ribosome detail is retained, with the repeated term removed from the start of the definition."
+  },
+  {
+    "id": "intron",
+    "course": "alevel-biology",
+    "term": "Intron",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A section copied from DNA into the first RNA transcript but removed when that RNA is spliced.",
+        "after": "A non-coding base sequence within a gene. Introns separate the exons."
+      }
+    ],
+    "choice": "kept",
+    "final": "A non-coding base sequence within a gene. Introns separate the exons.",
+    "dictionary": "SCI-1040",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "translation",
+    "course": "alevel-biology",
+    "term": "Translation (protein synthesis)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Using the sequence in messenger RNA to join amino acids in the right order and make a protein chain.",
+        "after": "Using an mRNA sequence at ribosomes to assemble a polypeptide."
+      }
+    ],
+    "choice": "kept",
+    "final": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
+    "dictionary": "SCI-1045",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gamete",
+    "course": "alevel-biology",
+    "term": "Gamete",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A reproductive cell with one set of chromosomes. Two gametes can fuse at fertilisation.",
+        "after": "A sex cell with one set of chromosomes, such as a sperm or egg cell."
+      }
+    ],
+    "choice": "kept",
+    "final": "A sex cell with one set of chromosomes, such as a sperm or egg cell.",
+    "dictionary": "SCI-0383",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "natural-selection",
+    "course": "alevel-biology",
+    "term": "Natural selection",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.",
+        "after": "The process where inherited traits that help survival or reproduction become more common over generations."
+      }
+    ],
+    "choice": "restored",
+    "final": "Individuals with certain inherited features tend to leave more offspring in a particular environment. Over generations those features can become more common.",
+    "dictionary": "SCI-1314",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "selection-pressure",
+    "course": "alevel-biology",
+    "term": "Selection pressure",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An aspect of the environment that affects which inherited features make leaving offspring more likely.",
+        "after": "An environmental factor affecting which inherited traits improve survival or reproduction."
+      }
+    ],
+    "choice": "kept",
+    "final": "An environmental factor affecting which inherited traits improve survival or reproduction.",
+    "dictionary": "SCI-1085",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "adaptation",
+    "course": "alevel-biology",
+    "term": "Adaptation (evolution)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An inherited feature that increases an organism’s chance of surviving and reproducing in a particular environment.",
+        "after": "An inherited feature that improves survival or reproduction in a particular environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "An inherited feature that improves survival or reproduction in a particular environment.",
+    "dictionary": "SCI-0021",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "aseptic-technique",
+    "course": "alevel-biology",
+    "term": "Aseptic technique",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.",
+        "after": "Methods used to prevent unwanted microorganisms contaminating materials or samples."
+      }
+    ],
+    "choice": "restored",
+    "final": "Working in ways that reduce the chance that unwanted microorganisms enter a sample or spread from it.",
+    "dictionary": "SCI-1315",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "zone-of-inhibition",
+    "course": "alevel-biology",
+    "term": "Zone of inhibition",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An area where a microorganism has failed to grow because of an agent being tested.",
+        "after": "An area around an antimicrobial source where microbial growth has been prevented on agar."
+      }
+    ],
+    "choice": "kept",
+    "final": "An area around an antimicrobial source where microbial growth has been prevented on agar.",
+    "dictionary": "SCI-0988",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "species-richness",
+    "course": "alevel-biology",
+    "term": "Species richness",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The number of different species in a place.",
+        "after": "The number of different species in a community."
+      }
+    ],
+    "choice": "kept",
+    "final": "The number of different species in a community.",
+    "dictionary": "SCI-1042",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "index-of-diversity",
+    "course": "alevel-biology",
+    "term": "Index of diversity",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A value that combines how many species are present and how evenly individuals are spread among them.",
+        "after": "A value that describes the relationship between the number of species in a community and the number of individuals in each species."
+      }
+    ],
+    "choice": "kept",
+    "final": "A value that describes the relationship between the number of species in a community and the number of individuals in each species.",
+    "dictionary": "SCI-1039",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "calvin-cycle",
+    "course": "alevel-biology",
+    "term": "Calvin cycle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A set of reactions that uses carbon dioxide, ATP and reduced NADP to make small sugar molecules in a chloroplast.",
+        "after": "Photosynthetic reactions that fix carbon dioxide and use ATP and reduced NADP to make sugars."
+      }
+    ],
+    "choice": "kept",
+    "final": "Photosynthetic reactions that fix carbon dioxide and use ATP and reduced NADP to make sugars.",
+    "dictionary": "SCI-1056",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "rubisco",
+    "course": "alevel-biology",
+    "term": "Rubisco",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The enzyme that helps carbon dioxide react with RuBP at the start of the Calvin cycle.",
+        "after": "An enzyme that catalyses carbon fixation in the Calvin cycle."
+      }
+    ],
+    "choice": "restored",
+    "final": "The enzyme that helps carbon dioxide react with RuBP at the start of the Calvin cycle.",
+    "dictionary": "SCI-1067",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The earlier definition names RuBP and carbon dioxide, which makes the carbon-fixation step explicit."
+  },
+  {
+    "id": "chromatography",
+    "course": "alevel-biology",
+    "term": "Chromatography",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+        "after": "Separating a mixture because different substances move at different rates through a stationary medium."
+      }
+    ],
+    "choice": "restored",
+    "final": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+    "dictionary": "SCI-1316",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "stationary-phase",
+    "course": "alevel-biology",
+    "term": "Stationary phase",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
+        "after": "The part of chromatography that stays in place as substances move through it."
+      }
+    ],
+    "choice": "restored",
+    "final": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
+    "dictionary": "SCI-1317",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "krebs-cycle",
+    "course": "alevel-biology",
+    "term": "Krebs cycle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A series of reactions that transfers electrons from fuel molecules to carriers, releases carbon dioxide and produces a little ATP.",
+        "after": "A cycle of enzyme-controlled reactions releasing carbon dioxide and transferring hydrogen to coenzymes."
+      }
+    ],
+    "choice": "kept",
+    "final": "A cycle of enzyme-controlled reactions releasing carbon dioxide and transferring hydrogen to coenzymes.",
+    "dictionary": "SCI-1059",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "nitrogen-fixation",
+    "course": "alevel-biology",
+    "term": "Nitrogen fixation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The conversion of nitrogen gas into ammonia.",
+        "after": "Conversion of nitrogen gas into nitrogen-containing compounds organisms can use."
+      }
+    ],
+    "choice": "restored",
+    "final": "The conversion of nitrogen gas into ammonia.",
+    "dictionary": "SCI-1063",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+    "reason": "The earlier definition explicitly names ammonia as the product; the example of nitrogen-fixing microorganisms remains."
+  },
+  {
+    "id": "effector",
+    "course": "alevel-biology",
+    "term": "Effector",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A part of the body that carries out a response.",
+        "after": "A muscle or gland that brings about a response."
+      }
+    ],
+    "choice": "kept",
+    "final": "A muscle or gland that brings about a response.",
+    "dictionary": "SCI-0280",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "relay-neurone",
+    "course": "alevel-biology",
+    "term": "Relay neurone",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A nerve cell in the central nervous system that connects other neurones.",
+        "after": "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord."
+      }
+    ],
+    "choice": "kept",
+    "final": "A nerve cell that carries impulses between other nerve cells within the brain or spinal cord.",
+    "dictionary": "SCI-0773",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "sensory-receptor",
+    "course": "alevel-biology",
+    "term": "Sensory receptor",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A cell or nerve ending that detects a particular kind of change, such as light or pressure.",
+        "after": "A cell or structure that detects a change in the environment."
+      }
+    ],
+    "choice": "restored",
+    "final": "A cell or nerve ending that detects a particular kind of change, such as light or pressure.",
+    "dictionary": "SCI-1318",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "action-potential",
+    "course": "alevel-biology",
+    "term": "Action potential",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A brief change in the voltage across a cell membrane that then returns towards its starting level.",
+        "after": "A brief, rapid change in membrane potential that travels along an excitable cell membrane."
+      }
+    ],
+    "choice": "kept",
+    "final": "A brief, rapid change in membrane potential that travels along an excitable cell membrane.",
+    "dictionary": "SCI-0013",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "neuromuscular-junction",
+    "course": "alevel-biology",
+    "term": "Neuromuscular junction",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The synapse where a motor neurone signals a muscle fibre.",
+        "after": "The synapse between a motor neurone and a muscle fibre."
+      }
+    ],
+    "choice": "kept",
+    "final": "The synapse between a motor neurone and a muscle fibre.",
+    "dictionary": "SCI-1051",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "antagonistic-pair",
+    "course": "alevel-biology",
+    "term": "Antagonistic pair",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two muscles that pull in opposite directions to move a body part back and forth.",
+        "after": "Describes muscles working in pairs: one contracts while the other relaxes to move a joint."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes muscles working in pairs: one contracts while the other relaxes to move a joint.",
+    "dictionary": "SCI-0053",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "homeostasis",
+    "course": "alevel-biology",
+    "term": "Homeostasis",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Keeping conditions inside the body within suitable limits as things change.",
+        "after": "Keeping the internal environment within restricted limits, using physiological control systems."
+      }
+    ],
+    "choice": "kept",
+    "final": "Keeping the internal environment within restricted limits, using physiological control systems.",
+    "dictionary": "SCI-1170",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "insulin",
+    "course": "alevel-biology",
+    "term": "Insulin",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A hormone made by pancreatic beta cells that lowers blood glucose concentration.",
+        "after": "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose."
+      }
+    ],
+    "choice": "restored",
+    "final": "A hormone made by pancreatic beta cells that lowers blood glucose concentration.",
+    "dictionary": "SCI-0466",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The earlier definition names pancreatic beta cells and the effect on blood glucose; uptake and glycogen storage remain in help."
+  },
+  {
+    "id": "selective-reabsorption",
+    "course": "alevel-biology",
+    "term": "Selective reabsorption",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Taking particular substances back into the blood from the fluid in a kidney tubule.",
+        "after": "The controlled return of useful substances from kidney tubules to the blood."
+      }
+    ],
+    "choice": "restored",
+    "final": "Taking particular substances back into the blood from the fluid in a kidney tubule.",
+    "dictionary": "SCI-1320",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "genotype",
+    "course": "alevel-biology",
+    "term": "Genotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The version or combination of versions of a gene an organism carries.",
+        "after": "The genetic constitution of an organism."
+      }
+    ],
+    "choice": "kept",
+    "final": "The genetic constitution of an organism.",
+    "dictionary": "SCI-1171",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The current definition matches AQA 7402 §3.7.1, which defines genotype as the genetic constitution of an organism."
+  },
+  {
+    "id": "phenotype",
+    "course": "alevel-biology",
+    "term": "Phenotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The characteristics of an organism that can be observed or measured.",
+        "after": "The expression of an organism's genetic constitution and its interaction with the environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "The expression of an organism's genetic constitution and its interaction with the environment.",
+    "dictionary": "SCI-1172",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The current definition follows AQA 7402 §3.7.1 by including expression of the genetic constitution and its interaction with the environment."
+  },
+  {
+    "id": "dominant",
+    "course": "alevel-biology",
+    "term": "Dominant allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An allele that affects the trait even when just one copy is present.",
+        "after": "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait."
+      }
+    ],
+    "choice": "restored",
+    "final": "An allele that affects the trait even when just one copy is present.",
+    "dictionary": "SCI-0271",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "recessive",
+    "course": "alevel-biology",
+    "term": "Recessive allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An allele whose effect on the trait is hidden when a dominant allele is also present.",
+        "after": "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present."
+      }
+    ],
+    "choice": "restored",
+    "final": "An allele whose effect on the trait is hidden when a dominant allele is also present.",
+    "dictionary": "SCI-0756",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "population",
+    "course": "alevel-biology",
+    "term": "Population",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The individuals of one species living in an area at the same time.",
+        "after": "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed."
+      }
+    ],
+    "choice": "kept",
+    "final": "A group of organisms of the same species in a particular area at a particular time that can potentially interbreed.",
+    "dictionary": "SCI-1173",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "hardy-weinberg",
+    "course": "alevel-biology",
+    "term": "Hardy–Weinberg principle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A model for predicting how common gene versions and their combinations will be in a population.",
+        "after": "A model predicting stable allele frequencies between generations under specified ideal conditions."
+      }
+    ],
+    "choice": "kept",
+    "final": "A model predicting stable allele frequencies between generations under specified ideal conditions.",
+    "dictionary": "SCI-1083",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "speciation",
+    "course": "alevel-biology",
+    "term": "Speciation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The formation of new species from an existing species.",
+        "after": "The formation of new species, often when populations become reproductively isolated."
+      }
+    ],
+    "choice": "kept",
+    "final": "The formation of new species, often when populations become reproductively isolated.",
+    "dictionary": "SCI-0847",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "quadrat",
+    "course": "alevel-biology",
+    "term": "Quadrat",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A tool for sampling organisms in a small, known area.",
+        "after": "A frame used to sample organisms and estimate their abundance or distribution."
+      }
+    ],
+    "choice": "kept",
+    "final": "A frame used to sample organisms and estimate their abundance or distribution.",
+    "dictionary": "SCI-0727",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "mark-recapture",
+    "course": "alevel-biology",
+    "term": "Mark–release–recapture",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A way to estimate the size of a moving population by marking a first sample and checking how many previously marked individuals are in a later sample.",
+        "after": "A sampling method that estimates population size using the proportion of marked organisms recaptured."
+      }
+    ],
+    "choice": "kept",
+    "final": "A sampling method that estimates population size using the proportion of marked organisms recaptured.",
+    "dictionary": "SCI-1084",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "succession",
+    "course": "alevel-biology",
+    "term": "Ecological succession",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Change in the species living in an area over time as organisms arrive, die and alter the environment.",
+        "after": "The change in the species in a community over time, as some species change the environment so that it suits others better."
+      }
+    ],
+    "choice": "kept",
+    "final": "The change in the species in a community over time, as some species change the environment so that it suits others better.",
+    "dictionary": "SCI-1087",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "conservation",
+    "course": "alevel-biology",
+    "term": "Conservation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Protecting or managing species, habitats and biodiversity.",
+        "after": "Protecting living things, their habitats and natural resources."
+      }
+    ],
+    "choice": "restored",
+    "final": "Protecting or managing species, habitats and biodiversity.",
+    "dictionary": "SCI-1323",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "transcription-factor",
+    "course": "alevel-biology",
+    "term": "Transcription factor",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A protein that binds to particular DNA sequences and helps increase or decrease transcription.",
+        "after": "A protein that influences transcription by binding DNA or interacting with transcription machinery."
+      }
+    ],
+    "choice": "restored",
+    "final": "A protein that binds to particular DNA sequences and helps increase or decrease transcription.",
+    "dictionary": "SCI-1076",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "rna-interference",
+    "course": "alevel-biology",
+    "term": "RNA interference",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
+        "after": "A process where small RNAs reduce expression of matching genes."
+      }
+    ],
+    "choice": "restored",
+    "final": "Small RNA molecules reduce the amount of protein made using a particular messenger RNA.",
+    "dictionary": "SCI-1075",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "genetic-counselling",
+    "course": "alevel-biology",
+    "term": "Genetic counselling",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Support that helps people understand inherited risks, genetic test results and possible next choices.",
+        "after": "Helping people understand inherited conditions, testing options and possible outcomes."
+      }
+    ],
+    "choice": "restored",
+    "final": "Support that helps people understand inherited risks, genetic test results and possible next choices.",
+    "dictionary": "SCI-1324",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "precision",
+    "course": "alevel-biology",
+    "term": "Precision",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How closely repeated measurements agree with one another under the stated conditions.",
+        "after": "How close repeated results are to each other."
+      }
+    ],
+    "choice": "kept",
+    "final": "How close repeated results are to each other.",
+    "dictionary": "SCI-0698",
+    "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "measurement-uncertainty",
+    "course": "alevel-biology",
+    "term": "Measurement uncertainty",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An interval around a measured value within which the true value is expected to lie at a stated level of confidence.",
+        "after": "The interval within which the true value can be expected to lie, with a given level of confidence or probability."
+      }
+    ],
+    "choice": "kept",
+    "final": "The interval within which the true value can be expected to lie, with a given level of confidence or probability.",
+    "dictionary": "SCI-1195",
+    "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+    "reason": "The current definition is AQA’s exact AS/A-level science vocabulary wording and includes the stated confidence or probability."
+  },
+  {
+    "id": "percentage-uncertainty",
+    "course": "alevel-biology",
+    "term": "Percentage uncertainty",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The size of the uncertainty expressed as a percentage of the measured value.",
+        "after": "Absolute uncertainty divided by the measured value, multiplied by 100%."
+      }
+    ],
+    "choice": "kept",
+    "final": "Absolute uncertainty divided by the measured value, multiplied by 100%.",
+    "dictionary": "SCI-0649",
+    "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "systematic-error",
+    "course": "alevel-biology",
+    "term": "Systematic error",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An error that shifts readings in a consistent direction.",
+        "after": "Readings differ from the true value by a consistent amount each time a measurement is made."
+      }
+    ],
+    "choice": "kept",
+    "final": "Readings differ from the true value by a consistent amount each time a measurement is made.",
+    "dictionary": "SCI-1174",
+    "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "anomaly",
+    "course": "alevel-biology",
+    "term": "Anomaly",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A result that stands out from the other results or from the pattern they show.",
+        "after": "A value that appears inconsistent with the rest of a data set and should be investigated."
+      }
+    ],
+    "choice": "kept",
+    "final": "A value that appears inconsistent with the rest of a data set and should be investigated.",
+    "dictionary": "SCI-0051",
+    "source": "https://www.aqa.org.uk/resources/science/as-and-a-level/teach/subject-specific-vocabulary",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "confounding-variable",
+    "course": "alevel-biology",
+    "term": "Confounding variable",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A factor linked to both the groups being compared and the outcome, which can make their effects hard to separate.",
+        "after": "A factor linked to both the exposure and outcome that can distort an observed association."
+      }
+    ],
+    "choice": "kept",
+    "final": "A factor linked to both the exposure and outcome that can distort an observed association.",
+    "dictionary": "SCI-0198",
+    "source": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "absorbance",
+    "course": "alevel-biology",
+    "term": "Absorbance",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A number that rises as less light passes through a sample, compared with a reference reading.",
+        "after": "A logarithmic measure of how much light a sample prevents from passing through."
+      }
+    ],
+    "choice": "restored",
+    "final": "A number that rises as less light passes through a sample, compared with a reference reading.",
+    "dictionary": "SCI-1325",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+    "reason": "The earlier wording explains the relationship to transmitted light and the reference reading; the logarithmic property remains as help and a note."
+  },
+  {
+    "id": "proportional",
+    "course": "alevel-biology",
+    "term": "Directly proportional",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two quantities change by the same factor, so their ratio stays constant.",
+        "after": "Describes quantities that change in a fixed ratio."
+      }
+    ],
+    "choice": "restored",
+    "final": "Two quantities change by the same factor, so their ratio stays constant.",
+    "dictionary": "SCI-1326",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "proportion",
+    "course": "alevel-biology",
+    "term": "Proportion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The share of a whole made up by one part. Divide the part by the total.",
+        "after": "The amount of something considered relative to the whole."
+      }
+    ],
+    "choice": "restored",
+    "final": "The share of a whole made up by one part. Divide the part by the total.",
+    "dictionary": "SCI-1327",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "significant-figures",
+    "course": "alevel-biology",
+    "term": "Significant figures",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The digits that show how far a number is given or rounded. Count from the first non-zero digit.",
+        "after": "Digits used to express a measured or calculated value at a justified level of detail."
+      }
+    ],
+    "choice": "restored",
+    "final": "The digits that show how far a number is given or rounded. Count from the first non-zero digit.",
+    "dictionary": "SCI-1328",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The earlier wording gives the counting rule directly and the numerical example remains."
+  },
+  {
+    "id": "confidence-interval",
+    "course": "alevel-biology",
+    "term": "Confidence interval",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A range calculated from sample data to estimate a population value, such as a mean.",
+        "after": "A range calculated by a method that captures the true population value at a stated long-run rate."
+      }
+    ],
+    "choice": "kept",
+    "final": "A range calculated by a method that captures the true population value at a stated long-run rate.",
+    "dictionary": "SCI-0196",
+    "source": "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction",
+    "reason": "The current wording identifies the confidence level as a property of the interval-generating method, avoiding a misleading interpretation."
+  },
+  {
+    "id": "error-bars",
+    "course": "alevel-biology",
+    "term": "Error bars",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Lines extending from plotted values to show spread or uncertainty.",
+        "after": "A mark on a graph indicating the uncertainty or variability associated with a plotted value."
+      }
+    ],
+    "choice": "restored",
+    "final": "Lines extending from plotted values to show spread or uncertainty.",
+    "dictionary": "SCI-1329",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "null-hypothesis",
+    "course": "alevel-biology",
+    "term": "Null hypothesis",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The starting claim tested against the data. It often says there is no difference or association in the wider population.",
+        "after": "A starting claim that there is no difference, association or effect of the specified kind."
+      }
+    ],
+    "choice": "kept",
+    "final": "A starting claim that there is no difference, association or effect of the specified kind.",
+    "dictionary": "SCI-0603",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "correlation",
+    "course": "alevel-biology",
+    "term": "Correlation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A pattern where higher values of one variable tend to go with higher or lower values of another.",
+        "after": "A relationship where two measured variables change together; it does not by itself prove cause."
+      }
+    ],
+    "choice": "restored",
+    "final": "A pattern where higher values of one variable tend to go with higher or lower values of another.",
+    "dictionary": "SCI-1330",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The earlier course wording is more direct while retaining the relevant meaning; any additional useful point is kept in help or a note."
+  },
+  {
+    "id": "correlation-coefficient",
+    "course": "alevel-biology",
+    "term": "Correlation coefficient",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A number from −1 to +1 summarising the direction and strength of an association between two measured variables.",
+        "after": "A number from −1 to +1 that shows the direction and strength of a correlation between two variables."
+      }
+    ],
+    "choice": "kept",
+    "final": "A number from −1 to +1 that shows the direction and strength of a correlation between two variables.",
+    "dictionary": "SCI-0220",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/mathematical-requirements-and-exemplifications",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "evaluate",
+    "course": "alevel-biology",
+    "term": "Evaluate",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Make a judgement based on evidence.",
+        "after": "Judge how strong something is by considering evidence, strengths and limitations."
+      }
+    ],
+    "choice": "restored",
+    "final": "Make a judgement based on evidence.",
+    "dictionary": "SCI-1331",
+    "source": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology",
+    "reason": "The earlier wording is closer to AQA’s command-word definition “Judge from available evidence.”"
+  },
+  {
+    "id": "explain",
+    "course": "alevel-biology",
+    "term": "Explain",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Give a reason for what happens or show how it happens.",
+        "after": "Use scientific ideas to give reasons for what happens."
+      }
+    ],
+    "choice": "kept",
+    "final": "Use scientific ideas to give reasons for what happens.",
+    "dictionary": "SCI-0344",
+    "source": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "compare",
+    "course": "alevel-biology",
+    "term": "Compare",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Identify relevant similarities, differences or both, depending on what the question asks.",
+        "after": "Identify similarities and/or differences."
+      }
+    ],
+    "choice": "kept",
+    "final": "Identify similarities and/or differences.",
+    "dictionary": "SCI-1187",
+    "source": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology",
+    "reason": "The current definition is AQA’s exact Biology command-word wording, allowing similarities and/or differences."
+  },
+  {
+    "id": "allele-frequency",
+    "course": "alevel-biology",
+    "term": "Allele frequency",
+    "comparisons": [
+      {
+        "pullRequest": "1423",
+        "replaced": "The fraction of a gene’s copies in a population that are a particular version.",
+        "after": "The proportion of all copies of a gene in a population represented by a particular allele."
+      }
+    ],
+    "choice": "restored",
+    "final": "The fraction of a gene’s copies in a population that are a particular version.",
+    "dictionary": "SCI-1078",
+    "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+    "reason": "The earlier wording explains the fraction of gene copies represented by one version; the 30-out-of-100 example remains."
+  }
+]

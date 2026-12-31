@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 // Check the real keys and explanations, including duplicated mixed-practice items.
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 const questions = source.split('\n').map(line => line.trim()).filter(line => line.startsWith('{"t":')).map(line => JSON.parse(line.replace(/,$/, '')));
 const all = text => questions.filter(q => q.q === text);
 const one = text => { const found = all(text); assert.equal(found.length, 1, text); return found[0]; };

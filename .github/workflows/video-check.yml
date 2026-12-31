@@ -1,0 +1,30 @@
+name: Video check
+
+# On the 1st of each month, and when run by hand: asks YouTube whether every video linked from the site is still
+# available. See .github/site-health/README.md.
+on:
+  schedule:
+    - cron: '23 6 1 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/site-health/videos.mjs'
+      - '.github/site-health/report.mjs'
+      - '.github/workflows/video-check.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  videos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/site-health/videos.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.event_name != 'pull_request' && github.token || '' }}

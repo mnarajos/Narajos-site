@@ -12,7 +12,7 @@ try {
   await page.goto(base+'/alevel/#catchup-a7-sexlink');
   await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).press('Enter');
   while(await host.getByRole('button',{name:'Next step'}).count()) await host.getByRole('button',{name:'Next step'}).press('Enter');
-  await host.getByRole('button',{name:'Try with support'}).press('Enter');
+  await host.getByRole('button',{name:'Go to the questions'}).press('Enter');
   await host.getByRole('textbox').fill('0.5');
   await page.goto(base+'/alevel/#catchup-a7-pedigree');
   await host.getByRole('heading',{name:'Key idea'}).waitFor();
@@ -20,7 +20,7 @@ try {
   await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).press('Enter');
   while(await host.getByRole('button',{name:'Next step'}).count()) await host.getByRole('button',{name:'Next step'}).press('Enter');
   assert.match(await host.innerText(),/Try another/);
-  await host.getByRole('button',{name:'Try with support'}).press('Enter');
+  await host.getByRole('button',{name:'Go to the questions'}).press('Enter');
   await host.getByRole('img',{name:/unshaded square and an unshaded circle/}).waitFor();
   await host.getByRole('radio',{name:'Two unaffected parents have an affected daughter'}).check();
   await host.getByRole('button',{name:'Check',exact:true}).press('Enter');
