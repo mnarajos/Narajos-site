@@ -171,10 +171,10 @@ W("f170-kidney-protein-evidence", "f170", 2, "2.1.2", "2.1.2.kidney", "stretch",
 
 /* ---------- F170 2.1.2 airways ---------- */
 C("f170-expiration-volume", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
- "During expiration at rest, what happens to the volume and the pressure in the chest?",
+ "As quiet expiration begins, how do lung volume and air pressure in the alveoli change?",
  "Volume decreases and pressure increases",
  [["Volume increases and pressure decreases", "That happens during inspiration."], ["Volume and pressure both increase", "Volume and pressure change in opposite directions."], ["Volume and pressure both decrease", "A smaller volume gives a higher pressure."]],
- "The muscles relax, so the volume of the chest decreases and the pressure inside rises above the pressure outside.", "When the diaphragm and intercostal muscles relax, the chest gets smaller. The pressure inside rises, so air moves out.",
+ "As the breathing muscles relax, the lungs recoil. Air pressure in the alveoli rises above atmospheric pressure.", "The decrease in lung volume raises alveolar air pressure, causing air to flow out.",
  "Air moves from higher pressure to lower pressure.", "What happens to the pressure of a gas when its volume gets smaller?");
 W("f170-inspiration-sequence", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
  "Describe how air is moved into the lungs during inspiration.",
@@ -182,7 +182,7 @@ W("f170-inspiration-sequence", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
   ["The volume of the chest increases, so the pressure inside decreases.", ["volume up, pressure down"], ["the chest gets bigger (with no pressure)"]],
   ["Air moves in because the pressure outside is higher than the pressure in the lungs.", ["air moves down the pressure gradient", "from higher to lower pressure"], ["air is sucked in"]]],
  "The diaphragm contracts and flattens, and the intercostal muscles contract and move the rib cage up and out. The volume of the chest increases, so the pressure inside falls below the pressure outside, and air moves in.",
- "Give the muscles, then volume, then pressure, then air movement.", "The lungs have no muscle of their own; they follow the chest wall.", "Which muscles contract, and what happens to the volume?");
+ "Give the muscles, then volume, then pressure, then air movement.", "The diaphragm and external intercostal muscles expand the chest. The lungs expand with it.", "Which muscles contract, and what happens to the volume?");
 W("f170-diaphragm-paralysis-case", "f170", 2, "2.1.2", "2.1.2.airways", "stretch",
  "An injury stops impulses reaching one half of the diaphragm, so that half cannot contract. The intercostal muscles still work.\n\nExplain the effect on breathing in, and explain why the person becomes breathless during exercise but not at rest.",
  [["The chest volume increases less during inspiration, so the pressure falls less.", ["smaller increase in volume", "smaller pressure difference"], ["they cannot breathe"]],

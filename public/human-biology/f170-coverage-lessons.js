@@ -223,8 +223,8 @@
           [["Its concentration is higher in the blood.", "Oxygen would then diffuse out of the blood."], ["The alveolus contracts and pushes it out.", "Alveoli do not contract. Oxygen moves by diffusion."], ["The red blood cells pull it through the wall.", "Red blood cells carry oxygen after it has diffused into the blood."]],
           "Oxygen diffuses from a higher concentration to a lower concentration, so it moves from the alveolus into the blood.", "In which direction do substances diffuse?"],
         ["i", "breathing", "Inspiration and expiration", [
-          "Inspiration is breathing in. The diaphragm contracts and flattens. The intercostal muscles between the ribs contract and move the rib cage up and out. The volume of the chest increases, so the pressure inside falls below the pressure outside, and air moves in.",
-          "Expiration is breathing out. At rest, these muscles relax. The volume of the chest decreases, the pressure inside rises, and air moves out."]],
+          "Inspiration is breathing in. The diaphragm contracts and flattens. The external intercostal muscles lift the ribs up and out. As the chest and lungs expand, air pressure in the alveoli falls below atmospheric pressure and air flows in.",
+          "Expiration is breathing out. At rest, these muscles relax. The lungs recoil and their volume decreases. Air pressure in the alveoli rises above atmospheric pressure, so air flows out through the airways."]],
         ["c", "diaphragm", "What happens to the diaphragm during inspiration?", "It contracts and flattens.",
           [["It relaxes and domes upwards.", "That happens during expiration."], ["It contracts and domes upwards.", "A contracting diaphragm flattens."], ["It relaxes and flattens.", "The diaphragm flattens because it contracts."]],
           "A contracting diaphragm flattens, which increases the volume of the chest.", "Does contracting raise or lower the diaphragm?"],

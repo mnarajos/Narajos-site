@@ -229,6 +229,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-monocyte-film":{"frame":["The visible feature is …","After entering tissue it can …"],"hints":["Look at the outline of the nucleus.","Which tissue cell can a monocyte develop into?"]},
  "lp-f170-tem-folds":{"frame":["I identify it as …","Inside its outline I can see …"],"hints":["Find the long oval near the lower centre.","Which internal feature distinguishes it from other oval structures?"]},
  "lp-f170-nucleolus-rough-link":{"frame": ["The nucleolus assembles …", "They leave the nucleus through …", "On the rough ER, they …"], "hints": ["What does the nucleolus make?", "How does it leave the nucleus, and where does it go?"]},
+ "lp-f170-airway-return":{"frame":["Carbon dioxide crosses … by …","As air moves out, it passes through …"],"hints":["Which space is next to the capillary?","Trace the branches from smallest to largest."]},
  "lp-f170-stairs-breathing":{"frame": ["Her muscle cells …", "Her blood contains more …", "Receptors detect this, and the medulla …"], "hints": ["Start with her muscles.", "Which gas increases in the blood? What detects it?"]},
  "lp-f171-snake-bite":{"frame": ["(a) The antibodies bind to …", "This stops the toxin from …", "(b) Each antibody can only …", "The venom has …, so …"], "hints": ["Use the word ‘bind’.", "Can one binding site fit toxins with different shapes?"]},
  "lp-f171-low-but-steady":{"frame": ["At each visit, Sam is …, so …", "A low percentile …"], "hints": ["Compare his three percentiles.", "Are all small children ill?"]},
