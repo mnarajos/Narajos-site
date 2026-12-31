@@ -121,7 +121,12 @@ export const gcseLearnPhotos = {
   ],
   "b3-plantdefence": [
     {after: 1, id: "gorse-spines-close", title: "Gorse spines",
-      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."}
+      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."},
+    {after: 1, id: "mimosa-stem-hairs-magnified", title: "Hairs on a stem",
+      note: "Fine hairs cover this Mimosa stem, seen magnified. Hairs can deter animals from feeding on a plant."},
+    {after: 1, animation: "own-mimosa-leaves-folding-when-touched"},
+    {after: 1, id: "mimosa-leaflet-bases-magnified", title: "Where the leaf folds",
+      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."}
   ],
   "b7-foodsecurity": [
     {after: 0, id: "barley-ears-in-field", title: "A barley field",

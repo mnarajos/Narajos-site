@@ -326,6 +326,7 @@ window.KeystoneGcseFlashRules={
  ],
  TWINS:[
   ["mitosis", "meiosis"],
+  ["atherosclerosis", "arteriosclerosis"],
  ],
  FHINT_AUTO:[
  ],
