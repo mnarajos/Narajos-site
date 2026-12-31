@@ -6,6 +6,10 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f171-hearing-study-design":[
+ [["Use a retrospective cohort: start with workers grouped by past noise exposure, then check their hearing outcomes."],["Case-control because the records are old. What determined entry to each group?"]],
+ [["For each exposure group, divide new cases by the number initially at risk in that group, then compare the risks or percentages."],["Compare how many cases each group had. One group may have started with more workers."]],
+ [["Differences in ear protection could change how much noise reached the ear.","If workers with hearing loss left before follow-up, their cases could be missed. Accept another limitation linked to its effect."],["The study could be biased. Explain how that could affect this comparison."]]],
 "f170-phage-entry-evidence":[
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
