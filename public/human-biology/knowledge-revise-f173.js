@@ -16,6 +16,8 @@
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.3.2.gcms#") ? {catchup: "3.3.2.gcms"} : {}),
+    ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
     ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
     ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
@@ -141,7 +143,7 @@
     explain: "Fixing preserves the tissue, thin sections let light through, and stains add contrast.",
     misconception: "Staining before sectioning would not let stain reach every cell evenly.",
     hintCue: "What must happen before the tissue can be cut cleanly?" });
-  S("a2-fbc", "2.3", "apply", "produce", "f173/a2#preparing", "C:M R:H A:M S:M",
+  S("a2-fbc", "2.3", "apply", "produce", "f173/2.3.haematology#counts", "C:M R:H A:M S:M",
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
@@ -204,13 +206,13 @@
     explain: "Compare the references with each other as well as with the sample. A solvent that separates these two references could help distinguish them.",
     misconception: "Counting visible spots can underestimate the number of substances present.",
     hintCue: "Where would each dye appear if both were in the sample?" });
-  S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",
+  S("a3-ms", "3.3.2", "apply", "produce", "f173/3.3.2.gcms#identify", "C:H R:H A:H S:M",
     "Why is gas chromatography often followed by mass spectrometry when testing a blood sample for a drug?",
     [["The mass spectrometer helps identify each separated substance", ""],
      ["The mass spectrometer separates the mixture first", "Chromatography separates; the mass spectrometer identifies."],
-     ["Mass spectrometry counts blood cells", "It measures masses of molecules, not cells."],
+     ["Mass spectrometry counts blood cells", "It detects ions by mass-to-charge ratio."],
      ["Gas chromatography cannot separate mixtures", "Separation is what gas chromatography does."]],
-    "Chromatography separates the substances; mass spectrometry then identifies each one by its mass.", "Which method separates and which identifies?");
+    "The column separates components. A mass spectrum can then be compared with reference spectra to support identification.", "Which method separates and which identifies?");
   X("a3-written", "3.4", "stretch", "transfer", "f173/a3#separation", "C:H R:M A:H S:H", {
     type: "written", stem: "A forensic scientist compares DNA from a crime scene with DNA from a suspect using gel electrophoresis. Explain how the fragments are separated and why a matching pattern does not on its own prove guilt.",
     markPoints: ["An electric field moves the DNA fragments through the gel.", "Smaller fragments move further, so fragments separate by size into bands.", "A match shows the DNA could have come from the suspect, but other evidence is needed to show how it got there."],
@@ -589,10 +591,82 @@
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
+  X("haem-range", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A laboratory reports haemoglobin of 109 g/L. The applicable reference range is 120–160 g/L. Calculate how far the result falls below the lower limit, in g/L.",
+    correct: 11,
+    tolerance: 0.001,
+    answerUnit: "g/L",
+    model: "11 g/L.",
+    explain: "Use the lower limit: 120 − 109 = 11 g/L.",
+    misconception: "Subtracting from 160 uses the upper limit rather than the boundary crossed.",
+    hintCue: "Which end of the range is nearest to the result?"
+  });
+  X("haem-film", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the central cell with the surrounding round cells in this blood film. Use one visible feature to support identifying the central cell as a white blood cell.",
+    figure: {"src": "/assets/micrographs/hb-wbc-neutrophil.webp", "width": 300, "height": 300, "alt": "The central cell contains a dark structure with connected lobes. Surrounding round cells have pale centres.", "credit": "Echinaceapallida", "source": "https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "adaptation": "Cropped to one cell, resized and converted to WebP; no colour or brightness change."},
+    markPoints: ["The central cell contains a dark, lobed structure consistent with a stained nucleus.", "The surrounding mature red cells show no such nucleus, supporting the distinction."],
+    markNotes: [{"accept": ["several connected dark lobes within the central cell"], "notEnough": ["saying only that it is purple"]}, {"accept": ["the round red cells have pale centres without a dark nucleus"], "notEnough": ["claiming the pale centres are nuclei"]}],
+    model: "The central cell has a dark, lobed nucleus. The surrounding round cells lack a visible nucleus. That contrast supports a white blood cell among mature red cells.",
+    explain: "Connect the location and shape of the stained structure to the identification.",
+    misconception: "The colour of the surrounding background is not a cell feature.",
+    hintCue: "Compare what is visible inside each cell."
+  });
+  X("haem-method", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A doctor asks whether the platelet count is low and whether red cells are unusually shaped. Justify using both a full blood count and a stained blood film.",
+    markPoints: ["The full blood count gives a platelet count per volume for comparison with a reference range.", "The film shows individual red-cell shapes, which a count alone cannot establish."],
+    markNotes: [{"accept": ["quantitative platelet result"], "notEnough": ["stating only that blood is tested"]}, {"accept": ["microscopic examination reveals morphology"], "notEnough": ["assuming a low count identifies the cells’ shape"]}],
+    model: "Use the count to compare platelets with the laboratory range. Examine the film to see individual red cells and assess their shape.",
+    explain: "Choose the measurement that answers each question.",
+    misconception: "The number of cells in one pictured field is not a platelet count per litre.",
+    hintCue: "Which question needs numbers and which needs an image?"
+  });
+  X("haem-iron", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient has low haemoglobin and low ferritin. Explain what each finding contributes to an assessment of iron deficiency anaemia.",
+    markPoints: ["Low haemoglobin relative to the applicable range supports anaemia.", "Low ferritin supports depleted iron stores and helps explain the anaemia."],
+    markNotes: [{"accept": ["reduced haemoglobin concentration"], "notEnough": ["assuming haemoglobin measures iron stores directly"]}, {"accept": ["supports iron deficiency as a cause"], "notEnough": ["claiming low ferritin establishes the reason the iron was lost"]}],
+    model: "Haemoglobin indicates whether anaemia is present. Ferritin adds evidence about iron stores. Together the results support iron deficiency anaemia, though they do not explain why stores are low.",
+    explain: "Separate evidence about the condition from evidence about its cause.",
+    misconception: "Low haemoglobin alone does not identify iron deficiency.",
+    hintCue: "Which result describes iron stores?"
+  });
+  X("haem-group", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Red cells clump with both anti-A and anti-B reagents. What is their ABO group?",
+    accepted: ["AB", "group AB", "blood group AB", "type AB"],
+    model: "Group AB.",
+    explain: "Each reagent clumps cells carrying its matching antigen, so both A and B antigens are present.",
+    misconception: "Group O cells lack both antigens and would not clump with either reagent.",
+    hintCue: "Which two antigens were detected?"
+  });
+  X("haem-compatibility", "2.3", "apply", "transfer", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A group B patient has anti-A antibodies. Explain why transfusing group A red cells could harm this patient.",
+    markPoints: ["Anti-A in the recipient can bind to A antigens on the donor red cells.", "This can cause clumping and destruction of the transfused red cells."],
+    markNotes: [{"accept": ["recipient antibodies recognise donor A antigens"], "notEnough": ["reversing the source of the antibody and antigen"]}, {"accept": ["agglutination or haemolysis can cause a transfusion reaction"], "notEnough": ["saying only that the groups differ"]}],
+    model: "The recipient’s anti-A can bind to A antigens on the donated cells. They may clump and be destroyed, causing a transfusion reaction.",
+    explain: "Track which blood supplies the antibodies and which supplies their target.",
+    misconception: "ABO group alone does not cover every clinical compatibility check.",
+    hintCue: "Where are the A antigens in this scenario?"
+  });
+  X("haem-high-count", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A white cell count is above the laboratory reference range. Assess the conclusion that the patient definitely has an infection.",
+    markPoints: ["The count is compatible with infection but is not specific to it.", "Additional findings such as symptoms, examination or further investigations are needed to assess the cause."],
+    markNotes: [{"accept": ["other causes can increase white cell count"], "notEnough": ["treating above-range as a diagnosis"]}, {"accept": ["a blood film or other appropriate evidence can inform further assessment"], "notEnough": ["repeating the diagnostic claim without further evidence"]}],
+    model: "An infection could raise the count. The result measures the number of cells, not what made it rise. Other findings are needed to interpret it.",
+    explain: "State the observation before interpreting possible causes.",
+    misconception: "One result outside a range cannot identify a unique disease.",
+    hintCue: "What did the laboratory actually measure?"
+  });
+
   S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
     "A patient has anaemia. Why is the iron level in the blood measured?",
-    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
-    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+    [["To investigate whether iron deficiency could be contributing", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. Iron studies help assess whether iron deficiency is contributing; serum iron alone does not establish the cause.", "What might the anaemia be caused by?");
   S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
@@ -613,6 +687,78 @@
     "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
     [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
     "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+  X("gcms-retention", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "What term means the time between injecting a sample and detecting a particular chromatographic peak?",
+    accepted: ["retention time", "the retention time"],
+    model: "Retention time.",
+    explain: "Read along the time axis to the peak. Peak area measures a different property.",
+    misconception: "The time of the final peak is not the retention time for every component.",
+    hintCue: "Give the name of the interval for one component."
+  });
+  X("gcms-phase", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A dissolved compound decomposes before it can be vaporised. Compare GC and LC for separating it intact.",
+    markPoints: ["GC requires the compound to enter the gas phase without breaking down.", "LC carries the dissolved compound through the column with a liquid and is therefore the better fit here."],
+    markNotes: [{"accept": ["decomposition would change what is analysed by GC"], "notEnough": ["saying GC cannot analyse any liquid sample"]}, {"accept": ["a liquid mobile phase avoids the need to vaporise the compound"], "notEnough": ["saying only that LC is more accurate"]}],
+    model: "GC would risk measuring breakdown products. LC can separate the dissolved compound without first turning it into a gas.",
+    explain: "Select the method from the sample property that matters.",
+    misconception: "The original sample being liquid does not by itself rule out GC.",
+    hintCue: "What must happen before a compound can travel in a carrier gas?"
+  });
+  X("gcms-coelute", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two reference compounds have the same retention time but different mass spectra. An unknown has that retention time. Explain what additional comparison would help distinguish the references.",
+    markPoints: ["Compare the unknown spectrum with both reference spectra.", "Use the pattern of m/z peaks and relative intensities because retention time alone fits both."],
+    markNotes: [{"accept": ["compare the whole ion pattern with both candidates"], "notEnough": ["matching only one ion common to both"]}, {"accept": ["matching characteristic peaks can favour one candidate"], "notEnough": ["assuming the shared retention time settles identity"]}],
+    model: "Compare the positions and relative intensities of the unknown’s spectral peaks with both references. Their shared retention time cannot distinguish them.",
+    explain: "Seek evidence that differs between the two candidates.",
+    misconception: "Repeating the same retention-time comparison does not resolve the ambiguity.",
+    hintCue: "Which measurement differs between the references?"
+  });
+  X("gcms-trace", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The trace shows a sample run. Reference P peaks at 2 minutes and reference Q at 4 minutes under the same conditions. The spectrum at the later sample peak differs from Q. Assess the identification of that peak as Q.",
+    figure: {src: "/human-biology/f173-gcms-sample-trace.svg", width: 340, height: 182, alt: "Detector signal against time in minutes. A small peak is centred at 2 minutes and a taller peak at 4 minutes."},
+    markPoints: ["Its retention time agrees with Q.", "The spectrum disagrees, so the two observations do not jointly support a confident identification."],
+    markNotes: [{"accept": ["the later peak is at about four minutes"], "notEnough": ["identifying Q from peak height"]}, {"accept": ["check other reference spectra or for overlapping components"], "notEnough": ["ignoring the conflicting spectrum"]}],
+    model: "The later peak lies at 4 minutes, which fits Q. The mismatch in the mass spectrum weakens that identification; another compound might leave the column at the same time.",
+    explain: "Use the trace and the spectral evidence together.",
+    misconception: "A retention-time match alone does not prove identity.",
+    hintCue: "Which piece of evidence supports Q and which weakens it?"
+  });
+  X("gcms-overlap", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A broad chromatographic peak contains ions characteristic of two different references. Explain how incomplete separation could produce this result.",
+    markPoints: ["Two components can leave the column at similar times.", "Their ions can contribute to the spectrum measured over the same interval."],
+    markNotes: [{"accept": ["two substances reach the detector together"], "notEnough": ["assuming a broad peak always means two compounds"]}, {"accept": ["both ion patterns may be represented"], "notEnough": ["assuming every detected ion must come from a single compound"]}],
+    model: "If two substances emerge together, their detector signals can overlap. The recorded spectrum may include contributions from both.",
+    explain: "A peak is a measured signal; it need not represent a pure substance.",
+    misconception: "A second set of ions is a reason to investigate overlap, not proof by itself.",
+    hintCue: "What would the detector receive if two components emerged together?"
+  });
+  X("gcms-area", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "For the same compound, 2 mg/L gives a peak area of 50 units and 6 mg/L gives 150 units. A sample gives 125 units. Calculate its concentration in mg/L using the straight calibration line.",
+    correct: 5,
+    tolerance: 0.001,
+    answerUnit: "mg/L",
+    model: "5 mg/L.",
+    explain: "The increase of 100 area units corresponds to 4 mg/L. The sample is 75 units above the lower standard, so add 3 mg/L to 2 mg/L.",
+    misconception: "Retention time identifies where a peak appears; use area here to estimate concentration.",
+    hintCue: "How far is 125 between the two standard areas?"
+  });
+  X("gcms-quantity", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compounds U and V give equal peak areas. The detector gives twice as much area for each milligram of U as for each milligram of V. Interpret the equal areas.",
+    markPoints: ["The detector responds more strongly to U per milligram.", "Equal areas therefore require less U than V: half as much U under the stated response."],
+    markNotes: [{"accept": ["the same mass would produce a larger U signal"], "notEnough": ["assuming equal response for both"]}, {"accept": ["V is present at twice the mass of U"], "notEnough": ["equating peak area with mass without calibration"]}],
+    model: "Half as much U gives the same signal as V. Peak areas for different compounds need their own response information before amounts can be compared.",
+    explain: "Distinguish response per milligram from total detector response.",
+    misconception: "Equal areas need not represent equal masses.",
+    hintCue: "Which compound needs less mass to give the same signal?"
+  });
+
   S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
     "Which sample is most suitable for gas chromatography?",
     [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
@@ -620,7 +766,7 @@
   S("a3-lcms-order", "3.3.2", "core", "produce", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M",
     "In LC-MS, what happens first?",
     [["Chromatography separates the mixture", ""], ["The mass spectrometer sorts ions", "That happens after separation."], ["A stain is added to the column", "No stain is used."], ["The sample is spun in a centrifuge", "Centrifugation is a different technique."]],
-    "The mixture is separated first, then each substance is identified by mass.", "Which part comes first in the name?");
+    "The column separates components first. The mass spectrum then supplies evidence about identity.", "Which part comes first in the name?");
 
   // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
   S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",

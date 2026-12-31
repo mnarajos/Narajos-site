@@ -567,7 +567,7 @@
   });
   X("antenatal-access", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
     type: "written",
-    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the ICB could take with maternity providers and how it could improve access.",
+    stem: "In one area of England, travel time prevents people attending antenatal appointments. Explain one action the integrated care board (ICB) could take with maternity providers and how it could improve access.",
     markPoints: ["Arrange provision closer to the population affected or another relevant service change.", "A more manageable journey could reduce missed appointments."],
     markNotes: [{"accept": ["Commission outreach appointments in the area."], "notEnough": ["Write a new national clinical guideline."]}, {"accept": ["Shorter journeys could make appointments easier to attend."], "notEnough": ["It would improve everything."]}],
     model: "The ICB could work with providers to arrange a local clinic. A shorter journey could help more people attend the appointments offered.",
@@ -585,15 +585,15 @@
     misconception: "A recommendation is not an individual decision.",
     hintCue: "Who makes the decision about accepting the check?"
   });
-  X("antenatal-law", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
+  X("antenatal-roles", "2.5", "core", "produce", "f175/2.5.regulators#nice", "C:M R:M A:M S:L", {
     type: "written",
-    stem: "A student says the NICE antenatal guideline created England’s integrated care boards. Explain how legislation and clinical guidance have different roles here.",
-    markPoints: ["Legislation established the legal framework for ICBs.", "Clinical guidance sets out evidence-based recommendations for care."],
-    markNotes: [{"accept": ["The Health and Care Act 2022 provided for ICBs."], "notEnough": ["The guidance created local boards."]}, {"accept": ["NICE guidance helps staff decide which checks to offer."], "notEnough": ["NICE pays maternity providers directly."]}],
-    model: "Legislation provides the legal basis for ICBs. NICE guidance gives recommendations that maternity teams use when discussing and delivering care.",
-    explain: "Distinguish the legal basis of an organisation from clinical recommendations.",
-    misconception: "The organisation writing a guideline does not thereby create local NHS bodies.",
-    hintCue: "Which source establishes the organisation?"
+    stem: "Describe one role of NICE and one role of an integrated care board (ICB) in antenatal care.",
+    markPoints: ["NICE publishes guidance, based on evidence, about the care to offer.", "An ICB plans and pays for local NHS maternity services."],
+    markNotes: [{"accept": ["NICE makes national recommendations for antenatal care."], "notEnough": ["NICE carries out the checks."]}, {"accept": ["The ICB decides how local maternity services are provided, or monitors their quality."], "notEnough": ["The ICB writes the national guideline."]}],
+    model: "NICE publishes evidence-based guidance about antenatal care. An integrated care board plans and pays for maternity services in its local area.",
+    explain: "NICE gives national guidance. An integrated care board arranges local services.",
+    misconception: "NICE and integrated care boards do different jobs: guidance and local planning.",
+    hintCue: "Which one is national, and which one is local?"
   });
   X("antenatal-offer-rate", "2.5", "apply", "transfer", "f175/2.5.regulators#icb", "C:M R:M A:M S:M", {
     type: "number",
@@ -631,13 +631,13 @@
     stem: "A local service commissions more antenatal appointments. A patient assumes this determines which check they personally need. Explain who plans the service and how the individual decision is made.",
     markPoints: ["The ICB plans or commissions local capacity with providers.", "The clinical team and patient discuss the relevant guidance, individual circumstances and preferences."],
     markNotes: [{"accept": ["The board arranges services for the local population."], "notEnough": ["NICE books individual appointments."]}, {"accept": ["An individual decision uses clinical judgement and informed choice."], "notEnough": ["Having a funded appointment establishes consent."]}],
-    model: "The ICB helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
+    model: "The integrated care board (ICB) helps arrange capacity for the local population. The patient and care team consider guidance and individual circumstances when deciding about a particular check.",
     explain: "Decisions about local capacity and individual care answer different questions.",
     misconception: "Funding a service does not decide what every patient needs.",
     hintCue: "Who knows the individual patient’s circumstances?"
   });
   S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
-    "What does an integrated care board do for maternity care?",
+    "What does an integrated care board (ICB) do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
     "ICBs arrange NHS services for their area.", "Is its role local or national?");
   X("roles-gp", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
