@@ -105,7 +105,7 @@
     model: "A fall is expected from morning to afternoon even without treatment. Compare readings collected at matching times at the two stages. That reduces this source of variation.",
     explain: "Pairing the person controls differences between people. Matching the time addresses variation within that person.", misconception: "A lower second result alone cannot isolate a treatment effect.", hintCue: "What changed alongside treatment?" });
   X("reference-trend", "1.3", "apply", "transfer", "f173/1.3#groups", "C:M R:M A:M S:M", {
-    catchup: "1.3", type: "written", stem: "A person's marker rises from 18 to 29 units/L under comparable conditions. Both results lie within the fictional reference interval of 15–32 units/L. What can you conclude about the change?",
+    catchup: "1.3", type: "written", stem: "A person's marker rises from 18 to 29 units/L under comparable conditions. Both results lie within the fictional reference interval of 15–32 units/L. Interpret the change in relation to the reference interval.",
     markPoints: ["Both values fall within the population interval.", "The person's measured value increased, but two results cannot establish why."],
     markNotes: [{accept:["neither reading crosses a reference limit"],notEnough:["there is no change"]},{accept:["an increase of 11 units/L with uncertain cause"],notEnough:["the person definitely has a disorder"]}],
     model: "The measured value rose by 11 units/L. Both readings are typical of the reference population. Previous or repeat results could help judge whether this change is unusual for this person.",
@@ -117,7 +117,7 @@
     model: "Ask for an interval validated for an age group that includes 15-year-olds using this measurement method. The two supplied intervals do not establish typical values during adolescence.",
     explain: "Averaging two age groups assumes a pattern that the data do not show.", misconception: "An age between the two groups need not have limits halfway between theirs.", hintCue: "Does either group actually include this patient?" });
   X("reference-repeat", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
-    catchup: "1.3", type: "written", stem: "A lab measures the same stored sample five times. A student uses the spread to describe day-to-day variation in the patient. Explain the problem and identify a suitable comparison.",
+    catchup: "1.3", type: "written", stem: "A lab measures the same stored sample five times. A student uses the spread to describe day-to-day variation in the patient. Explain the problem and describe a suitable comparison.",
     markPoints: ["Repeat measurements of one sample cannot show biological changes between days.", "Collect separate samples from the same person on different days under comparable conditions."],
     markNotes: [{accept:["repeat readings assess measurement variation"],notEnough:["five is too few"]},{accept:["compare fresh samples from the same individual at matched times"],notEnough:["test the stored sample again"]}],
     model: "The stored sample represents one collection. Its repeated readings can show measurement variation. To investigate day-to-day change, compare fresh samples collected from that person under matched conditions on different days.",
