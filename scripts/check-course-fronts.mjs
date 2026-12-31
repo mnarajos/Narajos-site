@@ -11,7 +11,7 @@ let browser;
 
 const fronts=[
   {name:'GCSE',route:'/gcse/',heading:'What are we revising today?',sub:null,flashcards:'Flashcards',
-    choices:'nav[aria-label="GCSE Science subjects"]',row:['Practicals','By paper'],
+    choices:'nav[aria-label="GCSE Science subjects"]',row:['Practicals','By paper','Milestones'],
     exams:[['Bio P1','Tue 11 May'],['Chem P1','Mon 17 May'],['Phys P1','Tue 25 May'],['Bio P2','Thu 10 Jun'],['Chem P2','Tue 15 Jun'],['Phys P2','Fri 18 Jun']]},
   {name:'A-level',route:'/alevel/',heading:'What are we revising today?',sub:null,flashcards:'Flashcards',
     choices:'ul.topics',row:['Practicals','Exam Skills','By paper'],
