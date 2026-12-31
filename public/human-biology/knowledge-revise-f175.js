@@ -526,7 +526,7 @@
     "In vitro fertilisation happens outside the body.", "In vitro means in glass.");
   C("t4-inject", "4.1", "core", "f175/a4#methods", "What is injected into the oocyte in ICSI?",
     "One sperm",
-    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones are not injected into the oocyte."]],
+    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones can stimulate follicles, but they are not injected into the oocyte."]],
     "In ICSI one sperm is injected into an oocyte.", "The S in ICSI stands for this.");
   C("t4-form", "4.1", "core", "f175/a4#methods", "How are IVF and ICSI related?",
     "ICSI is a form of IVF",
@@ -538,7 +538,7 @@
     "Transfer places an embryo in the uterus.", "Where must the embryo go?");
   C("t4-after", "4.1", "core", "f175/a4#transfer", "What must happen after transfer for a pregnancy to begin?",
     "The embryo must implant",
-    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "This is not needed."]],
+    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "An oviduct blockage does not explain how a transferred embryo establishes a pregnancy."]],
     "The embryo must implant in the lining of the uterus.", "What does the embryo attach to?");
   C("t4-sequence", "4.1", "apply", "f175/a4#transfer", "Which order is correct for an IVF cycle?",
     "Collection, fertilisation, transfer",
@@ -562,6 +562,6 @@
     "In IVF and ICSI, fertilisation happens outside the body.", "Which one happens inside?");
   C("t4-hormones", "4.1", "core", "f175/a4#compare", "Why are hormones given before oocytes are collected for IVF?",
     "To help follicles to mature",
-    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "Hormones are not given for this."], ["To remove the uterus lining", "The lining is needed for implantation."]],
+    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "The hormones are used to stimulate the ovaries, not close the oviducts."], ["To remove the uterus lining", "The lining is needed for implantation."]],
     "Hormones stimulate the ovaries so that oocytes can be collected.", "Where does an oocyte grow?");
 })();

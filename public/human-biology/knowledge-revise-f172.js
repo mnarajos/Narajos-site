@@ -799,7 +799,7 @@
     "The changed immune cells recognise diseased cells, such as cancer cells.", "What does the immune system usually do?");
   C("t4-reach", "4.1", "apply", "f172/a4#worked", "A gene enters many target cells, but none of them uses it. What is the likely result?",
     "No new protein is made",
-    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "This is not what the evidence shows."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
+    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "The scenario gives no evidence that the gene entered cells that make gametes."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
     "A gene must be expressed before its protein is made.", "What does expression mean?");
   C("t4-target", "4.1", "core", "f172/a4#worked", "What are the target cells in gene therapy?",
     "The cells that the treatment aims to change",
@@ -807,15 +807,15 @@
     "The target cells are the ones the treatment aims to change.", "What is a target?");
   C("t4-vector", "4.1", "warmup", "f172/a4#vectors", "What does a vector do in gene therapy?",
     "Carries a gene into cells",
-    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "This is not part of gene therapy."]],
+    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "Blood grouping identifies blood group; it does not describe the use of a vector."]],
     "A vector carries a gene into cells.", "Think of something that carries.");
   C("t4-virus", "4.1", "core", "f172/a4#vectors", "Why are viruses useful as vectors?",
     "They naturally enter cells",
-    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses do not do this."]],
+    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses have no metabolism of their own and do not make oxygen."]],
     "Viruses naturally enter cells and deliver genetic material.", "What does a virus do when it infects?");
   C("t4-safe", "4.1", "core", "f172/a4#vectors", "Why is a virus changed before it is used as a vector?",
     "So that it does not cause disease",
-    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "The size is not the reason."], ["So that it no longer carries genes", "It must carry the gene."]],
+    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "Viruses are much smaller than cells; increasing their size is not the purpose."], ["So that it no longer carries genes", "It must carry the gene."]],
     "The virus must carry the gene without making the patient ill.", "What do viruses often cause?");
   C("t4-insitu", "4.1", "core", "f172/a4#delivery", "What happens in in situ gene therapy?",
     "The gene is put into the affected tissue",
@@ -823,7 +823,7 @@
     "In situ therapy puts the gene directly into the affected tissue.", "In situ means in its place.");
   C("t4-germ", "4.1", "core", "f172/a4#germline", "Which cells would be changed in germline editing?",
     "Eggs, sperm or embryos",
-    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "These are not germline cells."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
+    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "Mature red blood cells transport oxygen and platelets help clotting; neither is a germline cell."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
     "Germline cells can pass changes on to children.", "Which cells pass on genes?");
   C("t4-somatic", "4.1", "apply", "f172/a4#germline", "A patient's liver cells receive a new gene. What will her children inherit?",
     "None of the new gene copies",
@@ -831,15 +831,15 @@
     "Liver cells are somatic, so the change is not inherited.", "Do liver cells make gametes?");
   C("t4-ge", "4.2", "warmup", "f172/a4#engineering", "What is genetic engineering?",
     "Moving a gene into another organism",
-    [["Looking at chromosomes with a microscope", "That is a way to study chromosomes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
+    [["Looking at chromosomes with a microscope", "Microscopy can show chromosomes, but looking at them does not change an organism’s genes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
     "Genetic engineering can move a gene into another organism to make a product.", "What is moved?");
   C("t4-insulin", "4.2", "core", "f172/a4#engineering", "Why are bacteria given the human insulin gene?",
     "To make human insulin",
-    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "The insulin gene codes for insulin."]],
+    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "Some bacteria produce antibiotics, but that is not the purpose of adding this gene."]],
     "The bacteria use the gene to make human insulin, which is used as a medicine.", "What does the gene code for?");
   C("t4-compare", "4.2", "apply", "f172/a4#engineering", "Which statement describes gene therapy rather than making a product in bacteria?",
     "The patient's own cells are changed",
-    [["The bacteria are grown in a large tank", "This describes making a product."], ["The product is collected and purified", "This describes making a product."], ["The human gene is put into bacteria", "This describes making a product."]],
+    [["The bacteria are grown in a large tank", "A large tank can be used to grow bacteria for production."], ["The product is collected and purified", "Collection and purification are steps in producing a product from bacteria."], ["The human gene is put into bacteria", "Bacteria can be engineered to make a product, such as insulin."]],
     "Gene therapy changes gene activity in the patient's own cells.", "Whose cells change?");
   C("t4-cut", "4.2", "core", "f172/a4#crispr", "In CRISPR, what does the enzyme do?",
     "Cuts DNA at a chosen place",
@@ -847,11 +847,11 @@
     "An enzyme cuts the DNA at the chosen sequence.", "A tool for editing must first do this.");
   C("t4-repair", "4.2", "core", "f172/a4#crispr", "After CRISPR cuts the DNA, what can change the gene?",
     "The cell repairing the cut",
-    [["The cell losing its nucleus", "This does not happen in CRISPR."], ["The guide leaving the body", "The change happens at the cut."], ["The virus making new cells", "Viruses do not make cells."]],
+    [["The cell losing its nucleus", "The nucleus contains the cell’s DNA; losing it does not explain how the cut is changed."], ["The guide leaving the body", "The guide directs the editing enzyme; leaving the body does not explain the change."], ["The virus making new cells", "Viruses do not make cells."]],
     "The cell repairs the cut, and this can change the gene.", "What happens to a break in DNA?");
   C("t4-offtarget", "4.2", "core", "f172/a4#crispr", "What is an off-target effect?",
     "A cut at the wrong place in the DNA",
-    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "This is not about results."]],
+    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "An unrecorded result concerns documentation, not where the edit happens."]],
     "The enzyme can cut DNA at a place that was not chosen.", "Off-target means away from the target.");
   C("t4-consent", "4.2", "apply", "f172/a4#crispr", "Why does editing embryos raise ethical concerns?",
     "Future generations cannot consent",
