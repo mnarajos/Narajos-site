@@ -12,6 +12,8 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f172/2.2.2.acquired#") ? {catchup: "2.2.2.acquired"} : {}),
+    ...(source.startsWith("f172/1.3.1.evolution#") ? {catchup: "1.3.1.evolution"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -407,6 +409,118 @@
      ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
      ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
+  X("evo-new-allele", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which process can create a new allele by changing the DNA sequence?",
+    accepted: ["mutation", "a mutation", "gene mutation", "a gene mutation"],
+    model: "Mutation.",
+    explain: "A change in the DNA sequence can produce a new version of a gene.",
+    misconception: "Shuffling existing alleles can give a new combination without a new allele.",
+    hintCue: "Think about the origin of a new DNA sequence."
+  });
+  X("evo-new-pair", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The alleles A and b are both present in a parent, on different copies of a chromosome. A gamete carries A and b together on one chromosome. Explain how crossing over could account for this.",
+    markPoints: ["Homologous chromosomes exchange corresponding sections during meiosis.", "The exchange can bring existing A and b together on one chromosome."],
+    markNotes: [
+      {accept: ["Non-sister chromatids of a homologous pair can exchange matching segments."], notEnough: ["Chromosomes swap. Specify which parts exchange."]},
+      {accept: ["A segment carrying b can join the chromatid carrying A."], notEnough: ["A new allele is made. Both alleles already existed."]}
+    ],
+    model: "An exchange between the two gene positions can bring A and b together. Neither allele needs to have changed its DNA sequence.",
+    explain: "Distinguish a new pairing of alleles from a new version of either gene.",
+    misconception: "A new combination alone is not evidence of a mutation.",
+    hintCue: "Which part of each chromosome changes places?"
+  });
+  X("evo-frequency", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A sample of 60 people contains 18 copies of allele R. Each person carries two copies of the gene. Calculate the percentage of gene copies that are R.",
+    correct: 15,
+    tolerance: 0.001,
+    answerUnit: "%",
+    model: "15%",
+    explain: "There are 60 × 2 = 120 gene copies. The percentage is 18 ÷ 120 × 100% = 15%.",
+    misconception: "Dividing by 60 counts people in the denominator, but the numerator counts gene copies.",
+    hintCue: "How many copies of this gene are present altogether?"
+  });
+  X("evo-sample-count", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "One generation has 20 copies of an allele among 100 gene copies. The next has 30 among 200. Interpret the change in allele frequency.",
+    markPoints: ["The proportion falls from 20% to 15%.", "The allele is less frequent even though its copy count increases."],
+    markNotes: [
+      {accept: ["20/100 is 20%, and 30/200 is 15%."], notEnough: ["There are ten more copies. Account for the number of gene copies sampled."]},
+      {accept: ["Its share falls by five percentage points despite the larger count."], notEnough: ["The allele is more common because 30 exceeds 20."]}
+    ],
+    model: "The count increased but the total grew faster. The allele accounts for 20% of the first generation’s gene copies and 15% of the next.",
+    explain: "Compare the same quantity in each generation.",
+    misconception: "An increase in the number of copies alone does not establish an increase in frequency.",
+    hintCue: "What fraction of all copies does the allele represent each time?"
+  });
+  X("evo-selection-link", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "In a bird population, beak depth is partly inherited. During repeated droughts, deeper-beaked birds leave more surviving chicks. Explain how this could change the population over generations.",
+    markPoints: ["The surviving chicks can inherit alleles contributing to deeper beaks.", "Birds carrying those alleles contribute more offspring, so the alleles may become more frequent."],
+    markNotes: [
+      {accept: ["Offspring can inherit the variants that contribute to beak depth."], notEnough: ["Drought makes chicks develop the beaks they need."]},
+      {accept: ["More descendants carry those variants into subsequent generations."], notEnough: ["The adults survive. Link survival to offspring inheriting the variants."]}
+    ],
+    model: "The difference in reproductive success matters because offspring can inherit the alleles. Across generations these alleles may make up a larger share of the population.",
+    explain: "Connect differential reproduction to transmission.",
+    misconception: "A drought does not give every bird the allele it needs.",
+    hintCue: "Whose alleles are represented among the surviving chicks?"
+  });
+  X("evo-individual", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "After a summer outdoors, one person’s skin is darker. Explain why that observation alone is insufficient evidence of evolution.",
+    markPoints: ["The observation describes an individual’s phenotype during their lifetime.", "Evolution requires evidence of a change in population allele frequencies across generations."],
+    markNotes: [
+      {accept: ["The colour changed in one person during a single summer."], notEnough: ["The skin looks different. Explain the scale of the observation."]},
+      {accept: ["Compare inherited allele frequencies in a population across generations."], notEnough: ["Check whether the tan persists into winter. That still follows one individual."]}
+    ],
+    model: "Tanning is a change in an individual’s skin. It gives no information about the proportion of an allele passed between generations in the population.",
+    explain: "Match the claim to the level of the evidence.",
+    misconception: "A visible change need not be inherited.",
+    hintCue: "What was measured and over what timescale?"
+  });
+  X("evo-survival", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Animals carrying allele T survive a cold winter more often. No offspring have been counted. Explain what further evidence would support the claim that selection favours T.",
+    markPoints: ["Compare how many surviving offspring carriers and non-carriers contribute.", "Establish that the allele is transmitted so that higher reproductive success can increase its representation."],
+    markNotes: [
+      {accept: ["Compare surviving offspring per carrier with surviving offspring per non-carrier."], notEnough: ["Count adults after winter. Adult survival is already known."]},
+      {accept: ["Check whether offspring inherit T, connecting reproductive success to transmission."], notEnough: ["Assume all offspring of a carrier receive T."]}
+    ],
+    model: "Compare reproductive success between the groups and check transmission to offspring. Extra winter survivors might leave no more offspring than the other animals.",
+    explain: "Survival can matter through its effect on reproductive success.",
+    misconception: "Survival counts alone do not establish which alleles reach the next generation.",
+    hintCue: "Which generation is missing from the observations?"
+  });
+  X("evo-chance", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A rare allele becomes more common in a small population. Assess the claim that this proves it improves survival.",
+    markPoints: ["The frequency trend is compatible with selection but does not identify its cause.", "Chance differences in transmission are possible; compare survival or reproductive success in carriers and non-carriers."],
+    markNotes: [
+      {accept: ["A rise in frequency shows a change, but alone gives no survival comparison."], notEnough: ["An increase proves better survival."]},
+      {accept: ["Random inheritance can change frequencies, especially in a small group. Compare outcomes for carriers and non-carriers."], notEnough: ["Chance. Explain what might vary by chance."]}
+    ],
+    model: "An increase alone does not show that carriers survived better. Chance can change frequency. Comparing outcomes for carriers and non-carriers would help test the claim.",
+    explain: "Separate an observed population change from an explanation for it.",
+    misconception: "Rare alleles need not be harmful or beneficial.",
+    hintCue: "What was measured besides frequency?"
+  });
+  X("evo-environment", "1.3.1", "apply", "transfer", "f172/1.3.1.evolution#frequency", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A heritable fur colour helps mice avoid predators on dark ground. The same colour stands out on pale ground. Explain why the allele need not increase in both places.",
+    markPoints: ["Camouflage depends on the background, affecting the chance of surviving predation.", "Differences in survival can change which mice leave offspring, so the reproductive advantage may differ between habitats."],
+    markNotes: [
+      {accept: ["The same fur is harder to see on dark ground and easier to see on pale ground."], notEnough: ["It is a good allele. Specify the surroundings."]},
+      {accept: ["If predators catch more visible mice before they breed, fewer of their alleles reach the next generation."], notEnough: ["Mice change fur colour when they move. The question concerns an inherited difference."]}
+    ],
+    model: "Dark fur may help mice survive and reproduce on dark ground. If it makes them easier to spot on pale ground, the same allele may confer no advantage there.",
+    explain: "An allele’s effect on reproductive success can depend on the environment.",
+    misconception: "An allele that is favourable in one habitat need not spread everywhere.",
+    hintCue: "How would the background affect which mice reproduce?"
+  });
+
   S("a1-national-limits", "1.3.2", "apply", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M",
     "A sixth-form class compares its mean height with a national average. Which is a limit of the comparison?",
     [["Age, sex and ethnicity of the class may differ from the national group", ""],
@@ -454,6 +568,94 @@
     "A mutation changes one amino acid in an enzyme. How could this change the phenotype?",
     [["The enzyme's shape and action change", ""], ["The gene is copied into every other cell type", "A mutation is not copied into unrelated cells."], ["The cell gains an extra chromosome", "One changed amino acid does not add a chromosome."], ["The amino acid becomes a DNA base", "Amino acids are not turned into bases."]],
     "A different amino acid can change the protein's shape and how it works, which can change a characteristic.", "What decides how well an enzyme works?");
+  X("acquired-mutagen-term", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "What term describes an agent that increases the rate of mutation?",
+    accepted: ["mutagen", "a mutagen", "mutagenic agent"],
+    model: "Mutagen.",
+    explain: "A mutagen increases the chance of a change in DNA. Examples include UV radiation and some chemicals in tobacco smoke.",
+    misconception: "A mutation is the DNA change itself.",
+    hintCue: "Give the term for the agent."
+  });
+  X("acquired-lineage", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Explain why a DNA change first found in one skin cell can later appear in a patch of skin but remain absent from the person’s eggs or sperm.",
+    markPoints: ["The skin cell copies its DNA before division, passing the change to daughter cells.", "The patch can grow from that cell; skin cells do not produce gametes."],
+    markNotes: [
+      {accept: ["Copies of the altered sequence can enter daughter skin cells during mitosis."], notEnough: ["It spreads around the body. Describe transmission through cell division."]},
+      {accept: ["A patch can descend from the changed cell, whereas eggs and sperm arise from a different cell lineage."], notEnough: ["Every cell now has the change. Trace which cells descend from the original one."]}
+    ],
+    model: "Descendants of the changed cell carry copies of its DNA. They form part of the skin. Eggs and sperm come from a different cell lineage.",
+    explain: "Where a change first occurs determines which cells can inherit it.",
+    misconception: "A larger patch does not mean the DNA change spreads to unrelated cells.",
+    hintCue: "Which cells descend from the original skin cell?"
+  });
+  X("acquired-new-gamete", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A DNA change first appears in an egg and is present in the child formed from it. Explain how the child can carry the change even though neither parent shows the characteristic.",
+    markPoints: ["The egg contributes the changed DNA at fertilisation.", "The child’s cells copy it as they divide; the parent need not show an effect from a change confined to an egg."],
+    markNotes: [
+      {accept: ["The altered allele enters the fertilised egg through the egg cell."], notEnough: ["The parent must show the characteristic."]},
+      {accept: ["Subsequent divisions copy the sequence into the child’s cells; a change confined to an egg need not affect the parent’s body."], notEnough: ["The child acquired it after birth. The change was already in the egg."]}
+    ],
+    model: "The egg carried the change into the fertilised egg. It could therefore be copied throughout development even though it had no visible effect in the parent.",
+    explain: "Distinguish when a change arose from how it reached the child.",
+    misconception: "An affected parent is not required for a new change in a gamete.",
+    hintCue: "Which cell provided the child’s first copy?"
+  });
+  X("acquired-copy-error", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "No unusual exposure is recorded for a person with a newly acquired mutation. Explain one way the mutation could have arisen.",
+    markPoints: ["An error can occur by chance when DNA is copied.", "If the error persists, a daughter cell can receive a changed DNA sequence."],
+    markNotes: [
+      {accept: ["A copying error may occur during DNA replication without an unusual exposure."], notEnough: ["It happened randomly. Give a biological event that could alter the sequence."]},
+      {accept: ["An uncorrected change can be copied into a daughter cell."], notEnough: ["All copying errors become lasting mutations. Some are repaired."]}
+    ],
+    model: "DNA copying can occasionally introduce an error. An error that escapes correction can remain in the copied DNA.",
+    explain: "A mutagen increases risk; an external exposure is not required for every mutation.",
+    misconception: "Lack of a recorded exposure does not establish inheritance.",
+    hintCue: "What must happen to DNA before a cell divides?"
+  });
+  X("acquired-exposure", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two people have similar exposure to UV light. Only one has a detected mutation in the skin sample tested. Explain why these observations can be consistent with UV increasing risk.",
+    markPoints: ["UV can damage DNA and increase the chance of a lasting change.", "Damage can be repaired, or the sampled cells may differ; exposure does not guarantee the same mutation."],
+    markNotes: [
+      {accept: ["UV can damage DNA, increasing the probability of a lasting sequence change."], notEnough: ["Similar exposure must cause identical mutations."]},
+      {accept: ["Repair can prevent a lasting change, and a sample represents only the cells tested."], notEnough: ["No mutation detected means UV cannot increase risk."]}
+    ],
+    model: "UV can damage DNA. Some damage is repaired, so similar exposure need not leave the same changes in the sampled cells.",
+    explain: "A risk factor changes probability. One comparison cannot establish the cause of an individual mutation.",
+    misconception: "One negative sample does not show that UV cannot damage DNA.",
+    hintCue: "Is DNA damage always permanent?"
+  });
+  X("acquired-expression", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A protein carries glucose into cells. Each carrier works normally, but cells with a mutation take up less glucose under the same conditions. Explain how reduced expression of the carrier gene could account for this.",
+    markPoints: ["Reduced expression can result in fewer carrier proteins.", "With fewer carriers, less glucose can enter in a given time even when each carrier works normally."],
+    markNotes: [
+      {accept: ["Less gene expression can mean fewer copies of the carrier protein are made."], notEnough: ["Each carrier moves glucose more slowly. Its function is stated to be normal."]},
+      {accept: ["With fewer carriers available, the cells can transport less glucose in the same time."], notEnough: ["Less glucose enters. Link the lower uptake to carrier number."]}
+    ],
+    model: "The cells make fewer carriers. Fewer glucose molecules can be transported per minute even though each carrier still works.",
+    explain: "Link the amount of protein to total activity and then to the observable characteristic.",
+    misconception: "The evidence gives no reason to assume the carrier has a different shape.",
+    hintCue: "How many carriers are available to transport glucose?"
+  });
+  X("acquired-no-effect", "2.2.2", "apply", "transfer", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A DNA change is confirmed in a cell. The amount and activity of an enzyme are unchanged. Explain why the cell may still show the usual characteristic.",
+    markPoints: ["A change in DNA need not alter the amount or function of the relevant protein.", "The enzyme can therefore support its usual reaction and the characteristic can remain unchanged."],
+    markNotes: [
+      {accept: ["The altered DNA may still produce the same amount of functional enzyme."], notEnough: ["No mutation happened. The DNA change was confirmed."]},
+      {accept: ["Unchanged enzyme activity can sustain the same reaction and observable characteristic."], notEnough: ["There is no effect. Connect the protein to the characteristic."]}
+    ],
+    model: "A sequence change can leave enzyme function and expression unaffected. The cell can still make the usual amount of product.",
+    explain: "Use the protein evidence when predicting an observable effect.",
+    misconception: "An unchanged characteristic does not disprove a measured DNA change.",
+    hintCue: "What does the evidence say about the enzyme?"
+  });
+
   S("a3-biochemical-test", "3.1.2", "core", "produce", "f172/a3#kinds", "C:M R:M A:M S:M",
     "Which type of genetic test measures the activity of an enzyme made by a gene?",
     [["A biochemical test", ""], ["A chromosome test", "A chromosome test looks at chromosome number or structure."], ["An ancestry test", "An ancestry test estimates where ancestors came from."], ["A molecular test", "A molecular test looks at the DNA itself."]],

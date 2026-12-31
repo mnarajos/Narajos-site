@@ -13,7 +13,13 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
+    ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
+    ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
+    ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
+    ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -136,7 +142,7 @@
     explain: "Fixing preserves the tissue, thin sections let light through, and stains add contrast.",
     misconception: "Staining before sectioning would not let stain reach every cell evenly.",
     hintCue: "What must happen before the tissue can be cut cleanly?" });
-  S("a2-fbc", "2.3", "apply", "produce", "f173/a2#preparing", "C:M R:H A:M S:M",
+  S("a2-fbc", "2.3", "apply", "produce", "f173/2.3.haematology#counts", "C:M R:H A:M S:M",
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
@@ -272,6 +278,161 @@
      ["Fe\u00b3\u207a, which forms a brown hydroxide", "Iron(III) gives a red-brown precipitate."],
      ["Mg\u00b2\u207a, which forms a clear solution", "Magnesium gives a white precipitate, not a clear solution."]],
     "A pale blue precipitate of copper(II) hydroxide does not dissolve in excess sodium hydroxide.", "What colour is the precipitate?");
+  X("ion-potassium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "A clean loop gives no flame colour. A single salt gives a lilac flame on the same loop. Identify its metal ion.",
+    accepted: ["potassium", "potassium ion", "potassium ions", "K+", "K⁺"],
+    model: "Potassium (K⁺).",
+    explain: "Potassium ions give a lilac flame. Sodium gives yellow.",
+    misconception: "A flame colour identifies the metal ion rather than the anion.",
+    hintCue: "Which metal ion gives lilac?"
+  });
+  X("ion-aluminium", "3.2.1", "core", "produce", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "An unknown contains aluminium or magnesium ions. Its white hydroxide precipitate dissolves in excess sodium hydroxide. Which metal ion is present?",
+    accepted: ["aluminium", "aluminum", "aluminium ion", "aluminum ion", "Al3+", "Al³⁺"],
+    model: "Aluminium (Al³⁺).",
+    explain: "Both candidates form a white solid. Dissolving in excess distinguishes aluminium here.",
+    misconception: "Colour alone cannot distinguish these candidates.",
+    hintCue: "Use the second observation."
+  });
+  X("ion-ammonia", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which gas turns damp red litmus blue in the ammonium test?",
+    accepted: ["ammonia", "ammonia gas", "NH3", "NH₃"],
+    model: "Ammonia (NH₃).",
+    explain: "Ammonium is the ion in the sample. Ammonia is the gas detected by the paper.",
+    misconception: "Ammonium itself is not the gas.",
+    hintCue: "Name the gas, rather than the dissolved ion."
+  });
+  X("ion-white-limit", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A sample may contain calcium or magnesium ions. A white precipitate remains in excess sodium hydroxide. Assess the claim that the sample contains calcium.",
+    markPoints: ["Calcium fits the observations.", "Magnesium gives the same result, so this test does not distinguish them."],
+    markNotes: [{"accept": ["calcium is consistent with a persistent white solid"], "notEnough": ["calling the result negative because the solid stays"]}, {"accept": ["magnesium also matches both observations"], "notEnough": ["identifying calcium from white alone"]}],
+    model: "Calcium is possible, but magnesium also gives a white precipitate that remains in excess. Another distinguishing observation is needed.",
+    explain: "Check every proposed identification against both observations.",
+    misconception: "A match with one ion does not exclude another match.",
+    hintCue: "How would magnesium behave?"
+  });
+  X("ion-iron-time", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two iron solutions give brown precipitates when photographed ten minutes after adding sodium hydroxide. Explain which earlier observation would help distinguish iron(II) from iron(III).",
+    markPoints: ["Record the initial colour as the solid forms.", "Iron(II) starts green and browns in air; iron(III) is red-brown from the start."],
+    markNotes: [{"accept": ["observe the freshly formed solid"], "notEnough": ["comparing only the two late photographs"]}, {"accept": ["green changing to brown versus initially red-brown"], "notEnough": ["brown without saying when it appears"]}],
+    model: "Compare the fresh precipitates. An initially green solid that browns supports iron(II); an immediately red-brown solid supports iron(III).",
+    explain: "The sequence of colours carries more information than the final image.",
+    misconception: "A brown solid seen only at the end cannot identify the starting ion uniquely.",
+    hintCue: "When should the colour first be recorded?"
+  });
+  X("ion-flame-blank", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An empty loop gives a yellow flame. The same loop gives yellow with the unknown. Explain why the sample result is inconclusive and how to check it.",
+    markPoints: ["Contamination on the loop could give the yellow colour.", "Clean or replace the loop and confirm the blank gives no colour before retesting."],
+    markNotes: [{"accept": ["sodium could already be on the wire"], "notEnough": ["assuming all yellow light came from the unknown"]}, {"accept": ["repeat with a loop that first gives a colourless blank"], "notEnough": ["repeating with the same unchecked loop"]}],
+    model: "The empty loop already gave the sodium colour. Repeat with a clean loop that gives no colour on its own.",
+    explain: "The blank shows whether the apparatus contributes the observation.",
+    misconception: "Repeating with the same contaminated loop preserves the error.",
+    hintCue: "What produced the colour before the sample was added?"
+  });
+  X("ion-mixture", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A mixed sample gives a strong yellow flame. Assess the claim that it contains sodium but no potassium.",
+    markPoints: ["Yellow supports the presence of sodium.", "A strong sodium colour may mask lilac, so potassium cannot be excluded."],
+    markNotes: [{"accept": ["yellow is consistent with sodium ions"], "notEnough": ["identifying sodium metal in the sample"]}, {"accept": ["yellow can obscure a weaker lilac flame"], "notEnough": ["assuming no potassium because no lilac is visible"]}],
+    model: "The yellow flame supports sodium. Potassium could also be present because a weak lilac flame can be masked.",
+    explain: "A positive signal for one ion need not exclude other ions.",
+    misconception: "The brightest colour does not identify every ion in a mixture.",
+    hintCue: "Would a faint second colour be visible?"
+  });
+  X("ion-green", "3.2.1", "apply", "transfer", "f173/3.2.1.cations#hydroxide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The possible ions are iron(II), nickel(II) and copper(II). A green precipitate forms. Interpret this observation before the sample has stood in air.",
+    markPoints: ["Iron(II) and nickel(II) both fit green.", "Copper(II) is less consistent because its hydroxide is pale blue."],
+    markNotes: [{"accept": ["both nickel(II) and iron(II) remain possible"], "notEnough": ["choosing one green hydroxide without further evidence"]}, {"accept": ["copper(II) would give blue"], "notEnough": ["excluding copper without linking this to its expected observation"]}],
+    model: "The initial green solid narrows the possibilities to iron(II) or nickel(II). It does not distinguish them. Copper(II) would give a pale blue solid.",
+    explain: "Use the stated candidates to narrow the identification.",
+    misconception: "Green alone is insufficient evidence for iron(II).",
+    hintCue: "Which two candidates share the observation?"
+  });
+  X("ion-iodide", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Dilute nitric acid followed by silver nitrate gives a pale yellow precipitate. The sample contains chloride or iodide. Identify the anion.",
+    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-"],
+    model: "Iodide (I⁻).",
+    explain: "Silver iodide is pale yellow; silver chloride is white.",
+    misconception: "Iodine is the element; iodide is the dissolved ion.",
+    hintCue: "Name the ion in the original solution."
+  });
+  X("ion-carbonate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Adding dilute acid releases a gas that turns limewater cloudy. Which ion fits this observation in a choice between sulfate and carbonate?",
+    accepted: ["carbonate", "carbonate ion", "carbonate ions", "CO3²⁻", "CO3^2-", "CO3 2-", "CO₃²⁻", "CO32-"],
+    model: "Carbonate.",
+    explain: "Carbonate reacts with dilute acid to produce carbon dioxide, which turns limewater cloudy.",
+    misconception: "The question asks for the dissolved ion rather than the gas.",
+    hintCue: "Which candidate releases carbon dioxide with acid?"
+  });
+  X("ion-phosphate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Warming a sample with acidified ammonium molybdate produces a yellow precipitate. Which anion does this support?",
+    accepted: ["phosphate", "phosphate ion", "phosphate ions", "PO4^3-", "PO43-", "PO₄³⁻"],
+    model: "Phosphate.",
+    explain: "Use both the reagent and the colour. A yellow precipitate in the molybdate test supports phosphate.",
+    misconception: "A pale yellow silver halide forms with a different reagent.",
+    hintCue: "Which test uses molybdate?"
+  });
+  X("ion-halide-acid", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A technician acidifies a sample with hydrochloric acid before adding silver nitrate. A white precipitate appears. Explain why this cannot establish that the original sample contained chloride.",
+    markPoints: ["Hydrochloric acid introduces chloride ions.", "They can form white silver chloride even if the original sample contained none."],
+    markNotes: [{"accept": ["the acid itself supplied chloride"], "notEnough": ["claiming all acids contain chloride"]}, {"accept": ["silver ions can precipitate chloride introduced with the acid"], "notEnough": ["saying only that the wrong acid was used"]}],
+    model: "Chloride from the acid can form the white solid. Repeat on a fresh portion using dilute nitric acid.",
+    explain: "Consider what each reagent adds to the sample.",
+    misconception: "A white precipitate can be genuine even when the conclusion about the sample is wrong.",
+    hintCue: "Where else could the chloride have come from?"
+  });
+  X("ion-carbonate-interference", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Barium chloride gives a white precipitate in a sample that was not acidified. The possible ions are carbonate and sulfate. Explain why acidification matters here.",
+    markPoints: ["Carbonate and sulfate can both give a white barium precipitate.", "Acid first removes carbonate so it cannot mimic a sulfate result."],
+    markNotes: [{"accept": ["either candidate can make a white barium salt"], "notEnough": ["identifying sulfate from white alone"]}, {"accept": ["acid reacts with carbonate before barium is added"], "notEnough": ["saying acid makes the precipitate easier to see"]}],
+    model: "The white solid could contain barium carbonate. Acidifying a fresh portion before the barium test removes the carbonate interference.",
+    explain: "Use the order of reagents to reject an alternative explanation.",
+    misconception: "The colour by itself does not distinguish these two solids.",
+    hintCue: "Which candidate reacts with acid?"
+  });
+  X("ion-failed-control", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A known sulfate solution and an unknown both stay clear in a sulfate test. Assess the conclusion that the unknown contains no sulfate.",
+    markPoints: ["The known positive failed to give its expected white precipitate.", "The test has not demonstrated detection, so repeat with working reagents and controls."],
+    markNotes: [{"accept": ["known sulfate should have produced a precipitate"], "notEnough": ["treating the known sulfate solution as a blank"]}, {"accept": ["repeat the test after confirming the positive control works"], "notEnough": ["declaring the unknown sulfate-free"]}],
+    model: "The known sulfate should have given a white solid. Its failure leaves the unknown result inconclusive.",
+    explain: "A negative unknown can be interpreted only when the test is working at the relevant concentration.",
+    misconception: "Two clear tubes do not validate each other.",
+    hintCue: "What was the known solution expected to do?"
+  });
+  X("ion-nitrate", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two portions of an unknown are warmed with sodium hydroxide. Only the portion with aluminium foil releases a gas that turns damp red litmus blue. Interpret the difference.",
+    markPoints: ["The gas is ammonia.", "Ammonia production only with aluminium supports nitrate; ammonium would give ammonia with the alkali alone."],
+    markNotes: [{"accept": ["gas is ammonia or NH₃"], "notEnough": ["giving ammonium as the gas"]}, {"accept": ["only the foil-containing portion released ammonia, supporting nitrate"], "notEnough": ["claiming nitrate solely because litmus turned blue"]}],
+    model: "The litmus result indicates ammonia. Its appearance only with aluminium supports nitrate as its source.",
+    explain: "Compare the portion without foil before attributing the gas to nitrate.",
+    misconception: "Detecting ammonia alone does not establish its source.",
+    hintCue: "Which reagent differs between the portions?"
+  });
+  X("ion-halide-light", "3.2.1", "apply", "transfer", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student compares a sample photographed in yellow light with a chloride reference photographed in daylight. Describe how to improve the colour comparison and explain why.",
+    markPoints: ["Observe or photograph both under the same neutral lighting, ideally side by side.", "Different lighting can change the apparent colour and lead to a false match."],
+    markNotes: [{"accept": ["view both samples side by side in the same neutral light"], "notEnough": ["comparing two images under their original different lights"]}, {"accept": ["lighting can make the same precipitate appear different"], "notEnough": ["saying only that photographs can be unreliable"]}],
+    model: "Place the reference and sample side by side under the same light against the same background. Then a colour difference is less likely to come from the lighting.",
+    explain: "Control viewing conditions when the decision depends on a subtle colour difference.",
+    misconception: "Enlarging two differently lit images does not remove the difference in lighting.",
+    hintCue: "Which viewing condition should be matched?"
+  });
+
   S("a3-anion-chloride", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M",
     "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
     [["Chloride, which forms silver chloride", ""],
@@ -315,6 +476,86 @@
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
 
   // ---- Instruments, separation and biosensors (3.2.2, 3.4, 3.5.3), added 21 Dec
+  X("inst-lamp", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "An element-specific lamp shines through a cloud of sample atoms. Which technique measures the light lost from the beam?",
+    accepted: ["AAS", "atomic absorption", "atomic absorption spectroscopy", "atomic absorption spectrometry"],
+    model: "Atomic absorption spectroscopy (AAS).",
+    explain: "The atoms absorb light at a characteristic wavelength. The detector measures the reduction in transmitted light.",
+    misconception: "Atomic emission uses light given out by excited atoms.",
+    hintCue: "What happens to light from the lamp?"
+  });
+  X("inst-ratio", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which ion property determines separation in the mass spectrometer of an ICP-MS instrument?",
+    accepted: ["mass-to-charge ratio", "mass to charge ratio", "mass/charge ratio", "mass-to-charge", "mass to charge", "m/z", "ratio of mass to charge"],
+    model: "Mass-to-charge ratio (m/z).",
+    explain: "Mass and charge together determine the separation. For ions with the same charge, different masses give different m/z values.",
+    misconception: "A wavelength belongs to the optical methods.",
+    hintCue: "Two properties of the ion enter the ratio."
+  });
+  X("inst-calibration", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "On a straight calibration line, 2 mg/L gives 18 signal units and 6 mg/L gives 42 units. An unknown gives 24 units. Calculate its concentration in mg/L.",
+    correct: 3,
+    tolerance: 0.001,
+    answerUnit: "mg/L",
+    model: "3 mg/L.",
+    explain: "The 24-unit rise between standards corresponds to 4 mg/L, so 6 signal units correspond to 1 mg/L. The unknown is 6 units above the lower standard: 2 + 1 = 3 mg/L.",
+    misconception: "Dividing the unknown signal by a standard signal assumes the line passes through zero.",
+    hintCue: "How far above the lower standard is the unknown?"
+  });
+  X("inst-optics", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the source of the measured light in atomic absorption and atomic emission spectroscopy.",
+    markPoints: ["In AAS an external lamp supplies light; atoms absorb part of that beam.", "In AES excited atoms or ions in the sample give out the light being measured."],
+    markNotes: [{"accept": ["reduction of transmitted light from a lamp"], "notEnough": ["saying only both use light"]}, {"accept": ["light emitted as excited particles lose energy"], "notEnough": ["describing absorption as light given off"]}],
+    model: "AAS measures how much of the lamp beam is absorbed. AES detects light given out by excited particles in the sample.",
+    explain: "Follow the light from its source to the detector in each instrument.",
+    misconception: "A flame does not make both instruments emission instruments.",
+    hintCue: "Where did the measured light originate?"
+  });
+  X("inst-two-readings", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two samples give an emission line at the same wavelength. Sample B gives the stronger signal under identical calibrated conditions. Interpret the wavelength and the signal strength separately.",
+    markPoints: ["The matching characteristic wavelength supports the same element in both samples.", "Within the calibrated range, the stronger signal supports a higher concentration in B."],
+    markNotes: [{"accept": ["same element contributes that line"], "notEnough": ["assuming all elements in both samples are identical"]}, {"accept": ["greater concentration of that element in B"], "notEnough": ["saying that brighter means a heavier element"]}],
+    model: "The wavelength identifies the emitting element. With the same conditions and a valid calibration, the stronger line indicates more of that element per unit volume.",
+    explain: "Distinguish identity from amount.",
+    misconception: "One matching line does not show that the mixtures have identical composition.",
+    hintCue: "Which feature is used for identity?"
+  });
+  X("inst-blank", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A reagent blank gives a lead signal similar to the signal from a blood sample. Explain why the sample reading alone is weak evidence of lead in the blood.",
+    markPoints: ["The blank contains no blood but gives a lead signal, suggesting background or contamination.", "The result does not show a clear contribution from the blood above that background."],
+    markNotes: [{"accept": ["lead may come from reagents or equipment"], "notEnough": ["assuming the blank contains a known lead standard"]}, {"accept": ["check the contamination or background and repeat with a suitable blank"], "notEnough": ["reporting the full sample signal as blood lead"]}],
+    model: "A similar signal appears without blood. Check the reagents and equipment and establish the background before attributing the signal to the patient sample.",
+    explain: "A sensitive instrument can detect contamination as well as an element from the sample.",
+    misconception: "Sensitivity does not establish where an element came from.",
+    hintCue: "What was missing from the blank?"
+  });
+  X("inst-element-only", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "ICP-MS detects iron in a prepared solution made from tissue. Assess the claim that the result by itself identifies iron(III) in the original tissue.",
+    markPoints: ["The measurement supports the presence of iron as an element.", "The sample preparation and plasma measurement do not preserve evidence of the original oxidation state in this test."],
+    markNotes: [{"accept": ["iron was detected"], "notEnough": ["claiming that the tissue contained iron metal"]}, {"accept": ["separate chemical evidence would be needed to distinguish iron(II) from iron(III)"], "notEnough": ["treating a detected ion charge as its original state"]}],
+    model: "The result identifies elemental iron in the sample. The plasma produces ions for measurement. That does not establish which form of iron was present in the tissue.",
+    explain: "Keep the original chemical form separate from the ions measured inside the instrument.",
+    misconception: "Elemental analysis alone does not identify an original compound.",
+    hintCue: "At what stage were the measured ions produced?"
+  });
+  X("inst-choose", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory needs results for five trace elements from one sample. Its AAS setup measures one element at a time. Justify using ICP-MS and describe one limitation.",
+    markPoints: ["ICP-MS can measure multiple elements at low concentrations in one run.", "It needs expensive equipment, trained staff or careful contamination control."],
+    markNotes: [{"accept": ["sensitivity and multi-element analysis match this sample"], "notEnough": ["saying it is the best machine without a reason"]}, {"accept": ["a specific cost or quality-control limitation"], "notEnough": ["claiming all alternatives cannot detect metals"]}],
+    model: "ICP-MS meets the need for several low-level measurements in one run. Contamination control is especially important because tiny amounts from reagents or equipment may also be detected.",
+    explain: "Tie the choice to both the number of elements and their concentration.",
+    misconception: "High sensitivity does not remove the need for calibration.",
+    hintCue: "Which two requirements must the technique meet?"
+  });
+
   S("a3-aas", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M",
     "In atomic emission spectroscopy, what identifies the element?",
     [["The wavelengths of light it gives out", ""], ["The mass of the pellet it forms", "A pellet belongs to centrifugation."], ["The time it takes to leave a column", "That is retention time, used in chromatography."], ["The colour of a reagent pad", "Reagent pads belong to test strips."]],
@@ -349,10 +590,82 @@
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
+  X("haem-range", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A laboratory reports haemoglobin of 109 g/L. The applicable reference range is 120–160 g/L. Calculate how far the result falls below the lower limit, in g/L.",
+    correct: 11,
+    tolerance: 0.001,
+    answerUnit: "g/L",
+    model: "11 g/L.",
+    explain: "Use the lower limit: 120 − 109 = 11 g/L.",
+    misconception: "Subtracting from 160 uses the upper limit rather than the boundary crossed.",
+    hintCue: "Which end of the range is nearest to the result?"
+  });
+  X("haem-film", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the central cell with the surrounding round cells in this blood film. Use one visible feature to support identifying the central cell as a white blood cell.",
+    figure: {"src": "/assets/micrographs/hb-wbc-neutrophil.webp", "width": 300, "height": 300, "alt": "The central cell contains a dark structure with connected lobes. Surrounding round cells have pale centres.", "credit": "Echinaceapallida", "source": "https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "adaptation": "Cropped to one cell, resized and converted to WebP; no colour or brightness change."},
+    markPoints: ["The central cell contains a dark, lobed structure consistent with a stained nucleus.", "The surrounding mature red cells show no such nucleus, supporting the distinction."],
+    markNotes: [{"accept": ["several connected dark lobes within the central cell"], "notEnough": ["saying only that it is purple"]}, {"accept": ["the round red cells have pale centres without a dark nucleus"], "notEnough": ["claiming the pale centres are nuclei"]}],
+    model: "The central cell has a dark, lobed nucleus. The surrounding round cells lack a visible nucleus. That contrast supports a white blood cell among mature red cells.",
+    explain: "Connect the location and shape of the stained structure to the identification.",
+    misconception: "The colour of the surrounding background is not a cell feature.",
+    hintCue: "Compare what is visible inside each cell."
+  });
+  X("haem-method", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A doctor asks whether the platelet count is low and whether red cells are unusually shaped. Justify using both a full blood count and a stained blood film.",
+    markPoints: ["The full blood count gives a platelet count per volume for comparison with a reference range.", "The film shows individual red-cell shapes, which a count alone cannot establish."],
+    markNotes: [{"accept": ["quantitative platelet result"], "notEnough": ["stating only that blood is tested"]}, {"accept": ["microscopic examination reveals morphology"], "notEnough": ["assuming a low count identifies the cells’ shape"]}],
+    model: "Use the count to compare platelets with the laboratory range. Examine the film to see individual red cells and assess their shape.",
+    explain: "Choose the measurement that answers each question.",
+    misconception: "The number of cells in one pictured field is not a platelet count per litre.",
+    hintCue: "Which question needs numbers and which needs an image?"
+  });
+  X("haem-iron", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient has low haemoglobin and low ferritin. Explain what each finding contributes to an assessment of iron deficiency anaemia.",
+    markPoints: ["Low haemoglobin relative to the applicable range supports anaemia.", "Low ferritin supports depleted iron stores and helps explain the anaemia."],
+    markNotes: [{"accept": ["reduced haemoglobin concentration"], "notEnough": ["assuming haemoglobin measures iron stores directly"]}, {"accept": ["supports iron deficiency as a cause"], "notEnough": ["claiming low ferritin establishes the reason the iron was lost"]}],
+    model: "Haemoglobin indicates whether anaemia is present. Ferritin adds evidence about iron stores. Together the results support iron deficiency anaemia, though they do not explain why stores are low.",
+    explain: "Separate evidence about the condition from evidence about its cause.",
+    misconception: "Low haemoglobin alone does not identify iron deficiency.",
+    hintCue: "Which result describes iron stores?"
+  });
+  X("haem-group", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Red cells clump with both anti-A and anti-B reagents. What is their ABO group?",
+    accepted: ["AB", "group AB", "blood group AB", "type AB"],
+    model: "Group AB.",
+    explain: "Each reagent clumps cells carrying its matching antigen, so both A and B antigens are present.",
+    misconception: "Group O cells lack both antigens and would not clump with either reagent.",
+    hintCue: "Which two antigens were detected?"
+  });
+  X("haem-compatibility", "2.3", "apply", "transfer", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A group B patient has anti-A antibodies. Explain why transfusing group A red cells could harm this patient.",
+    markPoints: ["Anti-A in the recipient can bind to A antigens on the donor red cells.", "This can cause clumping and destruction of the transfused red cells."],
+    markNotes: [{"accept": ["recipient antibodies recognise donor A antigens"], "notEnough": ["reversing the source of the antibody and antigen"]}, {"accept": ["agglutination or haemolysis can cause a transfusion reaction"], "notEnough": ["saying only that the groups differ"]}],
+    model: "The recipient’s anti-A can bind to A antigens on the donated cells. They may clump and be destroyed, causing a transfusion reaction.",
+    explain: "Track which blood supplies the antibodies and which supplies their target.",
+    misconception: "ABO group alone does not cover every clinical compatibility check.",
+    hintCue: "Where are the A antigens in this scenario?"
+  });
+  X("haem-high-count", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A white cell count is above the laboratory reference range. Assess the conclusion that the patient definitely has an infection.",
+    markPoints: ["The count is compatible with infection but is not specific to it.", "Additional findings such as symptoms, examination or further investigations are needed to assess the cause."],
+    markNotes: [{"accept": ["other causes can increase white cell count"], "notEnough": ["treating above-range as a diagnosis"]}, {"accept": ["a blood film or other appropriate evidence can inform further assessment"], "notEnough": ["repeating the diagnostic claim without further evidence"]}],
+    model: "An infection could raise the count. The result measures the number of cells, not what made it rise. Other findings are needed to interpret it.",
+    explain: "State the observation before interpreting possible causes.",
+    misconception: "One result outside a range cannot identify a unique disease.",
+    hintCue: "What did the laboratory actually measure?"
+  });
+
   S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
     "A patient has anaemia. Why is the iron level in the blood measured?",
-    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
-    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+    [["To investigate whether iron deficiency could be contributing", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. Iron studies help assess whether iron deficiency is contributing; serum iron alone does not establish the cause.", "What might the anaemia be caused by?");
   S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
@@ -403,6 +716,222 @@
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
     [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
     "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  X("record-groups", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "Blood groups A, B, AB and O are entered as codes 1 to 4. Are the underlying data qualitative or quantitative?",
+    "accepted": [
+      "qualitative",
+      "qualitative data",
+      "categorical",
+      "categorical data",
+      "nominal",
+      "nominal data"
+    ],
+    "model": "Qualitative.",
+    "explain": "The codes label categories. A larger code does not mean a greater amount.",
+    "misconception": "Numbers used as labels do not turn blood group into a measurement.",
+    "hintCue": "What does the code represent?"
+  });
+  X("record-count", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "A monitor counts complete heartbeats over ten seconds. Which type of quantitative data is this count?",
+    "accepted": [
+      "discrete",
+      "discrete data",
+      "discrete quantitative",
+      "discrete quantitative data"
+    ],
+    "model": "Discrete.",
+    "explain": "The count increases in whole beats.",
+    "misconception": "Time is measured continuously, but the recorded outcome here is a count.",
+    "hintCue": "Could the count include half a complete beat?"
+  });
+  X("record-heading", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A results column headed “Size” contains pupil diameters measured in millimetres. Describe a heading that identifies the measurement and its unit.",
+    "markPoints": [
+      "The quantity is pupil diameter.",
+      "The unit is millimetres (mm)."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Diameter of pupil"
+        ],
+        "notEnough": [
+          "Size could refer to area or diameter."
+        ]
+      },
+      {
+        "accept": [
+          "mm or millimetres"
+        ],
+        "notEnough": [
+          "A number alone gives no unit."
+        ]
+      }
+    ],
+    "model": "Pupil diameter / mm.",
+    "explain": "Pupil diameter (mm) is equally clear. All values in that column use the same unit.",
+    "misconception": "The unit alone does not identify what was measured.",
+    "hintCue": "What length was actually measured?"
+  });
+  X("record-spread", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two sets of reaction times both average 250 ms. Set A contains 249, 250 and 251 ms. Set B contains 210, 250 and 290 ms. Compare what the individual readings show.",
+    "markPoints": [
+      "Set A has much less spread than set B.",
+      "The readings span 2 ms in A and 80 ms in B."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Set A is more consistent."
+        ],
+        "notEnough": [
+          "The means are equal. This misses the comparison of repeats."
+        ]
+      },
+      {
+        "accept": [
+          "The ranges are 2 ms and 80 ms."
+        ],
+        "notEnough": [
+          "Set B has a bigger value. Consider the spread of the whole set."
+        ]
+      }
+    ],
+    "model": "Set A spans only 2 ms, while set B spans 80 ms. The equal means hide the greater variation in B.",
+    "explain": "Keeping each repeat lets another reader assess the spread.",
+    "misconception": "The more consistent set is not necessarily closer to the true value.",
+    "hintCue": "Compare the highest and lowest time in each set."
+  });
+  X("record-trace", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A flask cools for 20 minutes. The question is whether its temperature briefly rises between the start and end. Justify a recording method.",
+    "markPoints": [
+      "Record temperature at short, regular intervals using a suitable thermometer or temperature logger.",
+      "Frequent readings can reveal a rise between the endpoints."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Use a temperature probe connected to a logger."
+        ],
+        "notEnough": [
+          "Use a computer. Say what it records."
+        ]
+      },
+      {
+        "accept": [
+          "Choose intervals shorter than the rise you want to detect."
+        ],
+        "notEnough": [
+          "It is faster. Explain why frequent readings matter."
+        ]
+      }
+    ],
+    "model": "Use a temperature logger and set an interval short enough to capture the expected rise. Start and end readings alone could miss it.",
+    "explain": "A timed series preserves changes between the endpoints.",
+    "misconception": "A single average does not show when a rise happened.",
+    "hintCue": "Which part of the temperature history must be visible?"
+  });
+  X("record-image", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two cells have the same recorded width. A reader wants to compare the shapes of their nuclei. Justify one additional way of recording the observation.",
+    "markPoints": [
+      "Keep an image or accurate labelled drawing of each cell.",
+      "Each nuclear outline remains visible for comparison."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Photomicrographs at a stated scale."
+        ],
+        "notEnough": [
+          "A larger table does not record the outline."
+        ]
+      },
+      {
+        "accept": [
+          "The reader can compare round and elongated profiles."
+        ],
+        "notEnough": [
+          "More detail. Specify the feature."
+        ]
+      }
+    ],
+    "model": "Keep a labelled photomicrograph of each cell. It preserves the outline of each nucleus so the reader can compare their shapes.",
+    "explain": "Width reduces a complex shape to one measurement.",
+    "misconception": "Equal widths do not imply identical shapes.",
+    "hintCue": "What record would let the reader see an outline?"
+  });
+  X("record-missing", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A pulse sensor disconnected during the third reading. The table records 0 beats per minute. Explain how to correct the record.",
+    "markPoints": [
+      "Mark the result as missing and record the disconnection.",
+      "Zero would indicate a measured value and would distort a mean if included."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Enter “no reading” and note the sensor fault."
+        ],
+        "notEnough": [
+          "Leave it blank without a reason."
+        ]
+      },
+      {
+        "accept": [
+          "Exclude the missing observation when calculating a mean."
+        ],
+        "notEnough": [
+          "Call it zero because no signal arrived."
+        ]
+      }
+    ],
+    "model": "Record “no reading — sensor disconnected”. A value of zero would imply a measurement and would lower the calculated mean.",
+    "explain": "Record the reason alongside the missing observation so the decision can be checked.",
+    "misconception": "A missing reading is different from a measured zero.",
+    "hintCue": "Did the instrument make a measurement?"
+  });
+  X("record-mean", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "number",
+    "stem": "Three valid volumes are 4.2, 4.4 and 4.3 mL. A fourth entry is marked “no reading”. Calculate the mean of the recorded volumes in mL.",
+    "correct": 4.3,
+    "tolerance": 0.001,
+    "answerUnit": "mL",
+    "model": "4.3 mL.",
+    "explain": "The recorded volumes total 12.9 mL. Divide by three valid readings to obtain 4.3 mL.",
+    "misconception": "Dividing by four would treat an absent measurement as zero.",
+    "hintCue": "How many measurements actually contributed to the total?"
+  });
+  X("skills-outcome", "4.2.2", "core", "produce", "f173/4.2.skills#method", "C:L R:M A:L S:L", {
+    type: "short", stem: "A student changes the thickness of a glove and measures the time taken to fasten six buttons. Which type of variable is the time taken?",
+    accepted: ["dependent", "dependent variable", "response variable", "outcome variable"], model: "Dependent variable.",
+    explain: "Time is the measured outcome. Glove thickness is the factor deliberately changed.", misconception: "A variable can change without being deliberately set by the investigator.", hintCue: "Which term describes the outcome?" });
+  X("skills-rate", "4.2.2", "apply", "produce", "f173/4.2.skills#method", "C:M R:M A:L S:M", {
+    type: "number", stem: "A breathing monitor records 18 complete breaths in 45 seconds. Calculate the breathing rate in breaths per minute.",
+    correct: 24, tolerance: 0.001, answerUnit: "breaths/min", model: "24 breaths per minute.",
+    explain: "18 ÷ 45 gives breaths per second. Multiply by 60 to express the same rate per minute.", misconception: "18 is a count over 45 seconds. It needs converting to a rate over a minute.", hintCue: "How many seconds are in the time unit requested?" });
+  X("skills-control", "4.2.2", "apply", "transfer", "f173/4.2.skills#method", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student compares two insulating sleeves. Identical cups of water begin at 60 °C in the same room. One cup is measured after five minutes and the other after ten. Explain one change that would make the temperature comparison fair.",
+    markPoints: ["Measure both cups after the same elapsed time.", "A longer interval gives water more time to cool, so the measured difference could be due to time as well as the sleeve."],
+    markNotes: [{accept:["Use the same measurement times for both cups."],notEnough:["Keep conditions the same. Identify the condition."]},{accept:["Extra cooling time could account for a lower temperature."],notEnough:["It makes it more accurate. Explain what could affect the comparison."]}],
+    model: "Read both cups after five minutes. Otherwise the second cup has longer to lose heat, which could account for a temperature difference between the sleeves.",
+    explain: "Either common interval is suitable. What matters is comparing the sleeves over equal cooling times.", misconception: "Equal starting temperatures alone do not control cooling time.", hintCue: "Which condition differs alongside the sleeve?" });
+  X("skills-resolution", "4.2.2", "apply", "transfer", "f173/4.2.skills#method", "C:M R:M A:L S:M", {
+    type: "written", stem: "A technician expects a mass change of about 0.04 g. One balance displays mass to 0.1 g and another to 0.01 g. Both cover the sample mass. Justify a choice of balance.",
+    markPoints: ["Select the balance displaying 0.01 g increments.", "The expected change spans four display increments on that balance but is smaller than one increment on the other."],
+    markNotes: [{accept:["Choose the balance reading to the nearest hundredth of a gram."],notEnough:["Use the better balance. Identify it."]},{accept:["The finer scale can distinguish changes this small."],notEnough:["It is more accurate. Display spacing alone does not establish accuracy."]}],
+    model: "I would use the 0.01 g balance. A 0.04 g change spans four of its display increments, so it can resolve the expected change.",
+    explain: "Resolution describes the smallest displayed step. A check against a reference mass addresses a different question about agreement with a known value.", misconception: "More decimal places alone do not guarantee agreement with a reference.", hintCue: "Compare the expected change with each display increment." });
+  X("skills-hypothesis", "4.2.1", "apply", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:L S:M", {
+    type: "written", stem: "People read the same printed text under two light levels. Describe a null hypothesis for the time taken to finish reading.",
+    markPoints: ["Use reading time as the outcome.", "Predict no difference between the two light levels."],
+    markNotes: [{accept:["Time to finish the passage."],notEnough:["Reading ability is too broad for the stated measurement."]},{accept:["The mean time will be the same under both lights."],notEnough:["Dim light slows reading predicts a difference."]}],
+    model: "Mean reading time will be the same at both light levels.", explain: "A null hypothesis names the measured outcome and predicts no effect of the changed condition.", misconception: "A question about whether light affects reading does not state a prediction.", hintCue: "What would no effect mean for these two readings?" });
   S("a1-data-continuous", "4.3", "core", "produce", "f173/4.3.recording#types", "C:M R:M A:M S:M",
     "Which is an example of continuous data?",
     [["The absorbance of a solution", ""], ["The number of colonies", "A count is discrete."], ["The colour of a precipitate", "Colour is qualitative."], ["The blood group of a sample", "Blood group is a category."]],

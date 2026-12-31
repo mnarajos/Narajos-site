@@ -229,6 +229,11 @@ for(const q of db.questions){
   assert(/\b(analyse|annotate|calculate|choose|compare|complete|describe|discuss|draw|explain|give examples|identify|label|outline|state)\b/i.test(q.stem),"Use a command word from OCR's list: "+q.id);
   assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|evaluate|predict|justify|define|name|give)\b(?! your answer)/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's list: "+q.id);
  }
+ // F172 to F175 are assessed by assignment, so they use the assignment list in the same appendix.
+ if(q.type==="written"&&["f172","f173","f174","f175"].includes(q.unit)){
+  assert(/\b(adapt|analyse|assess|calculate|classify|compare|conclude|describe|discuss|evaluate|examine|explain|interpret|investigate|justify|research|summarise)\b/i.test(q.stem),"Use a command word from OCR's assignment list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|predict|define|name|state|outline|identify)\b/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's assignment list: "+q.id);
+ }
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
  if(q.type==="written"){
   assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
@@ -759,6 +764,21 @@ for(const family of db.families){
  assert.equal(new Set(members.map(q=>q.stem)).size,3,"Alternatives need distinct tasks: "+family.id);
  assert(members.every(q=>q.section===family.section&&q.objective===family.objective&&q.level===members[0].level),"Alternatives must preserve mapping and broad demand");
  assert(members.every(q=>(q.hintCue?.length>30||Array.isArray(q.hints)&&q.hints.length===2&&q.hints.every(h=>h.length>30))),"Missing authored conceptual hints: "+family.id);
+}
+// A large core bank must still leave room for a section application in a new heart lesson set.
+{
+ const route="revise/f170/2.1.2?from=catchup/f170/2.1.2";
+ const key="narajos-human-challenge-v2-session-revise-f170/p-phys-heart-septum";
+ app.discard();
+ app.route(route,html=>main.innerHTML=html);
+ const queue=JSON.parse(data.get(key)).queue;
+ const sectionItems=queue.slice(3,-1).map(id=>db.questions.find(q=>q.id===id));
+ assert(sectionItems.some(q=>q.section==="2.1.2"&&q.level==="apply"),"Heart lesson should include an ordinary section application before its final challenge");
+ assert.equal(queue.length,15);
+ app.pause();
+ app.route(route,html=>main.innerHTML=html);
+ assert.deepEqual(JSON.parse(data.get(key)).queue,queue,"Resuming must retain the original sequence");
+ app.discard();
 }
 const recentVersions={};
 for(const unit of ["f170","f171"]){

@@ -11,6 +11,16 @@ if (!bank || !Array.isArray(bank.questions) || !window.KeystoneShortAnswerKit) r
 var made = window.KeystoneShortAnswerKit("f171"), add = made.add, written = made.written, sentences = made.sentences, calculate = made.calculate, hb = "/human-biology/";
 
 /* ---------- State, identify and outline ---------- */
+written("select-controls", "5.2", "apply", 3, "case", "Choosing controls for a study",
+ "One factory investigates vibrating tools and a hand disorder. Cases are workers with the disorder. Controls are workers without it who never used the tools. Explain how selecting these controls could distort the comparison. Describe a better way to select controls.",
+ [["The rule excludes tool users from the control group.", ["workers without the disorder who used tools cannot be recruited"], ["the groups are different"]],
+  ["Tool use can therefore appear more strongly linked to the disorder than it really is.", ["any past tool use among cases would stand out against no use among controls by design"], ["the results are biased (without explaining the effect)"]],
+  ["Select factory workers without the disorder regardless of past tool use.", ["sample at random from workers at the same factory without the disorder, then check their tool-use histories"], ["select all controls from a factory that uses no vibrating tools"]]],
+ "one for the exclusion, one for its effect and one for a suitable comparison group.",
+ "The rule excludes tool users who stayed free of the disorder. That can exaggerate the apparent link between tool use and illness. Sample workers without the disorder from the same factory, whether or not they used the tools.",
+ "Controls should represent the population that supplied the cases. Their earlier exposure is something to measure after selection.",
+ "A control in a case-control study can have the exposure being investigated.",
+ "Which workers have no chance of entering the control group under this rule?");
 written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
  [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
   ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],
@@ -20,8 +30,8 @@ written("hypertension-harm", "1.2.1.aorta", "apply", 2, "outline", "The effects 
  [["The walls of the arteries become thicker and harder.", ["the artery walls are damaged", "atherosclerosis"], ["it damages the body"]],
   ["A weak part of an artery wall can widen and form an aneurysm.", ["an aneurysm may burst"], ["the artery gets bigger"]],
   ["The heart has to work harder, so it can become larger.", ["the heart muscle thickens", "the heart may fail"], ["the heart beats"]],
-  ["A blood vessel can block or burst, which can cause a heart attack or a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
- "any two of these effects.", "The walls of the arteries become thicker and harder. The heart also has to work harder to pump blood, so it can become larger.",
+  ["Damage to a coronary artery can contribute to a blockage and heart attack. A blockage or bleed in the brain can cause a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
+ "any two of these effects.", "Artery walls can become thicker and less elastic. The left ventricle also has to pump against greater pressure, so its muscular wall may thicken.",
  "The question asks about the heart and the blood vessels, so kidney damage earns nothing here.", "Causes of hypertension, such as too much salt, do not answer this question. It asks for the effects.", "What does high pressure do to the walls of an artery? What does it do to the heart?");
 written("toxoplasmosis-risk", "1.3.1.protozoa", "apply", 3, "outline", "Reducing the risk of toxoplasmosis", "Priya is pregnant. She has a cat, and she grows vegetables in her garden. Outline three ways for her to reduce her risk of toxoplasmosis.",
  [["Ask another person to empty the cat litter tray, or wear gloves to do it.", ["avoid contact with cat faeces"], ["avoid cats"]],
